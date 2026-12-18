@@ -118,7 +118,7 @@ function gallery(B,ph){if(!ph||!ph.length)return;B.append(el('h4',null,'Photos f
   B.append(g,el('div','note','Photos are from Wikimedia Commons, taken near this spot by the people credited and shared under free licences. Click a photo for its source page. They may not show the trail itself.'))}
 function tcard(c){const a=el('article','card'),t=el('div','thumb');t._fill=()=>{const sat=thumb(c.bbox,parts(c.line),DC[c.difficulty]||DC.Easy);if(c.photo){sat.classList.add('inset');t.prepend(pic(c.photo,c.name),sat)}else t.prepend(sat)};lazy.observe(t);
   t.append(ms(c.difficulty,c.difficulty,c.km,'km'),saveBtn(c.id));const m=el('div','meta');
-  if(c.gain!=null){const g=el('span');g.append(el('b',null,fmt(c.gain)+' m'),' climb');m.append(g)}if(c.hours){const g=el('span');g.append('about ',el('b',null,hrs(c.hours)));m.append(g)}
+  if(c.gain!=null){const g=el('span');g.append(el('b',null,fmt(c.gain)+' m'),' climb');m.append(g)}if(c.hours){const g=el('span');g.append('about ',el('b',null,hrs(c.hours)));m.append(g)}if(c.best_months){const g=el('span','bm');g.append('best ',el('b',null,c.best_months));m.append(g)}
   a.append(t,el('h3',null,c.name||'Unnamed trail'),el('div','loc',[c.region,c.collection].filter((v,i,x)=>v&&x.indexOf(v)===i).join(', ')),m);a.tabIndex=0;a.onclick=()=>location.hash='t/'+c.id;a.onkeydown=e=>{if(e.key==='Enter')a.onclick()};
   a.onmouseenter=()=>map.getSource('hl')&&map.getSource('hl').setData({type:'Feature',geometry:{type:'MultiLineString',coordinates:parts(c.line)}});
   a.onmouseleave=()=>map.getSource('hl')&&map.getSource('hl').setData({type:'FeatureCollection',features:[]});return a}
@@ -262,9 +262,11 @@ async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){lo
   const z=el('button','btn','Zoom to trail');z.onclick=()=>map.fitBounds([[c.bbox[0],c.bbox[1]],[c.bbox[2],c.bbox[3]]],{padding:pad(),maxZoom:15});A.append(g,x,z,s);B.append(A);
   const grade=c.gain>=50&&c.km>0?Math.round(c.gain/(c.km*10)):0;
   B.append(el('p','desc',`${c.route_type==='Loop'?'A loop':'A one-way route'} of ${c.km} km`+(c.gain>=50?` that climbs ${fmt(c.gain)} m, an average grade of about ${grade}%.`:' with almost no climbing.')+(r.profile&&r.profile.length&&c.max_ele!=null?` It starts near ${fmt(r.profile[0][1])} m and tops out at ${fmt(c.max_ele)} m.`:'')));
+  {const pn=(r.terrain_note||'').match(/Passes near ([^.]+)\./),sp=(r.terrain_note||'').match(/steepest pitch ~(\d+)%/),fx=el('div','facts');if(pn)B.lastChild.append(` It passes near ${pn[1]}.`);
+   if(r.best_months)fx.append(el('span',null,'Best '+r.best_months));if(r.surface)fx.append(el('span',null,'Surface: '+r.surface.replace(/_/g,' ')));if(sp&&+sp[1]>=8)fx.append(el('span',null,`Steepest pitch about ${sp[1]}%`));if(fx.children.length)B.append(fx);parkNote(B,r.park_name)}
   const feats=prepFeats(r.features,r.profile);gallery(B,r.photos.slice(r.photos.length>1?1:0));const wxb=el('div');
   if(r.profile&&r.profile.length>2){B.append(el('h4',null,'Elevation'),chart(r.profile,col,feats),el('div','note',`Lowest point ${fmt(r.min_ele)} m, highest ${fmt(c.max_ele)} m. Heights come from a 60 m terrain grid, so the climb figure is approximate.`+(r.profile[r.profile.length-1][0]<c.km*.9?` The chart covers the longest unbroken section, ${r.profile[r.profile.length-1][0].toFixed(1)} of ${c.km} km.`:'')))}
-  along(B,feats,r.profile);B.append(wxb);weather(wxb,r.start[1],r.start[0]);
+  along(B,feats,r.profile);climate(B,r);B.append(wxb);weather(wxb,r.start[1],r.start[0]);wikiStory(B,r);
   if(r.places.length){B.append(el('h4',null,'On and near this trail'));const p=el('div','pois');r.places.forEach(q=>p.append(poi(q)));B.append(p)}
   if(r.nearby.length){B.append(el('h4',null,'Nearby trails'));const n=el('div','grid tight');const sn=new Set([name]);r.nearby.filter(q=>!q.name||!sn.has(q.name)&&sn.add(q.name)).forEach(q=>n.append(tcard(q)));if(n.children.length)B.append(n);else B.lastChild.remove()}
   B.append(el('div','note','Route data from OpenStreetMap contributors. Not checked on the ground: confirm access, permits and conditions before you go.'));f.append(B);show(f);sectionNav(B);
@@ -277,10 +279,31 @@ async function openPlace(id){let r;try{r=await api('place',{pid:id})}catch(e){lo
   const B=el('div','dbody'),st=el('div','stats');st.append(stat(p.ele!=null?fmt(p.ele)+' m':'–','Elevation'),stat(k[1],'Type'),stat(r.nearby.length+'','Trails nearby'),stat(p.y.toFixed(4)+', '+p.x.toFixed(4),'Lat, long'));st.lastChild.firstChild.style.fontSize='.95em';B.append(st);
   const A=el('div','acts'),g=el('a','btn pri','Directions');g.href=`https://www.google.com/maps/dir/?api=1&destination=${p.y},${p.x}`;g.target='_blank';g.rel='noopener';
   const e=el('a','btn','Open in Google Earth');e.href=`https://earth.google.com/web/@${p.y},${p.x},${p.ele||0}a,3000d,35y,0h,60t,0r`;e.target='_blank';e.rel='noopener';A.append(g,e);B.append(A);
-  if(r.description&&!/^OpenStreetMap /.test(r.description))B.append(el('p','desc',r.description));gallery(B,r.photos);
+  if(r.description&&!/^OpenStreetMap /.test(r.description))B.append(el('p','desc',r.description));parkNote(B,r.park_name);gallery(B,r.photos);wikiStory(B,r);climate(B,r);
   if(r.nearby.length){B.append(el('h4',null,'Trails nearby'));const n=el('div','grid tight');r.nearby.forEach(q=>n.append(tcard(q)));B.append(n)}
   if(r.places.length){B.append(el('h4',null,'Other places nearby'));const n=el('div','pois');r.places.forEach(q=>n.append(poi(q)));B.append(n)}
-  f.append(B);show(f);clearSel();selMk.push(new maplibregl.Marker({color:col}).setLngLat([p.x,p.y]).addTo(map));map.flyTo({center:[p.x,p.y],zoom:Math.max(map.getZoom(),12.5),duration:900})}
+  f.append(B);show(f);sectionNav(B);clearSel();selMk.push(new maplibregl.Marker({color:col}).setLngLat([p.x,p.y]).addTo(map));map.flyTo({center:[p.x,p.y],zoom:Math.max(map.getZoom(),12.5),duration:900})}
+/* ---------- season, park and background, from the enriched data ---------- */
+const MONL=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function bestSet(s){const set=new Set();for(const part of (s||'').split(',')){const[a,b]=part.trim().split('–').map(x=>MONL.indexOf(x.trim().slice(0,3)));if(a==null||a<0)continue;if(b==null||b<0){set.add(a);continue}for(let i=a,n=0;n<12;i=(i+1)%12,n++){set.add(i);if(i===b)break}}return set}
+function climate(B,r){const cm=r.climate_monthly;if(!Array.isArray(cm)||cm.length!==12)return;B.append(el('h4',null,'When to go'));
+  const extra=(r.best_time_note||'').split('. ').map(s=>s.replace(/\.$/,'')).filter(s=>s&&!/^Best months|^Based on NASA/.test(s)),lead=el('p','desc');
+  if(r.best_months){lead.append('Best months: ',el('b',null,r.best_months),'. ')}if(extra.length)lead.append(extra.join('. ')+'.');if(lead.childNodes.length)B.append(lead);
+  const best=bestSet(r.best_months),W=640,H=214,cw=W/12,lo=Math.min(...cm.map(m=>m[0])),hi=Math.max(...cm.map(m=>m[1])),mr=Math.max(1,...cm.map(m=>m[2])),ty=v=>30+(1-(v-lo)/Math.max(1,hi-lo))*62,box=el('div','chart clim'),svg=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Monthly temperature range and rainfall'});
+  cm.forEach(([a,b,rn],i)=>{const x=i*cw,cx=x+cw/2,g=sv('g',{}),t=sv('title',{});t.textContent=`${MONL[i]}: ${a} to ${b}°C, about ${fmt(rn)} mm of rain`;g.append(t);
+    if(best.has(i))g.append(sv('rect',{x:x+2,y:4,width:cw-4,height:H-8,rx:8,fill:'rgba(91,127,75,.16)'}));else g.append(sv('rect',{x,y:0,width:cw,height:H,fill:'transparent'}));
+    const rh=rn/mr*58;g.append(sv('rect',{x:cx-11,y:178-rh,width:22,height:Math.max(1,rh),rx:3,fill:'#2c7fb8',opacity:.75}));
+    const rl=sv('text',{x:cx,y:172-rh,'text-anchor':'middle',class:'cl-s'});rl.textContent=rn>=1?fmt(rn):'';g.append(rl);
+    g.append(sv('rect',{x:cx-5,y:ty(b),width:10,height:Math.max(6,ty(a)-ty(b)),rx:5,fill:'#B4502A'}));
+    const th=sv('text',{x:cx,y:ty(b)-5,'text-anchor':'middle',class:'cl-t'});th.textContent=b+'°';const tl=sv('text',{x:cx,y:ty(a)+13,'text-anchor':'middle',class:'cl-s'});tl.textContent=a+'°';g.append(th,tl);
+    const ml=sv('text',{x:cx,y:H-10,'text-anchor':'middle',class:'cl-m'+(best.has(i)?' on':'')});ml.textContent=MONL[i];g.append(ml);svg.append(g)});
+  const lg=el('div','cl-leg');lg.append(el('span','t','Daily low to high, °C'),el('span','r','Rain, mm a month'));if(best.size)lg.append(el('span','b','Best months'));box.append(svg,lg);
+  B.append(box,el('div','note','Typical conditions from NASA POWER 30-year climate normals, adjusted for altitude. A guide to the season, not a forecast.'))}
+function parkNote(B,name){if(!name)return;const d=el('div','callout');d.append(el('b',null,'Inside '+name+'. '),'Protected areas often need a permit or entry ticket, and some trails close by season. Check with the forest department before you go.');B.append(d)}
+function wikiStory(B,r){if(!r.story||!r.wiki_url)return;let s=r.story,near=false;const m=s.match(/^Landmark along\/near this route — [^:]+:\s*/);if(m){s=s.slice(m[0].length);near=true}
+  B.append(el('h4',null,near?'Near this route':'Background'));const w=el('div','story'),p=el('p',null,s),c=el('p','cite'),a=el('a',null,'Wikipedia: '+(r.wiki_title||'article'));a.href=r.wiki_url;a.target='_blank';a.rel='noopener';
+  if(near)w.append(el('b','st',r.wiki_title));w.append(p);if(s.length>420){p.classList.add('clamp');const b=el('button','lnk','Read more');b.onclick=()=>{const o=p.classList.toggle('clamp');b.textContent=o?'Read more':'Show less'};w.append(b)}
+  c.append('Text from ',a,', used under CC BY-SA 4.0.');w.append(c);B.append(w)}
 function route(force){const m=location.hash.match(/^#([tp])\/(\d+)/),d=location.hash.slice(1);if(!map.getSource('sel'))return;
   if(m){m[1]==='t'?openTrail(+m[2]):openPlace(+m[2]);return}
   if(DOCS[d]){clearSel();openDoc(d);return}
