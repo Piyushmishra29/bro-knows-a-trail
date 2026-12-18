@@ -56,6 +56,7 @@ create table features as
  select row_number() over ()::int id, f.country, f.kind, nullif(f.name,'') name, nullif(substring(f.ele from '^[0-9]+'),'')::int ele_m, nullif(f.note,'') note, f.geom
  from osm_feat f where exists (select 1 from trails t where st_dwithin(t.geom, f.geom, 0.0015));
 alter table features add primary key (id); create index features_g on features using gist (geom); create index features_k on features (kind);
+do $g$ begin if exists (select 1 from pg_roles where rolname='web_anon') then grant select on features to web_anon; end if; end $g$;
 drop table osm_feat; analyze features;
 select kind, count(*) from features group by 1 order by 2 desc;
 SQL
