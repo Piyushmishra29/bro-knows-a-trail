@@ -6,10 +6,10 @@
   "t": "Kudremukh Peak"
  },
  "blr": {
-  "by": "Aranyaparva",
+  "by": "Pravega",
   "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Cloud_over_Skandagiri_hills.jpg",
-  "t": "Cloud over Skandagiri hills"
+  "url": "https://commons.wikimedia.org/wiki/File:Savandurga_Hill_02.jpg",
+  "t": "Savandurga Hill 02"
  },
  "mys": {
   "by": "Prashanth shivanna",
@@ -18,22 +18,22 @@
   "t": "KuntiBetta01"
  },
  "sahy": {
-  "by": "Pushpak14795",
+  "by": "Rohan sangodkar",
   "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:A_view_of_torna_fort_from_Zunjar_machi.jpg",
-  "t": "A view of torna fort from Zunjar machi"
+  "url": "https://commons.wikimedia.org/wiki/File:Suvela_machi,Rajgad_fort,_Maharashtra,India_July2015.jpg",
+  "t": "Suvela machi,Rajgad fort, Maharashtra,India July2015"
  },
  "him": {
-  "by": "Kunalsvnit",
+  "by": "Kanthi Kiran",
   "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Hampta_pass.jpg",
-  "t": "Hampta pass"
+  "url": "https://commons.wikimedia.org/wiki/File:Kedarkantha_Peak.jpg",
+  "t": "Kedarkantha Peak"
  },
  "short": {
-  "by": "Vinayaraj",
+  "by": "Original: Rohit Sharma Derivative work: UnpetitproleX",
   "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Unidentified_plants_on_way_from_Gangria_to_Valley_of_Flowers_National_Park_-_during_LGFC_-_VOF_2019_(117).jpg",
-  "t": "Unidentified plants on way from Gangria to Valley of Flowers National "
+  "url": "https://commons.wikimedia.org/wiki/File:Valley_of_flowers_national_park,_Uttarakhand,_India_03_(edit).jpg",
+  "t": "Valley of flowers national park, Uttarakhand, India 03 (edit)"
  },
  "falls": {
   "by": "Vis M",
@@ -42,10 +42,10 @@
   "t": "Athirappilly Falls 2025 June"
  },
  "lk": {
-  "by": "JeninRathnayake",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Horton_Plains_-_World%27s_end.jpg",
-  "t": "Horton Plains - World's end"
+  "by": "Bourgeois",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sri_Pada.JPG",
+  "t": "Sri Pada"
  },
  "r-bt": {
   "by": "Nina R, edited by Unpetitprol",
@@ -250,5 +250,11 @@
   "lic": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Unakoti_3.jpg",
   "title": "Unakoti 3"
+ },
+ "r-hp": {
+  "by": "Kunalsvnit",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hampta_pass.jpg",
+  "t": "Hampta pass"
  }
 }
