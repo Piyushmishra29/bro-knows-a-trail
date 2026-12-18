@@ -3,15 +3,21 @@
    It replaces the span with a dropdown button. Styles are injected so the page CSS needs no change. */
 (function(){
   const brand=document.querySelector('#top .brand');if(!brand||document.getElementById('pswitch'))return;
-  const surf=/\/surf\/?/.test(location.pathname);
-  const trips=/\/trips\/?/.test(location.pathname);
+  // In production each product has its own domain; locally they are sub-folders of one site.
+  const H=location.hostname,prod=/(^|\.)broknowsaspot\.online$/.test(H);
+  const D={trips:'https://broknowsaspot.online/',trails:'https://trails.broknowsaspot.online/',surf:'https://surf.broknowsaspot.online/'};
+  const surf=prod?H.indexOf('surf.')===0:/\/surf\/?/.test(location.pathname);
+  const trips=prod?(H==='broknowsaspot.online'||H==='www.broknowsaspot.online'):/\/trips\/?/.test(location.pathname);
   const base=(surf||trips)?'../':'';
+  if(prod)document.addEventListener('click',function(e){const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+    if(h.indexOf('../surf/')===0)a.href=D.surf+h.slice(8);else if(h.indexOf('../trips/')===0)a.href=D.trips+h.slice(9);else if(h.indexOf('../')===0)a.href=D.trails+h.slice(3);
+    else if(h==='surf/'||h==='trips/')a.href=D[h.slice(0,-1)]},true);
   const items=[
-    {k:'trips',href:base+'trips/',t:'Trips',d:'South Coast, Sri Lanka, Feb 2027',
+    {k:'trips',href:prod?D.trips:base+'trips/',t:'Trips',d:'South Coast, Sri Lanka, Feb 2027',
      ic:'<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
-    {k:'trails',href:base||'./',t:'Trail maps',d:'Footpaths, peaks and places',
+    {k:'trails',href:prod?D.trails:base||'./',t:'Trail maps',d:'Footpaths, peaks and places',
      ic:'<path d="M4 20c3-1 4-5 7-6s4 2 6 0 2-6 3-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 3.5"/><path d="m3 12 4-6 3 4 2-2 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
-    {k:'surf',href:base+'surf/',t:'Tide charts',d:'Surf spots, tides and swell',
+    {k:'surf',href:prod?D.surf:base+'surf/',t:'Tide charts',d:'Surf spots, tides and swell',
      ic:'<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 11c0-4 3-7 7-7 3 0 5 2 5 4-2-1-5 0-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}
   ];
   const cur=trips?items[0]:surf?items[2]:items[1];

@@ -7,7 +7,7 @@ set -euo pipefail
 HOST="${1:?usage: deploy.sh <ssh-host> [--db]}"; WITH_DB="${2:-}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; DB="$HERE/.."; DEST=/srv/trails-stack
 ssh "$HOST" "mkdir -p $DEST"
-rsync -az --delete --exclude surf --exclude trips "$DB/web/" "$HOST:$DEST/web/"
+rsync -az --delete --exclude trips/concepts "$DB/web/" "$HOST:$DEST/web/"
 rsync -az "$HERE/docker-compose.prod.yml" "$HOST:$DEST/docker-compose.yml"
 rsync -az "$HERE/nginx.prod.conf" "$HOST:$DEST/nginx.prod.conf"
 # the server keeps its own database password; create one on first run
