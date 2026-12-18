@@ -586,3 +586,26 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 @media (max-width:640px){.hero{height:16rem}.hero h1{font-size:1.45rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hero .t p,.hero .t small,.hero .t span.where{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hero .cred{right:4.4rem;left:5.6rem;max-width:none;top:1.35rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.68rem}.hero .back{min-height:2.75rem}}
 @media (max-width:640px){.hero .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}}
+
+/* ---------- hero match cut: flat route over contours, replaced in place by the real terrain ---------- */
+#hcut{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;background:url(brand/contours-hero.svg) center/60rem auto;opacity:1;transition:opacity .8s ease}
+#hcut path,#hcut circle{opacity:0;transition:opacity .25s}
+#hcut.on path,#hcut.on circle{opacity:1}
+#hcut path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hc-g{stroke:rgba(242,233,206,.3);stroke-width:2.5;stroke-dasharray:1 7}
+.hc-r{stroke:#7CF0AC;stroke-width:4.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease;filter:drop-shadow(0 0 .5rem rgba(95,208,143,.55))}
+.hc-s{fill:var(--cream)}.hc-e{fill:none;stroke:rgba(242,233,206,.6);stroke-width:2.5}
+#lhero.ready #hcut{opacity:0}
+#lhero #hmap{transition:opacity .8s ease}
+.hload svg{display:none}
+@media (max-width:640px){#hcut{inset:0 0 auto 0;height:62dvh}}
+@media (prefers-reduced-motion:reduce){#hcut,#lhero #hmap,.hc-r{transition:none}}
+.hload{top:auto;bottom:8.6rem;transform:none;width:auto;max-width:min(30rem,44vw);display:flex;align-items:flex-end;gap:1.4rem}
+#lhero.ready .hload{transform:none}
+.hload em{position:static;font-size:2.6rem}
+.hload p{margin:0}
+#hsearch{min-height:3.75rem}
+#hstats{min-height:5.9rem}
+@media (max-width:640px){#hstats{min-height:3.8rem}}
+.hload.full{opacity:0;transition:opacity .25s ease}
+@media (max-width:900px){#lhero .hload{display:none}}

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Ship the trail explorer to a VPS:  deploy.sh <ssh-host> [--db]
-#   without --db: sync the website and config, restart the web container
+#   without --db: sync the website and config, reload the web server (no downtime)
 #   with --db:    also dump the local database (import working tables left out),
 #                 copy it over and restore it into the server's database
 set -euo pipefail
@@ -11,7 +11,7 @@ rsync -az --delete --exclude trips/concepts "$DB/web/" "$HOST:$DEST/web/"
 rsync -az "$HERE/docker-compose.prod.yml" "$HOST:$DEST/docker-compose.yml"
 # test the new web server config in a throwaway container first; a rejected config never reaches the live site
 rsync -az "$HERE/nginx.prod.conf" "$HOST:$DEST/nginx.prod.conf.new"
-ssh "$HOST" "cd $DEST && if [ -f secrets/pulse.conf ] && docker network inspect trails_inner >/dev/null 2>&1; then docker run --rm --network trails_inner -v $DEST/nginx.prod.conf.new:/etc/nginx/conf.d/default.conf:ro -v $DEST/secrets/pulse.conf:/etc/nginx/secrets/pulse.conf:ro nginx:alpine nginx -t >/dev/null 2>nginx-test.log || { cat nginx-test.log; rm -f nginx.prod.conf.new; echo 'CONFIG REJECTED: live site left untouched'; exit 1; }; fi; mv nginx.prod.conf.new nginx.prod.conf" || exit 1
+ssh "$HOST" "cd $DEST && if [ -f secrets/pulse.conf ] && docker network inspect trails_inner >/dev/null 2>&1; then docker run --rm --network trails_inner -v $DEST/nginx.prod.conf.new:/etc/nginx/conf.d/default.conf:ro -v $DEST/secrets/pulse.conf:/etc/nginx/secrets/pulse.conf:ro nginx:alpine nginx -t >/dev/null 2>nginx-test.log || { cat nginx-test.log; rm -f nginx.prod.conf.new; echo 'CONFIG REJECTED: live site left untouched'; exit 1; }; fi; cat nginx.prod.conf.new > nginx.prod.conf; rm -f nginx.prod.conf.new" || exit 1
 # the server keeps its own database password; create one on first run
 ssh "$HOST" "cd $DEST && [ -f .env ] || (umask 077; echo POSTGRES_PASSWORD=\$(openssl rand -hex 24) > .env)"
 ssh "$HOST" "cd $DEST && docker compose up -d db"
@@ -31,4 +31,4 @@ if [ "$WITH_DB" = "--db" ]; then
     docker compose exec -T db psql -U trails -d trails -Atc 'analyze; select count(*) from trails' && rm -f trails.dump"
   rm -f "$DUMP"
 fi
-ssh "$HOST" "cd $DEST && docker compose up -d && docker compose restart web && sleep 4 && docker compose ps --format '{{.Name}} {{.Status}}' && docker exec site-trails wget -qO- 'http://127.0.0.1/api/rpc/areas' | head -c 120"
+ssh "$HOST" "cd $DEST && docker compose up -d && docker compose exec -T web nginx -s reload && sleep 2 && docker compose ps --format '{{.Name}} {{.Status}}' && docker exec site-trails wget -qO- 'http://127.0.0.1/api/rpc/areas' | head -c 120"
