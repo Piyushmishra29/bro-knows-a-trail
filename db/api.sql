@@ -12,6 +12,7 @@ do $$ begin if not exists (select from pg_roles where rolname='web_anon') then c
 create schema if not exists api; grant usage on schema api, public to web_anon; grant select on places, trails, collection_stats to web_anon;
 
 create table if not exists photos (id serial primary key, kind text, ref_id int, rank int, thumb text, page text, title text, author text, license text, source text);
+alter table photos add column if not exists source text;
 create index if not exists photos_ref on photos (kind, ref_id, rank); grant select on photos to web_anon;
 create or replace function api.pics(k text, rid int) returns json language sql stable as $$
  select coalesce(json_agg(json_build_object('thumb',thumb,'page',page,'title',title,'author',author,'license',license,'source',source) order by rank),'[]'::json) from photos where kind=k and ref_id=rid $$;
