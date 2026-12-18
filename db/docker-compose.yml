@@ -1,0 +1,31 @@
+name: trails
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: trails
+      POSTGRES_USER: trails
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["127.0.0.1:5435:5432"]
+    volumes: ["trails_pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trails -d trails"]
+      interval: 3s
+      retries: 30
+    restart: unless-stopped
+  tiles:
+    image: pramsey/pg_tileserv:latest
+    environment:
+      DATABASE_URL: postgres://trails:${POSTGRES_PASSWORD}@db/trails
+      TS_MAXFEATURESPERTILE: "60000"
+    ports: ["127.0.0.1:7801:7800"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+  web:
+    image: nginx:alpine
+    ports: ["127.0.0.1:8796:80"]
+    volumes: ["./web:/usr/share/nginx/html:ro"]
+    restart: unless-stopped
+volumes:
+  trails_pg:

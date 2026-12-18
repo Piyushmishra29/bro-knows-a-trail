@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bro Knows A Trail — trail database</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+:root{--bg:#10140f;--panel:#171c15;--line:#2b3327;--ink:#eef2e6;--dim:#9aa58f;--acc:#f2c230;--water:#4fb3ff;--fort:#ff6b57;--fs:clamp(14px,0.55vw + 8px,22px)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:var(--fs)/1.4 system-ui,"Segoe UI",sans-serif}
+#app{display:grid;grid-template-columns:clamp(300px,24vw,560px) 1fr;height:100%}
+aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+header{padding:1em 1.1em .7em;border-bottom:1px solid var(--line)}
+h1{font-size:1.25em;margin:0 0 .1em;letter-spacing:.01em}h1 b{color:var(--acc)}
+.sub{color:var(--dim);font-size:.85em}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin-top:.8em}
+.tot div{background:#1e251b;border:1px solid var(--line);border-radius:.5em;padding:.5em .6em}
+.tot strong{display:block;font-size:1.35em;font-variant-numeric:tabular-nums}.tot span{color:var(--dim);font-size:.75em}
+.sec{padding:.7em 1.1em;border-bottom:1px solid var(--line)}
+input[type=search]{width:100%;padding:.55em .7em;border-radius:.45em;border:1px solid var(--line);background:#0d100c;color:var(--ink);font:inherit}
+#res{max-height:14em;overflow:auto;margin-top:.3em}#res div{padding:.3em .4em;border-radius:.3em;cursor:pointer}#res div:hover{background:#263022}#res small{color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:.4em}
+.chip{border:1px solid var(--line);background:#1e251b;color:var(--ink);border-radius:2em;padding:.25em .75em;font:inherit;font-size:.85em;cursor:pointer;display:flex;align-items:center;gap:.4em}
+.chip.off{opacity:.4}.dot{width:.7em;height:.7em;border-radius:50%;display:inline-block}
+.lbl{color:var(--dim);font-size:.72em;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.45em}
+#list{overflow:auto;flex:1;min-height:0;padding:.3em .5em 1em}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:.8em;padding:.38em .6em;border-radius:.4em;cursor:pointer;align-items:baseline}
+.row:hover{background:#222a1f}.row.on{background:#2d3a1f;outline:1px solid var(--acc)}
+.row span{color:var(--dim);font-size:.82em;font-variant-numeric:tabular-nums;text-align:right;min-width:4.5em}
+.grp{color:var(--acc);font-size:.75em;text-transform:uppercase;letter-spacing:.08em;padding:.9em .6em .2em}
+#map{height:100%}
+.maplibregl-popup-content{background:#171c15;color:var(--ink);border:1px solid var(--line);border-radius:.5em;font:var(--fs)/1.35 system-ui;max-width:26em;padding:.8em 1em}
+.maplibregl-popup-tip{border-top-color:#171c15!important;border-bottom-color:#171c15!important}
+.maplibregl-popup-close-button{color:var(--ink);font-size:1.3em}
+.pop h3{margin:0 0 .2em;font-size:1.05em}.pop .m{color:var(--acc);font-size:.82em;margin-bottom:.4em}.pop p{margin:0;color:#cfd6c4;font-size:.88em}.pop a{color:var(--water)}
+@media(max-width:800px){#app{grid-template-columns:1fr;grid-template-rows:45vh 1fr}aside{order:2}}
+</style></head><body>
+<div id="app"><aside>
+<header><h1>Bro Knows A <b>Trail</b></h1><div class="sub">Live from PostGIS · OpenStreetMap + Wikidata + own scouting</div>
+<div class="tot"><div><strong id="tp">–</strong><span>places</span></div><div><strong id="tt">–</strong><span>trails</span></div><div><strong id="tk">–</strong><span>km of trail</span></div></div></header>
+<div class="sec"><input id="q" type="search" placeholder="Search a peak, fort, falls or trail…" autocomplete="off"><div id="res"></div></div>
+<div class="sec"><div class="lbl">Show</div><div class="chips" id="kinds"></div>
+<div class="lbl" style="margin-top:.8em">Basemap</div><div class="chips" id="bases"></div></div>
+<div id="list"></div></aside><div id="map"></div></div>
+<script>
+const T=location.protocol+'//'+location.hostname+':7801';
+const fmt=n=>Number(n).toLocaleString('en-IN');
+const bases={Satellite:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','Imagery © Esri'],
+ Terrain:['https://tile.opentopomap.org/{z}/{x}/{y}.png','© OpenTopoMap, © OpenStreetMap contributors'],
+ Streets:['https://tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap contributors']};
+const style={version:8,glyphs:'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',sources:{},layers:[]};
+for(const [k,[u,a]] of Object.entries(bases)){style.sources['b_'+k]={type:'raster',tiles:[u],tileSize:256,attribution:a,maxzoom:k=='Satellite'?18:17};
+ style.layers.push({id:'b_'+k,type:'raster',source:'b_'+k,layout:{visibility:k=='Satellite'?'visible':'none'},paint:k=='Satellite'?{'raster-brightness-max':0.8}:{}})}
+const map=new maplibregl.Map({container:'map',style,center:[79.5,21.5],zoom:4.3,maxZoom:18,hash:true});
+map.addControl(new maplibregl.NavigationControl(),'top-right');map.addControl(new maplibregl.ScaleControl());
+map.addControl(new maplibregl.GeolocateControl({trackUserLocation:false}),'top-right');
+const KC={'peak / hike':'#f2c230','water':'#4fb3ff','fort':'#ff6b57','scouted spot':'#ffffff','place':'#c9d1bd'};
+const CC={'Trek':'#ff7a1a','Hike':'#f2c230','Small hike':'#b7f05a'};
+let coll=null;const off=new Set();
+function filt(){const p=['all'],t=['all'];if(coll){p.push(['==',['get','collection'],coll]);t.push(['==',['get','collection'],coll])}
+ for(const k of off){ if(k in KC)p.push(['!=',['get','kind'],k]); if(k in CC)t.push(['!=',['get','class'],k]) }
+ ['pl','pl-lab'].forEach(l=>map.setFilter(l,p));['tr-case','tr','tr-lab'].forEach(l=>map.setFilter(l,t))}
+map.on('load',()=>{
+ map.addSource('trails',{type:'vector',tiles:[T+'/public.trails/{z}/{x}/{y}.pbf?properties=id,name,description,kind,class,length_km,collection,region'],minzoom:3,maxzoom:14});
+ map.addSource('places',{type:'vector',tiles:[T+'/public.places/{z}/{x}/{y}.pbf?properties=id,name,description,kind,collection,region'],minzoom:3,maxzoom:14});
+ map.addLayer({id:'tr-case',type:'line',source:'trails','source-layer':'public.trails',paint:{'line-color':'#000','line-opacity':.55,'line-width':['interpolate',['linear'],['zoom'],4,1.6,10,4,15,7]},layout:{'line-cap':'round','line-join':'round'}});
+ map.addLayer({id:'tr',type:'line',source:'trails','source-layer':'public.trails',paint:{'line-color':['match',['get','class'],'Trek',CC.Trek,'Hike',CC.Hike,CC['Small hike']],'line-width':['interpolate',['linear'],['zoom'],4,.8,10,2.2,15,4]},layout:{'line-cap':'round','line-join':'round'}});
+ map.addLayer({id:'pl',type:'circle',source:'places','source-layer':'public.places',paint:{'circle-color':['match',['get','kind'],'water',KC.water,'fort',KC.fort,'scouted spot',KC['scouted spot'],'place',KC.place,KC['peak / hike']],
+  'circle-radius':['interpolate',['linear'],['zoom'],4,1.6,8,3.2,12,6,16,9],'circle-stroke-color':'#000','circle-stroke-width':['interpolate',['linear'],['zoom'],4,.3,10,1.2],'circle-opacity':.92}});
+ map.addLayer({id:'tr-lab',type:'symbol',source:'trails','source-layer':'public.trails',minzoom:11,layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Open Sans Semibold'],'text-size':['interpolate',['linear'],['zoom'],11,11,16,16]},paint:{'text-color':'#fff','text-halo-color':'#000','text-halo-width':1.6}});
+ map.addLayer({id:'pl-lab',type:'symbol',source:'places','source-layer':'public.places',minzoom:9.5,layout:{'text-field':['get','name'],'text-font':['Open Sans Semibold'],'text-size':['interpolate',['linear'],['zoom'],9.5,11,15,17],'text-offset':[0,.9],'text-anchor':'top','text-max-width':9},paint:{'text-color':'#fff','text-halo-color':'#000','text-halo-width':1.6}});
+ for(const l of ['pl','tr']){map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')}
+ map.on('click',e=>{const f=map.queryRenderedFeatures([[e.point.x-6,e.point.y-6],[e.point.x+6,e.point.y+6]],{layers:['pl','tr']})[0];if(!f)return;const p=f.properties,ll=e.lngLat;
+  const d=document.createElement('div');d.className='pop';const h=document.createElement('h3');h.textContent=p.name||'(unnamed)';
+  const m=document.createElement('div');m.className='m';m.textContent=[p.class?p.class+' · '+Number(p.length_km).toFixed(1)+' km':p.kind,p.collection,p.region].filter(Boolean).join(' · ');
+  const x=document.createElement('p');x.textContent=p.description||'';const a=document.createElement('p');a.style.marginTop='.5em';
+  const g=document.createElement('a');g.href='https://www.google.com/maps/search/?api=1&query='+ll.lat.toFixed(5)+','+ll.lng.toFixed(5);g.target='_blank';g.rel='noopener';g.textContent='Open in Google Maps';a.append(g);
+  d.append(h,m,x,a);new maplibregl.Popup({maxWidth:'none'}).setLngLat(ll).setDOMContent(d).addTo(map)});
+ filt();
+});
+// chips
+const kd=document.getElementById('kinds');
+for(const [k,c] of [...Object.entries(CC),...Object.entries(KC).filter(([k])=>k!='place')]){const b=document.createElement('button');b.className='chip';
+ const s=document.createElement('span');s.className='dot';s.style.background=c;b.append(s,document.createTextNode(k in CC?k+'s':k=='peak / hike'?'Peaks & hills':k=='water'?'Waterfalls & water':k=='fort'?'Forts':'Scouted spots'));
+ b.onclick=()=>{off.has(k)?off.delete(k):off.add(k);b.classList.toggle('off');filt()};kd.append(b)}
+const bd=document.getElementById('bases');
+for(const k of Object.keys(bases)){const b=document.createElement('button');b.className='chip'+(k=='Satellite'?'':' off');b.textContent=k;
+ b.onclick=()=>{for(const j of Object.keys(bases))map.setLayoutProperty('b_'+j,'visibility',j==k?'visible':'none');[...bd.children].forEach(c=>c.classList.toggle('off',c!==b))};bd.append(b)}
+// collections
+fetch('stats.json').then(r=>r.json()).then(S=>{const L=document.getElementById('list');
+ const sum=k=>S.reduce((a,s)=>a+Number(s[k]),0);tp.textContent=fmt(sum('places'));tt.textContent=fmt(sum('trails'));tk.textContent=fmt(sum('trail_km'));
+ const rows=[];const add=(s,name)=>{const r=document.createElement('div');r.className='row';const n=document.createElement('div');n.textContent=name;
+  const a=document.createElement('span');a.textContent=s?fmt(s.places)+' places':'';const b=document.createElement('span');b.textContent=s?fmt(s.trail_km)+' km':'';r.append(n,a,b);
+  r.onclick=()=>{coll=s?s.collection:null;rows.forEach(x=>x.classList.toggle('on',x===r));filt();
+   if(s)map.fitBounds([[s.x1,s.y1],[s.x2,s.y2]],{padding:60,maxZoom:11,duration:900});else map.flyTo({center:[79.5,21.5],zoom:4.3})};rows.push(r);L.append(r);return r};
+ add(null,'Everything').classList.add('on');
+ for(const c of ['India','Nepal','Bhutan','Sri Lanka']){const g=document.createElement('div');g.className='grp';g.textContent=c;L.append(g);
+  S.filter(s=>s.country==c).sort((a,b)=>(b.places+b.trails)-(a.places+a.trails)).forEach(s=>add(s,s.collection))}});
+// search
+let IDX=[];Promise.all(['search.json','search_trails.json'].map(u=>fetch(u).then(r=>r.json()))).then(a=>IDX=a.flat());
+const q=document.getElementById('q'),res=document.getElementById('res');let mk;
+q.oninput=()=>{const v=q.value.trim().toLowerCase();res.textContent='';if(v.length<3)return;let n=0;
+ for(const r of IDX){if(r[0].toLowerCase().includes(v)){const d=document.createElement('div');d.textContent=r[0]+' ';const s=document.createElement('small');s.textContent=r[3];d.append(s);
+  d.onclick=()=>{map.flyTo({center:[r[1],r[2]],zoom:13.5});if(mk)mk.remove();mk=new maplibregl.Marker({color:'#f2c230'}).setLngLat([r[1],r[2]]).addTo(map)};res.append(d);if(++n>=40)break}}};
+</script></body></html>

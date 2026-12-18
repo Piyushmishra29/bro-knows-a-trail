@@ -4,7 +4,7 @@
 <Style id="t"><LineStyle><color>ff00d7ff</color><width>4</width></LineStyle></Style>
 <Style id="w"><IconStyle><color>ffffaa00</color><Icon><href>http://maps.google.com/mapfiles/kml/shapes/water.png</href></Icon></IconStyle></Style>
 <Style id="f"><IconStyle><color>ff3c64dc</color><Icon><href>http://maps.google.com/mapfiles/kml/shapes/flag.png</href></Icon></IconStyle></Style>
-<Placemark><name>Dehradun</name><Point><coordinates>{C[1]},{C[0]},0</coordinates></Point></Placemark>
+<Placemark><name>Dehradun</name><Point><coordinates>78.0322,30.3165,0</coordinates></Point></Placemark>
 <Folder><name>1. Within 30 km of Dehradun (Mussoorie, Sahastradhara, Rajaji, Maldevta) (31 places, 16 paths)</name><open>1</open><Folder><name>Places</name>
 <Placemark><name>Shri Bhawani Shankar Gufa</name><description>5 km N of Dehradun (straight line). Cave. From OpenStreetMap.</description><styleUrl>#n</styleUrl><Point><coordinates>78.0168543,30.3574288,0</coordinates></Point></Placemark>
 <Placemark><name>Mamgain</name><description>6 km SW of Dehradun (straight line). Viewpoint. From OpenStreetMap.</description><styleUrl>#n</styleUrl><Point><coordinates>77.9962847,30.275178,0</coordinates></Point></Placemark>

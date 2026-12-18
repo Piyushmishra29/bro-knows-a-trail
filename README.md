@@ -58,3 +58,19 @@ npm run server
 - **Map Data (`maps/*.kml`)**: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
 - Hill, mountain and waterfall names and positions also come from [Wikidata](https://www.wikidata.org) (CC0).
 - The scouted spots under "Places to Explore" are by Bro Knows A Spot.
+
+## PostGIS database and map viewer
+
+`db/` holds a small Docker setup that loads every map above into PostgreSQL + PostGIS and serves a browser map from it.
+
+```bash
+cd db
+echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)" > .env
+docker compose up -d
+python3 load.py | docker compose exec -T db psql -q -U trails -d trails
+./export.sh
+# open http://localhost:8796
+```
+
+- Tables: `places` (points) and `trails` (multi-line strings), both EPSG:4326, with `collection`, `region`, `kind`; trails also have `class` and `length_km`. View `collection_stats` gives per-state totals.
+- Everything binds to 127.0.0.1 only: Postgres on 5435, vector tiles (pg_tileserv) on 7801, the map page on 8796.
