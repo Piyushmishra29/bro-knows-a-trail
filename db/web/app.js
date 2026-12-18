@@ -144,13 +144,13 @@ async function load(reset){if(reset)S.off=0;const L=$('#list'),H=$('#lhead'),b=m
 
 /* ---------- home ---------- */
 const PICKS=[
- {t:'Around Bengaluru',d:'Day hikes within two hours',b:[76.6,12.1,78.4,13.7],img:[77.42,12.71,12]},
- {t:'Weekend from Mysuru',d:'Chamundi to the BR Hills',b:[75.9,11.6,77.4,13.0],img:[76.67,12.27,12]},
- {t:'Sahyadri forts',d:'Ridge walks around Pune and Nashik',b:[73.2,17.6,74.4,20.3],img:[73.68,18.25,12],set:{named:true}},
- {t:'Big Himalayan climbs',d:'Over 1,000 m of ascent',b:[73,26.5,97,36],img:[78.86,30.55,11],set:{gain:'1000',sort:'climb'}},
- {t:'Short walks',d:'Named trails under 2 km',b:[68,6,97.5,36],img:[75.75,13.4,13],set:{len:'s',named:true}},
- {t:'Waterfalls',d:'Falls, pools and lakes',b:[74,11,78.5,15.5],img:[74.81,14.23,13],tab:'places',kinds:['water']},
- {t:'Sri Lanka hill country',d:'Ella, Knuckles and Horton Plains',b:[80.3,6.6,81.2,7.5],img:[81.05,6.87,12]},
+ {t:'Around Bengaluru',ph:'blr',d:'Day hikes within two hours',b:[76.6,12.1,78.4,13.7],img:[77.42,12.71,12]},
+ {t:'Weekend from Mysuru',ph:'mys',d:'Chamundi to the BR Hills',b:[75.9,11.6,77.4,13.0],img:[76.67,12.27,12]},
+ {t:'Sahyadri forts',ph:'sahy',d:'Ridge walks around Pune and Nashik',b:[73.2,17.6,74.4,20.3],img:[73.68,18.25,12],set:{named:true}},
+ {t:'Big Himalayan climbs',ph:'him',d:'Over 1,000 m of ascent',b:[73,26.5,97,36],img:[78.86,30.55,11],set:{gain:'1000',sort:'climb'}},
+ {t:'Short walks',ph:'short',d:'Named trails under 2 km',b:[68,6,97.5,36],img:[75.75,13.4,13],set:{len:'s',named:true}},
+ {t:'Waterfalls',ph:'falls',d:'Falls, pools and lakes',b:[74,11,78.5,15.5],img:[74.81,14.23,13],tab:'places',kinds:['water']},
+ {t:'Sri Lanka hill country',ph:'lk',d:'Ella, Knuckles and Horton Plains',b:[80.3,6.6,81.2,7.5],img:[81.05,6.87,12]},
  {t:'Scouted by us',d:'Spots the crew has walked',b:[76.3,11.6,78.4,13.3],img:[77.37,12.5,12],coll:'BKAS scouted spots',tab:'places'}];
 function resetFilters(){S.coll=S.len=S.gain=S.q='';S.diff.clear();S.kinds.clear();S.named=false;S.sort='best';$('#q').value=''}
 function listSoon(ms_){setView('list');$('#list').textContent='';$('#lhead').textContent='';if(location.hash)history.replaceState(null,'',location.pathname);clearSel();setTimeout(()=>load(true),ms_)}
@@ -158,10 +158,14 @@ function goHome(){resetFilters();S.home=true;setTab('trails');mapFilters();if(lo
 function openRegion(name){setView('list');resetFilters();setRegion(name);setTab('trails');mapFilters();listSoon(950)}
 function pick(p){setView('list');resetFilters();Object.assign(S,p.set||{});if(p.coll)S.coll=p.coll;if(p.kinds)p.kinds.forEach(k=>S.kinds.add(k));S.home=false;setTab(p.tab||'trails');mapFilters();
   map.fitBounds([[p.b[0],p.b[1]],[p.b[2],p.b[3]]],{padding:30,duration:900});listSoon(950)}
+const PHOTOS={"hero": {"by": "Ramesh Desai", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Kudremukh_Peak.jpg", "t": "Kudremukh Peak"}, "blr": {"by": "Aranyaparva", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Cloud_over_Skandagiri_hills.jpg", "t": "Cloud over Skandagiri hills"}, "mys": {"by": "Prashanth shivanna", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:KuntiBetta01.jpg", "t": "KuntiBetta01"}, "sahy": {"by": "Pushpak14795", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:A_view_of_torna_fort_from_Zunjar_machi.jpg", "t": "A view of torna fort from Zunjar machi"}, "him": {"by": "Kunalsvnit", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Hampta_pass.jpg", "t": "Hampta pass"}, "short": {"by": "Vinayaraj", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Unidentified_plants_on_way_from_Gangria_to_Valley_of_Flowers_National_Park_-_during_LGFC_-_VOF_2019_(117).jpg", "t": "Unidentified plants on way from Gangria to Valley of Flowers National "}, "falls": {"by": "Vis M", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Athirappilly_Falls_2025_June.jpg", "t": "Athirappilly Falls 2025 June"}, "lk": {"by": "JeninRathnayake", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Horton_Plains_-_World%27s_end.jpg", "t": "Horton Plains - World's end"}};
+function cred(k){const p=PHOTOS[k];return `Photo: ${p.by}, ${p.lic}`}
 const FEAT=[65028,9403,121,65894,136,65832,66420,65930];
 function drawHome(){const L=$('#land');if(L.dataset.done||!S.areas.length)return;L.dataset.done=1;const tot=k=>S.areas.reduce((n,r)=>n+Number(r[k]||0),0);
   const hs=$('#hstats');for(const [v,l] of [[fmt(tot('trails')),'trails'],[fmt(tot('trail_km')),'kilometres'],[fmt(tot('places')),'peaks, falls and forts'],[new Set(S.areas.map(a=>a.country)).size,'countries']]){const d=el('div');d.append(el('dt',null,v),el('dd',null,l));hs.append(d)}
-  const P=$('#picks');for(const p of PICKS){const b=el('button','pick'),d=el('div');const[x,y,z]=p.img;b.append(thumbAt(x,y,z));d.append(el('b',null,p.t),el('span',null,p.d));b.append(d);b.onclick=()=>pick(p);P.append(b)}
+  const P=$('#picks');for(const p of PICKS){const b=el('button','pick'),d=el('div');const[x,y,z]=p.img;if(p.ph){const i=el('img');i.src='photos/'+p.ph+'.jpg';i.alt='';i.loading='lazy';b.append(i,el('small','pc',cred(p.ph)))}else{b.classList.add('ours');const s=el('img','ps');s.src='brand/seal-terracotta.svg';s.alt='';b.append(s)}d.append(el('b',null,p.t),el('span',null,p.d));b.append(d);b.onclick=()=>pick(p);P.append(b)}
+  const byC={};S.areas.forEach(a=>{if(a.country)byC[a.country]=(byC[a.country]||0)+Number(a.trails||0)});const CN=Object.keys(byC).filter(k=>byC[k]).sort((x,y)=>byC[y]-byC[x]);CN.sort((x,y)=>(y==='India')-(x==='India'));if(CN.length)$('#lhero .lede').textContent=`Every footpath we could find across ${listNames(CN)}, with the distance, the climb and the water points worked out for you.`;
+  const hc=$('#hcred');hc.textContent=cred('hero');hc.href=PHOTOS.hero.url;
   api('explore',{ids:FEAT.join(','),lim:20,sort:'best'}).then(r=>{const F=$('#feat'),by=new Map(r.items.map(c=>[c.id,c]));for(const id of FEAT){const c=by.get(id);if(!c)continue;const k=tcard(c);F.append(k);$('.thumb',k)._fill()}if(!F.children.length)$('#l-feat').hidden=true}).catch(()=>$('#l-feat').hidden=true);
   const R=$('#regions'),srt=[...S.areas].sort((x,y)=>(y.trail_km||0)-(x.trail_km||0)),mxk=Math.max(...S.areas.map(a=>+a.trail_km||0));
   for(const a of srt){const b=el('button','reg'),n=el('div'),bar=el('div','bar'),i=el('i'),c=el('div','n');
@@ -184,16 +188,20 @@ function declutter(){rbQ=0;if(!RB.length||map.getZoom()>=6.2)return;const set=(b
   RB.forEach((b,i)=>{if(!hit(F[i])){kept.push(F[i]);set(b,false)}else if(!hit(C[i])){kept.push(C[i]);set(b,true)}else set(b,true,true)})}
 function markTabs(){const land=document.body.classList.contains('landing');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',!land&&x.dataset.tab===S.tab))}
 const HANDLERS=['scrollZoom','boxZoom','dragRotate','dragPan','keyboard','doubleClickZoom','touchZoomRotate'];
-function heroFit(anim){const w=$('#heromap').clientWidth,wide=w>900;map.fitBounds([[68,6],[97.5,36]],{padding:{left:wide?w*.46:10,right:10,top:wide?20:10,bottom:wide?20:10},duration:anim?700:0,pitch:0,bearing:0})}
+function extent(){const A=S.areas.filter(a=>a.trails);return A.length?[[Math.min(...A.map(a=>a.x1)),Math.min(...A.map(a=>a.y1))],[Math.max(...A.map(a=>a.x2)),Math.max(...A.map(a=>a.y2))]]:[[68,6],[97.5,36]]}
+function listNames(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||''}
+function heroFit(anim){map.fitBounds(extent(),{padding:24,duration:anim?700:0,pitch:0,bearing:0})}
 function setView(v){const land=v==='home'||v==='doc',was=document.body.classList.contains('landing'),first=!setView.done;setView.done=1;S.view=v;
   $('#land').hidden=v!=='home';$('#doc').hidden=v!=='doc';$('#listwrap').hidden=v!=='list';$('#detail').hidden=v!=='detail';
-  if(land!==was||first){document.body.classList.toggle('landing',land);const W=$('#mapwrap');(land?$('#heromap'):$('main')).append(W);HANDLERS.forEach(h=>map[h][land?'disable':'enable']());map.resize();if(land&&v==='home')heroFit(false);if(!land&&was&&!first)map.fitBounds([[68,6],[97.5,36]],{padding:20,duration:0})}
+  if(land!==was||first){document.body.classList.toggle('landing',land);const W=$('#mapwrap');(land?$('#heromap'):$('main')).append(W);HANDLERS.forEach(h=>map[h][land?'disable':'enable']());map.resize();if(land&&v==='home')heroFit(false);if(!land&&was&&!first)map.fitBounds(extent(),{padding:20,duration:0})}
   else if(v==='home'){map.resize();heroFit(false)}
+  const SE=$('.search');if(v==='home'){if(SE.parentElement.id!=='hsearch')$('#hsearch').append(SE)}else if(SE.parentElement.id==='hsearch')$('#top .brand').after(SE);
   markTabs()}
 addEventListener('resize',()=>{if(S.view==='home')heroFit(false)});
 const DOCS={about:'About this map',credits:'Data and credits',safety:'Safety and terms',privacy:'Privacy',cookies:'Cookies and storage'};
 function openDoc(k){setView('doc');const D=$('#doc');D.textContent='';const nav=el('nav','dnav');nav.setAttribute('aria-label','About pages');for(const [id,t] of Object.entries(DOCS)){const a=el('a',id===k?'on':null,t);a.href='#'+id;if(id===k)a.setAttribute('aria-current','page');nav.append(a)}
   const body=el('div','dtext');body.append($('#pg-'+k).content.cloneNode(true));D.append(nav,body);document.title=DOCS[k]+' | Bro Knows A Trail';$('#site').scrollTop=0;
+  if(k==='credits'){const pc=$('#pcredits',D),ul=el('ul');for(const p of Object.values(PHOTOS)){const li=el('li'),a=el('a',null,p.t);a.href=p.url;a.rel='noopener';li.append(a,` by ${p.by}, ${p.lic}`);ul.append(li)}pc.append(el('p',null,'The landing page uses these photos from Wikimedia Commons, unaltered apart from cropping:'),ul)}
   if(k==='cookies'){const st=$('#store-state',D),say=()=>st.textContent=SAVED.size?`Right now this browser holds ${SAVED.size} saved trail${SAVED.size>1?'s':''}.`:'Right now this browser holds no saved trails.';say();
     $('#store-clear',D).onclick=e=>{SAVED.clear();localStorage.removeItem('bkat.saved');localStorage.removeItem('bkat.notice');savedCount();say();e.target.textContent='Cleared'}}}
 
@@ -275,7 +283,7 @@ async function openPlace(id){let r;try{r=await api('place',{pid:id})}catch(e){lo
 function route(force){const m=location.hash.match(/^#([tp])\/(\d+)/),d=location.hash.slice(1);if(!map.getSource('sel'))return;
   if(m){m[1]==='t'?openTrail(+m[2]):openPlace(+m[2]);return}
   if(DOCS[d]){clearSel();openDoc(d);return}
-  document.title='Bro Knows A Trail: trail maps for India, Nepal, Bhutan and Sri Lanka';
+  document.title='Bro Knows A Trail: trail maps for India, Nepal, Bhutan, Sri Lanka and beyond';
   const was=S.view;clearSel();if(S.home&&S.tab==='trails'){setView('home');drawHome();const s=d&&document.getElementById(d);if(s&&s.closest('#land'))s.scrollIntoView({behavior:'smooth'});return}
   setView('list');if(force||was!=='list'||!$('#list').children.length)load(true)}
 addEventListener('hashchange',()=>route());$('#home-link').onclick=e=>{e.preventDefault();goHome()};
@@ -293,7 +301,7 @@ api('areas').then(a=>{S.areas=a;drawFilters();const go=()=>{regionMarkers();rout
 drawFilters();
 
 /* ---------- landing chrome ---------- */
-$('#go-map').onclick=()=>goTab('trails');
+document.querySelectorAll('.go-map').forEach(b=>b.onclick=()=>goTab('trails'));
 $('#go-scouted').onclick=()=>pick(PICKS.find(p=>p.coll));
 document.querySelectorAll('#foot [data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();goTab(a.dataset.go)});
 document.querySelectorAll('#foot [data-home]').forEach(a=>a.onclick=()=>{S.home=true;S.tab='trails'});
