@@ -1,0 +1,68 @@
+-- Read-only JSON API served by PostgREST (schema "api", role web_anon).
+alter table trails add column if not exists named boolean;
+update trails set named = not (name = '' or name ~* 'unnamed' or name ~* '^(trail|path|hiking path|forest track|forest trail|offbeat path|hike|small hike|trek|footpath)\s+(near|to)\s');
+create index if not exists trails_diff on trails (difficulty); create index if not exists trails_len on trails (length_km);
+create index if not exists trails_name_trgm on trails using gin (to_tsvector('simple', name));
+do $$ begin if not exists (select from pg_roles where rolname='web_anon') then create role web_anon nologin; end if; end $$;
+create schema if not exists api; grant usage on schema api, public to web_anon; grant select on places, trails, collection_stats to web_anon;
+
+create or replace function api.card(t trails) returns json language sql stable as $$
+ select json_build_object('id',t.id,'name',t.name,'named',t.named,'collection',t.collection,'region',t.region,'country',t.country,'km',round(t.length_km::numeric,1),
+  'gain',t.gain_m,'max_ele',t.max_ele,'difficulty',t.difficulty,'hours',t.est_hours,'route_type',t.route_type,'kind',t.kind,
+  'bbox',json_build_array(st_xmin(t.geom),st_ymin(t.geom),st_xmax(t.geom),st_ymax(t.geom)),
+  'line',st_asgeojson(st_simplifypreservetopology(t.geom, greatest(st_xmax(t.geom)-st_xmin(t.geom), st_ymax(t.geom)-st_ymin(t.geom))/80.0),5)::json->'coordinates') $$;
+
+create or replace function api.explore(x1 float default -180, y1 float default -90, x2 float default 180, y2 float default 90, q text default '', diff text default '',
+  minkm float default 0, maxkm float default 1e9, mingain float default 0, coll text default '', named_only boolean default false, sort text default 'best', lim int default 30, off int default 0)
+returns json language sql stable as $$
+ with f as (select t.* from trails t where t.geom && st_makeenvelope(x1,y1,x2,y2,4326)
+   and (q = '' or t.name ilike '%'||q||'%' or t.region ilike '%'||q||'%' or t.collection ilike '%'||q||'%')
+   and (diff = '' or t.difficulty = any(string_to_array(diff, ',')))
+   and t.length_km >= minkm and t.length_km <= maxkm and coalesce(t.gain_m,0) >= mingain
+   and (coll = '' or t.collection = coll) and (not named_only or t.named)),
+ o as (select * from f order by
+   case when sort='best' then (case when named then 0 else 1 end) end,
+   case when sort='best' then -least(length_km,25) - coalesce(gain_m,0)/150.0 end,
+   case when sort='longest' then -length_km end, case when sort='shortest' then length_km end,
+   case when sort='climb' then -coalesce(gain_m,0) end, case when sort='highest' then -coalesce(max_ele,0) end, id
+   limit least(lim,100) offset off)
+ select json_build_object('total',(select count(*) from f),'km',(select coalesce(round(sum(length_km)),0) from f),'items',coalesce((select json_agg(api.card(o)) from o),'[]'::json)) $$;
+
+create or replace function api.pcard(p places) returns json language sql stable as $$
+ select json_build_object('id',p.id,'name',p.name,'kind',p.kind,'collection',p.collection,'region',p.region,'country',p.country,'ele',p.ele_m,'x',st_x(p.geom),'y',st_y(p.geom)) $$;
+
+create or replace function api.explore_places(x1 float default -180, y1 float default -90, x2 float default 180, y2 float default 90, q text default '', kinds text default '',
+  minele float default -1000, coll text default '', sort text default 'highest', lim int default 30, off int default 0)
+returns json language sql stable as $$
+ with f as (select p.* from places p where p.geom && st_makeenvelope(x1,y1,x2,y2,4326)
+   and (q = '' or p.name ilike '%'||q||'%' or p.region ilike '%'||q||'%' or p.collection ilike '%'||q||'%')
+   and (kinds = '' or p.kind = any(string_to_array(kinds, ','))) and coalesce(p.ele_m,0) >= minele and (coll = '' or p.collection = coll)),
+ o as (select * from f order by case when sort='highest' then -coalesce(ele_m,0) end, case when sort='name' then name end, id limit least(lim,100) offset off)
+ select json_build_object('total',(select count(*) from f),'items',coalesce((select json_agg(api.pcard(o)) from o),'[]'::json)) $$;
+
+create or replace function api.trail(tid int) returns json language sql stable as $$
+ select json_build_object('card',api.card(t),'description',t.description,'min_ele',t.min_ele,'profile',t.profile,'geom',st_asgeojson(t.geom,6)::json,
+  'start',json_build_array(st_x(st_startpoint(st_geometryn(t.geom,1))),st_y(st_startpoint(st_geometryn(t.geom,1)))),
+  'places',coalesce((select json_agg(x) from (select api.pcard(p)::jsonb || jsonb_build_object('dist_km',round((st_distance(p.geom::geography,t.geom::geography)/1000)::numeric,1)) x
+     from places p where st_dwithin(p.geom,t.geom,0.03) order by st_distance(p.geom,t.geom) limit 12) s),'[]'::json),
+  'nearby',coalesce((select json_agg(api.card(n)) from (select n.* from trails n where n.id<>t.id and st_dwithin(n.geom,t.geom,0.08) order by (case when n.named then 0 else 1 end), st_distance(n.geom,t.geom) limit 8) n),'[]'::json))
+ from trails t where t.id=tid $$;
+
+create or replace function api.place(pid int) returns json language sql stable as $$
+ select json_build_object('card',api.pcard(p),'description',p.description,
+  'nearby',coalesce((select json_agg(api.card(n)) from (select n.* from trails n where st_dwithin(n.geom,p.geom,0.06) order by st_distance(n.geom,p.geom) limit 10) n),'[]'::json),
+  'places',coalesce((select json_agg(x) from (select api.pcard(o)::jsonb || jsonb_build_object('dist_km',round((st_distance(o.geom::geography,p.geom::geography)/1000)::numeric,1)) x
+     from places o where o.id<>p.id and st_dwithin(o.geom,p.geom,0.08) order by st_distance(o.geom,p.geom) limit 10) s),'[]'::json))
+ from places p where p.id=pid $$;
+
+create or replace function api.suggest(q text) returns json language sql stable as $$
+ select coalesce(json_agg(r),'[]'::json) from (
+  (select 'trail' t, id, name, collection, round(length_km::numeric,1)::text||' km' meta from trails where named and name ilike '%'||q||'%' order by (name ilike q||'%') desc, length_km desc limit 7)
+  union all (select 'place', id, name, collection, kind from places where name ilike '%'||q||'%' and name !~* 'unnamed' order by (name ilike q||'%') desc, ele_m desc nulls last limit 7)
+  union all (select 'area', 0, collection, country, (places+trails)::text||' spots' from collection_stats where collection ilike '%'||q||'%' limit 4)) r $$;
+
+create or replace function api.areas() returns json language sql stable as $$
+ select json_agg(r) from (select s.country, s.collection, s.places, s.trails, s.trail_km, st_xmin(e) x1, st_ymin(e) y1, st_xmax(e) x2, st_ymax(e) y2
+  from collection_stats s, lateral (select st_extent(geom) e from (select geom from places where collection=s.collection union all select geom from trails where collection=s.collection) g) b) r $$;
+grant execute on all functions in schema api to web_anon;
+notify pgrst, 'reload schema';
