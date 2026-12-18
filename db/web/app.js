@@ -161,8 +161,13 @@ function drawHome(){const H=$('#home');if(H.dataset.done||!S.areas.length)return
   H.append(R,el('p','tag','Worth the detour.'))}
 function thumbAt(lon,lat,z){const W=320,H=240,svg=sv('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'xMidYMid slice'}),L=mx(lon,z)-W/2,T=my(lat,z)-H/2;
   for(let tx=Math.floor(L/256);tx<=Math.floor((L+W)/256);tx++)for(let ty=Math.floor(T/256);ty<=Math.floor((T+H)/256);ty++)svg.append(sv('image',{href:`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`,x:tx*256-L,y:ty*256-T,width:256.5,height:256.5}));return svg}
-let rmDone=false;function regionMarkers(){if(rmDone)return;rmDone=true;for(const a of S.areas){if(/area$|scouted/i.test(a.collection)||!a.trails)continue;const b=el('button','rb',fmt(a.trails));b.append(el('small',null,a.collection));b.title=`${a.collection}: ${fmt(a.trails)} trails, ${fmt(a.trail_km)} km`;
-    b.onclick=e=>{e.stopPropagation();openRegion(a.collection)};new maplibregl.Marker({element:b,anchor:'bottom'}).setLngLat([(a.x1+a.x2)/2,(a.y1+a.y2)/2]).addTo(map)}}
+let rmDone=false,RB=[],rbQ=0;function regionMarkers(){if(rmDone)return;rmDone=true;for(const a of [...S.areas].sort((x,y)=>y.trails-x.trails)){if(/area$|scouted/i.test(a.collection)||!a.trails)continue;const b=el('button','rb',fmt(a.trails));b.append(el('small',null,a.collection));b.title=`${a.collection}: ${fmt(a.trails)} trails, ${fmt(a.trail_km)} km`;
+    b.onclick=e=>{e.stopPropagation();openRegion(a.collection)};new maplibregl.Marker({element:b,anchor:'bottom'}).setLngLat([(a.x1+a.x2)/2,(a.y1+a.y2)/2]).addTo(map);RB.push(b)}
+  map.on('move',()=>{if(!rbQ)rbQ=requestAnimationFrame(declutter)});declutter()}
+// Region markers, biggest region first: full label if it fits, count only if not, hidden if even that collides.
+function declutter(){rbQ=0;if(!RB.length||map.getZoom()>=6.2)return;const set=(b,c,x)=>{b.classList.toggle('c',c);b.classList.toggle('x',!!x)},box=c=>{for(const b of RB)set(b,c);return RB.map(b=>b.getBoundingClientRect())},F=box(false),C=box(true),kept=[],
+  hit=r=>kept.some(k=>r.left<k.right+3&&r.right>k.left-3&&r.top<k.bottom+3&&r.bottom>k.top-3);
+  RB.forEach((b,i)=>{if(!hit(F[i])){kept.push(F[i]);set(b,false)}else if(!hit(C[i])){kept.push(C[i]);set(b,true)}else set(b,true,true)})}
 function setView(v){S.view=v;$('#home').hidden=v!=='home';$('#listwrap').hidden=v!=='list';$('#detail').hidden=v!=='detail'}
 
 /* ---------- detail pages ---------- */

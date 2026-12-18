@@ -136,6 +136,7 @@ select.chip.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .rb small{display:block;margin:.15rem 0 0 .1rem;font:700 .58rem var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
 .rb:hover{background:var(--terra);z-index:5}
 body.lowz .rb{display:block}
+.rb.c{padding-right:.55rem}.rb.c small{display:none}body.lowz .rb.x{display:none}
 .mk{width:1.05rem;height:1.05rem;border-radius:50%;border:3px solid var(--cream);box-shadow:0 1px 5px rgba(0,0,0,.5)}
 .mk.s{background:var(--Easy)}.mk.e{background:var(--ink)}.mk.h{background:var(--terra)}
 .maplibregl-ctrl-group{border-radius:.5rem!important}
