@@ -23,7 +23,7 @@ def api(params):
         if w > 0: time.sleep(w)
         last[0] = time.time()
         try:
-            r = urllib.request.Request('https://commons.wikimedia.org/w/api.php?' + q, headers={'User-Agent': 'trail-map-builder/1.0 (open data hobby project)'})
+            r = urllib.request.Request('https://commons.wikimedia.org/w/api.php?' + q, headers={'User-Agent': 'BroKnowsATrail/1.0 (https://github.com/Piyushmishra29/bro-knows-a-trail) python-urllib'})
             d = json.load(urllib.request.urlopen(r, timeout=60))
             if 'error' in d: time.sleep(10); continue
             return d
