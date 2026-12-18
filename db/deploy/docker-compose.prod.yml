@@ -43,12 +43,20 @@ services:
       - ./web:/usr/share/nginx/html:ro
       - ./nginx.prod.conf:/etc/nginx/conf.d/default.conf:ro
       - tile_cache:/var/cache/nginx/tiles
-    depends_on: [api, tiles]
+    depends_on: [api, tiles, stats]
     networks: [inner, web]
+    restart: unless-stopped
+  stats:
+    # GoatCounter: cookie-free visitor counts for the three sites, served at /stats/ on the trails domain
+    image: arp242/goatcounter:latest
+    command: ["serve", "-automigrate", "-listen", ":8080", "-tls", "http", "-base-path", "/stats"]
+    volumes: ["stats_data:/home/goatcounter/goatcounter-data"]
+    networks: [inner]
     restart: unless-stopped
 volumes:
   trails_pg:
   tile_cache:
+  stats_data:
 networks:
   inner:
   web:

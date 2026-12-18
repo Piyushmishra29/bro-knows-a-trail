@@ -228,9 +228,10 @@
 
 <template id="pg-privacy">
 <h1>Privacy</h1>
-<p class="dlede">This site has no accounts, no advertising and no analytics. It does not ask who you are, and we have no way to find out.</p>
+<p class="dlede">This site has no accounts and no advertising. It counts visits without cookies and without identifying anyone.</p>
 <h2>What we collect</h2>
-<p>Nothing that identifies you. There is no sign-up, no contact form and no tracking script. The site does not set cookies.</p>
+<p>Nothing that identifies you. There is no sign-up and no contact form, and the site does not set cookies.</p>
+<p>We count page views with GoatCounter, an open-source counter that runs on our own server. For each view it records the page, the site that referred you, your browser and screen size, and your country. It does not store your IP address, does not use cookies and does not follow you to other sites. The numbers tell us which trails people look for; they are not shared or sold.</p>
 <h2>What stays in your browser</h2>
 <ul><li><b>Saved trails.</b> When you bookmark a trail, its number is stored in your browser's local storage so the Saved tab can show it. It never leaves your device.</li>
 </ul>
@@ -271,9 +272,10 @@
 <p><button class="btn pri" id="store-clear">Clear saved trails</button></p>
 <p>You can also clear it from your browser's settings, under site data for this address.</p>
 <h2>Other services</h2>
-<p>Map images, photos and weather load from other services, listed on the <a href="#privacy">Privacy</a> page. This site does not load any advertising or analytics from them. If you follow a link to Google Maps or Google Earth, Google's own cookie rules apply there.</p>
+<p>Map images, photos and weather load from other services, listed on the <a href="#privacy">Privacy</a> page. This site does not load any advertising from them, and our own visit counter sets no cookies. If you follow a link to Google Maps or Google Earth, Google's own cookie rules apply there.</p>
 <p class="stamp">Last updated 18 December 2026.</p>
 </template>
 
-<script src="app.js?v=65"></script>
+<script src="app.js?v=66"></script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

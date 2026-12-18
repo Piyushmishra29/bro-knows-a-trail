@@ -518,3 +518,6 @@ function mfull(on){const b=document.body;if(on===undefined)on=!b.classList.conta
 
 /* region links from the crawlable pages: /#r/<region name> opens that region on the map */
 (function(){const go=()=>{const m=location.hash.match(/^#r\/(.+)/);if(!m)return;let n;try{n=decodeURIComponent(m[1])}catch(e){return}let k=0;const t=setInterval(()=>{if(++k>60)return clearInterval(t);if(S.areas&&S.areas.length&&map.getSource('sel')){clearInterval(t);history.replaceState(null,'',location.pathname);openRegion(n)}},300)};go();addEventListener('hashchange',go)})();
+
+/* count trail and place views (cookie-free GoatCounter on our own server) */
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#([tp])\/(\d+)/);if(m&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.host+'/'+(m[1]==='t'?'trail':'place')+'/'+m[2]})});
