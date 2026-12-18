@@ -171,7 +171,7 @@ function drawHome(){const L=$('#land');if(L.dataset.done||!S.areas.length)return
   for(const a of srt){const b=el('button','reg'),n=el('div'),bar=el('div','bar'),i=el('i'),c=el('div','n');
     n.append(el('b',null,a.collection),el('small',null,`${fmt(a.places)} peaks and places`));i.style.width=Math.max(1.5,(a.trail_km||0)/mxk*100)+'%';bar.append(i);c.append(fmt(a.trail_km||0)+' km',el('small',null,' '+fmt(a.trails)+' trails'));
     b.append(n,bar,c);b.onclick=()=>openRegion(a.collection);R.append(b)}
-  const FR=$('#fregions');for(const a of srt.filter(a=>!/area$|scouted/i.test(a.collection)).slice(0,6)){const l=el('a',null,a.collection);l.href='#';l.onclick=e=>{e.preventDefault();openRegion(a.collection)};FR.append(l)}
+  const FR=$('#fregions');for(const a of srt.filter(a=>!/area$|scouted/i.test(a.collection)).slice(0,9)){const l=el('a',null,a.collection);l.href='#';l.onclick=e=>{e.preventDefault();openRegion(a.collection)};FR.append(l)}
   api('trail',{tid:FEAT[0]}).then(r=>{if(!r||!r.profile||r.profile.length<2)return;const c=r.card,S_=$('#sample'),h=el('div','shead'),fs=prepFeats(r.features,r.profile);
     h.append(el('b',null,c.name),el('span',null,`${c.collection}. ${c.km} km, ${fmt(c.gain)} m of climb, about ${hrs(c.hours)}`));S_.href='#t/'+c.id;
     const cnt={};fs.forEach(f=>cnt[f.kind]=(cnt[f.kind]||0)+1);const ch=el('div','wchips');for(const k of ['water','shelter','camp','stay','view'])if(cnt[k]){const s=el('span','chip');s.append(el('i'),`${cnt[k]} ${FKN[k][cnt[k]>1?1:0]}`);s.firstChild.style.background=FK[k][1];ch.append(s)}
