@@ -18,7 +18,6 @@ services:
     environment:
       DATABASE_URL: postgres://trails:${POSTGRES_PASSWORD}@db/trails
       TS_MAXFEATURESPERTILE: "60000"
-    ports: ["127.0.0.1:7801:7800"]
     depends_on:
       db: {condition: service_healthy}
     restart: unless-stopped
@@ -36,6 +35,15 @@ services:
     ports: ["127.0.0.1:8796:80"]
     volumes: ["./web:/usr/share/nginx/html:ro", "./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
     depends_on: [api, tiles]
+    restart: unless-stopped
+  dbview:
+    image: sosedoff/pgweb:latest
+    command: ["pgweb", "--bind=0.0.0.0", "--listen=8081", "--readonly", "--skip-open"]
+    environment:
+      PGWEB_DATABASE_URL: postgres://trails:${POSTGRES_PASSWORD}@db:5432/trails?sslmode=disable
+    ports: ["127.0.0.1:8797:8081"]
+    depends_on:
+      db: {condition: service_healthy}
     restart: unless-stopped
 volumes:
   trails_pg:

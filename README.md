@@ -74,3 +74,8 @@ docker compose up -d
 - Tables: `places` (points, with `ele_m`) and `trails` (multi-line strings, with `length_km`, `gain_m`, `max_ele`, `difficulty`, `est_hours`, `profile`), both EPSG:4326. View `collection_stats` gives per-state totals.
 - Services: PostGIS, pg_tileserv (vector tiles), PostgREST (JSON API from the SQL functions in `api.sql`) and nginx. Only nginx (8796) and Postgres (5435) are exposed, on 127.0.0.1.
 - Difficulty and walking time are estimates computed from length and climb; climb comes from a roughly 60 m terrain grid.
+
+
+### Looking at the data
+
+`docker compose up -d` in `db/` also starts a read-only table browser (pgweb) at http://localhost:8797, already connected to the `trails` database. Tables: `places` (points) and `trails` (lines with length, climb, difficulty, elevation profile).
