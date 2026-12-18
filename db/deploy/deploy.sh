@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Ship the trail explorer to a VPS:  deploy.sh <ssh-host> [--db]
+#   without --db: sync the website and config, restart the web container
+#   with --db:    also dump the local database (import working tables left out),
+#                 copy it over and restore it into the server's database
+set -euo pipefail
+HOST="${1:?usage: deploy.sh <ssh-host> [--db]}"; WITH_DB="${2:-}"
+HERE="$(cd "$(dirname "$0")" && pwd)"; DB="$HERE/.."; DEST=/srv/trails-stack
+ssh "$HOST" "mkdir -p $DEST"
+rsync -az --delete --exclude surf --exclude trips "$DB/web/" "$HOST:$DEST/web/"
+rsync -az "$HERE/docker-compose.prod.yml" "$HOST:$DEST/docker-compose.yml"
+rsync -az "$HERE/nginx.prod.conf" "$HOST:$DEST/nginx.prod.conf"
+# the server keeps its own database password; create one on first run
+ssh "$HOST" "cd $DEST && [ -f .env ] || (umask 077; echo POSTGRES_PASSWORD=\$(openssl rand -hex 24) > .env)"
+ssh "$HOST" "cd $DEST && docker compose up -d db"
+if [ "$WITH_DB" = "--db" ]; then
+  DUMP="$(mktemp -d)/trails.dump"
+  (cd "$DB" && docker compose exec -T db pg_dump -U trails -d trails -Fc -Z 6 \
+     --no-owner --exclude-table='public.osm_*' --exclude-table=public.trails_src) > "$DUMP"
+  ls -lh "$DUMP"
+  rsync -az --progress "$DUMP" "$HOST:$DEST/trails.dump"
+  ssh "$HOST" "cd $DEST && docker compose stop api tiles 2>/dev/null; \
+    until docker compose exec -T db pg_isready -U trails -d trails >/dev/null; do sleep 2; done; \
+    docker compose exec -T db psql -U trails -d postgres -v ON_ERROR_STOP=1 -c 'drop database if exists trails with (force)' -c 'create database trails' \
+      -c \"do \\\$\\\$begin if not exists (select 1 from pg_roles where rolname='web_anon') then create role web_anon nologin; end if; end\\\$\\\$\" && \
+    docker compose exec -T db pg_restore -U trails -d trails --no-owner -j 4 < trails.dump 2>&1 | tail -5; \
+    docker compose exec -T db psql -U trails -d trails -c 'analyze' && rm -f trails.dump"
+  rm -f "$DUMP"
+fi
+ssh "$HOST" "cd $DEST && docker compose up -d && docker compose restart web && sleep 4 && docker compose ps --format '{{.Name}} {{.Status}}' && docker exec site-trails wget -qO- 'http://127.0.0.1/api/rpc/areas' | head -c 120"
