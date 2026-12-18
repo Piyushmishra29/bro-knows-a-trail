@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The data: what is in the trail map and how it is stored | Bro Knows A Trail</title>
+<meta name="description" content="How many trails, kilometres, places and photos are in Bro Knows A Trail, where the open data comes from, and how it is stored and served.">
+<link rel="canonical" href="https://trails.broknowsaspot.online/data/">
+<meta name="theme-color" content="#0E120F">
+<link rel="icon" href="/brand/favicon-cream-32.png" type="image/png">
+<link rel="preload" href="/brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(/brand/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Shrikhand;src:url(/brand/shrikhand.woff2) format("woff2");font-display:swap}
+:root{--ink:#0E120F;--card:#151B16;--line:#2B332C;--cream:#F2E9CE;--dim:#A7AEA0;--green:#3FA56B;--glow:#63C48C;--wash:rgba(63,165,107,.18)}
+*{box-sizing:border-box}
+html{font-size:clamp(15px,.32vw + 12.5px,20px);scroll-behavior:smooth}
+body{margin:0;background:var(--ink) url(/brand/contours.svg) center top/70rem auto;color:var(--cream);font:400 1rem/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--glow)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1.2rem;padding:.8rem 1.4rem;background:rgba(14,18,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top img{width:min(12rem,42vw);display:block}
+.top .sp{flex:1}
+.top a.l{color:var(--dim);text-decoration:none;font-size:.92rem;min-height:2.75rem;display:inline-flex;align-items:center}
+.top a.l:hover{color:var(--cream)}
+.top a.go{padding:0 1.1rem;min-height:2.6rem;display:inline-flex;align-items:center;border-radius:.6rem;background:var(--green);color:#0E120F;font-weight:800;text-decoration:none}
+.wrap{width:min(100% - 2.4rem,80rem);margin:0 auto;padding:0 0 4rem}
+.hero{padding:clamp(2.5rem,7vw,6rem) 0 1rem}
+.hero h1{margin:0;font:400 clamp(3rem,8.5vw,7.5rem)/.92 Shrikhand,serif}
+.hero p{max-width:44rem;margin:1.2rem 0 0;font-size:1.2rem;color:var(--dim)}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
+.big div{padding:1.3rem 1.3rem 1.2rem;border:1px solid var(--line);border-radius:1rem;background:var(--card)}
+.big div:first-child{background:linear-gradient(135deg,#1F6B45,#17533A);border-color:#2F8F5B}
+.big b{display:block;font:800 clamp(2.3rem,4.2vw,3.8rem)/1 Archivo,sans-serif;font-stretch:75%}
+.big span{display:block;margin-top:.4rem;font-weight:600}
+.big small{display:block;margin-top:.15rem;color:var(--dim);font-size:.86rem}
+.big div:first-child small{color:rgba(242,233,206,.8)}
+section{margin-top:clamp(3rem,6vw,5rem)}
+section>h2{margin:0;font:400 clamp(2rem,4vw,3.2rem)/1 Shrikhand,serif}
+section>p.lede{max-width:46rem;margin:.7rem 0 0;color:var(--dim);font-size:1.08rem}
+/* flow */
+.flow{display:grid;grid-template-columns:1fr auto 1.15fr auto 1fr;gap:0 1rem;margin-top:1.8rem;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:.6rem}
+.col>h3{margin:0 0 .3rem;font:800 1.25rem Archivo,sans-serif;font-stretch:75%}
+.col>h3 small{display:block;font:400 .86rem Archivo,sans-serif;font-stretch:100%;color:var(--dim)}
+.node{padding:.8rem .95rem;border:1px solid var(--line);border-radius:.8rem;background:var(--card)}
+.node b{display:block;font-weight:700}
+.node span{display:block;color:var(--dim);font-size:.88rem}
+.col.mid{padding:1rem;border:1.5px solid #2F8F5B;border-radius:1.1rem;background:linear-gradient(180deg,rgba(31,107,69,.28),rgba(21,27,22,.6))}
+.col.mid .node{background:rgba(14,18,15,.6)}
+.col.mid .node i{float:right;font-style:normal;font-weight:800;font-stretch:75%}
+.arrow{align-self:center;width:3.2rem;color:var(--glow)}
+.arrow svg{display:block;width:100%}
+.flow-note{margin:1.2rem 0 0;color:var(--dim);font-size:.92rem;max-width:52rem}
+/* panels */
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;margin-top:1.6rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.panel{padding:1.3rem 1.4rem 1.4rem;border:1px solid var(--line);border-radius:1rem;background:var(--card);min-width:0}
+.panel h3{margin:0;font:800 1.3rem/1.15 Archivo,sans-serif;font-stretch:75%}
+.panel>p{margin:.2rem 0 0;color:var(--dim);font-size:.9rem}
+.rows{list-style:none;margin:1rem 0 0;padding:0}
+.rows li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem;align-items:center;padding:.55rem .7rem;border-radius:.5rem;isolation:isolate}
+.rows li+li{margin-top:2px}
+.rows li::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--w,0%);min-width:4px;border-radius:.5rem;background:var(--wash)}
+.rows .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .s{grid-column:1;color:var(--dim);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .c{grid-row:1/span 2;grid-column:2;font:800 1.1rem Archivo,sans-serif;font-stretch:75%;white-space:nowrap}
+.rows .c small{font-weight:500;color:var(--dim);font-size:.78rem;font-stretch:100%}
+.cols{display:flex;align-items:flex-end;gap:2px;height:13rem;margin-top:2.2rem;padding:0 .2rem;border-bottom:1px solid var(--line)}
+.cols div{position:relative;flex:1;min-height:3px;border-radius:4px 4px 0 0;background:var(--green)}
+.cols div:hover{background:var(--glow)}
+.cols div b{position:absolute;left:0;right:0;bottom:calc(100% + .3rem);text-align:center;font:800 .95rem Archivo,sans-serif;font-stretch:75%}
+.colx{display:flex;gap:2px;padding:.45rem .2rem 0}
+.colx span{flex:1;text-align:center;color:var(--dim);font-size:.76rem;line-height:1.2}
+.foot{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--dim);font-size:.86rem}
+@media (max-width:1000px){.big{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr;gap:.4rem}.arrow{width:2.4rem;justify-self:center;transform:rotate(90deg);margin:.2rem 0}}
+@media (max-width:560px){.top a.l{display:none}.big b{font-size:2.1rem}.colx span{font-size:.66rem}}
+@media (prefers-reduced-motion:no-preference){.rows li::before{transition:width .5s ease}}
+</style></head>
+<body>
+<header class="top"><a href="/" aria-label="Trail map home"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot"></a><span class="sp"></span><a class="l" href="#stored">How it is stored</a><a class="l" href="#numbers">The numbers</a><a class="go" href="/#explore">Open the map</a></header>
+<div class="wrap">
+  <div class="hero">
+    <h1>The data.</h1>
+    <p>Everything on the trail map is open data, gathered, cleaned and measured by us. This is what is in it, where it comes from and how it is kept. <span id="asof"></span></p>
+    <div class="big">
+      <div><b class="num" id="b-km">–</b><span>kilometres of trail</span><small id="b-km-s"></small></div>
+      <div><b class="num" id="b-tr">–</b><span>trails</span><small id="b-tr-s"></small></div>
+      <div><b class="num" id="b-pl">–</b><span>places</span><small>peaks, waterfalls, forts, lakes</small></div>
+      <div><b class="num" id="b-pt">–</b><span>GPS points</span><small>that draw every route line</small></div>
+    </div>
+  </div>
+
+  <section id="stored">
+    <h2>From open data to your screen.</h2>
+    <p class="lede">Three steps. Open sources go in, one database holds everything, and the map asks it for only the piece you are looking at.</p>
+    <div class="flow">
+      <div class="col"><h3>Comes from<small>open, credited sources</small></h3>
+        <div class="node"><b>OpenStreetMap</b><span>Trail lines, peaks, water, huts, campsites</span></div>
+        <div class="node"><b>Elevation model</b><span>Open terrain tiles: climb, descent, steepness, profile</span></div>
+        <div class="node"><b>Wikipedia and Wikidata</b><span>Stories, names, park facts</span></div>
+        <div class="node"><b>Wikimedia Commons</b><span>Openly licensed photos, with credit</span></div>
+        <div class="node"><b>NASA POWER</b><span>Monthly temperature and rain, for best season</span></div>
+        <div class="node"><b>Our own scouting</b><span>Spots we have been to ourselves</span></div>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6"/><path d="M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="col mid"><h3>Lives in<small>one PostgreSQL + PostGIS database, <span id="dbsize"></span></small></h3><div id="stores"></div></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 6"/><path d="M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="col"><h3>Reaches you as<small>only what your screen needs</small></h3>
+        <div class="node"><b>Map tiles</b><span>The database cuts trail lines into small squares for the area in view</span></div>
+        <div class="node"><b>Trail and place cards</b><span>One request returns the facts, profile and photos for what you tapped</span></div>
+        <div class="node"><b>Search</b><span>Names matched as you type</span></div>
+        <div class="node"><b>Trail pages</b><span>A plain page per named trek, readable by search engines</span></div>
+        <div class="node"><b>The map in your browser</b><span>Drawn on your device, in 3D where it can</span></div>
+      </div>
+    </div>
+    <p class="flow-note">It all runs on one server we operate in India. Photos are not copied: we keep the link and the credit and load them from Wikimedia. Visits are counted without cookies. The code is public on <a href="https://github.com/Piyushmishra29/bro-knows-a-trail">GitHub</a>.</p>
+  </section>
+
+  <section id="numbers">
+    <h2>What is in it.</h2>
+    <p class="lede">Counted straight from the database.</p>
+    <div class="grid2">
+      <div class="panel"><h3>Biggest regions, by kilometres of trail</h3><p>Nepal leads because its trekking routes are the best mapped, not because the rest has less to walk.</p><ul class="rows" id="regions"></ul></div>
+      <div class="panel"><h3>By country</h3><p>Kilometres of trail, with trails and places.</p><ul class="rows" id="countries"></ul>
+        <h3 style="margin-top:1.8rem">How hard</h3><p>Rated from distance and climb.</p><ul class="rows" id="diff"></ul></div>
+    </div>
+    <div class="grid3">
+      <div class="panel"><h3>How long the trails are</h3><p>Number of trails in each length band.</p><div class="cols" id="len"></div><div class="colx" id="lenx"></div></div>
+      <div class="panel"><h3>How high they go</h3><p>Trails by their highest point.</p><ul class="rows" id="alt"></ul></div>
+      <div class="panel"><h3>Along the way</h3><p>Things mapped close to a route.</p><ul class="rows" id="feat"></ul></div>
+    </div>
+    <div class="grid3">
+      <div class="panel"><h3>Depth</h3><p>How much we know about each trail.</p><ul class="rows" id="depth"></ul></div>
+      <div class="panel"><h3>Places</h3><p>By kind.</p><ul class="rows" id="pk"></ul></div>
+      <div class="panel"><h3>Photo licences</h3><p id="ph-s"></p><ul class="rows" id="lic"></ul></div>
+    </div>
+  </section>
+  <p class="foot">Map data © OpenStreetMap contributors (ODbL). Stories from Wikipedia (CC BY-SA). Photos from Wikimedia Commons under their own licences. Climate from NASA POWER. <a href="/">Back to the trail map</a></p>
+</div>
+<script>
+const $=s=>document.querySelector(s),fmt=n=>Number(n||0).toLocaleString('en-IN');
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const size=b=>b>=1e9?(b/1073741824).toFixed(1)+' GB':b>=1048576?Math.round(b/1048576)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const short=n=>n>=1e7?(n/1e6).toFixed(1)+' million':fmt(n);
+function rows(id,items){const ul=$(id);ul.textContent='';const mx=Math.max(...items.map(i=>i.v),1);
+  for(const it of items){const li=document.createElement('li');li.style.setProperty('--w',(it.v/mx*100).toFixed(1)+'%');
+    const n=document.createElement('span');n.className='n';n.textContent=it.n;const c=document.createElement('span');c.className='c num';c.textContent=it.c??fmt(it.v);
+    if(it.u){const u=document.createElement('small');u.textContent=' '+it.u;c.append(u)}li.append(n,c);
+    if(it.s){const s=document.createElement('span');s.className='s';s.textContent=it.s;li.append(s)}ul.append(li)}}
+fetch('/api/rpc/data_stats').then(r=>r.json()).then(d=>{const t=d.totals;
+  $('#asof').textContent='Counted on '+new Date(d.at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'.';
+  $('#b-km').textContent=fmt(t.km);$('#b-km-s').textContent=(t.km/40075).toFixed(1)+' times round the Earth';
+  $('#b-tr').textContent=fmt(t.trails);$('#b-tr-s').textContent=fmt(t.countries)+' countries, '+fmt(t.regions)+' regions';
+  $('#b-pl').textContent=fmt(t.places);$('#b-pt').textContent=short(t.points);
+  const tot=d.stores.reduce((a,s)=>a+s.bytes,0);$('#dbsize').textContent=size(tot);
+  const box=$('#stores');for(const s of d.stores){const n=document.createElement('div');n.className='node';n.style.marginTop='.6rem';const i=document.createElement('i');i.className='num';i.textContent=size(s.bytes);
+    const b=document.createElement('b');b.textContent=s.name+'  ';const r=document.createElement('span');r.textContent=fmt(s.rows)+' rows. '+s.what+'.';n.append(i,b,r);box.append(n)}
+  rows('#regions',d.regions.map(r=>({n:r.name,v:r.km,u:'km',s:fmt(r.trails)+' trails'})));
+  rows('#countries',d.countries.map(r=>({n:r.name,v:r.km,u:'km',s:fmt(r.trails)+' trails, '+fmt(r.places)+' places'})));
+  rows('#diff',d.difficulty.map(r=>({n:cap(r.name),v:r.trails,u:'trails',s:fmt(r.km)+' km'})));
+  const L=d.length,mx=Math.max(...L.map(x=>x.trails));for(const x of L){const c=document.createElement('div');c.style.height=Math.max(1,x.trails/mx*100)+'%';c.title=x.name+': '+fmt(x.trails)+' trails';const b=document.createElement('b');b.className='num';b.textContent=fmt(x.trails);c.append(b);$('#len').append(c);const s=document.createElement('span');s.textContent=x.name;$('#lenx').append(s)}
+  rows('#alt',d.altitude.map(r=>({n:r.name,v:r.trails})));
+  rows('#feat',d.feature_kinds.map(r=>({n:({ford:'River crossings',shrine:'Shrines and temples',water:'Water points',food:'Food',stay:'Places to stay',parking:'Parking',shelter:'Shelters',view:'Viewpoints'})[r.name]||cap(r.name),v:r.n})));
+  rows('#depth',[{n:'Measured climb and elevation profile',v:t.with_elev},{n:'Monthly climate and best season',v:t.with_climate},{n:'Trails with a Wikipedia-backed story',v:t.with_story},{n:'Places with a story',v:t.place_stories},{n:'Named treks with their own page',v:t.named},{n:'Parks and reserves outlined',v:t.parks}]);
+  rows('#pk',d.place_kinds.filter(r=>r.n>10).map(r=>({n:({'peak / hike':'Peaks and hikes',water:'Waterfalls and lakes',fort:'Forts','scouted spot':'Spots we scouted'})[r.name]||cap(r.name),v:r.n})));
+  $('#ph-s').textContent=fmt(t.photos)+' photos on '+fmt(t.photo_subjects)+' trails and places.';
+  rows('#lic',d.licenses.map(r=>({n:r.name,v:r.n})));
+}).catch(()=>{$('#asof').textContent='The numbers could not be loaded. Reload to try again.'});
+</script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
+</body></html>
