@@ -9,7 +9,9 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; DB="$HERE/.."; DEST=/srv/trails-stack
 ssh "$HOST" "mkdir -p $DEST"
 rsync -az --delete --exclude trips/concepts "$DB/web/" "$HOST:$DEST/web/"
 rsync -az "$HERE/docker-compose.prod.yml" "$HOST:$DEST/docker-compose.yml"
-rsync -az "$HERE/nginx.prod.conf" "$HOST:$DEST/nginx.prod.conf"
+# test the new web server config in a throwaway container first; a rejected config never reaches the live site
+rsync -az "$HERE/nginx.prod.conf" "$HOST:$DEST/nginx.prod.conf.new"
+ssh "$HOST" "cd $DEST && if [ -f secrets/pulse.conf ] && docker network inspect trails_inner >/dev/null 2>&1; then docker run --rm --network trails_inner -v $DEST/nginx.prod.conf.new:/etc/nginx/conf.d/default.conf:ro -v $DEST/secrets/pulse.conf:/etc/nginx/secrets/pulse.conf:ro nginx:alpine nginx -t >/dev/null 2>nginx-test.log || { cat nginx-test.log; rm -f nginx.prod.conf.new; echo 'CONFIG REJECTED: live site left untouched'; exit 1; }; fi; mv nginx.prod.conf.new nginx.prod.conf" || exit 1
 # the server keeps its own database password; create one on first run
 ssh "$HOST" "cd $DEST && [ -f .env ] || (umask 077; echo POSTGRES_PASSWORD=\$(openssl rand -hex 24) > .env)"
 ssh "$HOST" "cd $DEST && docker compose up -d db"
