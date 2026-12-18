@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /tiles/
+Sitemap: https://trails.broknowsaspot.online/sitemap.xml
