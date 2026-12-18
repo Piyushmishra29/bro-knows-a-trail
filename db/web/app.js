@@ -5,6 +5,8 @@ const fmt=n=>Number(n).toLocaleString('en-IN'), DC={Easy:'#5B7F4B',Moderate:'#C9
 const hrs=h=>{if(!h)return '';let m=Math.round(h*60);if(m<60)return m+' min';m=Math.round(m/5)*5;return Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
 const api=(fn,p={})=>fetch('api/rpc/'+fn+'?'+new URLSearchParams(p)).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const parts=l=>!l||!l.length?[]:typeof l[0][0]==='number'?[l]:l;
+const FK={water:['Water','#2c7fb8'],shelter:['Shelter or hut','#7A5230'],camp:['Campsite','#7A5230'],stay:['Guest house','#7A5230'],food:['Food','#B4502A'],view:['Viewpoint','#221A12'],shrine:['Temple or shrine','#6B5D4C'],parking:['Parking or trailhead','#6B5D4C'],toilet:['Toilets','#6B5D4C'],sign:['Signpost','#6B5D4C'],falls:['Waterfall','#2c7fb8'],picnic:['Picnic spot','#6B5D4C'],ford:['Stream crossing','#2c7fb8']},FKL=['match',['get','kind'],...Object.entries({water:'Water',shelter:'Shelter',camp:'Camp',stay:'Stay',food:'Food',view:'View',shrine:'Shrine',parking:'Parking',toilet:'Toilets',sign:'Signpost',falls:'Waterfall',picnic:'Picnic',ford:'Crossing'}).flat(),''],FKC=['match',['get','kind'],...Object.entries(FK).flatMap(([k,v])=>[k,v[1]]),'#6B5D4C'];
+const FKN={water:['water point','water points'],shelter:['shelter','shelters'],camp:['campsite','campsites'],stay:['guest house','guest houses'],food:['food stop','food stops'],view:['viewpoint','viewpoints'],shrine:['shrine','shrines'],parking:['parking spot','parking spots'],toilet:['toilet','toilets'],sign:['signpost','signposts'],falls:['waterfall','waterfalls'],picnic:['picnic spot','picnic spots'],ford:['stream crossing','stream crossings']};
 const KI={'peak / hike':['▲','Peak or hill'],water:['≈','Waterfall or water'],fort:['♜','Fort'],'scouted spot':['★','Scouted spot'],place:['●','Place']};
 const BASES={Map:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}','Map © Esri and contributors',15],
  Topo:['https://tile.opentopomap.org/{z}/{x}/{y}.png','© OpenTopoMap (CC-BY-SA), © OpenStreetMap contributors',17],
@@ -54,9 +56,13 @@ map.on('load',()=>{
   map.addLayer({id:'sel-c',type:'line',source:'sel',layout:rnd,paint:{'line-color':'#fff','line-width':10}});map.addLayer({id:'sel',type:'line',source:'sel',layout:rnd,paint:{'line-color':['coalesce',['get','color'],'#221A12'],'line-width':5.5}});
   const txt={'text-color':'#221A12','text-halo-color':'#fff','text-halo-width':2};
   map.addLayer({id:'tr-lab',type:'symbol',source:'trails','source-layer':'public.trails',minzoom:11,filter:['==',['get','named'],true],layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Open Sans Semibold'],'text-size':['interpolate',['linear'],['zoom'],11,11,16,16]},paint:txt});
+  map.addSource('feat',{type:'vector',tiles:[location.origin+location.pathname.replace(/[^/]*$/,'')+'tiles/public.features/{z}/{x}/{y}.pbf?properties=id,name,kind,ele_m,note'],minzoom:11,maxzoom:14});
+  map.addLayer({id:'ft',type:'circle',source:'feat','source-layer':'public.features',minzoom:12,paint:{'circle-color':FKC,'circle-radius':['interpolate',['linear'],['zoom'],12,2.5,15,5.5],'circle-stroke-color':'#F2E9CE','circle-stroke-width':1.5}});
+  map.addLayer({id:'ft-lab',type:'symbol',source:'feat','source-layer':'public.features',minzoom:14,layout:{'text-field':['case',['has','name'],['concat',FKL,': ',['get','name']],FKL],'text-font':['Open Sans Semibold'],'text-size':11,'text-offset':[0,.7],'text-anchor':'top','text-max-width':8,'text-optional':true},paint:{'text-color':FKC,'text-halo-color':'#F2E9CE','text-halo-width':1.6}});
   map.addLayer({id:'pl-lab',type:'symbol',source:'places','source-layer':'public.places',minzoom:10,layout:{'text-field':['get','name'],'text-font':['Open Sans Semibold'],'text-size':['interpolate',['linear'],['zoom'],10,11,15,16],'text-offset':[0,.8],'text-anchor':'top','text-max-width':9},paint:txt});
-  for(const l of ['pl','tr','trm']){map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')}
-  map.on('click',e=>{const b=[[e.point.x-7,e.point.y-7],[e.point.x+7,e.point.y+7]];const f=map.queryRenderedFeatures(b,{layers:S.tab==='places'?['pl','tr','trm']:['tr','trm','pl']})[0];
+  map.on('click','ft',e=>{const p=e.features[0].properties;e.originalEvent.stopPropagation();featPop(e.features[0].geometry.coordinates,p)});
+  for(const l of ['pl','tr','trm','ft']){map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')}
+  map.on('click',e=>{if(e.originalEvent.cancelBubble)return;const b=[[e.point.x-7,e.point.y-7],[e.point.x+7,e.point.y+7]];const f=map.queryRenderedFeatures(b,{layers:S.tab==='places'?['pl','tr','trm']:['tr','trm','pl']})[0];
     if(f)location.hash=(f.layer.id!=='pl'?'t/':'p/')+(f.id??f.properties.id)});
   mapFilters();applyTab();if(S.areas.length){regionMarkers();route()}
 });
@@ -188,6 +194,15 @@ function chart(prof,color){const W=640,H=190,P={l:44,r:8,t:14,b:24},box=el('div'
     tip.textContent=fmt(p[1])+' m at '+p[0].toFixed(1)+' km';if(!hoverMk)hoverMk=new maplibregl.Marker({element:el('div','mk h')}).setLngLat([p[2],p[3]]).addTo(map);else hoverMk.setLngLat([p[2],p[3]])};
   svg.addEventListener('pointermove',mv);svg.addEventListener('pointerleave',()=>{cur.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');tip.textContent='Hover to trace the route';if(hoverMk){hoverMk.remove();hoverMk=null}});
   box.append(tip,svg);return box}
+let fpop=null;function featPop(ll,p){fpop?.remove();const k=FK[p.kind]||['Feature'],d=el('div','fpop');d.append(el('b',null,p.name||k[0]),el('span',null,[p.name?k[0]:'',(p.ele??p.ele_m)!=null?fmt(p.ele??p.ele_m)+' m':'',p.note||''].filter(Boolean).join(', ')));fpop=new maplibregl.Popup({closeButton:false,offset:10,maxWidth:'18rem'}).setLngLat(ll).setDOMContent(d).addTo(map)}
+// Things met along the way, in walking order: each feature is placed at the nearest point of the elevation profile.
+function along(B,fs,prof){if(!fs||!fs.length)return;const P=prof&&prof.length>1?prof:null,c=Math.cos(fs[0].y*Math.PI/180);
+  for(const f of fs){f.km=null;if(P){let bd=1e9;for(const p of P){const d=((p[2]-f.x)*c)**2+(p[3]-f.y)**2;if(d<bd){bd=d;f.km=p[0]}}}}
+  fs.sort((a,b)=>(a.km??0)-(b.km??0));const cnt={};fs.forEach(f=>cnt[f.kind]=(cnt[f.kind]||0)+1);
+  B.append(el('h4',null,'Along the way'),el('p','note',Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${n} ${(FKN[k]||[k,k])[n>1?1:0]}`).join(', ')+'. Mapped by OpenStreetMap volunteers, so check locally before relying on water or shelter.'));
+  const L=el('ol','way'),row=f=>{const k=FK[f.kind]||['Feature','#6B5D4C'],li=el('li'),d=el('div');li.style.setProperty('--c',k[1]);d.append(el('b',null,f.name||k[0]),el('small',null,[f.name?k[0]:'',f.ele!=null?fmt(f.ele)+' m':'',f.note||''].filter(Boolean).join(', ')));
+    li.append(el('span','km',f.km!=null?f.km.toFixed(1)+' km':''),el('i'),d);li.onclick=()=>{map.flyTo({center:[f.x,f.y],zoom:Math.max(map.getZoom(),15)});featPop([f.x,f.y],f)};return li};
+  fs.slice(0,40).forEach(f=>L.append(row(f)));B.append(L);if(fs.length>40){const m=el('button','btn more',`Show all ${fs.length}`);m.onclick=()=>{fs.slice(40).forEach(f=>L.append(row(f)));m.remove()};B.append(m)}}
 function poi(p){const d=el('div','poi'),k=KI[p.kind]||KI.place,w=el('div');w.append(el('b',null,p.name||'Unnamed'),el('small',null,[k[1],p.ele!=null?fmt(p.ele)+' m':'',p.dist_km!=null?p.dist_km+' km away':''].filter(Boolean).join(', ')));d.append(el('div','ic',k[0]),w);d.onclick=()=>location.hash='p/'+p.id;return d}
 function hero(svg,title,crumb,stone){const h=el('div','hero'),b=el('button','back','Back'),t=el('div','t'),w=el('div');b.prepend('‹ ');b.onclick=()=>location.hash='';h.append(svg,b);if(stone){stone.classList.add('inline');t.append(stone)}
   w.append(el('h1',null,title),el('div','crumb',crumb));t.append(w);h.append(t);return h}
@@ -207,7 +222,7 @@ async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){lo
   B.append(el('p','desc',`${c.route_type==='Loop'?'A loop':'A one-way route'} of ${c.km} km`+(c.gain>=50?` that climbs ${fmt(c.gain)} m, an average grade of about ${grade}%.`:' with almost no climbing.')+(r.profile&&r.profile.length&&c.max_ele!=null?` It starts near ${fmt(r.profile[0][1])} m and tops out at ${fmt(c.max_ele)} m.`:'')));
   gallery(B,r.photos);const wxb=el('div');
   if(r.profile&&r.profile.length>2){B.append(el('h4',null,'Elevation'),chart(r.profile,col),el('div','note',`Lowest point ${fmt(r.min_ele)} m, highest ${fmt(c.max_ele)} m. Heights come from a 60 m terrain grid, so the climb figure is approximate.`))}
-  B.append(wxb);weather(wxb,r.start[1],r.start[0]);
+  along(B,r.features,r.profile);B.append(wxb);weather(wxb,r.start[1],r.start[0]);
   if(r.places.length){B.append(el('h4',null,'On and near this trail'));const p=el('div','pois');r.places.forEach(q=>p.append(poi(q)));B.append(p)}
   if(r.nearby.length){B.append(el('h4',null,'Nearby trails'));const n=el('div','grid tight');r.nearby.forEach(q=>n.append(tcard(q)));B.append(n)}
   B.append(el('div','note','Route data from OpenStreetMap contributors. Not checked on the ground: confirm access, permits and conditions before you go.'));f.append(B);show(f);

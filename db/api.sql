@@ -54,11 +54,15 @@ returns json language sql stable as $$
  o as (select * from f order by case when sort='highest' then -coalesce(ele_m,0) end, case when sort='name' then name end, id limit least(lim,100) offset off)
  select json_build_object('total',(select count(*) from f),'items',coalesce((select json_agg(api.pcard(o)) from o),'[]'::json)) $$;
 
+-- Features along trails: filled by osm_features.sh (optional); the empty table keeps the API working without it.
+create table if not exists features (id int primary key, country text, kind text, name text, ele_m int, note text, geom geometry(Point,4326));
+grant select on features to web_anon;
 create or replace function api.trail(tid int) returns json language sql stable as $$
  select json_build_object('card',api.card(t),'photos',api.pics('t',t.id),'description',t.description,'min_ele',t.min_ele,'profile',t.profile,'geom',st_asgeojson(t.geom,6)::json,
   'start',json_build_array(st_x(st_startpoint(st_geometryn(t.geom,1))),st_y(st_startpoint(st_geometryn(t.geom,1)))),
   'places',coalesce((select json_agg(x) from (select api.pcard(p)::jsonb || jsonb_build_object('dist_km',round((st_distance(p.geom::geography,t.geom::geography)/1000)::numeric,1)) x
      from places p where st_dwithin(p.geom,t.geom,0.03) order by st_distance(p.geom,t.geom) limit 12) s),'[]'::json),
+  'features',coalesce((select json_agg(json_build_object('id',f.id,'kind',f.kind,'name',f.name,'ele',f.ele_m,'note',f.note,'x',round(st_x(f.geom)::numeric,5),'y',round(st_y(f.geom)::numeric,5))) from features f where st_dwithin(f.geom,t.geom,0.0015)),'[]'::json),
   'nearby',coalesce((select json_agg(api.card(n)) from (select n.* from trails n where n.id<>t.id and st_dwithin(n.geom,t.geom,0.08) order by (case when n.named then 0 else 1 end), st_distance(n.geom,t.geom), n.score desc limit 6) n),'[]'::json))
  from trails t where t.id=tid $$;
 
