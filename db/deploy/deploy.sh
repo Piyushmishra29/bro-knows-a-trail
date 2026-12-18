@@ -23,8 +23,10 @@ if [ "$WITH_DB" = "--db" ]; then
     until docker compose exec -T db pg_isready -U trails -d trails >/dev/null; do sleep 2; done; \
     docker compose exec -T db psql -U trails -d postgres -v ON_ERROR_STOP=1 -c 'drop database if exists trails with (force)' -c 'create database trails' \
       -c \"do \\\$\\\$begin if not exists (select 1 from pg_roles where rolname='web_anon') then create role web_anon nologin; end if; end\\\$\\\$\" && \
-    docker compose exec -T db pg_restore -U trails -d trails --no-owner -j 4 < trails.dump 2>&1 | tail -5; \
-    docker compose exec -T db psql -U trails -d trails -c 'analyze' && rm -f trails.dump"
+    docker compose cp trails.dump db:/tmp/trails.dump && \
+    docker compose exec -T db pg_restore -U trails -d trails --no-owner -j 4 /tmp/trails.dump 2>&1 | tail -5; \
+    docker compose exec -T db rm -f /tmp/trails.dump; \
+    docker compose exec -T db psql -U trails -d trails -Atc 'analyze; select count(*) from trails' && rm -f trails.dump"
   rm -f "$DUMP"
 fi
 ssh "$HOST" "cd $DEST && docker compose up -d && docker compose restart web && sleep 4 && docker compose ps --format '{{.Name}} {{.Status}}' && docker exec site-trails wget -qO- 'http://127.0.0.1/api/rpc/areas' | head -c 120"
