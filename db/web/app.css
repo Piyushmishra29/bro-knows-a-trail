@@ -419,3 +419,12 @@ html[data-theme=dark] #foot{background:#16110B}
 #tline .tl-s{fill:var(--paper);stroke:var(--Easy);stroke-width:3.5}#tline .tl-h{fill:var(--terra);stroke:var(--paper);stroke-width:2.5;transition:opacity .2s ease}
 @media (prefers-reduced-motion:reduce){#tline .tl-h{display:none}}
 .mcol.wide .mi span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;text-wrap:balance}
+
+/* ---------- parks, region guides ---------- */
+.ppop .pin{margin:.5rem 0 0;font-size:.85rem}.ppop .pst{margin:.5rem 0 0;font-size:.85rem;color:var(--dim)}.ppop .cite{margin:.3rem 0 0;font-size:.75rem;color:var(--dim)}.ppop .btn{margin-top:.7rem;padding:.4rem .8rem;font-size:.85rem}
+.maplibregl-popup-close-button{font-size:1.3rem;padding:.1rem .45rem;color:inherit}
+.guide{margin:.9rem 0 0;padding:.8rem 1rem;border-left:4px solid var(--Easy);border-radius:.3rem;background:var(--card);font-size:.92rem}
+.guide p{margin:0}.guide>p:first-child{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.guide.open>p:first-child{display:block}
+.guide .cite{margin-top:.4rem;font-size:.78rem;color:var(--dim)}.guide .more-t{border:0;background:none;padding:0;margin-top:.3rem;font-weight:700;color:var(--terrad);text-decoration:underline}
+.facts .warn{border-color:var(--terra)}
+.mth.star{background:var(--terra);padding:.28rem;object-fit:contain}
