@@ -8,11 +8,12 @@ Trail maps from [Bro Knows A Spot](https://github.com/Piyushmishra29) — treks,
 
 | File | What's in it |
 |---|---|
-| `maps/all-trails.kml` | Everything in one file: our scouted spots around Bengaluru plus statewide layers for Karnataka, Maharashtra, Tamil Nadu, Himachal Pradesh, Ladakh, Uttarakhand, Kerala and Jammu & Kashmir |
+| `maps/all-trails.kml` | Everything in one file: our scouted spots around Bengaluru plus statewide layers for Karnataka, Maharashtra, Tamil Nadu, Himachal Pradesh, Ladakh, Uttarakhand, Kerala, Jammu & Kashmir, Goa and the East and Northeast states |
 | `maps/new-trails-only.kml` | The statewide and regional layers without our own scouted spots |
 | `maps/sri-lanka.kml` | All of Sri Lanka: hill country trails, peaks, waterfalls, beaches and surf spots, split by region |
 | `maps/bagdogra-treks.kml` | Everything within 125 km of Bagdogra airport: Darjeeling, Sandakphu, Kalimpong and Sikkim up to Dzongri and Goecha La, sorted by distance |
 | `maps/dehradun-treks.kml` | Everything within 100 km of Dehradun: Mussoorie, Rishikesh, Dhanaulti, Chakrata, Nag Tibba side, sorted by distance |
+| `maps/nepal-treks.kml` | Nepal: named trekking routes (Everest, Annapurna, Manaslu, Langtang, Kanchenjunga and more), peaks, passes, lakes and huts, split by region |
 | `maps/mysore-weekend.kml` | Everything within 85 km of Mysore, sorted by distance from the city |
 
 Open a file in Google Earth Pro (File → Open) or Google Earth web (File → Import KML). Folders are split by region so you can switch areas on and off.
