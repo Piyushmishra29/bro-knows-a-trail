@@ -6,7 +6,7 @@
 <link rel="icon" href="brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
 <link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=27">
+<link rel="stylesheet" href="app.css?v=29">
 <script src="vendor/maplibre-gl.js"></script>
 </head><body class="lowz landing">
 <a class="skip" href="#site">Skip to content</a>
@@ -100,8 +100,8 @@
 
   <section class="band close" id="l-close"><div class="wrap">
     <img class="seal" src="brand/seal-terracotta.svg" alt="" width="220" height="220">
-    <p class="tag">Worth the detour.</p>
-    <p>Bro Knows A Spot plans trips to places most itineraries skip. This map is where we keep the trails: all of the open data, plus the spots the crew has scouted on foot.</p>
+    <h2 class="ctitle">Spots the crew has walked</h2>
+    <p>Bro Knows A Spot plans trips to places most itineraries skip. Alongside all the open data, this map carries the spots we have scouted on foot ourselves.</p>
     <div class="hacts"><button class="btn pri big" id="go-scouted">See the scouted spots</button><a class="btn big" href="#about">About this map</a></div>
   </div></section>
  </div>
@@ -109,15 +109,45 @@
  <article id="doc" hidden></article>
 
  <footer id="foot">
+  <svg class="ftrail" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 92 C150 20 270 110 430 66 S690 8 850 58 S1130 118 1290 52 S1500 30 1610 70"/></svg>
+  <div class="wrap fhead">
+    <div><p class="fbig">Worth the detour.</p>
+      <p class="fsub">Free trail maps, built from open data and open-source software. Take them, walk them, improve them.</p></div>
+    <div class="fcta"><button class="btn pri big go-map">Open the map</button>
+      <a class="btn big ghost" href="https://github.com/Piyushmishra29/bro-knows-a-trail" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Source on GitHub</a></div>
+  </div>
   <div class="wrap fgrid">
-    <div class="fbrand"><img src="brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><p class="tag">Worth the detour.</p>
-      <p>Free trail maps for India, Nepal, Bhutan, Sri Lanka and beyond, built from open data.</p></div>
+    <div class="fbrand"><img src="brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270">
+      <p>Bro Knows A Spot plans trips to places most itineraries skip. This is where we keep the trails.</p>
+      <img class="fseal" src="brand/seal-terracotta.svg" alt="" width="220" height="220"></div>
     <nav aria-label="Explore"><h3>Explore</h3><a href="#" data-go="trails">Trail map</a><a href="#" data-go="places">Peaks and places</a><a href="#" data-go="saved">Saved trails</a><a href="#l-picks" data-home>Starting points</a></nav>
     <nav aria-label="Regions"><h3>Regions</h3><div id="fregions"></div></nav>
-    <nav aria-label="About"><h3>About</h3><a href="#about">About this map</a><a href="#credits">Data and credits</a><a href="#safety">Safety and terms</a><a href="#privacy">Privacy</a><a href="#cookies">Cookies and storage</a><a href="https://github.com/Piyushmishra29/bro-knows-a-trail" rel="noopener">Source on GitHub</a></nav>
+    <nav aria-label="About"><h3>About</h3><a href="#about">About this map</a><a href="#credits">Data and credits</a><a href="#safety">Safety and terms</a><a href="#privacy">Privacy</a><a href="#cookies">Cookies and storage</a></nav>
   </div>
+  <section class="wrap foss" aria-labelledby="foss-h">
+    <div class="fosshead"><h3 id="foss-h">Built on open source</h3>
+      <p>16 projects and open datasets this map could not exist without. Ours is open too: code under MIT, data under ODbL.</p></div>
+    <ul class="osslist">
+      <li><a href="https://www.openstreetmap.org/about" rel="noopener"><b>OpenStreetMap</b><span>Every trail line and place</span><em>ODbL 1.0</em></a></li>
+      <li><a href="https://maplibre.org" rel="noopener"><b>MapLibre GL JS</b><span>Draws the map in your browser</span><em>BSD-3-Clause</em></a></li>
+      <li><a href="https://www.postgresql.org" rel="noopener"><b>PostgreSQL</b><span>The database</span><em>PostgreSQL Licence</em></a></li>
+      <li><a href="https://postgis.net" rel="noopener"><b>PostGIS</b><span>Lengths, distances and geometry</span><em>GPL-2.0+</em></a></li>
+      <li><a href="https://github.com/CrunchyData/pg_tileserv" rel="noopener"><b>pg_tileserv</b><span>Map tiles straight from the database</span><em>Apache-2.0</em></a></li>
+      <li><a href="https://postgrest.org" rel="noopener"><b>PostgREST</b><span>The search and trail API</span><em>MIT</em></a></li>
+      <li><a href="https://nginx.org" rel="noopener"><b>nginx</b><span>Serves the site</span><em>BSD-2-Clause</em></a></li>
+      <li><a href="https://osmcode.org/osmium-tool/" rel="noopener"><b>Osmium</b><span>Reads OpenStreetMap extracts</span><em>GPL-3.0</em></a></li>
+      <li><a href="https://download.geofabrik.de" rel="noopener"><b>Geofabrik</b><span>Regional OpenStreetMap downloads</span><em>ODbL 1.0</em></a></li>
+      <li><a href="https://registry.opendata.aws/terrain-tiles/" rel="noopener"><b>Mapzen terrain tiles</b><span>Climb, profiles and 3D terrain</span><em>Open data</em></a></li>
+      <li><a href="https://open-meteo.com" rel="noopener"><b>Open-Meteo</b><span>Trailhead weather</span><em>AGPL-3.0, data CC BY 4.0</em></a></li>
+      <li><a href="https://commons.wikimedia.org" rel="noopener"><b>Wikimedia Commons</b><span>Photos, credited one by one</span><em>CC BY, BY-SA, CC0</em></a></li>
+      <li><a href="https://www.wikidata.org" rel="noopener"><b>Wikidata</b><span>Extra peaks and places</span><em>CC0</em></a></li>
+      <li><a href="https://numpy.org" rel="noopener"><b>NumPy and Pillow</b><span>Elevation maths</span><em>BSD-3-Clause, HPND</em></a></li>
+      <li><a href="https://fonts.google.com/specimen/Archivo" rel="noopener"><b>Archivo</b><span>The interface typeface</span><em>OFL-1.1</em></a></li>
+      <li><a href="https://fonts.google.com/specimen/Shrikhand" rel="noopener"><b>Shrikhand</b><span>The headline typeface</span><em>OFL-1.1</em></a></li>
+    </ul>
+  </section>
   <div class="wrap fine">
-    <p>© 2026 Bro Knows A Spot. Trail and place data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, under the Open Database License. Photos from Wikimedia Commons, credited on each photo. Satellite imagery © Esri. Terrain from Mapzen terrain tiles.</p>
+    <p>© 2026 Bro Knows A Spot. Trail and place data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, under the Open Database License. Photos from Wikimedia Commons, credited on each photo. Satellite imagery © Esri.</p>
     <p>Trail information is unverified. Check locally before you set out. <a href="#credits">Full credits</a></p>
   </div>
  </footer>
