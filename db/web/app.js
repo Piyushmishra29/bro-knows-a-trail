@@ -153,6 +153,7 @@ function pick(p){resetFilters();Object.assign(S,p.set||{});if(p.coll)S.coll=p.co
   map.fitBounds([[p.b[0],p.b[1]],[p.b[2],p.b[3]]],{padding:30,duration:900});listSoon(950)}
 function drawHome(){const H=$('#home');if(H.dataset.done||!S.areas.length)return;H.dataset.done=1;H.textContent='';const tot=k=>S.areas.reduce((n,r)=>n+Number(r[k]),0);
   const seal=el('img','seal');seal.src='brand/seal-terracotta.svg';seal.alt='';H.append(seal,el('h1',null,'Where are you walking this weekend?'),el('p','lede',`${fmt(tot('trails'))} mapped trails and ${fmt(tot('places'))} peaks, waterfalls and forts across India, Nepal, Bhutan and Sri Lanka. Pick a starting point, or zoom the map.`));
+  const rt=sv('svg',{class:'route',viewBox:'0 0 600 40',preserveAspectRatio:'none','aria-hidden':'true'});rt.append(sv('path',{d:'M8 30 C70 4 120 38 190 22 S300 4 370 24 S500 40 592 10'}),sv('circle',{cx:8,cy:30,r:4}));H.append(rt);
   const P=el('div','picks');for(const p of PICKS){const b=el('button','pick'),d=el('div');const[x,y,z]=p.img;b.append(thumbAt(x,y,z));d.append(el('b',null,p.t),el('span',null,p.d));b.append(d);b.onclick=()=>pick(p);P.append(b)}
   H.append(P,el('h2',null,'Every region, by kilometres of trail'));const R=el('div','regions'),mxk=Math.max(...S.areas.map(a=>+a.trail_km||0));
   for(const a of [...S.areas].sort((x,y)=>(y.trail_km||0)-(x.trail_km||0))){const b=el('button','reg'),n=el('div'),bar=el('div','bar'),i=el('i'),c=el('div','n');
