@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The data: what is in the trail map and how it is stored | Bro Knows A Trail</title>
-<meta name="description" content="How many trails, kilometres, places and photos are in Bro Knows A Trail, where the open data comes from, and how it is stored and served.">
+<title>The data: architecture, query plans and numbers behind the trail map | Bro Knows A Trail</title>
+<meta name="description" content="How Bro Knows A Trail stores and serves 82,000 trails: PostGIS schema and indexes, real query plans, vector tiles decoded live in your browser, and the pipeline that turns open data into measured trails.">
 <link rel="canonical" href="https://trails.broknowsaspot.online/data/">
 <meta name="theme-color" content="#0E120F">
 <link rel="icon" href="/brand/favicon-cream-32.png" type="image/png">
@@ -9,53 +9,143 @@
 <style>
 @font-face{font-family:Archivo;src:url(/brand/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Shrikhand;src:url(/brand/shrikhand.woff2) format("woff2");font-display:swap}
-:root{--ink:#0E120F;--card:#151B16;--line:#2B332C;--cream:#F2E9CE;--dim:#A7AEA0;--green:#3FA56B;--glow:#63C48C;--wash:rgba(63,165,107,.18)}
+:root{--ink:#0E120F;--card:#151B16;--deep:#0A0D0B;--line:#2B332C;--cream:#F2E9CE;--dim:#A7AEA0;--green:#3FA56B;--glow:#63C48C;--wash:rgba(63,165,107,.18);
+ --c1:#3FA56B;--c2:#5B8FD8;--c3:#AD9838;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
-html{font-size:clamp(15px,.32vw + 12.5px,20px);scroll-behavior:smooth}
-body{margin:0;background:var(--ink) url(/brand/contours.svg) center top/70rem auto;color:var(--cream);font:400 1rem/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{font-size:clamp(15px,.32vw + 12.5px,20px);scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--ink);color:var(--cream);font:400 1rem/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--glow)}
+button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .num{font-variant-numeric:tabular-nums}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1.2rem;padding:.8rem 1.4rem;background:rgba(14,18,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top img{width:min(12rem,42vw);display:block}
+code,pre,.mono{font-family:var(--mono);font-size:.86em}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1.1rem;padding:.7rem 1.4rem;background:rgba(14,18,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top img{width:min(11rem,40vw);display:block}
 .top .sp{flex:1}
-.top a.l{color:var(--dim);text-decoration:none;font-size:.92rem;min-height:2.75rem;display:inline-flex;align-items:center}
+.top a.l{color:var(--dim);text-decoration:none;font-size:.9rem;min-height:2.75rem;display:inline-flex;align-items:center}
 .top a.l:hover{color:var(--cream)}
-.top a.go{padding:0 1.1rem;min-height:2.6rem;display:inline-flex;align-items:center;border-radius:.6rem;background:var(--green);color:#0E120F;font-weight:800;text-decoration:none}
-.wrap{width:min(100% - 2.4rem,80rem);margin:0 auto;padding:0 0 4rem}
-.hero{padding:clamp(2.5rem,7vw,6rem) 0 1rem}
-.hero h1{margin:0;font:400 clamp(3rem,8.5vw,7.5rem)/.92 Shrikhand,serif}
-.hero p{max-width:44rem;margin:1.2rem 0 0;font-size:1.2rem;color:var(--dim)}
+.top a.go{padding:0 1.1rem;min-height:2.6rem;display:inline-flex;align-items:center;border-radius:.6rem;background:var(--green);color:#0E120F;font-weight:800;text-decoration:none;white-space:nowrap}
+.wrap{width:min(100% - 2.4rem,84rem);margin:0 auto;padding:0 0 4rem}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2rem 3rem;align-items:center;padding:clamp(1.5rem,4vw,3.5rem) 0 0}
+.hero h1{margin:0;font:400 clamp(3.2rem,8vw,7.5rem)/.92 Shrikhand,serif}
+.hero p{max-width:36rem;margin:1.2rem 0 0;font-size:1.12rem;color:var(--dim)}
+.hero p b{color:var(--cream);font-weight:600}
+.wire-read{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:1rem 2.2rem;margin:1.8rem 0 0}
+.wire-read div{min-width:0}
+.wire-read dt{color:var(--dim);font-size:.82rem}
+.wire-read dd{margin:.1rem 0 0;font:600 1.5rem/1.1 var(--mono);color:var(--glow);min-height:1.7rem}
+.mapbox{position:relative;aspect-ratio:3.8/3.35;width:100%;max-width:46rem;justify-self:end;border:1px solid var(--line);border-radius:1.2rem;background:var(--deep);overflow:hidden}
+.mapbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapbox .lb{position:absolute;transform:translate(-50%,-50%);font-size:.78rem;font-weight:600;color:var(--cream);opacity:.78;white-space:nowrap;text-shadow:0 0 .5rem var(--deep),0 0 .2rem var(--deep);pointer-events:none}
+.mapbox .cap{position:absolute;left:.9rem;bottom:.7rem;right:.9rem;color:var(--dim);font:500 .74rem var(--mono)}
 .big{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
-.big div{padding:1.3rem 1.3rem 1.2rem;border:1px solid var(--line);border-radius:1rem;background:var(--card)}
-.big div:first-child{background:linear-gradient(135deg,#1F6B45,#17533A);border-color:#2F8F5B}
-.big b{display:block;font:800 clamp(2.3rem,4.2vw,3.8rem)/1 Archivo,sans-serif;font-stretch:75%}
+.big div{padding:1.2rem 1.3rem 1.1rem;border:1px solid var(--line);border-radius:1rem;background:var(--card)}
+.big b{display:block;font:800 clamp(2.2rem,3.8vw,3.5rem)/1 Archivo,sans-serif;font-stretch:75%}
 .big span{display:block;margin-top:.4rem;font-weight:600}
 .big small{display:block;margin-top:.15rem;color:var(--dim);font-size:.86rem}
-.big div:first-child small{color:rgba(242,233,206,.8)}
-section{margin-top:clamp(3rem,6vw,5rem)}
-section>h2{margin:0;font:400 clamp(2rem,4vw,3.2rem)/1 Shrikhand,serif}
-section>p.lede{max-width:46rem;margin:.7rem 0 0;color:var(--dim);font-size:1.08rem}
-/* flow */
-.flow{display:grid;grid-template-columns:1fr auto 1.15fr auto 1fr;gap:0 1rem;margin-top:1.8rem;align-items:stretch}
-.col{display:flex;flex-direction:column;gap:.6rem}
-.col>h3{margin:0 0 .3rem;font:800 1.25rem Archivo,sans-serif;font-stretch:75%}
-.col>h3 small{display:block;font:400 .86rem Archivo,sans-serif;font-stretch:100%;color:var(--dim)}
-.node{padding:.8rem .95rem;border:1px solid var(--line);border-radius:.8rem;background:var(--card)}
-.node b{display:block;font-weight:700}
-.node span{display:block;color:var(--dim);font-size:.88rem}
-.col.mid{padding:1rem;border:1.5px solid #2F8F5B;border-radius:1.1rem;background:linear-gradient(180deg,rgba(31,107,69,.28),rgba(21,27,22,.6))}
-.col.mid .node{background:rgba(14,18,15,.6)}
-.col.mid .node i{float:right;font-style:normal;font-weight:800;font-stretch:75%}
-.arrow{align-self:center;width:3.2rem;color:var(--glow)}
-.arrow svg{display:block;width:100%}
-.flow-note{margin:1.2rem 0 0;color:var(--dim);font-size:.92rem;max-width:52rem}
-/* panels */
-.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;margin-top:1.6rem}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+section{margin-top:clamp(3.5rem,7vw,6rem)}
+section>h2{margin:0;font:800 clamp(2rem,4.2vw,3.4rem)/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:-.01em}
+section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08rem}
 .panel{padding:1.3rem 1.4rem 1.4rem;border:1px solid var(--line);border-radius:1rem;background:var(--card);min-width:0}
 .panel h3{margin:0;font:800 1.3rem/1.15 Archivo,sans-serif;font-stretch:75%}
 .panel>p{margin:.2rem 0 0;color:var(--dim);font-size:.9rem}
+.seg{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.seg button{min-height:2.75rem;padding:0 1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);cursor:pointer;font-weight:600}
+.seg button:hover{border-color:var(--green)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#0E120F}
+/* request tracer */
+.trace{position:relative;display:grid;grid-template-columns:1fr 1fr 1.15fr 1.25fr 1.25fr;gap:2.6rem;align-items:center;margin-top:1.4rem;padding:1.6rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--deep)}
+.trace svg.wire{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.trace svg path{fill:none;stroke:var(--glow);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 7}
+.trace svg circle{fill:var(--cream);opacity:0}
+.hop{position:relative;z-index:1;padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:.8rem;background:var(--card);transition:border-color .2s,background-color .2s}
+.hop b{display:block;font-weight:700;line-height:1.2}
+.hop span{display:block;margin-top:.2rem;color:var(--dim);font-size:.82rem;line-height:1.35}
+.hop.on{border-color:var(--glow);background:#1A2A20}
+.hop.skip{opacity:.45}
+.svc{display:grid;gap:.7rem;position:relative;z-index:1}
+.tr-out{display:grid;grid-template-columns:1.3fr 1fr;gap:1rem;margin-top:1rem}
+.panel>.tr-url{margin:0 0 .9rem;font:500 .84rem var(--mono);color:var(--glow);overflow-wrap:anywhere}
+.panel>.tr-say{margin:.9rem 0 0;color:var(--cream);font-size:.98rem;min-height:3em}
+.wf{display:flex;height:1.5rem;gap:2px;border-radius:4px;overflow:hidden;background:var(--deep)}
+.wf i{display:block;min-width:3px;border-radius:4px}
+.wf i:nth-child(1){background:var(--c2)}.wf i:nth-child(2){background:var(--c1)}.wf i:nth-child(3){background:var(--c3)}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:.6rem 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--dim)}
+.key li::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.45rem;border-radius:2px;background:var(--k);vertical-align:-.05em}
+.key b{color:var(--cream);font:600 .9em var(--mono)}
+.facts{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.35rem 1rem;margin:0;font-size:.9rem}
+.facts dt{color:var(--dim)}
+.facts dd{margin:0;font:500 .92em var(--mono);overflow-wrap:anywhere}
+/* tile inspector */
+.tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-top:1rem}
+.tilecv{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:1rem;background:var(--deep);overflow:hidden;touch-action:pan-y}
+.tilecv canvas{position:absolute;inset:0;width:100%;height:100%}
+.tilecv .tk{position:absolute;left:.8rem;bottom:.6rem;margin:0;padding:.3rem .6rem;border-radius:.4rem;background:rgba(10,13,11,.8)}
+.tilecv .empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--dim);padding:1rem;text-align:center}
+.zoom{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+.zoom button{width:2.75rem;padding:0;font-size:1.3rem;line-height:1}
+.zoom output{min-width:3.2rem;text-align:center;font:600 1rem var(--mono)}
+.hex{margin:1rem 0 0;padding:.8rem .9rem;border-radius:.6rem;background:var(--deep);color:var(--dim);font-size:.8rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.hex b{color:var(--glow);font-weight:600}
+.props{margin:1rem 0 0;padding:.8rem .9rem;border:1px dashed var(--line);border-radius:.6rem;min-height:6.5rem}
+.props p{margin:0;color:var(--dim);font-size:.9rem}
+/* plans */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem;margin-top:1rem}
+.plan pre{margin:.9rem 0 0;padding:1rem;border-radius:.6rem;background:var(--deep);color:var(--dim);line-height:1.6;overflow-x:auto;white-space:pre;tab-size:2}
+.plan pre b{color:var(--cream);font-weight:600}
+.plan pre i{color:var(--glow);font-style:normal}
+.ptime{display:flex;flex-wrap:wrap;gap:.4rem 2.2rem;margin:.2rem 0 1rem}
+.ptime div b{display:block;font:800 clamp(2rem,3.4vw,3rem)/1 Archivo,sans-serif;font-stretch:75%;color:var(--glow)}
+.ptime div span{color:var(--dim);font-size:.86rem}
+.pn{position:relative;margin-left:calc(var(--d,0)*1.3rem);margin-top:.45rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:var(--deep);isolation:isolate;overflow:hidden}
+.pn::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--w,0%);min-width:3px;background:var(--wash)}
+.pn b{font-weight:700}
+.pn em{font-style:normal;color:var(--glow);font-family:var(--mono);font-size:.86em}
+.pn .m{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;margin-top:.15rem;color:var(--dim);font:500 .8rem var(--mono)}
+.pn .m b{color:var(--cream);font-weight:600}
+.pn .c{margin-top:.15rem;color:var(--dim);font:500 .76rem var(--mono);overflow-wrap:anywhere}
+/* storage */
+.store{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-top:1.4rem}
+.tb{margin-top:1.1rem}
+.tb h4{display:flex;align-items:baseline;gap:.6rem;margin:0;font:600 1rem var(--mono)}
+.tb h4 small{margin-left:auto;color:var(--cream);font:800 1.05rem Archivo,sans-serif;font-stretch:75%}
+.tb h4 span{color:var(--dim);font:400 .8rem Archivo,sans-serif}
+.bar{display:flex;gap:2px;height:1.1rem;margin-top:.35rem;border-radius:4px;overflow:hidden}
+.bar i{display:block;min-width:2px;border-radius:4px}
+.tb p{margin:.3rem 0 0;color:var(--dim);font:500 .78rem var(--mono)}
+.ix{list-style:none;margin:1rem 0 0;padding:0}
+.ix li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.1rem .7rem;align-items:center;padding:.45rem .6rem;border-radius:.5rem;isolation:isolate}
+.ix li::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--w,0%);min-width:3px;border-radius:.5rem;background:var(--wash)}
+.ix .am{padding:.05rem .45rem;border:1px solid var(--line);border-radius:.35rem;font:600 .74rem var(--mono);color:var(--cream);min-width:3.6rem;text-align:center}
+.ix .am.gist{border-color:var(--green);color:var(--glow)}
+.ix .nm{font:500 .84rem var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ix .df{grid-column:2;color:var(--dim);font:500 .74rem var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ix .sz{grid-row:1/span 2;grid-column:3;font:800 1rem Archivo,sans-serif;font-stretch:75%;white-space:nowrap}
+.geo{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem}
+.geo div{padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.9rem;background:var(--card)}
+.geo b{display:block;font:800 2rem/1 Archivo,sans-serif;font-stretch:75%}
+.geo span{display:block;margin-top:.3rem;color:var(--dim);font-size:.86rem}
+/* pipeline */
+.pipe{position:relative;margin-top:1.8rem;padding-left:3.2rem}
+.rail{position:absolute;left:.95rem;top:.6rem;bottom:.6rem;width:4px;border-radius:2px;background:radial-gradient(circle,var(--line) 1.6px,transparent 2px) center top/4px 11px repeat-y}
+.rail i{position:absolute;inset:0;border-radius:2px;background:var(--glow);transform-origin:top;transform:scaleY(0)}
+.step{position:relative;padding:0 0 2.2rem;max-width:58rem}
+.step::before{content:attr(data-n);position:absolute;left:-3.2rem;top:-.1rem;width:2.3rem;height:2.3rem;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:50%;background:var(--ink);color:var(--dim);font:800 1rem Archivo,sans-serif;transition:border-color .25s,color .25s,background-color .25s}
+.step.on::before{border-color:var(--glow);background:var(--green);color:#0E120F}
+.step h3{margin:0;font:800 1.45rem/1.15 Archivo,sans-serif;font-stretch:75%}
+.step p{margin:.35rem 0 0;color:var(--dim)}
+.step pre{margin:.7rem 0 0;padding:.8rem 1rem;border-radius:.6rem;border:1px solid var(--line);background:var(--deep);color:var(--cream);line-height:1.6;overflow-x:auto}
+.step pre span{color:var(--dim)}
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem}
+.stack div{padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.9rem;background:var(--card)}
+.stack b{display:block;font-weight:700}
+.stack i{display:block;font:500 .8rem var(--mono);color:var(--glow);font-style:normal}
+.stack span{display:block;margin-top:.3rem;color:var(--dim);font-size:.86rem;line-height:1.4}
+.note{margin:1.2rem 0 0;color:var(--dim);font-size:.92rem;max-width:56rem}
+/* numbers (lists) */
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;margin-top:1.6rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
 .rows{list-style:none;margin:1rem 0 0;padding:0}
 .rows li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem;align-items:center;padding:.55rem .7rem;border-radius:.5rem;isolation:isolate}
 .rows li+li{margin-top:2px}
@@ -71,54 +161,146 @@ section>p.lede{max-width:46rem;margin:.7rem 0 0;color:var(--dim);font-size:1.08r
 .colx{display:flex;gap:2px;padding:.45rem .2rem 0}
 .colx span{flex:1;text-align:center;color:var(--dim);font-size:.76rem;line-height:1.2}
 .foot{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--dim);font-size:.86rem}
-@media (max-width:1000px){.big{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}
- .flow{grid-template-columns:1fr;gap:.4rem}.arrow{width:2.4rem;justify-self:center;transform:rotate(90deg);margin:.2rem 0}}
-@media (max-width:560px){.top a.l{display:none}.big b{font-size:2.1rem}.colx span{font-size:.66rem}}
-@media (prefers-reduced-motion:no-preference){.rows li::before{transition:width .5s ease}}
+@media (max-width:1100px){.top a.l{display:none}}
+@media (max-width:1000px){.hero{grid-template-columns:1fr}.mapbox{justify-self:stretch;max-width:none}.big{grid-template-columns:1fr 1fr}.grid2,.grid3,.tile,.plan,.store,.tr-out{grid-template-columns:1fr}
+ .trace{grid-template-columns:1fr;gap:1.6rem;padding:1.1rem}.svc{grid-template-columns:repeat(3,1fr);gap:.5rem}.svc .hop span{display:none}.geo,.stack{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.big b{font-size:2.1rem}.colx span{font-size:.66rem}.wire-read{grid-template-columns:1fr 1fr;gap:.9rem 1.4rem}.wire-read dd{font-size:1.25rem}.mapbox .lb{font-size:.68rem}
+ .pipe{padding-left:2.7rem}.step::before{left:-2.7rem;width:2rem;height:2rem}.rail{left:.8rem}.zoom{margin-left:0}.svc .hop{padding:.6rem .5rem}.svc .hop b{font-size:.84rem}.pn{margin-left:calc(var(--d,0)*.55rem)}}
+@media (prefers-reduced-motion:no-preference){.rows li::before,.ix li::before,.pn::before{transition:width .5s ease}.bar i,.wf i{transition:flex-grow .5s ease}}
 </style></head>
 <body>
-<header class="top"><a href="/" aria-label="Trail map home"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot"></a><span class="sp"></span><a class="l" href="#stored">How it is stored</a><a class="l" href="#numbers">The numbers</a><a class="go" href="/#explore">Open the map</a></header>
+<header class="top"><a href="/" aria-label="Trail map home"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot"></a><span class="sp"></span><a class="l" href="#path">Request path</a><a class="l" href="#tiles">Tiles</a><a class="l" href="#plans">Query plans</a><a class="l" href="#storage">Storage</a><a class="l" href="#pipeline">Pipeline</a><a class="l" href="#numbers">Numbers</a><a class="go" href="/#explore">Open the map</a></header>
 <div class="wrap">
   <div class="hero">
-    <h1>The data.</h1>
-    <p>Everything on the trail map is open data, gathered, cleaned and measured by us. This is what is in it, where it comes from and how it is kept. <span id="asof"></span></p>
-    <div class="big">
-      <div><b class="num" id="b-km">–</b><span>kilometres of trail</span><small id="b-km-s"></small></div>
-      <div><b class="num" id="b-tr">–</b><span>trails</span><small id="b-tr-s"></small></div>
-      <div><b class="num" id="b-pl">–</b><span>places</span><small>peaks, waterfalls, forts, lakes</small></div>
-      <div><b class="num" id="b-pt">–</b><span>GPS points</span><small>that draw every route line</small></div>
+    <div>
+      <h1>The data.</h1>
+      <p>The map on this page is <b>not an image</b>. Your browser has just fetched raw vector tiles from our tile server, parsed the protobuf with about sixty lines of JavaScript, and stroked every line onto a canvas. These are the numbers from that run.</p>
+      <dl class="wire-read" aria-live="polite">
+        <div><dt>Tiles fetched</dt><dd class="num" id="h-t">0</dd></div>
+        <div><dt>On the wire</dt><dd class="num" id="h-w">0 KB</dd></div>
+        <div><dt>Decoded in</dt><dd class="num" id="h-ms">0 ms</dd></div>
+        <div><dt>Trail lines</dt><dd class="num" id="h-f">0</dd></div>
+        <div><dt>Vertices</dt><dd class="num" id="h-p">0</dd></div>
+        <div><dt>Drawn in</dt><dd class="num" id="h-d">…</dd></div>
+      </dl>
     </div>
+    <div class="mapbox" id="mapbox"><canvas id="hc" role="img" aria-label="Every major trail in India, Nepal, Bhutan, Sri Lanka and Cambodia, drawn from vector tiles"></canvas><div class="cap" id="h-cap">/tiles/public.trails_major/5/{x}/{y}.pbf</div></div>
+  </div>
+  <div class="big">
+    <div><b class="num" id="b-km">–</b><span>kilometres of trail</span><small id="b-km-s"></small></div>
+    <div><b class="num" id="b-tr">–</b><span>trails</span><small id="b-tr-s"></small></div>
+    <div><b class="num" id="b-pl">–</b><span>places</span><small>peaks, waterfalls, forts, lakes</small></div>
+    <div><b class="num" id="b-pt">–</b><span>GPS points</span><small>that draw every route line</small></div>
   </div>
 
-  <section id="stored">
-    <h2>From open data to your screen.</h2>
-    <p class="lede">Three steps. Open sources go in, one database holds everything, and the map asks it for only the piece you are looking at.</p>
-    <div class="flow">
-      <div class="col"><h3>Comes from<small>open, credited sources</small></h3>
-        <div class="node"><b>OpenStreetMap</b><span>Trail lines, peaks, water, huts, campsites</span></div>
-        <div class="node"><b>Elevation model</b><span>Open terrain tiles: climb, descent, steepness, profile</span></div>
-        <div class="node"><b>Wikipedia and Wikidata</b><span>Stories, names, park facts</span></div>
-        <div class="node"><b>Wikimedia Commons</b><span>Openly licensed photos, with credit</span></div>
-        <div class="node"><b>NASA POWER</b><span>Monthly temperature and rain, for best season</span></div>
-        <div class="node"><b>Our own scouting</b><span>Spots we have been to ourselves</span></div>
+  <section id="path">
+    <h2>Follow one request, end to end.</h2>
+    <p class="lede">Pick a request. This page sends it for real and reads the timings your own browser recorded. If nginx already holds the answer, the request turns back there and the database is never asked.</p>
+    <div class="seg" id="tr-btn">
+      <button type="button" data-k="tile">A map tile</button>
+      <button type="button" data-k="card">A trail card</button>
+      <button type="button" data-k="search">A search</button>
+      <button type="button" data-k="photo">A photo</button>
+    </div>
+    <div class="trace" id="trace">
+      <svg class="wire" aria-hidden="true"><path id="tw"/><circle id="td" r="6"/></svg>
+      <div class="hop" data-h="you"><b>Your browser</b><span>MapLibre GL JS draws with WebGL</span></div>
+      <div class="hop" data-h="edge"><b>Edge proxy</b><span>Terminates TLS, one certificate per site</span></div>
+      <div class="hop" data-h="nginx"><b>nginx</b><span>gzip, one-hour response cache, rate limits, WebP by Accept header</span></div>
+      <div class="svc">
+        <div class="hop" data-h="api"><b>PostgREST</b><span>/api/rpc/* maps to SQL functions</span></div>
+        <div class="hop" data-h="tiles"><b>pg_tileserv</b><span>/tiles/{z}/{x}/{y}.pbf</span></div>
+        <div class="hop" data-h="files"><b>Files on disk</b><span>HTML, CSS, JS, photos</span></div>
       </div>
-      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6"/><path d="M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="col mid"><h3>Lives in<small>one PostgreSQL + PostGIS database, <span id="dbsize"></span></small></h3><div id="stores"></div></div>
-      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 6"/><path d="M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="col"><h3>Reaches you as<small>only what your screen needs</small></h3>
-        <div class="node"><b>Map tiles</b><span>The database cuts trail lines into small squares for the area in view</span></div>
-        <div class="node"><b>Trail and place cards</b><span>One request returns the facts, profile and photos for what you tapped</span></div>
-        <div class="node"><b>Search</b><span>Names matched as you type</span></div>
-        <div class="node"><b>Trail pages</b><span>A plain page per named trek, readable by search engines</span></div>
-        <div class="node"><b>The map in your browser</b><span>Drawn on your device, in 3D where it can</span></div>
+      <div class="hop" data-h="db"><b>PostgreSQL + PostGIS</b><span>The API connects as a role that can only read</span></div>
+    </div>
+    <div class="tr-out">
+      <div class="panel"><p class="tr-url" id="tr-url">Choose a request above.</p>
+        <div class="wf" id="tr-wf" role="img" aria-label="Where the time went"><i style="flex:1 1 0"></i><i style="flex:1 1 0"></i><i style="flex:1 1 0"></i></div>
+        <ul class="key"><li style="--k:var(--c2)">Connect <b id="tr-a">–</b></li><li style="--k:var(--c1)">Waiting for first byte <b id="tr-b">–</b></li><li style="--k:var(--c3)">Download <b id="tr-c">–</b></li></ul>
+        <p class="tr-say" id="tr-say" aria-live="polite"></p></div>
+      <div class="panel"><dl class="facts" id="tr-facts"><dt>Status</dt><dd>–</dd><dt>Protocol</dt><dd>–</dd><dt>Cache</dt><dd>–</dd><dt>Type</dt><dd>–</dd><dt>On the wire</dt><dd>–</dd><dt>After decoding</dt><dd>–</dd></dl></div>
+    </div>
+  </section>
+
+  <section id="tiles">
+    <h2>Open a tile and look inside.</h2>
+    <p class="lede">The map never downloads the dataset. It asks for one square at a time and PostGIS cuts it on demand: clip to the square, snap to a 4096 unit grid, encode as protobuf. Here is one, fetched and decoded on this page. Point at a line to read its attributes.</p>
+    <div class="seg" id="ti-btn">
+      <button type="button" data-p="75.25,13.13">Kudremukh</button>
+      <button type="button" data-p="83.87,28.5">Annapurna</button>
+      <button type="button" data-p="73.4,18.83">Sahyadri</button>
+      <button type="button" data-p="80.8,6.8">Sri Lanka hills</button>
+      <button type="button" data-p="89.4,27.45">Bhutan</button>
+      <span class="zoom"><button type="button" id="ti-out" aria-label="Zoom out">−</button><output id="ti-z">z 11</output><button type="button" id="ti-in" aria-label="Zoom in">+</button></span>
+    </div>
+    <div class="tile">
+      <div class="tilecv" id="ti-box"><canvas id="tc" role="img" aria-label="Decoded vector tile"></canvas><div class="empty" id="ti-empty">No trails in this square. Try another place or zoom out.</div><ul class="key tk"><li style="--k:#F2E9CE">Named trek</li><li style="--k:#3FA56B">Unnamed path</li></ul></div>
+      <div class="panel">
+        <p class="tr-url" id="ti-url"></p>
+        <dl class="facts" id="ti-facts"></dl>
+        <div class="hex mono" id="ti-hex"></div>
+        <div class="props" id="ti-props"><p>Point at a line, or tap it, to read what the tile carries for that trail.</p></div>
       </div>
     </div>
-    <p class="flow-note">It all runs on one server we operate in India. Photos are not copied: we keep the link and the credit and load them from Wikimedia. Visits are counted without cookies. The code is public on <a href="https://github.com/Piyushmishra29/bro-knows-a-trail">GitHub</a>.</p>
+  </section>
+
+  <section id="plans">
+    <h2>What the planner actually does.</h2>
+    <p class="lede">Four queries the site runs all day, with the plan PostgreSQL chose and the time each step took. Captured with <code>EXPLAIN (ANALYZE, BUFFERS)</code> on the live database<span id="pl-at"></span>.</p>
+    <div class="seg" id="pl-btn" role="tablist"></div>
+    <div class="plan">
+      <div class="panel"><h3 id="pl-t"></h3><p id="pl-w"></p><pre id="pl-sql" class="mono"></pre></div>
+      <div class="panel"><div class="ptime"><div><b class="num" id="pl-ex">–</b><span>execution</span></div><div><b class="num" id="pl-pl">–</b><span>planning</span></div><div><b class="num" id="pl-bf">–</b><span>8 KB pages read, all from memory</span></div></div><div id="pl-tree"></div></div>
+    </div>
+  </section>
+
+  <section id="storage">
+    <h2>What sits on disk.</h2>
+    <p class="lede">One database. Geometry is stored as <code>MultiLineString</code> in WGS 84 (SRID 4326) and only projected to Web Mercator at the moment a tile is cut. Sizes are read from the system catalog.</p>
+    <div class="geo" id="geo"></div>
+    <div class="store">
+      <div class="panel"><h3>Every table, by what it is made of</h3><p>Each bar is one table split into row data, oversized values moved out of line (TOAST) and indexes.</p>
+        <ul class="key"><li style="--k:var(--c1)">Row data</li><li style="--k:var(--c2)">TOAST</li><li style="--k:var(--c3)">Indexes</li></ul>
+        <div id="tbl"></div></div>
+      <div class="panel"><h3>Indexes</h3><p>GiST for anything spatial, GIN for text search, B-tree for sorting and filters.</p><ul class="ix" id="ix"></ul></div>
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <h2>How a line becomes a trail.</h2>
+    <p class="lede">Open data arrives as millions of unconnected line pieces. Six steps turn it into trails with a measured climb.</p>
+    <div class="pipe" id="pipe"><div class="rail" aria-hidden="true"><i id="rail"></i></div>
+      <div class="step" data-n="1"><h3>Pull every footpath from OpenStreetMap</h3><p>Paths, tracks and hiking routes for five countries, state by state, fetched from the Overpass API in parallel and loaded into staging tables.</p></div>
+      <div class="step" data-n="2"><h3>Throw out what is not a trail</h3><p>City footpaths are dropped by testing the midpoint of each way against a built-up area mask. Designated cycle ways, mountain bike tracks, private and indoor ways go too.</p>
+        <pre class="mono">where not exists (
+  select 1 from osm_urban u
+  where st_intersects(u.geom, st_lineinterpolatepoint(w.geom, 0.5)))</pre></div>
+      <div class="step" data-n="3"><h3>Stitch pieces into routes</h3><p>Ways that touch are clustered into one network, and pieces that share a name or a hiking relation are merged, so a trek mapped in forty pieces becomes one <code>MultiLineString</code> row.</p>
+        <pre class="mono">st_clusterdbscan(geom, 0.00001, 1) over (partition by country)</pre></div>
+      <div class="step" data-n="4"><h3>Drape it over the terrain</h3><p>Each route is resampled every 50 m and every sample is read from open elevation tiles at zoom 11. A five-sample moving average removes sensor noise, and a climb only counts once it has risen 6 m, so flat ground does not add up to a fake ascent.</p>
+        <pre class="mono">elevation_m = R * 256 + G + B / 256 - 32768   <span>-- one pixel of a Terrarium tile</span>
+if e - ref >= 6: gain += e - ref; ref = e      <span>-- hysteresis</span>
+elif e < ref:    ref = e</pre></div>
+      <div class="step" data-n="5"><h3>Rate it</h3><p>Difficulty and time come from distance and climb only, the same way for every trail, so a rating in Nepal means what it means in Kerala.</p>
+        <pre class="mono">score = km + gain_m / 100      <span>-- under 5 easy, under 13 moderate, else hard</span>
+hours = km / 4 + gain_m / 600</pre></div>
+      <div class="step" data-n="6"><h3>Enrich and publish</h3><p>Monthly climate normals from NASA POWER, the park each trail crosses, a Wikipedia story only where the article is geo-verified, and water, shelter and viewpoints within about 150 m. A simplified copy feeds the low zoom tiles.</p>
+        <pre class="mono">st_dwithin(f.geom, t.geom, 0.0015)             <span>-- features along the trail</span>
+st_simplify(geom, 0.0008)                      <span>-- trails_major, for low zooms</span></pre></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>What runs it.</h2>
+    <p class="lede">Five containers on one server we operate in India. No framework, no build step, no ORM: the front end is three hand-written files and every API route is a SQL function.</p>
+    <div class="stack" id="stk"></div>
+    <p class="note">Photos are not copied: we keep the link and the credit and load them from Wikimedia. Visits are counted without cookies. The code is public on <a href="https://github.com/Piyushmishra29/bro-knows-a-trail">GitHub</a>.</p>
   </section>
 
   <section id="numbers">
     <h2>What is in it.</h2>
-    <p class="lede">Counted straight from the database.</p>
+    <p class="lede">Counted straight from the database. <span id="asof"></span></p>
     <div class="grid2">
       <div class="panel"><h3>Biggest regions, by kilometres of trail</h3><p>Nepal leads because its trekking routes are the best mapped, not because the rest has less to walk.</p><ul class="rows" id="regions"></ul></div>
       <div class="panel"><h3>By country</h3><p>Kilometres of trail, with trails and places.</p><ul class="rows" id="countries"></ul>
@@ -135,26 +317,24 @@ section>p.lede{max-width:46rem;margin:.7rem 0 0;color:var(--dim);font-size:1.08r
       <div class="panel"><h3>Photo licences</h3><p id="ph-s"></p><ul class="rows" id="lic"></ul></div>
     </div>
   </section>
-  <p class="foot">Map data © OpenStreetMap contributors (ODbL). Stories from Wikipedia (CC BY-SA). Photos from Wikimedia Commons under their own licences. Climate from NASA POWER. <a href="/">Back to the trail map</a></p>
+  <p class="foot">Map data © OpenStreetMap contributors (ODbL). Elevation from open terrain tiles. Stories from Wikipedia (CC BY-SA). Photos from Wikimedia Commons under their own licences. Climate from NASA POWER. <a href="/">Back to the trail map</a></p>
 </div>
 <script>
 const $=s=>document.querySelector(s),fmt=n=>Number(n||0).toLocaleString('en-IN');
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
-const size=b=>b>=1e9?(b/1073741824).toFixed(1)+' GB':b>=1048576?Math.round(b/1048576)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const size=b=>b>=1e9?(b/1073741824).toFixed(1)+' GB':b>=1048576?(b/1048576>=10?Math.round(b/1048576):(b/1048576).toFixed(1))+' MB':Math.max(1,Math.round(b/1024))+' KB';
 const short=n=>n>=1e7?(n/1e6).toFixed(1)+' million':fmt(n);
 function rows(id,items){const ul=$(id);ul.textContent='';const mx=Math.max(...items.map(i=>i.v),1);
   for(const it of items){const li=document.createElement('li');li.style.setProperty('--w',(it.v/mx*100).toFixed(1)+'%');
     const n=document.createElement('span');n.className='n';n.textContent=it.n;const c=document.createElement('span');c.className='c num';c.textContent=it.c??fmt(it.v);
     if(it.u){const u=document.createElement('small');u.textContent=' '+it.u;c.append(u)}li.append(n,c);
     if(it.s){const s=document.createElement('span');s.className='s';s.textContent=it.s;li.append(s)}ul.append(li)}}
+
 fetch('/api/rpc/data_stats').then(r=>r.json()).then(d=>{const t=d.totals;
   $('#asof').textContent='Counted on '+new Date(d.at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'.';
   $('#b-km').textContent=fmt(t.km);$('#b-km-s').textContent=(t.km/40075).toFixed(1)+' times round the Earth';
   $('#b-tr').textContent=fmt(t.trails);$('#b-tr-s').textContent=fmt(t.countries)+' countries, '+fmt(t.regions)+' regions';
   $('#b-pl').textContent=fmt(t.places);$('#b-pt').textContent=short(t.points);
-  const tot=d.stores.reduce((a,s)=>a+s.bytes,0);$('#dbsize').textContent=size(tot);
-  const box=$('#stores');for(const s of d.stores){const n=document.createElement('div');n.className='node';n.style.marginTop='.6rem';const i=document.createElement('i');i.className='num';i.textContent=size(s.bytes);
-    const b=document.createElement('b');b.textContent=s.name+'  ';const r=document.createElement('span');r.textContent=fmt(s.rows)+' rows. '+s.what+'.';n.append(i,b,r);box.append(n)}
   rows('#regions',d.regions.map(r=>({n:r.name,v:r.km,u:'km',s:fmt(r.trails)+' trails'})));
   rows('#countries',d.countries.map(r=>({n:r.name,v:r.km,u:'km',s:fmt(r.trails)+' trails, '+fmt(r.places)+' places'})));
   rows('#diff',d.difficulty.map(r=>({n:cap(r.name),v:r.trails,u:'trails',s:fmt(r.km)+' km'})));
@@ -166,6 +346,165 @@ fetch('/api/rpc/data_stats').then(r=>r.json()).then(d=>{const t=d.totals;
   $('#ph-s').textContent=fmt(t.photos)+' photos on '+fmt(t.photo_subjects)+' trails and places.';
   rows('#lic',d.licenses.map(r=>({n:r.name,v:r.n})));
 }).catch(()=>{$('#asof').textContent='The numbers could not be loaded. Reload to try again.'});
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ms=v=>v==null||isNaN(v)?'–':v<1?v.toFixed(2)+' ms':v<10?v.toFixed(1)+' ms':Math.round(v)+' ms';
+const ll2t=(lon,lat,z)=>{const n=2**z;return[(lon+180)/360*n,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n]};
+const abs=u=>new URL(u,location.href).href;
+const once=(node,fn)=>{if(!('IntersectionObserver'in window)){fn();return}const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},{rootMargin:'0px 0px -15% 0px'});o.observe(node)};
+
+/* ---- a minimal Mapbox Vector Tile reader: protobuf varints, zigzag deltas ---- */
+function PB(b,p,e){this.b=b;this.p=p||0;this.e=e==null?b.length:e}
+PB.prototype.v=function(){let r=0,s=1,c;do{c=this.b[this.p++];r+=(c&127)*s;s*=128}while(c>=128&&this.p<=this.e);return r};
+PB.prototype.skip=function(t){if(t===0)this.v();else if(t===2)this.p+=this.v();else if(t===5)this.p+=4;else if(t===1)this.p+=8;else this.p=this.e};
+PB.prototype.each=function(cb){while(this.p<this.e){const k=this.v(),at=this.p;cb(k>>>3,k&7,this);if(this.p===at)this.skip(k&7)}};
+PB.prototype.sub=function(){const l=this.v(),s=new PB(this.b,this.p,this.p+l);this.p+=l;return s};
+const TD=new TextDecoder();
+const pstr=r=>{const l=r.v(),s=TD.decode(r.b.subarray(r.p,r.p+l));r.p+=l;return s};
+const zz=v=>v%2?-(v+1)/2:v/2;
+function pval(s){let v=null;s.each((n,t,r)=>{const dv=new DataView(r.b.buffer,r.b.byteOffset+r.p);
+  if(n===1)v=pstr(r);else if(n===2){v=Math.round(dv.getFloat32(0,true)*100)/100;r.p+=4}else if(n===3){v=dv.getFloat64(0,true);r.p+=8}
+  else if(n===4||n===5)v=r.v();else if(n===6)v=zz(r.v());else if(n===7)v=!!r.v()});return v}
+function pfeat(s,L){const F={id:0,type:0,lines:[],n:0,props:{}};const tags=[];let g=null;
+  s.each((n,t,r)=>{if(n===1&&t===0)F.id=r.v();else if(n===2&&t===2){const e=r.sub();while(e.p<e.e)tags.push(e.v())}else if(n===3&&t===0)F.type=r.v();else if(n===4&&t===2)g=r.sub()});
+  if(g){let x=0,y=0,cur=null;while(g.p<g.e){const c=g.v(),id=c&7,cnt=c>>>3;if(id===7)continue;if(id!==1&&id!==2)break;
+    for(let i=0;i<cnt&&g.p<g.e;i++){x+=zz(g.v());y+=zz(g.v());if(id===1||!cur){cur=[];F.lines.push(cur)}cur.push(x,y);F.n++}}}
+  for(let i=0;i+1<tags.length;i+=2)F.props[L.keys[tags[i]]]=L.vals[tags[i+1]];return F}
+function mvt(buf){const out=[];new PB(new Uint8Array(buf)).each((n,t,r)=>{if(n!==3||t!==2)return;const L={name:'',extent:4096,keys:[],vals:[],feats:[]},raw=[];
+  r.sub().each((n,t,r)=>{if(n===1&&t===2)L.name=pstr(r);else if(n===2&&t===2)raw.push(r.sub());else if(n===3&&t===2)L.keys.push(pstr(r));else if(n===4&&t===2)L.vals.push(pval(r.sub()));else if(n===5&&t===0)L.extent=r.v()});
+  L.feats=raw.map(f=>pfeat(f,L));out.push(L)});return out}
+const wireOf=(u,fallback)=>{const e=performance.getEntriesByName(abs(u)).pop();return e&&e.transferSize?e.transferSize:fallback};
+
+/* ---- hero: the whole region, straight from the tile server ---- */
+(function(){const cv=$('#hc'),box=$('#mapbox'),ctx=cv.getContext('2d'),Z=5,X0=22,Y0=12,N=4,WX=21.95,WY=12.3,WW=3.8,WH=3.35;
+  const all=[],st={t:0,w:0,ms:0,f:0,p:0};let drawn=0,S=0,dpr=1,raf=0,t0=performance.now(),done=false,loaded=false;
+  for(const[n,lon,lat]of[['Himalaya',83.5,30.6],['Western Ghats',71.2,14.5],['Sri Lanka',84.2,7.6],['Cambodia',105,15.6],['Northeast',95.5,23.2],['Ladakh',77.6,36.2]]){
+    const[x,y]=ll2t(lon,lat,Z),l=el('span','lb',n);l.style.left=((x-WX)/WW*100)+'%';l.style.top=((y-WY)/WH*100)+'%';box.append(l)}
+  const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);const w=cv.clientWidth;cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr*WH/WW);S=cv.width/WW;drawn=0;style()};
+  const style=()=>{ctx.globalCompositeOperation='lighter';ctx.lineWidth=Math.max(1,dpr*1.15);ctx.strokeStyle='rgba(70,180,115,.62)';ctx.lineJoin='round'};
+  const stroke=to=>{ctx.beginPath();for(;drawn<to;drawn++){const a=all[drawn],k=S/a.e,ox=(a.x-WX)*S,oy=(a.y-WY)*S;for(const l of a.l){ctx.moveTo(ox+l[0]*k,oy+l[1]*k);for(let i=2;i<l.length;i+=2)ctx.lineTo(ox+l[i]*k,oy+l[i+1]*k)}}ctx.stroke()};
+  const read=()=>{$('#h-t').textContent=st.t+' of '+N*N;$('#h-w').textContent=size(st.w);$('#h-ms').textContent=ms(st.ms);$('#h-f').textContent=fmt(st.f);$('#h-p').textContent=fmt(st.p)};
+  const tick=()=>{raf=0;const step=RM?all.length:Math.max(60,Math.ceil(all.length/70));stroke(Math.min(all.length,drawn+step));
+    if(drawn<all.length)raf=requestAnimationFrame(tick);else if(loaded&&!done){done=true;$('#h-d').textContent=ms(performance.now()-t0)}};
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  fit();read();
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,2));if(w!==cv.width){fit();stroke(all.length)}},150)});
+  const jobs=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u='/tiles/public.trails_major/'+Z+'/'+(X0+x)+'/'+(Y0+y)+'.pbf?properties=id';
+    jobs.push(fetch(u).then(r=>r.ok?r.arrayBuffer():new ArrayBuffer(0)).then(buf=>{const a=performance.now(),L=mvt(buf);st.ms+=performance.now()-a;st.t++;st.w+=wireOf(u,buf.byteLength);
+      for(const ly of L)for(const f of ly.feats){all.push({x:X0+x,y:Y0+y,e:ly.extent,l:f.lines});st.f++;st.p+=f.n}read();kick()}).catch(()=>{}))}
+  Promise.all(jobs).then(()=>{loaded=true;if(!all.length){$('#h-cap').textContent='The tiles could not be loaded. Reload to try again.'}kick()});
+})();
+
+/* ---- request tracer ---- */
+(function(){const T=$('#trace'),path=$('#tw'),dot=$('#td');let run=0,tid=0;
+  const hop=k=>T.querySelector('[data-h='+k+']');
+  const at=k=>{const a=T.getBoundingClientRect(),b=hop(k).getBoundingClientRect();return[b.left-a.left+b.width/2,b.top-a.top+b.height/2]};
+  const R={tile:{u:()=>'/tiles/public.trails/11/1452/948.pbf?properties=id,name,difficulty,length_km,gain_m,named,collection',via:['tiles','db'],what:'a vector tile around Kudremukh'},
+    card:{u:()=>'/api/rpc/trail?tid='+tid,via:['api','db'],what:'everything about one trail: facts, elevation profile, photos'},
+    search:{u:()=>'/api/rpc/suggest?q=kumara',via:['api','db'],what:'name suggestions for "kumara"'},
+    photo:{u:()=>'/photos/hero.jpg',via:['files'],what:'a photo, asked for as WebP',h:{Accept:'image/webp,image/*;q=.8'}}};
+  const leg=(keys,dur,my,seen)=>new Promise(res=>{const pts=keys.map(at),len=[0];for(let i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+    const total=len[len.length-1]||1,t0=performance.now();hop(keys[0]).classList.add('on');
+    const f=now=>{if(my!==run)return res();const p=RM?1:Math.min(1,(now-t0)/dur),d=p*total;let i=1;while(i<len.length-1&&len[i]<d)i++;
+      const q=(d-len[i-1])/((len[i]-len[i-1])||1),x=pts[i-1][0]+(pts[i][0]-pts[i-1][0])*q,y=pts[i-1][1]+(pts[i][1]-pts[i-1][1])*q;
+      for(let j=0;j<i;j++)hop(keys[j]).classList.add('on');
+      dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.style.opacity=1;
+      path.setAttribute('d','M'+seen.concat(pts.slice(0,i)).map(a=>a.join(' ')).join('L')+'L'+x+' '+y);
+      if(p<1)requestAnimationFrame(f);else{hop(keys[keys.length-1]).classList.add('on');seen.push(...pts.slice(0,-1));res()}};requestAnimationFrame(f)});
+  const facts=o=>{const d=$('#tr-facts');d.textContent='';for(const k in o)d.append(el('dt',null,k),el('dd',null,o[k]))};
+  async function go(kind){const r=R[kind],my=++run,u=r.u(),seen=[];
+    for(const b of $('#tr-btn').children)b.setAttribute('aria-pressed',b.dataset.k===kind);
+    T.querySelectorAll('.hop').forEach(h=>h.classList.remove('on','skip'));path.setAttribute('d','');
+    $('#tr-url').textContent='GET '+u;$('#tr-say').textContent='Requesting '+r.what+'…';
+    performance.clearResourceTimings();const t0=performance.now();
+    const req=fetch(u,{cache:'reload',headers:r.h||{}}).then(async res=>{const buf=await res.arrayBuffer();return{res,buf,t:performance.now()-t0}}).catch(()=>null);
+    await leg(['you','edge','nginx'],RM?0:520,my,seen);const out=await req;if(my!==run)return;
+    if(!out||!out.res.ok){$('#tr-say').textContent='That request failed. Try again.';dot.style.opacity=0;return}
+    const xc=out.res.headers.get('x-cache')||'',hit=/HIT/i.test(xc);
+    if(hit)r.via.forEach(k=>hop(k).classList.add('skip'));else await leg(['nginx'].concat(r.via),RM?0:420,my,seen);
+    if(my!==run)return;await leg((hit?['nginx']:r.via.slice().reverse().concat('nginx')).concat('edge','you'),RM?0:560,my,seen);if(my!==run)return;dot.style.opacity=0;
+    const e=performance.getEntriesByName(abs(u)).pop(),ct=(out.res.headers.get('content-type')||'').split(';')[0];
+    let a=null,b=null,c=null,tot=out.t;if(e&&e.responseStart){a=Math.max(0,e.requestStart-e.startTime);b=Math.max(0,e.responseStart-e.requestStart);c=Math.max(0,e.responseEnd-e.responseStart);tot=e.responseEnd-e.startTime}
+    $('#tr-a').textContent=ms(a);$('#tr-b').textContent=ms(b);$('#tr-c').textContent=ms(c);
+    const w=$('#tr-wf').children;[a,b,c].forEach((v,i)=>w[i].style.flex=(v==null?1:Math.max(v,.02))+' 1 0');
+    const wire=e&&e.transferSize?e.transferSize:0,dec=e&&e.decodedBodySize?e.decodedBodySize:out.buf.byteLength,enc=e&&e.encodedBodySize?e.encodedBodySize:0;
+    const proto=e&&e.nextHopProtocol?({h2:'HTTP/2',h3:'HTTP/3','http/1.1':'HTTP/1.1'})[e.nextHopProtocol]||e.nextHopProtocol:'–';
+    const cenc=out.res.headers.get('content-encoding');
+    facts({Status:out.res.status+' '+(out.res.statusText||'OK'),Protocol:proto,Cache:hit?'HIT, answered by nginx':xc?xc+', went to the database':r.via[0]==='files'?'file on disk':'not cached here',Type:ct||'–',
+      'On the wire':wire?size(wire):'–','After decoding':size(dec)+(enc&&dec>enc*1.05?' ('+(dec/enc).toFixed(1)+'x smaller in transit'+(cenc?', '+cenc:'')+')':'')});
+    $('#tr-say').textContent=(hit?'nginx had this answer cached, so PostGIS was never asked. ':r.via[0]==='files'?'Served straight from disk'+(ct==='image/webp'?', as WebP because the request said it could take it. ':'. '):'Went all the way to PostGIS and back. ')+'Total '+ms(tot)+' from this device.'}
+  $('#tr-btn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)});
+  fetch('/api/rpc/explore?lim=1&named_only=true&x1=75&y1=12.6&x2=75.9&y2=13.6').then(r=>r.json()).then(d=>{const t=(d.trails||d.items||d)[0];tid=t&&t.id||1}).catch(()=>{tid=1}).then(()=>once(T,()=>go('tile')));
+})();
+
+/* ---- tile inspector ---- */
+(function(){const cv=$('#tc'),ctx=cv.getContext('2d'),box=$('#ti-box');let z=11,lon=75.25,lat=13.13,feats=[],ext=4096,hot=-1,my=0,shown=0,raf=0;
+  const fit=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=cv.height=Math.round(cv.clientWidth*d);return d};
+  const line=(f,k)=>{for(const l of f.lines){ctx.moveTo(l[0]*k,l[1]*k);for(let i=2;i<l.length;i+=2)ctx.lineTo(l[i]*k,l[i+1]*k)}};
+  function draw(){const d=fit(),k=cv.width/ext;ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle='rgba(167,174,160,.13)';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<8;i++){const p=Math.round(cv.width*i/8)+.5;ctx.moveTo(p,0);ctx.lineTo(p,cv.height);ctx.moveTo(0,p);ctx.lineTo(cv.width,p)}ctx.stroke();
+    ctx.lineJoin=ctx.lineCap='round';
+    for(const pass of[0,1]){ctx.beginPath();for(let i=0;i<shown;i++){const f=feats[i];if(!!f.props.named===!!pass)line(f,k)}ctx.strokeStyle=pass?'#F2E9CE':'#3FA56B';ctx.lineWidth=d*(pass?2.2:1.3);ctx.stroke()}
+    if(hot>=0&&hot<shown){ctx.beginPath();line(feats[hot],k);ctx.strokeStyle='#0E120F';ctx.lineWidth=d*7;ctx.stroke();ctx.strokeStyle='#63C48C';ctx.lineWidth=d*3.5;ctx.stroke()}}
+  const grow=()=>{raf=0;shown=RM?feats.length:Math.min(feats.length,shown+Math.max(1,Math.ceil(feats.length/28)));draw();if(shown<feats.length)raf=requestAnimationFrame(grow)};
+  function props(i){const p=$('#ti-props');p.textContent='';if(i<0){p.append(el('p',null,'Point at a line, or tap it, to read what the tile carries for that trail.'));return}
+    const f=feats[i],d=el('dl','facts');d.append(el('dt',null,'geometry'),el('dd',null,'LineString, '+f.lines.length+(f.lines.length>1?' parts, ':' part, ')+f.n+' vertices'));
+    for(const k in f.props)d.append(el('dt',null,k),el('dd',null,String(f.props[k])));p.append(d)}
+  async function load(){const me=++my,[tx,ty]=ll2t(lon,lat,z),x=Math.floor(tx),y=Math.floor(ty),u='/tiles/public.trails/'+z+'/'+x+'/'+y+'.pbf?properties=id,name,difficulty,length_km,gain_m,named,collection';
+    $('#ti-z').textContent='z '+z;$('#ti-url').textContent='GET '+u;for(const b of $('#ti-btn').querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',b.dataset.p===lon+','+lat);
+    let buf;try{const r=await fetch(u);buf=r.ok?await r.arrayBuffer():new ArrayBuffer(0)}catch(e){buf=new ArrayBuffer(0)}if(me!==my)return;
+    const a=performance.now(),L=mvt(buf),t=performance.now()-a,b=new Uint8Array(buf);feats=L.length?L[0].feats.filter(f=>f.lines.length):[];ext=L.length?L[0].extent:4096;hot=-1;shown=0;props(-1);
+    $('#ti-empty').style.display=feats.length?'none':'flex';
+    const d=$('#ti-facts');d.textContent='';const add=(k,v)=>d.append(el('dt',null,k),el('dd',null,v));
+    add('Tile',z+' / '+x+' / '+y);add('On the wire',size(wireOf(u,buf.byteLength)));add('Protobuf',fmt(buf.byteLength)+' bytes');add('Layer',L.length?L[0].name+', extent '+ext:'none');
+    add('Features',fmt(feats.length));add('Vertices',fmt(feats.reduce((s,f)=>s+f.n,0)));add('Attribute keys',L.length?L[0].keys.join(', '):'–');add('Parsed in',ms(t));
+    const hx=$('#ti-hex');hx.textContent='';if(b.length){const h=[...b.subarray(0,40)].map(v=>v.toString(16).padStart(2,'0'));hx.append(el('b',null,h[0]),' '+h.slice(1).join(' ')+' …\n'+h[0]+' = field '+(b[0]>>>3)+', wire type '+(b[0]&7)+': a length-delimited layer. Its name and features follow.')}else hx.textContent='Empty tile: zero bytes.';
+    cancelAnimationFrame(raf);grow()}
+  function pick(ev){if(!feats.length)return;const r=cv.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*ext,py=(ev.clientY-r.top)/r.height*ext;let best=-1,bd=(ext/22)**2;
+    for(let i=0;i<feats.length;i++)for(const l of feats[i].lines)for(let j=0;j+3<l.length;j+=2){const x1=l[j],y1=l[j+1],dx=l[j+2]-x1,dy=l[j+3]-y1,q=dx*dx+dy*dy,t=q?Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/q)):0,ex=x1+t*dx-px,ey=y1+t*dy-py,dd=ex*ex+ey*ey;if(dd<bd){bd=dd;best=i}}
+    if(best!==hot){hot=best;draw();props(best)}}
+  let pr=0;cv.addEventListener('pointermove',e=>{if(pr)return;pr=requestAnimationFrame(()=>{pr=0;pick(e)})});cv.addEventListener('click',pick);
+  $('#ti-btn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){[lon,lat]=b.dataset.p.split(',').map(Number);load()}else if(b.id==='ti-in'&&z<14){z++;load()}else if(b.id==='ti-out'&&z>8){z--;load()}});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
+  once(box,load);
+})();
+
+/* ---- plans, storage, stack ---- */
+fetch('/api/rpc/data_tech').then(r=>r.json()).then(d=>{
+  $('#pl-at').textContent=' on '+new Date(d.at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+  const hl=s=>esc(s).replace(/\b(st_[a-z_]+|to_tsvector|plainto_tsquery)\b/g,'<i>$1</i>').replace(/\b(select|from|where|order by|limit|desc|nulls last|and)\b/g,'<b>$1</b>').replace(/(&amp;&amp;|&lt;-&gt;|@@)/g,'<i>$1</i>');
+  const tabs=$('#pl-btn');
+  const show=i=>{const p=d.plans[i],P=p.plan;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+    $('#pl-t').textContent=p.title;$('#pl-w').textContent=p.what;$('#pl-sql').innerHTML=hl(p.sql);
+    $('#pl-ex').textContent=ms(P['Execution Time']);$('#pl-pl').textContent=ms(P['Planning Time']);$('#pl-bf').textContent=fmt((P.Plan['Shared Hit Blocks']||0)+(P.Plan['Shared Read Blocks']||0));
+    const tree=$('#pl-tree');tree.textContent='';const tot=P.Plan['Actual Total Time']||P['Execution Time']||1,bars=[];
+    (function walk(n,k){const t=n['Actual Total Time']*(n['Actual Loops']||1),e=el('div','pn');e.style.setProperty('--d',k);e.style.setProperty('--w','0%');bars.push([e,Math.min(100,t/tot*100)]);
+      const h=el('div');h.append(el('b',null,n['Node Type']));if(n['Index Name'])h.append(' using ',el('em',null,n['Index Name']));else if(n['Relation Name'])h.append(' on ',el('em',null,n['Relation Name']));
+      const m=el('div','m');const add=(k,v)=>{const s=el('span');s.append(el('b',null,v),' '+k);m.append(s)};add('',ms(t));add(n['Actual Rows']===1?'row':'rows',fmt(n['Actual Rows']));if(n['Shared Hit Blocks']!=null)add('pages',fmt(n['Shared Hit Blocks']));
+      e.append(h,m);const c=n['Index Cond']||n['Order By']||n['Recheck Cond']||(n['Sort Key']&&'sort by '+n['Sort Key'].join(', ')+(n['Sort Method']?', '+n['Sort Method']:''));if(c)e.append(el('div','c',String(c).replace(/'[0-9A-F]{30,}'::geometry/g,'<the box above>')));
+      tree.append(e);(n.Plans||[]).forEach(x=>walk(x,k+1))})(P.Plan,0);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach(([e,w])=>e.style.setProperty('--w',w.toFixed(1)+'%'))))};
+  d.plans.forEach((p,i)=>{const b=el('button',null,p.title);b.type='button';b.setAttribute('role','tab');b.onclick=()=>show(i);tabs.append(b)});show(0);
+  const g=d.geom,geo=$('#geo');for(const[v,l]of[[fmt(g.p50_pts),'vertices in a typical trail (median)'],[fmt(g.p99_pts),'vertices at the 99th percentile'],[fmt(g.max_pts),'vertices in the longest line'],[fmt(g.parts),'line parts across all trails']]){const x=el('div');x.append(el('b','num',v),el('span',null,l));geo.append(x)}
+  const tb=$('#tbl');for(const t of d.tables){const tot=t.heap+t.toast+t.idx,w=el('div','tb'),h=el('h4');h.append(t.name,el('span',null,fmt(t.rows)+' rows, '+t.cols+' columns'),el('small','num',size(tot)));
+    const bar=el('div','bar');bar.setAttribute('role','img');bar.setAttribute('aria-label',t.name+': row data '+size(t.heap)+', TOAST '+size(t.toast)+', indexes '+size(t.idx));
+    [[t.heap,'--c1'],[t.toast,'--c2'],[t.idx,'--c3']].forEach(([v,c])=>{if(v/tot<.004)return;const i=el('i');i.style.background='var('+c+')';i.style.flex=v+' 1 0';bar.append(i)});
+    w.append(h,bar,el('p',null,'data '+size(t.heap)+'   toast '+size(t.toast)+'   indexes '+size(t.idx)));tb.append(w)}
+  const ix=$('#ix'),mx=Math.max(...d.indexes.map(i=>i.bytes));for(const i of d.indexes.slice(0,14)){const li=el('li');li.style.setProperty('--w',(i.bytes/mx*100).toFixed(1)+'%');
+    li.append(el('span','am '+i.method,i.method),el('span','nm',i.name),el('span','sz num',size(i.bytes)),el('span','df',i.table+' '+i.def));ix.append(li)}
+  const sk=$('#stk');for(const[n,v,w]of[['PostgreSQL',d.pg.split(' ')[0],'One database, one read-only role for the API'],['PostGIS',d.postgis+', GEOS '+d.geos.split('-')[0]+', PROJ '+d.proj,'Geometry types, spatial indexes, tile encoding'],
+    ['pg_tileserv','vector tiles','Turns z/x/y into one ST_AsMVT query'],['PostgREST','12.2','Exposes SQL functions as JSON endpoints'],['nginx','reverse proxy','Compression, response cache, rate limits, static files'],
+    ['MapLibre GL JS','4.7','WebGL map and 3D terrain in the browser'],['Vanilla JS','no build step','index.html, app.css, app.js. Nothing to compile'],['GoatCounter','self-hosted','Visit counts without cookies or third parties']]){const x=el('div');x.append(el('b',null,n),el('i',null,v),el('span',null,w));sk.append(x)}
+}).catch(()=>{$('#pl-t').textContent='The plans could not be loaded. Reload to try again.'});
+
+/* ---- pipeline: the rail fills as you scroll ---- */
+(function(){const P=$('#pipe'),rail=$('#rail'),steps=[...P.querySelectorAll('.step')];let q=0;
+  const upd=()=>{q=0;const r=P.getBoundingClientRect(),mark=innerHeight*.62,p=RM?1:Math.max(0,Math.min(1,(mark-r.top)/r.height));rail.style.transform='scaleY('+p+')';
+    for(const s of steps)s.classList.toggle('on',RM||s.getBoundingClientRect().top<mark)};
+  addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
+})();
 </script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>
