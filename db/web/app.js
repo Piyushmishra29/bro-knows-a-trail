@@ -8,8 +8,7 @@ const parts=l=>!l||!l.length?[]:typeof l[0][0]==='number'?[l]:l;
 const FK={water:['Water','#2c7fb8'],shelter:['Shelter or hut','#7A5230'],camp:['Campsite','#7A5230'],stay:['Guest house','#7A5230'],food:['Food','#B4502A'],view:['Viewpoint','#221A12'],shrine:['Temple or shrine','#6B5D4C'],parking:['Parking or trailhead','#6B5D4C'],toilet:['Toilets','#6B5D4C'],sign:['Signpost','#6B5D4C'],falls:['Waterfall','#2c7fb8'],picnic:['Picnic spot','#6B5D4C'],ford:['Stream crossing','#2c7fb8']},FKL=['match',['get','kind'],...Object.entries({water:'Water',shelter:'Shelter',camp:'Camp',stay:'Stay',food:'Food',view:'View',shrine:'Shrine',parking:'Parking',toilet:'Toilets',sign:'Signpost',falls:'Waterfall',picnic:'Picnic',ford:'Crossing'}).flat(),''],FKC=['match',['get','kind'],...Object.entries(FK).flatMap(([k,v])=>[k,v[1]]),'#6B5D4C'];
 const FKN={water:['water point','water points'],shelter:['shelter','shelters'],camp:['campsite','campsites'],stay:['guest house','guest houses'],food:['food stop','food stops'],view:['viewpoint','viewpoints'],shrine:['shrine','shrines'],parking:['parking spot','parking spots'],toilet:['toilet','toilets'],sign:['signpost','signposts'],falls:['waterfall','waterfalls'],picnic:['picnic spot','picnic spots'],ford:['stream crossing','stream crossings']};
 const KI={'peak / hike':['▲','Peak or hill'],water:['≈','Waterfall or water'],fort:['♜','Fort'],'scouted spot':['★','Scouted spot'],place:['●','Place']};
-const BASES={Map:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}','Map © Esri and contributors',15],
- Topo:['https://tile.opentopomap.org/{z}/{x}/{y}.png','© OpenTopoMap (CC-BY-SA), © OpenStreetMap contributors',17],
+const BASES={Topo:['https://tile.opentopomap.org/{z}/{x}/{y}.png','© OpenTopoMap (CC-BY-SA), © OpenStreetMap contributors',17],
  Satellite:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','Imagery © Esri',17],
  Streets:['https://tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap contributors',19]};
 const SAVED=new Set(JSON.parse(localStorage.getItem('bkat.saved')||'[]'));
@@ -32,20 +31,63 @@ function thumb(bbox,lines,color,W=480,H=320,pin){
 const lazy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){lazy.unobserve(e.target);e.target._fill()}},{root:$('#panel'),rootMargin:'400px'});
 
 /* ---------- map ---------- */
-const style={version:8,glyphs:'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',sources:{},layers:[]};
+/* our own base map: cream land, contours, hill shading. One palette per theme. */
+const PAL={day:{land:'#F2E9CE',wood:'#DAD7A6',grass:'#E7E1B9',ice:'#FCFAF1',sand:'#EADBB0',urban:'#E6D8B2',bld:'#D9C9A0',water:'#A9C7CA',waterl:'#86AEB5',road:'#221A12',roadm:'#8B7A62',bound:'#8E3D1F',cont:'#A07F4F',lab:'#221A12',halo:'#F2E9CE',dimlab:'#6B5D4C',wlab:'#3E6E78',shadow:'#4A3520',light:'#FFFDF4',accent:'#6B5D4C',cas:'#FBF6E6',park:'#5B7F4B',Easy:'#5B7F4B',Moderate:'#C9861A',Hard:'#8C2318',sel:'#221A12'},
+ night:{land:'#16110B',wood:'#1A1D12',grass:'#191A10',ice:'#2C2822',sand:'#1E1810',urban:'#1E1710',bld:'#2A2118',water:'#0D2226',waterl:'#1F444C',road:'#D9CCA8',roadm:'#7A6A55',bound:'#B4502A',cont:'#6A553A',lab:'#F2E9CE',halo:'#16110B',dimlab:'#B5A68A',wlab:'#7FB3BD',shadow:'#000000',light:'#5A4832',accent:'#000000',cas:'#16110B',park:'#7FA06C',Easy:'#8DB078',Moderate:'#E3A636',Hard:'#E5604A',sel:'#F2E9CE'}};
+let TH=document.documentElement.dataset.theme==='dark'?'night':'day';
+const DEMURL='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';let demSrc=null;
+try{demSrc=new mlcontour.DemSource({url:DEMURL,encoding:'terrarium',maxzoom:13,worker:true,cacheSize:120,timeoutMs:15000});demSrc.setupMaplibre(maplibregl)}catch(e){demSrc=null}
+function baseLayers(P){const z=(a,b,c,d)=>['interpolate',['linear'],['zoom'],a,b,c,d],ex=(a,b,c,d)=>['interpolate',['exponential',1.5],['zoom'],a,b,c,d],o='omt',rc={'line-cap':'round','line-join':'round'},cls=(...c)=>['in',['get','class'],['literal',c]];
+  const L=[{id:'v_bg',type:'background',paint:{'background-color':P.land}},
+   {id:'v_wood',type:'fill',source:o,'source-layer':'landcover',filter:cls('wood'),paint:{'fill-color':P.wood,'fill-opacity':z(4,.5,12,.85)}},
+   {id:'v_grass',type:'fill',source:o,'source-layer':'landcover',filter:cls('grass'),paint:{'fill-color':P.grass,'fill-opacity':.7}},
+   {id:'v_sand',type:'fill',source:o,'source-layer':'landcover',filter:cls('sand'),paint:{'fill-color':P.sand,'fill-opacity':.8}},
+   {id:'v_ice',type:'fill',source:o,'source-layer':'landcover',filter:cls('ice'),paint:{'fill-color':P.ice}},
+   {id:'v_urban',type:'fill',source:o,'source-layer':'landuse',filter:cls('residential','commercial','industrial'),paint:{'fill-color':P.urban,'fill-opacity':z(8,.9,14,.5)}},
+   {id:'v_park',type:'fill',source:o,'source-layer':'park',paint:{'fill-color':P.park,'fill-opacity':.07}},
+   {id:'hill',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':z(4,.25,10,.42,15,.3),'hillshade-shadow-color':P.shadow,'hillshade-highlight-color':P.light,'hillshade-accent-color':P.accent}}];
+  if(demSrc)L.push({id:'v_cont',type:'line',source:'cont','source-layer':'contours',paint:{'line-color':P.cont,'line-opacity':['match',['get','level'],1,.6,.32],'line-width':['match',['get','level'],1,1.1,.6]}},
+   {id:'v_contl',type:'symbol',source:'cont','source-layer':'contours',filter:['>',['get','level'],0],layout:{'symbol-placement':'line','text-field':['concat',['number-format',['get','ele'],{}],' m'],'text-font':['Noto Sans Regular'],'text-size':10,'symbol-spacing':420},paint:{'text-color':P.cont,'text-halo-color':P.halo,'text-halo-width':1.4}});
+  L.push({id:'v_parkl',type:'line',source:o,'source-layer':'park',minzoom:7,paint:{'line-color':P.park,'line-opacity':.45,'line-width':1.2,'line-dasharray':[3,2]}},
+   {id:'v_water',type:'fill',source:o,'source-layer':'water',paint:{'fill-color':P.water}},
+   {id:'v_river',type:'line',source:o,'source-layer':'waterway',layout:rc,paint:{'line-color':P.waterl,'line-width':ex(6,.5,16,6),'line-opacity':.9}},
+   {id:'v_bld',type:'fill',source:o,'source-layer':'building',minzoom:14,paint:{'fill-color':P.bld,'fill-opacity':.7}},
+   {id:'v_state',type:'line',source:o,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],4],['!=',['get','maritime'],1]],paint:{'line-color':P.bound,'line-opacity':.35,'line-width':z(4,.5,10,1.4),'line-dasharray':[4,3]}},
+   {id:'v_rail',type:'line',source:o,'source-layer':'transportation',minzoom:9,filter:cls('rail'),paint:{'line-color':P.roadm,'line-opacity':.6,'line-width':1,'line-dasharray':[5,3]}},
+   {id:'v_path',type:'line',source:o,'source-layer':'transportation',minzoom:13,filter:cls('path','track'),paint:{'line-color':P.roadm,'line-opacity':.55,'line-width':.9,'line-dasharray':[2,2]}},
+   {id:'v_rdmin',type:'line',source:o,'source-layer':'transportation',minzoom:11,filter:cls('minor','service'),layout:rc,paint:{'line-color':P.road,'line-opacity':.16,'line-width':ex(11,.5,17,6)}},
+   {id:'v_rdmid',type:'line',source:o,'source-layer':'transportation',minzoom:8,filter:cls('secondary','tertiary'),layout:rc,paint:{'line-color':P.road,'line-opacity':.28,'line-width':ex(8,.5,17,9)}},
+   {id:'v_rdmaj',type:'line',source:o,'source-layer':'transportation',minzoom:5,filter:cls('motorway','trunk','primary'),layout:rc,paint:{'line-color':P.road,'line-opacity':z(5,.25,10,.45),'line-width':ex(5,.5,17,12)}},
+   {id:'v_wname',type:'symbol',source:o,'source-layer':'water_name',layout:{'text-field':['coalesce',['get','name:en'],['get','name']],'text-font':['Noto Sans Italic'],'text-size':z(4,11,12,14),'text-letter-spacing':.1,'text-max-width':6},paint:{'text-color':P.wlab,'text-halo-color':P.halo,'text-halo-width':1.2}},
+   {id:'v_peak',type:'symbol',source:o,'source-layer':'mountain_peak',minzoom:9,filter:['has','name'],layout:{'text-field':['case',['has','ele'],['concat',['coalesce',['get','name:en'],['get','name']],'\n',['number-format',['get','ele'],{}],' m'],['coalesce',['get','name:en'],['get','name']]],'text-font':['Noto Sans Italic'],'text-size':11,'text-max-width':7},paint:{'text-color':P.dimlab,'text-halo-color':P.halo,'text-halo-width':1.4}},
+   {id:'v_vill',type:'symbol',source:o,'source-layer':'place',minzoom:10,filter:cls('village','suburb','hamlet'),layout:{'text-field':['coalesce',['get','name:en'],['get','name']],'text-font':['Noto Sans Regular'],'text-size':z(10,10.5,15,13),'text-max-width':7},paint:{'text-color':P.dimlab,'text-halo-color':P.halo,'text-halo-width':1.5}},
+   {id:'v_town',type:'symbol',source:o,'source-layer':'place',minzoom:6,filter:cls('town'),layout:{'text-field':['coalesce',['get','name:en'],['get','name']],'text-font':['Noto Sans Regular'],'text-size':z(6,10.5,14,15),'text-max-width':7},paint:{'text-color':P.lab,'text-halo-color':P.halo,'text-halo-width':1.6}},
+   {id:'v_city',type:'symbol',source:o,'source-layer':'place',minzoom:4,filter:cls('city'),layout:{'text-field':['coalesce',['get','name:en'],['get','name']],'text-font':['Noto Sans Bold'],'text-size':z(4,11,12,18),'text-max-width':7},paint:{'text-color':P.lab,'text-halo-color':P.halo,'text-halo-width':1.8}},
+   {id:'v_statel',type:'symbol',source:o,'source-layer':'place',minzoom:4,maxzoom:8,filter:cls('state'),layout:{'text-field':['coalesce',['get','name:en'],['get','name']],'text-font':['Noto Sans Bold'],'text-size':z(4,10,8,14),'text-transform':'uppercase','text-letter-spacing':.18,'text-max-width':8},paint:{'text-color':P.dimlab,'text-halo-color':P.halo,'text-halo-width':1.5}});
+  return L}
+const style={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{omt:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'},
+  dem:{type:'raster-dem',tiles:[demSrc?demSrc.sharedDemProtocolUrl:DEMURL],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'Elevation: Mapzen / AWS Open Data'}},layers:baseLayers(PAL[TH])};
+if(demSrc)style.sources.cont={type:'vector',tiles:[demSrc.contourProtocolUrl({thresholds:{9:[500,2000],10:[200,1000],11:[100,500],12:[100,500],13:[50,200],14:[20,100]},elevationKey:'ele',levelKey:'level',contourLayer:'contours',overzoom:1})],maxzoom:15};
+const VL=style.layers.map(l=>l.id);let BASE='Map';
 for(const [k,[u,a,mz]] of Object.entries(BASES)){style.sources['b_'+k]={type:'raster',tiles:[u],tileSize:256,attribution:a,maxzoom:mz};
-  style.layers.push({id:'b_'+k,type:'raster',source:'b_'+k,layout:{visibility:k==='Map'?'visible':'none'}})}
+  style.layers.push({id:'b_'+k,type:'raster',source:'b_'+k,layout:{visibility:'none'}})}
+function setBase(k){BASE=k;for(const id of VL)if(id!=='hill')map.setLayoutProperty(id,'visibility',k==='Map'?'visible':'none');map.setLayoutProperty('hill','visibility',k==='Map'||is3d?'visible':'none');for(const j of Object.keys(BASES))map.setLayoutProperty('b_'+j,'visibility',j===k?'visible':'none')}
+/* repaint the map for the current theme without reloading the style */
+function mapTheme(){const P=PAL[TH];for(const l of baseLayers(P))for(const [p,v] of Object.entries(l.paint||{}))map.setPaintProperty(l.id,p,v);
+  if(!map.getLayer('tr'))return;for(const l of ['trm-case','tr-case','hl-c','sel-c'])map.setPaintProperty(l,'line-color',P.cas);for(const l of ['tr','trm'])map.setPaintProperty(l,'line-color',dcolOf(P));
+  map.setPaintProperty('hl','line-color',P.sel);map.setPaintProperty('sel','line-color',['coalesce',['get','color'],P.sel]);
+  for(const l of ['tr-lab','ft-lab','pl-lab']){map.setPaintProperty(l,'text-color',P.lab);map.setPaintProperty(l,'text-halo-color',P.halo)}
+  for(const l of ['pl','ft'])map.setPaintProperty(l,'circle-stroke-color',P.cas)}
+const dcolOf=P=>['match',['get','difficulty'],'Moderate',P.Moderate,'Hard',P.Hard,P.Easy];
 const map=new maplibregl.Map({container:'map',style,center:[79.5,22],zoom:4.2,maxZoom:18,maxPitch:75,attributionControl:{compact:true}});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');map.addControl(new maplibregl.GeolocateControl({}),'top-right');map.addControl(new maplibregl.ScaleControl(),'bottom-right');
 const TL=['tr-case','tr','tr-lab'],PL=['pl','pl-lab'];let hoverMk=null,selMk=[];
 map.on('load',()=>{
-  map.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'Elevation: Mapzen / AWS Open Data'});
-  map.addLayer({id:'hill',type:'hillshade',source:'dem',layout:{visibility:'none'},paint:{'hillshade-exaggeration':.35,'hillshade-shadow-color':'#221A12'}});
   map.addSource('trails',{type:'vector',tiles:[location.origin+location.pathname.replace(/[^/]*$/,'')+'tiles/public.trails/{z}/{x}/{y}.pbf?properties=id,name,difficulty,length_km,gain_m,named,collection'],minzoom:9,maxzoom:14});
   map.addSource('trmaj',{type:'vector',tiles:[location.origin+location.pathname.replace(/[^/]*$/,'')+'tiles/public.trails_major/{z}/{x}/{y}.pbf'],minzoom:3,maxzoom:8});
   map.addSource('places',{type:'vector',tiles:[location.origin+location.pathname.replace(/[^/]*$/,'')+'tiles/public.places/{z}/{x}/{y}.pbf?properties=id,name,kind,ele_m,collection'],minzoom:3,maxzoom:14});
   map.addSource('hl',{type:'geojson',data:{type:'FeatureCollection',features:[]}});map.addSource('sel',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-  const lw=(a,b,c)=>['interpolate',['linear'],['zoom'],4,a,10,b,15,c],dcol=['match',['get','difficulty'],'Moderate',DC.Moderate,'Hard',DC.Hard,DC.Easy],rnd={'line-cap':'round','line-join':'round'};
+  const lw=(a,b,c)=>['interpolate',['linear'],['zoom'],4,a,10,b,15,c],dcol=dcolOf(PAL[TH]),PP=PAL[TH],rnd={'line-cap':'round','line-join':'round'};
   map.addLayer({id:'trm-case',type:'line',source:'trmaj','source-layer':'public.trails_major',maxzoom:9,layout:rnd,paint:{'line-color':'#fff','line-width':lw(2,4.6,8),'line-opacity':.85}});
   map.addLayer({id:'trm',type:'line',source:'trmaj','source-layer':'public.trails_major',maxzoom:9,layout:rnd,paint:{'line-color':dcol,'line-width':lw(1,2.6,4.6)}});
   map.addLayer({id:'tr-case',type:'line',minzoom:9,source:'trails','source-layer':'public.trails',layout:rnd,paint:{'line-color':'#fff','line-width':lw(2,4.6,8),'line-opacity':.85}});
@@ -54,17 +96,17 @@ map.on('load',()=>{
     'circle-radius':['interpolate',['linear'],['zoom'],4,1.5,8,3,12,5.5,16,8],'circle-stroke-color':'#fff','circle-stroke-width':['interpolate',['linear'],['zoom'],4,.4,10,1.6]}});
   map.addLayer({id:'hl-c',type:'line',source:'hl',layout:rnd,paint:{'line-color':'#fff','line-width':9}});map.addLayer({id:'hl',type:'line',source:'hl',layout:rnd,paint:{'line-color':'#221A12','line-width':5}});
   map.addLayer({id:'sel-c',type:'line',source:'sel',layout:rnd,paint:{'line-color':'#fff','line-width':10}});map.addLayer({id:'sel',type:'line',source:'sel',layout:rnd,paint:{'line-color':['coalesce',['get','color'],'#221A12'],'line-width':5.5}});
-  const txt={'text-color':'#221A12','text-halo-color':'#fff','text-halo-width':2};
-  map.addLayer({id:'tr-lab',type:'symbol',source:'trails','source-layer':'public.trails',minzoom:11,filter:['==',['get','named'],true],layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Open Sans Semibold'],'text-size':['interpolate',['linear'],['zoom'],11,11,16,16]},paint:txt});
+  const txt={'text-color':PP.lab,'text-halo-color':PP.halo,'text-halo-width':2};
+  map.addLayer({id:'tr-lab',type:'symbol',source:'trails','source-layer':'public.trails',minzoom:11,filter:['==',['get','named'],true],layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],11,11,16,16]},paint:txt});
   map.addSource('feat',{type:'vector',tiles:[location.origin+location.pathname.replace(/[^/]*$/,'')+'tiles/public.features/{z}/{x}/{y}.pbf?properties=id,name,kind,ele_m,note'],minzoom:11,maxzoom:14});
   map.addLayer({id:'ft',type:'circle',source:'feat','source-layer':'public.features',minzoom:12,paint:{'circle-color':FKC,'circle-radius':['interpolate',['linear'],['zoom'],12,2.5,15,5.5],'circle-stroke-color':'#F2E9CE','circle-stroke-width':1.5}});
-  map.addLayer({id:'ft-lab',type:'symbol',source:'feat','source-layer':'public.features',minzoom:14,layout:{'text-field':['case',['has','name'],['concat',FKL,': ',['get','name']],FKL],'text-font':['Open Sans Semibold'],'text-size':11,'text-offset':[0,.7],'text-anchor':'top','text-max-width':8,'text-optional':true},paint:{'text-color':FKC,'text-halo-color':'#F2E9CE','text-halo-width':1.6}});
-  map.addLayer({id:'pl-lab',type:'symbol',source:'places','source-layer':'public.places',minzoom:10,layout:{'text-field':['get','name'],'text-font':['Open Sans Semibold'],'text-size':['interpolate',['linear'],['zoom'],10,11,15,16],'text-offset':[0,.8],'text-anchor':'top','text-max-width':9},paint:txt});
+  map.addLayer({id:'ft-lab',type:'symbol',source:'feat','source-layer':'public.features',minzoom:14,layout:{'text-field':['case',['has','name'],['concat',FKL,': ',['get','name']],FKL],'text-font':['Noto Sans Bold'],'text-size':11,'text-offset':[0,.7],'text-anchor':'top','text-max-width':8,'text-optional':true},paint:{'text-color':FKC,'text-halo-color':'#F2E9CE','text-halo-width':1.6}});
+  map.addLayer({id:'pl-lab',type:'symbol',source:'places','source-layer':'public.places',minzoom:10,layout:{'text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],10,11,15,16],'text-offset':[0,.8],'text-anchor':'top','text-max-width':9},paint:txt});
   map.on('click','ft',e=>{const p=e.features[0].properties;e.originalEvent.stopPropagation();featPop(e.features[0].geometry.coordinates,p)});
   for(const l of ['pl','tr','trm','ft']){map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')}
   map.on('click',e=>{if(e.originalEvent.cancelBubble)return;const b=[[e.point.x-7,e.point.y-7],[e.point.x+7,e.point.y+7]];const f=map.queryRenderedFeatures(b,{layers:S.tab==='places'?['pl','tr','trm']:['tr','trm','pl']})[0];
     if(f)location.hash=(f.layer.id!=='pl'?'t/':'p/')+(f.id??f.properties.id)});
-  mapFilters();applyTab();if(S.areas.length){regionMarkers();route()}
+  mapTheme();mapFilters();applyTab();if(S.areas.length){regionMarkers();route()}
 });
 let mvT;map.on('moveend',e=>{clearTimeout(mvT);mvT=setTimeout(()=>{if(S.home&&e.originalEvent&&map.getZoom()>=6.5&&S.view==='home'){S.home=false;route()}else if(S.view==='list'&&S.tab!=='saved')load(true)},250)});
 map.on('zoom',()=>document.body.classList.toggle('lowz',map.getZoom()<6.2));
@@ -78,8 +120,8 @@ function mapFilters(){if(!map.getLayer('tr'))return;const t=['all'],p=['all'],[a
 function applyTab(){if(!map.getLayer('tr'))return;const tr=S.tab==='trails';
   map.setPaintProperty('pl','circle-opacity',tr?.55:1);map.setPaintProperty('pl','circle-stroke-opacity',tr?.6:1);for(const l of ['tr','trm'])map.setPaintProperty(l,'line-opacity',tr?1:.45);for(const l of ['tr-case','trm-case'])map.setPaintProperty(l,'line-opacity',tr?.85:.3);
   map.setLayoutProperty('pl-lab','visibility',tr?'none':'visible')}
-const bd=$('#bases');for(const k of Object.keys(BASES)){const b=el('button',k==='Map'?'on':'',k);b.onclick=()=>{for(const j of Object.keys(BASES))map.setLayoutProperty('b_'+j,'visibility',j===k?'visible':'none');[...bd.children].forEach(c=>c.classList.toggle('on',c===b))};bd.append(b)}
-let is3d=false;$('#b3d').onclick=e=>{is3d=!is3d;e.currentTarget.setAttribute('aria-pressed',is3d);map.setTerrain(is3d?{source:'dem',exaggeration:1.5}:null);map.setLayoutProperty('hill','visibility',is3d?'visible':'none');map.easeTo({pitch:is3d?62:0,duration:800})};
+const bd=$('#bases');for(const k of ['Map',...Object.keys(BASES)]){const b=el('button',k==='Map'?'on':'',k);b.onclick=()=>{setBase(k);[...bd.children].forEach(c=>c.classList.toggle('on',c===b))};bd.append(b)}
+let is3d=false;$('#b3d').onclick=e=>{is3d=!is3d;e.currentTarget.setAttribute('aria-pressed',is3d);map.setTerrain(is3d?{source:'dem',exaggeration:1.5}:null);map.setLayoutProperty('hill','visibility',is3d||BASE==='Map'?'visible':'none');map.easeTo({pitch:is3d?62:0,duration:800})};
 function clearSel(){map.getSource('sel')&&map.getSource('sel').setData({type:'FeatureCollection',features:[]});selMk.forEach(m=>m.remove());selMk=[];if(hoverMk){hoverMk.remove();hoverMk=null}}
 function mk(c,ll){const m=new maplibregl.Marker({element:el('div','mk '+c)}).setLngLat(ll).addTo(map);selMk.push(m);return m}
 const pad=()=>({top:90,bottom:70,left:70,right:70});
