@@ -265,7 +265,7 @@ function heroMap(){if(hm||heroMap.busy||!$('#hmap')||/[?&]nohero/.test(location.
         if(!hmPlayed&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.body.classList.contains('landing')){hmPlayed=true;hmGlide()}})});
     const stop=()=>{cancelAnimationFrame(hmFly);hmFly=0};for(const e of ['mousedown','touchstart'])hm.getCanvas().addEventListener(e,stop,{passive:true})}).catch(fail)}
 function hmAt(d){const p=hmProf;let i=0;while(i<p.length-2&&p[i+1][0]<d)i++;const a=p[i],b=p[i+1]||a,f=b[0]>a[0]?Math.min(1,Math.max(0,(d-a[0])/(b[0]-a[0]))):0;return [a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f]}
-function hmView(d,jump){const D=hmProf[hmProf.length-1][0],p=hmAt(d),q=hmAt(Math.min(D,d+D*.12));let b=brg(p,q);if(!isFinite(b))b=20;const o={center:p,zoom:Math.max(11.6,Math.min(13.6,15.2-Math.log2(Math.max(1,D))*.65)),pitch:62,bearing:b,padding:{left:Math.min(700,innerWidth*.34),top:0,right:0,bottom:60}};jump?hm.jumpTo(o):hm.easeTo({...o,duration:900})}
+function hmView(d,jump){const D=hmProf[hmProf.length-1][0],p=hmAt(d),q=hmAt(Math.min(D,d+D*.12));let b=brg(p,q);if(!isFinite(b))b=20;const o={center:p,zoom:Math.max(11.6,Math.min(13.6,15.2-Math.log2(Math.max(1,D))*.65)),pitch:62,bearing:b,padding:innerWidth<700?{left:0,top:70,right:0,bottom:0}:{left:Math.min(700,innerWidth*.34),top:0,right:0,bottom:60}};jump?hm.jumpTo(o):hm.easeTo({...o,duration:900})}
 /* one slow pass over the first two thirds of the route, then it rests */
 function hmGlide(){const D=hmProf[hmProf.length-1][0],end=D*.62,dur=38000,look=D*.12;let t0=null,cur=hm.getBearing();
   const step=now=>{if(!hm)return;if(t0==null)t0=now;const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,d=end*e,p=hmAt(d),q=hmAt(Math.min(D,d+look)),tb=brg(p,q);
@@ -282,7 +282,7 @@ function drawHome(){const L=$('#land');if(L.dataset.done||!S.areas.length)return
   const R=$('#regions'),srt=[...S.areas].sort((x,y)=>(y.trail_km||0)-(x.trail_km||0)),mxk=Math.max(...S.areas.map(a=>+a.trail_km||0));
   for(const a of srt){const b=el('button','reg'),n=el('div'),bar=el('div','bar'),i=el('i'),c=el('div','n');
     n.append(el('b',null,a.collection),el('small',null,`${fmt(a.places)} peaks and places`));i.style.width=Math.max(1.5,(a.trail_km||0)/mxk*100)+'%';bar.append(i);c.append(fmt(a.trail_km||0)+' km',el('small',null,' '+fmt(a.trails)+' trails'));
-    b.append(n,bar,c);b.onclick=()=>openRegion(a.collection);R.append(b)}
+    b.append(n,bar,c);b.onclick=()=>openRegion(a.collection);if(R)R.append(b)}
   const FR=$('#fregions');for(const a of srt.filter(a=>!/area$|scouted/i.test(a.collection)).slice(0,9)){const l=el('a',null,a.collection);l.href='#';l.onclick=e=>{e.preventDefault();openRegion(a.collection)};FR.append(l)}
   api('trail',{tid:FEAT[0]}).then(r=>{if(!r||!r.profile||r.profile.length<2)return;const c=r.card,S_=$('#sample'),h=el('div','shead'),fs=prepFeats(r.features,r.profile);
     h.append(el('b',null,c.name),el('span',null,`${c.collection}. ${c.km} km, ${fmt(c.gain)} m of climb, about ${hrs(c.hours)}`));S_.href='#t/'+c.id;
@@ -303,7 +303,7 @@ const HANDLERS=['scrollZoom','boxZoom','dragRotate','dragPan','keyboard','double
 function extent(){const A=S.areas.filter(a=>a.trails);return A.length?[[Math.min(...A.map(a=>a.x1)),Math.min(...A.map(a=>a.y1))],[Math.max(...A.map(a=>a.x2)),Math.max(...A.map(a=>a.y2))]]:[[68,6],[97.5,36]]}
 function listNames(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||''}
 function heroFit(anim){map.fitBounds(extent(),{padding:24,duration:anim?700:0,pitch:0,bearing:0})}
-function setView(v){const land=v==='home'||v==='doc',was=document.body.classList.contains('landing'),first=!setView.done;setView.done=1;S.view=v;
+function setView(v){mfull(false);const land=v==='home'||v==='doc',was=document.body.classList.contains('landing'),first=!setView.done;setView.done=1;S.view=v;
   $('#land').hidden=v!=='home';$('#doc').hidden=v!=='doc';$('#listwrap').hidden=v!=='list';$('#detail').hidden=v!=='detail';
   if(land!==was||first){document.body.classList.toggle('landing',land);const W=$('#mapwrap');(land?$('#heromap'):$('main')).append(W);HANDLERS.forEach(h=>map[h][land?'disable':'enable']());map.resize();if(land&&v==='home')heroFit(false);if(!land&&was&&!first)map.fitBounds(extent(),{padding:20,duration:0})}
   else if(v==='home'){map.resize();heroFit(false)}
@@ -509,3 +509,9 @@ function buildRegMenu(){RMENU.textContent='';const A=S.areas.filter(a=>a.trails&
   RMENU._first=()=>show(A.find(a=>a.collection===S.coll)||A.find(a=>a.collection==='Karnataka')||A[0])}
 RBTN.addEventListener('click',()=>requestAnimationFrame(()=>{if(RMENU.hidden)return;RMENU._first&&RMENU._first();RMENU.style.right='';if(getComputedStyle(RMENU).position!=='absolute')return;const r=RMENU.getBoundingClientRect();if(r.left<16)RMENU.style.right=(parseFloat(getComputedStyle(RMENU).right)-(16-r.left))+'px'}));
 solid();
+
+/* phones: one thing at a time. Full list by default with a map strip; the switch opens the map full screen. */
+function mfull(on){const b=document.body;if(on===undefined)on=!b.classList.contains('mfull');b.classList.toggle('mfull',!!on);const t=document.getElementById('mtog');if(t){t.querySelector('span').textContent=on?(S.view==='detail'?'Details':'List'):'Map';t.setAttribute('aria-pressed',on?'true':'false')}}
+(function(){const t=document.createElement('button');t.id='mtog';t.type='button';t.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Zm0 0v13m6-10.500v13"/></svg><span>Map</span>';t.onclick=()=>mfull();document.body.append(t);
+ const mw=document.getElementById('mapwrap');if(mw)mw.addEventListener('click',e=>{if(innerWidth<=900&&!document.body.classList.contains('mfull')&&!document.body.classList.contains('landing')&&!e.target.closest('button,a,.maplibregl-ctrl,.maplibregl-marker,.rb'))mfull(true)},true);
+ const fold=()=>{if(innerWidth<=900)document.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact-show').forEach(a=>a.classList.remove('maplibregl-compact-show'))};setTimeout(fold,2500);setTimeout(fold,6000)})();

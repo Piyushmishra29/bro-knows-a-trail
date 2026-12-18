@@ -534,3 +534,55 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 #panel,#site{overflow-x:clip}
 @media (pointer:coarse){#hmap{pointer-events:none}}
 @media (max-width:640px){.acts .btn{flex:1 1 auto}.maplibregl-ctrl-attrib{font-size:.62rem}}
+
+/* ---------- phones (#19) ---------- */
+#mtog{display:none}
+@media (max-width:900px){
+ /* explore: list first, map as a strip; the switch gives the map the whole screen */
+ body:not(.landing) main{grid-template-rows:24dvh minmax(0,1fr)}
+ body.mfull:not(.landing) main{grid-template-rows:minmax(0,1fr) 0}
+ body.mfull #panel{visibility:hidden}
+ body:not(.landing) #mtog{position:fixed;z-index:40;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:inline-flex;align-items:center;gap:.5rem;min-height:3rem;padding:0 1.3rem;border:0;border-radius:2rem;background:#F2E9CE;color:#151A16;font:700 1rem var(--body);box-shadow:0 .5rem 1.6rem rgba(0,0,0,.5)}
+ body.menu-open #mtog{display:none}
+ #panel{padding-bottom:4.5rem}
+ /* list head and filters: one compact line each */
+ #lhead{padding:.8rem 1rem 0}#lhead h2{font-size:1.45rem;line-height:1.1}#lhead p{font-size:.86rem}#lhead .up{min-height:2rem;margin-bottom:.1rem}
+ #filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:.6rem 1rem;gap:.45rem;-webkit-overflow-scrolling:touch}#filters::-webkit-scrollbar{display:none}
+ #filters>*{flex:none}#filters .chip{min-height:2.75rem}
+ /* tap targets */
+ #top .ibtn{width:2.75rem;height:2.75rem}.save{width:2.75rem;height:2.75rem}
+ .maplibregl-ctrl-group button{width:2.5rem;height:2.5rem}
+ .acts .btn{min-height:2.9rem}
+ /* map strip: keep it clean */
+ body:not(.landing):not(.mfull) #mapwrap .maplibregl-ctrl-top-right,body:not(.landing):not(.mfull) #mapwrap .maplibregl-ctrl-bottom-left,body:not(.landing):not(.mfull) #mapwrap .maplibregl-ctrl-bottom-right,body:not(.landing):not(.mfull) #mapwrap .legend{display:none}
+ .maplibregl-ctrl-attrib.maplibregl-compact{margin:0 .4rem .4rem 0}
+}
+@media (max-width:640px){
+ /* landing hero: the map gets the top of the screen to itself */
+ #lhero{padding-top:0}
+ #hmap{inset:0 0 auto 0;height:62dvh}
+ #lhero::before{background:linear-gradient(180deg,rgba(14,18,15,.7) 0,rgba(14,18,15,0) 5.5rem,rgba(14,18,15,0) 36dvh,#0E120F 60dvh)}
+ .hrow{padding-top:43dvh}
+ #lhero .hlabel{position:absolute;order:0;top:4.4rem;left:1rem;right:auto;margin:0;max-width:74vw;padding:.5rem .8rem .55rem .8rem}
+ .hlabel b{font-size:1.15rem}.hlabel span{font-size:.82rem}.hlabel i{display:none}
+ #lhero .hload{position:absolute;order:0;top:5rem;left:1.3rem;right:1.3rem;margin:0}.hload svg{max-height:26dvh}
+ .hrow .htext h1{font-size:clamp(2.9rem,14vw,4.2rem)}
+ .hrow .htext .lede{font-size:1.02rem;margin-top:.8rem}
+ .hchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-1.3rem;padding-right:1.3rem;white-space:nowrap}.hchips::-webkit-scrollbar{display:none}
+ .hchips a,.hchips button{flex:none;min-height:2.6rem;display:inline-flex;align-items:center}
+ #lhero .hstats{grid-template-columns:repeat(4,auto);gap:.4rem .9rem;padding:.7rem .9rem}
+ #lhero .hstats dt{font-size:1.15rem}#lhero .hstats dd{font-size:.68rem;line-height:1.2}
+ /* landing rows scroll sideways instead of stacking for ever */
+ #l-picks .picks{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1.3rem;padding:0 1.3rem .4rem;scrollbar-width:none}#l-picks .picks::-webkit-scrollbar{display:none}
+ #l-picks .pick{flex:0 0 78vw;height:13rem;aspect-ratio:auto;scroll-snap-align:center}
+ .band{padding:2.4rem 0}
+ /* trail page */
+ .hero{aspect-ratio:auto;height:13rem;min-height:0}.hero h1{font-size:1.6rem;line-height:1.08}
+ .stats strong{font-size:1.6rem}
+}
+@media (max-width:640px){#feat.frow{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1.3rem;padding:0 1.3rem .4rem;scrollbar-width:none}#feat.frow::-webkit-scrollbar{display:none}#feat.frow>*{flex:0 0 80vw;scroll-snap-align:center}}
+@media (max-width:900px){body:not(.landing):not(.mfull) #mapwrap .maplibregl-ctrl-top-left,body:not(.landing):not(.mfull) #bases{display:none}}
+@media (max-width:640px){.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,15,.25),rgba(14,18,15,.78));pointer-events:none}}
+@media (max-width:640px){.hero{height:16rem}.hero h1{font-size:1.45rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hero .t p,.hero .t small,.hero .t span.where{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero .cred{right:4.4rem;left:5.6rem;max-width:none;top:1.35rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.68rem}.hero .back{min-height:2.75rem}}
+@media (max-width:640px){.hero .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}}
