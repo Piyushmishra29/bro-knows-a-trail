@@ -2,12 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bro Knows A Trail: trail maps for India, Nepal, Bhutan, Sri Lanka and beyond</title>
 <meta name="description" content="Free trail maps for India, Nepal, Bhutan, Sri Lanka and beyond. Every footpath in open data with distance, climb, elevation profile, water points and GPX download.">
-<meta name="theme-color" content="#221A12"><meta name="color-scheme" content="light dark">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("bkat.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<meta name="theme-color" content="#151A16"><meta name="color-scheme" content="light dark">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bkat.theme")||"dark"}catch(e){}</script>
 <link rel="icon" href="brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
 <link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=57">
+<link rel="stylesheet" href="app.css?v=62">
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/maplibre-contour.js"></script>
 </head><body class="lowz landing">
@@ -154,10 +154,6 @@
   </section>
 </main>
 
-<div id="notice" role="region" aria-label="Storage notice" hidden>
-  <p><b>No cookies, no tracking.</b> Trails you save are kept in this browser only. Map tiles, photos and weather load from other services. <a href="#cookies">Details</a></p>
-  <button class="btn pri" id="notice-ok">Got it</button>
-</div>
 
 <template id="pg-about">
 <h1>About this map</h1>
@@ -240,7 +236,7 @@
 <p>Nothing that identifies you. There is no sign-up, no contact form and no tracking script. The site does not set cookies.</p>
 <h2>What stays in your browser</h2>
 <ul><li><b>Saved trails.</b> When you bookmark a trail, its number is stored in your browser's local storage so the Saved tab can show it. It never leaves your device.</li>
-<li><b>The storage notice.</b> When you dismiss the notice at the bottom of the page, the browser remembers that.</li></ul>
+</ul>
 <p>Clearing site data in your browser removes both. See <a href="#cookies">Cookies and storage</a>.</p>
 <h2>Your location</h2>
 <p>The map has a locate button. Your position is used only if you press it and allow it in your browser. It is drawn on the map on your own device and is not sent to us.</p>
@@ -271,16 +267,16 @@
 <table><tr><th>Name</th><th>What it holds</th><th>Why</th><th>How long</th></tr>
 <tr><td><code>bkat.saved</code></td><td>The numbers of the trails you bookmarked</td><td>So the Saved tab works</td><td>Until you remove it</td></tr>
 <tr><td><code>bkat.theme</code></td><td>Day or night mode, once you have used the switch</td><td>So the site opens the way you left it</td><td>Until you remove it</td></tr>
-<tr><td><code>bkat.notice</code></td><td>The fact that you dismissed the storage notice</td><td>So it does not come back on every visit</td><td>Until you remove it</td></tr></table>
+</table>
 <p>Neither item is sent to us or to anyone else, and neither is used to recognise you. Because they exist only to make a feature you asked for work, the site does not ask for cookie consent.</p>
 <h2>Remove what is stored</h2>
 <p id="store-state"></p>
-<p><button class="btn pri" id="store-clear">Clear saved trails and the notice setting</button></p>
+<p><button class="btn pri" id="store-clear">Clear saved trails</button></p>
 <p>You can also clear it from your browser's settings, under site data for this address.</p>
 <h2>Other services</h2>
 <p>Map images, photos and weather load from other services, listed on the <a href="#privacy">Privacy</a> page. This site does not load any advertising or analytics from them. If you follow a link to Google Maps or Google Earth, Google's own cookie rules apply there.</p>
 <p class="stamp">Last updated 18 December 2026.</p>
 </template>
 
-<script src="app.js?v=56"></script>
+<script src="app.js?v=62"></script>
 </body></html>
