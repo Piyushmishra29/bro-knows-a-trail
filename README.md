@@ -16,9 +16,11 @@ Open-source **3D trail explorer**, **live tide & surf forecast console**, and **
 ## Table of Contents
 
 - [Visual Showcase](#visual-showcase)
+- [Live Interactive Demos](#live-interactive-demos)
 - [Three Products, One Stack](#three-products-one-stack)
 - [Product Deep-Dives](#product-deep-dives)
 - [Live Dataset Breakdown](#live-dataset-breakdown)
+- [Why It's Built This Way](#why-its-built-this-way)
 - [System Architecture](#system-architecture)
 - [Database Structure (PostgreSQL + PostGIS)](#database-structure-postgresql--postgis)
 - [HTTP API & Vector Tile Reference](#http-api--vector-tile-reference)
@@ -26,8 +28,10 @@ Open-source **3D trail explorer**, **live tide & surf forecast console**, and **
 - [Surf Tide Prediction & Ocean Layer Architecture](#surf-tide-prediction--ocean-layer-architecture)
 - [KML Collections (`maps/`)](#kml-collections-maps)
 - [Quick Start (Local Development)](#quick-start-local-development)
+- [How To… (Developer Playbooks)](#how-to-developer-playbooks)
 - [Production Deployment](#production-deployment)
 - [Repository Structure](#repository-structure)
+- [Contributing](#contributing)
 - [Privacy, Safety & Licences](#privacy-safety--licences)
 
 ---
@@ -63,6 +67,39 @@ Open-source **3D trail explorer**, **live tide & surf forecast console**, and **
     <td width="50%" align="center">
       <a href="docs/images/trips-hero.jpg"><img src="docs/images/trips-hero.jpg" alt="Bro Knows A Spot — South Coast Sri Lanka Trip" width="100%"></a>
       <br><sub><b>Trips Hub</b> — Editorial boarding-pass site for small-group trips (Trip 001: 8 days along Sri Lanka's south coast, Feb 2027).</sub>
+    </td>
+  </tr>
+</table>
+
+## Live Interactive Demos
+
+All animations below are recorded live from the running local Docker stack (`http://localhost:8796`):
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/demo-trails-3d.gif"><img src="docs/images/demo-trails-3d.gif" alt="Trail elevation chart scrubbing and 3D terrain toggle demo" width="100%"></a>
+      <br><sub><b>Elevation Scrub &amp; 3D Terrain</b> — Scrubbing Kudremukh's Terrarium profile syncs the live locator on MapLibre before toggling 3D terrain.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/demo-surf-waves.gif"><img src="docs/images/demo-surf-waves.gif" alt="Surf Dispatch animated Gerstner waves demo" width="100%"></a>
+      <br><sub><b>Gerstner Wave Hero &amp; Dispatch</b> — Live TPXO10 sparkle curves, Kovalam #1 conditions, and Canvas 2D breaking bore / swash foam physics.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/demo-ocean-map.gif"><img src="docs/images/demo-ocean-map.gif" alt="Windy-style Ocean Map switching between Waves and Wind streamlines" width="100%"></a>
+      <br><sub><b>Live Ocean Console</b> — Bilinear Arabian Sea / Bay of Bengal raster field switching smoothly between animated Wave and Wind streamlines.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/demo-tide-scrub.gif"><img src="docs/images/demo-tide-scrub.gif" alt="Interactive TPXO10 tide curve scrubbing and Tomorrow tab switch" width="100%"></a>
+      <br><sub><b>Interactive Tide Scrubbing</b> — Scrubbing the 10-min TPXO10 curve across Sasihithlu, Mulki and stepping between 7 forecast days.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="docs/images/demo-trips.gif"><img src="docs/images/demo-trips.gif" alt="Trips Day-by-Day interactive itinerary hover photo swaps" width="60%"></a>
+      <br><sub><b>Trips Day-by-Day Itinerary</b> — Hovering or focusing Days 01–08 swaps coastal preview photography cleanly without page reloads.</sub>
     </td>
   </tr>
 </table>
@@ -148,6 +185,20 @@ All counts below are queried directly from the running PostgreSQL 17 + PostGIS 3
 | `picnic` | 111 | | | |
 
 </details>
+
+---
+
+## Why It's Built This Way
+
+Every architectural choice optimizes for **zero runtime lock-in, sub-second vector exploration across 82,680 routes, and low-maintenance self-hosting**:
+
+1. **Zero-build vanilla JS + CSS mounted directly in Nginx:** None of the three apps use npm, Vite, React, or a transpiler. Saving [`db/web/app.js`](db/web/app.js), [`db/web/surf/surf.js`](db/web/surf/surf.js), or [`db/web/trips/trips.js`](db/web/trips/trips.js) updates `http://localhost:8796` immediately on browser refresh. Bumping the HTML query version (`?v=N`) invalidates immutable caches in production without a build pipeline.
+2. **PostGIS + PostgREST + `pg_tileserv` instead of a custom API server:** Moving search filters, bounding-box queries, GIST spatial joins, and MVT serialization into SQL ([`db/api.sql`](db/api.sql)) removes an entire Node/Python application tier. Nginx exposes only `GET`/`HEAD` over `/api/` (`20r/s` limit) and caches `.pbf` tiles for 7 days in a 4 GB disk cache, letting a modest single VPS serve crisp vector maps under burst traffic.
+3. **Two-tier vector geometry (`trails_major` + `trails`):** Streaming all 82,680 full-resolution `MultiLineString` geometries (3,302 MB) at continent zoom would stall mobile GPUs. Precomputing [`public.trails_major`](db/api.sql) (`ST_Simplify(..., 0.0008)` for `named OR length_km >= 4`, 15,787 rows, 9.7 MB) keeps low-zoom rendering fast while switching seamlessly to full-detail MVT tiles as you zoom in.
+4. **DBSCAN 60 m clustering + 6 m DEM hysteresis + Wikimedia category QA:** OpenStreetMap frequently splits single treks into dozens of small ways, Terrarium elevation tiles contain 1–2 m quantization steps, and nearby Wikimedia Commons uploads include signboard or insect close-ups. [`merge_named.sql`](db/merge_named.sql) rejoins nearby named segments via `ST_ClusterDBSCAN(geom, 0.0006, 1)`, [`elev.py`](db/elev.py) smooths 50 m samples with a 5-point moving average and 6 m hysteresis before counting `gain_m`, and `photo_cats.py` + `photo_score.sql` demote off-topic uploads automatically.
+5. **In-browser TPXO10 harmonic synthesis + residual correction (`refineTide`):** Fetching hourly server tide series for 80 spots simultaneously on page load triggers upstream rate limits, and ODB's `/api/tide/forecast` rounds `+05:30` IST offsets to `+06:00`. Synthesizing 15 harmonic constituents in [`db/web/surf/surf.js`](db/web/surf/surf.js) in UTC renders all 80 curves instantaneously from one constituent payload, while `refineTide()` lazily fetches `/api/tide` on opened spots and blends the smooth Catmull-Rom residual (**0.6–5.6 min** / **0.13 cm** verified accuracy).
+6. **79-point 3° Ocean Grid + Natural Earth 1:10m mask:** Querying Open-Meteo on a compact 79-point 3° grid covering the Arabian Sea and Bay of Bengal stays comfortably inside free API limits, while compositing bilinear color fields and particle streamlines under [`db/web/surf/land.json`](db/web/surf/land.json) gives crisp coastline cutoffs on Canvas 2D.
+7. **PostGIS SSR SEO + Cookie-free First-Party Telemetry:** Instead of running headless prerendering for crawlers, [`db/seo.sql`](db/seo.sql) uses PostgREST `"text/html"` / `"application/xml"` media handlers to serve crawlable pages for `/trail/<id>-<slug>`, `/region/<slug>`, `/trails`, and `/sitemap.xml` straight from Postgres, paired with self-hosted cookie-free GoatCounter telemetry (`/stats/`, `/pulse/`).
 
 ---
 
@@ -554,6 +605,81 @@ Open locally:
 
 ---
 
+## How To… (Developer Playbooks)
+
+Concrete recipes for the most common changes — every file path below runs live in Docker:
+
+<details>
+<summary><b>1. Edit UI / CSS / JS with instant reload (and bust browser cache)</b></summary>
+
+Because [`db/docker-compose.yml`](db/docker-compose.yml) bind-mounts `./web:/usr/share/nginx/html:ro`:
+1. Edit files directly inside [`db/web/`](db/web/), [`db/web/surf/`](db/web/surf/), or [`db/web/trips/`](db/web/trips/).
+2. Refresh `http://localhost:8796` (hard reload `Ctrl+Shift+R`).
+3. Before committing, increment the `?v=N` query integer on modified `<link>` / `<script>` tags in `index.html` (e.g. `surf.js?v=19` → `surf.js?v=20`) so production Nginx caches refresh cleanly.
+
+</details>
+
+<details>
+<summary><b>2. Add or correct a Surf Spot (<code>db/web/surf/spots.js</code>)</b></summary>
+
+Append a 12-element tuple to `SPOTS` in [`db/web/surf/spots.js`](db/web/surf/spots.js):
+
+```js
+// [name, region, country, lat, lon, face, swell, type, level, tide, season, note]
+['Varkala, Black Beach', 'Kerala', 'India', 8.742, 76.701, 245, 220, 'beach', 'beginner', 'mid', 'WI', 'Red-cliff crescent with soft sand peaks when SW swell wraps cleanly.']
+```
+
+- `face`: compass bearing (°) the beach looks *out* to sea (offshore wind blows from `(face + 180) % 360`).
+- `swell`: ideal incoming swell direction (°).
+- `type`: `'beach' | 'reef' | 'point' | 'rivermouth'`, `level`: `'beginner' | 'intermediate' | 'advanced'`, `tide`: `'low' | 'mid' | 'high' | 'all'`.
+- `season`: key in `SEASONS` (`'WI'` India west, `'EI'` India east, `'AN'` Andamans, `'SLS'` Sri Lanka south/west, `'SLE'` Sri Lanka east).
+- Surf spots that sit slightly inland on TPXO10's grid automatically step seaward along `face` during constituent lookup.
+
+</details>
+
+<details>
+<summary><b>3. Tune wave physics canvas or spot scoring (<code>waves.js</code> / <code>surf.js</code>)</b></summary>
+
+- **Spot 0–10 rating & surf size:** Edit `IDEAL`, `dirFactor(sp, sd)`, `windInfo(sp, wd, ws)`, and `score(sp, r)` at the top of [`db/web/surf/surf.js`](db/web/surf/surf.js). Breaking wave height estimates combine directional swell attenuation (`dirFactor`), period bonus (`pf`), and wind angle multipliers (`windInfo`).
+- **Hero Gerstner wave & swash visuals:** Canvas rendering lives in [`db/web/surf/waves.js`](db/web/surf/waves.js), which pauses off-screen via `IntersectionObserver` and falls back cleanly when `prefers-reduced-motion: reduce` is enabled.
+
+</details>
+
+<details>
+<summary><b>4. Add or edit a Trip &amp; 8-Day Itinerary (<code>db/web/trips/trips.js</code>)</b></summary>
+
+Edit `TRIPS` (array of `{code, status, title, sub, when, seats, statusText, href}`) and `DAYS` (8-day `[place, heading, blurb, imgPath, caption]` tuples) in [`db/web/trips/trips.js`](db/web/trips/trips.js). Place itinerary images in `db/web/trips/img/` and match `status` (`'open' | 'soon' | 'idea'`).
+
+</details>
+
+<details>
+<summary><b>5. Add a PostgREST RPC or Vector Tile Layer (<code>db/api.sql</code>)</b></summary>
+
+1. Add your function or spatial view inside the `api` schema in [`db/api.sql`](db/api.sql) and grant `EXECUTE` (or `SELECT`) to `web_anon`.
+2. Ensure [`db/api.sql`](db/api.sql) ends with `notify pgrst, 'reload schema';`.
+3. Apply live to PostGIS and restart PostgREST + `pg_tileserv`:
+
+```bash
+cd db
+docker compose exec -T db psql -U postgres -d trails -f /dev/stdin < api.sql
+docker compose restart api tiles
+```
+
+4. Test immediately at `http://localhost:8796/api/rpc/<your_fn>` or `http://localhost:8796/tiles/public.<your_layer>/{z}/{x}/{y}.pbf`.
+
+</details>
+
+<details>
+<summary><b>6. Fix trail names, add peaks/places, or ingest KML/OSM data</b></summary>
+
+- **Manual places / peaks:** Add curated coordinates to [`db/extra_places.csv`](db/extra_places.csv) or named routes in [`db/extra.sql`](db/extra.sql), then run `./build.sh`.
+- **KML collections:** Place updated `.kml` files in [`maps/`](maps/) and re-run [`db/load.py`](db/load.py) followed by `elev.py` (uses cached Z11 AWS Terrarium DEM tiles in `db/data/dem/`).
+- **Pre-PR checks:** See [`CONTRIBUTING.md`](CONTRIBUTING.md) for mobile (`390×844`), `prefers-reduced-motion`, SQL smoke test, and docs validation checklists.
+
+</details>
+
+---
+
 ## Production Deployment
 
 Production configs live in [`db/deploy/`](db/deploy/) and deploy to any Docker-enabled VPS over SSH via [`db/deploy/deploy.sh`](db/deploy/deploy.sh):
@@ -575,7 +701,8 @@ Production configs live in [`db/deploy/`](db/deploy/) and deploy to any Docker-e
 ```text
 bro-knows-a-trail/
 ├── README.md
-├── docs/images/                 # Live UI screenshots for documentation
+├── CONTRIBUTING.md              # Local dev setup, coding rules & PR checklist
+├── docs/images/                 # Static screenshots & live animated GIF demos
 ├── maps/                        # Curated & regional KML collections (8 files)
 ├── archive/                     # Historical/legacy project files
 └── db/
@@ -583,6 +710,7 @@ bro-knows-a-trail/
     ├── nginx.conf               # Local reverse proxy (:8796 -> web, /api/, /tiles/)
     ├── build.sh                 # End-to-end DB rebuild script
     ├── api.sql / api_sparks.sql # PostgREST schema, indexes, RPC functions, trails_major
+    ├── seo.sql / stats.sql      # PostGIS SSR SEO HTML/sitemap & analytics SQL helpers
     ├── load.py / extra.sql      # KML & well-known trek ingestion
     ├── osm_paths.sh / .sql      # Geofabrik OSM footpath ingestion & urban/cycle filtering
     ├── merge_named.sql          # DBSCAN clustering to join fragmented named routes
@@ -600,16 +728,30 @@ bro-knows-a-trail/
         ├── brand/                            # Logos, seals, contours, Archivo & Shrikhand fonts
         ├── photos/                           # Regional & hero photos + credits.json
         ├── vendor/                           # Self-hosted MapLibre GL JS + maplibre-contour
+        ├── pulse/                            # Branded analytics overview page
         ├── surf/                             # Tide Charts app (surf.js, oceanmap.js, waves.js, spots.js, land.json, nav-switch.js)
         └── trips/                            # Trips editorial app (index.html, trips.js, trips.css, img/, fonts/)
 ```
 
 ---
 
+## Contributing
+
+Contributions of surf spots, trail fixes, elevation/ocean refinements, SQL/MVT improvements, and UI accessibility work are warmly welcome!
+
+Read [**CONTRIBUTING.md**](CONTRIBUTING.md) for the complete local development setup, coding conventions (`?v=N` cache busting, `prefers-reduced-motion`, mobile `390×844` rules), data licensing requirements, and pre-PR verification checklist.
+
+**Good First Issues:**
+- **Verify or add regional surf spots** in [`db/web/surf/spots.js`](db/web/surf/spots.js) with accurate `face`/`swell` bearings and local notes.
+- **Add missing peaks, waterfalls, or trailheads** to [`db/extra_places.csv`](db/extra_places.csv).
+- **Test keyboard navigation & mobile `390×844` spacing** across [`/`](db/web/), [`/surf/`](db/web/surf/), and [`/trips/`](db/web/trips/).
+
+---
+
 ## Privacy, Safety & Licences
 
 ### Privacy
-- No accounts, no analytics, no advertising, and no cookies. Saved trails (`bkat.saved`) and theme preference (`bkat.theme`) remain strictly in your browser's `localStorage`.
+- Zero user accounts, zero advertising, and zero cookies. Saved trails (`bkat.saved`) and theme preference (`bkat.theme`) stay in your browser's `localStorage`, alongside privacy-respecting cookie-free first-party analytics (`/stats/`, `/pulse/`).
 
 ### Safety Disclaimers
 - **Trails:** Footpath lines and POIs come from volunteer OpenStreetMap & Wikidata contributions and have mostly not been ground-verified. Many routes cross reserve forests, national parks, tiger reserves, or border zones requiring permits or guides. Always check local conditions and carry an offline map.
