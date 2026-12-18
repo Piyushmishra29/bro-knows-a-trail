@@ -6,7 +6,7 @@
 <link rel="icon" href="brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
 <link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=24">
+<link rel="stylesheet" href="app.css?v=27">
 <script src="vendor/maplibre-gl.js"></script>
 </head><body class="lowz landing">
 <a class="skip" href="#site">Skip to content</a>
@@ -15,7 +15,16 @@
     <img src="brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><span>Trail maps</span></a>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="Find a trail, peak, waterfall or state" autocomplete="off" aria-label="Search"><div id="sug" hidden></div></div>
-  <nav class="tabs" aria-label="Sections"><button data-tab="trails">Explore the map</button><button data-tab="places">Peaks and places</button><button data-tab="saved">Saved <span id="savedn"></span></button></nav>
+  <nav class="tabs" id="nav" aria-label="Main">
+    <button data-tab="trails">Trails</button>
+    <button data-tab="places">Peaks and places</button>
+    <div class="dd"><button id="reg-btn" aria-expanded="false" aria-controls="reg-menu">Regions<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="reg-menu" hidden></div></div>
+    <button data-tab="saved" class="nsaved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Saved<span id="savedn"></span></button>
+    <div class="nmore"><a href="#about">About</a><a href="#credits">Credits</a><a href="#safety">Safety</a><a href="#privacy">Privacy</a></div>
+  </nav>
+  <button class="ibtn" id="hs-btn" aria-label="Search trails"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="ibtn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
 </header>
 
 <div id="site" tabindex="-1">
@@ -237,5 +246,5 @@
 <p class="stamp">Last updated 18 December 2026.</p>
 </template>
 
-<script src="app.js?v=24"></script>
+<script src="app.js?v=27"></script>
 </body></html>

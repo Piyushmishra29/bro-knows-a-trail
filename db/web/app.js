@@ -102,7 +102,7 @@ function drawFilters(){const F=$('#filters');F.textContent='';const go=()=>{S.of
   if(S.q){const b=el('button','chip on','“'+S.q+'” ✕');b.onclick=()=>{S.q='';$('#q').value='';go()};F.append(b)}
   if(S.coll||S.diff.size||S.len||S.gain||S.named||S.kinds.size||S.q){const c=el('button','clear','Clear filters');c.onclick=()=>{resetFilters();go()};F.append(c)}}
 function setTab(t){S.tab=t;markTabs();S.off=0;applyTab();drawFilters()}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+document.querySelectorAll('.tabs button[data-tab]').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
 function goTab(t){S.home=false;setView('list');setTab(t);if(location.hash)location.hash='';else route(true)}
 function setRegion(v){S.coll=v;S.home=false;const a=S.areas.find(x=>x.collection===v);if(a)map.fitBounds([[a.x1,a.y1],[a.x2,a.y2]],{padding:60,maxZoom:11,duration:900})}
 function saveBtn(id){const b=el('button','save'+(SAVED.has(id)?' on':''));b.setAttribute('aria-label','Save trail');b.setAttribute('aria-pressed',SAVED.has(id));b.append(sv('svg',{viewBox:'0 0 24 24'}));b.firstChild.append(sv('path',{d:'M6 3h12v18l-6-4.5L6 21z','stroke-linejoin':'round'}));
@@ -186,7 +186,7 @@ let rmDone=false,RB=[],rbQ=0;function regionMarkers(){if(rmDone)return;rmDone=tr
 function declutter(){rbQ=0;if(!RB.length||map.getZoom()>=6.2)return;const set=(b,c,x)=>{b.classList.toggle('c',c);b.classList.toggle('x',!!x)},box=c=>{for(const b of RB)set(b,c);return RB.map(b=>b.getBoundingClientRect())},F=box(false),C=box(true),kept=[],
   hit=r=>kept.some(k=>r.left<k.right+3&&r.right>k.left-3&&r.top<k.bottom+3&&r.bottom>k.top-3);
   RB.forEach((b,i)=>{if(!hit(F[i])){kept.push(F[i]);set(b,false)}else if(!hit(C[i])){kept.push(C[i]);set(b,true)}else set(b,true,true)})}
-function markTabs(){const land=document.body.classList.contains('landing');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',!land&&x.dataset.tab===S.tab))}
+function markTabs(){const land=document.body.classList.contains('landing');document.querySelectorAll('.tabs button[data-tab]').forEach(x=>x.classList.toggle('on',!land&&x.dataset.tab===S.tab))}
 const HANDLERS=['scrollZoom','boxZoom','dragRotate','dragPan','keyboard','doubleClickZoom','touchZoomRotate'];
 function extent(){const A=S.areas.filter(a=>a.trails);return A.length?[[Math.min(...A.map(a=>a.x1)),Math.min(...A.map(a=>a.y1))],[Math.max(...A.map(a=>a.x2)),Math.max(...A.map(a=>a.y2))]]:[[68,6],[97.5,36]]}
 function listNames(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||''}
@@ -196,6 +196,7 @@ function setView(v){const land=v==='home'||v==='doc',was=document.body.classList
   if(land!==was||first){document.body.classList.toggle('landing',land);const W=$('#mapwrap');(land?$('#heromap'):$('main')).append(W);HANDLERS.forEach(h=>map[h][land?'disable':'enable']());map.resize();if(land&&v==='home')heroFit(false);if(!land&&was&&!first)map.fitBounds(extent(),{padding:20,duration:0})}
   else if(v==='home'){map.resize();heroFit(false)}
   const SE=$('.search');if(v==='home'){if(SE.parentElement.id!=='hsearch')$('#hsearch').append(SE)}else if(SE.parentElement.id==='hsearch')$('#top .brand').after(SE);
+  closeMenus();solid();
   markTabs()}
 addEventListener('resize',()=>{if(S.view==='home')heroFit(false)});
 const DOCS={about:'About this map',credits:'Data and credits',safety:'Safety and terms',privacy:'Privacy',cookies:'Cookies and storage'};
@@ -297,7 +298,7 @@ Q.addEventListener('input',()=>{clearTimeout(sgT);const v=Q.value.trim();if(v.le
 Q.addEventListener('keydown',e=>{if(e.key==='Enter'&&Q.value.trim()){S.q=Q.value.trim();S.home=false;SG.hidden=true;setView('list');if(S.tab==='saved')setTab('trails');map.fitBounds([[66,5],[98,37]],{duration:600});drawFilters();listSoon(700)}if(e.key==='Escape')SG.hidden=true});
 Q.addEventListener('blur',()=>setTimeout(()=>SG.hidden=true,150));
 
-api('areas').then(a=>{S.areas=a;drawFilters();const go=()=>{regionMarkers();route()};map.getSource('sel')?go():map.once('load',go)});
+api('areas').then(a=>{S.areas=a;buildRegMenu();drawFilters();const go=()=>{regionMarkers();route()};map.getSource('sel')?go():map.once('load',go)});
 drawFilters();
 
 /* ---------- landing chrome ---------- */
@@ -306,3 +307,25 @@ $('#go-scouted').onclick=()=>pick(PICKS.find(p=>p.coll));
 document.querySelectorAll('#foot [data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();goTab(a.dataset.go)});
 document.querySelectorAll('#foot [data-home]').forEach(a=>a.onclick=()=>{S.home=true;S.tab='trails'});
 if(!localStorage.getItem('bkat.notice')){const N=$('#notice');N.hidden=false;$('#notice-ok').onclick=()=>{localStorage.setItem('bkat.notice','1');N.hidden=true}}
+
+/* ---------- navigation ---------- */
+const TOP=$('#top'),RBTN=$('#reg-btn'),RMENU=$('#reg-menu'),MBTN=$('#menu-btn');
+function solid(){TOP.classList.toggle('solid',S.view!=='home'||$('#site').scrollTop>24)}
+$('#site').addEventListener('scroll',solid,{passive:true});
+function regOpen(o){RMENU.hidden=!o;RBTN.setAttribute('aria-expanded',o)}
+function closeMenus(){regOpen(false);document.body.classList.remove('menu-open');MBTN.setAttribute('aria-expanded',false)}
+RBTN.onclick=e=>{e.stopPropagation();regOpen(RMENU.hidden)};
+MBTN.onclick=e=>{e.stopPropagation();const o=!document.body.classList.contains('menu-open');if(o&&$('#pswitch')&&!$('#nav .nsurf')){const l=el('a','nsurf','Tide charts');l.href='surf/';$('#nav .nmore').prepend(l)}document.body.classList.toggle('menu-open',o);MBTN.setAttribute('aria-expanded',o);if(!o)regOpen(false)};
+document.addEventListener('click',e=>{if(!e.target.closest('#nav'))closeMenus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!RMENU.hidden||document.body.classList.contains('menu-open'))){const f=!RMENU.hidden?RBTN:MBTN;closeMenus();f.focus()}});
+document.querySelectorAll('#nav .nmore a').forEach(a=>a.addEventListener('click',closeMenus));
+$('#hs-btn').onclick=()=>{if(S.view!=='home'){goHome()}$('#site').scrollTo({top:0,behavior:'smooth'});setTimeout(()=>Q.focus({preventScroll:true}),S.view==='home'?250:600)};
+function buildRegMenu(){RMENU.textContent='';const A=S.areas.filter(a=>a.trails&&!/scouted/i.test(a.collection)).sort((x,y)=>(y.trail_km||0)-(x.trail_km||0)),
+  item=a=>{const b=el('button','mi');b.append(el('span',null,a.collection),el('small',null,fmt(a.trail_km||0)+' km'));b.onclick=()=>{closeMenus();openRegion(a.collection)};return b},
+  col=(t,list,cls)=>{const c=el('div','mcol '+(cls||''));c.append(el('h3',null,t));const g=el('div','mlist');list.forEach(a=>g.append(item(a)));c.append(g);return c};
+  const ind=A.filter(a=>a.country==='India'&&!/area$/i.test(a.collection)),out=A.filter(a=>a.country!=='India'),near=A.filter(a=>a.country==='India'&&/area$/i.test(a.collection));
+  const side=el('div','mside');if(out.length)side.append(col('Beyond India',out));if(near.length)side.append(col('Weekend bases',near));
+  const foot=el('div','mfoot'),all=el('button','btn pri','Open the whole map'),sc=el('button','btn','Scouted by us');all.onclick=()=>{closeMenus();goTab('trails')};sc.onclick=()=>{closeMenus();pick(PICKS.find(p=>p.coll))};
+  foot.append(el('span',null,`${fmt(A.reduce((n,a)=>n+Number(a.trails),0))} trails in ${A.length} regions`),sc,all);
+  RMENU.append(side,col('India, by kilometres of trail',ind,'wide'),foot)}
+solid();
