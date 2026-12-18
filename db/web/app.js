@@ -247,18 +247,20 @@ function cred(k){const p=PHOTOS[k];return `Photo: ${p.by}, ${p.lic}`}
 const FEAT=[65028,9403,121,65894,136,65832,66420,65930];
 /* ---------- hero: the real map in 3D, gliding once along a well-known trek ---------- */
 const HEROES=[136,121,83461,65824,76847,76765,75850,65894,73722,77936,65028,82825,9403,64895,66420,66408,6428,78289,80608];let hm=null,hmProf=null,hmFly=0,hmPlayed=false;
-function heroMap(){if(hm||heroMap.busy||!$('#hmap'))return;heroMap.busy=1;const P=PAL.night,L=baseLayers(P).filter(l=>!/^v_(cont|contl|vill|town|city|statel|wname|rail|rdmin|rdmid|path|bld|urban)$/.test(l.id)),ld=$('#hload'),bar=$('#hload i'),say=t=>{$('#hload span').textContent=t};
+function heroMap(){if(hm||heroMap.busy||!$('#hmap'))return;heroMap.busy=1;const P=PAL.night,L=baseLayers(P).filter(l=>!/^v_(cont|contl|vill|town|city|statel|wname|rail|rdmin|rdmid|path|bld|urban)$/.test(l.id)),ld=$('#hload'),bar=$('#hload .hl-r');
   const fail=()=>{ld.hidden=true;$('#lhero').classList.add('nomap')};
-  api('trail',{tid:HEROES[Math.floor(Math.random()*HEROES.length)]}).then(r=>{const c=r.card;hmProf=r.profile;const s=hmProf[0];say('Loading the terrain around '+c.name);ld.hidden=false;
+  api('trail',{tid:HEROES[Math.floor(Math.random()*HEROES.length)]}).then(r=>{const c=r.card;hmProf=r.profile;const s=hmProf[0];{const k=Math.cos(s[3]*Math.PI/180),X=hmProf.map(p=>p[2]*k),Y=hmProf.map(p=>-p[3]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),sc=Math.min(400/((x1-x0)||1e-6),260/((y1-y0)||1e-6)),ox=(460-(x1-x0)*sc)/2,oy=(320-(y1-y0)*sc)/2,pt=i=>[(ox+(X[i]-x0)*sc).toFixed(1),(oy+(Y[i]-y0)*sc).toFixed(1)],d='M'+hmProf.map((_,i)=>pt(i).join(' ')).join('L'),a=pt(0),z=pt(hmProf.length-1);
+      $('#hload .hl-g').setAttribute('d',d);bar.setAttribute('d',d);$('#hload .hl-s').setAttribute('cx',a[0]);$('#hload .hl-s').setAttribute('cy',a[1]);$('#hload .hl-e').setAttribute('cx',z[0]);$('#hload .hl-e').setAttribute('cy',z[1]);
+      $('#hl-n').textContent=c.name;$('#hl-m').textContent=`${c.collection}. ${c.km} km, ${fmt(c.gain)} m of climb`}ld.hidden=false;
     const st={version:8,glyphs:style.glyphs,sources:{omt:style.sources.omt,dem:{...style.sources.dem,maxzoom:11}},layers:L,terrain:{source:'dem',exaggeration:1.45}};
     try{hm=new maplibregl.Map({container:'hmap',style:st,center:[s[2],s[3]],zoom:12.4,pitch:62,bearing:20,maxPitch:70,pixelRatio:Math.min(devicePixelRatio||1,1.5),maxTileCacheSize:40,interactive:true,attributionControl:false,scrollZoom:false,keyboard:false,doubleClickZoom:false,touchZoomRotate:false,dragPan:!matchMedia('(pointer:coarse)').matches,fadeDuration:0})}catch(e){return fail()}
     /* the bar follows real tile loads, so it only ever moves forward */
-    let want=0,got=0,done=false;const tick=()=>{if(!done)bar.style.transform=`scaleX(${Math.max(.06,Math.min(.97,want?got/want:0))})`};
+    let want=0,got=0,done=false;let top=0;const tick=()=>{if(done)return;top=Math.max(top,Math.min(.96,want?got/want*.96:0));bar.style.strokeDashoffset=1-top;$('#hl-p').textContent=Math.round(top*100)+'%'};
     hm.on('dataloading',e=>{if(e.tile){want++;tick()}});hm.on('data',e=>{if(e.tile){got++;tick()}});hm.on('error',()=>{got++;tick()});
     hm.on('load',()=>{hm.setPaintProperty('hill','hillshade-exaggeration',.75);hm.setPaintProperty('hill','hillshade-highlight-color','#8A6A48');
       hm.addSource('rt',{type:'geojson',data:{type:'Feature',geometry:r.geom}});const rc={'line-cap':'round','line-join':'round'};
       hm.addLayer({id:'rt-g',type:'line',source:'rt',layout:rc,paint:{'line-color':'#E0703F','line-width':16,'line-blur':14,'line-opacity':.55}});hm.addLayer({id:'rt-c',type:'line',source:'rt',layout:rc,paint:{'line-color':'#16110B','line-width':8}});hm.addLayer({id:'rt',type:'line',source:'rt',layout:rc,paint:{'line-color':'#F08455','line-width':4.5}});
-      hmView(0,true);hm.once('idle',()=>{done=true;bar.style.transform='scaleX(1)';$('#lhero').classList.add('ready');setTimeout(()=>{ld.hidden=true},700);
+      hmView(0,true);hm.once('idle',()=>{done=true;bar.style.strokeDashoffset=0;$('#hl-p').textContent='100%';ld.classList.add('full');setTimeout(()=>{$('#lhero').classList.add('ready');setTimeout(()=>{ld.hidden=true},900)},350);
         const lb=$('#hlabel');lb.hidden=false;lb.href='#t/'+c.id;lb.textContent='';lb.append(el('b',null,c.name),el('span',null,`${c.collection}${c.country&&c.country!==c.collection&&c.country!=='India'?', '+c.country:''}. ${c.km} km, ${fmt(c.gain)} m of climb`),el('i',null,matchMedia('(pointer:coarse)').matches?'Open this trail':'Drag the map to look around'));
         if(!hmPlayed&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.body.classList.contains('landing')){hmPlayed=true;hmGlide()}})});
     const stop=()=>{cancelAnimationFrame(hmFly);hmFly=0};for(const e of ['mousedown','touchstart'])hm.getCanvas().addEventListener(e,stop,{passive:true})}).catch(fail)}

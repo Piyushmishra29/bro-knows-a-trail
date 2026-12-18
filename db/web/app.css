@@ -506,13 +506,22 @@ a.arch:hover img,a.arch:focus-visible img{transform:scale(1.05)}
 @media (max-width:900px){#lhero::before{background:linear-gradient(180deg,rgba(22,17,11,.82) 0,rgba(22,17,11,.72) 55%,rgba(22,17,11,.3) 75%,rgba(22,17,11,.85) 100%)}.hlabel{position:relative;right:auto;bottom:auto;margin:1rem 1.3rem 0;max-width:none}#lhero{min-height:0}}
 @media (prefers-reduced-motion:reduce){#hmap{transition:none}}
 .hrow .htext h1{font-size:clamp(3.4rem,6.6vw + .6rem,8rem);line-height:.92;letter-spacing:-.01em}.hrow .htext .lede{font-size:1.25rem;max-width:31rem}
-.hload{position:absolute;z-index:2;right:max(1.3rem,calc((100% - 82rem)/2));bottom:8.6rem;width:19rem;max-width:calc(100% - 2.6rem);font-size:.88rem;color:rgba(242,233,206,.85);transition:opacity .5s ease}
-.hload[hidden]{display:none}#lhero.ready .hload{opacity:0}
-.hload b{display:block;height:4px;margin-top:.55rem;border-radius:2px;background:rgba(242,233,206,.18);overflow:hidden}.hload i{display:block;height:100%;background:#F08455;transform:scaleX(.06);transform-origin:0 50%;transition:transform .35s ease}
 /* until the terrain is in (or if WebGL is missing) the hero shows contour lines */
 #lhero:not(.ready){background:var(--ink) url(brand/contours.svg) center/70rem auto}
-@media (max-width:900px){.hload{position:relative;right:auto;bottom:auto;margin:1rem 1.3rem 0;width:auto}}
-@media (prefers-reduced-motion:reduce){.hload,.hload i{transition:none}}
 .hrow .htext>h1{max-width:48rem}
 @media (max-width:640px){.hrow .htext h1{font-size:clamp(3rem,15vw,4.4rem)}}
 @media (max-width:900px){#lhero .hlabel,#lhero .hload{order:5}}
+/* ---------- hero preloader: the route sketches itself while the terrain downloads ---------- */
+.hload{position:absolute;z-index:1;top:50%;right:max(1.3rem,calc((100% - 82rem)/2));width:min(34rem,44vw);transform:translateY(-50%);color:var(--cream);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.hload[hidden]{display:none}#lhero.ready .hload{opacity:0;transform:translateY(-50%) scale(1.06)}
+.hload svg{display:block;width:100%;height:auto;overflow:visible}
+.hload path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hl-g{stroke:rgba(242,233,206,.22);stroke-width:3;stroke-dasharray:.004 .012}
+.hl-r{stroke:#F08455;stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease;filter:drop-shadow(0 0 .5rem rgba(240,132,85,.55))}
+.hl-s{fill:var(--cream)}.hl-e{fill:none;stroke:rgba(242,233,206,.5);stroke-width:2.5;transition:fill .3s,stroke .3s}.hload.full .hl-e{fill:#F08455;stroke:var(--cream)}
+.hload p{margin:1.4rem 0 0;display:grid;gap:.15rem}.hload small{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,233,206,.6)}
+.hload p b{font:800 2rem/1.05 var(--disp);font-stretch:75%}.hload p span{font-size:.95rem;color:rgba(242,233,206,.8)}
+.hload em{position:absolute;right:0;bottom:0;font:800 3.4rem/1 var(--disp);font-stretch:75%;font-style:normal;font-variant-numeric:tabular-nums;color:rgba(242,233,206,.9)}
+@media (max-width:900px){.hload{position:relative;top:auto;right:auto;transform:none;width:auto;margin:1.4rem 1.3rem 0;order:5}#lhero.ready .hload{transform:none}.hload svg{max-height:11rem}.hload em{font-size:2.2rem}.hload p b{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){.hload,.hl-r{transition:none}}
+.hlabel[hidden]{display:none}

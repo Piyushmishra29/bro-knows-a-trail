@@ -7,7 +7,7 @@
 <link rel="icon" href="brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
 <link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=55">
+<link rel="stylesheet" href="app.css?v=57">
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/maplibre-contour.js"></script>
 </head><body class="lowz landing">
@@ -35,7 +35,11 @@
   <section id="lhero">
     <div id="hmap" aria-hidden="true"></div>
     <a class="hlabel" id="hlabel" hidden></a>
-    <div class="hload" id="hload" role="status" hidden><span>Loading the terrain</span><b><i></i></b></div>
+    <div class="hload" id="hload" role="status" hidden>
+      <svg viewBox="0 0 460 320" aria-hidden="true"><path class="hl-g" pathLength="1"/><path class="hl-r" pathLength="1"/><circle class="hl-s" r="7"/><circle class="hl-e" r="9"/></svg>
+      <p><small>Loading the terrain</small><b id="hl-n"></b><span id="hl-m"></span></p>
+      <em id="hl-p">0%</em>
+    </div>
     <div class="hrow">
     <div class="htext">
       <h1>Take the detour.</h1>
@@ -274,5 +278,5 @@
 <p class="stamp">Last updated 18 December 2026.</p>
 </template>
 
-<script src="app.js?v=55"></script>
+<script src="app.js?v=56"></script>
 </body></html>
