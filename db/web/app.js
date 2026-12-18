@@ -77,8 +77,13 @@ function mapTheme(){const P=PAL[TH];for(const l of baseLayers(P))for(const [p,v]
   if(!map.getLayer('tr'))return;for(const l of ['trm-case','tr-case','hl-c','sel-c'])map.setPaintProperty(l,'line-color',P.cas);for(const l of ['tr','trm'])map.setPaintProperty(l,'line-color',dcolOf(P));
   map.setPaintProperty('hl','line-color',P.sel);map.setPaintProperty('sel','line-color',['coalesce',['get','color'],P.sel]);
   for(const l of ['tr-lab','ft-lab','pl-lab']){map.setPaintProperty(l,'text-color',P.lab);map.setPaintProperty(l,'text-halo-color',P.halo)}
-  for(const l of ['pl','ft'])map.setPaintProperty(l,'circle-stroke-color',P.cas)}
+  for(const l of ['pl','ft'])map.setPaintProperty(l,'circle-stroke-color',P.cas);
+  map.setPaintProperty('pl','circle-color',['match',['get','kind'],'water','#2b8fd6','fort',TH==='night'?'#C08A5A':'#7A5230','scouted spot',TH==='night'?'#D96F45':'#B4502A',P.sel])}
+function setTheme(t,save){document.documentElement.dataset.theme=t;TH=t==='dark'?'night':'day';const P=PAL[TH];Object.assign(DC,{Easy:P.Easy,Moderate:P.Moderate,Hard:P.Hard});
+  const b=$('#th-btn');b.setAttribute('aria-pressed',t==='dark');b.setAttribute('aria-label',t==='dark'?'Switch to day mode':'Switch to night mode');b.title=b.getAttribute('aria-label');
+  if(save)try{localStorage.setItem('bkat.theme',t)}catch(e){}}
 const dcolOf=P=>['match',['get','difficulty'],'Moderate',P.Moderate,'Hard',P.Hard,P.Easy];
+setTheme(TH==='night'?'dark':'light');
 const map=new maplibregl.Map({container:'map',style,center:[79.5,22],zoom:4.2,maxZoom:18,maxPitch:75,attributionControl:{compact:true}});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');map.addControl(new maplibregl.GeolocateControl({}),'top-right');map.addControl(new maplibregl.ScaleControl(),'bottom-right');
 const TL=['tr-case','tr','tr-lab'],PL=['pl','pl-lab'];let hoverMk=null,selMk=[];
@@ -106,6 +111,7 @@ map.on('load',()=>{
   for(const l of ['pl','tr','trm','ft']){map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')}
   map.on('click',e=>{if(e.originalEvent.cancelBubble)return;const b=[[e.point.x-7,e.point.y-7],[e.point.x+7,e.point.y+7]];const f=map.queryRenderedFeatures(b,{layers:S.tab==='places'?['pl','tr','trm']:['tr','trm','pl']})[0];
     if(f)location.hash=(f.layer.id!=='pl'?'t/':'p/')+(f.id??f.properties.id)});
+  mapTheme();$('#th-btn').onclick=()=>{setTheme(TH==='night'?'light':'dark',true);mapTheme();if(S.view==='list'||S.view==='detail')route(true)};
   mapTheme();mapFilters();applyTab();if(S.areas.length){regionMarkers();route()}
 });
 let mvT;map.on('moveend',e=>{clearTimeout(mvT);mvT=setTimeout(()=>{if(S.home&&e.originalEvent&&map.getZoom()>=6.5&&S.view==='home'){S.home=false;route()}else if(S.view==='list'&&S.tab!=='saved')load(true)},250)});
@@ -158,7 +164,18 @@ function gallery(B,ph){if(!ph||!ph.length)return;B.append(el('h4',null,'Photos f
   for(const p of ph){const f=el('figure'),a=el('a'),i=el('img');a.href=p.page;a.target='_blank';a.rel='noopener';i.src=p.thumb;i.alt=p.title;i.loading='lazy';a.append(i);
     f.append(a,el('figcaption',null,`${p.author}, ${p.license}`));g.append(f)}
   B.append(g,el('div','note','Photos are from Wikimedia Commons, taken near this spot by the people credited and shared under free licences. Click a photo for its source page. They may not show the trail itself.'))}
-function tcard(c){const a=el('article','card'),t=el('div','thumb');t._fill=()=>{const sat=thumb(c.bbox,parts(c.line),DC[c.difficulty]||DC.Easy);if(c.photo){sat.classList.add('inset');t.prepend(pic(c.photo,c.name),sat)}else t.prepend(sat)};lazy.observe(t);
+/* ---------- trail plate: the route shape drawn in our own style, with a mini elevation profile ---------- */
+const SPQ=new Map();let spT;function spark(id){return new Promise(res=>{SPQ.set(id,res);clearTimeout(spT);spT=setTimeout(()=>{const q=new Map(SPQ);SPQ.clear();api('sparks',{ids:'{'+[...q.keys()].join(',')+'}'}).then(r=>q.forEach((f,i)=>f(r[i]||null)),()=>q.forEach(f=>f(null)))},40)})}
+function plate(c,small){const W=480,H=320,svg=sv('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'xMidYMid slice',class:'plate d-'+(c.difficulty||'Easy')}),ls=parts(c.line),b=c.bbox;
+  const k=Math.cos((b[1]+b[3])/2*Math.PI/180),bw=Math.max((b[2]-b[0])*k,1e-5),bh=Math.max(b[3]-b[1],1e-5),ax=small?[40,440,40,280]:[56,424,36,196],s=Math.min((ax[1]-ax[0])/bw,(ax[3]-ax[2])/bh);
+  const ox=(ax[0]+ax[1])/2-bw*s/2,oy=(ax[2]+ax[3])/2+bh*s/2,X=x=>ox+(x-b[0])*k*s,Y=y=>oy-(y-b[1])*s;
+  for(const p of ls){const d=p.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ');svg.append(sv('polyline',{points:d,class:'pc'}),sv('polyline',{points:d,class:'pr'}))}
+  if(ls.length===1&&ls[0].length>1){const a=ls[0][0],z=ls[0][ls[0].length-1];svg.append(sv('circle',{cx:X(z[0]),cy:Y(z[1]),r:small?11:6.5,class:'pe'}),sv('circle',{cx:X(a[0]),cy:Y(a[1]),r:small?11:6.5,class:'ps'}))}
+  if(!small)spark(c.id).then(e=>{if(!e||e.length<4)return;const lo=Math.min(...e),hi=Math.max(...e),r=Math.max(hi-lo,30),x0=118,x1=W,y0=312,h=Math.min(78,22+r/12),pt=e.map((v,i)=>[x0+i/(e.length-1)*(x1-x0),y0-(v-lo)/r*h]),d=pt.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    const g=sv('g',{class:'pp'});g.append(sv('polygon',{points:`${x0},${H} ${d} ${x1},${H}`,class:'pa'}),sv('polyline',{points:d,class:'pl'}));
+    const m=pt.reduce((a,p)=>p[1]<a[1]?p:a),t=sv('text',{x:Math.min(Math.max(m[0],x0+30),x1-40),y:m[1]-8,'text-anchor':'middle',class:'pt'});t.textContent=fmt(Math.round(hi))+' m';g.append(t);svg.insertBefore(g,svg.firstChild)});
+  return svg}
+function tcard(c){const a=el('article','card'),t=el('div','thumb');t._fill=()=>{if(c.photo){const p=plate(c,true);p.classList.add('inset');t.prepend(pic(c.photo,c.name),p)}else{t.classList.add('plated');t.prepend(plate(c))}};lazy.observe(t);
   t.append(ms(c.difficulty,c.difficulty,c.km,'km'),saveBtn(c.id));const m=el('div','meta');
   if(c.gain!=null){const g=el('span');g.append(el('b',null,fmt(c.gain)+' m'),' climb');m.append(g)}if(c.hours){const g=el('span');g.append('about ',el('b',null,hrs(c.hours)));m.append(g)}if(c.best_months){const g=el('span','bm');g.append('best ',el('b',null,c.best_months));m.append(g)}
   a.append(t,el('h3',null,c.name||'Unnamed trail'),el('div','loc',[c.region,c.collection].filter((v,i,x)=>v&&x.indexOf(v)===i).join(', ')),m);a.tabIndex=0;a.onclick=()=>location.hash='t/'+c.id;a.onkeydown=e=>{if(e.key==='Enter')a.onclick()};

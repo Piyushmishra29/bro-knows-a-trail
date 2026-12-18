@@ -377,3 +377,34 @@ i.mth{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
 @media (max-width:1250px){.mega{grid-template-columns:17rem 13rem minmax(0,1fr)}.mcol.wide .mlist{columns:2}}
 @media (max-width:900px){.mprev{display:none}i.mth{background:rgba(242,233,206,.12);box-shadow:none}.tabs .mi.on{background:none;color:var(--cream)}}
 @media (prefers-reduced-motion:reduce){.mph img,.mth{transition:none}}
+
+/* ---------- night mode ---------- */
+html[data-theme=dark]{color-scheme:dark;--paper:#16110B;--cream:#16110B;--card:#221A12;--ink:#F2E9CE;--dim:#B5A68A;--line:#3B2F21;--terra:#D96F45;--terrad:#EC8E66;--Easy:#8DB078;--Moderate:#E3A636;--Hard:#E5604A;--water:#6BB3D6}
+/* surfaces that are ink in both modes keep the day palette */
+html[data-theme=dark] :is(#top,#lhero,.band.ink,#foot,.pick,.hero,.rb,.mk,.tile,.mph,.save){--paper:#F2E9CE;--cream:#F2E9CE;--card:#FBF6E6;--ink:#221A12;--dim:#6B5D4C;--line:#DDD0AE;--terra:#B4502A;--terrad:#8E3D1F}
+html[data-theme=dark] :is(#top,#foot .fbody){--ink:#221A12}
+html[data-theme=dark] #top{box-shadow:0 1px 0 #3B2F21}
+html[data-theme=dark] svg [stroke="#DDD0AE"]{stroke:var(--line)}html[data-theme=dark] svg [fill="#6B5D4C"]{fill:var(--dim)}
+html[data-theme=dark] .chart svg [stroke="#221A12"],html[data-theme=dark] .clim svg [stroke="#221A12"]{stroke:var(--ink)}html[data-theme=dark] svg [stroke="#FBF6E6"]{stroke:var(--card)}
+html[data-theme=dark] .fsky .r3{fill:#221A12}html[data-theme=dark] .fsky .r2{fill:#4A3C2B}html[data-theme=dark] .fsky .r1{fill:#2E2419}
+html[data-theme=dark] .maplibregl-ctrl-group,html[data-theme=dark] .maplibregl-ctrl-scale,html[data-theme=dark] .maplibregl-popup-content{background:#221A12;color:#F2E9CE;border-color:#B5A68A}
+html[data-theme=dark] .maplibregl-ctrl-group button+button{border-top-color:#3B2F21}html[data-theme=dark] .maplibregl-ctrl button .maplibregl-ctrl-icon{filter:invert(1) sepia(.3)}
+html[data-theme=dark] .maplibregl-ctrl-attrib{background:rgba(34,26,18,.85);color:#B5A68A}html[data-theme=dark] .maplibregl-ctrl-attrib a{color:#F2E9CE}
+html[data-theme=dark] .maplibregl-popup-tip{border-top-color:#221A12;border-bottom-color:#221A12}
+#th-btn{display:grid}#th-btn .sun{display:none}html[data-theme=dark] #th-btn .sun{display:block}html[data-theme=dark] #th-btn .moon{display:none}
+
+/* ---------- trail plates ---------- */
+.thumb.plated{background:var(--card) url(brand/contours.svg) center/150% auto;box-shadow:inset 0 0 0 1px var(--line)}
+.plate{--d:var(--Easy)}.plate.d-Moderate{--d:var(--Moderate)}.plate.d-Hard{--d:var(--Hard)}
+.plate polyline{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.plate .pc{stroke:var(--card);stroke-width:9}.plate .pr{stroke:var(--d);stroke-width:4.2}
+.plate .ps{fill:var(--card);stroke:var(--Easy);stroke-width:3.5}.plate .pe{fill:var(--ink);stroke:var(--card);stroke-width:3}
+.plate .pa{fill:var(--d);opacity:.2}.plate .pl{stroke:var(--ink);stroke-width:1.6;opacity:.75}
+.plate .pt{font:700 15px var(--body);fill:var(--dim)}
+.thumb svg.plate.inset{background:var(--card)}.plate.inset .pc{stroke-width:22}.plate.inset .pr{stroke-width:11}.plate.inset .ps,.plate.inset .pe{stroke-width:7}
+.save{color:#221A12}
+html[data-theme=dark] .thumb.plated{background-blend-mode:normal;background-image:none}
+body:not(.landing) #top{box-shadow:none}html[data-theme=dark] body:not(.landing) #top{box-shadow:0 1px 0 #3B2F21}html[data-theme=dark] body.landing #top{box-shadow:none}
+html[data-theme=dark] select.chip{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.500l5-5' fill='none' stroke='%23F2E9CE' stroke-width='1.8'/%3E%3C/svg%3E")}
+html[data-theme=dark] #top select.chip{background-image:revert-layer}
+html[data-theme=dark] #foot{background:#16110B}

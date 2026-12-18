@@ -2,11 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bro Knows A Trail: trail maps for India, Nepal, Bhutan, Sri Lanka and beyond</title>
 <meta name="description" content="Free trail maps for India, Nepal, Bhutan, Sri Lanka and beyond. Every footpath in open data with distance, climb, elevation profile, water points and GPX download.">
-<meta name="theme-color" content="#221A12">
+<meta name="theme-color" content="#221A12"><meta name="color-scheme" content="light dark">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bkat.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="icon" href="brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
 <link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=33">
+<link rel="stylesheet" href="app.css?v=37">
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/maplibre-contour.js"></script>
 </head><body class="lowz landing">
@@ -24,6 +25,7 @@
     <button data-tab="saved" class="nsaved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Saved<span id="savedn"></span></button>
     <div class="nmore"><a href="#about">About</a><a href="#credits">Credits</a><a href="#safety">Safety</a><a href="#privacy">Privacy</a></div>
   </nav>
+  <button class="ibtn" id="th-btn" aria-label="Switch to night mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <button class="ibtn" id="hs-btn" aria-label="Search trails"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <button class="ibtn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
 </header>
@@ -254,6 +256,7 @@
 <h2>What is stored</h2>
 <table><tr><th>Name</th><th>What it holds</th><th>Why</th><th>How long</th></tr>
 <tr><td><code>bkat.saved</code></td><td>The numbers of the trails you bookmarked</td><td>So the Saved tab works</td><td>Until you remove it</td></tr>
+<tr><td><code>bkat.theme</code></td><td>Day or night mode, once you have used the switch</td><td>So the site opens the way you left it</td><td>Until you remove it</td></tr>
 <tr><td><code>bkat.notice</code></td><td>The fact that you dismissed the storage notice</td><td>So it does not come back on every visit</td><td>Until you remove it</td></tr></table>
 <p>Neither item is sent to us or to anyone else, and neither is used to recognise you. Because they exist only to make a feature you asked for work, the site does not ask for cookie consent.</p>
 <h2>Remove what is stored</h2>
@@ -265,5 +268,5 @@
 <p class="stamp">Last updated 18 December 2026.</p>
 </template>
 
-<script src="app.js?v=35"></script>
+<script src="app.js?v=37"></script>
 </body></html>

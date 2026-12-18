@@ -8,4 +8,5 @@ docker compose exec -T db psql -q -U trails -d trails -v ON_ERROR_STOP=1 < merge
 python3 elev.py && python3 photos.py   # photos.py takes hours the first time (polite to Wikimedia)
 #          # needs: pip packages numpy, pillow, psycopg2
 docker compose exec -T db psql -q -U trails -d trails -v ON_ERROR_STOP=1 < api.sql
+docker compose exec -T db psql -q -U trails -d trails -v ON_ERROR_STOP=1 < api_sparks.sql
 docker compose restart tiles api web
