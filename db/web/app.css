@@ -609,3 +609,25 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 @media (max-width:640px){#hstats{min-height:3.8rem}}
 .hload.full{opacity:0;transition:opacity .25s ease}
 @media (max-width:900px){#lhero .hload{display:none}}
+
+/* ---------- bigger live numbers: hero and footer ---------- */
+#lhero #hstats{min-height:8.2rem;padding:1.4rem 2rem 1.5rem}
+#lhero #hstats div{padding:0 2.2rem}
+#lhero #hstats div:first-child{padding-left:0}
+#lhero #hstats dt{font-size:clamp(2.6rem,3.6vw,4rem);letter-spacing:-.01em}
+#lhero #hstats dd{margin-top:.45rem;font-size:1rem;color:rgba(242,233,206,.9)}
+.fstats{display:flex;flex-wrap:wrap;gap:1.4rem 0;margin:2.2rem 0 .4rem;padding:0}
+.fstats div{padding:0 2.4rem;border-left:.16rem dotted rgba(242,233,206,.4)}
+.fstats div:first-child{padding-left:0;border-left:0}
+.fstats dt{font:800 clamp(2.4rem,4.4vw,4.6rem)/1 var(--disp);font-stretch:75%;font-variant-numeric:tabular-nums}
+.fstats dd{margin:.4rem 0 0;font-size:1rem;opacity:.85}
+@media (max-width:640px){
+ #lhero #hstats{grid-template-columns:1fr 1fr;gap:1rem 1.4rem;padding:1rem 1.1rem;min-height:9.4rem}
+ #lhero #hstats dt{font-size:2.1rem}
+ #lhero #hstats dd{font-size:.85rem}
+ .fstats{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 1.2rem}
+ .fstats div{padding:0;border:0}
+ .fstats dt{font-size:2.4rem}
+}
+.fstats{justify-content:center}
+@media (min-width:641px){.fstats div:first-child{padding-left:2.4rem}}

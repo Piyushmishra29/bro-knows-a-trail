@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin><link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
 <link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=66">
+<link rel="stylesheet" href="app.css?v=68">
 <script defer src="vendor/maplibre-gl.js"></script>
 <script defer src="vendor/maplibre-contour.js"></script>
 </head><body class="lowz landing">
@@ -124,7 +124,6 @@
   </div></section>
 
   <section class="band close" id="l-close"><div class="wrap">
-    <img class="seal" src="brand/seal-terracotta.svg" alt="" width="220" height="220">
     <h2 class="ctitle">Spots the crew has walked</h2>
     <p>Bro Knows A Spot plans trips to places most itineraries skip. Alongside all the open data, this map carries the spots we have scouted on foot ourselves.</p>
     <div class="hacts"><button class="btn pri big" id="go-scouted">See the scouted spots</button><a class="btn big" href="#about">About this map</a></div>
@@ -143,6 +142,7 @@
    <div class="wrap fhero">
     <p class="fbig">Worth the detour.</p>
     <p class="fsub">Free trail maps, built from open data and open-source software. Take them, walk them, improve them.</p>
+    <dl class="fstats" id="fstats" aria-label="The map in numbers"></dl>
     <div class="fcta"><button class="btn pri big go-map">Open the map</button>
       <a class="btn big ghost" href="https://github.com/Piyushmishra29/bro-knows-a-trail" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Source on GitHub</a></div>
    </div>
@@ -293,6 +293,6 @@
 <p class="stamp">Last updated 18 December 2026.</p>
 </template>
 
-<script defer src="app.js?v=70"></script>
+<script defer src="app.js?v=71"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>
