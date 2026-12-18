@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tide charts and surf spots: India and Sri Lanka | Bro Knows A Spot</title>
+<meta name="description" content="Tide times, swell, wind and a live surf score for every surf spot in India and Sri Lanka, from Mulki to Arugam Bay.">
+<meta name="theme-color" content="#0B2F38">
+<link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../vendor/maplibre-gl.css">
+<link rel="stylesheet" href="surf.css?v=8">
+<script src="../vendor/maplibre-gl.js"></script>
+</head><body>
+<a class="skip" href="#explore">Skip to the spots</a>
+<header id="top">
+  <a class="brand" href="../" aria-label="Bro Knows A Spot, trail maps home"><img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><span>Tide charts</span></a>
+  <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Find a surf spot, town or coast" autocomplete="off" aria-label="Search surf spots"></div>
+  <nav class="ctabs" aria-label="Country"><button data-c="all" aria-pressed="true">All</button><button data-c="India" aria-pressed="false">India</button><button data-c="Sri Lanka" aria-pressed="false">Sri Lanka</button></nav>
+</header>
+
+<main>
+  <section id="hero">
+    <canvas id="ocean" aria-hidden="true"></canvas>
+    <div class="hwrap">
+      <div class="htext">
+        <p class="kicker"><i class="live"></i><span id="updated">Reading the ocean…</span></p>
+        <h1>Where are you<br><em>paddling out</em> this week?</h1>
+        <p class="lede">Every surf spot on India's two coasts, the Andamans and Sri Lanka, with the tide, the swell, the wind and a score for right now. From Mulki's river mouth to Arugam Bay's point.</p>
+        <div class="hacts"><a class="btn pri big" href="#explore">Open the live ocean map</a><a class="btn ghost big" href="#seasons">When to go where</a></div>
+        <dl class="hstats" id="hstats"></dl>
+      </div>
+      <aside class="best" aria-labelledby="best-h">
+        <h2 id="best-h">Best right now</h2>
+        <ol id="best"><li class="ghost"></li><li class="ghost"></li><li class="ghost"></li></ol>
+      </aside>
+    </div>
+  </section>
+
+  <section id="explore" tabindex="-1">
+    <div class="xhead"><div><p class="eyebrow">Live ocean</p><h2>Watch the swell roll in</h2></div>
+      <p>Waves, swell period and wind for the next three days over the Arabian Sea, the Bay of Bengal and around Sri Lanka. Press play, or pick a spot.</p></div>
+    <div class="console">
+    <div class="pane">
+      <div class="filters">
+        <div class="seg" id="lvl" role="group" aria-label="Level"><button data-l="beginner">Beginner</button><button data-l="intermediate">Intermediate</button><button data-l="advanced">Advanced</button></div>
+        <label class="sortby">Sort <select id="sort"><option value="score">Best now</option><option value="coast">Along the coast</option><option value="tide">Tide rising first</option></select></label>
+      </div>
+      <p class="count" id="count"></p>
+      <ul id="list" aria-live="polite"></ul>
+    </div>
+    <div class="mapbox"><div id="map"></div></div>
+    </div>
+  </section>
+
+  <section class="band" id="seasons"><div class="wrap">
+    <h2>When each coast turns on</h2>
+    <p class="sub">The monsoons decide everything. When one side of the subcontinent is blown out, the other is usually offshore.</p>
+    <div class="cal" id="cal"></div>
+  </div></section>
+
+  <section class="band ink" id="howto"><div class="wrap">
+    <h2>How to read a spot</h2>
+    <div class="hgrid">
+      <div><b class="hi">Tide</b><p>Predicted astronomical tide, in metres above or below mean sea level, worked out from 15 harmonic constituents of the TPXO10 global tide model. Most reefs here like mid tide. Shallow reefs get dangerous at low tide, and beach breaks can go fat and mushy at high tide.</p></div>
+      <div><b class="hi">Swell</b><p>Height, period and direction of the groundswell. Longer periods (10 seconds and up) mean more powerful, better-lined-up waves. Direction matters too: the wrong angle and a spot stays flat.</p></div>
+      <div><b class="hi">Wind</b><p>Offshore wind blows from land to sea and holds the wave face up. Onshore wind crumbles it. Mornings are usually glassy before the sea breeze kicks in.</p></div>
+      <div><b class="hi">Score</b><p>Our 0 to 10 estimate combines size for the spot's level, swell period, swell angle and wind. It is a guide, not a surf report. Nothing beats a look from the beach.</p></div>
+    </div>
+  </div></section>
+
+<footer id="foot">
+  <div class="fsea"><svg class="ftide" viewBox="0 0 1600 260" preserveAspectRatio="none" role="img" aria-label="Three tide curves from spots on this page, drawn as a skyline"><path class="r1"/><path class="r2"/><path class="r3"/></svg></div>
+  <div class="fbody">
+    <div class="wrap fhero">
+      <div><p class="fbig">Worth the detour.</p>
+      <p class="fsub">Free tide charts and surf forecasts for India and Sri Lanka, built entirely from open data and open-source software. Take them, surf them, improve them.</p></div>
+      <div class="fcta"><a class="btn pri big" href="#explore">Open the live map</a>
+        <a class="btn big ghost" href="https://github.com/Piyushmishra29/bro-knows-a-trail" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Source on GitHub</a>
+        <a class="btn big ghost" href="../">Trail maps →</a></div>
+    </div>
+    <div class="wrap fstatus" id="fstatus" aria-live="polite">
+      <span class="st" data-k="tide"><i></i>Tides<em>checking…</em></span>
+      <span class="st" data-k="swell"><i></i>Swell<em>checking…</em></span>
+      <span class="st" data-k="wind"><i></i>Wind<em>checking…</em></span>
+      <span class="st upd"><i></i><em id="fupd">–</em></span>
+    </div>
+    <div class="wrap fcols">
+      <nav aria-label="Explore"><h3>Explore</h3><a href="#explore">Live ocean map</a><a href="#hero">Best right now</a><a href="#seasons">When to go where</a><a href="#howto">How to read a spot</a><a href="../">Trail maps</a></nav>
+      <nav aria-label="Coasts"><h3>Coasts</h3><div id="fcoasts"></div></nav>
+      <nav aria-label="About"><h3>About</h3><a href="../#about">About Bro Knows A Spot maps</a><a href="../#credits">Data and credits</a><a href="../#safety">Safety and terms</a><a href="../#privacy">Privacy</a><a href="../#cookies">Cookies and storage</a><a href="https://github.com/Piyushmishra29/bro-knows-a-trail/issues" rel="noopener">Report a wrong spot or a bug</a></nav>
+      <section class="foss" aria-labelledby="foss-h"><h3 id="foss-h">Built on open source</h3><div class="osslist"><a href="https://github.com/cywhale/tide" rel="noopener" title="Tide constituents for every spot">ODB Open Tide API<small>MIT</small></a><a href="https://www.tpxo.net/global" rel="noopener" title="The global tide model">TPXO10-atlas<small>Free for non-commercial use</small></a><a href="https://github.com/tsutterley/pyTMD" rel="noopener" title="Tide maths behind the tide API">pyTMD<small>MIT</small></a><a href="https://open-meteo.com" rel="noopener" title="Swell, wind and sea temperature">Open-Meteo<small>AGPL-3.0, data CC BY 4.0</small></a><a href="https://maplibre.org" rel="noopener" title="Draws the map in your browser">MapLibre GL JS<small>BSD-3-Clause</small></a><a href="https://www.naturalearthdata.com" rel="noopener" title="Coastline for the ocean layer">Natural Earth<small>Public domain</small></a><a href="https://www.openstreetmap.org/about" rel="noopener" title="Surf spot positions in Sri Lanka">OpenStreetMap<small>ODbL 1.0</small></a><a href="https://www.esri.com/en-us/legal/terms/full-master-agreement" rel="noopener" title="Dark canvas and satellite tiles">Esri basemaps<small>Esri terms of use</small></a><a href="https://nginx.org" rel="noopener" title="Serves the site">nginx<small>BSD-2-Clause</small></a><a href="https://fonts.google.com/specimen/Archivo" rel="noopener" title="The interface typeface">Archivo<small>OFL-1.1</small></a><a href="https://fonts.google.com/specimen/Shrikhand" rel="noopener" title="The headline typeface">Shrikhand<small>OFL-1.1</small></a></div></section>
+    </div>
+    <div class="wrap fsafe">
+      <b>Before you paddle out.</b> Tides are astronomical predictions for the nearest ocean cell of the TPXO10 model, a few kilometres offshore, and leave out storm surge. Swell and wind are model forecasts. None of it is an official tide table and none of it is for navigation. Rips, shallow reefs, sea snakes and the monsoon are real: ask the lifeguards, surf schools and fishermen before you go out.
+    </div>
+    <div class="wrap fine">
+      <img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270">
+      <p>© 2026 Bro Knows A Spot. Site code <a href="https://github.com/Piyushmishra29/bro-knows-a-trail" rel="noopener">MIT licensed</a>. Tides from TPXO10-atlas (Egbert and Erofeeva, Oregon State University) via the ODB Open Tide API, Ocean Data Bank, Taiwan. Swell and wind © <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a> (CC BY 4.0). Coastline from Natural Earth. Some spot positions © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL). Base maps © Esri.</p>
+      <p class="fnote" id="fnote">The skyline above is drawn from the next three days of tide at three spots on this page.</p>
+      <a class="top" href="#top" aria-label="Back to top">↑ Top</a>
+    </div>
+  </div>
+</footer>
+</main>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-name" hidden>
+  <div class="scrim" data-close></div>
+  <article class="panel" tabindex="-1"></article>
+</div>
+
+<script src="spots.js?v=1"></script>
+<script src="nav-switch.js?v=3"></script>
+<script src="waves.js?v=4"></script>
+<script src="oceanmap.js?v=4"></script>
+<script src="surf.js?v=12"></script>
+</body></html>
