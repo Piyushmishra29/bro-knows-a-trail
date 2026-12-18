@@ -1,0 +1,34 @@
+{
+  "name": "bro-knows-a-trail",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Open-source 3D interactive trail & peak explorer for India, Nepal, and Sri Lanka — built on MapLibre GL JS and OpenStreetMap/Wikidata KML collections.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Piyushmishra29/bro-knows-a-trail.git"
+  },
+  "scripts": {
+    "build:data": "python3 scripts/build_trails_data.py",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.468.0",
+    "maplibre-gl": "^5.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
+}
