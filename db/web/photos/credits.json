@@ -78,10 +78,10 @@
   "title": "Landscape as seen Sela Pass, Tawang Dist, Arunachal Pradesh 2"
  },
  "r-wb": {
-  "by": "Alexkom000",
-  "lic": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:2024-03-10_Sandakphu_village_1.jpg",
-  "title": "2024-03-10 Sandakphu village 1"
+  "by": "Tomabarker",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kangchenjunga_PangPema.JPG",
+  "t": "Kangchenjunga PangPema"
  },
  "r-np": {
   "by": "Bijay Chaurasia",
@@ -126,16 +126,16 @@
   "title": "Mizoram Hills and Mountains"
  },
  "r-an": {
-  "by": "Vyacheslav Argenberg",
-  "lic": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Havelock_Island,_Forest_on_the_beach,_Andaman_Islands.jpg",
-  "title": "Havelock Island, Forest on the beach, Andaman Islands"
+  "by": "Dorhodor",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Keshet_neal_island_india.jpg",
+  "t": "Keshet neal island india"
  },
  "r-as": {
-  "by": "Joli",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:View_of_a_wetland_landscape_in_Kaziranga_National_Park,_Assam.jpg",
-  "title": "View of a wetland landscape in Kaziranga National Park, Assam"
+  "by": "AmAnand",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Manas_landscape_rhino.jpg",
+  "t": "Manas landscape rhino"
  },
  "r-br": {
   "by": "RohitKrBiharSharif",
@@ -144,16 +144,16 @@
   "title": "Saptaparni Caves, Rajgir"
  },
  "r-ch": {
-  "by": "UnpetitproleX",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Shivalik_hills_from_Sukhna_Lake_in_Chandigarh,_India.jpg",
-  "title": "Shivalik hills from Sukhna Lake in Chandigarh, India"
+  "by": "Ken Wieland from Philadelphia, USA",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ganges_and_the_Shivalik_ranges,_near_Rishikesh.jpg",
+  "t": "Ganges and the Shivalik ranges, near Rishikesh"
  },
  "r-jh": {
-  "by": "Ujjawalagrawal2",
+  "by": "Nizil Shah",
   "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Sunset_in_netarhatt,_jharkhand.jpg",
-  "title": "Sunset in netarhatt, jharkhand"
+  "url": "https://commons.wikimedia.org/wiki/File:Views_of_Shikharji_on_way_to_Anantnatha_Tonk_3.jpg",
+  "t": "Views of Shikharji on way to Anantnatha Tonk 3"
  },
  "r-ld": {
   "by": "Salahpoomalika",
@@ -168,28 +168,28 @@
   "title": "Breathtaking beauty of Dzukou Valley in Manipur-Nagaland border (edit)"
  },
  "r-nl": {
-  "by": "Saurabhsawantphoto",
+  "by": "Original: Samudra Bikash Hazarika Derivative work: Unpetitpr",
   "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Photograph_of_Dzukou_Valley_in_Manipur-Nagaland_border_by_Saurabh_Sawant.jpg",
-  "title": "Photograph of Dzukou Valley in Manipur-Nagaland border by Saurabh Sawa"
+  "url": "https://commons.wikimedia.org/wiki/File:Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_(edit).jpg",
+  "t": "Breathtaking beauty of Dzukou Valley in Manipur-Nagaland border (edit)"
  },
  "r-cg": {
-  "by": "Iamg at English Wikipedia",
-  "lic": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Chitrakot_waterfalls.JPG",
-  "title": "Chitrakot waterfalls"
+  "by": "Kailash Mohankar",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Beautiful_close_up_of_Amritdhara_Waterfall_-_panoramio.jpg",
+  "t": "Beautiful close up of Amritdhara Waterfall - panoramio"
  },
  "r-dl": {
-  "by": "Gurjodh",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Peacock_in_its_habitat.jpg",
-  "title": "Peacock in its habitat"
+  "by": "Ashish Gupta from Noida, India",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:The_bank_protruding_into_the_Death_Valley_lake_(19705915599).jpg",
+  "t": "The bank protruding into the Death Valley lake (19705915599)"
  },
  "r-hr": {
-  "by": "Ekabhishek",
-  "lic": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Haryana_Tourism_restaurant_on_Damdama_Lake.JPG",
-  "title": "Haryana Tourism restaurant on Damdama Lake"
+  "by": "Wikimedia Commons contributor",
+  "lic": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Aravalli.jpg",
+  "t": "Aravalli"
  },
  "r-mp": {
   "by": "Abhayashok",
@@ -204,16 +204,16 @@
   "title": "Simlipal tiger reserve"
  },
  "r-pb": {
-  "by": "Vikramaadityasumbria",
-  "lic": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ranjit_Sagar_Dam_1.jpg",
-  "title": "Ranjit Sagar Dam 1"
+  "by": "Nitesh Gill",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dhar_Kalan,_Pathankot_view.jpg",
+  "t": "Dhar Kalan, Pathankot view"
  },
  "r-rj": {
-  "by": "CorrectKnowledge",
-  "lic": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Arbuda_Mountains.JPG",
-  "title": "Arbuda Mountains"
+  "by": "Rajesh Kapoor",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kumbhalgarh_055.jpg",
+  "t": "Kumbhalgarh 055"
  },
  "r-tg": {
   "by": "Gaurav.alaspure",
@@ -228,10 +228,10 @@
   "title": "Devdari Water fall in Chandra prabha"
  },
  "r-dn": {
-  "by": "Real96kmaratha",
-  "lic": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Jampore_Beach_(78525).jpg",
-  "title": "Jampore Beach (78525)"
+  "by": "Raman Patel",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Evening_View_at_Devka_Beach,_Daman_-_panoramio.jpg",
+  "t": "Evening View at Devka Beach, Daman - panoramio"
  },
  "r-ga": {
   "by": "Hsp wiki",
@@ -240,10 +240,10 @@
   "title": "Doodhsagar Fall"
  },
  "r-py": {
-  "by": "Karthik Easvur",
-  "lic": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Pondicherry-Rock_beach_aerial_view.jpg",
-  "title": "Pondicherry-Rock beach aerial view"
+  "by": "KARTY JazZ",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gingee_Fort_Hill_view_from_road.jpg",
+  "t": "Gingee Fort Hill view from road"
  },
  "r-tr": {
   "by": "Barunghosh",

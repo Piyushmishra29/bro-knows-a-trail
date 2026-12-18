@@ -1,0 +1,10 @@
+drop table if exists photo_score;
+create table photo_score as
+with c as (select pc.page, pc.cats, regexp_replace(replace(split_part(pc.page,'/File:',2),'_',' '),'\.[A-Za-z]+$','') ft from photo_cats pc)
+select page, cats,
+ (cats ~* '(idae|inae|aceae|oidea|optera|iformes)\M|insect|beetle|butterfl|\mmoths?\M|spider|\mfrogs?\M|snake|lizard|\mbirds?\M|flower|fungi|mushroom|\mplants?\M|\mflora\M|\mfauna\M|\manimals?\M|monkey|macaque|langur|\mspecies\M|unidentified|portrait|\mpeople\M|\mmen\M|\mwomen\M|children|\mlogos?\M|\mmaps?\M|diagram|document|interior|\mfood|vehicle|\mcars?\M|\mbus(es)?\M|railway|\mtrains?\M|station|hotel|restaurant|\mshops?\M|market|school|hospital|statue|sculpture|inscription|\msigns?\M|painting|mural|festival|dance|ceremon|\mhouses?\M|building|street|\mroads?\M|leaves|\mtrees? |fruit|seeds|orchid|\mfern|lichen|\mmoss|dragonfl|damselfl|caterpillar|\mants?\M|\mbees?\M|\mwasps?\M|\mcrabs?\M|snail|\mfish|mammal|reptil|amphibia|close-up|macro|selfie|graffiti|plaque|memorial|\mbooks?\M|coins?\M'
+  or exists (select 1 from regexp_split_to_table(cats,' \| ') g where g ~ '^[A-Z][a-z]+( [a-z]+)?$' and ft ~ ('^'||g||'( |$)') and ft ~ '^[A-Z][a-z]+ [a-z]+' and g !~* 'hill|fort|falls|peak|lake|valley|trek|park|beach|temple|river') and ft !~* '\m(peak|hills?|view|fort|falls|lake|valley|trek|top|point|temple|village|road|way|from|near|beach|river|dam|ghat|pass|camp)\M') bad,
+ (cats||' '||ft) ~* 'mountain|\mhills?\M|\mpeaks?\M|trek|trail|waterfall|\mfalls\M|landscape|\mviews?\M|valley|\mlakes?\M|\mforts?\M|ghat|forest|national park|\mrivers?\M|sunrise|sunset|\mpass\M|glacier|beach|ridge|summit|panoram|meadow|cliff|gorge|canyon|himalaya|\mrange|reservoir|\mdams?\M|\mcaves?\M|rock formation|sanctuary|tiger reserve|hiking|camp|circuit|\mla\M|kund|betta|gad\M|durg' good,
+ cats='' nocat
+from c;
+select count(*) n, count(*) filter (where bad) bad, count(*) filter (where good) good, count(*) filter (where bad and not good) bad_only, count(*) filter (where bad and good) both, count(*) filter (where nocat) nocat, count(*) filter (where not bad and not good and not nocat) neutral from photo_score;
