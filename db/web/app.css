@@ -462,3 +462,32 @@ html[data-theme=dark] #foot{background:#16110B}
  .hstats{margin-left:1.3rem;margin-right:1.3rem;padding:.9rem 1rem}}
 @media (prefers-reduced-motion:reduce){#l-picks .pick,#l-picks .pick .pgo,#l-picks .pick img{transition:none}}
 @media (max-width:640px){#top .brand img{max-width:44vw}#top .ibtn{width:2.3rem;height:2.3rem}body.landing #top{flex-wrap:nowrap}}
+
+/* ---------- hero as a composed poster ---------- */
+#lhero{background:var(--ink);padding-bottom:6rem}
+#lhero::before{background:var(--cream);opacity:.75;-webkit-mask:url(brand/contours.svg) center/70rem auto;mask:url(brand/contours.svg) center/70rem auto}
+#lhero::after{mix-blend-mode:normal;opacity:1;background:radial-gradient(60rem 40rem at 78% 45%,rgba(180,80,42,.34),rgba(34,26,18,0) 70%),linear-gradient(180deg,rgba(34,26,18,.55),rgba(34,26,18,0) 10rem)}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center;gap:2rem 3rem;width:min(100% - 2.6rem,82rem);margin:auto;padding:5.5rem 0 2rem}
+.hrow .htext{width:auto;margin:0;padding:0}.hrow .htext>*{max-width:36rem}
+.hrow .htext h1{font-size:clamp(2.7rem,4.3vw + .5rem,5.4rem);text-shadow:none}
+.harch{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:1.1rem;min-height:34rem;isolation:isolate}
+.arch{position:relative;flex:none;margin:0;display:block;overflow:hidden;border-radius:20rem 20rem 1rem 1rem;background:#3a2c1e;color:var(--cream);text-decoration:none;box-shadow:0 2rem 3rem -1.5rem rgba(0,0,0,.7)}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.14) contrast(1.07);transition:transform .5s ease}
+.arch::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(34,26,18,.9) 0,rgba(34,26,18,0) 34%)}
+.arch::after{content:"";position:absolute;inset:.5rem;z-index:2;border:1.5px solid rgba(242,233,206,.55);border-radius:20rem 20rem .6rem .6rem;pointer-events:none}
+.arch figcaption,.arch .figcap{position:absolute;z-index:2;left:1.2rem;right:1.2rem;bottom:1.15rem;font-size:.85rem;color:rgba(242,233,206,.85)}
+.arch figcaption b,.arch .figcap b{display:block;font:800 1.35rem/1.05 var(--disp);font-stretch:75%;color:var(--cream)}
+.a1{width:12.5rem;height:22rem;margin-bottom:2.2rem}.a2{width:16.5rem;height:33rem}.a3{width:12.5rem;height:25rem;margin-bottom:5rem}
+.a2 img{object-position:47% 50%}.a1 img{object-position:60% 50%}
+a.arch:hover img,a.arch:focus-visible img{transform:scale(1.05)}
+.hstar{position:absolute;z-index:-1;right:-7.6rem;top:-5.4rem;width:24rem;height:24rem;background:var(--terra);-webkit-mask:url(brand/star-cream.svg) center/contain no-repeat;mask:url(brand/star-cream.svg) center/contain no-repeat;transform:rotate(9deg)}
+.hroute{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hroute path{fill:none;stroke:var(--cream);stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 11}.hroute circle{fill:var(--terra);stroke:var(--cream);stroke-width:3.5}
+.hseal2{position:absolute;z-index:4;right:-2.6rem;bottom:-.6rem;width:8.6rem;height:8.6rem;padding:.5rem;border-radius:50%;background:var(--cream);transform:rotate(-12deg);box-shadow:0 .8rem 1.8rem -.6rem rgba(0,0,0,.6)}
+#lhero .hstats{margin-top:1.5rem;margin-bottom:0}
+#lhero .pcred{position:absolute;right:1.2rem;bottom:6.6rem;padding:0}
+@media (max-width:1100px){.hrow{grid-template-columns:1fr;padding-top:5rem}.harch{min-height:0;margin-top:1rem}.a1{width:26%;height:15rem;margin-bottom:1.2rem}.a2{width:36%;height:21rem}.a3{width:26%;height:17rem;margin-bottom:2.6rem}.hstar{width:15rem;height:15rem;right:0;top:-2rem}.hseal2{width:6rem;height:6rem;right:0;bottom:-1.6rem}.hstar{right:-1rem;top:-3rem}
+ .arch figcaption,.arch .figcap{left:.8rem;right:.6rem;bottom:.8rem;font-size:.72rem}.arch figcaption b,.arch .figcap b{font-size:1rem}}
+@media (max-width:640px){#lhero{padding-bottom:3.4rem}.hrow{padding-top:4.6rem}.a1{height:11rem}.a2{height:15rem}.a3{height:12.5rem}.hseal2{display:none}#lhero .pcred{position:static;display:block;padding:.6rem 1.3rem 0}.harch{gap:.6rem}}
+@media (prefers-reduced-motion:reduce){.arch img{transition:none}}
+@media (max-width:640px){#lhero .hstats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.2rem}#lhero .hstats div{padding:0!important;border:0!important}}
