@@ -7,7 +7,7 @@
 <link rel="icon" href="brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
 <link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=50">
+<link rel="stylesheet" href="app.css?v=55">
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/maplibre-contour.js"></script>
 </head><body class="lowz landing">
@@ -33,20 +33,15 @@
 <div id="site" tabindex="-1">
  <div id="land">
   <section id="lhero">
+    <div id="hmap" aria-hidden="true"></div>
+    <a class="hlabel" id="hlabel" hidden></a>
+    <div class="hload" id="hload" role="status" hidden><span>Loading the terrain</span><b><i></i></b></div>
     <div class="hrow">
     <div class="htext">
-      <h1>Where are you walking this weekend?</h1>
-      <p class="lede">Every footpath we could find across India, Nepal, Bhutan and Sri Lanka, with the distance, the climb and the water points worked out for you.</p>
+      <h1>Take the detour.</h1>
+      <p class="lede">Every footpath we could find across India, Nepal, Sri Lanka, Bhutan and Cambodia. Distance, climb and water points already worked out.</p>
       <div id="hsearch"></div>
       <p class="hchips">Try <a href="#t/136">Kudremukh</a><a href="#t/121">Kumara Parvatha</a><a href="#t/65832">Rajmachi</a><a href="#t/65028">Gosain Kund</a><button class="go-map">or open the whole map</button></p>
-    </div>
-    <div class="harch" aria-label="Three places on the map">
-      <i class="hstar"></i>
-      <svg class="hroute" viewBox="0 0 600 560" aria-hidden="true"><path d="M-10 470C70 430 90 330 170 320S290 400 330 300 400 150 470 170 560 120 610 60"/><circle cx="470" cy="170" r="9"/></svg>
-      <figure class="arch a1"><img src="photos/him.jpg" alt="Snow peaks above Hampta Pass" loading="eager"><figcaption><b>Hampta Pass</b>Himachal Pradesh</figcaption></figure>
-      <a class="arch a2" href="#t/136"><img src="photos/hero.jpg" alt="A walker on the grass ridge trail to Kudremukh peak" fetchpriority="high"><span class="figcap"><b>Kudremukh</b>Karnataka</span></a>
-      <figure class="arch a3"><img src="photos/sahy.jpg" alt="Torna fort on its ridge" loading="eager"><figcaption><b>Torna fort</b>Maharashtra</figcaption></figure>
-      <img class="hseal2" src="brand/seal-terracotta.svg" alt="">
     </div>
     </div>
     <dl class="hstats" id="hstats"></dl>
@@ -279,5 +274,5 @@
 <p class="stamp">Last updated 18 December 2026.</p>
 </template>
 
-<script src="app.js?v=46"></script>
+<script src="app.js?v=53"></script>
 </body></html>

@@ -491,3 +491,28 @@ a.arch:hover img,a.arch:focus-visible img{transform:scale(1.05)}
 @media (max-width:640px){#lhero{padding-bottom:3.4rem}.hrow{padding-top:4.6rem}.a1{height:11rem}.a2{height:15rem}.a3{height:12.5rem}.hseal2{display:none}#lhero .pcred{position:static;display:block;padding:.6rem 1.3rem 0}.harch{gap:.6rem}}
 @media (prefers-reduced-motion:reduce){.arch img{transition:none}}
 @media (max-width:640px){#lhero .hstats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.2rem}#lhero .hstats div{padding:0!important;border:0!important}}
+
+/* ---------- hero: live 3D map ---------- */
+#hmap{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.2s ease}#lhero.ready #hmap{opacity:1}
+#hmap .maplibregl-canvas{outline:0}
+#lhero::before{-webkit-mask:none;mask:none;opacity:1;background:linear-gradient(90deg,rgba(22,17,11,.94) 0,rgba(22,17,11,.8) 26%,rgba(22,17,11,.18) 52%,rgba(22,17,11,0) 70%),linear-gradient(0deg,rgba(22,17,11,.85) 0,rgba(22,17,11,0) 26%),linear-gradient(180deg,rgba(22,17,11,.7) 0,rgba(22,17,11,0) 9rem);pointer-events:none}
+#lhero::after{display:none}
+#lhero{min-height:min(56rem,100vh)}
+.hrow{grid-template-columns:minmax(0,1fr);pointer-events:none}.hrow .htext>*{pointer-events:auto}.hrow .htext>*{max-width:35rem}
+#lhero .hstats{pointer-events:auto;position:relative}
+.hlabel{position:absolute;z-index:2;right:max(1.3rem,calc((100% - 82rem)/2));bottom:8.6rem;display:block;max-width:19rem;padding:.8rem 1rem .85rem 1.1rem;border-left:4px solid #F08455;border-radius:.3rem .7rem .7rem .3rem;background:rgba(22,17,11,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);text-decoration:none;font-size:.88rem;line-height:1.35}
+.hlabel b{display:block;font:800 1.45rem/1.1 var(--disp);font-stretch:75%}.hlabel span{display:block;margin-top:.2rem;color:rgba(242,233,206,.85)}.hlabel i{display:block;margin-top:.45rem;font-style:normal;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,233,206,.6)}
+.hlabel:hover b{text-decoration:underline;text-underline-offset:.15em}
+@media (max-width:900px){#lhero::before{background:linear-gradient(180deg,rgba(22,17,11,.82) 0,rgba(22,17,11,.72) 55%,rgba(22,17,11,.3) 75%,rgba(22,17,11,.85) 100%)}.hlabel{position:relative;right:auto;bottom:auto;margin:1rem 1.3rem 0;max-width:none}#lhero{min-height:0}}
+@media (prefers-reduced-motion:reduce){#hmap{transition:none}}
+.hrow .htext h1{font-size:clamp(3.4rem,6.6vw + .6rem,8rem);line-height:.92;letter-spacing:-.01em}.hrow .htext .lede{font-size:1.25rem;max-width:31rem}
+.hload{position:absolute;z-index:2;right:max(1.3rem,calc((100% - 82rem)/2));bottom:8.6rem;width:19rem;max-width:calc(100% - 2.6rem);font-size:.88rem;color:rgba(242,233,206,.85);transition:opacity .5s ease}
+.hload[hidden]{display:none}#lhero.ready .hload{opacity:0}
+.hload b{display:block;height:4px;margin-top:.55rem;border-radius:2px;background:rgba(242,233,206,.18);overflow:hidden}.hload i{display:block;height:100%;background:#F08455;transform:scaleX(.06);transform-origin:0 50%;transition:transform .35s ease}
+/* until the terrain is in (or if WebGL is missing) the hero shows contour lines */
+#lhero:not(.ready){background:var(--ink) url(brand/contours.svg) center/70rem auto}
+@media (max-width:900px){.hload{position:relative;right:auto;bottom:auto;margin:1rem 1.3rem 0;width:auto}}
+@media (prefers-reduced-motion:reduce){.hload,.hload i{transition:none}}
+.hrow .htext>h1{max-width:48rem}
+@media (max-width:640px){.hrow .htext h1{font-size:clamp(3rem,15vw,4.4rem)}}
+@media (max-width:900px){#lhero .hlabel,#lhero .hload{order:5}}
