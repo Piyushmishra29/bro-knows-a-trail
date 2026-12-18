@@ -1,16 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bro Knows A Trail</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
+<link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="app.css?v=9">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 </head><body class="lowz">
 <header id="top">
   <a class="brand" href="#" id="home-link" aria-label="Bro Knows A Trail, home">
-    <svg viewBox="0 0 28 34" aria-hidden="true"><path d="M2 33V12C2 5.4 7.4 1 14 1s12 4.4 12 11v21z" fill="#fff" stroke="#15281e" stroke-width="2"/><path d="M3 13.500C3 6 8 2 14 2s11 4 11 11.500z" fill="#f2c230"/><path d="M8 27l4-7 2.5 3.5 1.5-2 4 5.500z" fill="#15281e"/></svg>
-    <span>Bro Knows A Trail</span></a>
+    <img src="brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><span>Trail maps</span></a>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="Find a trail, peak, waterfall or state" autocomplete="off" aria-label="Search"><div id="sug" hidden></div></div>
   <nav class="tabs" aria-label="Sections"><button data-tab="trails" class="on">Trails</button><button data-tab="places">Peaks and places</button><button data-tab="saved">Saved <span id="savedn"></span></button></nav>
@@ -26,5 +25,5 @@
     <div class="legend" aria-hidden="true"><span><i class="Easy"></i>Easy</span><span><i class="Moderate"></i>Moderate</span><span><i class="Hard"></i>Hard</span></div>
   </section>
 </main>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body></html>
