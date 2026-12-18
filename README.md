@@ -101,3 +101,5 @@ The KML maps hold the curated set. To add every walking path OpenStreetMap has f
 ## Features along the way (optional)
 
 `db/osm_features.sh WORKDIR India=india-latest.osm.pbf Nepal=nepal-latest.osm.pbf ...` pulls water points, shelters, campsites, guest houses, food, viewpoints, shrines, parking, toilets, signposts and stream crossings from OpenStreetMap extracts and keeps the ones within about 150 m of a trail (table `features`). Run it after the trails are loaded, then re-run `api.sql`. The explorer lists them in walking order on each trail page and draws them on the map from zoom 12. Needs `osmium`.
+
+`db/merge_named.sql` (run by `build.sh`) joins pieces of a named route that touch each other into one trail, so a long trek is one entry instead of dozens.

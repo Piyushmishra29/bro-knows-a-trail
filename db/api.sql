@@ -57,6 +57,12 @@ returns json language sql stable as $$
 -- Features along trails: filled by osm_features.sh (optional); the empty table keeps the API working without it.
 create table if not exists features (id int primary key, country text, kind text, name text, ele_m int, note text, geom geometry(Point,4326));
 grant select on features to web_anon;
+-- A few credited photos from inside a box, for the home screen's starting points.
+create or replace function api.box_photos(x1 float, y1 float, x2 float, y2 float) returns json language sql stable as $$
+ select coalesce(json_agg(json_build_object('thumb',thumb,'author',author,'license',license,'page',page) order by sc desc),'[]'::json) from (
+  select * from (select distinct on (p.thumb) p.thumb, p.author, p.license, p.page, coalesce(t.score, 3) sc
+   from photos p left join trails t on p.kind='t' and t.id=p.ref_id left join places q on p.kind='p' and q.id=p.ref_id
+   where p.rank = 1 and coalesce(t.geom, q.geom) && st_makeenvelope(x1,y1,x2,y2,4326) order by p.thumb, sc desc) d order by sc desc limit 8) s $$;
 create or replace function api.trail(tid int) returns json language sql stable as $$
  select json_build_object('card',api.card(t),'photos',api.pics('t',t.id),'description',t.description,'min_ele',t.min_ele,'profile',t.profile,'geom',st_asgeojson(t.geom,6)::json,
   'start',json_build_array(st_x(st_startpoint(st_geometryn(t.geom,1))),st_y(st_startpoint(st_geometryn(t.geom,1)))),
