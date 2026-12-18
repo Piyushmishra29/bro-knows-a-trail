@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/ExplorerDrawer.tsx","./src/components/TrailDetailPanel.tsx","./src/components/TrailMap3D.tsx","./src/lib/categories.ts","./src/lib/gpx.ts","./src/types/trail.ts"],"version":"5.9.3"}

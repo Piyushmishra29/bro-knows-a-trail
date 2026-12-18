@@ -1,10 +1,39 @@
 # Bro Knows A Trail
 
-Trail maps from [Bro Knows A Spot](https://github.com/Piyushmishra29) — treks, hills, forts, waterfalls and viewpoints across India, as KML you can open in Google Earth or import into Google My Maps.
+Open-source **3D interactive trail & peak explorer** (like AllTrails, built for the community) from [Bro Knows A Spot](https://github.com/Piyushmishra29) — 24,000+ treks, hills, forts, waterfalls, passes, and viewpoints across India, Nepal, and Sri Lanka.
 
 > Worth the detour.
 
-## Maps
+## Features
+
+- **Real 3D Terrain & Motion-First UI**: Powered by **MapLibre GL JS** + open AWS Terrarium elevation tiles, hillshade, atmospheric sky, smooth 3D `flyTo`, and a **3D Drone Orbit** mode.
+- **Basemap Switcher**: Switch between **Dark 3D**, **OpenTopoMap**, and **Satellite Imagery** right in the browser to verify terrain and access.
+- **Instant Search & Filtering**: Filter by Scouted Spots, Mapped Trails, Peaks, Waterfalls, Forts, Passes, Lakes, Viewpoints, or Region (`⌘K` / `Ctrl+K` to search).
+- **One-Click GPX Export**: Export any trail or pin as a standard `.gpx` file for OsmAnd, Garmin, or mobile trail apps.
+- **PostgreSQL + PostGIS Ready (100M+ Scale Architecture)**: Includes `docker-compose.yml`, PostGIS schema (`db/init.sql`) with `GIST` spatial + `GIN` trigram indexes, and a live `ST_AsMVT` Vector Tile server (`server/index.mjs`).
+
+## Quick Start (Frontend)
+
+```bash
+npm install
+npm run build:data   # converts maps/*.kml into public/data/*.geojson
+npm run dev          # opens the 3D trail explorer
+```
+
+## PostgreSQL + PostGIS Setup (Database & Vector Tiles)
+
+```bash
+# 1. Start PostGIS 17
+docker compose up -d
+
+# 2. Seed all KML collections into PostgreSQL
+npm run db:seed
+
+# 3. Start the API + ST_AsMVT Vector Tile server (port 4000)
+npm run server
+```
+
+## KML Collections (`maps/`)
 
 | File | What's in it |
 |---|---|
@@ -14,10 +43,7 @@ Trail maps from [Bro Knows A Spot](https://github.com/Piyushmishra29) — treks,
 | `maps/bagdogra-treks.kml` | Everything within 125 km of Bagdogra airport: Darjeeling, Sandakphu, Kalimpong and Sikkim up to Dzongri and Goecha La, sorted by distance |
 | `maps/dehradun-treks.kml` | Everything within 100 km of Dehradun: Mussoorie, Rishikesh, Dhanaulti, Chakrata, Nag Tibba side, sorted by distance |
 | `maps/nepal-treks.kml` | Nepal: named trekking routes (Everest, Annapurna, Manaslu, Langtang, Kanchenjunga and more), peaks, passes, lakes and huts, split by region |
-| `maps/bhutan-treks.kml` | Bhutan: trekking routes, peaks, passes and dzongs |
 | `maps/mysore-weekend.kml` | Everything within 85 km of Mysore, sorted by distance from the city |
-
-Open a file in Google Earth Pro (File → Open) or Google Earth web (File → Import KML). Folders are split by region so you can switch areas on and off.
 
 ## Read this before you go
 
@@ -28,6 +54,7 @@ Open a file in Google Earth Pro (File → Open) or Google Earth web (File → Im
 
 ## Data and licence
 
-- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). The KML files here are a derived database and are shared under the same licence.
+- **Web App & Backend Code**: [MIT License](LICENSE)
+- **Map Data (`maps/*.kml`)**: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
 - Hill, mountain and waterfall names and positions also come from [Wikidata](https://www.wikidata.org) (CC0).
 - The scouted spots under "Places to Explore" are by Bro Knows A Spot.

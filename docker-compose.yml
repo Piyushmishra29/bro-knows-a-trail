@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    container_name: bro_trails_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trails}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trails_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-bro_knows_a_trail}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-trails} -d ${POSTGRES_DB:-bro_knows_a_trail}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pg_data:

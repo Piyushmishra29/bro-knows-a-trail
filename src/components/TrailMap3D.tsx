@@ -25,8 +25,8 @@ interface TrailMap3DProps {
 
 const BASEMAP_TILES: Record<BasemapStyleId, { tiles: string[]; attribution: string; maxzoom: number }> = {
   'dark-topo': {
-    tiles: ['https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png'],
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+    attribution: '&copy; OpenStreetMap contributors',
     maxzoom: 19,
   },
   'open-topo': {
@@ -76,10 +76,10 @@ export function TrailMap3D({
       pitch: 58,
       bearing: -18,
       maxPitch: 80,
-      antialias: true,
+      canvasContextAttributes: { antialias: true },
       style: {
         version: 8,
-        glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
+        glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
         sources: {
           'basemap-dark-topo': {
             type: 'raster',
@@ -120,6 +120,12 @@ export function TrailMap3D({
             type: 'raster',
             source: 'basemap-dark-topo',
             layout: { visibility: 'visible' },
+            paint: {
+              'raster-saturation': -0.75,
+              'raster-contrast': 0.25,
+              'raster-brightness-min': 0.04,
+              'raster-brightness-max': 0.36,
+            },
           },
           {
             id: 'layer-open-topo',
@@ -258,6 +264,7 @@ export function TrailMap3D({
             minzoom: 10.5,
             layout: {
               'text-field': ['get', 'name'],
+              'text-font': ['Noto Sans Regular'],
               'text-size': 11,
               'text-offset': [0, 1.3],
               'text-anchor': 'top',
@@ -277,7 +284,7 @@ export function TrailMap3D({
       map.setTerrain({ source: 'terrain-dem', exaggeration: 1.45 });
       map.setSky({
         'sky-color': '#0b1815',
-        'sky-horizon-color': '#18362c',
+        'horizon-color': '#18362c',
         'horizon-fog-blend': 0.65,
         'fog-color': '#09110f',
         'fog-ground-blend': 0.35,
