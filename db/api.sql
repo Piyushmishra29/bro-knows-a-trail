@@ -1,6 +1,6 @@
 -- Read-only JSON API served by PostgREST (schema "api", role web_anon).
 alter table trails add column if not exists named boolean;
-update trails set named = not (name = '' or name ~* 'unnamed' or name ~* '^(trail|path|hiking path|forest track|forest trail|offbeat path|hike|small hike|trek|footpath)\s+(near|to)\s');
+update trails set named = not (name = '' or name ~* 'unnamed' or name ~* '^(trail|path|hiking path|forest track|forest trail|offbeat path|hike|small hike|trek|footpath)\s+(near|to)\s' or name = 'Unnamed path');
 update trails set named = false where named and name ~* '\m(road|rd|street|lane|marg|highway|hwy|nagar|colony|cross|main|bypass|flyover|bridge|canal|pipeline)\M\.?\s*$';
 update trails set named = false where named and name ~* '\m(bike|biking|cycle|cycling|mtb|bicycle)\M';
 alter table trails add column if not exists score real;
@@ -11,9 +11,17 @@ create index if not exists trails_name_trgm on trails using gin (to_tsvector('si
 do $$ begin if not exists (select from pg_roles where rolname='web_anon') then create role web_anon nologin; end if; end $$;
 create schema if not exists api; grant usage on schema api, public to web_anon; grant select on places, trails, collection_stats to web_anon;
 
+create table if not exists photos (id serial primary key, kind text, ref_id int, rank int, thumb text, page text, title text, author text, license text, source text);
+create index if not exists photos_ref on photos (kind, ref_id, rank); grant select on photos to web_anon;
+create or replace function api.pics(k text, rid int) returns json language sql stable as $$
+ select coalesce(json_agg(json_build_object('thumb',thumb,'page',page,'title',title,'author',author,'license',license,'source',source) order by rank),'[]'::json) from photos where kind=k and ref_id=rid $$;
+-- light copy of the bigger trails for zoomed-out map tiles
+drop table if exists trails_major;
+create table trails_major as select id, name, difficulty, length_km, gain_m, named, collection, st_simplify(geom, 0.0008)::geometry(MultiLineString,4326) geom from trails where named or length_km >= 4;
+alter table trails_major add primary key (id); create index on trails_major using gist (geom); grant select on trails_major to web_anon;
 create or replace function api.card(t trails) returns json language sql stable as $$
  select json_build_object('id',t.id,'name',t.name,'named',t.named,'collection',t.collection,'region',t.region,'country',t.country,'km',round(t.length_km::numeric,1),
-  'gain',t.gain_m,'min_ele',t.min_ele,'start',json_build_array(round(st_x(st_startpoint(st_geometryn(t.geom,1)))::numeric,5),round(st_y(st_startpoint(st_geometryn(t.geom,1)))::numeric,5)),'max_ele',t.max_ele,'difficulty',t.difficulty,'hours',t.est_hours,'route_type',t.route_type,'kind',t.kind,
+  'photo',(select thumb from photos ph where ph.kind='t' and ph.ref_id=t.id order by rank limit 1),'gain',t.gain_m,'min_ele',t.min_ele,'start',json_build_array(round(st_x(st_startpoint(st_geometryn(t.geom,1)))::numeric,5),round(st_y(st_startpoint(st_geometryn(t.geom,1)))::numeric,5)),'max_ele',t.max_ele,'difficulty',t.difficulty,'hours',t.est_hours,'route_type',t.route_type,'kind',t.kind,
   'bbox',json_build_array(st_xmin(t.geom),st_ymin(t.geom),st_xmax(t.geom),st_ymax(t.geom)),
   'line',st_asgeojson(st_simplifypreservetopology(t.geom, greatest(st_xmax(t.geom)-st_xmin(t.geom), st_ymax(t.geom)-st_ymin(t.geom))/80.0),5)::json->'coordinates') $$;
 
@@ -34,7 +42,7 @@ returns json language sql stable as $$
  select json_build_object('total',(select count(*) from f),'km',(select coalesce(round(sum(length_km)),0) from f),'items',coalesce((select json_agg(api.card(o)) from o),'[]'::json)) $$;
 
 create or replace function api.pcard(p places) returns json language sql stable as $$
- select json_build_object('id',p.id,'name',p.name,'kind',p.kind,'collection',p.collection,'region',p.region,'country',p.country,'ele',p.ele_m,'x',st_x(p.geom),'y',st_y(p.geom)) $$;
+ select json_build_object('id',p.id,'name',p.name,'kind',p.kind,'collection',p.collection,'region',p.region,'country',p.country,'ele',p.ele_m,'photo',(select thumb from photos ph where ph.kind='p' and ph.ref_id=p.id order by rank limit 1),'x',st_x(p.geom),'y',st_y(p.geom)) $$;
 
 create or replace function api.explore_places(x1 float default -180, y1 float default -90, x2 float default 180, y2 float default 90, q text default '', kinds text default '',
   minele float default -1000, coll text default '', sort text default 'highest', lim int default 30, off int default 0)
@@ -46,7 +54,7 @@ returns json language sql stable as $$
  select json_build_object('total',(select count(*) from f),'items',coalesce((select json_agg(api.pcard(o)) from o),'[]'::json)) $$;
 
 create or replace function api.trail(tid int) returns json language sql stable as $$
- select json_build_object('card',api.card(t),'description',t.description,'min_ele',t.min_ele,'profile',t.profile,'geom',st_asgeojson(t.geom,6)::json,
+ select json_build_object('card',api.card(t),'photos',api.pics('t',t.id),'description',t.description,'min_ele',t.min_ele,'profile',t.profile,'geom',st_asgeojson(t.geom,6)::json,
   'start',json_build_array(st_x(st_startpoint(st_geometryn(t.geom,1))),st_y(st_startpoint(st_geometryn(t.geom,1)))),
   'places',coalesce((select json_agg(x) from (select api.pcard(p)::jsonb || jsonb_build_object('dist_km',round((st_distance(p.geom::geography,t.geom::geography)/1000)::numeric,1)) x
      from places p where st_dwithin(p.geom,t.geom,0.03) order by st_distance(p.geom,t.geom) limit 12) s),'[]'::json),
@@ -54,7 +62,7 @@ create or replace function api.trail(tid int) returns json language sql stable a
  from trails t where t.id=tid $$;
 
 create or replace function api.place(pid int) returns json language sql stable as $$
- select json_build_object('card',api.pcard(p),'description',p.description,
+ select json_build_object('card',api.pcard(p),'photos',api.pics('p',p.id),'description',p.description,
   'nearby',coalesce((select json_agg(api.card(n)) from (select n.* from trails n where st_dwithin(n.geom,p.geom,0.06) order by st_distance(n.geom,p.geom) limit 10) n),'[]'::json),
   'places',coalesce((select json_agg(x) from (select api.pcard(o)::jsonb || jsonb_build_object('dist_km',round((st_distance(o.geom::geography,p.geom::geography)/1000)::numeric,1)) x
      from places o where o.id<>p.id and st_dwithin(o.geom,p.geom,0.08) order by st_distance(o.geom,p.geom) limit 10) s),'[]'::json))

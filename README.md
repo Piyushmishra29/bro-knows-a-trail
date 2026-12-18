@@ -79,3 +79,21 @@ docker compose up -d
 ### Looking at the data
 
 `docker compose up -d` in `db/` also starts a read-only table browser (pgweb) at http://localhost:8797, already connected to the `trails` database. Tables: `places` (points) and `trails` (lines with length, climb, difficulty, elevation profile).
+
+### Every footpath (optional, big)
+
+The KML maps hold the curated set. To add every walking path OpenStreetMap has for India, Nepal, Bhutan and Sri Lanka:
+
+1. Download the country extracts from [Geofabrik](https://download.geofabrik.de/asia.html) (`india`, `nepal`, `bhutan`, `sri-lanka`).
+2. With `osmium`, filter `w/highway=path,footway,steps,bridleway`, built-up `landuse` areas, `admin_level=4` state borders and named peaks, passes, falls, forts, viewpoints and villages, and write them as `paths.tsv`, `urban.tsv`, `adm.tsv`, `poi.tsv`.
+3. `OSM_DIR=/path/to/those/files ./build.sh`
+
+`osm_paths.sql` drops paths inside towns, bike routes and anything already in the curated set, joins touching paths into trails, and names unnamed ones after the nearest peak or village ("Trail to ...", "Path near ...").
+
+### Photos
+
+`photos.py` attaches photos from Wikimedia Commons that were taken within 300 m of a trail or 700 m of a place. Only free licences are kept (CC BY, CC BY-SA, CC0, public domain) and every photo is shown with its author and licence. Wikimedia limits anonymous lookups to a few a minute, so a full run takes many hours; `python3 photos.py finish` attaches whatever has been downloaded so far.
+
+### Well-known treks checklist
+
+`extra_places.csv` adds pins for well-known treks that had no pin or line (found by comparing against a checklist of about 225 popular trek names).
