@@ -128,7 +128,23 @@ function applyTab(){if(!map.getLayer('tr'))return;const tr=S.tab==='trails';
   map.setLayoutProperty('pl-lab','visibility',tr?'none':'visible')}
 const bd=$('#bases');for(const k of ['Map',...Object.keys(BASES)]){const b=el('button',k==='Map'?'on':'',k);b.onclick=()=>{setBase(k);[...bd.children].forEach(c=>c.classList.toggle('on',c===b))};bd.append(b)}
 let is3d=false;$('#b3d').onclick=e=>{is3d=!is3d;e.currentTarget.setAttribute('aria-pressed',is3d);map.setTerrain(is3d?{source:'dem',exaggeration:1.5}:null);map.setLayoutProperty('hill','visibility',is3d||BASE==='Map'?'visible':'none');map.easeTo({pitch:is3d?62:0,duration:800})};
-function clearSel(){map.getSource('sel')&&map.getSource('sel').setData({type:'FeatureCollection',features:[]});selMk.forEach(m=>m.remove());selMk=[];if(hoverMk){hoverMk.remove();hoverMk=null}}
+/* ---------- 3D view and a one-shot fly-along, both started by the visitor ---------- */
+let fly=null;const brg=(a,b)=>{const r=Math.PI/180,y=Math.sin((b[0]-a[0])*r)*Math.cos(b[1]*r),x=Math.cos(a[1]*r)*Math.sin(b[1]*r)-Math.sin(a[1]*r)*Math.cos(b[1]*r)*Math.cos((b[0]-a[0])*r);return Math.atan2(y,x)/r};
+function set3d(on){if(is3d!==on)$('#b3d').click()}
+function stopFly(){if(!fly)return;cancelAnimationFrame(fly.raf);fly.off();fly.btn.textContent='Fly the route';fly.btn.setAttribute('aria-pressed','false');fly=null}
+function view3d(prof,bbox){stopFly();set3d(true);const b=brg([prof[0][2],prof[0][3]],[prof[prof.length-1][2],prof[prof.length-1][3]]);
+  map.fitBounds([[bbox[0],bbox[1]],[bbox[2],bbox[3]]],{padding:{top:120,bottom:120,left:90,right:90},pitch:60,bearing:isFinite(b)?b:0,maxZoom:15,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600})}
+function flyRoute(prof,bbox,btn){if(fly){stopFly();return}if(matchMedia('(prefers-reduced-motion: reduce)').matches){view3d(prof,bbox);return}
+  set3d(true);const D=prof[prof.length-1][0]||.1,dur=Math.min(90000,Math.max(25000,D*4000)),look=Math.max(.12,D*.035),zoom=Math.max(12.6,Math.min(15.2,15.4-Math.log2(Math.max(D,2)/2)*.55));let i=0;
+  const at=d=>{while(i<prof.length-2&&prof[i+1][0]<d)i++;while(i>0&&prof[i][0]>d)i--;const a=prof[i],b=prof[i+1]||a,f=b[0]>a[0]?Math.min(1,Math.max(0,(d-a[0])/(b[0]-a[0]))):0;return [a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f]};
+  let cur=brg(at(0),at(look)),t0=null;if(!isFinite(cur))cur=0;const quit=()=>stopFly(),cv=map.getCanvas(),ev=['mousedown','touchstart','wheel'];ev.forEach(e=>cv.addEventListener(e,quit,{passive:true}));
+  fly={btn,raf:0,off:()=>ev.forEach(e=>cv.removeEventListener(e,quit))};btn.textContent='Stop the flight';btn.setAttribute('aria-pressed','true');
+  if(!hoverMk)hoverMk=new maplibregl.Marker({element:el('div','mk h')}).setLngLat(at(0)).addTo(map);
+  map.easeTo({center:at(0),zoom,pitch:64,bearing:cur,duration:1400});
+  const step=now=>{if(!fly)return;if(t0==null)t0=now+1400;const t=Math.max(0,(now-t0)/dur),d=Math.min(D,t*D),p=at(d),q=at(Math.min(D,d+look));
+    if(now>=t0){const tb=brg(p,q);if(isFinite(tb)&&d<D-look*.5)cur+=((tb-cur+540)%360-180)*.04;map.jumpTo({center:p,bearing:cur,pitch:64,zoom});hoverMk&&hoverMk.setLngLat(p)}
+    if(t>=1){stopFly();return}fly.raf=requestAnimationFrame(step)};fly.raf=requestAnimationFrame(step)}
+function clearSel(){stopFly();map.getSource('sel')&&map.getSource('sel').setData({type:'FeatureCollection',features:[]});selMk.forEach(m=>m.remove());selMk=[];if(hoverMk){hoverMk.remove();hoverMk=null}}
 function mk(c,ll){const m=new maplibregl.Marker({element:el('div','mk '+c)}).setLngLat(ll).addTo(map);selMk.push(m);return m}
 const pad=()=>({top:90,bottom:70,left:70,right:70});
 
@@ -318,7 +334,9 @@ async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){lo
   const B=el('div','dbody'),st=el('div','stats');st.append(stat(c.km+' km','Length'),stat(c.gain!=null?fmt(c.gain)+' m':'–','Elevation gain'),stat(c.max_ele!=null?fmt(c.max_ele)+' m':'–','Highest point'),stat(hrs(c.hours)||'–','Est. time'));B.append(st);
   const A=el('div','acts'),g=el('a','btn pri','Directions to start');g.href=`https://www.google.com/maps/dir/?api=1&destination=${r.start[1]},${r.start[0]}`;g.target='_blank';g.rel='noopener';
   const x=el('button','btn','Download GPX');x.onclick=()=>gpx(name,r.geom);const s=el('button','btn','Copy link');s.onclick=()=>{navigator.clipboard?.writeText(location.href);s.textContent='Link copied'};
-  const z=el('button','btn','Zoom to trail');z.onclick=()=>map.fitBounds([[c.bbox[0],c.bbox[1]],[c.bbox[2],c.bbox[3]]],{padding:pad(),maxZoom:15});A.append(g,x,z,s);B.append(A);
+  const z=el('button','btn','Zoom to trail');z.onclick=()=>map.fitBounds([[c.bbox[0],c.bbox[1]],[c.bbox[2],c.bbox[3]]],{padding:pad(),maxZoom:15});A.append(g,x,z);
+  if(r.profile&&r.profile.length>3){const v=el('button','btn','See it in 3D'),f=el('button','btn','Fly the route');f.setAttribute('aria-pressed','false');v.onclick=()=>view3d(r.profile,c.bbox);f.onclick=()=>flyRoute(r.profile,c.bbox,f);A.append(v,f)}
+  A.append(s);B.append(A);
   const grade=c.gain>=50&&c.km>0?Math.round(c.gain/(c.km*10)):0;
   B.append(el('p','desc',`${c.route_type==='Loop'?'A loop':'A one-way route'} of ${c.km} km`+(c.gain>=50?` that climbs ${fmt(c.gain)} m, an average grade of about ${grade}%.`:' with almost no climbing.')+(r.profile&&r.profile.length&&c.max_ele!=null?` It starts near ${fmt(r.profile[0][1])} m and tops out at ${fmt(c.max_ele)} m.`:'')));
   {const pn=(r.terrain_note||'').match(/Passes near ([^.]+)\./),sp=(r.terrain_note||'').match(/steepest pitch ~(\d+)%/),fx=el('div','facts');if(pn)B.lastChild.append(` It passes near ${pn[1]}.`);

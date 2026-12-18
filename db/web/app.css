@@ -408,3 +408,4 @@ body:not(.landing) #top{box-shadow:none}html[data-theme=dark] body:not(.landing)
 html[data-theme=dark] select.chip{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.500l5-5' fill='none' stroke='%23F2E9CE' stroke-width='1.8'/%3E%3C/svg%3E")}
 html[data-theme=dark] #top select.chip{background-image:revert-layer}
 html[data-theme=dark] #foot{background:#16110B}
+.mapctl .chip[aria-pressed=true]{background-color:var(--ink);border-color:var(--ink);color:var(--cream)}
