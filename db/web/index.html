@@ -1,29 +1,231 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bro Knows A Trail</title>
+<title>Bro Knows A Trail: trail maps for India, Nepal, Bhutan and Sri Lanka</title>
+<meta name="description" content="Free trail maps for India, Nepal, Bhutan and Sri Lanka. Every footpath in open data with distance, climb, elevation profile, water points and GPX download.">
+<meta name="theme-color" content="#221A12">
 <link rel="icon" href="brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
 <link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=17">
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-</head><body class="lowz">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="app.css?v=21">
+<script src="vendor/maplibre-gl.js"></script>
+</head><body class="lowz landing">
+<a class="skip" href="#site">Skip to content</a>
 <header id="top">
   <a class="brand" href="#" id="home-link" aria-label="Bro Knows A Trail, home">
     <img src="brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><span>Trail maps</span></a>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="Find a trail, peak, waterfall or state" autocomplete="off" aria-label="Search"><div id="sug" hidden></div></div>
-  <nav class="tabs" aria-label="Sections"><button data-tab="trails" class="on">Trails</button><button data-tab="places">Peaks and places</button><button data-tab="saved">Saved <span id="savedn"></span></button></nav>
+  <nav class="tabs" aria-label="Sections"><button data-tab="trails">Explore the map</button><button data-tab="places">Peaks and places</button><button data-tab="saved">Saved <span id="savedn"></span></button></nav>
 </header>
-<main>
-  <section id="panel" aria-live="polite">
-    <div id="home"></div>
-    <div id="listwrap" hidden><div id="lhead"></div><div id="filters"></div><div id="list"></div></div>
-    <div id="detail" hidden></div>
-  </section>
+
+<div id="site" tabindex="-1">
+ <div id="land">
+  <section id="lhero">
+    <div id="heromap">
   <section id="mapwrap"><div id="map"></div>
     <div class="mapctl"><div class="seg" id="bases" role="group" aria-label="Base map"></div><button class="chip" id="b3d" aria-pressed="false">3D terrain</button></div>
     <div class="legend" aria-hidden="true"><span><i class="Easy"></i>Easy</span><span><i class="Moderate"></i>Moderate</span><span><i class="Hard"></i>Hard</span></div>
   </section>
+    </div>
+    <div class="htext">
+      <h1>Where are you walking this weekend?</h1>
+      <p class="lede">Every footpath we could find in open data across India, Nepal, Bhutan and Sri Lanka, with the distance, the climb and the water points worked out for you.</p>
+      <div class="hacts"><button class="btn pri big" id="go-map">Open the map</button><a class="btn big ghost" href="#l-picks">Pick a starting point</a></div>
+      <dl class="hstats" id="hstats"></dl>
+    </div>
+  </section>
+
+  <section class="band" id="l-picks"><div class="wrap">
+    <h2>Start somewhere</h2>
+    <p class="sub">Eight ways in. Each one opens the map already filtered.</p>
+    <div class="picks" id="picks"></div>
+  </div></section>
+
+  <section class="band alt" id="l-feat"><div class="wrap">
+    <h2>Treks people travel for</h2>
+    <p class="sub">Named routes with the line drawn on satellite. Green dot is the start.</p>
+    <div class="frow" id="feat"></div>
+  </div></section>
+
+  <section class="band" id="l-kit"><div class="wrap kit">
+    <div>
+      <h2>What every trail page tells you</h2>
+      <ul class="klist">
+        <li><b>How far and how steep.</b> Length, total climb, highest point and a walking-time estimate, worked out from terrain data.</li>
+        <li><b>What is along the way.</b> Water points, shelters, campsites, guest houses and viewpoints in walking order, with the longest stretch without water.</li>
+        <li><b>The weather at the trailhead.</b> A five-day forecast for the spot where the walk starts.</li>
+        <li><b>A file for your phone or watch.</b> Download the route as GPX, or get driving directions to the start.</li>
+      </ul>
+    </div>
+    <a class="sample" id="sample" href="#t/65028" hidden></a>
+  </div></section>
+
+  <section class="band ink" id="l-regions"><div class="wrap">
+    <h2>Every region, by kilometres of trail</h2>
+    <p class="sub">Nepal is far ahead because its trekking routes are the best mapped in the region, not because the rest has less to walk.</p>
+    <div class="regions" id="regions"></div>
+  </div></section>
+
+  <section class="band alt" id="l-safe"><div class="wrap safe">
+    <div>
+      <h2>Read this before you go</h2>
+      <p>These trails were drawn by volunteer mappers, not surveyed by us. A line on the map does not mean the path is open, maintained, legal to walk or safe today.</p>
+    </div>
+    <ul>
+      <li><b>Permits.</b> Many trails in forest reserves, national parks and border areas need a permit or a registered guide. Ask the local forest office.</li>
+      <li><b>Water and shelter.</b> Springs dry up and huts close. Treat what is marked as a hint and confirm it locally.</li>
+      <li><b>Time and climb.</b> These are estimates from terrain data. Give yourself more daylight than the number says.</li>
+      <li><b>Tell someone.</b> Leave your route and return time with a person who is not on the walk.</li>
+    </ul>
+    <a class="more-link" href="#safety">Safety and terms of use</a>
+  </div></section>
+
+  <section class="band close" id="l-close"><div class="wrap">
+    <img class="seal" src="brand/seal-terracotta.svg" alt="" width="220" height="220">
+    <p class="tag">Worth the detour.</p>
+    <p>Bro Knows A Spot plans trips to places most itineraries skip. This map is where we keep the trails: all of the open data, plus the spots the crew has scouted on foot.</p>
+    <div class="hacts"><button class="btn pri big" id="go-scouted">See the scouted spots</button><a class="btn big" href="#about">About this map</a></div>
+  </div></section>
+ </div>
+
+ <article id="doc" hidden></article>
+
+ <footer id="foot">
+  <div class="wrap fgrid">
+    <div class="fbrand"><img src="brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><p class="tag">Worth the detour.</p>
+      <p>Free trail maps for India, Nepal, Bhutan and Sri Lanka, built from open data.</p></div>
+    <nav aria-label="Explore"><h3>Explore</h3><a href="#" data-go="trails">Trail map</a><a href="#" data-go="places">Peaks and places</a><a href="#" data-go="saved">Saved trails</a><a href="#l-picks" data-home>Starting points</a></nav>
+    <nav aria-label="Regions"><h3>Regions</h3><div id="fregions"></div></nav>
+    <nav aria-label="About"><h3>About</h3><a href="#about">About this map</a><a href="#credits">Data and credits</a><a href="#safety">Safety and terms</a><a href="#privacy">Privacy</a><a href="#cookies">Cookies and storage</a><a href="https://github.com/Piyushmishra29/bro-knows-a-trail" rel="noopener">Source on GitHub</a></nav>
+  </div>
+  <div class="wrap fine">
+    <p>© 2026 Bro Knows A Spot. Trail and place data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, under the Open Database License. Photos from Wikimedia Commons, credited on each photo. Satellite imagery © Esri. Terrain from Mapzen terrain tiles.</p>
+    <p>Trail information is unverified. Check locally before you set out. <a href="#credits">Full credits</a></p>
+  </div>
+ </footer>
+</div>
+
+<main>
+  <section id="panel" aria-live="polite">
+    <div id="listwrap" hidden><div id="lhead"></div><div id="filters"></div><div id="list"></div></div>
+    <div id="detail" hidden></div>
+  </section>
 </main>
-<script src="app.js?v=17"></script>
+
+<div id="notice" role="region" aria-label="Storage notice" hidden>
+  <p><b>No cookies, no tracking.</b> Trails you save are kept in this browser only. Map tiles, photos and weather load from other services. <a href="#cookies">Details</a></p>
+  <button class="btn pri" id="notice-ok">Got it</button>
+</div>
+
+<template id="pg-about">
+<h1>About this map</h1>
+<p class="dlede">Bro Knows A Trail is the trail map of Bro Knows A Spot. It puts every walking path we could find in open data on one map, and adds the numbers a walker needs before leaving home.</p>
+<h2>What is on it</h2>
+<p>Footpaths, trekking routes, forest tracks, peaks, waterfalls and forts across India, Nepal, Bhutan and Sri Lanka. The live counts are on the home page. A small set of spots was scouted by our own crew and is marked as such.</p>
+<h2>Where the trails come from</h2>
+<p>Almost all of the lines come from OpenStreetMap, a map of the world drawn by volunteers. We take the walking paths, join pieces of the same named route, and drop roads and cycle tracks. Peaks and places come from OpenStreetMap and Wikidata.</p>
+<h2>What we work out ourselves</h2>
+<ul><li><b>Climb and highest point</b> from public terrain data, sampled along each line.</li>
+<li><b>Difficulty</b> from length and climb together. Easy, Moderate and Hard are our own bands, not an official grading.</li>
+<li><b>Walking time</b> at 4 km an hour plus an hour for every 600 m of climb. It does not include breaks.</li>
+<li><b>Features along the way</b> are water points, huts, camps and the like that sit within about 150 m of the line.</li></ul>
+<h2>What it is not</h2>
+<p>It is not a guidebook, and nobody from our crew has walked most of these lines. Coverage is uneven: Nepal's trekking routes are mapped in detail, many Indian forest paths are a bare line with no name. Read <a href="#safety">Safety and terms</a> before relying on anything here.</p>
+<h2>Fix a trail</h2>
+<p>If a trail is wrong or missing, the best fix is at the source: edit it on <a href="https://www.openstreetmap.org" rel="noopener">OpenStreetMap</a> and it will reach this map at the next rebuild. To report a problem with the site itself, open an issue on <a href="https://github.com/Piyushmishra29/bro-knows-a-trail/issues" rel="noopener">GitHub</a>.</p>
+</template>
+
+<template id="pg-credits">
+<h1>Data and credits</h1>
+<p class="dlede">This map stands on other people's work. Here is whose, and under what terms.</p>
+<h2>Trails, places and features</h2>
+<table><tr><th>Source</th><th>Used for</th><th>Licence</th></tr>
+<tr><td><a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, extracts by <a href="https://download.geofabrik.de/asia.html" rel="noopener">Geofabrik</a></td><td>Trail lines, peaks, waterfalls, forts, water points, huts, camps and other features</td><td>Open Database License 1.0</td></tr>
+<tr><td><a href="https://www.wikidata.org" rel="noopener">Wikidata</a></td><td>Extra peaks and places</td><td>CC0</td></tr>
+<tr><td>Bro Knows A Spot</td><td>Scouted spots and drives</td><td>Open Database License 1.0, as part of this database</td></tr></table>
+<p>Because the database is built from OpenStreetMap, the database itself is offered under the same <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">Open Database License</a>. You may copy and reuse it if you credit OpenStreetMap contributors and share any improved database under the same licence. The KML maps and the build scripts are in the <a href="https://github.com/Piyushmishra29/bro-knows-a-trail" rel="noopener">public repository</a>.</p>
+<h2>Maps, terrain and weather</h2>
+<table><tr><th>Source</th><th>Used for</th><th>Terms</th></tr>
+<tr><td>Esri World Imagery and World Topographic Map</td><td>Satellite and default base maps, route thumbnails</td><td>© Esri and its data providers</td></tr>
+<tr><td><a href="https://opentopomap.org" rel="noopener">OpenTopoMap</a></td><td>Topo base map</td><td>CC BY-SA 3.0, data © OpenStreetMap contributors and SRTM</td></tr>
+<tr><td>OpenStreetMap standard tiles</td><td>Streets base map</td><td>© OpenStreetMap contributors</td></tr>
+<tr><td>Mapzen terrain tiles, hosted by Amazon Web Services open data</td><td>Elevation gain, profiles and 3D terrain</td><td>Open data from several agencies, including SRTM (NASA and USGS)</td></tr>
+<tr><td><a href="https://open-meteo.com" rel="noopener">Open-Meteo</a></td><td>Trailhead weather forecast</td><td>CC BY 4.0</td></tr></table>
+<h2>Photos</h2>
+<p>Photos come from <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a> and were taken near the trail or place they are shown with. Only freely licensed photos are used (CC BY, CC BY-SA, CC0 and public domain). The photographer and licence are printed on every photo. A photo near a trail is not a promise that it shows the trail.</p>
+<h2>Software and type</h2>
+<p><a href="https://maplibre.org" rel="noopener">MapLibre GL JS</a> (BSD 3-Clause) draws the map. PostgreSQL with PostGIS, pg_tileserv and PostgREST serve the data. The typefaces are Archivo and Shrikhand, both under the SIL Open Font License. The site's own code is MIT licensed.</p>
+<h2>Spotted a missing credit?</h2>
+<p>Open an issue on <a href="https://github.com/Piyushmishra29/bro-knows-a-trail/issues" rel="noopener">GitHub</a> and it will be fixed.</p>
+</template>
+
+<template id="pg-safety">
+<h1>Safety and terms of use</h1>
+<p class="dlede">Short version: this is a free map made from volunteer data. Use it to plan, then check everything on the ground.</p>
+<h2>The data is unverified</h2>
+<p>Trail lines, names, water points, huts and every other detail come from open data that anyone can edit. We have not walked or checked most of them. A trail shown here may be overgrown, washed out, closed, on private land or never have existed as drawn.</p>
+<h2>Numbers are estimates</h2>
+<p>Length, climb, highest point, difficulty and walking time are calculated from the line and from terrain data with a resolution of tens of metres. Real climb on a rough path is often higher. Difficulty bands are ours and take no account of exposure, altitude, river crossings, snow, wildlife or how remote a place is.</p>
+<h2>Permission to walk</h2>
+<p>Showing a path is not permission to use it. Forest reserves, tiger reserves, national parks, sanctuaries, defence land and areas near international borders often require a permit, a fee or a registered guide, and some are closed outright or by season. It is your job to find out and comply.</p>
+<h2>Your responsibility</h2>
+<ul><li>Check current conditions, closures and weather with local people or the forest office.</li>
+<li>Carry a map that works without signal, enough water, and a light.</li>
+<li>Tell someone your route and when you expect to be back.</li>
+<li>Turn around when the trail on the ground stops matching the map.</li></ul>
+<h2>No warranty</h2>
+<p>The site and its data are provided as they are, without any warranty of accuracy, completeness or fitness for a purpose. You use them at your own risk. To the extent the law allows, Bro Knows A Spot is not liable for loss, injury or damage that follows from using this map.</p>
+<h2>Using the site</h2>
+<p>You may use the site freely for personal trip planning. The data may be reused under the licences listed in <a href="#credits">Data and credits</a>. Please do not scrape the site heavily; the whole database can be rebuilt from the public repository instead.</p>
+<p class="stamp">Last updated 18 December 2026.</p>
+</template>
+
+<template id="pg-privacy">
+<h1>Privacy</h1>
+<p class="dlede">This site has no accounts, no advertising and no analytics. It does not ask who you are, and we have no way to find out.</p>
+<h2>What we collect</h2>
+<p>Nothing that identifies you. There is no sign-up, no contact form and no tracking script. The site does not set cookies.</p>
+<h2>What stays in your browser</h2>
+<ul><li><b>Saved trails.</b> When you bookmark a trail, its number is stored in your browser's local storage so the Saved tab can show it. It never leaves your device.</li>
+<li><b>The storage notice.</b> When you dismiss the notice at the bottom of the page, the browser remembers that.</li></ul>
+<p>Clearing site data in your browser removes both. See <a href="#cookies">Cookies and storage</a>.</p>
+<h2>Your location</h2>
+<p>The map has a locate button. Your position is used only if you press it and allow it in your browser. It is drawn on the map on your own device and is not sent to us.</p>
+<h2>Server logs</h2>
+<p>Like every web server, the one that hosts this site receives your IP address, the page requested, the time and your browser type with each request. This is used only to keep the site running and to stop abuse.</p>
+<h2>Services your browser contacts</h2>
+<p>To draw the page, your browser fetches some things directly from other services. Each of them sees your IP address and browser type, as any website you visit does. None of them receives anything about you from us.</p>
+<table><tr><th>Service</th><th>What it provides</th><th>When</th></tr>
+<tr><td>Esri (ArcGIS Online)</td><td>Satellite and base map images</td><td>Whenever a map or route thumbnail is shown</td></tr>
+<tr><td>OpenStreetMap, OpenTopoMap</td><td>Alternative base maps</td><td>Only if you switch to Streets or Topo</td></tr>
+<tr><td>Amazon Web Services</td><td>Terrain data</td><td>Only if you switch on 3D terrain</td></tr>
+<tr><td>MapLibre</td><td>Lettering for map labels</td><td>Whenever the map shows labels</td></tr>
+<tr><td>Wikimedia</td><td>Photos</td><td>On trails and places that have photos</td></tr>
+<tr><td>Open-Meteo</td><td>Weather forecast</td><td>When you open a trail. It receives the trailhead's coordinates, not yours</td></tr>
+<tr><td>Google Maps, Google Earth</td><td>Directions and 3D view</td><td>Only if you click those links, which open Google's own site</td></tr></table>
+<h2>Children</h2>
+<p>The site is suitable for general audiences and collects no personal data from anyone, including children.</p>
+<h2>Changes and questions</h2>
+<p>If the site ever starts collecting anything, this page will say so first. Questions can be raised as an issue on <a href="https://github.com/Piyushmishra29/bro-knows-a-trail/issues" rel="noopener">GitHub</a>.</p>
+<p class="stamp">Last updated 18 December 2026.</p>
+</template>
+
+<template id="pg-cookies">
+<h1>Cookies and storage</h1>
+<p class="dlede">This site sets no cookies. It keeps two small items in your browser's local storage, both of which you control.</p>
+<h2>What is stored</h2>
+<table><tr><th>Name</th><th>What it holds</th><th>Why</th><th>How long</th></tr>
+<tr><td><code>bkat.saved</code></td><td>The numbers of the trails you bookmarked</td><td>So the Saved tab works</td><td>Until you remove it</td></tr>
+<tr><td><code>bkat.notice</code></td><td>The fact that you dismissed the storage notice</td><td>So it does not come back on every visit</td><td>Until you remove it</td></tr></table>
+<p>Neither item is sent to us or to anyone else, and neither is used to recognise you. Because they exist only to make a feature you asked for work, the site does not ask for cookie consent.</p>
+<h2>Remove what is stored</h2>
+<p id="store-state"></p>
+<p><button class="btn pri" id="store-clear">Clear saved trails and the notice setting</button></p>
+<p>You can also clear it from your browser's settings, under site data for this address.</p>
+<h2>Other services</h2>
+<p>Map images, photos and weather load from other services, listed on the <a href="#privacy">Privacy</a> page. This site does not load any advertising or analytics from them. If you follow a link to Google Maps or Google Earth, Google's own cookie rules apply there.</p>
+<p class="stamp">Last updated 18 December 2026.</p>
+</template>
+
+<script src="app.js?v=21"></script>
 </body></html>
