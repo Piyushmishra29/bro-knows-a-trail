@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /tiles/
+Disallow: /pulse/
+Disallow: /stats/
 Sitemap: https://trails.broknowsaspot.online/sitemap.xml
