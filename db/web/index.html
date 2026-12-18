@@ -1,7 +1,84 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bro Knows A Trail: trail maps for India, Nepal, Bhutan, Sri Lanka and beyond</title>
-<meta name="description" content="Free trail maps for India, Nepal, Bhutan, Sri Lanka and beyond. Every footpath in open data with distance, climb, elevation profile, water points and GPX download.">
+<title>Bro Knows A Trail — Free Trail Maps for India, Nepal &amp; Sri Lanka</title>
+<meta name="description" content="Free interactive 3D trail maps for India, Nepal, Bhutan and Sri Lanka. 67,000+ hiking routes with elevation profiles, water points, weather and GPX download.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Bro Knows A Spot">
+<link rel="canonical" href="https://broknowsaspot.com/">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bro Knows A Spot">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://broknowsaspot.com/">
+<meta property="og:title" content="Bro Knows A Trail — Free Trail Maps for India, Nepal &amp; Sri Lanka">
+<meta property="og:description" content="Free interactive 3D trail maps for India, Nepal, Bhutan and Sri Lanka. 67,000+ hiking routes with elevation profiles, water points, weather and GPX download.">
+<meta property="og:image" content="https://broknowsaspot.com/og-trails.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Walker on a green mountain ridge above clouds — Bro Knows A Trail">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bro Knows A Trail — Free Trail Maps for India, Nepal &amp; Sri Lanka">
+<meta name="twitter:description" content="Free interactive 3D trail maps for India, Nepal, Bhutan and Sri Lanka. 67,000+ hiking routes with elevation profiles, water points, weather and GPX download.">
+<meta name="twitter:image" content="https://broknowsaspot.com/og-trails.jpg">
+<meta name="twitter:image:alt" content="Walker on a green mountain ridge above clouds — Bro Knows A Trail">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://broknowsaspot.com/#org",
+      "name": "Bro Knows A Spot",
+      "url": "https://broknowsaspot.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://broknowsaspot.com/brand/app-icon-180.png"
+      },
+      "sameAs": [
+        "https://github.com/Piyushmishra29/bro-knows-a-trail"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://broknowsaspot.com/#website",
+      "name": "Bro Knows A Spot",
+      "url": "https://broknowsaspot.com/",
+      "publisher": {"@id": "https://broknowsaspot.com/#org"},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://broknowsaspot.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Bro Knows A Trail",
+      "url": "https://broknowsaspot.com/",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {"@id": "https://broknowsaspot.com/#org"}
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bro Knows A Trail — South Asia Footpaths, Peaks & Places",
+      "description": "Open hiking routes, elevation profiles, water points, peaks, waterfalls, and forts across India, Nepal, Bhutan, and Sri Lanka built from OpenStreetMap and Wikidata.",
+      "url": "https://broknowsaspot.com/",
+      "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "spatialCoverage": [
+        {"@type": "Place", "name": "India"},
+        {"@type": "Place", "name": "Nepal"},
+        {"@type": "Place", "name": "Bhutan"},
+        {"@type": "Place", "name": "Sri Lanka"}
+      ],
+      "creator": {"@id": "https://broknowsaspot.com/#org"}
+    }
+  ]
+}</script>
 <meta name="theme-color" content="#221A12"><meta name="color-scheme" content="light dark">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("bkat.theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="icon" href="brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
@@ -134,7 +211,7 @@
       <a class="btn big ghost" href="https://github.com/Piyushmishra29/bro-knows-a-trail" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>Source on GitHub</a></div>
    </div>
    <div class="wrap frows">
-    <nav class="frow2" aria-label="Explore"><h3>Explore</h3><div><a href="#" data-go="trails">Trail map</a><a href="#" data-go="places">Peaks and places</a><a href="#" data-go="saved">Saved trails</a><a href="#l-picks" data-home>Starting points</a></div></nav>
+    <nav class="frow2" aria-label="Explore"><h3>Explore</h3><div><a href="#" data-go="trails">Trail map</a><a href="#" data-go="places">Peaks and places</a><a href="#" data-go="saved">Saved trails</a><a href="#l-picks" data-home>Starting points</a><a href="surf/">Tide charts</a><a href="trips/">Trips</a></div></nav>
     <nav class="frow2" aria-label="Regions"><h3>Regions</h3><div id="fregions"></div></nav>
     <nav class="frow2" aria-label="About"><h3>About</h3><div><a href="#about">About this map</a><a href="#credits">Data and credits</a><a href="#safety">Safety and terms</a><a href="#privacy">Privacy</a><a href="#cookies">Cookies and storage</a></div></nav>
     <section class="frow2 foss" aria-labelledby="foss-h"><h3 id="foss-h">Built on open source</h3><div class="osslist"><a href="https://www.openstreetmap.org/about" rel="noopener" title="Every trail line and place">OpenStreetMap<small>ODbL 1.0</small></a><a href="https://openfreemap.org" rel="noopener" title="Base map tiles for our own map style">OpenFreeMap<small>ODbL data</small></a><a href="https://github.com/onthegomap/maplibre-contour" rel="noopener" title="Contour lines drawn in your browser">maplibre-contour<small>BSD-3-Clause</small></a><a href="https://maplibre.org" rel="noopener" title="Draws the map in your browser">MapLibre GL JS<small>BSD-3-Clause</small></a><a href="https://www.postgresql.org" rel="noopener" title="The database">PostgreSQL<small>PostgreSQL Licence</small></a><a href="https://postgis.net" rel="noopener" title="Lengths, distances and geometry">PostGIS<small>GPL-2.0+</small></a><a href="https://github.com/CrunchyData/pg_tileserv" rel="noopener" title="Map tiles straight from the database">pg_tileserv<small>Apache-2.0</small></a><a href="https://postgrest.org" rel="noopener" title="The search and trail API">PostgREST<small>MIT</small></a><a href="https://nginx.org" rel="noopener" title="Serves the site">nginx<small>BSD-2-Clause</small></a><a href="https://osmcode.org/osmium-tool/" rel="noopener" title="Reads OpenStreetMap extracts">Osmium<small>GPL-3.0</small></a><a href="https://download.geofabrik.de" rel="noopener" title="Regional OpenStreetMap downloads">Geofabrik<small>ODbL 1.0</small></a><a href="https://registry.opendata.aws/terrain-tiles/" rel="noopener" title="Climb, profiles and 3D terrain">Mapzen terrain tiles<small>Open data</small></a><a href="https://open-meteo.com" rel="noopener" title="Trailhead weather">Open-Meteo<small>AGPL-3.0, data CC BY 4.0</small></a><a href="https://commons.wikimedia.org" rel="noopener" title="Photos, credited one by one">Wikimedia Commons<small>CC BY, BY-SA, CC0</small></a><a href="https://www.wikidata.org" rel="noopener" title="Extra peaks and places">Wikidata<small>CC0</small></a><a href="https://numpy.org" rel="noopener" title="Elevation maths">NumPy and Pillow<small>BSD-3-Clause, HPND</small></a><a href="https://fonts.google.com/specimen/Archivo" rel="noopener" title="The interface typeface">Archivo<small>OFL-1.1</small></a><a href="https://fonts.google.com/specimen/Shrikhand" rel="noopener" title="The headline typeface">Shrikhand<small>OFL-1.1</small></a></div></section>
@@ -279,5 +356,6 @@
 <p class="stamp">Last updated 18 December 2026.</p>
 </template>
 
-<script src="app.js?v=46"></script>
+<script src="surf/nav-switch.js?v=26"></script>
+<script src="app.js?v=47"></script>
 </body></html>

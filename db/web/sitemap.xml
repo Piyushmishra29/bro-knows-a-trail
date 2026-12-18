@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://broknowsaspot.com/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://broknowsaspot.com/og-trails.jpg</image:loc>
+      <image:title>Bro Knows A Trail — Free Trail Maps for India, Nepal &amp; Sri Lanka</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://broknowsaspot.com/surf/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://broknowsaspot.com/surf/og-surf.jpg</image:loc>
+      <image:title>India &amp; Sri Lanka Tide Charts &amp; Surf Forecast</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://broknowsaspot.com/trips/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://broknowsaspot.com/trips/img/og-trips.jpg</image:loc>
+      <image:title>Sri Lanka South Coast Group Trip (Feb 2027)</image:title>
+    </image:image>
+  </url>
+</urlset>

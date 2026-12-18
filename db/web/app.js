@@ -287,8 +287,10 @@ function setView(v){const land=v==='home'||v==='doc',was=document.body.classList
   markTabs()}
 addEventListener('resize',()=>{if(S.view==='home')heroFit(false)});
 const DOCS={about:'About this map',credits:'Data and credits',safety:'Safety and terms',privacy:'Privacy',cookies:'Cookies and storage'};
+const DEF_TITLE=document.title,DEF_DESC=$('meta[name="description"]')?.content||'';
+function setMeta(t,d){document.title=t;const m=$('meta[name="description"]');if(m)m.content=d||DEF_DESC}
 function openDoc(k){setView('doc');const D=$('#doc');D.textContent='';const nav=el('nav','dnav');nav.setAttribute('aria-label','About pages');for(const [id,t] of Object.entries(DOCS)){const a=el('a',id===k?'on':null,t);a.href='#'+id;if(id===k)a.setAttribute('aria-current','page');nav.append(a)}
-  const body=el('div','dtext');body.append($('#pg-'+k).content.cloneNode(true));D.append(nav,body);document.title=DOCS[k]+' | Bro Knows A Trail';$('#site').scrollTop=0;
+  const body=el('div','dtext');body.append($('#pg-'+k).content.cloneNode(true));D.append(nav,body);setMeta(DOCS[k]+' | Bro Knows A Trail',`${DOCS[k]} — Bro Knows A Trail: free open trail maps for India, Nepal, Bhutan and Sri Lanka.`);$('#site').scrollTop=0;
   if(k==='credits'){const pc=$('#pcredits',D),ul=el('ul');for(const p of Object.values(PHOTOS)){const li=el('li'),a=el('a',null,p.t);a.href=p.url;a.rel='noopener';li.append(a,` by ${p.by}, ${p.lic}`);ul.append(li)}pc.append(el('p',null,'The landing page uses these photos from Wikimedia Commons, unaltered apart from cropping:'),ul)}
   if(k==='cookies'){const st=$('#store-state',D),say=()=>st.textContent=SAVED.size?`Right now this browser holds ${SAVED.size} saved trail${SAVED.size>1?'s':''}.`:'Right now this browser holds no saved trails.';say();
     $('#store-clear',D).onclick=e=>{SAVED.clear();localStorage.removeItem('bkat.saved');localStorage.removeItem('bkat.notice');savedCount();say();e.target.textContent='Cleared'}}}
@@ -350,6 +352,8 @@ async function weather(box,lat,lon){try{const r=await fetch(`https://api.open-me
   box.append(el('h4',null,'Weather at the start'),w,el('div','note','Forecast from Open-Meteo for the trailhead, not the summit. Expect it colder and windier higher up.'))}catch(e){}}
 async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){location.hash='';return}if(!r){location.hash='';return}
   const c=r.card,col=DC[c.difficulty]||DC.Easy,f=document.createDocumentFragment(),name=c.name||'Unnamed trail';
+  const loc=[c.region,c.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', ');
+  setMeta(`${name}${loc?' ('+loc+')':''} — ${c.km} km Trail | Bro Knows A Trail`,`${name} in ${loc||'South Asia'}: ${c.km} km ${c.difficulty.toLowerCase()} hike${c.gain!=null?`, ${fmt(c.gain)} m climb`:''}, elevation profile, water points and GPX download.`);
   const hh=hero(thumb(c.bbox,r.geom.coordinates,col,960,412),name,[c.region,c.collection,c.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '),ms(c.difficulty,c.difficulty,c.km,'km'),r.photos&&r.photos[0]);hh.append(saveBtn(c.id));f.append(hh);
   const B=el('div','dbody'),st=el('div','stats');st.append(stat(c.km+' km','Length'),stat(c.gain!=null?fmt(c.gain)+' m':'–','Elevation gain'),stat(c.max_ele!=null?fmt(c.max_ele)+' m':'–','Highest point'),stat(hrs(c.hours)||'–','Est. time'));B.append(st);
   const A=el('div','acts'),g=el('a','btn pri','Directions to start');g.href=`https://www.google.com/maps/dir/?api=1&destination=${r.start[1]},${r.start[0]}`;g.target='_blank';g.rel='noopener';
@@ -376,6 +380,7 @@ async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){lo
   map.fitBounds([[c.bbox[0],c.bbox[1]],[c.bbox[2],c.bbox[3]]],{padding:pad(),maxZoom:15,duration:900})}
 async function openPlace(id){let r;try{r=await api('place',{pid:id})}catch(e){location.hash='';return}if(!r){location.hash='';return}
   const p=r.card,k=KI[p.kind]||KI.place,f=document.createDocumentFragment(),col=p.kind==='water'?'#2b8fd6':p.kind==='fort'?'#7A5230':'#221A12';
+  setMeta(`${p.name||'Place'} — ${k[1]} in ${p.collection||p.country} | Bro Knows A Trail`,`${p.name||'Place'} (${k[1]}) in ${[p.region,p.country].filter(Boolean).join(', ')}${p.ele!=null?`, elevation ${fmt(p.ele)} m`:''}. Nearby trails, climate and map.`);
   f.append(hero(thumb([p.x,p.y,p.x,p.y],[],col,960,412,true),p.name||'Unnamed',[p.region,p.collection,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '),p.ele!=null?ms('plc',k[1].split(' ')[0],fmt(p.ele),'m'):null));
   const B=el('div','dbody'),st=el('div','stats');st.append(stat(p.ele!=null?fmt(p.ele)+' m':'–','Elevation'),stat(k[1],'Type'),stat(r.nearby.length+'','Trails nearby'),stat(p.y.toFixed(4)+', '+p.x.toFixed(4),'Lat, long'));st.lastChild.firstChild.style.fontSize='.95em';B.append(st);
   const A=el('div','acts'),g=el('a','btn pri','Directions');g.href=`https://www.google.com/maps/dir/?api=1&destination=${p.y},${p.x}`;g.target='_blank';g.rel='noopener';
@@ -408,7 +413,7 @@ function wikiStory(B,r){if(!r.story||!r.wiki_url)return;let s=r.story,near=false
 function route(force){const m=location.hash.match(/^#([tp])\/(\d+)/),d=location.hash.slice(1);if(!map.getSource('sel'))return;
   if(m){m[1]==='t'?openTrail(+m[2]):openPlace(+m[2]);return}
   if(DOCS[d]){clearSel();openDoc(d);return}
-  document.title='Bro Knows A Trail: trail maps for India, Nepal, Bhutan, Sri Lanka and beyond';
+  setMeta(DEF_TITLE,DEF_DESC);
   const was=S.view;clearSel();if(S.home&&S.tab==='trails'){setView('home');drawHome();const s=d&&document.getElementById(d);if(s&&s.closest('#land'))s.scrollIntoView({behavior:'smooth'});return}
   setView('list');if(force||was!=='list'||!$('#list').children.length)load(true)}
 addEventListener('hashchange',()=>route());$('#home-link').onclick=e=>{e.preventDefault();goHome()};

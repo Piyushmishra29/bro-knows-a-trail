@@ -25,6 +25,8 @@ const COAST_ORDER=['Maharashtra','Goa','Karnataka','Kerala','Tamil Nadu','Puduch
 const COAST_NAME={Galle:'Sri Lanka, south-west',Matara:'Sri Lanka, south',Hambantota:'Sri Lanka, south',Ampara:'Sri Lanka, east (Arugam Bay)'};
 
 const S={c:'all',lv:new Set(),sort:'score',q:'',sel:null,day:0,now:Date.now()/1000,ok:false,hot:null};
+const DEF_TITLE=document.title,DEF_DESC=$('meta[name="description"]')?.content||'';
+const setMeta=(t,d)=>{document.title=t;const m=$('meta[name="description"]');if(m)m.content=d||DEF_DESC};
 
 /* ── scoring ─────────────────────────────────────────── */
 const IDEAL={beginner:[.4,1.1],intermediate:[.8,2],advanced:[1.2,3.2]};
@@ -294,6 +296,8 @@ function seasons(){
 function openSpot(sp,keep){
   const P=$('#sheet .panel'),y0=keep?P.scrollTop:0,d0=keep?S.day:0;
   S.sel=sp;S.day=d0;
+  setMeta(`${sp.name} Tide Chart & Surf Forecast (${sp.region}, ${sp.country}) | Bro Knows A Spot`,
+    `${sp.name} (${sp.region}, ${sp.country}): live TPXO10 tide chart, 7-day swell and wind forecast. ${sp.note}`);
   $('#sheet').hidden=false;document.body.classList.add('lock');
   if(!S.ok){P.innerHTML=`<div class="shead"><button class="close" data-close aria-label="Close">×</button><p class="crumbs">${esc(sp.region)} · ${esc(sp.country)}</p><h2 id="s-name">${esc(sp.name)}</h2><p class="snote">Loading tides…</p></div>`;return}
   const c=cur(sp),w=windInfo(sp,c.wdir,c.ws),sun=sp.sun.find(d=>d.rise>=dayStart(S.now))||sp.sun[1];
@@ -327,7 +331,7 @@ function openSpot(sp,keep){
   if(!keep){P.focus({preventScroll:true});if(map)map.easeTo({center:[sp.lon,sp.lat],zoom:Math.max(map.getZoom(),9),duration:800})}
   if(sp.hc&&!sp.corr)refineTide(sp).then(ok=>{if(ok&&S.sel===sp)openSpot(sp,true)});
 }
-function closeSpot(){$('#sheet').hidden=true;document.body.classList.remove('lock');S.sel=null}
+function closeSpot(){$('#sheet').hidden=true;document.body.classList.remove('lock');S.sel=null;setMeta(DEF_TITLE,DEF_DESC)}
 function days(sp){const d0=dayStart(S.now);return Array.from({length:7},(_,i)=>d0+i*DAY).filter(d=>sp.h.some(r=>r.t>=d+DAY-H))}
 function renderDays(){
   const sp=S.sel,D=days(sp);

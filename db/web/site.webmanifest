@@ -1,0 +1,38 @@
+{
+  "name": "Bro Knows A Spot",
+  "short_name": "Bro Knows A Spot",
+  "description": "Free trail maps, tide charts, and small-group trips across India, Nepal, Bhutan, and Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F2E9CE",
+  "theme_color": "#221A12",
+  "icons": [
+    {
+      "src": "/brand/app-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/favicon-cream-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Trail maps",
+      "short_name": "Trails",
+      "url": "/"
+    },
+    {
+      "name": "Tide charts",
+      "short_name": "Tides",
+      "url": "/surf/"
+    },
+    {
+      "name": "Trips",
+      "short_name": "Trips",
+      "url": "/trips/"
+    }
+  ]
+}
