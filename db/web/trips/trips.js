@@ -31,6 +31,19 @@
     wel:['Days 3 to 6. Three nights in a villa','Weligama','The learning bay. Your surf lesson happens here, and Mirissa is ten minutes away.',['Surf lesson','Golden-hour swim','Beach day'],'img/weligama.jpg'],
     mir:['Day 5. 6 km from the Weligama villa','Mirissa','Harbour colour, Secret Beach, Coconut Tree Hill and the loudest night of the trip.',['Secret Beach','Coconut Tree Hill','Beach clubs'],'img/mirissa.jpg'],
     hir:['Days 6 to 8. Two nights in a villa','Hiriketiya','The horseshoe cove where jungle meets swell. We end here on purpose.',['Sunset yoga','Spa session','Farewell night'],'img/hiriketiya.jpg']};
+  /* what is there: two or three small cards that open beside the stop's card. [icon, title, line] */
+  const HERE={
+    aha:[['cup','Cafés','Two or three good ones, a short scooter ride apart'],['wave','Surf','Reef breaks out front, boards to hire in town'],['steam','Massage and sauna','Both in town, for the slow afternoons']],
+    wel:[['wave','Your surf lesson','One lesson is included, in the beginner bay'],['sun','Beach day','A full day on the sand, a swim at golden hour'],['moon','Nights out','Mirissa beach clubs, ten minutes away']],
+    mir:[['palm','Coconut Tree Hill','The palm-covered headland above the bay'],['wave','Secret Beach','A morning swim away from the crowd'],['moon','Beach clubs','The big night of the trip']],
+    hir:[['leaf','Yoga at the villa','Included, on the deck'],['steam','Spa session','One luxury session is included'],['sun','Horseshoe bay','Jungle walks and a calm swim']]};
+  const ICON={cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3"/>',
+    wave:'<path d="M2 15c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3M7 9c2-4 7-5 10-2-2 0-3 1-3 3"/>',
+    steam:'<path d="M8 4c-2 3 2 4 0 7M12 4c-2 3 2 4 0 7M16 4c-2 3 2 4 0 7M4 15h16v2a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+    moon:'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>',
+    palm:'<path d="M12 21c0-5 .5-8 2-11M14 10c-3-3-7-2-9 0 3-.5 6 0 9 0zM14 10c1-4 5-5 8-3-3 0-6 1-8 3zM14 10c3 0 6 2 6 5-2-2-4-4-6-5z"/>',
+    leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8"/>'};
   /* per day: where you sleep, and how you move */
   const SLEEP=['Ahangama villa','Ahangama villa','Weligama villa','Weligama villa','Weligama villa','Hiriketiya villa','Hiriketiya villa',''];
   const MOVE=['Flight, then 165 km by road','','9 km by scooter','','6 km each way','40 km along the coast','','Transfer to Colombo airport'];
@@ -39,7 +52,8 @@
   /* ---------- day strip and card ---------- */
   const strip=$('#dstrip'),card=$('#dcard');let cur=-1;
   strip.innerHTML='<button type="button" data-d="-1" aria-pressed="true"><b>Route</b><span>Overview</span></button>'+DAYS.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="false"><b>Day ${i+1}</b><span>${esc(d[0].replace(/^.* to /,'To '))}</span></button>`).join('');
-  function setDay(i,fromUser){
+  function setDay(i,fromUser,auto){
+    if(!auto)tourStop();
     i=Math.max(-1,Math.min(DAYS.length-1,i));cur=i;const d=DAYS[i];
     $('#dc-w').textContent=d?`Day ${i+1}. ${d[0]}`:OVER.w;$('#dc-t').textContent=d?d[1]:OVER.t;$('#dc-p').textContent=d?d[2]:OVER.p;
     const im=$('#dc-img');im.src=d?d[3]:OVER.img;
@@ -54,6 +68,18 @@
     dl.addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){$('#plan').scrollIntoView({behavior:calm?'auto':'smooth'});setDay(Number(b.dataset.d),true)}})}}
   document.querySelectorAll('.towns button[data-day]').forEach(b=>b.onclick=()=>{$('#plan').scrollIntoView({behavior:calm?'auto':'smooth'});setDay(Number(b.dataset.day)-1,true)});
 
+  /* ---------- the trip plays once on the map: fly, pause, open the cards, move on ---------- */
+  let tour=false,tourT=0,autoOK=!calm;const play=$('#dc-play');
+  const hold=i=>{const f=DAYS[i][4];return f==='all'?6500:f.startsWith('leg')?6400:9200};
+  function tourStep(i){if(!tour)return;if(i>=DAYS.length){tourStop(true);setDay(-1,false,true);tour=false;return}
+    setDay(i,true,true);const b=strip.children[i+1];[...strip.children].forEach(x=>x.classList.remove('run'));if(b){b.style.setProperty('--ms',hold(i)+'ms');void b.offsetWidth;b.classList.add('run')}
+    tourT=setTimeout(()=>tourStep(i+1),hold(i))}
+  function tourStart(i){if(calm||!ready)return;tour=true;if(play){play.textContent='Pause';play.setAttribute('aria-pressed','true')}tourStep(i)}
+  function tourStop(done){autoOK=false;clearTimeout(tourT);if(!tour&&!done)return;tour=false;[...strip.children].forEach(x=>x.classList.remove('run'));if(play){play.textContent=done?'Play it again':'Play the trip';play.setAttribute('aria-pressed','false')}}
+  if(play){if(calm)play.hidden=true;play.onclick=()=>{if(tour){tourStop();return}const from=cur>=DAYS.length-1?0:cur+1;tourStart(from)}}
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{if(!es[0].isIntersecting)tourStop()},{threshold:.25}).observe($('#plan'));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)tourStop()});
+
   /* ---------- the map ---------- */
   let map=null,legs=null,ready=false,pending=null;const pins={};
   /* one card, moved to whichever stop is in focus; it opens once the camera has arrived */
@@ -62,7 +88,7 @@
     pc.classList.remove('open');const p=P[k];pcM.setLngLat([p[0],p[1]]).addTo(map);pc.innerHTML=html+'<button type="button" class="pc-x" aria-label="Close this card">Close</button>';
     const open=()=>{clearTimeout(pcT);pc.classList.add('open')};if(calm)open();else{map.once('moveend',open);pcT=setTimeout(open,3200)}}
   function cardOff(){clearTimeout(pcT);if(pc)pc.classList.remove('open')}
-  const placeCard=k=>{const d=PLACE[k];return (d[4]?`<img src="${d[4]}" alt="">`:'')+`<div class="pc-b"><p class="pc-k">${esc(d[0])}</p><h3>${esc(d[1])}</h3><p class="pc-l">${esc(d[2])}</p>${d[3].length?'<ul>'+d[3].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}</div>`};
+  const placeCard=k=>{const d=PLACE[k];return (d[4]?`<img src="${d[4]}" alt="">`:'')+`<div class="pc-b"><p class="pc-k">${esc(d[0])}</p><h3>${esc(d[1])}</h3><p class="pc-l">${esc(d[2])}</p>${d[3].length?'<ul>'+d[3].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}</div>`+(HERE[k]?'<ol class="pm">'+HERE[k].map(h=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[h[0]]}</svg><b>${esc(h[1])}</b><span>${esc(h[2])}</span></li>`).join('')+'</ol>':'')};
   const mins=m=>m>=60?`${Math.floor(m/60)} h ${Math.round(m%60/5)*5||''}`.trim()+(Math.round(m%60/5)*5?' min':''):`${Math.round(m)} min`;
   const legCard=(k,t,ks)=>{const km=ks.reduce((s,i)=>s+legs[i].km,0),mn=ks.reduce((s,i)=>s+legs[i].min,0);return `<div class="pc-b"><p class="pc-k">${esc(k)}</p><h3>${esc(t)}</h3><p class="pc-l">${Math.round(km)} km by road, about ${mins(mn)}.</p></div>`};
   const wide=()=>innerWidth>=900;
@@ -76,7 +102,7 @@
     let act=[-1],on=null;
     if(f==='over'||f==='all'){cardOff();const all=legs.flatMap(l=>l.c);fit(all,24,48);act=f==='all'?[0,1,2,3]:[-1];dotRun(f==='all'?all.slice().reverse():all,6000,900)}
     else if(f.startsWith('leg:')){const n=Number(f.slice(4));act=n===3?[2,3]:[n];const cs=(n===0?FL:[]).concat(act.flatMap(k=>legs[k].c));fit(cs,n===0?14:8,n===0?38:58);dotRun(cs,n===0?5200:3800,1100);if(!wide())cardOff();else cardAt(n===0?'aha':n===1?'wel':'hir',n===0?legCard('Day 1. After the flight','Colombo airport to Ahangama',[0]):n===1?legCard('Day 3. Scooter convoy','Ahangama to Weligama',[1]):legCard('Day 6. The coastal drive','Weligama to Hiriketiya',[2,3]))}
-    else{const p=P[f];on=f;dotId++;map.getSource('dot').setData({type:'Feature',geometry:{type:'Point',coordinates:[p[0],p[1]]}});const q=pad();go({center:[p[0],p[1]],zoom:wide()?13.3:12.8,pitch:64,bearing:p[3],offset:[(q.left-q.right)/2,(q.top-q.bottom)/2+(wide()?innerHeight*.11:54)]});cardAt(f,placeCard(f))}
+    else{const p=P[f];on=f;dotId++;map.getSource('dot').setData({type:'Feature',geometry:{type:'Point',coordinates:[p[0],p[1]]}});const q=pad();go({center:[p[0],p[1]],zoom:wide()?13.3:12.8,pitch:64,bearing:p[3],offset:[(q.left-q.right)/2-(innerWidth>=1100&&HERE[f]?7.6*parseFloat(getComputedStyle(document.documentElement).fontSize):0),(q.top-q.bottom)/2+(wide()?innerHeight*.11:54)]});cardAt(f,placeCard(f))}
     {const a=f==='leg:0'||f==='all'||f==='over';map.setPaintProperty('air','line-color',f==='leg:0'||f==='all'?'#7CF0AC':'#F2E9CE');map.setPaintProperty('air','line-width',f==='leg:0'||f==='all'?3.5:2);if(!airOn&&a){airOn=true;air(1)}}
     map.setFilter('rt-act',['in',['get','i'],['literal',act]]);map.setFilter('rt-glow',['in',['get','i'],['literal',act]]);
     Object.keys(pins).forEach(k=>pins[k].classList.toggle('on',k===on));
@@ -109,7 +135,7 @@
             dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:12}},
           layers:[{id:'bg',type:'background',paint:{'background-color':'#0B1512'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-brightness-max':.9,'raster-saturation':-.08,'raster-contrast':.1,'raster-fade-duration':0}}]}});
     }catch(e){step(1);return}
-    map.on('error',()=>{});
+    map.on('error',()=>{});map.on('dragstart',()=>tourStop());
     Promise.all([fetch('route.json?v=1').then(r=>r.json()),new Promise(r=>map.once('load',r))]).then(([rt])=>{
       legs=rt.legs;step(.7,'Loading satellite tiles');
       map.addSource('rt',{type:'geojson',data:{type:'FeatureCollection',features:legs.map((l,i)=>({type:'Feature',properties:{i},geometry:{type:'LineString',coordinates:l.c}}))}});
@@ -134,7 +160,7 @@
       const f=pending||'over';pending=null;
       /* one flight on arrival: from the globe down to the coast */
       if(f==='over'&&!calm){const c=map.cameraForBounds(bounds(legs.flatMap(l=>l.c)),{padding:pad(),bearing:24});
-        setTimeout(()=>{if(cur>=0||!c)return;airOn=true;{const b=bounds(legs.flatMap(l=>l.c)),q=pad();map.flyTo({center:[(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2],zoom:c.zoom-.25,bearing:24,pitch:48,offset:[(q.left-q.right)/2,(q.top-q.bottom)/2],duration:4600,curve:1.3,essential:true})}map.once('moveend',relief);dotRun(FL.concat(legs.flatMap(l=>l.c)),7500,0);
+        setTimeout(()=>{if(cur>=0||!c)return;airOn=true;{const b=bounds(legs.flatMap(l=>l.c)),q=pad();map.flyTo({center:[(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2],zoom:c.zoom-.25,bearing:24,pitch:48,offset:[(q.left-q.right)/2,(q.top-q.bottom)/2],duration:4600,curve:1.3,essential:true})}map.once('moveend',()=>{relief();setTimeout(()=>{if(autoOK&&cur<0&&!document.hidden)tourStart(0)},1300)});dotRun(FL.concat(legs.flatMap(l=>l.c)),7500,0);
           /* the flight line draws once, from Bengaluru to Colombo, while the camera comes down */
           let t0=null;const st=now=>{if(t0==null)t0=now;const t=Math.min(1,(now-t0)/2600);air(t*(2-t));if(t<1)requestAnimationFrame(st)};requestAnimationFrame(st)},150)}
       else{relief();if(calm){airOn=true;air(1)}fly(f)}

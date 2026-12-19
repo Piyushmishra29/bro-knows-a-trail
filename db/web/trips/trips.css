@@ -220,3 +220,25 @@ h1{font:400 clamp(2.6rem,5.2vw,5rem)/.95 Shrikhand,Georgia,serif;margin:1rem 0 .
 .daylist button{font:700 .85rem/1 Archivo,sans-serif;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--go);padding:.5rem 0 .25rem;cursor:pointer;white-space:nowrap}
 .daylist button:hover{color:var(--go2)}
 @media (max-width:640px){.daylist li{grid-template-columns:1fr}.daylist button{justify-self:start}.daylist h3 span{display:block;margin:.15rem 0 0}}
+
+/* the small what's-here cards: they open one after another once the stop's card is open */
+.pm{position:absolute;left:calc(100% + .7rem);top:0;width:14.5rem;display:grid;gap:.45rem}
+.pm li{display:grid;grid-template-columns:2rem 1fr;gap:0 .6rem;align-items:center;background:rgba(18,24,20,.92);color:#F2E9CE;border:1px solid rgba(242,233,206,.18);border-radius:.8rem;padding:.55rem .7rem;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;transform:translateX(-.8rem);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.pm svg{grid-row:1/3;width:2rem;height:2rem;padding:.35rem;border-radius:50%;background:#1F6B45;fill:none;stroke:#F2E9CE;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pm b{font-weight:800;font-stretch:110%;font-size:.86rem;line-height:1.15}
+.pm span{font-size:.74rem;line-height:1.3;color:#C9CDBE}
+.pcard.open .pm li{opacity:1;transform:none}
+.pcard.open .pm li:nth-child(1){transition-delay:.45s}.pcard.open .pm li:nth-child(2){transition-delay:.8s}.pcard.open .pm li:nth-child(3){transition-delay:1.15s}
+.pcard:has(.pm) ul{display:none}
+@media (prefers-reduced-motion:reduce){.pm li{transition:none;transform:none}}
+@media (max-width:1099px){
+  .pm{left:50%;top:calc(100% + 4.4rem);width:max-content;max-width:calc(100vw - 1.2rem);transform:translateX(-50%);grid-auto-flow:column;gap:.35rem}
+  .pm li{grid-template-columns:1.5rem auto;padding:.35rem .6rem .35rem .4rem;border-radius:999px;transform:translateY(-.5rem)}
+  .pm svg{grid-row:auto;width:1.5rem;height:1.5rem;padding:.25rem}.pm span{display:none}.pm b{font-size:.74rem;white-space:nowrap}
+}
+/* play control and the time bar on the day that is playing */
+.dc-nav .play{margin-left:auto;background:var(--go);border-color:var(--go);color:#07130C}
+.dc-nav .play:hover{background:var(--go2);border-color:var(--go2)}
+.dstrip button{position:relative;overflow:hidden}
+.dstrip button.run::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:#07130C;opacity:.55;transform-origin:left;animation:dayrun var(--ms,6000ms) linear both}
+@keyframes dayrun{from{transform:scaleX(0)}to{transform:scaleX(1)}}
