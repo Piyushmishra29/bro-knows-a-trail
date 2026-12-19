@@ -10,22 +10,23 @@
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../brand/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin><link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
-<link rel="preload" href="vendor/maplibre-gl.js" as="script">
-<link rel="stylesheet" href="trips.css?v=7">
+<link rel="preload" href="vendor/maplibre-gl.js?v=5.24.2" as="script">
+<link rel="stylesheet" href="trips.css?v=8">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header id="top">
   <a class="brand" href="./" aria-label="Bro Knows A Spot, trips home"><img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><span>Trips</span></a>
   <nav class="tnav" aria-label="Trip sections">
-    <a href="#stops">Stops</a><a href="#fare">Fare</a><a href="#waitlist">Waitlist</a><a href="#departures">Departures</a><a href="#faq">Questions</a>
+    <a href="#days">Days</a><a href="#stops">Stops</a><a href="#fare">Fare</a><a href="#waitlist">Waitlist</a><a href="#departures">Departures</a><a href="#faq">Questions</a>
   </nav>
   <a class="btn go sm" href="#waitlist">Join the waitlist</a>
 </header>
 
 <main id="main">
 <section class="hero" id="plan" aria-labelledby="hero-h">
-  <div class="tmap" id="tmap"><img class="poster" src="img/hero-m.jpg" alt="" width="1920" height="1439" fetchpriority="high"><div id="gl" aria-hidden="true"></div></div>
+  <div class="tmap" id="tmap"><img class="poster" src="img/hero-m.jpg" alt="" width="1920" height="1439" fetchpriority="high"><div id="gl" aria-hidden="true"></div>
+    <div class="tload" id="tload" role="status"><div><p class="tl-k">Loading the route</p><p class="tl-row"><b>BLR</b><span class="tl-bar"><i id="tl-fill"></i><em id="tl-pl" aria-hidden="true"></em></span><b>CMB</b></p><p class="tl-s" id="tl-s">Getting ready</p></div></div></div>
   <div class="h-copy">
     <p class="status"><i aria-hidden="true"></i>Trip 001. February 2027, dates announced soon</p>
     <h1 id="hero-h">Eight days on the south coast</h1>
@@ -41,6 +42,15 @@
     <div class="dstrip" id="dstrip" role="group" aria-label="Choose a day"></div>
   </div>
   <p class="h-cred" id="h-cred">Photo: Wikimedia Commons</p>
+</section>
+
+<section id="days" class="sec" aria-labelledby="days-h">
+  <div class="sh"><h2 id="days-h">How the eight days go</h2>
+    <p>You fly into Colombo on day 1 and out on day 8. In between you sleep in three villas and never drive more than an hour after the first day.</p></div>
+  <dl class="glance">
+    <div><dt>8</dt><dd>days</dd></div><div><dt>7</dt><dd>nights</dd></div><div><dt>3</dt><dd>villas</dd></div><div><dt>4</dt><dd>towns</dd></div><div><dt>21</dt><dd>seats</dd></div><div><dt>₹50,000</dt><dd>per head</dd></div>
+  </dl>
+  <ol class="daylist" id="daylist"></ol>
 </section>
 
 <section id="stops" class="sec" aria-labelledby="stops-h">
@@ -144,6 +154,6 @@
 </footer>
 
 <script src="../surf/nav-switch.js?v=27"></script>
-<script src="trips.js?v=13"></script>
+<script src="trips.js?v=14"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

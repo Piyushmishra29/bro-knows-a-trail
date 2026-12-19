@@ -23,6 +23,17 @@
     ['Hiriketiya','Stillness','Horseshoe bay, jungle walks and your spa session. Then a farewell night and one last look at the coast.','img/self.jpg','hir'],
     ['Back to Colombo','Last swim','Slow morning, a final swim and the airport transfer home, already planning the next one.','img/closing.jpg','all']
   ];
+  /* the card that opens above a stop on the map: [when, name, line, three things, photo] */
+  const PLACE={
+    blr:['Day 1','Bengaluru','Where most of us fly from. The flight to Colombo takes about an hour and a half.',[],''],
+    cmb:['Day 1, arrival','Colombo airport','We meet you at arrivals and drive south together.',['Airport pickup','165 km by road'],''],
+    aha:['Days 1 to 3. Two nights in a villa','Ahangama','Base camp. Reef breaks, slow mornings and the villa with the long table.',['Café crawl','Sunset session','First dinner out'],'img/ahangama.jpg'],
+    wel:['Days 3 to 6. Three nights in a villa','Weligama','The learning bay. Your surf lesson happens here, and Mirissa is ten minutes away.',['Surf lesson','Golden-hour swim','Beach day'],'img/weligama.jpg'],
+    mir:['Day 5. 6 km from the Weligama villa','Mirissa','Harbour colour, Secret Beach, Coconut Tree Hill and the loudest night of the trip.',['Secret Beach','Coconut Tree Hill','Beach clubs'],'img/mirissa.jpg'],
+    hir:['Days 6 to 8. Two nights in a villa','Hiriketiya','The horseshoe cove where jungle meets swell. We end here on purpose.',['Sunset yoga','Spa session','Farewell night'],'img/hiriketiya.jpg']};
+  /* per day: where you sleep, and how you move */
+  const SLEEP=['Ahangama villa','Ahangama villa','Weligama villa','Weligama villa','Weligama villa','Hiriketiya villa','Hiriketiya villa',''];
+  const MOVE=['Flight, then 165 km by road','','9 km by scooter','','6 km each way','40 km along the coast','','Transfer to Colombo airport'];
   const OVER={w:'The route',t:'Colombo, then four towns on one coast road',p:'A short flight from Bengaluru to Colombo. We pick you up at the airport and drive south together. After that every move is a short scooter ride. Pick a day to fly there.',img:'img/hero-m.jpg'};
 
   /* ---------- day strip and card ---------- */
@@ -39,10 +50,21 @@
   strip.addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)setDay(Number(b.dataset.d),true)});
   $('#dc-prev').onclick=()=>setDay(cur-1,true);
   $('#dc-next').onclick=()=>setDay(cur===DAYS.length-1?-1:cur+1,true);
+  {const dl=$('#daylist');if(dl){dl.innerHTML=DAYS.map((d,i)=>`<li><p class="dy-n">Day ${i+1}</p><div><h3>${esc(d[1])} <span>${esc(d[0])}</span></h3><p>${esc(d[2])}</p><p class="dy-m">${[MOVE[i]&&'Travel: '+MOVE[i],SLEEP[i]&&'Sleep: '+SLEEP[i]].filter(Boolean).map(esc).join('<i></i>')}</p></div><button type="button" data-d="${i}">Show on the map</button></li>`).join('');
+    dl.addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){$('#plan').scrollIntoView({behavior:calm?'auto':'smooth'});setDay(Number(b.dataset.d),true)}})}}
   document.querySelectorAll('.towns button[data-day]').forEach(b=>b.onclick=()=>{$('#plan').scrollIntoView({behavior:calm?'auto':'smooth'});setDay(Number(b.dataset.day)-1,true)});
 
   /* ---------- the map ---------- */
   let map=null,legs=null,ready=false,pending=null;const pins={};
+  /* one card, moved to whichever stop is in focus; it opens once the camera has arrived */
+  let pc=null,pcM=null,pcT=0;
+  function cardAt(k,html){if(!map)return;clearTimeout(pcT);if(!pc){pc=document.createElement('div');pc.className='pcard';pc.addEventListener('click',e=>{if(e.target.closest('.pc-x'))cardOff()});pcM=new maplibregl.Marker({element:pc,anchor:'bottom',offset:[0,-46]})}
+    pc.classList.remove('open');const p=P[k];pcM.setLngLat([p[0],p[1]]).addTo(map);pc.innerHTML=html+'<button type="button" class="pc-x" aria-label="Close this card">Close</button>';
+    const open=()=>{clearTimeout(pcT);pc.classList.add('open')};if(calm)open();else{map.once('moveend',open);pcT=setTimeout(open,3200)}}
+  function cardOff(){clearTimeout(pcT);if(pc)pc.classList.remove('open')}
+  const placeCard=k=>{const d=PLACE[k];return (d[4]?`<img src="${d[4]}" alt="">`:'')+`<div class="pc-b"><p class="pc-k">${esc(d[0])}</p><h3>${esc(d[1])}</h3><p class="pc-l">${esc(d[2])}</p>${d[3].length?'<ul>'+d[3].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}</div>`};
+  const mins=m=>m>=60?`${Math.floor(m/60)} h ${Math.round(m%60/5)*5||''}`.trim()+(Math.round(m%60/5)*5?' min':''):`${Math.round(m)} min`;
+  const legCard=(k,t,ks)=>{const km=ks.reduce((s,i)=>s+legs[i].km,0),mn=ks.reduce((s,i)=>s+legs[i].min,0);return `<div class="pc-b"><p class="pc-k">${esc(k)}</p><h3>${esc(t)}</h3><p class="pc-l">${Math.round(km)} km by road, about ${mins(mn)}.</p></div>`};
   const wide=()=>innerWidth>=900;
   const pad=()=>wide()?{left:Math.min(innerWidth*.42,720),right:40,top:90,bottom:Math.min(innerHeight*.36,330)}:{left:28,right:28,top:70,bottom:190};
   const bounds=cs=>{let a=180,b=90,c=-180,d=-90;cs.forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)});return [[a,b],[c,d]]};
@@ -52,9 +74,9 @@
     const go=o=>calm?map.jumpTo(o):map.flyTo({...o,duration:o.duration||2600,essential:true,curve:1.3});
     const fit=(cs,bearing,pitch)=>{const b=bounds(cs),q=pad(),c=map.cameraForBounds(b,{padding:q,bearing});if(c)go({center:[(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2],zoom:Math.min(c.zoom-.25,13.2),bearing,pitch,offset:[(q.left-q.right)/2,(q.top-q.bottom)/2]})};
     let act=[-1],on=null;
-    if(f==='over'||f==='all'){const all=legs.flatMap(l=>l.c);fit(all,24,48);act=f==='all'?[0,1,2,3]:[-1];dotRun(f==='all'?all.slice().reverse():all,6000,900)}
-    else if(f.startsWith('leg:')){const n=Number(f.slice(4));act=n===3?[2,3]:[n];const cs=(n===0?FL:[]).concat(act.flatMap(k=>legs[k].c));fit(cs,n===0?14:8,n===0?38:58);dotRun(cs,n===0?5200:3800,1100)}
-    else{const p=P[f];on=f;dotId++;map.getSource('dot').setData({type:'Feature',geometry:{type:'Point',coordinates:[p[0],p[1]]}});const q=pad();go({center:[p[0],p[1]],zoom:wide()?13.3:12.8,pitch:64,bearing:p[3],offset:[(q.left-q.right)/2,(q.top-q.bottom)/2]})}
+    if(f==='over'||f==='all'){cardOff();const all=legs.flatMap(l=>l.c);fit(all,24,48);act=f==='all'?[0,1,2,3]:[-1];dotRun(f==='all'?all.slice().reverse():all,6000,900)}
+    else if(f.startsWith('leg:')){const n=Number(f.slice(4));act=n===3?[2,3]:[n];const cs=(n===0?FL:[]).concat(act.flatMap(k=>legs[k].c));fit(cs,n===0?14:8,n===0?38:58);dotRun(cs,n===0?5200:3800,1100);if(!wide())cardOff();else cardAt(n===0?'aha':n===1?'wel':'hir',n===0?legCard('Day 1. After the flight','Colombo airport to Ahangama',[0]):n===1?legCard('Day 3. Scooter convoy','Ahangama to Weligama',[1]):legCard('Day 6. The coastal drive','Weligama to Hiriketiya',[2,3]))}
+    else{const p=P[f];on=f;dotId++;map.getSource('dot').setData({type:'Feature',geometry:{type:'Point',coordinates:[p[0],p[1]]}});const q=pad();go({center:[p[0],p[1]],zoom:wide()?13.3:12.8,pitch:64,bearing:p[3],offset:[(q.left-q.right)/2,(q.top-q.bottom)/2+(wide()?innerHeight*.11:54)]});cardAt(f,placeCard(f))}
     {const a=f==='leg:0'||f==='all'||f==='over';map.setPaintProperty('air','line-color',f==='leg:0'||f==='all'?'#7CF0AC':'#F2E9CE');map.setPaintProperty('air','line-width',f==='leg:0'||f==='all'?3.5:2);if(!airOn&&a){airOn=true;air(1)}}
     map.setFilter('rt-act',['in',['get','i'],['literal',act]]);map.setFilter('rt-glow',['in',['get','i'],['literal',act]]);
     Object.keys(pins).forEach(k=>pins[k].classList.toggle('on',k===on));
@@ -73,8 +95,10 @@
     const st=now=>{if(id!==dotId)return;if(t0==null)t0=now;const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,d=e*T;
       while(k<cs.length-1&&L[k]<d)k++;const a=cs[k-1],b=cs[k],f=L[k]>L[k-1]?(d-L[k-1])/(L[k]-L[k-1]):0;put([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);if(t<1)requestAnimationFrame(st)};
     setTimeout(()=>{if(id===dotId)requestAnimationFrame(st)},wait||0)}
+  const TL=$('#tload'),step=(n,t)=>{if(!TL)return;$('#tl-fill').style.transform=`scaleX(${n})`;$('#tl-pl').style.left=n*100+'%';if(t)$('#tl-s').textContent=t;if(n>=1)TL.classList.add('done')};
   function boot(){
-    const box=$('#gl');if(!box||!window.maplibregl)return;
+    const box=$('#gl');if(!box||!window.maplibregl){step(1);return}
+    step(.45,'Drawing the globe');
     try{
       map=new maplibregl.Map({container:box,attributionControl:false,center:[79.2,10.6],zoom:wide()?4.4:3.6,pitch:0,bearing:0,maxPitch:75,
         pixelRatio:Math.min(devicePixelRatio||1,1.5),fadeDuration:0,scrollZoom:false,keyboard:false,doubleClickZoom:false,
@@ -84,10 +108,10 @@
           sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:17},
             dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:12}},
           layers:[{id:'bg',type:'background',paint:{'background-color':'#0B1512'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-brightness-max':.9,'raster-saturation':-.08,'raster-contrast':.1,'raster-fade-duration':0}}]}});
-    }catch(e){return}
+    }catch(e){step(1);return}
     map.on('error',()=>{});
     Promise.all([fetch('route.json?v=1').then(r=>r.json()),new Promise(r=>map.once('load',r))]).then(([rt])=>{
-      legs=rt.legs;
+      legs=rt.legs;step(.7,'Loading satellite tiles');
       map.addSource('rt',{type:'geojson',data:{type:'FeatureCollection',features:legs.map((l,i)=>({type:'Feature',properties:{i},geometry:{type:'LineString',coordinates:l.c}}))}});
       const lay={'line-cap':'round','line-join':'round'};
       map.addLayer({id:'rt-case',type:'line',source:'rt',layout:lay,paint:{'line-color':'#0E120F','line-width':6,'line-opacity':.7}});
@@ -100,10 +124,12 @@
       map.addLayer({id:'dot-g',type:'circle',source:'dot',paint:{'circle-radius':13,'circle-color':'#7CF0AC','circle-opacity':.35,'circle-blur':.6}});
       map.addLayer({id:'dot',type:'circle',source:'dot',paint:{'circle-radius':5.5,'circle-color':'#F2E9CE','circle-stroke-color':'#0E120F','circle-stroke-width':2}});
       Object.entries(P).forEach(([k,p])=>{const el=document.createElement('button');el.type='button';el.className='pin'+(k==='cmb'||k==='blr'?' air':'');el.innerHTML='<i></i><b>'+esc(p[2])+'</b>';
-        el.onclick=()=>{const i=DAYS.findIndex(d=>d[4]===k);setDay(i<0?0:i,true)};pins[k]=el;new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([p[0],p[1]]).addTo(map)});
+        el.onclick=()=>{const i=DAYS.findIndex(d=>d[4]===k);if(i<0){fly(k)}else setDay(i,true)};pins[k]=el;new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([p[0],p[1]]).addTo(map)});
       const far=()=>box.classList.toggle('far',map.getZoom()<10.6);map.on('zoom',far);far();
       relief=()=>{try{if(!map.getTerrain())map.setTerrain({source:'dem',exaggeration:1.6})}catch(e){}};
       map.once('idle',()=>DAYS.forEach(d=>{const im=new Image();im.src=d[3]}));
+      /* show the map only when its first tiles are in, so the flight starts on a drawn globe */
+      let shown=false;const show=()=>{if(shown)return;shown=true;step(1,'Ready');
       ready=true;$('#tmap').classList.add('live');$('#h-cred').textContent='Imagery © Esri. Route © OpenStreetMap contributors';
       const f=pending||'over';pending=null;
       /* one flight on arrival: from the globe down to the coast */
@@ -112,12 +138,14 @@
           /* the flight line draws once, from Bengaluru to Colombo, while the camera comes down */
           let t0=null;const st=now=>{if(t0==null)t0=now;const t=Math.min(1,(now-t0)/2600);air(t*(2-t));if(t<1)requestAnimationFrame(st)};requestAnimationFrame(st)},150)}
       else{relief();if(calm){airOn=true;air(1)}fly(f)}
-    }).catch(()=>{});
+      };
+      map.once('idle',show);setTimeout(show,5000);
+    }).catch(()=>step(1));
   }
   /* load the map library after the page has painted, so text and photo come first */
-  (function(){const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))return;
-    const go=()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/maplibre-gl.css';document.head.append(l);
-      const s=document.createElement('script');s.src='vendor/maplibre-gl.js';s.onload=boot;document.head.append(s)};
+  (function(){const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl'))){step(1);return}step(.15,'Fetching the map');
+    const go=()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/maplibre-gl.css?v=5.24.2';document.head.append(l);
+      const s=document.createElement('script');s.src='vendor/maplibre-gl.js?v=5.24.2';s.onload=boot;s.onerror=()=>step(1);document.head.append(s)};
     go()})();
 
   /* ---------- departures ---------- */
