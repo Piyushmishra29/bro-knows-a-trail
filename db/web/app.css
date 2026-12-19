@@ -709,3 +709,9 @@ body.trekking .mapctl,body.trekking .legend,body.trekking #mapwrap .maplibregl-c
 .tk-sheet b{display:block;font-family:var(--voice);font-size:clamp(1.3rem,5.5vw,1.7rem);line-height:1.15}.tk-sheet p{margin:.5rem 0 0;color:#B9C0B1;line-height:1.45}
 .tk-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}.tk-sheet .btn{flex:1 1 9rem;justify-content:center;min-height:2.9rem;background:none;border:1.5px solid rgba(242,233,206,.4);color:#F2E9CE;border-radius:.5rem;font-weight:700;padding:.55rem .9rem;text-decoration:none;display:inline-flex;align-items:center}
 .tk-sheet .btn.pri{background:#3FA56B;border-color:#3FA56B;color:#0E120F}
+
+/* how to visit a protected area */
+.callout.strict{border-left-color:#A8482F}
+.callout .acc-mode,.callout .acc-link,.pacc .acc-mode,.pacc .acc-link{display:block;margin-top:.45rem}
+.acc-mode{font-weight:600}
+.ppop .pacc{margin:.5rem 0 0;font-size:.9rem;line-height:1.4}

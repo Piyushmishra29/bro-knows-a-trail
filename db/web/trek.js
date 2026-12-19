@@ -95,6 +95,7 @@ function ask(line,r,rt){
 
 /* ---- trail page hook ---- */
 function attach(A,r,c){
+  if(r.access&&r.access.self_ok===false)return; /* inside a reserve that is closed to independent walkers: no self-guided navigation */
   const line=chain(r.geom,r.start);if(!line||line.length<2)return;
   const rt=build(line,r.profile,c.gain),w=E('p','youline');w.hidden=true;w.setAttribute('aria-live','polite');
   const g=A.querySelector('a.btn.pri');if(g)g.classList.remove('pri');

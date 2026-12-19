@@ -311,3 +311,23 @@ Added **Australia** as the 30th country (Asia, Africa & Oceania) using Geofabrik
 
 
 
+
+## Curation (issue #77): the site lists good spots, not every mapped path
+
+Decision by Piyush, 19 Dec 2026: the public site shows named, worthwhile routes plus a small number of the best
+unnamed ones. City walks, generic "Path near X" lines, named roads, bike/4x4 routes and vehicle tracks inside
+closed reserves are **archived, not deleted**. The headline trail count drops on purpose (about 434,000 to about
+22,000). Do not "restore" the missing rows: they are in `public.trails_archive` with `archived_reason`.
+
+After **every** import, run in this order (only when no import is writing to `trails`):
+
+1. `curate.sql` classifies every row of `trails` into `public.trail_curation` (verdict + terrain quality score).
+   It also (re)creates `public.park_access` and `api.park_access()`, the "how to visit" text and checked links
+   for protected areas.
+2. `curate_apply.sql` moves everything that is not `keep` / `keep_unnamed` into `trails_archive`, recounts
+   `parks.trails_count`, and adds city parks and lakes to `places` with kind `park`.
+3. `api.sql`, then refresh `site_stats` and `refresh_site_tech()`.
+
+Inputs: `public.urban_areas` (Natural Earth 10m urban areas, public domain, `data/curation/urban_areas.sql`) and
+`public.city_parks_src` (Wikidata, CC0, built by `city_parks.py`). New rows from an import stay visible until
+step 1 and 2 are run again, so an import is not finished until they have been.

@@ -75,7 +75,7 @@ create or replace function api.box_photos(x1 float, y1 float, x2 float, y2 float
 create or replace function api.trail(tid int) returns json language sql stable as $$
  select json_build_object('card',api.card(t),'photos',api.pics('t',t.id),'description',t.description,
   'story',t.story,'wiki_title',t.wiki_title,'wiki_url',t.wiki_url,
-  'terrain_note',t.terrain_note,'park_name',t.park_name,'surface',t.surface,
+  'terrain_note',t.terrain_note,'park_name',t.park_name,'access',api.park_access(t.park_name,t.country),'surface',t.surface,
   'best_months',t.best_months,'best_time_note',t.best_time_note,'climate_monthly',t.climate_monthly,
   'descent_m',t.descent_m,'avg_grade_pct',t.avg_grade_pct,'max_grade_pct',t.max_grade_pct,
   'nearest_town',t.nearest_town,'nearest_town_km',t.nearest_town_km,
@@ -90,7 +90,7 @@ create or replace function api.trail(tid int) returns json language sql stable a
 
 create or replace function api.place(pid int) returns json language sql stable as $$
  select json_build_object('card',api.pcard(p),'photos',api.pics('p',p.id),'description',p.description,
-  'story',p.story,'wiki_title',p.wiki_title,'wiki_url',p.wiki_url,'park_name',p.park_name,
+  'story',p.story,'wiki_title',p.wiki_title,'wiki_url',p.wiki_url,'park_name',p.park_name,'access',api.park_access(p.park_name,p.country),
   'best_months',p.best_months,'best_time_note',p.best_time_note,'climate_monthly',p.climate_monthly,
   'nearby',coalesce((select json_agg(api.card(n)) from (select n.* from trails n where st_dwithin(n.geom,p.geom,0.06) order by st_distance(n.geom,p.geom) limit 10) n),'[]'::json),
   'places',coalesce((select json_agg(x) from (select api.pcard(o)::jsonb || jsonb_build_object('dist_km',round((st_distance(o.geom::geography,p.geom::geography)/1000)::numeric,1)) x
@@ -123,7 +123,7 @@ returns json language sql stable as $$
 create or replace function api.park(pid int) returns json language sql stable as $$
  select json_build_object(
   'id',p.id,'name',p.name,'kind',p.kind,'country',p.country,'collection',p.collection,'area_km2',p.area_km2,
-  'operator',p.operator,'website',p.website,'description',p.description,'wiki_title',p.wiki_title,'wiki_url',p.wiki_url,'story',p.story,
+  'operator',p.operator,'website',p.website,'access',api.park_access(p.name,p.country),'description',p.description,'wiki_title',p.wiki_title,'wiki_url',p.wiki_url,'story',p.story,
   'trails_count',p.trails_count,'places_count',p.places_count,
   'bbox',json_build_array(st_xmin(p.geom),st_ymin(p.geom),st_xmax(p.geom),st_ymax(p.geom)),
   'trails',coalesce((select json_agg(api.card(t)) from (select * from trails where park_name=p.name and country=p.country order by score desc limit 20) t),'[]'::json),

@@ -175,7 +175,7 @@ function drawFilters(){const F=$('#filters');F.textContent='';const go=()=>{S.of
     const n=el('button','chip'+(S.named?' on':''),'Named trails only');n.onclick=()=>{S.named=!S.named;go()};F.append(n,
       sel([['best','Sort: Best match'],['longest','Sort: Longest'],['shortest','Sort: Shortest'],['climb','Sort: Most climb'],['highest','Sort: Highest point']],S.sort,v=>{S.sort=v;go()},'best'));
   }else{
-    for(const [k,t] of [['peak / hike','Peaks & hills'],['water','Waterfalls & water'],['fort','Forts'],['scouted spot','Scouted spots']]){const b=el('button','chip'+(S.kinds.has(k)?' on':''),t);b.onclick=()=>{S.kinds.has(k)?S.kinds.delete(k):S.kinds.add(k);go()};F.append(b)}
+    for(const [k,t] of [['peak / hike','Peaks & hills'],['water','Waterfalls & water'],['fort','Forts'],['park','City parks & lakes'],['scouted spot','Scouted spots']]){const b=el('button','chip'+(S.kinds.has(k)?' on':''),t);b.onclick=()=>{S.kinds.has(k)?S.kinds.delete(k):S.kinds.add(k);go()};F.append(b)}
     F.append(sel([['highest','Sort: Highest'],['name','Sort: A to Z']],S.psort,v=>{S.psort=v;go()},'highest'))}
   if(S.q){const b=el('button','chip on','“'+S.q+'” ✕');b.onclick=()=>{S.q='';$('#q').value='';go()};F.append(b)}
   if(S.coll||S.diff.size||S.len||S.gain||S.named||S.kinds.size||S.q){const c=el('button','clear','Clear filters');c.onclick=()=>{resetFilters();go()};F.append(c)}}
@@ -373,7 +373,9 @@ const PKK={national_park:'National park',tiger_reserve:'Tiger reserve',wildlife_
 function parkPop(ll,p){fpop?.remove();const d=el('div','fpop ppop'),kind=PKK[p.kind]||'Protected area';d.append(el('b',null,p.name||kind),el('span',null,[p.name?kind:'',p.area_km2?fmt(Math.round(p.area_km2))+' km²':''].filter(Boolean).join(', ')));
   fpop=new maplibregl.Popup({closeButton:true,offset:6,maxWidth:'22rem'}).setLngLat(ll).setDOMContent(d).addTo(map);
   api('park',{pid:p.id}).then(r=>{r=Array.isArray(r)?r[0]:r;if(!r||!d.isConnected)return;const n=[r.trails_count?fmt(r.trails_count)+(r.trails_count===1?' trail':' trails'):'',r.places_count?fmt(r.places_count)+(r.places_count===1?' place':' places'):''].filter(Boolean).join(' and ');
-    if(n)d.append(el('p','pin',n+' inside. Parks like this often need a permit or entry ticket.'));
+    const a=r.access;if(n)d.append(el('p','pin',n+' inside.'+(a&&a.note?'':' Parks like this often need a permit or entry ticket.')));
+    if(a&&(a.note||a.url)){const q=el('p','pacc');if(a.note)q.append(a.note);accessBits(q,a);d.append(q)}
+    if(a&&a.held_back)d.append(el('p','pin',fmt(a.held_back)+' mapped '+(a.held_back===1?'track':'tracks')+' inside '+(a.held_back===1?'is':'are')+' not listed, because '+(a.held_back===1?'it is':'they are')+' not open to walkers.'));
     if(r.story){const s=r.story.length>260?r.story.slice(0,r.story.lastIndexOf(' ',260))+'…':r.story;const q=el('p','pst',s);d.append(q);if(r.wiki_url){const a=el('a','lnk','Wikipedia');a.href=r.wiki_url;a.rel='noopener';a.target='_blank';const c=el('p','cite');c.append('From ',a,', CC BY-SA 4.0');d.append(c)}}
     if(r.bbox&&r.trails_count){const b=el('button','btn pri','Show the trails here');b.onclick=()=>{fpop?.remove();if(S.view!=='list'||S.tab!=='trails'||S.coll||S.q){S.tab='trails';S.coll='';S.q='';S.home=false;location.hash='';route(true)}map.fitBounds([[r.bbox[0],r.bbox[1]],[r.bbox[2],r.bbox[3]]],{padding:pad(),maxZoom:13})};d.append(b)}}).catch(()=>{})}
 let fpop=null;function featPop(ll,p){fpop?.remove();const k=FK[p.kind]||['Feature'],d=el('div','fpop');d.append(el('b',null,p.name||k[0]),el('span',null,[p.name?k[0]:'',(p.ele??p.ele_m)!=null?fmt(p.ele??p.ele_m)+' m':'',p.note||''].filter(Boolean).join(', ')));fpop=new maplibregl.Popup({closeButton:false,offset:10,maxWidth:'18rem'}).setLngLat(ll).setDOMContent(d).addTo(map)}
@@ -421,7 +423,7 @@ async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){lo
    if(r.avg_grade_pct>=3)fx.append(el('span',null,`Average grade ${Math.round(r.avg_grade_pct)}%`));if(r.descent_m>=30)fx.append(el('span',null,`${fmt(r.descent_m)} m of descent`));
    if(r.nearest_town)fx.append(el('span',null,`Nearest village: ${r.nearest_town}`+(r.nearest_town_km!=null?` (${r.nearest_town_km<10?(+r.nearest_town_km).toFixed(1):Math.round(r.nearest_town_km)} km from the start)`:'')));
    {const pl=(n,a,b)=>n?`${n} ${n===1?a:b}`:'',cn=[pl(r.water_count,'water point','water points'),pl(r.camp_count,'campsite','campsites'),pl(r.viewpoint_count,'viewpoint','viewpoints')].filter(Boolean);if(cn.length)fx.append(el('span',null,'Mapped nearby: '+cn.join(', ')))}
-   if(r.permit_likely&&!r.park_name)fx.append(el('span','warn','Permit or entry ticket likely'));if(fx.children.length)B.append(fx);parkNote(B,r.park_name)}
+   if(r.permit_likely&&!r.park_name)fx.append(el('span','warn','Permit or entry ticket likely'));if(fx.children.length)B.append(fx);parkNote(B,r.park_name,r.access)}
   const feats=prepFeats(r.features,r.profile);gallery(B,r.photos.slice(r.photos.length>1?1:0));const wxb=el('div');
   if(r.profile&&r.profile.length>2){B.append(el('h4',null,'Elevation'),chart(r.profile,col,feats),el('div','note',`Lowest point ${fmt(r.min_ele)} m, highest ${fmt(c.max_ele)} m. Heights come from a 60 m terrain grid, so the climb figure is approximate.`+(r.profile[r.profile.length-1][0]<c.km*.9?` The chart covers the longest unbroken section, ${r.profile[r.profile.length-1][0].toFixed(1)} of ${c.km} km.`:'')))}
   along(B,feats,r.profile);climate(B,r);B.append(wxb);weather(wxb,r.start[1],r.start[0]);wikiStory(B,r);
@@ -437,7 +439,7 @@ async function openPlace(id){let r;try{r=await api('place',{pid:id})}catch(e){lo
   const B=el('div','dbody'),st=el('div','stats');st.append(stat(p.ele!=null?fmt(p.ele)+' m':'–','Elevation'),stat(k[1],'Type'),stat(r.nearby.length+'','Trails nearby'),stat(p.y.toFixed(4)+', '+p.x.toFixed(4),'Lat, long'));st.lastChild.firstChild.style.fontSize='.95em';B.append(st);
   const A=el('div','acts'),g=el('a','btn pri','Directions');g.href=`https://www.google.com/maps/dir/?api=1&destination=${p.y},${p.x}`;g.target='_blank';g.rel='noopener';
   const e=el('a','btn','Open in Google Earth');e.href=`https://earth.google.com/web/@${p.y},${p.x},${p.ele||0}a,3000d,35y,0h,60t,0r`;e.target='_blank';e.rel='noopener';A.append(g,e);B.append(A);
-  if(r.description&&!/^OpenStreetMap /.test(r.description))B.append(el('p','desc',r.description));parkNote(B,r.park_name);gallery(B,r.photos);wikiStory(B,r);climate(B,r);
+  if(r.description&&!/^OpenStreetMap /.test(r.description))B.append(el('p','desc',r.description));parkNote(B,r.park_name,r.access);gallery(B,r.photos);wikiStory(B,r);climate(B,r);
   if(r.nearby.length){B.append(el('h4',null,'Trails nearby'));const n=el('div','grid tight');r.nearby.forEach(q=>n.append(tcard(q)));B.append(n)}
   if(r.places.length){B.append(el('h4',null,'Other places nearby'));const n=el('div','pois');r.places.forEach(q=>n.append(poi(q)));B.append(n)}
   f.append(B);show(f);sectionNav(B);clearSel();selMk.push(new maplibregl.Marker({color:col}).setLngLat([p.x,p.y]).addTo(map));map.flyTo({center:[p.x,p.y],zoom:Math.max(map.getZoom(),12.5),duration:900})}
@@ -457,7 +459,12 @@ function climate(B,r){const cm=r.climate_monthly;if(!Array.isArray(cm)||cm.lengt
     const ml=sv('text',{x:cx,y:H-10,'text-anchor':'middle',class:'cl-m'+(best.has(i)?' on':'')});ml.textContent=MONL[i];g.append(ml);svg.append(g)});
   const lg=el('div','cl-leg');lg.append(el('span','t','Daily low to high, °C'),el('span','r','Rain, mm a month'));if(best.size)lg.append(el('span','b','Best months'));box.append(svg,lg);
   B.append(box,el('div','note','Typical conditions from NASA POWER 30-year climate normals, adjusted for altitude. A guide to the season, not a forecast.'))}
-function parkNote(B,name){if(!name)return;const d=el('div','callout');d.append(el('b',null,'Inside '+name+'. '),'Protected areas often need a permit or entry ticket, and some trails close by season. Check with the forest department before you go.');B.append(d)}
+function accessBits(d,a){if(a.mode)d.append(el('span','acc-mode','How to visit: '+a.mode));if(a.url){const l=el('a','lnk',a.url_label||'Official website');l.href=a.url;l.rel='noopener';l.target='_blank';const c=el('span','acc-link');c.append(l);d.append(c)}}
+function parkNote(B,name,a){if(!name)return;const d=el('div','callout');
+  if(a&&a.note){d.classList.add('strict');d.append(el('b',null,'Inside '+name+'. '),a.note,' Confirm with the park that this route is open to you before you go.');accessBits(d,a)}
+  else if(a&&a.strict){d.classList.add('strict');d.append(el('b',null,'Inside '+name+'. '),'This is a protected area with its own entry rules. A line on the map is not permission to walk it: confirm with the park office that this route is open before you go.');accessBits(d,a)}
+  else d.append(el('b',null,'Inside '+name+'. '),'Protected areas often need a permit or entry ticket, and some trails close by season. Check with the forest department before you go.');
+  B.append(d)}
 function wikiStory(B,r){if(!r.story||!r.wiki_url)return;let s=r.story,near=false;const m=s.match(/^Landmark along\/near this route — [^:]+:\s*/);if(m){s=s.slice(m[0].length);near=true}
   B.append(el('h4',null,near?'Near this route':'Background'));const w=el('div','story'),p=el('p',null,s),c=el('p','cite'),a=el('a',null,'Wikipedia: '+(r.wiki_title||'article'));a.href=r.wiki_url;a.target='_blank';a.rel='noopener';
   if(near)w.append(el('b','st',r.wiki_title));w.append(p);if(s.length>420){p.classList.add('clamp');const b=el('button','lnk','Read more');b.onclick=()=>{const o=p.classList.toggle('clamp');b.textContent=o?'Read more':'Show less'};w.append(b)}
