@@ -1,0 +1,306 @@
+-- Wildlife API functions served by PostgREST (schema "api", role web_anon).
+do $$ begin
+  if not exists (select from pg_roles where rolname='web_anon') then create role web_anon nologin; end if;
+end $$;
+
+grant select on public.parks to web_anon;
+grant select on public.park_species to web_anon;
+grant select on public.wildlife_regions to web_anon;
+grant select on public.region_species to web_anon;
+grant select on public.species_catalog to web_anon;
+
+create or replace function api.wildlife_stats() returns json language sql stable as $$
+  select json_build_object(
+    'parks', (select count(*) from parks),
+    'km2', (select coalesce(round(sum(area_km2)::numeric),0) from parks),
+    'countries', (select count(distinct country) from parks),
+    'tiger_reserves', (select count(*) from parks where kind='tiger_reserve'),
+    'national_parks', (select count(*) from parks where kind='national_park'),
+    'sanctuaries', (select count(*) from parks where kind='wildlife_sanctuary'),
+    'conservation_areas', (select count(*) from parks where kind='conservation_area'),
+    'reserve_forests', (select count(*) from parks where kind in ('reserve_forest','forest','protected_area')),
+    'parks_with_species', (select count(*) from parks where coalesce(species_count,0) > 0),
+    'park_species_rows', (select count(*) from park_species),
+    'region_species_rows', (select count(*) from region_species),
+    'unique_species', (select count(*) from species_catalog),
+    'webp_photos', (select count(*) from species_catalog where local_photo is not null),
+    'catalog_by_group', (select json_build_object(
+      'Animals', (select count(*) from species_catalog where taxon_group='Animals'),
+      'Bats', (select count(*) from species_catalog where taxon_group='Bats'),
+      'Birds', (select count(*) from species_catalog where taxon_group='Birds'),
+      'Insects', (select count(*) from species_catalog where taxon_group='Insects'),
+      'Reptiles', (select count(*) from species_catalog where taxon_group='Reptiles'),
+      'Amphibians', (select count(*) from species_catalog where taxon_group='Amphibians')
+    )),
+    'regions', (select count(*) from wildlife_regions),
+    'trails_in_parks', (select count(*) from trails where park_name is not null),
+    'group_totals', (select json_build_object(
+      'Animals', coalesce(sum(animals_count),0),
+      'Bats', coalesce(sum(bats_count),0),
+      'Birds', coalesce(sum(birds_count),0),
+      'Insects', coalesce(sum(insects_count),0),
+      'Reptiles', coalesce(sum(reptiles_count),0),
+      'Amphibians', coalesce(sum(amphibians_count),0)
+    ) from wildlife_regions),
+    'by_country', coalesce((select json_agg(x order by x.km2 desc) from (
+      select country, count(*) as parks, round(sum(area_km2)::numeric) as km2,
+             count(*) filter (where kind='tiger_reserve') as tiger_reserves,
+             count(*) filter (where kind='national_park') as national_parks
+      from parks group by country
+    ) x), '[]'::json),
+    'flagships', coalesce((select json_agg(x order by x.parks desc) from (
+      select sp as name, count(*) as parks
+      from parks, unnest(flagship) as sp
+      group by sp
+    ) x), '[]'::json)
+  );
+$$;
+
+create or replace function api.wildlife_parks(
+  c text default '',
+  k text default '',
+  sp text default '',
+  q text default '',
+  sort text default 'featured',
+  lim int default 60,
+  off int default 0
+) returns json language sql stable as $$
+  with f as (
+    select p.*
+    from parks p
+    where (
+        c = '' or lower(c) = 'all'
+        or (c = 'SEA' and p.country in ('Thailand','Vietnam','Laos','Cambodia'))
+        or p.country = c
+      )
+      and (
+        k = '' or lower(k) = 'all'
+        or (k = 'forest_other' and p.kind in ('reserve_forest','forest','protected_area'))
+        or p.kind = k
+      )
+      and (
+        sp = ''
+        or sp = any(p.flagship)
+        or exists (
+          select 1 from park_species ps
+          where ps.park_id = p.id and (ps.common_name ilike '%'||sp||'%' or ps.sci_name ilike '%'||sp||'%')
+        )
+      )
+      and (
+        q = ''
+        or p.name ilike '%'||q||'%'
+        or coalesce(p.collection,'') ilike '%'||q||'%'
+        or coalesce(p.country,'') ilike '%'||q||'%'
+        or exists (select 1 from unnest(p.flagship) fs where fs ilike '%'||q||'%')
+        or exists (select 1 from park_species ps where ps.park_id = p.id and (ps.common_name ilike '%'||q||'%' or ps.sci_name ilike '%'||q||'%'))
+      )
+  ),
+  o as (
+    select * from f
+    order by
+      case when sort='featured' then (case when coalesce(species_count,0)>0 then 0 else 1 end) end,
+      case when sort='featured' then (case kind when 'tiger_reserve' then 0 when 'national_park' then 1 when 'wildlife_sanctuary' then 2 when 'conservation_area' then 3 else 4 end) end,
+      case when sort='featured' then -coalesce(species_count,0) end,
+      case when sort='species' then -coalesce(species_count,0) end,
+      case when sort='area' then -coalesce(area_km2,0) end,
+      case when sort='trails' then -coalesce(trails_count,0) end,
+      -coalesce(area_km2,0), id
+    limit least(greatest(lim,1), 200) offset greatest(off,0)
+  )
+  select json_build_object(
+    'total', (select count(*) from f),
+    'km2', (select coalesce(round(sum(area_km2)::numeric),0) from f),
+    'items', coalesce((select json_agg(json_build_object(
+      'id', p.id,
+      'name', p.name,
+      'kind', p.kind,
+      'country', p.country,
+      'collection', p.collection,
+      'area_km2', round(coalesce(p.area_km2,0)::numeric,1),
+      'trails_count', coalesce(p.trails_count,0),
+      'places_count', coalesce(p.places_count,0),
+      'best_months', p.best_months,
+      'species_count', coalesce(p.species_count,0),
+      'threatened_count', coalesce(p.threatened_count,0),
+      'flagship', coalesce(p.flagship, '{}'::text[]),
+      'photo', p.photo_url,
+      'x', round(st_x(st_centroid(st_envelope(p.geom)))::numeric,4),
+      'y', round(st_y(st_centroid(st_envelope(p.geom)))::numeric,4),
+      'bbox', json_build_array(
+        round(st_xmin(st_envelope(p.geom))::numeric,4),
+        round(st_ymin(st_envelope(p.geom))::numeric,4),
+        round(st_xmax(st_envelope(p.geom))::numeric,4),
+        round(st_ymax(st_envelope(p.geom))::numeric,4)
+      ),
+      'has_story', (p.story is not null and p.story <> '')
+    )) from o p), '[]'::json)
+  );
+$$;
+
+create or replace function api.wildlife_park(pid int) returns json language sql stable as $$
+  select json_build_object(
+    'id', p.id,
+    'name', p.name,
+    'kind', p.kind,
+    'country', p.country,
+    'collection', p.collection,
+    'area_km2', round(coalesce(p.area_km2,0)::numeric,1),
+    'operator', p.operator,
+    'website', p.website,
+    'description', p.description,
+    'wiki_title', p.wiki_title,
+    'wiki_url', p.wiki_url,
+    'story', p.story,
+    'best_months', p.best_months,
+    'best_time_note', p.best_time_note,
+    'climate_monthly', p.climate_monthly,
+    'species_count', coalesce(p.species_count,0),
+    'threatened_count', coalesce(p.threatened_count,0),
+    'flagship', coalesce(p.flagship, '{}'::text[]),
+    'photo_url', p.photo_url,
+    'photo_attr', p.photo_attr,
+    'trails_count', coalesce(p.trails_count,0),
+    'places_count', coalesce(p.places_count,0),
+    'x', round(st_x(st_centroid(st_envelope(p.geom)))::numeric,5),
+    'y', round(st_y(st_centroid(st_envelope(p.geom)))::numeric,5),
+    'bbox', json_build_array(
+      round(st_xmin(st_envelope(p.geom))::numeric,4),
+      round(st_ymin(st_envelope(p.geom))::numeric,4),
+      round(st_xmax(st_envelope(p.geom))::numeric,4),
+      round(st_ymax(st_envelope(p.geom))::numeric,4)
+    ),
+    'species', coalesce((
+      select json_agg(json_build_object(
+        'taxon_id', s.taxon_id,
+        'common_name', s.common_name,
+        'sci_name', s.sci_name,
+        'taxon_group', s.taxon_group,
+        'iucn_status', s.iucn_status,
+        'obs_count', s.obs_count,
+        'photo_url', s.photo_url,
+        'photo_attr', s.photo_attr,
+        'inat_url', s.inat_url
+      ) order by (s.iucn_status in ('CR','EN','VU')) desc, s.obs_count desc)
+      from park_species s where s.park_id = p.id
+    ), '[]'::json),
+    'trails', coalesce((
+      select json_agg(json_build_object(
+        'id', t.id, 'name', t.name, 'km', round(t.length_km::numeric,1),
+        'gain', t.gain_m, 'difficulty', t.difficulty, 'best_months', t.best_months
+      ))
+      from (
+        select * from trails t
+        where t.park_name = p.name and t.country = p.country
+        order by t.named desc, t.score desc nulls last limit 12
+      ) t
+    ), '[]'::json),
+    'places', coalesce((
+      select json_agg(json_build_object(
+        'id', pl.id, 'name', pl.name, 'kind', pl.kind, 'ele', pl.ele_m
+      ))
+      from (
+        select * from places pl
+        where pl.park_name = p.name and pl.country = p.country
+        order by pl.ele_m desc nulls last limit 10
+      ) pl
+    ), '[]'::json)
+  )
+  from parks p where p.id = pid;
+$$;
+
+create or replace function api.wildlife_regions() returns json language sql stable as $$
+  select coalesce(json_agg(json_build_object(
+    'slug', r.slug,
+    'name', r.name,
+    'country', r.country,
+    'subtitle', r.subtitle,
+    'bbox', r.bbox,
+    'total_species', r.total_species,
+    'animals_count', r.animals_count,
+    'bats_count', r.bats_count,
+    'birds_count', r.birds_count,
+    'insects_count', r.insects_count,
+    'reptiles_count', r.reptiles_count,
+    'amphibians_count', r.amphibians_count
+  ) order by
+    case r.country when 'India' then 0 when 'Nepal' then 1 when 'Sri Lanka' then 2 when 'Bhutan' then 3 when 'Thailand' then 4 when 'Vietnam' then 5 when 'Cambodia' then 6 else 7 end,
+    r.total_species desc
+  ), '[]'::json)
+  from wildlife_regions r;
+$$;
+
+drop function if exists api.wildlife_region_species(text,text,boolean,text,int);
+create or replace function api.wildlife_region_species(
+  reg text,
+  grp text default '',
+  threatened_only boolean default false,
+  q text default '',
+  lim int default 60,
+  off int default 0
+) returns json language plpgsql stable as $$
+begin
+  if reg = 'all' or reg = '' then
+    return (
+      with f as (
+        select taxon_id, common_name, sci_name, taxon_group, iucn_status,
+               total_obs::int as obs_count,
+               (iucn_status in ('CR','EN','VU','NT')) as is_threatened,
+               coalesce(local_photo, orig_photo_url) as photo_url,
+               photo_attr, inat_url, regions_count
+        from species_catalog
+        where (grp = '' or lower(grp) = 'all' or lower(taxon_group) = lower(grp))
+          and (not threatened_only or iucn_status in ('CR','EN','VU','NT'))
+          and (q = '' or common_name ilike '%'||q||'%' or sci_name ilike '%'||q||'%')
+      )
+      select json_build_object(
+        'total', (select count(*) from f),
+        'items', coalesce((
+          select json_agg(json_build_object(
+            'taxon_id', taxon_id, 'common_name', common_name, 'sci_name', sci_name,
+            'taxon_group', taxon_group, 'iucn_status', iucn_status,
+            'obs_count', obs_count, 'is_threatened', is_threatened,
+            'photo_url', photo_url, 'photo_attr', photo_attr, 'inat_url', inat_url,
+            'regions_count', regions_count
+          ))
+          from (
+            select * from f
+            order by (case iucn_status when 'CR' then 0 when 'EN' then 1 when 'VU' then 2 when 'NT' then 3 else 4 end),
+                     obs_count desc
+            limit least(greatest(lim,1), 150) offset greatest(off,0)
+          ) s
+        ), '[]'::json)
+      )
+    );
+  end if;
+
+  return (
+    with f as (
+      select *
+      from region_species s
+      where s.region_slug = reg
+        and (grp = '' or lower(grp) = 'all' or lower(s.taxon_group) = lower(grp))
+        and (not threatened_only or s.is_threatened or s.iucn_status in ('CR','EN','VU','NT'))
+        and (q = '' or s.common_name ilike '%'||q||'%' or s.sci_name ilike '%'||q||'%')
+    )
+    select json_build_object(
+      'total', (select count(*) from f),
+      'items', coalesce((
+        select json_agg(json_build_object(
+          'taxon_id', taxon_id, 'common_name', common_name, 'sci_name', sci_name,
+          'taxon_group', taxon_group, 'iucn_status', iucn_status,
+          'obs_count', obs_count, 'is_threatened', is_threatened,
+          'photo_url', photo_url, 'photo_attr', photo_attr, 'inat_url', inat_url
+        ))
+        from (
+          select * from f
+          order by (case iucn_status when 'CR' then 0 when 'EN' then 1 when 'VU' then 2 when 'NT' then 3 else 4 end),
+                   obs_count desc
+          limit least(greatest(lim,1), 150) offset greatest(off,0)
+        ) s
+      ), '[]'::json)
+    )
+  );
+end $$;
+
+grant execute on all functions in schema api to web_anon;
+notify pgrst, 'reload schema';

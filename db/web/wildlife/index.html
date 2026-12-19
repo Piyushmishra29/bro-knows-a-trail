@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildlife, national parks &amp; species field guide | Bro Knows A Spot</title>
+<meta name="description" content="Explore 1,997 national parks, tiger reserves, wildlife sanctuaries and verified regional biodiversity (animals, bats, birds, insects, reptiles, amphibians) across India, Nepal, Sri Lanka, Bhutan and Southeast Asia.">
+<meta name="theme-color" content="#151A16">
+<link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../vendor/maplibre-gl.css">
+<link rel="stylesheet" href="wildlife.css?v=3">
+<script src="../vendor/maplibre-gl.js"></script>
+</head><body>
+<a class="skip" href="#species-guide">Skip to species field guide</a>
+<header id="top">
+  <a class="brand" href="../" aria-label="Bro Knows A Spot, trail maps home"><img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><span>Wildlife</span></a>
+  <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Find a tiger reserve, park, state or species" autocomplete="off" aria-label="Search parks and species"></div>
+  <nav class="ctabs" aria-label="Country">
+    <button data-c="all" aria-pressed="true">All</button>
+    <button data-c="India" aria-pressed="false">India</button>
+    <button data-c="Nepal" aria-pressed="false">Nepal</button>
+    <button data-c="Sri Lanka" aria-pressed="false">Sri Lanka</button>
+    <button data-c="Bhutan" aria-pressed="false">Bhutan</button>
+    <button data-c="SEA" aria-pressed="false">SE Asia</button>
+  </nav>
+</header>
+
+<main>
+  <section id="lhero">
+    <div id="wglobe" aria-label="Interactive 3D Earth showing protected areas across South and Southeast Asia"></div>
+    <a class="hlabel" id="hlabel" href="#explore"><b>3D World View</b><span>1,997 reserves · 16 biodiversity regions</span><i>Drag the globe to look around</i></a>
+    <div class="gctl" role="group" aria-label="3D World View camera presets">
+      <button type="button" data-cam="globe" aria-pressed="true">3D Globe</button>
+      <button type="button" data-cam="wg" aria-pressed="false">Western Ghats</button>
+      <button type="button" data-cam="ci" aria-pressed="false">Central India</button>
+      <button type="button" data-cam="him" aria-pressed="false">Himalayas</button>
+      <button type="button" data-cam="ne" aria-pressed="false">Northeast</button>
+      <button type="button" data-cam="sl" aria-pressed="false">Sri Lanka</button>
+      <button type="button" data-cam="sea" aria-pressed="false">SE Asia</button>
+      <button type="button" id="gspin" aria-pressed="true" title="Pause or resume slow Earth rotation">Spinning</button>
+    </div>
+    <div class="hrow">
+      <div class="htext">
+        <h1>Track the wild.</h1>
+        <p class="lede">Every mapped national park, tiger reserve and wildlife sanctuary across India, Nepal, Sri Lanka, Bhutan and Southeast Asia — paired with 12,400+ verified regional species.</p>
+        <div id="hsearch">
+          <div class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="hq" type="search" placeholder="Find a tiger reserve, national park, bat, bird or state" autocomplete="off" aria-label="Search parks and species">
+          </div>
+        </div>
+        <p class="hchips" id="hchips">Try <button type="button" data-jump="Corbett">Jim Corbett</button><button type="button" data-jump="Bandipur">Bandipur</button><button type="button" data-jump="Kaziranga">Kaziranga</button><button type="button" data-jump="Ranthambore">Ranthambore</button><button type="button" data-jump="Chitwan">Chitwan</button><button type="button" data-jump="Yala">Yala</button><a class="go-map" href="#species-guide">browse 12,408 species</a><a class="go-map" href="#explore">or open the reserve map</a></p>
+      </div>
+    </div>
+    <dl class="hstats" id="hstats"></dl>
+  </section>
+
+  <!-- IN SEASON RIGHT NOW -->
+  <section class="band" id="l-season">
+    <div class="wrap">
+      <h2>In season right now</h2>
+      <p class="sub" id="season-sub">Peak wildlife sighting windows for this month, scored from 30-year NASA POWER climate normals and verified park checklists.</p>
+      <div class="season-row" id="season-row"></div>
+    </div>
+  </section>
+
+  <!-- REGIONAL SPECIES FIELD GUIDE -->
+  <section class="band alt" id="species-guide">
+    <div class="wrap">
+      <p class="eyebrow">Regional field guide</p>
+      <h2>Species by region</h2>
+      <p class="sub">Verified Research-Grade observations from iNaturalist across 16 biogeographic regions — separated into mammals (animals), bats, birds, insects, reptiles and amphibians with real IUCN status badges.</p>
+
+      <div class="reg-strip" id="reg-strip" role="group" aria-label="Biogeographic regions"></div>
+
+      <div class="reg-head">
+        <div>
+          <h3 id="reg-title">Loading regions…</h3>
+          <p id="reg-sub"></p>
+        </div>
+        <div class="reg-controls">
+          <input id="sp-q" type="search" placeholder="Filter species by name…" aria-label="Filter species">
+          <label class="thr-toggle"><input type="checkbox" id="sp-thr"> Threatened (IUCN) only</label>
+        </div>
+      </div>
+
+      <div class="gtabs" id="gtabs" role="group" aria-label="Species group">
+        <button data-g="all" aria-pressed="true">All <em id="cnt-all"></em></button>
+        <button data-g="Animals" aria-pressed="false">Animals <em id="cnt-Animals"></em></button>
+        <button data-g="Bats" aria-pressed="false">Bats <em id="cnt-Bats"></em></button>
+        <button data-g="Birds" aria-pressed="false">Birds <em id="cnt-Birds"></em></button>
+        <button data-g="Insects" aria-pressed="false">Insects <em id="cnt-Insects"></em></button>
+        <button data-g="Reptiles" aria-pressed="false">Reptiles <em id="cnt-Reptiles"></em></button>
+        <button data-g="Amphibians" aria-pressed="false">Amphibians <em id="cnt-Amphibians"></em></button>
+      </div>
+
+      <div class="sp-grid" id="sp-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- RESERVE EXPLORER + LIVE VECTOR TILE MAP -->
+  <section id="explore" tabindex="-1">
+    <div class="xhead">
+      <div><p class="eyebrow">Protected areas</p><h2>Explore reserves &amp; sanctuaries</h2></div>
+      <p>Click any reserve polygon on the map or pick a flagship species below to filter tiger reserves, national parks, wildlife sanctuaries and reserve forests.</p>
+    </div>
+    <div class="flag-strip" id="flag-strip" role="group" aria-label="Flagship species filter"></div>
+    <div class="console">
+      <div class="pane">
+        <div class="filters">
+          <div class="seg" id="kseg" role="group" aria-label="Reserve type">
+            <button data-k="all" aria-pressed="true">All</button>
+            <button data-k="tiger_reserve" aria-pressed="false">Tiger Reserve</button>
+            <button data-k="national_park" aria-pressed="false">National Park</button>
+            <button data-k="wildlife_sanctuary" aria-pressed="false">Sanctuary</button>
+            <button data-k="conservation_area" aria-pressed="false">Conservation</button>
+            <button data-k="forest_other" aria-pressed="false">Forest / Reserve</button>
+          </div>
+          <div class="frow">
+            <p class="count" id="count">Loading…</p>
+            <label>Sort <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="species">Most species</option>
+              <option value="area">Largest area</option>
+              <option value="trails">Most trails</option>
+            </select></label>
+          </div>
+        </div>
+        <ul id="list" aria-live="polite"></ul>
+      </div>
+      <div class="mapbox">
+        <div id="map"></div>
+        <div class="mapctl">
+          <button id="bm-dark" aria-pressed="true">Dark</button>
+          <button id="bm-sat" aria-pressed="false">Satellite</button>
+          <button id="bm-3d" aria-pressed="false">3D Terrain</button>
+        </div>
+        <div class="mleg" aria-hidden="true">
+          <span><i style="background:#D97724"></i>Tiger reserve</span>
+          <span><i style="background:#2E7D54"></i>National park</span>
+          <span><i style="background:#5E9B63"></i>Sanctuary</span>
+          <span><i style="background:#2C7A82"></i>Conservation</span>
+          <span><i style="background:#6D805B"></i>Forest</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEASON CALENDAR -->
+  <section class="band alt" id="seasons">
+    <div class="wrap">
+      <p class="eyebrow">Timing</p>
+      <h2>When each wildlife biome peaks</h2>
+      <p class="sub">Dry months concentrate animals around waterholes and reopen core safari zones after the monsoon. Dark green marks peak viewing; light green is good shoulder season.</p>
+      <div class="cal" id="cal"></div>
+    </div>
+  </section>
+
+  <!-- FIELD ESSENTIALS -->
+  <section class="band ink" id="howto">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--gold)">Field ethics</p>
+      <h2>Before you head into the forest</h2>
+      <div class="hgrid">
+        <div><b class="hi">Permits &amp; core zones</b><p>Tiger reserves and national parks cap daily safari vehicles and require advance booking through official state forest portals. Buffer zones often open earlier than core areas.</p></div>
+        <div><b class="hi">Monsoon closures</b><p>Most Central and North Indian tiger reserves close core zones between July and September for breeding season and muddy tracks. Southern evergreen parks remain partly accessible.</p></div>
+        <div><b class="hi">Bats &amp; nocturnal life</b><p>Roosts, caves and forest trails come alive at dusk — keep bright white torches off bats and nesting birds, use low red light where permitted, and never disturb roosting colonies.</p></div>
+        <div><b class="hi">Real citizen science</b><p>Every species card here comes from Research-Grade observations verified by the iNaturalist community. Missing a species does not mean it is absent — remote reserves simply have fewer uploads.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot">
+    <div class="wrap fhero">
+      <div><p class="fbig">Worth the detour.</p>
+      <p class="fsub">Free trail maps, tide charts and wildlife field guides for South &amp; Southeast Asia — built from open data and open-source software.</p></div>
+      <div class="fcta">
+        <a class="btn pri big" href="#species-guide">Species field guide</a>
+        <a class="btn big ghost" href="../">Trail maps →</a>
+        <a class="btn big ghost" href="../surf/">Tide charts →</a>
+      </div>
+    </div>
+    <div class="wrap fstatus" id="fstatus" aria-live="polite">
+      <span class="st"><i></i>Parks DB<em id="st-parks">loading…</em></span>
+      <span class="st"><i></i>Regional species<em id="st-reg">loading…</em></span>
+      <span class="st"><i></i>Park checklists<em id="st-ps">loading…</em></span>
+      <span class="st"><i></i>Vector tiles<em>public.parks</em></span>
+    </div>
+    <div class="wrap fcols">
+      <nav aria-label="Explore"><h3>Explore</h3><a href="#species-guide">Species by region</a><a href="#explore">Reserve map</a><a href="#seasons">Season calendar</a><a href="../">Trail maps</a><a href="../surf/">Tide charts</a><a href="../trips/">Trips</a><a href="../data/">The data behind the maps</a></nav>
+      <nav aria-label="About"><h3>About</h3><a href="../#about">About Bro Knows A Spot</a><a href="../#credits">Data and credits</a><a href="../#safety">Safety and terms</a><a href="../#privacy">Privacy</a></nav>
+      <section aria-labelledby="w-oss"><h3 id="w-oss">Open data sources</h3><div class="osslist">
+        <a href="https://www.inaturalist.org" rel="noopener">iNaturalist<small>Research-Grade · CC</small></a>
+        <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap<small>Park boundaries · ODbL</small></a>
+        <a href="https://power.larc.nasa.gov" rel="noopener">NASA POWER<small>30-yr climate normals</small></a>
+        <a href="https://open-meteo.com" rel="noopener">Open-Meteo<small>Live weather · CC BY 4.0</small></a>
+        <a href="https://en.wikipedia.org" rel="noopener">Wikipedia<small>Park background · CC BY-SA</small></a>
+        <a href="https://maplibre.org" rel="noopener">MapLibre GL JS<small>BSD-3-Clause</small></a>
+      </div></section>
+    </div>
+    <div class="wrap fine">
+      <img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270">
+      <p>© 2026 Bro Knows A Spot. Protected area polygons © OpenStreetMap contributors (ODbL). Species records and photos from iNaturalist contributors under Creative Commons licences (credited per photo). Check official forest department advisories before visiting any reserve.</p>
+    </div>
+  </footer>
+</main>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" hidden>
+  <div class="scrim" data-close></div>
+  <article class="panel" tabindex="-1"></article>
+</div>
+
+<script src="../surf/nav-switch.js?v=27"></script>
+<script src="wildlife.js?v=4"></script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
+</body></html>

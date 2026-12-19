@@ -1,0 +1,209 @@
+# South India Trail Expansion (Wave 1 + Wave 2 — Pushed to PostGIS `trails` DB)
+
+**Date:** 2026-12-18  
+**Status:** Live in `public.trails` (**67,348 total trails / 154,853 km**), DEM elevation profiles populated, `api.sql` re-applied (`named`, `score`, `trails_major`), and `tiles`, `api`, `web` restarted.
+
+## What was pushed into `public.trails`
+Combined **+7,264 new South India trails (+19,658 km)** extracted from local `india-latest.osm.pbf` + `osm_ways` and filtered with Terrarium DEM elevation/climb so flat plain farm roads and urban streets are excluded:
+
+### Wave 1 (+3,848 trails · +12,693 km)
+- **`osm hiking route`** (+41 · 198 km · avg 432 m climb): Official OSM `route=hiking/foot/mountaineering` relations (*Subramanya to Kumara Parvatha*, *Valikunja*, *Nandi One*, *Skandagiri*, *Savanadurga*, *Madhugiri Fort*, *Tadiandmol Peak*, *Merthigudda*, *Agasthyakoodam Trail*, *Velliangiri Climb*, *Paderu 50K Ultribe*, etc.)
+- **`osm footpath`** (+806 · 1,057 km): Rescued rural South India paths/footways dropped by `osm_paths.sql` (`access=no + foot=yes/permissive/permit`, `mtb:scale`-tagged trails, rural unpaved footways; description ends with `(South India scan)`)
+- **`forest track`** (+3,001 · 11,438 km): High-signal forest/shola/reserve and high-climb unpaved `highway=track` routes (`gain_m >= 80`, or `max_ele >= 700 & gain_m >= 40`, or slope `>= 4.5%`, or explicit trail/grade4-5)
+
+### Wave 2 (+3,416 trails · +6,965 km; description ends with `(South India Wave 2)`)
+- **Unpaved / rough `highway=unclassified` & `service` hill/forest dirt tracks** (+353 · 1,788 km · avg **141 m climb**)
+- **Foothill, coffee-estate, highland (`>= 550 m`), near-POI & short forest `highway=track` routes** (+2,932 · 5,128 km)
+- **Short steep / waterfall / peak footpaths (`0.25–0.55 km`)** (+131 · 49 km · avg 40 m climb)
+
+## Before → After South India Totals (Live)
+
+| Area | Before | Live Now | Total km (Before → Now) |
+|---|---:|---:|---:|
+| **Karnataka** | 819 | **2,894** | 1,320 → **7,377 km** (5.6×) |
+| ↳ **Coorg / Kodagu** | 94 | **215** | 129 → **578 km** (4.5×) |
+| ↳ **Chikmagalur** | 76 | **410** | 180 → **1,009 km** (5.6×) |
+| **Kerala** | 1,277 | **2,824** | 1,491 → **4,930 km** |
+| **Tamil Nadu** | 681 | **2,112** | 1,026 → **4,706 km** |
+| **Andhra Pradesh** | 614 | **1,704** | 1,132 → **4,730 km** |
+| **Telangana** | 262 | **716** | 521 → **2,262 km** |
+| **Goa** | 200 | **690** | 258 → **1,392 km** |
+| **Puducherry** | 13 | **20** | 27 → **36 km** |
+
+## Scripts Added
+- `db/south_india_stage.py`, `db/south_india_filter.sql`, `db/south_india_elev_publish.py` (Wave 1)
+- `db/south_india_wave2.py` (Wave 2 — self-contained staging, DEM filter, publish, and cleanup)
+
+## Note for Rebuilds / Other Agents
+- All temporary `si_*` and `si2_*` staging tables have been dropped.
+- Existing `trails`, `places`, `photos`, `features`, and `merge_named.sql` were left intact.
+- If `db/build.sh` is re-run from scratch, re-run Wave 1 & Wave 2 afterward if you want to retain these +7,264 South India trails.
+
+---
+
+## Wave 3: North Himalayas, Northeast India & Cambodia (+9,034 trails · +44,641 km · +567 Cambodia places)
+
+**Scripts Added:**
+- `db/wave3_him_ne_cambodia.py` (North Himalayas, Northeast India + Darjeeling, and Cambodia trails + POIs)
+- `db/wave3_arunachal.py` (Arunachal Pradesh rescue — `osm_state` had no `IN-AR` polygon, which had dropped nearly all Arunachal OSM trails!)
+
+### What Wave 3 Pushed into `public.trails` & `public.places`
+- **North Himalayas (+4,075 trails · +24,205 km, including 742 official OSM hiking route relations averaging 1,357 m climb!)**:
+  - **Himachal Pradesh**: 1,429 → **2,892** trails (4,990 → **12,061 km**, +281 official OSM routes incl. *Sach Pass*, *Deo Tibba*, *Barsheni to Mud / Pin Parvati*, *Shrikhand Mahadev*, *Kaliheni Pass*, *Kullu to Aut via Prashar Lake*, *Bhrigu Lake*)
+  - **Uttarakhand**: 1,286 → **2,326** trails (5,059 → **11,990 km**, +232 official OSM routes incl. *Jhinji to Wan*, *Kathi to Sundardhunga*, *Taluka to Hanuman Chatti*, *Ransi to Hanumanchatti*, *Brahmatal*)
+  - **Jammu and Kashmir**: 500 → **1,611** trails (1,922 → **7,196 km**, +100 official OSM routes incl. *Pir Panjal Traverse*, *Trans Jammu Traverse*)
+  - **Ladakh**: 659 → **1,120** trails (3,406 → **8,336 km**, +129 official OSM routes incl. *Stok to Tsomoriri*, *Rangdum to Kanji*, *Sarchu to Tsazar*, *Itchu to Drass*)
+- **Northeast India (+2,440 trails · +8,541 km)**:
+  - **Arunachal Pradesh**: 17 → **613** trails (105 → **1,761 km**, **36×!** — rescued after fixing missing `IN-AR` boundary)
+  - **Mizoram**: 813 → **1,366** trails (1,396 → **3,256 km**)
+  - **Assam (hills)**: 466 → **681** trails (750 → **1,625 km**)
+  - **Sikkim**: 357 → **574** trails (583 → **1,263 km**, incl. *Goecha La Trek*)
+  - **Manipur**: 53 → **426** trails (125 → **1,858 km**, **8×!**)
+  - **Meghalaya**: 88 → **331** trails (198 → **919 km**, **3.8×!**, +12 official OSM routes)
+  - **Nagaland**: 124 → **299** trails (281 → **977 km**, **2.4×!**)
+  - **North Bengal (Darjeeling/Kalimpong)**: +58 trails (+288 km)
+  - **Tripura**: 19 → **29** trails (24 → **55 km**)
+- **Cambodia — NEW 5th Country! (+2,519 trails · +11,895 km · +567 POIs in `public.places`)**:
+  - 6 official OSM hiking routes, 630 rural/jungle footpaths, and 1,883 Cardamom/Bokor/Kulen/Virachey/Mondulkiri/Ratanakiri/Kirirom forest & hill tracks across 25 provinces, plus 567 DEM-elevated POIs (peaks, waterfalls, viewpoints, historic forts/ruins).
+
+### New Database Totals (Live)
+- **76,382 trails** (**199,494 km**) across **5 countries** (`Nepal`, `India`, `Sri Lanka`, `Bhutan`, `Cambodia`)
+- `api.sql` re-applied and `tiles`, `api`, `web` restarted.
+
+---
+
+## Factual Text, Terrain & Best-Time Enrichment (Zero Fake Info)
+
+**Scripts Added:**
+- `db/enrich_climate.py` — 100% real **NASA POWER 30-year monthly climatology** (public domain, 401 1°-grid cells cached in `db/data/climate/`), altitude-adjusted (`-6.5 °C / 1000 m`) to each trail/place's real DEM elevation.
+- `db/enrich_wikipedia.py` — Geo-verified human-written **Wikipedia** intros + URLs (CC BY-SA, cached in `db/data/wiki/wiki_cache.json`). Strict coordinate + non-disambiguation + geographic-keyword verification; trails passing within 1.5 km of a verified Wikipedia landmark also link it with explicit attribution (`Landmark along/near this route — <Title>: ...`).
+- `db/enrich_terrain_parks.py` — Extracts 1,809 named National Parks / Wildlife Sanctuaries / Tiger Reserves / Reserve Forests from OSM, matches real OSM `surface` & `sac_scale` tags, and generates a measured `terrain_note` ("what the trail is like") strictly from DEM steepness/pitch, OSM tags, park overlap, and mapped landmarks/features.
+
+### New Columns Populated & Exposed in `db/api.sql`
+- **`trails`** (all **76,382** rows):
+  - `best_months` (76,382/76,382) & `best_time_note` (76,382/76,382) & `climate_monthly` (`jsonb` 12 monthly `[min_c, max_c, rain_mm]`)
+  - `terrain_note` (76,382/76,382) — measured steepness/pitch, elevation span, OSM surface/SAC grade, park/permit note, and nearby mapped landmarks/features
+  - `park_name` (4,248 trails) & `surface` (9,905 trails)
+  - `story`, `wiki_title`, `wiki_url` (**1,765 trails** — 202 direct + 1,563 geo-linked nearby verified landmarks)
+- **`places`** (all **21,012** rows):
+  - `best_months`, `best_time_note`, `climate_monthly` (21,012/21,012)
+  - `park_name` (2,836 places)
+  - `story`, `wiki_title`, `wiki_url` (**1,156 places**)
+
+### Exposed in PostgREST (`db/api.sql` updated & `api` restarted)
+- `api.card(t)` / `api.pcard(p)`: added `best_months`, `park`
+- `api.trail(tid)`: added `story`, `wiki_title`, `wiki_url`, `terrain_note`, `park_name`, `surface`, `best_months`, `best_time_note`, `climate_monthly`
+- `api.place(pid)`: added `story`, `wiki_title`, `wiki_url`, `park_name`, `best_months`, `best_time_note`, `climate_monthly`
+- `db/web/app.js` was intentionally NOT touched so Claude can wire these new fields cleanly into the UI.
+
+---
+
+## Wave 4 + Mappable `public.parks` Layer + Deep Metrics & Wikivoyage Guides (Live)
+
+**Scripts Added:**
+- `db/build_parks.py` — persistent, vector-tile-ready **`public.parks`** table across all 5 countries
+- `db/wave4_rest_and_relations.py` — Wave 4 trails (+6,298 trails / +26,467 km)
+- `db/enrich_deep_metrics.py` — extra measured trail metrics + **`public.region_guides`** (Wikivoyage CC BY-SA) + park Wikipedia story inheritance
+
+### 1. New Vector-Tile Layer: `public.parks` (Live on `pg_tileserv`: `tiles/public.parks/{z}/{x}/{y}.pbf`)
+- **1,472 National Parks, Wildlife Sanctuaries, Tiger Reserves, Conservation Areas, Reserve Forests & Named Forests** covering **370,702 km²** across all 5 countries (**507** with geo-verified Wikipedia stories):
+  - **India**: 1,083 parks/reserves (256,012 km², 440 wiki stories, 3,679 trails inside)
+  - **Sri Lanka**: 221 parks/reserves (13,338 km², 436 trails)
+  - **Nepal**: 106 parks/conservation areas (31,442 km², 2,343 trails)
+  - **Cambodia**: 51 parks/wildlife sanctuaries (63,459 km², 1,065 trails)
+  - **Bhutan**: 11 national parks/reserves (6,451 km², 117 trails)
+- New PostgREST RPCs in `db/api.sql`:
+  - `api.parks(x1, y1, x2, y2, c, k, coll, lim)` — list parks/reserves in viewport or by country/kind/collection
+  - `api.park(pid)` — full park detail with Wikipedia story, area, operator, website, and top 20 trails & places inside it
+  - `api.region_guide(coll)` — Wikivoyage CC BY-SA summary for any state/region/country (`public.region_guides`, 20 guides)
+
+### 2. Wave 4 Trails (+6,298 trails · +26,467 km)
+- **Sri Lanka**: +2,060 trails (+6,380 km, incl. 24 official OSM routes — full 22-stage Pekoe Trail)
+- **Nepal**: +1,141 trails (+5,200 km, incl. 102 official Himalayan OSM routes, avg 3,363 m climb)
+- **Maharashtra / Sahyadris**: +966 trails (+5,530 km, incl. 284 official OSM routes — Epic Sahyadri Trail 40 stages, Rajmachi, Makarandgad, etc.)
+- **Central/West/East India** (MP, RJ, GJ, OD, UP, WB, etc.): +2,080 hill/park trails
+- **Bhutan**: +51 trails (+819 km, incl. 18 official OSM routes, avg 2,793 m climb)
+
+### 3. Extra Measured Trail Metrics Exposed in `api.trail(tid)` & `api.card(t)`
+- `descent_m`, `avg_grade_pct`, `max_grade_pct` (100% of trails)
+- `nearest_town`, `nearest_town_km` (**79,846 trails** — nearest mapped basecamp village/town)
+- `water_count` (10,735 trails with water), `camp_count` (4,424 trails with shelters/camps), `viewpoint_count`
+- `permit_likely` (**5,501 trails** inside NPs/WLS/Tiger Reserves/Reserve Forests)
+- Verified Wikipedia `story` now covers **6,739 trails** and **4,884 places** (direct + nearby landmark + park story inheritance, all transparently attributed).
+
+### Final Live Database Totals
+- **82,680 trails** (**225,961 km**): Nepal 38,761 · India 32,823 · Sri Lanka 5,531 · Bhutan 3,046 · Cambodia 2,519
+- **21,012 places** · **1,472 mappable parks/reserves** · **20 Wikivoyage regional guides**
+- `tiles`, `api`, and `web` restarted and verified live.
+
+
+---
+
+## Wave 5 + Wave 6 Expansion & Website Update (2026-12-19)
+
+### Live Database Totals (verified via `psql` + `http://localhost:8796`)
+- **`public.trails`**: **161,388 trails** (**613,377 km**) across **8 countries** (up from 82,680 / 225,963 km):
+  - **India**: **61,892** trails (**291,512 km** · 3,440 named · 4,028 stories · 5,143 in parks · 3,564 with photos)
+  - **Nepal**: **48,682** trails (**118,189 km** · 916 named · 2,751 stories · 2,723 in parks · 1,398 with photos)
+  - **Vietnam** *(new)*: **16,134** trails (**46,448 km** · 86 named · 228 in parks)
+  - **Thailand** *(new)*: **14,344** trails (**88,021 km** · 134 named · 1,526 in parks)
+  - **Sri Lanka**: **6,991** trails (**15,820 km** · 165 named · 396 stories · 467 in parks · 237 with photos)
+  - **Laos** *(new)*: **6,981** trails (**28,598 km** · 27 named · 821 in parks)
+  - **Bhutan**: **3,611** trails (**10,905 km** · 126 named · 158 stories · 131 in parks · 133 with photos)
+  - **Cambodia**: **2,753** trails (**13,885 km** · 15 named · 692 stories · 1,124 in parks)
+- **`public.places`**: **25,982** rows (incl. Thailand +2,479, Vietnam +1,400, Laos +1,091), **0** NULL `climate_monthly`
+- **`public.parks`**: **1,997** protected areas covering **553,909 km²** (incl. Thailand +396, Vietnam +94, Laos +35)
+- **`public.region_guides`**: **30** English Wikivoyage guides (CC BY-SA)
+- **`public.photos`**: **21,242** rows (**5,332** trails with photos, **+4,554** added incrementally without dropping `photos`, `photo_cats`, `photo_score`, or `photos_rejected`)
+- **`public.trails_major`**: **44,251** rows (refreshed by `api.sql`)
+- **Enrichment coverage**: **0** NULL `climate_monthly`, **0** NULL `terrain_note`, **0** NULL `best_months`, **161,087** with `nearest_town`, **12,163** linked to `public.parks`, **8,025** trails with Wikipedia/park stories.
+
+### India Highlights (Before → Now: 32,823 → 61,892 trails, +29,069 / +185,385 km)
+- **Maharashtra**: 2,797 → **7,912** (+5,115 · 41,950 km · 793 named incl. all 40 Epic Sahyadri Trail stage names)
+- **Kerala**: 2,831 → **7,084** (+4,253 · 24,943 km)
+- **Karnataka**: 2,896 → **5,494** (+2,598 · 22,057 km · 184 named incl. 15/23 official Karnataka Forest Dept treks)
+- **Himachal Pradesh**: 2,892 → **4,728** (+1,836 · 21,729 km)
+- **Uttarakhand**: 2,331 → **3,852** (+1,521 · 19,995 km)
+- **Tamil Nadu**: 2,113 → **3,720** (+1,607 · 18,853 km · 86 named incl. 17/44 official Trek Tamil Nadu trails)
+- **Jammu & Kashmir**: 1,613 → **3,099** (+1,486 · 14,218 km)
+- **Andhra Pradesh**: 1,707 → **2,781** (+1,074) · **Mizoram**: 1,366 → **2,231** (+865) · **Odisha**: 580 → **1,435** (+855) · **Meghalaya**: 331 → **834** (+503) · **Arunachal Pradesh**: 613 → **1,055** (+442) · **Sikkim**: 574 → **1,011** (+437) · **Andaman & Nicobar**: 36 → **265** (+229)
+
+### Scripts Added
+- `db/wave5_india_deep_trails.py` & `db/wave5_finish_publish.py` — untapped steps/bridleway/via_ferrata, OSM trail relations, Andaman & Nicobar, East/Central/West India unpaved tracks (+7,115 India trails, +67,643 km)
+- `db/wave6_mh_ka_india_deep.py` — deep Maharashtra, Karnataka & All-India unpaved ways (+7,322 India trails, +27,086 km)
+- `db/wave6_region_scale.py` — Nepal (+9,921), Sri Lanka (+1,460), Bhutan (+565), Cambodia (+234), Thailand (+14,336), Vietnam (+16,125), Laos (+6,980)
+- `db/wave6_finish_150k.py` — SEA OSM hiking relations (+18) + remaining India hill/mountain tracks (+14,632, +90,653 km)
+- `db/import_sea_parks_places.py` — Thailand/Vietnam/Laos protected areas (+525) & POIs (+4,970)
+- `db/wave5_verified_curated.py` — Epic Sahyadri Trail (40 stages), Karnataka Forest Dept (`aranyavihaara.karnataka.gov.in`, 15/23 matched), Trek Tamil Nadu (`trektamilnadu.com`, 17/44 matched), OSM rich tags (1,049 enriched), +371 primary landmark trail promotions
+- `db/enrich_incremental_all.py` & `db/finish_enrichment_fast.py` — NASA POWER 30-yr climate (100%), parks linking + hash-join counts + park story inheritance, `terrain_note`/grades/counts (100%), per-country GiST KNN `nearest_town`, SE Asia places parks/climate
+- `db/enrich_wikipedia_india_deep.py` — OSM wiki hints + geo-verified India Wikipedia stories + Wikivoyage guides (total 30)
+- `db/photos_incremental.py` — incremental cached Wikimedia Commons photo match (+4,554 photos on +2,189 trails)
+
+### Website Updates Applied (local `http://localhost:8796` verified live)
+- Added verified CC Wikimedia Commons cover photos: `db/web/photos/r-th.jpg` (+`.webp`), `r-vn.jpg` (+`.webp`), `r-lao.jpg` (+`.webp`) (`r-la.jpg` Ladakh untouched) and updated `db/web/photos/credits.json`.
+- `db/web/app.js` — added `r-th`, `r-vn`, `r-lao` to `PHOTOS` and `Thailand`, `Vietnam`, `Laos` to `RPH`.
+- `db/web/index.html` — updated `<title>`, meta/OG/JSON-LD (`161,000+` trails / `613,000+ km`, 8 countries), hero lede, About, Credits (added Karnataka Forest Dept & Trek Tamil Nadu), stamp (`19 December 2026`), bumped `app.js?v=72`.
+- `db/web/data/index.html` — updated meta description, hero aria-label, Step 1 pipeline copy, and added `Thailand`, `Vietnam`, `Laos` hero canvas labels.
+- `db/seo.sql` — updated footer countries and `/trails` hub title.
+- Re-applied `db/api.sql` & `db/seo.sql`, refreshed `public.site_stats` and `public.site_tech()`, ran `ANALYZE`, restarted `tiles`, `api`, `web`.
+
+
+---
+
+## Wildlife Section (`/wildlife/`, 2026-12-19)
+- Built full **`Wildlife`** product section alongside Trail maps (`/`) and Tide charts (`/surf/`), production-ready for `wildlife.broknowsaspot.online`.
+- **Schema & API (`db/wildlife.sql`)**:
+  - Normalized `public.parks.kind` (`national_park`, `wildlife_sanctuary`, `conservation_area`, `tiger_reserve`, `reserve_forest`, `forest`, `protected_area`) and added NASA POWER climate + wildlife columns (`best_months`, `best_time_note`, `climate_monthly`, `species_count`, `threatened_count`, `flagship`, `photo_url`, `photo_attr`) to all **1,997** parks (`553,909 km²`, **0** NULL climate).
+  - Created `public.wildlife_regions` (**16** biogeographic regions across 8 countries), `public.region_species` (Research-Grade iNaturalist species across **Animals**, **Bats**, **Birds**, **Insects**, **Reptiles**, **Amphibians**), and `public.park_species` (top 65 flagship reserves pre-seeded; live iNaturalist lookup works on any of the 1,997 parks!).
+  - Exposed PostgREST RPCs: `api.wildlife_stats()`, `api.wildlife_parks(...)`, `api.wildlife_park(pid)`, `api.wildlife_regions()`, `api.wildlife_region_species(reg, grp, threatened_only, q, lim)`.
+- **Frontend**: `db/web/wildlife/{index.html,wildlife.css,wildlife.js}` — **Trails-matching `#lhero` 3D World View home screen** (full-bleed interactive MapLibre GL `projection: 'globe'` + Esri Satellite + AWS Terrarium 3D terrain with all 1,997 glowing park polygons & 16 region pins, left-side directional scrim leaving the right ~60% open for the 3D Earth, `Shrikhand` headline, cream `#hsearch` bar, quick-jump `.hchips` pills, bottom-right `.hlabel` card, compact camera-preset switcher, and full-width bottom `#hstats` with dotted vertical dividers), followed by an **In season right now** 4-card band (`#l-season`), 16-region Species Field Guide (`All 16 Regions` + 6 taxon tabs `Animals`, `Bats`, `Birds`, `Insects`, `Reptiles`, `Amphibians` + IUCN Threatened toggle + pagination), flagship species filter strip, live MapLibre GL vector-tile map of `public.parks` (`Dark` / `Satellite` / `3D Terrain`), slide-over reserve detail sheet (`#p/<id>`) with live Open-Meteo 5-day weather + live iNaturalist sightings + NASA POWER climate chart + park trail links (`../#t/<id>`), and 12-month biome calendar.
+- **Navigation & prod config**: updated `db/web/surf/nav-switch.js` (`?v=27`) to 4 products (`Trips`, `Trail maps`, `Tide charts`, `Wildlife`), added footer links in `db/web/index.html` and `db/web/surf/index.html`, and added `wildlife.broknowsaspot.online` server block (with `webp` caching) to `db/deploy/nginx.prod.conf`.
+- **Deep species catalog & local WebP storage (verified live 2026-12-19)**:
+  - `db/wildlife_deep_species.py` + `db/wildlife_fetch_webp.py` (`quality=74`, 420px max WebP under `db/web/wildlife/img/<taxon_id>.webp`, **0** download failures):
+    - `public.species_catalog`: **12,408** unique verified Research-Grade species (**12,405** with local WebP photos — Insects **8,329**, Birds **1,621**, Reptiles **1,226**, Amphibians **710**, Animals/Mammals **379**, Bats **143**)
+    - `public.region_species`: **42,519** rows (**42,516** local `img/<taxon_id>.webp`)
+    - `public.park_species`: **2,722 / 2,722** local `img/<taxon_id>.webp`
+    - `public.parks`: **65** flagship parks with local `img/<taxon_id>.webp`
+    - Disk usage: **12,405** `.webp` files (**238 MB** on disk / **213.3 MB** payload).
+  - Updated `api.wildlife_stats()` and `api.wildlife_region_species(reg, grp, threatened_only, q, lim, off)` (`reg='all'` + pagination).
+- **Enrichment scripts**: `db/enrich_wildlife.py`, `db/wildlife_deep_species.py`, `db/wildlife_fetch_webp.py`.
