@@ -631,3 +631,5 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 }
 .fstats{justify-content:center}
 @media (min-width:641px){.fstats div:first-child{padding-left:2.4rem}}
+
+.pcall{margin:1.6rem 0 1rem}.pcall h3{margin:0 0 .4rem}.pcall input{width:100%;max-width:26rem;font:inherit;padding:.6rem .8rem;margin:.6rem 0;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink)}.pclist{list-style:none;margin:0;padding:0;max-height:26rem;overflow:auto;border:1px solid var(--line);border-radius:.6rem;columns:1}.pclist li{display:flex;flex-wrap:wrap;gap:.2rem .8rem;justify-content:space-between;padding:.5rem .8rem;border-bottom:1px solid var(--line);font-size:.9rem}.pclist li:last-child{border-bottom:0}.pclist b{font-weight:650;overflow-wrap:anywhere}.pclist span{color:var(--dim)}.pcmore{font-size:.85rem;color:var(--dim)}
