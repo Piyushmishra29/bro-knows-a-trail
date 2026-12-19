@@ -186,7 +186,10 @@ create or replace function api.wildlife_park(pid int) returns json language sql 
     'trails', coalesce((
       select json_agg(json_build_object(
         'id', t.id, 'name', t.name, 'km', round(t.length_km::numeric,1),
-        'gain', t.gain_m, 'difficulty', t.difficulty, 'best_months', t.best_months
+        'gain', t.gain_m, 'difficulty', t.difficulty, 'best_months', t.best_months,
+        'water_count', coalesce(t.water_count, 0),
+        'permit_likely', coalesce(t.permit_likely, true),
+        'avg_grade_pct', t.avg_grade_pct
       ))
       from (
         select * from trails t
@@ -362,6 +365,67 @@ create or replace function api.wildlife_globe_index() returns json language sql 
     'y', round(st_y(st_centroid(st_envelope(p.geom)))::numeric, 3)
   )), '[]'::json)
   from parks p;
+$$;
+
+create or replace function api.wildlife_treks(
+  theme text default 'all',
+  lim int default 12
+) returns json language sql stable as $$
+  with j as (
+    select
+      t.id, t.name, t.country, t.region,
+      round(t.length_km::numeric, 1) as km,
+      t.gain_m as gain,
+      t.difficulty,
+      coalesce(t.water_count, 0) as water_count,
+      coalesce(t.permit_likely, true) as permit_likely,
+      coalesce(t.best_months, p.best_months) as best_months,
+      t.score,
+      p.id as park_id, p.name as park_name, p.kind as park_kind,
+      coalesce(p.flagship, '{}'::text[]) as flagship,
+      coalesce(p.species_count, 0) as species_count,
+      p.photo_url as photo
+    from trails t
+    join parks p on p.name = t.park_name and p.country = t.country
+    where t.park_name is not null
+      and t.named = true
+      and coalesce(t.name, '') <> ''
+      and (
+        theme = '' or lower(theme) = 'all'
+        or (theme = 'tiger' and ('Tiger' = any(p.flagship) or p.kind = 'tiger_reserve'))
+        or (theme = 'elephant' and ('Asian Elephant' = any(p.flagship)))
+        or (theme = 'himalaya' and (
+          t.country in ('Nepal','Bhutan')
+          or p.collection in ('Himachal Pradesh','Uttarakhand','Jammu & Kashmir','Ladakh','Sikkim','Arunachal Pradesh')
+          or 'Snow Leopard' = any(p.flagship)
+        ))
+        or (theme = 'hornbill' and (
+          'Great Hornbill' = any(p.flagship)
+          or p.collection in ('Karnataka','Kerala','Tamil Nadu','Meghalaya','Arunachal Pradesh','Assam')
+        ))
+        or (theme = 'easy' and t.length_km <= 8 and coalesce(t.difficulty, 'Easy') = 'Easy')
+      )
+  ),
+  dedup as (
+    select distinct on (lower(name), park_id) *
+    from j
+    order by lower(name), park_id, score desc nulls last
+  )
+  select coalesce(json_agg(json_build_object(
+    'id', id, 'name', name, 'country', country, 'region', region,
+    'km', km, 'gain', gain, 'difficulty', difficulty,
+    'water_count', water_count, 'permit_likely', permit_likely,
+    'best_months', best_months, 'park_id', park_id,
+    'park_name', park_name, 'park_kind', park_kind,
+    'flagship', flagship, 'species_count', species_count, 'photo', photo
+  )), '[]'::json)
+  from (
+    select * from dedup
+    order by (case when coalesce(species_count,0) > 0 then 0 else 1 end),
+             (case when photo is not null then 0 else 1 end),
+             score desc nulls last, id
+    limit least(greatest(lim, 1), 36)
+  ) x;
 $$;
 
 grant execute on all functions in schema api to web_anon;

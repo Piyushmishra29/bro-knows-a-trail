@@ -208,6 +208,31 @@ a{color:inherit}
 .mleg span{display:inline-flex;align-items:center;gap:.3rem}
 .mleg i{width:.65rem;height:.65rem;border-radius:.2rem;display:inline-block}
 
+/* Best wildlife treks bridge */
+.trek-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 1.25rem}
+.trek-tabs button{padding:.44rem .86rem;border-radius:2rem;border:1px solid var(--line);background:#fff;font:700 .78rem/1 var(--body);transition:all .15s}
+.trek-tabs button[aria-pressed=true]{background:var(--deep);color:#F2E9CE;border-color:var(--deep)}
+.trek-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.trk-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:.85rem;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
+.trk-card:hover{transform:translateY(-2px);border-color:var(--terra);box-shadow:0 10px 24px -12px rgba(21,26,22,.18)}
+.trk-body{padding:.9rem 1rem .95rem;display:flex;flex-direction:column;flex:1}
+.trk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.trk-body b{font:800 1.05rem/1.18 var(--disp);font-stretch:80%;color:var(--ink)}
+.trk-loc{font-size:.78rem;color:var(--dim);margin:.2rem 0 .5rem}
+.trk-stats{display:flex;flex-wrap:wrap;gap:.45rem;font-size:.74rem;color:var(--dim);font-variant-numeric:tabular-nums;margin-bottom:.5rem}
+.trk-stats strong{color:var(--ink)}
+.dpill{display:inline-flex;padding:.16rem .45rem;border-radius:.35rem;font:800 .58rem/1 var(--body);letter-spacing:.07em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.dpill.Easy{background:#5B7F4B}.dpill.Moderate{background:#C9861A}.dpill.Hard{background:#8C2318}
+.tag-perm{display:inline-flex;padding:.16rem .45rem;border-radius:.35rem;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;font:800 .58rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.tag-wat{display:inline-flex;padding:.16rem .45rem;border-radius:.35rem;background:#E0F2FE;color:#0369A1;font:700 .6rem/1 var(--body)}
+.trk-acts{margin-top:auto;padding-top:.65rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.76rem}
+.trk-acts a{color:var(--terra);font-weight:800;text-decoration:none}
+.trk-acts button{background:none;border:0;padding:0;color:var(--dim);font-weight:700;font-size:.74rem;text-decoration:underline;text-underline-offset:.18em}
+.trk-acts button:hover{color:var(--ink)}
+.sh-tmeta{display:inline-flex;flex-wrap:wrap;gap:.3rem;align-items:center;justify-content:flex-end}
+@media (max-width:960px){.trek-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.trek-grid{grid-template-columns:1fr}}
+
 /* season calendar */
 .cal{margin-top:1.4rem;border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:#fff}
 .cal-row{display:grid;grid-template-columns:15rem repeat(12,minmax(1.4rem,1fr));align-items:center;border-bottom:1px solid var(--line)}

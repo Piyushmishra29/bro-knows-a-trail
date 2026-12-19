@@ -16,7 +16,7 @@ const S={
   c:'all', k:'all', sp:'', q:'', sort:'featured', off:0, lim:40, total:0, items:[],
   selId:null, map:null, gmap:null, gspin:true, gRaf:0, m3d:false, sat:false, parkCache:new Map(),
   spCache:new Map(), wikiCache:new Map(), spMiniMap:null,
-  globeIdx:[], globeMap:new Map(), gMonth:-1, gRange:'',
+  globeIdx:[], globeMap:new Map(), gMonth:-1, gRange:'', trekTheme:'all',
 };
 
 async function api(fn,params={}){
@@ -571,7 +571,7 @@ async function openPark(id){
         <div id="live-obs" class="obs-list"></div>
       </div>
       ${p.climate_monthly?`<div class="sh-sec"><h3>Monthly climate normals</h3><p style="margin:0 0 .5rem;font-size:.82rem;color:var(--dim)">${esc(p.best_time_note||'')}</p>${climateSVG(p.climate_monthly)}</div>`:''}
-      ${p.trails&&p.trails.length?`<div class="sh-sec"><h3>Trails inside this reserve</h3><div class="sh-trails">${p.trails.map(t=>`<a href="../#t/${t.id}"><span><b>${esc(t.name)}</b></span><span style="color:var(--dim);font-size:.76rem">${t.km} km${t.gain?` · ${fmt(t.gain)} m`:''}${t.difficulty?` · ${esc(t.difficulty)}`:''} →</span></a>`).join('')}</div></div>`:''}
+      ${p.trails&&p.trails.length?`<div class="sh-sec"><h3>Trails inside this reserve</h3><div class="sh-trails">${p.trails.map(t=>`<a href="../#t/${t.id}"><span><b>${esc(t.name)}</b><br><small style="color:var(--dim)">${t.km} km${t.gain?` · ${fmt(t.gain)} m`:''}${t.avg_grade_pct!=null?` · ${t.avg_grade_pct}% avg`:''}</small></span><span class="sh-tmeta">${t.difficulty?`<span class="dpill ${esc(t.difficulty)}">${esc(t.difficulty)}</span>`:''}${t.water_count?`<span class="tag-wat">${t.water_count} water</span>`:''}${t.permit_likely?`<span class="tag-perm">Permit</span>`:''}<span>→</span></span></a>`).join('')}</div></div>`:''}
     `;
     panel.focus();
 
@@ -828,6 +828,44 @@ function closeSheet(){
   if(location.hash.startsWith('#p/')||location.hash.startsWith('#s/'))history.replaceState(null,'',location.pathname);
 }
 
+/* ── best wildlife treks bridge (joins trails & parks) ──────────── */
+async function loadWildlifeTreks(theme='all'){
+  S.trekTheme=theme;
+  const grid=$('#trek-grid');if(!grid)return;
+  grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">Loading trails inside reserves…</p>';
+  try{
+    const items=await api('wildlife_treks',{theme,lim:9});
+    if(!Array.isArray(items)||!items.length){
+      grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">No matching named trails inside reserves for this theme yet.</p>';
+      return;
+    }
+    grid.innerHTML=items.map(t=>`<article class="trk-card">
+      <div class="trk-body">
+        <div class="trk-top">
+          <b>${esc(t.name)}</b>
+          ${t.difficulty?`<span class="dpill ${esc(t.difficulty)}">${esc(t.difficulty)}</span>`:''}
+        </div>
+        <div class="trk-loc">${esc([t.park_name,t.region,t.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · '))}</div>
+        <div class="trk-stats">
+          <span><strong>${t.km}</strong> km</span>
+          ${t.gain?`<span><strong>${fmt(t.gain)}</strong> m climb</span>`:''}
+          ${t.species_count?`<span><strong>${fmt(t.species_count)}</strong> sp in park</span>`:''}
+          ${t.water_count?`<span class="tag-wat">${t.water_count} water</span>`:''}
+          ${t.permit_likely?`<span class="tag-perm">Permit</span>`:''}
+        </div>
+        ${t.flagship&&t.flagship.length?`<div class="pk-flags" style="margin-bottom:.5rem">${t.flagship.slice(0,3).map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+        <div class="trk-acts">
+          <a href="../#t/${t.id}">Trail profile &amp; GPX →</a>
+          <button type="button" data-pid="${t.park_id}">Open reserve</button>
+        </div>
+      </div>
+    </article>`).join('');
+    $$('button[data-pid]',grid).forEach(b=>b.onclick=()=>openPark(+b.dataset.pid));
+  }catch(e){
+    grid.innerHTML=`<p style="grid-column:1/-1;color:var(--cr)">Could not load wildlife treks (${esc(e.message)}).</p>`;
+  }
+}
+
 /* ── 12-month biome calendar ────────────────────────────────────── */
 function renderCalendar(){
   const BIOMES=[
@@ -923,6 +961,11 @@ if(grEl){
 initHeroGlobe();
 renderCalendar();
 initMap();
+$$('#trek-tabs button').forEach(b=>b.onclick=()=>{
+  $$('#trek-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  loadWildlifeTreks(b.dataset.th);
+});
+loadWildlifeTreks('all');
 Promise.all([api('wildlife_stats'),api('wildlife_regions'),api('wildlife_globe_index')]).then(([st,regs,gidx])=>{
   S.stats=st;S.regions=regs||[];
   S.globeIdx=Array.isArray(gidx)?gidx:[];

@@ -6,7 +6,7 @@
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=5">
+<link rel="stylesheet" href="wildlife.css?v=6">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -149,6 +149,24 @@
     </div>
   </section>
 
+  <!-- BEST WILDLIFE TREKS (BRIDGE TO TRAILS) -->
+  <section class="band alt" id="wildlife-treks">
+    <div class="wrap">
+      <p class="eyebrow">Trails inside reserves</p>
+      <h2>Best wildlife treks</h2>
+      <p class="sub">Named hiking trails that run right inside mapped national parks, tiger reserves and sanctuaries — jump straight to the elevation profile &amp; GPX download on Trail maps, or inspect the reserve checklist.</p>
+      <div class="trek-tabs" id="trek-tabs" role="group" aria-label="Wildlife trek theme">
+        <button type="button" data-th="all" aria-pressed="true">All wildlife treks</button>
+        <button type="button" data-th="tiger" aria-pressed="false">Tiger reserves</button>
+        <button type="button" data-th="elephant" aria-pressed="false">Elephant forests</button>
+        <button type="button" data-th="himalaya" aria-pressed="false">High Himalaya</button>
+        <button type="button" data-th="hornbill" aria-pressed="false">Hornbill ridges</button>
+        <button type="button" data-th="easy" aria-pressed="false">Easy walks</button>
+      </div>
+      <div class="trek-grid" id="trek-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- SEASON CALENDAR -->
   <section class="band alt" id="seasons">
     <div class="wrap">
@@ -214,6 +232,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=27"></script>
-<script src="wildlife.js?v=6"></script>
+<script src="wildlife.js?v=7"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>
