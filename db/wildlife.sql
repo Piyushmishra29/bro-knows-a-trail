@@ -233,13 +233,16 @@ create or replace function api.wildlife_regions() returns json language sql stab
 $$;
 
 drop function if exists api.wildlife_region_species(text,text,boolean,text,int);
+drop function if exists api.wildlife_region_species(text,text,boolean,text,int,int);
 create or replace function api.wildlife_region_species(
   reg text,
   grp text default '',
   threatened_only boolean default false,
   q text default '',
   lim int default 60,
-  off int default 0
+  off int default 0,
+  endemic_only boolean default false,
+  nocturnal_only boolean default false
 ) returns json language plpgsql stable as $$
 begin
   if reg = 'all' or reg = '' then
@@ -253,6 +256,8 @@ begin
         from species_catalog
         where (grp = '' or lower(grp) = 'all' or lower(taxon_group) = lower(grp))
           and (not threatened_only or iucn_status in ('CR','EN','VU','NT'))
+          and (not endemic_only or coalesce(regions_count, 0) = 1)
+          and (not nocturnal_only or taxon_group = 'Bats' or common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat)')
           and (q = '' or common_name ilike '%'||q||'%' or sci_name ilike '%'||q||'%')
       )
       select json_build_object(
@@ -278,11 +283,14 @@ begin
 
   return (
     with f as (
-      select *
+      select s.*, coalesce(sc.regions_count, 1) as regions_count
       from region_species s
+      left join species_catalog sc on sc.taxon_id = s.taxon_id
       where s.region_slug = reg
         and (grp = '' or lower(grp) = 'all' or lower(s.taxon_group) = lower(grp))
         and (not threatened_only or s.is_threatened or s.iucn_status in ('CR','EN','VU','NT'))
+        and (not endemic_only or coalesce(sc.regions_count, 0) = 1)
+        and (not nocturnal_only or s.taxon_group = 'Bats' or s.common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat)')
         and (q = '' or s.common_name ilike '%'||q||'%' or s.sci_name ilike '%'||q||'%')
     )
     select json_build_object(
@@ -292,7 +300,8 @@ begin
           'taxon_id', taxon_id, 'common_name', common_name, 'sci_name', sci_name,
           'taxon_group', taxon_group, 'iucn_status', iucn_status,
           'obs_count', obs_count, 'is_threatened', is_threatened,
-          'photo_url', photo_url, 'photo_attr', photo_attr, 'inat_url', inat_url
+          'photo_url', photo_url, 'photo_attr', photo_attr, 'inat_url', inat_url,
+          'regions_count', regions_count
         ))
         from (
           select * from f

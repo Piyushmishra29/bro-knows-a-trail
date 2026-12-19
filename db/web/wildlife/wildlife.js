@@ -12,7 +12,7 @@ const NOW_M=new Date().getMonth(); // 0..11
 
 const S={
   stats:null, regions:[],
-  regSlug:'all', regGrp:'all', regThr:false, regQ:'', spOff:0, spLim:60, spTotal:0, spItems:[],
+  regSlug:'all', regGrp:'all', regThr:false, regEnd:false, regNoc:false, regQ:'', spOff:0, spLim:60, spTotal:0, spItems:[],
   c:'all', k:'all', sp:'', q:'', sort:'featured', off:0, lim:40, total:0, items:[],
   selId:null, map:null, gmap:null, gspin:true, gRaf:0, m3d:false, sat:false, parkCache:new Map(),
   spCache:new Map(), wikiCache:new Map(), spMiniMap:null,
@@ -360,6 +360,8 @@ async function loadRegionSpecies(reset=true){
       reg:S.regSlug,
       grp:S.regGrp==='all'?'':S.regGrp,
       threatened_only:S.regThr?'true':'false',
+      endemic_only:S.regEnd?'true':'false',
+      nocturnal_only:S.regNoc?'true':'false',
       q:S.regQ,
       lim:S.spLim,
       off:S.spOff
@@ -507,6 +509,52 @@ function initMap(){
   S.map=map;
 }
 
+/* ── NOAA solar / golden-hour / moon phase math + official booking portals ── */
+const TZ_OFFSET={'India':330,'Sri Lanka':330,'Nepal':345,'Bhutan':360,'Thailand':420,'Vietnam':420,'Laos':420,'Cambodia':420};
+function fmtMin(m){const t=((Math.round(m)%1440)+1440)%1440;return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`}
+function calcFieldLight(lat,lon,country){
+  const now=new Date(),tz=TZ_OFFSET[country]??330;
+  const start=new Date(Date.UTC(now.getUTCFullYear(),0,0));
+  const doy=Math.floor((now-start)/86400000);
+  const gamma=2*Math.PI/365*(doy-1);
+  const eqTime=229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
+  const decl=0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
+  const rad=lat*Math.PI/180;
+  const ha=z=>{const c=(Math.cos(z*Math.PI/180)/(Math.cos(rad)*Math.cos(decl)))-Math.tan(rad)*Math.tan(decl);return Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI};
+  const haSun=ha(90.833),haCiv=ha(96),haGold=ha(84);
+  const noon=720-4*lon-eqTime+tz;
+  // Synodic moon phase relative to known new moon (2024-01-11 11:57 UTC)
+  const syn=29.530588853;
+  const age=(((now.getTime()-Date.UTC(2024,0,11,11,57,0))/86400000)%syn+syn)%syn;
+  const illum=Math.round((1-Math.cos(2*Math.PI*age/syn))*50);
+  const phase=age<1.8?'New Moon':age<7.4?'Waxing Crescent':age<9.2?'First Quarter':age<14.8?'Waxing Gibbous':age<16.6?'Full Moon':age<22.1?'Waning Gibbous':age<23.9?'Last Quarter':'Waning Crescent';
+  const tzLbl=country==='Nepal'?'NPT':country==='Bhutan'?'BTT':(country==='India'||country==='Sri Lanka')?'IST':'ICT';
+  return {dawn:fmtMin(noon-4*haCiv),sunrise:fmtMin(noon-4*haSun),goldAM:fmtMin(noon-4*haGold),goldPM:fmtMin(noon+4*haGold),sunset:fmtMin(noon+4*haSun),moon:`${phase} · ${illum}%`,tz:tzLbl,darkSky:illum<30};
+}
+const OFFICIAL_PORTALS={
+  'Karnataka':{name:'Aranya Vihaara (Karnataka Forest Dept)',url:'https://aranyavihaara.karnataka.gov.in/'},
+  'Tamil Nadu':{name:'Trek Tamil Nadu (TN Forest Dept)',url:'https://www.trektamilnadu.com/'},
+  'Madhya Pradesh':{name:'MP Forest Safari Booking',url:'https://forest.mponline.gov.in/'},
+  'Maharashtra':{name:'Maha Ecotourism Portal',url:'https://www.mahaecotourism.gov.in/'},
+  'Uttarakhand':{name:'Corbett & UK Forest Portal',url:'https://booking.corbettgov.org/'},
+  'Rajasthan':{name:'Rajasthan FMDSS Safari Booking',url:'https://fmdss.forest.rajasthan.gov.in/'},
+  'Assam':{name:'Kaziranga / Assam Forest Portal',url:'https://www.kaziranga-national-park.com/'},
+  'Kerala':{name:'Kerala Forest Ecotourism',url:'https://www.forest.kerala.gov.in/'},
+  'Sri Lanka':{name:'Dept of Wildlife Conservation (Sri Lanka)',url:'https://www.dwc.gov.lk/'},
+  'Nepal':{name:'National Trust for Nature Conservation',url:'https://ntnc.org.np/'},
+  'Thailand':{name:'Dept of National Parks (Thailand)',url:'https://portal.dnp.go.th/'},
+};
+function portalForPark(p){
+  if(p.website&&/^https?:\/\//.test(p.website))return {name:'Official reserve website',url:p.website};
+  return OFFICIAL_PORTALS[p.collection]||OFFICIAL_PORTALS[p.country]||null;
+}
+function monsoonNote(cm){
+  if(!Array.isArray(cm)||cm.length!==12)return '';
+  const wet=cm.map((m,i)=>m[2]>=240?MONTHS[i]:null).filter(Boolean);
+  if(!wet.length)return '';
+  return `Heavy rainfall (${wet.join(', ')}) — core safari zones in many reserves close or restrict vehicle entry during peak monsoon. Confirm locally before travelling.`;
+}
+
 /* ── reserve detail sheet (#p/<id>) + live iNaturalist + Open-Meteo ── */
 function climateSVG(cm){
   if(!Array.isArray(cm)||cm.length!==12)return '';
@@ -559,6 +607,20 @@ async function openPark(id){
         <h3>5-day weather at reserve</h3>
         <div id="sh-wx" class="wx-row"><span style="grid-column:1/-1;font-size:.8rem;color:var(--dim)">Loading forecast…</span></div>
       </div>
+      ${(()=>{const L=calcFieldLight(p.y,p.x,p.country);const pr=portalForPark(p);const mn=monsoonNote(p.climate_monthly);return `<div class="sh-sec">
+        <h3>Today's safari light &amp; moon (${esc(L.tz)})</h3>
+        <div class="light-grid">
+          <div class="light-card"><small>Dawn</small><b>${L.dawn}</b></div>
+          <div class="light-card"><small>Sunrise</small><b>${L.sunrise}</b></div>
+          <div class="light-card"><small>AM Gold Ends</small><b>${L.goldAM}</b></div>
+          <div class="light-card"><small>PM Gold / Set</small><b>${L.goldPM} / ${L.sunset}</b></div>
+          <div class="light-card moon"><small>${L.darkSky?'Good bat/owl sky':'Bright moon'}</small><b>${esc(L.moon)}</b></div>
+        </div>
+        ${(pr||mn)?`<div class="portal-box" style="margin-top:.75rem">
+          ${pr?`<div><b>Permits &amp; official booking:</b> <a href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(pr.name)} ↗</a></div>`:''}
+          ${mn?`<p class="monsoon-note">${esc(mn)}</p>`:''}
+        </div>`:''}
+      </div>`})()}
       ${p.story?`<div class="sh-sec"><h3>About this reserve</h3><p class="sh-story">${esc(p.story)}</p>${p.wiki_url?`<p class="sh-cite">Source: <a href="${esc(p.wiki_url)}" target="_blank" rel="noopener">Wikipedia — ${esc(p.wiki_title||p.name)}</a> (CC BY-SA 4.0)</p>`:''}</div>`:''}
       <div class="sh-sec">
         <h3>Verified species (animals, bats, birds, insects, reptiles, amphibians)</h3>
@@ -907,6 +969,8 @@ if(hqEl){
 }
 $('#sp-q').oninput=e=>{clearTimeout(sqT);sqT=setTimeout(()=>{S.regQ=e.target.value.trim();loadRegionSpecies()},220)};
 $('#sp-thr').onchange=e=>{S.regThr=e.target.checked;loadRegionSpecies()};
+const endEl=$('#sp-end');if(endEl)endEl.onchange=e=>{S.regEnd=e.target.checked;loadRegionSpecies()};
+const nocEl=$('#sp-noc');if(nocEl)nocEl.onchange=e=>{S.regNoc=e.target.checked;loadRegionSpecies()};
 $$('#gtabs button').forEach(b=>b.onclick=()=>{
   S.regGrp=b.dataset.g;$$('#gtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   loadRegionSpecies();

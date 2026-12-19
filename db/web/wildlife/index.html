@@ -6,7 +6,7 @@
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=6">
+<link rel="stylesheet" href="wildlife.css?v=7">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -83,7 +83,9 @@
         </div>
         <div class="reg-controls">
           <input id="sp-q" type="search" placeholder="Filter species by name…" aria-label="Filter species">
-          <label class="thr-toggle"><input type="checkbox" id="sp-thr"> Threatened (IUCN) only</label>
+          <label class="thr-toggle"><input type="checkbox" id="sp-thr"> Threatened (IUCN)</label>
+          <label class="thr-toggle end"><input type="checkbox" id="sp-end"> Endemic only</label>
+          <label class="thr-toggle noc"><input type="checkbox" id="sp-noc"> Nocturnal</label>
         </div>
       </div>
 
@@ -232,6 +234,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=27"></script>
-<script src="wildlife.js?v=7"></script>
+<script src="wildlife.js?v=8"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

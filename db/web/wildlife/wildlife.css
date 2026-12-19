@@ -133,6 +133,21 @@ a{color:inherit}
 .reg-controls input{padding:.42rem .75rem;border:1px solid var(--line);border-radius:.45rem;background:#fff;font-size:.85rem;min-width:11rem}
 .thr-toggle{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .75rem;border-radius:.45rem;border:1px solid var(--line);background:#fff;font-size:.82rem;font-weight:700;cursor:pointer}
 .thr-toggle input{accent-color:var(--cr)}
+.thr-toggle.end input{accent-color:#2C7A82}
+.thr-toggle.noc input{accent-color:#4C1D95}
+
+/* Safari light, moon phase & permits planner */
+.light-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.6rem,1fr));gap:.45rem}
+.light-card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.52rem .65rem;text-align:center}
+.light-card small{display:block;font:800 .56rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:.2rem}
+.light-card b{font-size:.88rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.light-card.moon{background:#151A16;color:#F2E9CE;border-color:#2D3830}
+.light-card.moon small{color:var(--sage)}
+.light-card.moon b{color:var(--gold)}
+.portal-box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:.6rem;padding:.75rem .9rem;display:grid;gap:.45rem;font-size:.82rem}
+.portal-box a{color:var(--terra);font-weight:800;text-decoration:none}
+.portal-box a:hover{text-decoration:underline}
+.monsoon-note{margin:0;color:#78350F;background:#FEF3C7;border-radius:.45rem;padding:.45rem .65rem;font-size:.78rem}
 
 .gtabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.2rem}
 .gtabs button{display:inline-flex;align-items:center;gap:.4rem;padding:.46rem .85rem;border-radius:2rem;border:1px solid var(--line);background:var(--card);font:700 .82rem/1 var(--body);transition:all .15s}
