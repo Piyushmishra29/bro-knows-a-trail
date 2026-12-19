@@ -9,6 +9,8 @@
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="../brand/app-icon-180.png">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../brand/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin><link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
+<link rel="preload" href="vendor/maplibre-gl.js" as="script">
 <link rel="stylesheet" href="trips.css?v=7">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +25,7 @@
 
 <main id="main">
 <section class="hero" id="plan" aria-labelledby="hero-h">
-  <div class="tmap" id="tmap"><img class="poster" src="img/hero.jpg" alt="" width="1920" height="1439" fetchpriority="high"><div id="gl" aria-hidden="true"></div></div>
+  <div class="tmap" id="tmap"><img class="poster" src="img/hero-m.jpg" alt="" width="1920" height="1439" fetchpriority="high"><div id="gl" aria-hidden="true"></div></div>
   <div class="h-copy">
     <p class="status"><i aria-hidden="true"></i>Trip 001. February 2027, dates announced soon</p>
     <h1 id="hero-h">Eight days on the south coast</h1>
@@ -32,7 +34,7 @@
   </div>
   <div class="h-dock" aria-label="The plan, day by day">
     <article class="dcard" id="dcard" aria-live="polite">
-      <img id="dc-img" src="img/hero.jpg" alt="" width="1100" height="733">
+      <img id="dc-img" src="img/hero-m.jpg" alt="" width="1100" height="733">
       <div><p class="dc-w" id="dc-w">The route</p><h2 id="dc-t">Colombo, then four towns on one coast road</h2><p id="dc-p">A short flight from Bengaluru to Colombo. We pick you up at the airport and drive south together. After that every move is a short scooter ride. Pick a day to fly there.</p>
         <p class="dc-nav"><button type="button" id="dc-prev" aria-label="Previous day">Back</button><button type="button" id="dc-next">Start with day 1</button></p></div>
     </article>
@@ -142,6 +144,6 @@
 </footer>
 
 <script src="../surf/nav-switch.js?v=27"></script>
-<script src="trips.js?v=9"></script>
+<script src="trips.js?v=13"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>
