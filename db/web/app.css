@@ -715,3 +715,30 @@ body.trekking .mapctl,body.trekking .legend,body.trekking #mapwrap .maplibregl-c
 .callout .acc-mode,.callout .acc-link,.pacc .acc-mode,.pacc .acc-link{display:block;margin-top:.45rem}
 .acc-mode{font-weight:600}
 .ppop .pacc{margin:.5rem 0 0;font-size:.9rem;line-height:1.4}
+
+/* phones, list view: the map gets most of the screen, results sit in a swipeable strip; the switch opens the full list */
+@media (max-width:900px){
+ body[data-view=list]:not(.landing):not(.mlist){--sh:17.6rem}
+ body[data-view=list]:not(.landing):not(.mlist) main{grid-template-rows:minmax(0,1fr) var(--sh)}
+ body[data-view=list]:not(.landing).mlist main{grid-template-rows:0 minmax(0,1fr)}
+ body[data-view=list].mlist #mapwrap{visibility:hidden}
+ body[data-view=list]:not(.mlist) #panel{overflow:hidden;padding-bottom:0;border-radius:1rem 1rem 0 0;margin-top:-1rem;position:relative;z-index:3;box-shadow:0 -.4rem 1.4rem rgba(0,0,0,.35)}
+ body[data-view=list]:not(.landing):not(.mlist) #mtog{bottom:calc(var(--sh) + .2rem);left:auto;right:.8rem;transform:none;min-height:2.6rem;padding:0 1rem;font-size:.92rem}
+ body[data-view=list]:not(.mlist) #lhead{display:flex;align-items:baseline;gap:.6rem;padding:.75rem 1rem 0}
+ body[data-view=list]:not(.mlist) #lhead .up{order:2;margin:0 0 0 auto;min-height:0;white-space:nowrap;flex:none}
+ body[data-view=list]:not(.mlist) #lhead h2{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ body[data-view=list]:not(.mlist) #lhead>*:not(h2):not(.up){display:none!important}
+ body[data-view=list]:not(.mlist) #filters{padding:.45rem 1rem}
+ body[data-view=list]:not(.mlist) #filters .chip{min-height:2.4rem}
+ body[data-view=list]:not(.mlist) #list{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.1rem 1rem .8rem;scrollbar-width:none;align-items:flex-start;-webkit-overflow-scrolling:touch}
+ body[data-view=list]:not(.mlist) #list::-webkit-scrollbar{display:none}
+ body[data-view=list]:not(.mlist) #list>*{flex:none;align-self:center}
+ body[data-view=list]:not(.mlist) #list>.grid{display:flex;gap:.7rem;align-self:flex-start;align-items:flex-start}
+ body[data-view=list]:not(.mlist) #list>.grid>*{flex:0 0 76vw;max-width:21rem;scroll-snap-align:center}
+ body[data-view=list]:not(.mlist) #list .thumb{aspect-ratio:auto;height:6.2rem}
+ body[data-view=list]:not(.mlist) #list .card h3{font-size:1.05rem;margin:.4rem 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body[data-view=list]:not(.mlist) #list .loc{font-size:.8rem}
+ body[data-view=list]:not(.mlist) #list .meta{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;font-size:.82rem;margin-top:.15rem}
+ /* trail and place pages: a taller map strip */
+ body[data-view=detail]:not(.landing):not(.mfull) main{grid-template-rows:32dvh minmax(0,1fr)}
+}

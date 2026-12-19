@@ -308,7 +308,7 @@ function drawHome(){const L=$('#land');if(L.dataset.done||!S.areas.length)return
     if(!p.tab){const s=p.set||{},q={x1:p.b[0],y1:p.b[1],x2:p.b[2],y2:p.b[3],lim:1};if(s.named)q.named_only=true;if(s.gain)q.mingain=s.gain;if(s.len==='s')q.maxkm=2;api('explore',q).then(r=>{if(r&&r.total){const c=el('small','pn',fmt(r.total)+' trails');b.append(c)}}).catch(()=>{})}
     else b.append(el('small','pn',p.kinds?'Falls and lakes':'Our own pins'))}
   {const f=$('.fsky'),lp=$('#l-picks');if(f&&lp&&!$('.hridge',lp)){const s=f.cloneNode(true);s.setAttribute('class','hridge');s.setAttribute('aria-hidden','true');lp.prepend(s)}}
-  const byC={};S.areas.forEach(a=>{if(a.country)byC[a.country]=(byC[a.country]||0)+Number(a.trails||0)});const CN=Object.keys(byC).filter(k=>byC[k]).sort((x,y)=>byC[y]-byC[x]);CN.sort((x,y)=>(y==='India')-(x==='India'));if(CN.length)$('#lhero .lede').textContent=`${fmt(S.areas.reduce((n,r)=>n+Number(r.trails||0),0))} trails across ${CN.length} countries. Distance, climb and water points already worked out.`;
+  const byC={};S.areas.forEach(a=>{if(a.country)byC[a.country]=(byC[a.country]||0)+Number(a.trails||0)});const CN=Object.keys(byC).filter(k=>byC[k]).sort((x,y)=>byC[y]-byC[x]);CN.sort((x,y)=>(y==='India')-(x==='India'));if(CN.length)$('#lhero .lede').textContent='Treks and hikes worth the drive. Distance, climb and water points already worked out.';
   const hc=$('#hcred');hc.textContent='Map data © OpenStreetMap contributors. Terrain: Mapzen.';hc.href='#credits';hc.removeAttribute('rel');heroMap();
   api('explore',{ids:FEAT.join(','),lim:20,sort:'best'}).then(r=>{const F=$('#feat'),by=new Map(r.items.map(c=>[c.id,c]));for(const id of FEAT){const c=by.get(id);if(!c)continue;const k=tcard(c);F.append(k);$('.thumb',k)._fill()}if(!F.children.length)$('#l-feat').hidden=true}).catch(()=>$('#l-feat').hidden=true);
   const R=$('#regions'),srt=[...S.areas].sort((x,y)=>(y.trail_km||0)-(x.trail_km||0)),mxk=Math.max(...S.areas.map(a=>+a.trail_km||0));
@@ -335,7 +335,7 @@ const HANDLERS=['scrollZoom','boxZoom','dragRotate','dragPan','keyboard','double
 function extent(){const A=S.areas.filter(a=>a.trails);return A.length?[[Math.min(...A.map(a=>a.x1)),Math.min(...A.map(a=>a.y1))],[Math.max(...A.map(a=>a.x2)),Math.max(...A.map(a=>a.y2))]]:[[68,6],[97.5,36]]}
 function listNames(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||''}
 function heroFit(anim){map.fitBounds(extent(),{padding:24,duration:anim?700:0,pitch:0,bearing:0})}
-function setView(v){mfull(false);const land=v==='home'||v==='doc',was=document.body.classList.contains('landing'),first=!setView.done;setView.done=1;S.view=v;
+function setView(v){mfull(false);const land=v==='home'||v==='doc',was=document.body.classList.contains('landing'),first=!setView.done;setView.done=1;S.view=v;mfull(false);
   $('#land').hidden=v!=='home';$('#doc').hidden=v!=='doc';$('#listwrap').hidden=v!=='list';$('#detail').hidden=v!=='detail';
   if(land!==was||first){document.body.classList.toggle('landing',land);const W=$('#mapwrap');(land?$('#heromap'):$('main')).append(W);HANDLERS.forEach(h=>map[h][land?'disable':'enable']());map.resize();if(land&&v==='home')heroFit(false);if(!land&&was&&!first)map.fitBounds(extent(),{padding:20,duration:0})}
   else if(v==='home'){map.resize();heroFit(false)}
@@ -550,9 +550,10 @@ RBTN.addEventListener('click',()=>requestAnimationFrame(()=>{if(RMENU.hidden)ret
 solid();
 
 /* phones: one thing at a time. Full list by default with a map strip; the switch opens the map full screen. */
-function mfull(on){const b=document.body;if(on===undefined)on=!b.classList.contains('mfull');b.classList.toggle('mfull',!!on);const t=document.getElementById('mtog');if(t){t.querySelector('span').textContent=on?(S.view==='detail'?'Details':'List'):'Map';t.setAttribute('aria-pressed',on?'true':'false')}}
+function mfull(on){const b=document.body,t=document.getElementById('mtog'),L=S.view==='list';b.dataset.view=S.view||'';if(on===undefined)on=!b.classList.contains(L?'mlist':'mfull');b.classList.toggle('mfull',!L&&!!on);b.classList.toggle('mlist',L&&!!on);if(t){t.querySelector('span').textContent=L?(on?'Map':'List'):on?'Details':'Map';t.setAttribute('aria-pressed',on?'true':'false')}if(L&&!on){const l=document.getElementById('list');if(l)l.scrollLeft=0}}
 (function(){const t=document.createElement('button');t.id='mtog';t.type='button';t.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Zm0 0v13m6-10.500v13"/></svg><span>Map</span>';t.onclick=()=>mfull();document.body.append(t);
- const mw=document.getElementById('mapwrap');if(mw)mw.addEventListener('click',e=>{if(innerWidth<=900&&!document.body.classList.contains('mfull')&&!document.body.classList.contains('landing')&&!e.target.closest('button,a,.maplibregl-ctrl,.maplibregl-marker,.rb'))mfull(true)},true);
+ {const l=document.getElementById('list');let tm,cur;if(l)l.addEventListener('scroll',()=>{if(innerWidth>900||S.view!=='list'||document.body.classList.contains('mlist'))return;clearTimeout(tm);tm=setTimeout(()=>{const mid=innerWidth/2;let best,bd=1e9;l.querySelectorAll('.card').forEach(c=>{const r=c.getBoundingClientRect(),d=Math.abs((r.left+r.right)/2-mid);if(d<bd){bd=d;best=c}});if(best&&best!==cur){cur=best;best.onmouseenter&&best.onmouseenter()}},140)},{passive:true})}
+ const mw=document.getElementById('mapwrap');if(mw)mw.addEventListener('click',e=>{if(innerWidth<=900&&S.view!=='list'&&!document.body.classList.contains('mfull')&&!document.body.classList.contains('landing')&&!e.target.closest('button,a,.maplibregl-ctrl,.maplibregl-marker,.rb'))mfull(true)},true);
  const fold=()=>{if(innerWidth<=900)document.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact-show').forEach(a=>a.classList.remove('maplibregl-compact-show'))};setTimeout(fold,2500);setTimeout(fold,6000)})();
 
 /* region links from the crawlable pages: /#r/<region name> opens that region on the map */
