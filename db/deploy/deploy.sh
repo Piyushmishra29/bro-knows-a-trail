@@ -1,34 +1,83 @@
 #!/usr/bin/env bash
-# Ship the trail explorer to a VPS:  deploy.sh <ssh-host> [--db]
-#   without --db: sync the website and config, reload the web server (no downtime)
-#   with --db:    also dump the local database (import working tables left out),
-#                 copy it over and restore it into the server's database
+# Ship the trail explorer to a VPS:  deploy.sh <ssh-host> [--db | --rollback]
+#   no flag:     sync the website and config, reload the web server (no downtime)
+#   --db:        also ship the local database. It is restored into a second database
+#                (trails_new) beside the live one while the site keeps running; once it
+#                passes a row-count check the two swap names, which takes a few seconds.
+#                The previous database stays as trails_old until the next --db push.
+#   --rollback:  swap the live database back to trails_old (undo the last --db push)
 set -euo pipefail
-HOST="${1:?usage: deploy.sh <ssh-host> [--db]}"; WITH_DB="${2:-}"
+HOST="${1:?usage: deploy.sh <ssh-host> [--db | --rollback]}"; MODE="${2:-}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; DB="$HERE/.."; DEST=/srv/trails-stack
+
+# runs a script on the server; every docker call inside must read from /dev/null, not from this stream
+remote() { ssh "$HOST" "cd $DEST && $1 bash -s"; }
+
+SWAP="$(cat <<'SWAPEOF'
+set -euo pipefail
+trap 'docker compose up -d >/dev/null 2>&1 </dev/null' EXIT
+q() { docker compose exec -T db psql -U trails -d postgres -v ON_ERROR_STOP=1 -Atq "$@" </dev/null; }
+has() { [ "$(q -c "select count(*) from pg_database where datname='$1'")" = 1 ]; }
+has "$FROM" || { echo "no $FROM database on the server: nothing to swap"; exit 1; }
+docker compose stop api tiles >/dev/null 2>&1 </dev/null || true
+q -c "select pg_terminate_backend(pid) from pg_stat_activity where datname in ('trails','trails_new','trails_old') and pid<>pg_backend_pid()" >/dev/null
+if [ "$FROM" = trails_new ]; then
+  q -c "drop database if exists trails_old with (force)"
+  if has trails; then q -c "alter database trails rename to trails_old"; fi
+  q -c "alter database trails_new rename to trails"
+else
+  q -c "alter database trails rename to trails_swap"
+  q -c "alter database trails_old rename to trails"
+  q -c "alter database trails_swap rename to trails_old"
+fi
+docker compose up -d >/dev/null 2>&1 </dev/null
+docker compose exec -T web sh -c "find /var/cache/nginx/api /var/cache/nginx/tiles -type f -delete 2>/dev/null; nginx -s reload" </dev/null
+sleep 3
+echo "live database is now: $(docker compose exec -T db psql -U trails -d trails -Atc "select count(*)||' trails in '||count(distinct country)||' countries' from trails" </dev/null)"
+SWAPEOF
+)"
+
+if [ "$MODE" = "--rollback" ]; then
+  echo "$SWAP" | remote "FROM=trails_old"; exit 0
+fi
+
 ssh "$HOST" "mkdir -p $DEST"
-rsync -az --delete --exclude trips/concepts "$DB/web/" "$HOST:$DEST/web/"
 rsync -az "$HERE/docker-compose.prod.yml" "$HOST:$DEST/docker-compose.yml"
-# test the new web server config in a throwaway container first; a rejected config never reaches the live site
-rsync -az "$HERE/nginx.prod.conf" "$HOST:$DEST/nginx.prod.conf.new"
-ssh "$HOST" "cd $DEST && if [ -f secrets/pulse.conf ] && docker network inspect trails_inner >/dev/null 2>&1; then docker run --rm --network trails_inner -v $DEST/nginx.prod.conf.new:/etc/nginx/conf.d/default.conf:ro -v $DEST/secrets/pulse.conf:/etc/nginx/secrets/pulse.conf:ro nginx:alpine nginx -t >/dev/null 2>nginx-test.log || { cat nginx-test.log; rm -f nginx.prod.conf.new; echo 'CONFIG REJECTED: live site left untouched'; exit 1; }; fi; cat nginx.prod.conf.new > nginx.prod.conf; rm -f nginx.prod.conf.new" || exit 1
 # the server keeps its own database password; create one on first run
 ssh "$HOST" "cd $DEST && [ -f .env ] || (umask 077; echo POSTGRES_PASSWORD=\$(openssl rand -hex 24) > .env)"
-ssh "$HOST" "cd $DEST && docker compose up -d db"
-if [ "$WITH_DB" = "--db" ]; then
+
+if [ "$MODE" = "--db" ]; then
+  ssh "$HOST" "cd $DEST && docker compose up -d db"
   DUMP="$(mktemp -d)/trails.dump"
   (cd "$DB" && docker compose exec -T db pg_dump -U trails -d trails -Fc -Z 6 \
      --no-owner --exclude-table='public.osm_*' --exclude-table=public.trails_src) > "$DUMP"
+  WANT="$(cd "$DB" && docker compose exec -T db psql -U trails -d trails -Atc 'select count(*) from trails')"
   ls -lh "$DUMP"
   rsync -az --progress "$DUMP" "$HOST:$DEST/trails.dump"
-  ssh "$HOST" "cd $DEST && docker compose stop api tiles 2>/dev/null; \
-    until docker compose exec -T db pg_isready -U trails -d trails >/dev/null; do sleep 2; done; \
-    docker compose exec -T db psql -U trails -d postgres -v ON_ERROR_STOP=1 -c 'drop database if exists trails with (force)' -c 'create database trails' \
-      -c \"do \\\$\\\$begin if not exists (select 1 from pg_roles where rolname='web_anon') then create role web_anon nologin; end if; end\\\$\\\$\" && \
-    docker compose cp trails.dump db:/tmp/trails.dump && \
-    docker compose exec -T db pg_restore -U trails -d trails --no-owner -j 4 /tmp/trails.dump 2>&1 | tail -5; \
-    docker compose exec -T db rm -f /tmp/trails.dump; \
-    docker compose exec -T db psql -U trails -d trails -Atc 'analyze; select count(*) from trails' && rm -f trails.dump"
   rm -f "$DUMP"
+  # restore beside the live database; the site keeps serving the current one
+  remote "WANT=$WANT" <<'REMOTE'
+set -euo pipefail
+p() { docker compose exec -T db psql -U trails -v ON_ERROR_STOP=1 -Atq "$@" </dev/null; }
+until docker compose exec -T db pg_isready -U trails -d postgres >/dev/null 2>&1 </dev/null; do sleep 2; done
+p -d postgres -c "drop database if exists trails_new with (force)" -c "create database trails_new" \
+  -c "do \$\$begin if not exists (select 1 from pg_roles where rolname='web_anon') then create role web_anon nologin; end if; end\$\$"
+docker compose cp trails.dump db:/tmp/trails.dump </dev/null
+docker compose exec -T db pg_restore -U trails -d trails_new --no-owner -j 4 /tmp/trails.dump </dev/null 2>&1 | tail -5 || true
+docker compose exec -T db rm -f /tmp/trails.dump </dev/null; rm -f trails.dump
+p -d trails_new -c "analyze" -c "do \$\$begin
+  if to_regclass('public.site_stats') is not null then refresh materialized view public.site_stats; end if;
+  if to_regprocedure('public.refresh_site_tech()') is not null then perform public.refresh_site_tech(); end if; end\$\$"
+GOT="$(p -d trails_new -c 'select count(*) from trails')"
+if [ "$GOT" != "$WANT" ]; then echo "RESTORE CHECK FAILED: expected $WANT trails, got $GOT. Live site left untouched; trails_new kept for inspection."; exit 1; fi
+echo "restored $GOT trails into trails_new"
+REMOTE
 fi
+
+rsync -az --delete --exclude trips/concepts "$DB/web/" "$HOST:$DEST/web/"
+# test the new web server config in a throwaway container first; a rejected config never reaches the live site
+rsync -az "$HERE/nginx.prod.conf" "$HOST:$DEST/nginx.prod.conf.new"
+ssh "$HOST" "cd $DEST && if [ -f secrets/pulse.conf ] && docker network inspect trails_inner >/dev/null 2>&1; then docker run --rm --network trails_inner -v $DEST/nginx.prod.conf.new:/etc/nginx/conf.d/default.conf:ro -v $DEST/secrets/pulse.conf:/etc/nginx/secrets/pulse.conf:ro nginx:alpine nginx -t >/dev/null 2>nginx-test.log || { cat nginx-test.log; rm -f nginx.prod.conf.new; echo 'CONFIG REJECTED: live site left untouched'; exit 1; }; fi; cat nginx.prod.conf.new > nginx.prod.conf; rm -f nginx.prod.conf.new" || exit 1
+
+if [ "$MODE" = "--db" ]; then echo "$SWAP" | remote "FROM=trails_new"; fi
 ssh "$HOST" "cd $DEST && docker compose up -d && docker compose exec -T web nginx -s reload && sleep 2 && docker compose ps --format '{{.Name}} {{.Status}}' && docker exec site-trails wget -qO- 'http://127.0.0.1/api/rpc/areas' | head -c 120"
