@@ -57,6 +57,25 @@ COUNTRY_META = {
         "photo_code": "r-tw",
         "match_words": ("taiwan", "yushan", "xueshan", "taroko", "alishan", "hehuanshan", "mountain", "park", "trail", "lake", "valley", "gorge", "peak", "forest", "waterfall"),
         "hero_queries": ("Yushan Taiwan", "Taroko Gorge", "Hehuanshan", "Xueshan Taiwan"),
+        "hero_wiki_titles": ("Hehuanshan", "Yushan (mountain)", "Taroko National Park", "Xueshan"),
+    },
+    "Kazakhstan": {
+        "photo_code": "r-kz",
+        "match_words": ("kazakh", "alatau", "tian shan", "tien shan", "altai", "charyn", "kolsai", "kaindy", "almaty", "mountain", "park", "lake", "valley", "canyon", "peak", "glacier"),
+        "hero_queries": ("Kolsai Lakes", "Charyn Canyon", "Ile-Alatau National Park", "Big Almaty Lake"),
+        "hero_wiki_titles": ("Kolsai Lakes National Park", "Charyn Canyon", "Ile-Alatau National Park", "Big Almaty Lake"),
+    },
+    "Malaysia": {
+        "photo_code": "r-my",
+        "match_words": ("malays", "borneo", "sabah", "sarawak", "kinabalu", "taman negara", "mulu", "cameron", "penang", "mountain", "park", "forest", "cave", "peak", "waterfall", "ridge"),
+        "hero_queries": ("Mount Kinabalu", "Gunung Mulu National Park", "Taman Negara", "Cameron Highlands"),
+        "hero_wiki_titles": ("Mount Kinabalu", "Gunung Mulu National Park", "Taman Negara", "Cameron Highlands"),
+    },
+    "Philippines": {
+        "photo_code": "r-ph",
+        "match_words": ("philippine", "luzon", "mindanao", "visayas", "cordillera", "pulag", "apo", "mayon", "pinatubo", "batad", "banaue", "mountain", "volcano", "park", "lake", "ridge", "peak", "falls"),
+        "hero_queries": ("Mount Pulag", "Mayon Volcano", "Mount Apo", "Banaue Rice Terraces"),
+        "hero_wiki_titles": ("Mount Pulag", "Mayon", "Mount Apo", "Banaue Rice Terraces"),
     },
 }
 
@@ -194,6 +213,21 @@ def best_window(clim):
     return bm, note
 
 
+def save_hero_image(thumb, code, em, title, page):
+    req = urllib.request.Request(thumb, headers={"User-Agent": UA})
+    raw = urllib.request.urlopen(req, timeout=25).read()
+    im = Image.open(BytesIO(raw)).convert("RGB")
+    if im.width < 800 or im.height < 480:
+        return None
+    if im.width > 1200:
+        im = im.resize((1200, int(im.height * 1200 / im.width)), Image.LANCZOS)
+    im.save(os.path.join(PDIR, f"{code}.jpg"), "JPEG", quality=82, optimize=True)
+    im.save(os.path.join(PDIR, f"{code}.jpg.webp"), "WEBP", quality=78, method=4)
+    lic = strip_html((em.get("LicenseShortName") or {}).get("value", ""))
+    author = strip_html((em.get("Artist") or {}).get("value", "")) or "Wikimedia Commons contributor"
+    return {"by": author[:80], "lic": lic[:40], "url": page, "t": title.replace("File:", "").rsplit(".", 1)[0].replace("_", " ")[:120]}
+
+
 def download_region_photo(country, meta):
     code = meta["photo_code"]
     jpg_p = os.path.join(PDIR, f"{code}.jpg")
@@ -201,26 +235,71 @@ def download_region_photo(country, meta):
     if os.path.exists(jpg_p) and os.path.exists(webp_p) and os.path.getsize(jpg_p) > 20000:
         print(f"[RegionPhoto] {country}: {code}.jpg already downloaded, keeping", flush=True)
         return "EXISTING"
-    for q in meta["hero_queries"]:
-        ph = commons_photo(q, country, min_w=900, min_h=500)
-        time.sleep(0.4)
-        if not ph or ph["w"] < ph["h"]:
-            continue
-        try:
-            req = urllib.request.Request(ph["thumb"], headers={"User-Agent": UA})
-            raw = urllib.request.urlopen(req, timeout=25).read()
-            im = Image.open(BytesIO(raw)).convert("RGB")
-            if im.width < 700 or im.height < 400:
+    bad_re = re.compile(r"(map|locator|coat|flag|logo|diagram|stamp|chart|banner|icon|svg|animation|gif|poster|sign|plaque|ticket|entrance|headquarters|building|office|parking|road|bus|train)", re.I)
+
+    # 1. Try Wikipedia pageimages first for iconic landscape photos
+    for title in meta.get("hero_wiki_titles", ()):
+        wd = get_json("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({
+            "action": "query", "titles": title, "prop": "pageimages", "piprop": "original|name", "format": "json"
+        }))
+        pages = ((wd or {}).get("query") or {}).get("pages") or {}
+        for pg in pages.values():
+            fname = pg.get("pageimage")
+            if not fname or bad_re.search(fname):
                 continue
-            if im.width > 1200:
-                im = im.resize((1200, int(im.height * 1200 / im.width)), Image.LANCZOS)
-            im.save(jpg_p, "JPEG", quality=82, optimize=True)
-            im.save(webp_p, "WEBP", quality=78, method=4)
-            out = {"by": ph["author"], "lic": ph["license"], "url": ph["page"], "t": ph["title"]}
-            print(f"[RegionPhoto] {country}: saved {code}.jpg & {code}.jpg.webp ({im.size[0]}x{im.size[1]}) -> {json.dumps(out)}", flush=True)
-            return out
-        except Exception:
-            continue
+            cd = get_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+                "action": "query", "titles": f"File:{fname}", "prop": "imageinfo",
+                "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1200, "format": "json"
+            }))
+            for cpg in (((cd or {}).get("query") or {}).get("pages") or {}).values():
+                ii = (cpg.get("imageinfo") or [None])[0]
+                if not ii or ii.get("mime") != "image/jpeg":
+                    continue
+                w, h = ii.get("width") or 0, ii.get("height") or 0
+                if w < 1000 or h < 600 or not (1.25 <= (w / h) <= 2.2):
+                    continue
+                em = ii.get("extmetadata") or {}
+                lic = strip_html((em.get("LicenseShortName") or {}).get("value", ""))
+                if not FREE_RE.search(lic):
+                    continue
+                try:
+                    out = save_hero_image(ii.get("thumburl") or ii.get("url"), code, em, fname, ii.get("descriptionurl") or "")
+                    if out:
+                        print(f"[RegionPhoto] {country}: saved {code}.jpg & .webp from Wiki({title}) -> {json.dumps(out)}", flush=True)
+                        return out
+                except Exception:
+                    continue
+        time.sleep(0.3)
+
+    # 2. Fallback: Commons bitmap search with strict JPEG & aspect ratio checks
+    for q in meta["hero_queries"]:
+        d = get_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+            "action": "query", "generator": "search", "gsrsearch": f"{q} filetype:bitmap",
+            "gsrnamespace": 6, "gsrlimit": 12, "prop": "imageinfo",
+            "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1200, "format": "json"
+        }))
+        for pg in (((d or {}).get("query") or {}).get("pages") or {}).values():
+            ftitle = pg.get("title") or ""
+            if bad_re.search(ftitle):
+                continue
+            ii = (pg.get("imageinfo") or [None])[0]
+            if not ii or ii.get("mime") != "image/jpeg":
+                continue
+            w, h = ii.get("width") or 0, ii.get("height") or 0
+            if w < 1000 or h < 600 or not (1.25 <= (w / h) <= 2.2):
+                continue
+            em = ii.get("extmetadata") or {}
+            lic = strip_html((em.get("LicenseShortName") or {}).get("value", ""))
+            if not FREE_RE.search(lic):
+                continue
+            try:
+                out = save_hero_image(ii.get("thumburl") or ii.get("url"), code, em, ftitle, ii.get("descriptionurl") or "")
+                if out:
+                    print(f"[RegionPhoto] {country}: saved {code}.jpg & .webp -> {json.dumps(out)}", flush=True)
+                    return out
+            except Exception:
+                continue
+        time.sleep(0.4)
     print(f"[RegionPhoto] {country}: FAILED to find suitable landscape CC/PD photo", flush=True)
     return None
 

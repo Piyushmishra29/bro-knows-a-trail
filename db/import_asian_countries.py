@@ -95,18 +95,62 @@ COUNTRIES = {
         "keep_non_latin_as_named": True,
         "park_match_extra": r"national park|forest recreation|nature reserve|wildlife refuge|scenic area",
     },
+    "kazakhstan": {
+        "country": "Kazakhstan",
+        "url": "https://download.geofabrik.de/asia/kazakhstan-latest.osm.pbf",
+        "photo_code": "r-kz",
+        "extra_kw": (
+            r"alatau|ile-alatau|almaty|charyn|kolsai|kaindy|altai|belukha|koton-karagai|"
+            r"katon-karagay|burabay|borovoe|bayanaul|aksu|zhabagly|karkaraly|shymbulak|"
+            r"kok-zhailau|furmanov|pik|shyn|kol|say|ushchelye|pereval"
+        ),
+        "dedup_against": ["Kyrgyzstan"],
+        "town_max_km": 80,
+        "keep_non_latin_as_named": False,
+        "park_match_extra": r"national park|strictly protected|zapovednik|nature reserve|zakaznik",
+    },
+    "malaysia": {
+        "country": "Malaysia",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei-latest.osm.pbf",
+        "photo_code": "r-my",
+        "extra_kw": (
+            r"kinabalu|taman\s+negara|cameron|tahan|fraser|mulu|penang\s+hill|trusmadi|"
+            r"korbu|gayong|yong\s+belar|yong\s+yap|bintang|nuang|ledang|ophir|broga|"
+            r"tabur|santubong|bako|crocker|maliau|danum|gunung|bukit|air\s+terjun|laluan|denai|hutan"
+        ),
+        "dedup_against": ["Thailand"],
+        "exclude_bboxes": [(103.58, 1.15, 104.09, 1.475), (114.05, 4.00, 115.37, 5.06)],
+        "town_max_km": 50,
+        "keep_non_latin_as_named": False,
+        "park_match_extra": r"national park|state park|forest reserve|wildlife reserve|nature reserve",
+    },
+    "philippines": {
+        "country": "Philippines",
+        "url": "https://download.geofabrik.de/asia/philippines-latest.osm.pbf",
+        "photo_code": "r-ph",
+        "extra_kw": (
+            r"pulag|apo|pinatubo|batad|banaue|ulap|kitanglad|halcon|mayon|sagada|kanlaon|"
+            r"guiting-guiting|banahaw|makiling|maculot|batulao|pico\s+de\s+loro|talamitam|"
+            r"daraitan|marami|tapulao|amuyao|dulang-dulang|kalatungan|hibok|taal|mt\.|mount|"
+            r"bundok|falls|ridge|summit"
+        ),
+        "dedup_against": [],
+        "town_max_km": 40,
+        "keep_non_latin_as_named": False,
+        "park_match_extra": r"national park|natural park|protected landscape|forest reserve|wildlife sanctuary",
+    },
 }
 
-# Extended Cyrillic -> Latin transliteration (Mongolian + Kyrgyz + Tajik + Russian)
+# Extended Cyrillic -> Latin transliteration (Mongolian + Kyrgyz + Tajik + Kazakh + Russian)
 CYR_MAP = {
-    "А": "A", "а": "a", "Б": "B", "б": "b", "В": "V", "в": "v", "Г": "G", "г": "g",
+    "А": "A", "а": "a", "Ә": "Ä", "ә": "ä", "Б": "B", "б": "b", "В": "V", "в": "v", "Г": "G", "г": "g",
     "Ғ": "Gh", "ғ": "gh", "Д": "D", "д": "d", "Е": "Ye", "е": "ye", "Ё": "Yo", "ё": "yo",
     "Ж": "J", "ж": "j", "З": "Z", "з": "z", "И": "I", "и": "i", "Ӣ": "Ī", "ӣ": "ī",
-    "Й": "I", "й": "i", "К": "K", "к": "k", "Қ": "Q", "қ": "q", "Л": "L", "л": "l",
+    "Й": "I", "й": "i", "І": "I", "і": "i", "К": "K", "к": "k", "Қ": "Q", "қ": "q", "Л": "L", "л": "l",
     "М": "M", "м": "m", "Н": "N", "н": "n", "Ң": "Ng", "ң": "ng", "О": "O", "о": "o",
     "Ө": "Ö", "ө": "ö", "П": "P", "п": "p", "Р": "R", "р": "r", "С": "S", "с": "s",
-    "Т": "T", "т": "t", "У": "U", "у": "u", "Ӯ": "Ū", "ӯ": "ū", "Ү": "Ü", "ү": "ü",
-    "Ф": "F", "ф": "f", "Х": "Kh", "х": "kh", "Ҳ": "H", "ҳ": "h", "Ц": "Ts", "ц": "ts",
+    "Т": "T", "т": "t", "У": "U", "у": "u", "Ӯ": "Ū", "ӯ": "ū", "Ұ": "Ū", "ұ": "ū", "Ү": "Ü", "ү": "ü",
+    "Ф": "F", "ф": "f", "Х": "Kh", "х": "kh", "Ҳ": "H", "ҳ": "h", "Һ": "H", "һ": "h", "Ц": "Ts", "ц": "ts",
     "Ч": "Ch", "ч": "ch", "Ҷ": "J", "ҷ": "j", "Ш": "Sh", "ш": "sh", "Щ": "Shch", "щ": "shch",
     "Ы": "Y", "ы": "y", "Э": "E", "э": "e", "Ю": "Yu", "ю": "yu", "Я": "Ya", "я": "ya",
     "Ъ": "", "ъ": "", "Ь": "", "ь": "",
@@ -340,6 +384,23 @@ def sql_countries(countries):
     return ", ".join("'" + c.replace("'", "''") + "'" for c in countries)
 
 
+def in_excluded_bbox(lon, lat, bboxes):
+    for x1, y1, x2, y2 in bboxes or ():
+        if x1 <= lon <= x2 and y1 <= lat <= y2:
+            return True
+    return False
+
+
+def exclude_sql_clause(col, bboxes):
+    if not bboxes:
+        return ""
+    parts = [
+        f"st_intersects({col}, st_makeenvelope({x1}, {y1}, {x2}, {y2}, 4326))"
+        for x1, y1, x2, y2 in bboxes
+    ]
+    return " OR ".join(parts)
+
+
 def load_parks(cur, slug, cdir, cfg):
     country = cfg["country"]
     cur.execute("DELETE FROM public.parks WHERE country = %s;", (country,))
@@ -399,6 +460,11 @@ def load_parks(cur, slug, cdir, cfg):
             WHERE country = %s;
             DELETE FROM public.parks WHERE country = %s AND coalesce(area_km2, 0) < 1.0;
         """, (country, country))
+        ex_sql = exclude_sql_clause("st_pointonsurface(geom)", cfg.get("exclude_bboxes"))
+        if ex_sql:
+            cur.execute(f"DELETE FROM public.parks WHERE country = %s AND ({ex_sql});", (country,))
+            if cur.rowcount:
+                print(f"[Parks] {country}: excluded {cur.rowcount} parks in excluded bboxes", flush=True)
         if cfg["dedup_against"]:
             in_list = sql_countries(cfg["dedup_against"])
             cur.execute(f"""
@@ -443,6 +509,8 @@ def load_places_and_towns(cur, slug, cdir, cfg):
         if not nm:
             continue
         lon, lat = g["coordinates"][:2]
+        if in_excluded_bbox(lon, lat, cfg.get("exclude_bboxes")):
+            continue
         place_tag = (p.get("place") or "").lower()
         if place_tag in ("city", "town", "village", "hamlet"):
             tk = (nm.lower(), round(lat, 2), round(lon, 2))
@@ -534,6 +602,8 @@ def load_features(cur, slug, cdir, cfg):
         else:
             continue
         lon, lat = g["coordinates"][:2]
+        if in_excluded_bbox(lon, lat, cfg.get("exclude_bboxes")):
+            continue
         nm = clean_name(p, 100) or None
         ele_raw = str(p.get("ele") or "").replace(",", "").strip()
         ele_m = int(float(ele_raw)) if re.match(r"^-?\d+(?:\.\d+)?$", ele_raw) else None
@@ -611,6 +681,9 @@ def load_relations(conn, slug, cdir, cfg):
             continue
         lines = [wg[w] for w in wids if w in wg]
         if not lines:
+            continue
+        mid = lines[0][len(lines[0]) // 2]
+        if in_excluded_bbox(mid[0], mid[1], cfg.get("exclude_bboxes")):
             continue
         km_v = sum(sum(km_dist(a, b) for a, b in zip(l, l[1:])) for l in lines)
         if km_v < 0.4 or km_v > 300:
@@ -696,7 +769,7 @@ def load_paths_and_tracks(conn, slug, cdir, cfg):
     dedup_in = sql_countries(dedup_countries)
 
     cur = conn.cursor()
-    cur.execute("SET work_mem = '512MB';")
+    cur.execute("SET work_mem = '1GB';")
     cur.execute("DROP TABLE IF EXISTS imp_urban, imp_ways, imp_pk_sub, imp_keep, imp_cl, imp_cand, imp_pts, imp_dup, imp_dedup;")
 
     # Urban polygons
@@ -776,7 +849,11 @@ def load_paths_and_tracks(conn, slug, cdir, cfg):
         tnamed = bool(has_sig)
         sac = (p.get("sac_scale") or "").lower()
         oid = abs(int(p.get("@id", 0) or 0))
-        wkt = "SRID=4326;LINESTRING(" + ",".join(f"{c[0]:.6f} {c[1]:.6f}" for c in g["coordinates"]) + ")"
+        coords = g["coordinates"]
+        mid = coords[len(coords) // 2]
+        if in_excluded_bbox(mid[0], mid[1], cfg.get("exclude_bboxes")):
+            continue
+        wkt = "SRID=4326;LINESTRING(" + ",".join(f"{c[0]:.6f} {c[1]:.6f}" for c in coords) + ")"
         batch.append((oid, hw, nm, sac, surf, "t" if tnamed else "f", wkt))
         kept += 1
         if len(batch) >= 15000:

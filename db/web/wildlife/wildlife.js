@@ -334,7 +334,16 @@ function renderSeasonCards(items){
   if(sub)sub.textContent=`Peak ${MONTHS[NOW_M]} sighting windows across South & Southeast Asia, scored from 30-year NASA POWER climate normals and verified park checklists.`;
   const row=$('#season-row');
   if(!row||!pool.length)return;
-  const picks=pool.slice(0,4);
+  const picks=[];
+  const seenPh=new Set();
+  for(const p of pool){
+    if(picks.length>=4)break;
+    if(!p.photo||!seenPh.has(p.photo)){picks.push(p);if(p.photo)seenPh.add(p.photo);}
+  }
+  if(picks.length<4){
+    const pickedIds=new Set(picks.map(p=>p.id));
+    for(const p of pool){if(picks.length>=4)break;if(!pickedIds.has(p.id))picks.push(p);}
+  }
   row.innerHTML=picks.map(p=>`<a class="scard" href="#p/${p.id}" data-pid="${p.id}">
     <div class="sc-ph">
       ${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="sc-no">${esc(p.country)}</div>`}
@@ -585,7 +594,7 @@ function initMap(){
 }
 
 /* ── NOAA solar / golden-hour / moon phase math + official booking portals ── */
-const TZ_OFFSET={'India':330,'Sri Lanka':330,'Nepal':345,'Bhutan':360,'Thailand':420,'Vietnam':420,'Laos':420,'Cambodia':420,'Mongolia':480,'Kyrgyzstan':360,'Tajikistan':300,'Pakistan':300,'Taiwan':480};
+const TZ_OFFSET={'India':330,'Sri Lanka':330,'Nepal':345,'Bhutan':360,'Thailand':420,'Vietnam':420,'Laos':420,'Cambodia':420,'Mongolia':480,'Kyrgyzstan':360,'Tajikistan':300,'Pakistan':300,'Taiwan':480,'Kazakhstan':300,'Malaysia':480,'Philippines':480};
 function fmtMin(m){const t=((Math.round(m)%1440)+1440)%1440;return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`}
 function calcFieldLight(lat,lon,country){
   const now=new Date(),tz=TZ_OFFSET[country]??330;
