@@ -15,12 +15,12 @@
   const P={blr:[77.7068,13.1986,'Bengaluru',0,8.5],cmb:[79.8885,7.1764,'Colombo airport',0,11.5],aha:[80.3621,5.9735,'Ahangama',22,14.3],wel:[80.4297,5.9737,'Weligama',8,13.9],mir:[80.4581,5.9482,'Mirissa',30,14.5],hir:[80.7078,5.9628,'Hiriketiya',6,15]};
   /* day: [where, title, text, photo, focus]. focus is a place key, 'leg:N' (N = index in route.json) or 'all' */
   const DAYS=[
-    ['Bengaluru to Ahangama','Land and settle','About an hour and a half in the air from Bengaluru to Colombo, then the airport pickup and the drive south, 165 km down the west coast. Claim your room, toes in the water by sunset, first dinner out together.','img/stay.jpg','leg:0'],
-    ['Ahangama','Ease in','Slow morning, your surf lesson at Weligama bay, a café crawl through Ahangama and the first proper sunset session.','img/ahangama.jpg','aha'],
+    ['Bengaluru to Ahangama','Land and settle','About an hour and a half in the air from Bengaluru to Colombo, then the airport pickup and the drive south, 165 km down the west coast. Claim your room, toes in the water by sunset, first dinner out together.','img/t26/flight.jpg','leg:0'],
+    ['Ahangama','Ease in','Slow morning, your surf lesson at Weligama bay, a café crawl through Ahangama and the first proper sunset session.','img/t26/surf1.jpg','aha'],
     ['Ahangama to Weligama','Move east','Scooter convoy up the coast to the Weligama base, 9 km. Golden-hour swim, then the party chapter opens.','img/scooter.jpg','leg:1'],
     ['Weligama','Beach day','A full beach day, then out to the Mirissa beach clubs for the first big night.','img/party.jpg','wel'],
     ['Mirissa','The big one','Secret Beach and Coconut Tree Hill in the morning, a long lazy afternoon, then the night everyone flies here for.','img/mirissa.jpg','mir'],
-    ['Weligama to Hiriketiya','Reset','Recovery brunch, the scenic 40 km coastal drive east, sunset yoga in the last villa and an early night.','img/tuktuk.jpg','leg:3'],
+    ['Weligama to Hiriketiya','Reset','Recovery brunch, the scenic 40 km coastal drive east, sunset yoga in the last villa and an early night.','img/t26/tuk.jpg','leg:3'],
     ['Hiriketiya','Stillness','Horseshoe bay, jungle walks and your spa session. Then a farewell night and one last look at the coast.','img/self.jpg','hir'],
     ['Back to Colombo','Last swim','Slow morning, a final swim and the airport transfer home, already planning the next one.','img/closing.jpg','all']
   ];
@@ -34,10 +34,10 @@
     hir:['Days 6 to 8. Two nights in a villa','Hiriketiya','The horseshoe cove where jungle meets swell. We end here on purpose.',['Sunset yoga','Spa session','Farewell night'],'img/hiriketiya.jpg']};
   /* what is there: two or three small cards that open beside the stop's card. [icon, title, line] */
   const HERE={
-    aha:[['cup','Cafés','Two or three good ones, a short scooter ride apart'],['wave','Surf','Reef breaks out front, boards to hire in town'],['steam','Massage and sauna','Both in town, for the slow afternoons']],
-    wel:[['wave','Your surf lesson','One lesson is included, in the beginner bay'],['sun','Beach day','A full day on the sand, a swim at golden hour'],['moon','Nights out','Mirissa beach clubs, ten minutes away']],
-    mir:[['palm','Coconut Tree Hill','The palm-covered headland above the bay'],['wave','Secret Beach','A morning swim away from the crowd'],['moon','Beach clubs','The big night of the trip']],
-    hir:[['leaf','Yoga at the villa','Included, on the deck'],['steam','Spa session','One luxury session is included'],['sun','Horseshoe bay','Jungle walks and a calm swim']]};
+    aha:[['cup','Cafés','Two or three good ones, a short scooter ride apart','s-cafe1'],['wave','Surf','Reef breaks out front, boards to hire in town','s-surf1'],['steam','Massage and sauna','Both in town, for the slow afternoons','s-self']],
+    wel:[['wave','Your surf lesson','One lesson is included, in the beginner bay','s-surf4'],['sun','Beach day','A full day on the sand, a swim at golden hour','s-weligama'],['moon','Nights out','Mirissa beach clubs, ten minutes away','s-party']],
+    mir:[['palm','Coconut Tree Hill','The palm-covered headland above the bay'],['wave','Secret Beach','A morning swim away from the crowd'],['moon','Beach clubs','The big night of the trip','s-party']],
+    hir:[['leaf','Yoga at the villa','Included, on the deck'],['steam','Spa session','One luxury session is included','s-self'],['sun','Horseshoe bay','Jungle walks and a calm swim','s-hiriketiya']]};
   const ICON={cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3"/>',
     wave:'<path d="M2 15c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3M7 9c2-4 7-5 10-2-2 0-3 1-3 3"/>',
     steam:'<path d="M8 4c-2 3 2 4 0 7M12 4c-2 3 2 4 0 7M16 4c-2 3 2 4 0 7M4 15h16v2a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>',
@@ -89,7 +89,7 @@
     pc.classList.remove('open');const p=P[k];pcM.setLngLat([p[0],p[1]]).addTo(map);pc.innerHTML=html+'<button type="button" class="pc-x" aria-label="Close this card">Close</button>';
     const open=()=>{clearTimeout(pcT);pc.classList.add('open')};if(calm)open();else{map.once('moveend',open);pcT=setTimeout(open,3200)}}
   function cardOff(){clearTimeout(pcT);if(pc)pc.classList.remove('open')}
-  const placeCard=k=>{const d=PLACE[k];return (d[4]?`<img src="${d[4]}" alt="">`:'')+`<div class="pc-b"><p class="pc-k">${esc(d[0])}</p><h3>${esc(d[1])}</h3><p class="pc-l">${esc(d[2])}</p>${d[3].length?'<ul>'+d[3].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}</div>`+(HERE[k]?'<ol class="pm">'+HERE[k].map(h=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[h[0]]}</svg><b>${esc(h[1])}</b><span>${esc(h[2])}</span></li>`).join('')+'</ol>':'')};
+  const placeCard=k=>{const d=PLACE[k];return (d[4]?`<img src="${d[4]}" alt="">`:'')+`<div class="pc-b"><p class="pc-k">${esc(d[0])}</p><h3>${esc(d[1])}</h3><p class="pc-l">${esc(d[2])}</p>${d[3].length?'<ul>'+d[3].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}</div>`+(HERE[k]?'<ol class="pm">'+HERE[k].map(h=>`<li>${h[3]?`<img src="img/t26/${h[3]}.jpg" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[h[0]]}</svg>`}<b>${esc(h[1])}</b><span>${esc(h[2])}</span></li>`).join('')+'</ol>':'')};
   const mins=m=>m>=60?`${Math.floor(m/60)} h ${Math.round(m%60/5)*5||''}`.trim()+(Math.round(m%60/5)*5?' min':''):`${Math.round(m)} min`;
   const legCard=(k,t,ks)=>{const km=ks.reduce((s,i)=>s+legs[i].km,0),mn=ks.reduce((s,i)=>s+legs[i].min,0);return `<div class="pc-b"><p class="pc-k">${esc(k)}</p><h3>${esc(t)}</h3><p class="pc-l">${Math.round(km)} km by road, about ${mins(mn)}.</p></div>`};
   const wide=()=>innerWidth>=900;
