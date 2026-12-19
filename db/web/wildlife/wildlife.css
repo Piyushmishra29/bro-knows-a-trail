@@ -243,6 +243,33 @@ a{color:inherit}
 .mleg span{display:inline-flex;align-items:center;gap:.3rem}
 .mleg i{width:.65rem;height:.65rem;border-radius:.2rem;display:inline-block}
 
+/* Wildlife near a spot */
+.near-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:1.25rem 0 .7rem}
+.near-search{position:relative;flex:1;min-width:14rem;max-width:26rem}
+.near-search>svg{position:absolute;left:.85rem;top:50%;width:1rem;height:1rem;transform:translateY(-50%);color:var(--dim)}
+.near-search input{width:100%;padding:.56rem .85rem .56rem 2.35rem;border:1px solid var(--line);border-radius:.55rem;background:#fff;font-size:.88rem}
+.near-sug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + .25rem);background:#fff;border:1px solid var(--line);border-radius:.55rem;box-shadow:0 12px 28px -10px rgba(21,26,22,.28);overflow:hidden;max-height:16rem;overflow-y:auto}
+.near-sug[hidden]{display:none}
+.near-sug button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.52rem .75rem;border:0;border-bottom:1px solid var(--paper);background:#fff;text-align:left;font-size:.82rem}
+.near-sug button:hover{background:var(--paper)}
+.near-sug small{color:var(--dim);font-size:.72rem;white-space:nowrap}
+.near-bar .btn.outline{background:#fff;border:1px solid var(--line);color:var(--ink);padding:.52rem .85rem;font-size:.8rem}
+.near-bar .btn.outline[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+.near-hubs{display:flex;flex-wrap:wrap;gap:.38rem;align-items:center;margin-bottom:1.2rem}
+.near-hubs span{font:800 .64rem/1 var(--body);letter-spacing:var(--track);text-transform:uppercase;color:var(--dim);margin-right:.2rem}
+.near-hubs button{padding:.28rem .7rem;border-radius:2rem;border:1px solid var(--line);background:var(--card);font:700 .76rem/1 var(--body);transition:all .15s}
+.near-hubs button:hover,.near-hubs button[aria-pressed=true]{background:var(--deep);color:#F2E9CE;border-color:var(--deep)}
+.near-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;padding:.8rem 1rem;border-radius:.75rem;background:var(--card);border:1px solid var(--line);margin-bottom:1rem;font-size:.86rem}
+.near-summary strong{color:var(--terra)}
+.near-parks{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.7rem;margin-bottom:1.2rem}
+.near-pk{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.65rem .8rem;border-radius:.7rem;background:#fff;border:1px solid var(--line);text-align:left;transition:all .15s}
+.near-pk:hover{border-color:var(--terra);box-shadow:0 6px 16px -10px rgba(21,26,22,.2)}
+.near-pk b{display:block;font:800 .92rem/1.15 var(--disp);color:var(--ink)}
+.near-pk small{display:block;font-size:.74rem;color:var(--dim);margin-top:.12rem}
+.near-dist{font:800 .78rem/1 var(--disp);color:var(--terra);white-space:nowrap;font-variant-numeric:tabular-nums}
+.near-sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:.7rem}
+.near-live{margin-top:1rem}
+
 /* Best wildlife treks bridge */
 .trek-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 1.25rem}
 .trek-tabs button{padding:.44rem .86rem;border-radius:2rem;border:1px solid var(--line);background:#fff;font:700 .78rem/1 var(--body);transition:all .15s}

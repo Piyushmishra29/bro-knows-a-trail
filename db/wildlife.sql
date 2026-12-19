@@ -4,6 +4,8 @@ do $$ begin
 end $$;
 
 grant select on public.parks to web_anon;
+grant select on public.places to web_anon;
+grant select on public.trails to web_anon;
 grant select on public.park_species to web_anon;
 grant select on public.wildlife_regions to web_anon;
 grant select on public.region_species to web_anon;
@@ -435,6 +437,128 @@ create or replace function api.wildlife_treks(
              score desc nulls last, id
     limit least(greatest(lim, 1), 36)
   ) x;
+$$;
+
+create or replace function api.wildlife_place_search(
+  q text,
+  lim int default 8
+) returns json language sql stable as $$
+  with s as (
+    select name, kind, country,
+           round(st_y(st_centroid(st_envelope(geom)))::numeric, 4)::float as lat,
+           round(st_x(st_centroid(st_envelope(geom)))::numeric, 4)::float as lon,
+           case when lower(name) = lower(q) then 0 when lower(name) like lower(q)||'%' then 1 else 2 end as rk,
+           0 as src
+    from parks
+    where q <> '' and name ilike '%'||q||'%'
+    union all
+    select name, kind, country,
+           round(st_y(geom)::numeric, 4)::float as lat,
+           round(st_x(geom)::numeric, 4)::float as lon,
+           case when lower(name) = lower(q) then 0 when lower(name) like lower(q)||'%' then 1 else 2 end as rk,
+           1 as src
+    from places
+    where q <> '' and name ilike '%'||q||'%'
+  ),
+  dedup as (
+    select distinct on (lower(name), country) *
+    from s
+    order by lower(name), country, rk, src
+  )
+  select coalesce(json_agg(json_build_object(
+    'name', name, 'kind', kind, 'country', country, 'lat', lat, 'lon', lon
+  )), '[]'::json)
+  from (
+    select * from dedup order by rk, src, length(name), name
+    limit least(greatest(lim, 1), 20)
+  ) x;
+$$;
+
+create or replace function api.wildlife_near(
+  lat double precision,
+  lon double precision,
+  km int default 50
+) returns json language sql stable as $$
+  with params as (
+    select
+      st_setsrid(st_makepoint(lon, lat), 4326) as pt,
+      st_setsrid(st_makepoint(lon, lat), 4326)::geography as geog,
+      least(greatest(km, 10), 150) as rkm
+  ),
+  np as (
+    select
+      p.id, p.name, p.kind, p.country, p.collection,
+      round(coalesce(p.area_km2, 0)::numeric, 1) as area_km2,
+      coalesce(p.species_count, 0) as species_count,
+      p.best_months,
+      coalesce(p.flagship, '{}'::text[]) as flagship,
+      p.photo_url as photo,
+      round((st_distance(p.geom::geography, pr.geog) / 1000.0)::numeric, 1) as dist_km,
+      round(st_x(st_centroid(st_envelope(p.geom)))::numeric, 4) as x,
+      round(st_y(st_centroid(st_envelope(p.geom)))::numeric, 4) as y
+    from parks p, params pr
+    where st_dwithin(p.geom, pr.pt, pr.rkm::double precision / 90.0)
+      and st_distance(p.geom::geography, pr.geog) <= pr.rkm * 1000.0
+    order by dist_km asc, p.species_count desc nulls last
+    limit 10
+  ),
+  reg as (
+    select slug, name, country, total_species, bbox
+    from wildlife_regions
+    order by
+      (case when lon between (bbox->>0)::double precision and (bbox->>2)::double precision
+             and lat between (bbox->>1)::double precision and (bbox->>3)::double precision then 0 else 1 end),
+      power((((bbox->>0)::double precision + (bbox->>2)::double precision)/2.0) - lon, 2)
+      + power((((bbox->>1)::double precision + (bbox->>3)::double precision)/2.0) - lat, 2)
+    limit 1
+  ),
+  tcnt as (
+    select count(*)::int as n
+    from trails t, params pr
+    where st_dwithin(t.geom, pr.pt, least(pr.rkm, 30)::double precision / 95.0)
+      and st_distance(t.geom::geography, pr.geog) <= least(pr.rkm, 30) * 1000.0
+  ),
+  sp_pool as (
+    select distinct on (taxon_id)
+      taxon_id, common_name, sci_name, taxon_group, iucn_status, obs_count, photo_url, source, pri
+    from (
+      select ps.taxon_id, ps.common_name, ps.sci_name, ps.taxon_group, ps.iucn_status,
+             ps.obs_count, ps.photo_url, 'park'::text as source, 0 as pri
+      from park_species ps
+      where ps.park_id in (select id from np)
+      union all
+      select rs.taxon_id, rs.common_name, rs.sci_name, rs.taxon_group, rs.iucn_status,
+             rs.obs_count, rs.photo_url, 'region'::text as source, 1 as pri
+      from region_species rs
+      where rs.region_slug = (select slug from reg)
+    ) u
+    order by taxon_id, pri, obs_count desc
+  ),
+  sp_bal as (
+    select * from (
+      select *, row_number() over (partition by taxon_group order by pri, (iucn_status in ('CR','EN','VU')) desc, obs_count desc) as rn
+      from sp_pool
+    ) z
+    where rn <= 6
+    order by array_position(array['Animals','Bats','Birds','Insects','Reptiles','Amphibians'], taxon_group), rn
+  )
+  select json_build_object(
+    'lat', round(lat::numeric, 4),
+    'lon', round(lon::numeric, 4),
+    'km', (select rkm from params),
+    'trails_nearby', (select n from tcnt),
+    'region', (select json_build_object('slug', slug, 'name', name, 'country', country, 'total_species', total_species) from reg),
+    'parks', coalesce((select json_agg(json_build_object(
+      'id', id, 'name', name, 'kind', kind, 'country', country, 'collection', collection,
+      'area_km2', area_km2, 'species_count', species_count, 'best_months', best_months,
+      'flagship', flagship, 'photo', photo, 'dist_km', dist_km, 'x', x, 'y', y
+    ) order by dist_km asc) from np), '[]'::json),
+    'species', coalesce((select json_agg(json_build_object(
+      'taxon_id', taxon_id, 'common_name', common_name, 'sci_name', sci_name,
+      'taxon_group', taxon_group, 'iucn_status', iucn_status,
+      'obs_count', obs_count, 'photo_url', photo_url, 'source', source
+    )) from sp_bal), '[]'::json)
+  );
 $$;
 
 grant execute on all functions in schema api to web_anon;

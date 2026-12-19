@@ -6,7 +6,7 @@
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=8">
+<link rel="stylesheet" href="wildlife.css?v=9">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -152,6 +152,44 @@
     </div>
   </section>
 
+  <!-- WILDLIFE NEAR ME / ANY TOWN -->
+  <section class="band" id="near-me">
+    <div class="wrap">
+      <p class="eyebrow">Radius lookup</p>
+      <h2>Wildlife near a spot</h2>
+      <p class="sub">Pick any town, use GPS, or drop a pin on the reserve map to see the closest protected areas, nearby mapped trails, and a balanced snapshot of local animals, bats, birds, insects, reptiles and amphibians.</p>
+      <div class="near-bar">
+        <div class="near-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="near-q" type="search" placeholder="Search a town, hill station or park…" autocomplete="off" aria-label="Search town for nearby wildlife">
+          <div id="near-sug" class="near-sug" hidden></div>
+        </div>
+        <button type="button" class="btn outline" id="near-gps">Use my location</button>
+        <button type="button" class="btn outline" id="near-pin" aria-pressed="false">Drop pin on map</button>
+        <div class="seg" id="near-km" role="group" aria-label="Search radius">
+          <button type="button" data-km="25" aria-pressed="false">25 km</button>
+          <button type="button" data-km="50" aria-pressed="true">50 km</button>
+          <button type="button" data-km="100" aria-pressed="false">100 km</button>
+        </div>
+      </div>
+      <div class="near-hubs" id="near-hubs" role="group" aria-label="Popular gateway towns">
+        <span>Try</span>
+        <button type="button" data-lat="12.4244" data-lon="75.7382" data-lbl="Coorg (Madikeri)">Coorg</button>
+        <button type="button" data-lat="13.3161" data-lon="75.7720" data-lbl="Chikmagalur">Chikmagalur</button>
+        <button type="button" data-lat="10.0889" data-lon="77.0595" data-lbl="Munnar">Munnar</button>
+        <button type="button" data-lat="15.2993" data-lon="74.1240" data-lbl="Goa">Goa</button>
+        <button type="button" data-lat="30.0869" data-lon="78.2676" data-lbl="Rishikesh">Rishikesh</button>
+        <button type="button" data-lat="25.5788" data-lon="91.8933" data-lbl="Shillong">Shillong</button>
+        <button type="button" data-lat="27.7172" data-lon="85.3240" data-lbl="Kathmandu">Kathmandu</button>
+        <button type="button" data-lat="6.8667" data-lon="81.0466" data-lbl="Ella">Ella</button>
+        <button type="button" data-lat="18.7883" data-lon="98.9853" data-lbl="Chiang Mai">Chiang Mai</button>
+      </div>
+      <div id="near-out" class="near-out" aria-live="polite">
+        <p style="color:var(--dim);font-size:.9rem">Pick a gateway town above or search any spot to inspect nearby reserves and biodiversity.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- BEST WILDLIFE TREKS (BRIDGE TO TRAILS) -->
   <section class="band alt" id="wildlife-treks">
     <div class="wrap">
@@ -235,6 +273,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=27"></script>
-<script src="wildlife.js?v=9"></script>
+<script src="wildlife.js?v=10"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

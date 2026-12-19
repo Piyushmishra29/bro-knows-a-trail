@@ -62,6 +62,7 @@ const S={
   selId:null, map:null, gmap:null, gspin:true, gRaf:0, m3d:false, sat:false, parkCache:new Map(),
   spCache:new Map(), wikiCache:new Map(), spMiniMap:null,
   globeIdx:[], globeMap:new Map(), gMonth:-1, gRange:'', trekTheme:'all',
+  nearLat:12.4244, nearLon:75.7382, nearKm:50, nearLabel:'Coorg (Madikeri)', nearPinMode:false,
 };
 
 async function api(fn,params={}){
@@ -526,6 +527,7 @@ function initMap(){
         dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:11},
         parks:{type:'vector',tiles:[`${base}tiles/public.parks/{z}/{x}/{y}.pbf?properties=id,name,kind,area_km2`],minzoom:3,maxzoom:12},
         sel:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
+        nearpt:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
       },
       layers:[
         {id:'b-dark',type:'raster',source:'dark'},
@@ -542,14 +544,26 @@ function initMap(){
           'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':11,'text-max-width':8
         },paint:{'text-color':'#F2E9CE','text-halo-color':'#0A1710','text-halo-width':1.5}},
         {id:'sel-box',type:'line',source:'sel',paint:{'line-color':'#F0B35B','line-width':3,'line-dasharray':[2,2]}},
+        {id:'near-ring',type:'circle',source:'nearpt',paint:{'circle-radius':14,'circle-color':'#5FD08F','circle-opacity':0.22,'circle-stroke-color':'#5FD08F','circle-stroke-width':2}},
+        {id:'near-dot',type:'circle',source:'nearpt',paint:{'circle-radius':5,'circle-color':'#F0B35B','circle-stroke-color':'#151A16','circle-stroke-width':1.6}},
       ]
     }
   });
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
-  map.on('mouseenter','pk-fill',()=>map.getCanvas().style.cursor='pointer');
-  map.on('mouseleave','pk-fill',()=>map.getCanvas().style.cursor='');
-  map.on('click','pk-fill',e=>{
-    const f=e.features&&e.features[0];
+  map.on('mouseenter','pk-fill',()=>{if(!S.nearPinMode)map.getCanvas().style.cursor='pointer'});
+  map.on('mouseleave','pk-fill',()=>{if(!S.nearPinMode)map.getCanvas().style.cursor=''});
+  map.on('click',e=>{
+    if(S.nearPinMode){
+      S.nearPinMode=false;
+      const pb=$('#near-pin');if(pb){pb.setAttribute('aria-pressed','false');pb.textContent='Drop pin on map'}
+      map.getCanvas().style.cursor='';
+      const la=+e.lngLat.lat.toFixed(4),lo=+e.lngLat.lng.toFixed(4);
+      loadNearby(la,lo,`Pinned spot (${la}, ${lo})`);
+      $('#near-me').scrollIntoView({behavior:'smooth'});
+      return;
+    }
+    const feats=map.queryRenderedFeatures(e.point,{layers:['pk-fill']});
+    const f=feats&&feats[0];
     if(f&&f.properties&&f.properties.id)openPark(+f.properties.id);
   });
   $('#bm-dark').onclick=()=>{map.setLayoutProperty('b-dark','visibility','visible');map.setLayoutProperty('b-sat','visibility','none');$('#bm-dark').setAttribute('aria-pressed','true');$('#bm-sat').setAttribute('aria-pressed','false')};
@@ -1049,6 +1063,59 @@ function closeSheet(){
   if(location.hash.startsWith('#p/')||location.hash.startsWith('#s/'))history.replaceState(null,'',location.pathname);
 }
 
+/* ── wildlife near a spot (PostGIS radius lookup) ───────────────── */
+async function loadNearby(lat,lon,label='Selected spot'){
+  S.nearLat=lat;S.nearLon=lon;S.nearLabel=label;
+  const out=$('#near-out');if(!out)return;
+  out.innerHTML=`<p style="color:var(--dim);font-size:.9rem">Scanning reserves and species within ${S.nearKm} km of <b>${esc(label)}</b>…</p>`;
+  try{S.map&&S.map.getSource('nearpt')?.setData({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]}}]}) }catch{}
+  try{
+    const d=await api('wildlife_near',{lat,lon,km:S.nearKm});
+    const pks=d.parks||[],sps=d.species||[],reg=d.region;
+    out.innerHTML=`
+      <div class="near-summary">
+        <span><strong>${pks.length}</strong> reserves within ${d.km} km of <b>${esc(label)}</b> · <strong>${fmt(d.trails_nearby||0)}</strong> mapped trails nearby${reg?` · Region: <b>${esc(reg.name)}</b>`:''}</span>
+        <button type="button" class="live-btn" id="near-inat-btn">Live iNaturalist sightings here</button>
+      </div>
+      ${pks.length?`<div class="near-parks">${pks.map(p=>`<button type="button" class="near-pk" data-pid="${p.id}">
+        <span><b>${esc(p.name)}</b><small>${esc(KIND_LABEL[p.kind]||p.kind)}${p.species_count?` · ${fmt(p.species_count)} sp`:''}${p.best_months?` · Best ${esc(p.best_months)}`:''}</small></span>
+        <span class="near-dist">${p.dist_km} km</span>
+      </button>`).join('')}</div>`:`<p style="color:var(--dim);font-size:.86rem;margin-bottom:1rem">No mapped reserve polygons within ${d.km} km — try increasing the radius to 100 km.</p>`}
+      ${sps.length?`<h3 style="font:800 .72rem/1 var(--body);letter-spacing:var(--track);text-transform:uppercase;color:var(--terra);margin:0 0 .65rem">Local species snapshot (${sps.length} across 6 groups)</h3>
+      <div class="near-sp">${sps.map(s=>`<a class="sp-card" href="#s/${s.taxon_id}" data-tid="${s.taxon_id}">
+        <div class="sp-ph">
+          ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" loading="lazy">`:`<div class="noimg">${esc(s.taxon_group)}</div>`}
+          <span class="grp">${esc(s.taxon_group)}</span>
+          ${s.iucn_status&&IUCN_LABEL[s.iucn_status]?`<span class="iucn ${esc(s.iucn_status)}">${esc(s.iucn_status)}</span>`:''}
+        </div>
+        <div class="sp-body"><b>${esc(s.common_name)}</b><i>${esc(s.sci_name)}</i></div>
+      </a>`).join('')}</div>`:''}
+      <div id="near-live" class="obs-list near-live"></div>
+    `;
+    $$('.near-pk[data-pid]',out).forEach(b=>b.onclick=()=>openPark(+b.dataset.pid));
+    $$('a[data-tid]',out).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
+    const ib=$('#near-inat-btn');
+    if(ib)ib.onclick=async()=>{
+      const box=$('#near-live');ib.disabled=true;ib.textContent='Querying iNaturalist…';
+      try{
+        const r=await fetch(`https://api.inaturalist.org/v1/observations?lat=${lat}&lng=${lon}&radius=${Math.min(d.km,50)}&quality_grade=research&iconic_taxa=Mammalia,Aves,Reptilia,Amphibia,Insecta&per_page=8&order_by=observed_on&order=desc`).then(x=>x.json());
+        const obs=(r.results||[]).filter(o=>o.taxon);
+        ib.textContent=`${obs.length} live sightings loaded`;
+        box.innerHTML=obs.length?obs.map(o=>{
+          const ph=(o.photos&&o.photos[0]&&o.photos[0].url)||'';
+          return `<a class="obs-row" href="https://www.inaturalist.org/observations/${o.id}" target="_blank" rel="noopener">
+            ${ph?`<img src="${esc(ph.replace('/square.','/small.'))}" alt="">`:`<div style="width:3.2rem;height:3.2rem;border-radius:.4rem;background:var(--canopy)"></div>`}
+            <span><b>${esc(o.taxon.preferred_common_name||o.taxon.name)}</b><br><small style="color:var(--dim)">${esc(o.place_guess||'Nearby')} · ${esc(o.observed_on||'')}</small></span>
+            <span style="font-size:.7rem;color:var(--terra);font-weight:700">View →</span>
+          </a>`;
+        }).join(''):'<span style="font-size:.8rem;color:var(--dim)">No recent Research-Grade sightings returned for this spot.</span>';
+      }catch{ib.textContent='Retry live sightings';ib.disabled=false}
+    };
+  }catch(e){
+    out.innerHTML=`<p style="color:var(--cr);font-size:.88rem">Could not load nearby biodiversity (${esc(e.message)}).</p>`;
+  }
+}
+
 /* ── best wildlife treks bridge (joins trails & parks) ──────────── */
 async function loadWildlifeTreks(theme='all'){
   S.trekTheme=theme;
@@ -1191,6 +1258,57 @@ $$('#trek-tabs button').forEach(b=>b.onclick=()=>{
   loadWildlifeTreks(b.dataset.th);
 });
 loadWildlifeTreks('all');
+
+// Wire #near-me controls
+const nearQ=$('#near-q'),nearSug=$('#near-sug');
+let nqT=0;
+if(nearQ&&nearSug){
+  nearQ.oninput=()=>{
+    const v=nearQ.value.trim();clearTimeout(nqT);
+    if(v.length<2){nearSug.hidden=true;return}
+    nqT=setTimeout(async()=>{
+      try{
+        const rows=await api('wildlife_place_search',{q:v,lim:8});
+        if(!rows.length){nearSug.hidden=true;return}
+        nearSug.innerHTML=rows.map(r=>`<button type="button" data-lat="${r.lat}" data-lon="${r.lon}" data-nm="${esc(r.name)}"><span><b>${esc(r.name)}</b></span><small>${esc([KIND_LABEL[r.kind]||r.kind,r.country].filter(Boolean).join(' · '))}</small></button>`).join('');
+        nearSug.hidden=false;
+        $$('button',nearSug).forEach(b=>b.onclick=()=>{
+          nearSug.hidden=true;nearQ.value=b.dataset.nm;
+          loadNearby(+b.dataset.lat,+b.dataset.lon,b.dataset.nm);
+        });
+      }catch{nearSug.hidden=true}
+    },220);
+  };
+  document.addEventListener('click',e=>{if(!e.target.closest('.near-search'))nearSug.hidden=true});
+}
+$$('#near-hubs button').forEach(b=>b.onclick=()=>{
+  $$('#near-hubs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(nearQ)nearQ.value=b.dataset.lbl;
+  loadNearby(+b.dataset.lat,+b.dataset.lon,b.dataset.lbl);
+});
+$$('#near-km button').forEach(b=>b.onclick=()=>{
+  S.nearKm=+b.dataset.km;
+  $$('#near-km button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  loadNearby(S.nearLat,S.nearLon,S.nearLabel);
+});
+const nearGps=$('#near-gps');
+if(nearGps)nearGps.onclick=()=>{
+  if(!navigator.geolocation){alert('Geolocation is not supported in this browser.');return}
+  nearGps.textContent='Locating…';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    nearGps.textContent='Use my location';
+    loadNearby(+pos.coords.latitude.toFixed(4),+pos.coords.longitude.toFixed(4),'Your location');
+  },()=>{nearGps.textContent='Use my location';alert('Could not get location permission.')},{timeout:8000});
+};
+const nearPin=$('#near-pin');
+if(nearPin)nearPin.onclick=()=>{
+  S.nearPinMode=!S.nearPinMode;
+  nearPin.setAttribute('aria-pressed',S.nearPinMode?'true':'false');
+  nearPin.textContent=S.nearPinMode?'Click map to drop pin…':'Drop pin on map';
+  if(S.map)S.map.getCanvas().style.cursor=S.nearPinMode?'crosshair':'';
+  if(S.nearPinMode)$('#explore').scrollIntoView({behavior:'smooth'});
+};
+loadNearby(S.nearLat,S.nearLon,S.nearLabel);
 Promise.all([api('wildlife_stats'),api('wildlife_regions'),api('wildlife_globe_index')]).then(([st,regs,gidx])=>{
   S.stats=st;S.regions=regs||[];
   S.globeIdx=Array.isArray(gidx)?gidx:[];
