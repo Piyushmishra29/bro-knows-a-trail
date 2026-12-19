@@ -52,7 +52,8 @@ function dlFile(name,content,type){
 const KIND_LABEL={tiger_reserve:'Tiger Reserve',national_park:'National Park',wildlife_sanctuary:'Sanctuary',conservation_area:'Conservation',reserve_forest:'Reserve Forest',forest:'Forest',protected_area:'Protected Area'};
 const KIND_COLOR={tiger_reserve:'#D97724',national_park:'#2E7D54',wildlife_sanctuary:'#5E9B63',conservation_area:'#2C7A82',reserve_forest:'#6D805B',forest:'#6D805B',protected_area:'#6D805B'};
 const IUCN_LABEL={CR:'CR · Critical',EN:'EN · Endangered',VU:'VU · Vulnerable',NT:'NT · Near Thr.'};
-const GROUPS=['all','Animals','Bats','Birds','Insects','Reptiles','Amphibians'];
+const GROUPS=['all','Animals','Bats','Birds','Insects','Reptiles','Amphibians','Arachnids','Fish','Mollusks','Crustaceans','Fungi','Flora'];
+const GRP_COL={Animals:'animals_count',Bats:'bats_count',Birds:'birds_count',Insects:'insects_count',Reptiles:'reptiles_count',Amphibians:'amphibians_count',Arachnids:'arachnids_count',Fish:'fish_count',Mollusks:'mollusks_count',Crustaceans:'crustaceans_count',Fungi:'fungi_count',Flora:'flora_count'};
 const NOW_M=new Date().getMonth(); // 0..11
 
 const S={
@@ -86,7 +87,7 @@ function monthSet(str){
 
 /* ── hero interactive 3D World View Globe (MapLibre GL globe + 3D terrain) ── */
 const G_CAMS={
-  globe:{center:[88,18],zoom:2.35,pitch:24,bearing:-6,title:'3D World View',sub:'1,997 reserves · 16 biodiversity regions',hint:'Drag the globe to look around'},
+  globe:{center:[88,18],zoom:2.35,pitch:24,bearing:-6,title:'3D World View',sub:'1,997 reserves · 19 biodiversity regions',hint:'Drag the globe to look around'},
   wg:{center:[75.8,11.6],zoom:6.8,pitch:58,bearing:-18,title:'Western Ghats',sub:'Bandipur, Nagarhole, Silent Valley & Periyar',hint:'Tap any glowing reserve on the map'},
   ci:{center:[80.0,22.2],zoom:6.4,pitch:54,bearing:10,title:'Central India Tiger Belt',sub:'Kanha, Bandhavgarh, Tadoba & Pench',hint:'Tap any glowing reserve on the map'},
   him:{center:[78.5,31.2],zoom:6.2,pitch:62,bearing:14,title:'Himalayas',sub:'Jim Corbett, Great Himalayan, Hemis & Nepal',hint:'Tap any glowing reserve on the map'},
@@ -306,6 +307,11 @@ function renderStats(st){
   $('#st-ps').textContent=`${fmt(st.park_species_rows)} records / ${st.parks_with_species} parks`;
   const upd=$('#updated');
   if(upd)upd.textContent=`${fmt(st.unique_species||st.parks)} species · ${st.countries} countries · WebP`;
+  if(st.unique_species){
+    const hsEl=$('#hero-sp-cnt');if(hsEl)hsEl.textContent=fmt(st.unique_species);
+    const chEl=$('#chip-sp-cnt');if(chEl)chEl.textContent=fmt(st.unique_species);
+  }
+  if(st.parks&&st.regions)G_CAMS.globe.sub=`${fmt(st.parks)} reserves · ${st.regions} biodiversity regions`;
 
   const fs=$('#flag-strip');
   fs.innerHTML=`<button data-sp="" aria-pressed="${!S.sp}">All species</button>`+
@@ -354,12 +360,13 @@ function renderSeasonCards(items){
   }
 }
 
-/* ── regional species field guide (Animals, Bats, Birds, Insects, Reptiles, Amphibians) ── */
+/* ── regional species field guide (12 taxonomic groups) ── */
 function renderRegionStrip(){
   const box=$('#reg-strip');
+  const nReg=S.regions.length||19;
   const totU=S.stats&&(S.stats.unique_species||S.stats.region_species_rows)||0;
   box.innerHTML=`<button class="reg-btn" data-slug="all" aria-pressed="${S.regSlug==='all'}">
-    <b>All 16 Regions</b>
+    <b>All ${nReg} Regions</b>
     <small>8 countries · ${fmt(totU)} unique</small>
   </button>`+S.regions.map(r=>`<button class="reg-btn" data-slug="${esc(r.slug)}" aria-pressed="${r.slug===S.regSlug}">
     <b>${esc(r.name)}</b>
@@ -375,28 +382,19 @@ function renderRegionStrip(){
 async function loadRegionSpecies(reset=true){
   if(reset){S.spOff=0;S.spItems=[]}
   if(S.regSlug==='all'&&S.stats){
+    const nReg=S.regions.length||19;
     const cg=S.stats.catalog_by_group||S.stats.group_totals||{};
-    $('#reg-title').textContent='All 16 Biogeographic Regions';
-    $('#reg-sub').textContent=`${fmt(S.stats.unique_species||0)} unique verified Research-Grade species stored in Postgres with ${fmt(S.stats.webp_photos||0)} local WebP photos served straight from our server.`;
+    $('#reg-title').textContent=`All ${nReg} Biogeographic Regions`;
+    $('#reg-sub').textContent=`${fmt(S.stats.unique_species||0)} unique verified Research-Grade species stored in Postgres with ${fmt(S.stats.webp_photos||0)} freely licensed local WebP photos served straight from our server.`;
     $('#cnt-all').textContent=fmt(S.stats.unique_species||0);
-    $('#cnt-Animals').textContent=fmt(cg.Animals||0);
-    $('#cnt-Bats').textContent=fmt(cg.Bats||0);
-    $('#cnt-Birds').textContent=fmt(cg.Birds||0);
-    $('#cnt-Insects').textContent=fmt(cg.Insects||0);
-    $('#cnt-Reptiles').textContent=fmt(cg.Reptiles||0);
-    $('#cnt-Amphibians').textContent=fmt(cg.Amphibians||0);
+    GROUPS.slice(1).forEach(g=>{const el=$('#cnt-'+g);if(el)el.textContent=fmt(cg[g]||0)});
   }else{
     const reg=S.regions.find(r=>r.slug===S.regSlug)||S.regions[0];
     if(!reg)return;
     $('#reg-title').textContent=reg.name;
     $('#reg-sub').textContent=`${reg.subtitle} — ${fmt(reg.total_species)} verified Research-Grade species recorded in iNaturalist.`;
     $('#cnt-all').textContent=fmt(reg.total_species);
-    $('#cnt-Animals').textContent=fmt(reg.animals_count);
-    $('#cnt-Bats').textContent=fmt(reg.bats_count);
-    $('#cnt-Birds').textContent=fmt(reg.birds_count);
-    $('#cnt-Insects').textContent=fmt(reg.insects_count);
-    $('#cnt-Reptiles').textContent=fmt(reg.reptiles_count);
-    $('#cnt-Amphibians').textContent=fmt(reg.amphibians_count);
+    GROUPS.slice(1).forEach(g=>{const el=$('#cnt-'+g);if(el)el.textContent=fmt(reg[GRP_COL[g]]||0)});
   }
 
   const grid=$('#sp-grid');
@@ -756,13 +754,13 @@ async function openPark(id){
       const swlng=cl(x1,p.x),nelng=cl(x2,p.x),swlat=cl(y1,p.y),nelat=cl(y2,p.y);
       try{
         const [rObs,rBats,rMain]=await Promise.all([
-          fetch(`https://api.inaturalist.org/v1/observations?swlat=${swlat}&swlng=${swlng}&nelat=${nelat}&nelng=${nelng}&quality_grade=research&iconic_taxa=Mammalia,Aves,Reptilia,Amphibia,Insecta&per_page=10&order_by=observed_on&order=desc`).then(r=>r.json()),
+          fetch(`https://api.inaturalist.org/v1/observations?swlat=${swlat}&swlng=${swlng}&nelat=${nelat}&nelng=${nelng}&quality_grade=research&iconic_taxa=Mammalia,Aves,Reptilia,Amphibia,Insecta,Arachnida,Actinopterygii,Mollusca,Fungi,Plantae&per_page=10&order_by=observed_on&order=desc`).then(r=>r.json()),
           !spList.length?fetch(`https://api.inaturalist.org/v1/observations/species_counts?swlat=${swlat}&swlng=${swlng}&nelat=${nelat}&nelng=${nelng}&quality_grade=research&taxon_id=40268&per_page=10`).then(r=>r.json()):Promise.resolve({results:[]}),
-          !spList.length?fetch(`https://api.inaturalist.org/v1/observations/species_counts?swlat=${swlat}&swlng=${swlng}&nelat=${nelat}&nelng=${nelng}&quality_grade=research&iconic_taxa=Mammalia,Aves,Reptilia,Amphibia,Insecta&per_page=30`).then(r=>r.json()):Promise.resolve({results:[]}),
+          !spList.length?fetch(`https://api.inaturalist.org/v1/observations/species_counts?swlat=${swlat}&swlng=${swlng}&nelat=${nelat}&nelng=${nelng}&quality_grade=research&iconic_taxa=Mammalia,Aves,Reptilia,Amphibia,Insecta,Arachnida,Actinopterygii,Mollusca,Fungi,Plantae&per_page=30`).then(r=>r.json()):Promise.resolve({results:[]}),
         ]);
         if(!spList.length&&rMain.results&&rMain.results.length){
           const batIds=new Set((rBats.results||[]).map(r=>r.taxon.id));
-          const IM={Mammalia:'Animals',Aves:'Birds',Reptilia:'Reptiles',Amphibia:'Amphibians',Insecta:'Insects'};
+          const IM={Mammalia:'Animals',Aves:'Birds',Reptilia:'Reptiles',Amphibia:'Amphibians',Insecta:'Insects',Arachnida:'Arachnids',Actinopterygii:'Fish',Mollusca:'Mollusks',Fungi:'Fungi',Plantae:'Flora'};
           const liveArr=[...(rMain.results||[]),...(rBats.results||[])].map(r=>({
             taxon_id:r.taxon.id,common_name:r.taxon.preferred_common_name||r.taxon.name,sci_name:r.taxon.name,
             taxon_group:batIds.has(r.taxon.id)?'Bats':(IM[r.taxon.iconic_taxon_name]||'Animals'),

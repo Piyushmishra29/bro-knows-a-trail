@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """
-Deep 10k+ Regional Species Pull (100% real verified iNaturalist Research-Grade data):
-  - Creates public.species_catalog (canonical row per unique taxon_id)
-  - Pulls ALL Animals (Mammals excl. Bats), Bats, Reptiles, Amphibians, Birds (up to 1000/region),
-    and top 1000 Insects/region across ALL 16 biogeographic regions using per_page=500.
-  - Upserts into public.region_species and rebuilds public.species_catalog from
-    region_species UNION park_species.
+Deep Regional Species Pull (100% real verified iNaturalist Research-Grade data):
+  - Covers 19 biogeographic regions and 12 taxonomic groups (Animals, Bats, Birds,
+    Insects, Reptiles, Amphibians, Arachnids, Fish, Mollusks, Crustaceans, Fungi, Flora).
+  - Uncaps pagination (up to 20 pages x 500 = 10,000/group/region).
+  - Strictly enforces the CC / public-domain photo licence rule (public.wl_free).
+  - Never overwrites an existing species_catalog.local_photo or its CC attribution.
 """
-import os, json, time, urllib.request, urllib.parse
+import os, re, json, time, urllib.request, urllib.parse
 import psycopg2
 from psycopg2.extras import execute_values
+
+FREE_RE = re.compile(r"CC[ -]?BY|CC0|some rights reserved|no rights reserved|public domain|no known copyright", re.I)
+
+def is_free_attr(attr):
+    return bool(FREE_RE.search(attr or ""))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WDIR = os.path.join(HERE, "data", "wildlife")
@@ -18,13 +23,21 @@ pw = dict(l.strip().split("=", 1) for l in open(os.path.join(HERE, ".env")))["PO
 UA = "BroKnowsATrail/1.0 (https://trails.broknowsaspot.online; open-data-wildlife)"
 
 GROUP_SPECS = [
-    ("Animals", "animals", {"taxon_id": 40151, "without_taxon_id": 40268}, 1),
-    ("Bats", "bats", {"taxon_id": 40268}, 1),
-    ("Reptiles", "reptiles", {"taxon_id": 26036}, 1),
-    ("Amphibians", "amphibians", {"taxon_id": 20978}, 1),
-    ("Birds", "birds", {"taxon_id": 3}, 2),
-    ("Insects", "insects", {"taxon_id": 47158}, 2),
+    ("Animals",     "animals",     {"taxon_id": 40151, "without_taxon_id": 40268}, 4),
+    ("Bats",        "bats",        {"taxon_id": 40268}, 2),
+    ("Reptiles",    "reptiles",    {"taxon_id": 26036}, 4),
+    ("Amphibians",  "amphibians",  {"taxon_id": 20978}, 4),
+    ("Birds",       "birds",       {"taxon_id": 3}, 4),
+    ("Insects",     "insects",     {"taxon_id": 47158}, 20),
+    ("Arachnids",   "arachnids",   {"taxon_id": 47119}, 4),
+    ("Fish",        "fish",        {"taxon_id": "47178,47273"}, 6),
+    ("Mollusks",    "mollusks",    {"taxon_id": 47115}, 6),
+    ("Crustaceans", "crustaceans", {"taxon_id": 85493}, 4),
+    ("Fungi",       "fungi",       {"taxon_id": 47170}, 4),
+    ("Flora",       "flora",       {"taxon_id": 47126}, 16),
 ]
+
+BACKOFF_429 = (10, 20, 35, 50, 70, 90)
 
 def fetch_page(cache_key, params):
     p = os.path.join(WDIR, f"{cache_key}.json")
@@ -32,8 +45,8 @@ def fetch_page(cache_key, params):
         try: return json.load(open(p))
         except Exception: pass
     url = "https://api.inaturalist.org/v1/observations/species_counts?" + urllib.parse.urlencode(params)
-    for i in range(4):
-        time.sleep(0.55 if i == 0 else 2.5 * (i + 1))
+    for i in range(6):
+        time.sleep(1.0 if i == 0 else 2.5 * (i + 1))
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -57,14 +70,15 @@ def fetch_page(cache_key, params):
             return compact
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                print(f"  429 rate-limit on {cache_key}, backing off...", flush=True)
-                time.sleep(6 * (i + 1))
+                wait = BACKOFF_429[min(i, len(BACKOFF_429) - 1)]
+                print(f"  429 rate-limit on {cache_key}, backing off {wait}s...", flush=True)
+                time.sleep(wait)
             elif e.code >= 500:
-                time.sleep(2 * (i + 1))
+                time.sleep(3 * (i + 1))
             else:
                 return {"total_results": 0, "results": []}
         except Exception:
-            time.sleep(2 * (i + 1))
+            time.sleep(3 * (i + 1))
     return {"total_results": 0, "results": []}
 
 def main():
@@ -86,12 +100,25 @@ def main():
         );
         CREATE INDEX IF NOT EXISTS species_catalog_grp_idx ON public.species_catalog (taxon_group, total_obs DESC);
         CREATE INDEX IF NOT EXISTS species_catalog_name_idx ON public.species_catalog USING gin (to_tsvector('simple', common_name || ' ' || sci_name));
+        ALTER TABLE public.wildlife_regions
+          ADD COLUMN IF NOT EXISTS arachnids_count int DEFAULT 0,
+          ADD COLUMN IF NOT EXISTS fish_count int DEFAULT 0,
+          ADD COLUMN IF NOT EXISTS mollusks_count int DEFAULT 0,
+          ADD COLUMN IF NOT EXISTS crustaceans_count int DEFAULT 0,
+          ADD COLUMN IF NOT EXISTS fungi_count int DEFAULT 0,
+          ADD COLUMN IF NOT EXISTS flora_count int DEFAULT 0;
+        CREATE INDEX IF NOT EXISTS region_species_tid_idx ON public.region_species (taxon_id);
+        INSERT INTO public.wildlife_regions (slug, name, country, subtitle, bbox) VALUES
+          ('gangetic-plains-terai', 'Gangetic Plains & Terai', 'India', 'Dudhwa, Valmiki, Chambal, Bharatpur wetlands & alluvial grasslands', '[77.5, 24.8, 88.5, 29.0]'::jsonb),
+          ('deccan-coromandel', 'Deccan & Coromandel', 'India', 'Deccan scrublands, Nallamala hills, Daroji & Coromandel coast', '[76.2, 8.2, 80.5, 19.5]'::jsonb),
+          ('southern-thailand', 'Southern Thailand & Peninsula', 'Thailand', 'Khao Sok, Kaeng Krachan, Sundaic rainforest & Andaman coral reefs', '[98.0, 5.6, 102.2, 14.0]'::jsonb)
+        ON CONFLICT (slug) DO NOTHING;
     """)
     conn.commit()
 
     cur.execute("SELECT slug, name, bbox FROM wildlife_regions ORDER BY slug;")
     regions = cur.fetchall()
-    print(f"[Deep Pull] Pulling full checklists across {len(regions)} biogeographic regions (per_page=500)...", flush=True)
+    print(f"[Deep Pull] Pulling full checklists across {len(regions)} biogeographic regions x {len(GROUP_SPECS)} groups (per_page=500)...", flush=True)
 
     for slug, name, bbox in regions:
         swlng, swlat, nelng, nelat = bbox
@@ -109,16 +136,18 @@ def main():
                 for r in d["results"]:
                     tid = r["taxon_id"]
                     is_thr = r["iucn"] in ("CR", "EN", "VU", "NT")
+                    ph = r["photo"] if is_free_attr(r["attr"]) else ""
+                    at = r["attr"] if is_free_attr(r["attr"]) else ""
                     if tid not in merged or r["count"] > merged[tid]["obs_count"]:
                         merged[tid] = {
                             "region_slug": slug, "taxon_id": tid,
                             "common_name": r["common"], "sci_name": r["sci"],
                             "taxon_group": grp, "iucn_status": r["iucn"],
                             "obs_count": r["count"], "is_threatened": is_thr,
-                            "photo_url": r["photo"], "photo_attr": r["attr"],
+                            "photo_url": ph, "photo_attr": at,
                             "inat_url": f"https://www.inaturalist.org/taxa/{tid}",
                         }
-                if d["total_results"] <= pg * 500:
+                if not d["results"] or d["total_results"] <= pg * 500:
                     break
 
         rows = [(m["region_slug"], m["taxon_id"], m["common_name"], m["sci_name"], m["taxon_group"],
@@ -134,30 +163,35 @@ def main():
                   obs_count=GREATEST(EXCLUDED.obs_count, region_species.obs_count),
                   is_threatened=EXCLUDED.is_threatened OR region_species.is_threatened,
                   photo_url=CASE WHEN coalesce(region_species.photo_url,'') LIKE 'img/%%' THEN region_species.photo_url ELSE coalesce(nullif(EXCLUDED.photo_url,''), region_species.photo_url) END,
-                  photo_attr=coalesce(nullif(EXCLUDED.photo_attr,''), region_species.photo_attr)
+                  photo_attr=CASE WHEN coalesce(region_species.photo_url,'') LIKE 'img/%%' THEN coalesce(nullif(region_species.photo_attr,''), nullif(EXCLUDED.photo_attr,'')) ELSE coalesce(nullif(EXCLUDED.photo_attr,''), region_species.photo_attr) END
             """, rows, page_size=1000)
         tot = sum(counts.values())
         cur.execute("""
             UPDATE wildlife_regions SET
               total_species=%s, animals_count=%s, bats_count=%s, birds_count=%s,
-              insects_count=%s, reptiles_count=%s, amphibians_count=%s
+              insects_count=%s, reptiles_count=%s, amphibians_count=%s,
+              arachnids_count=%s, fish_count=%s, mollusks_count=%s,
+              crustaceans_count=%s, fungi_count=%s, flora_count=%s
             WHERE slug=%s
-        """, (tot, counts["Animals"], counts["Bats"], counts["Birds"], counts["Insects"], counts["Reptiles"], counts["Amphibians"], slug))
+        """, (tot, counts["Animals"], counts["Bats"], counts["Birds"], counts["Insects"], counts["Reptiles"], counts["Amphibians"],
+              counts["Arachnids"], counts["Fish"], counts["Mollusks"], counts["Crustaceans"], counts["Fungi"], counts["Flora"], slug))
         conn.commit()
-        print(f"  [{slug}] saved {len(rows)} species (Animals={counts['Animals']} Bats={counts['Bats']} Birds={counts['Birds']} Insects={counts['Insects']} Rep={counts['Reptiles']} Amph={counts['Amphibians']})", flush=True)
+        print(f"  [{slug}] saved {len(rows)} species (Ani={counts['Animals']} Bat={counts['Bats']} Brd={counts['Birds']} Ins={counts['Insects']} Rep={counts['Reptiles']} Amp={counts['Amphibians']} Ara={counts['Arachnids']} Fsh={counts['Fish']} Mol={counts['Mollusks']} Cru={counts['Crustaceans']} Fun={counts['Fungi']} Flo={counts['Flora']})", flush=True)
 
-    # Rebuild species_catalog from region_species UNION park_species (preserving existing local_photo!)
+    # Rebuild species_catalog from region_species UNION park_species (preserving existing local_photo & CC attrs!)
     print("\n[Catalog] Rebuilding public.species_catalog...", flush=True)
     cur.execute("""
         WITH all_sp AS (
             SELECT taxon_id, common_name, sci_name, taxon_group, iucn_status,
-                   CASE WHEN photo_url LIKE 'http%' THEN photo_url ELSE NULL END AS orig_url,
-                   photo_attr, inat_url, obs_count, region_slug AS reg
+                   CASE WHEN photo_url LIKE 'http%' AND public.wl_free(photo_attr) THEN photo_url ELSE NULL END AS orig_url,
+                   CASE WHEN public.wl_free(photo_attr) THEN photo_attr ELSE NULL END AS photo_attr,
+                   inat_url, obs_count, region_slug AS reg
             FROM region_species
             UNION ALL
             SELECT taxon_id, common_name, sci_name, taxon_group, iucn_status,
-                   CASE WHEN photo_url LIKE 'http%' THEN photo_url ELSE NULL END AS orig_url,
-                   photo_attr, inat_url, obs_count, NULL AS reg
+                   CASE WHEN photo_url LIKE 'http%' AND public.wl_free(photo_attr) THEN photo_url ELSE NULL END AS orig_url,
+                   CASE WHEN public.wl_free(photo_attr) THEN photo_attr ELSE NULL END AS photo_attr,
+                   inat_url, obs_count, NULL AS reg
             FROM park_species
         ),
         agg AS (
@@ -181,14 +215,15 @@ def main():
           common_name=EXCLUDED.common_name,
           taxon_group=EXCLUDED.taxon_group,
           iucn_status=coalesce(EXCLUDED.iucn_status, species_catalog.iucn_status),
-          orig_photo_url=coalesce(EXCLUDED.orig_photo_url, species_catalog.orig_photo_url),
-          photo_attr=coalesce(EXCLUDED.photo_attr, species_catalog.photo_attr),
+          orig_photo_url=CASE WHEN species_catalog.local_photo IS NOT NULL THEN species_catalog.orig_photo_url ELSE coalesce(EXCLUDED.orig_photo_url, species_catalog.orig_photo_url) END,
+          photo_attr=CASE WHEN species_catalog.local_photo IS NOT NULL THEN species_catalog.photo_attr ELSE coalesce(EXCLUDED.photo_attr, species_catalog.photo_attr) END,
           total_obs=EXCLUDED.total_obs,
           regions_count=EXCLUDED.regions_count;
     """)
+    cur.execute("ANALYZE public.species_catalog; ANALYZE public.region_species;")
     conn.commit()
-    cur.execute("SELECT taxon_group, count(*), count(*) FILTER (WHERE orig_photo_url IS NOT NULL) FROM species_catalog GROUP BY 1 ORDER BY 2 DESC;")
-    print("\n[CATALOG BY GROUP (unique species, with source photo)]:")
+    cur.execute("SELECT taxon_group, count(*), count(*) FILTER (WHERE local_photo IS NOT NULL), count(*) FILTER (WHERE orig_photo_url IS NOT NULL) FROM species_catalog GROUP BY 1 ORDER BY 2 DESC;")
+    print("\n[CATALOG BY GROUP (unique species, local_webp, with CC source photo)]:")
     for r in cur.fetchall(): print(" ", r)
     cur.execute("SELECT count(*), count(*) FILTER (WHERE orig_photo_url IS NOT NULL) FROM species_catalog;")
     tot_u, tot_ph = cur.fetchone()

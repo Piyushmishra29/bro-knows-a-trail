@@ -223,3 +223,10 @@ statement are shown or stored. After any species import or photo fetch, re-run
 `db/wildlife_licence.sql` (idempotent) and do not download files for species where
 `public.wl_free(photo_attr)` is false. 3,717 all-rights-reserved photos were removed;
 8,688 remain. `db/web/wildlife/img/` is git-ignored.
+
+## Wave 2 Wildlife Species Expansion (19 Dec 2026 — Fixes #45)
+
+Expanded verified iNaturalist Research-Grade catalog from **12,408 → 44,795 unique species** (**3.6×**) across **19 biogeographic regions** and **12 taxonomic groups** (**158,270** `region_species` rows; `wildlife_regions` gained 6 `*_count` columns + `gangetic-plains-terai`, `deccan-coromandel`, `southern-thailand`; added `region_species_tid_idx`):
+- **Breakdown (`species_catalog` / CC+PD local WebP)**: Insects `20,004` (`14,128`), Flora `12,832` (`10,143`), Fish `2,509` (`1,837`), Birds `1,792` (`1,262`), Mollusks `1,668` (`1,292`), Reptiles `1,431` (`893`), Arachnids `1,287` (`843`), Fungi `958` (`830`), Crustaceans `953` (`744`), Amphibians `779` (`463`), Animals `409` (`303`), Bats `173` (`128`).
+- **CC-only local WebP cache**: `32,866` valid 420px `.webp` files in `db/web/wildlife/img/` (`603.2 MB` payload / `669 MB` on disk, `0` download failures, `0` non-free photos across all 4 tables verified via `db/wildlife_licence.sql`; `api.photo_credits()` now lists `59,779` photos / `11,121` contributors).
+- **API & UI**: Updated `api.wildlife_stats()`, `api.wildlife_regions()`, `api.wildlife_region_species()`, `api.wildlife_near()` (48 balanced species across 12 groups in ~45 ms), and `/wildlife/` (`wildlife.css?v=11`, `wildlife.js?v=12`).

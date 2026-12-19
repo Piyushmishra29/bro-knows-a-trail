@@ -43,7 +43,13 @@ def fetch_one(item):
 def main():
     conn = psycopg2.connect(host="127.0.0.1", port=5435, dbname="trails", user="trails", password=pw)
     cur = conn.cursor()
-    cur.execute("SELECT taxon_id, orig_photo_url FROM species_catalog WHERE orig_photo_url IS NOT NULL AND orig_photo_url LIKE 'http%' ORDER BY total_obs DESC;")
+    cur.execute("""
+        SELECT taxon_id, orig_photo_url FROM species_catalog
+        WHERE orig_photo_url IS NOT NULL AND orig_photo_url LIKE 'http%'
+          AND local_photo IS NULL
+          AND public.wl_free(photo_attr)
+        ORDER BY total_obs DESC;
+    """)
     items = cur.fetchall()
     print(f"[WebP] Starting download & conversion for {len(items)} species photos -> {OUT}", flush=True)
 
@@ -77,19 +83,22 @@ def main():
                     pass
     print(f"[WebP] On disk: {len(disk_ids)} valid WebP files ({total_bytes / 1048576:.1f} MB)", flush=True)
 
-    # Update DB references to local server WebP path
-    cur.execute("UPDATE species_catalog SET local_photo = 'img/' || taxon_id || '.webp' WHERE taxon_id = ANY(%s);", (disk_ids,))
+    # Update DB references to local server WebP path (strictly freely licensed only)
+    cur.execute("""
+        UPDATE species_catalog SET local_photo = 'img/' || taxon_id || '.webp'
+        WHERE taxon_id = ANY(%s) AND public.wl_free(photo_attr);
+    """, (disk_ids,))
     u_cat = cur.rowcount
     cur.execute("""
-        UPDATE region_species rs SET photo_url = sc.local_photo
+        UPDATE region_species rs SET photo_url = sc.local_photo, photo_attr = coalesce(nullif(sc.photo_attr,''), rs.photo_attr)
         FROM species_catalog sc
-        WHERE rs.taxon_id = sc.taxon_id AND sc.local_photo IS NOT NULL;
+        WHERE rs.taxon_id = sc.taxon_id AND sc.local_photo IS NOT NULL AND public.wl_free(sc.photo_attr);
     """)
     u_reg = cur.rowcount
     cur.execute("""
-        UPDATE park_species ps SET photo_url = sc.local_photo
+        UPDATE park_species ps SET photo_url = sc.local_photo, photo_attr = coalesce(nullif(sc.photo_attr,''), ps.photo_attr)
         FROM species_catalog sc
-        WHERE ps.taxon_id = sc.taxon_id AND sc.local_photo IS NOT NULL;
+        WHERE ps.taxon_id = sc.taxon_id AND sc.local_photo IS NOT NULL AND public.wl_free(sc.photo_attr);
     """)
     u_pk = cur.rowcount
     # Update parks.photo_url for seeded parks to their top mammal/bird local WebP
@@ -98,7 +107,7 @@ def main():
             SELECT DISTINCT ON (ps.park_id) ps.park_id, sc.local_photo, sc.photo_attr
             FROM park_species ps
             JOIN species_catalog sc ON sc.taxon_id = ps.taxon_id
-            WHERE sc.local_photo IS NOT NULL
+            WHERE sc.local_photo IS NOT NULL AND public.wl_free(sc.photo_attr)
             ORDER BY ps.park_id, (ps.taxon_group IN ('Animals','Birds')) DESC, ps.obs_count DESC
         )
         UPDATE parks pk

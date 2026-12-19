@@ -32,7 +32,13 @@ create or replace function api.wildlife_stats() returns json language sql stable
       'Birds', (select count(*) from species_catalog where taxon_group='Birds'),
       'Insects', (select count(*) from species_catalog where taxon_group='Insects'),
       'Reptiles', (select count(*) from species_catalog where taxon_group='Reptiles'),
-      'Amphibians', (select count(*) from species_catalog where taxon_group='Amphibians')
+      'Amphibians', (select count(*) from species_catalog where taxon_group='Amphibians'),
+      'Arachnids', (select count(*) from species_catalog where taxon_group='Arachnids'),
+      'Fish', (select count(*) from species_catalog where taxon_group='Fish'),
+      'Mollusks', (select count(*) from species_catalog where taxon_group='Mollusks'),
+      'Crustaceans', (select count(*) from species_catalog where taxon_group='Crustaceans'),
+      'Fungi', (select count(*) from species_catalog where taxon_group='Fungi'),
+      'Flora', (select count(*) from species_catalog where taxon_group='Flora')
     )),
     'regions', (select count(*) from wildlife_regions),
     'trails_in_parks', (select count(*) from trails where park_name is not null),
@@ -42,7 +48,13 @@ create or replace function api.wildlife_stats() returns json language sql stable
       'Birds', coalesce(sum(birds_count),0),
       'Insects', coalesce(sum(insects_count),0),
       'Reptiles', coalesce(sum(reptiles_count),0),
-      'Amphibians', coalesce(sum(amphibians_count),0)
+      'Amphibians', coalesce(sum(amphibians_count),0),
+      'Arachnids', coalesce(sum(arachnids_count),0),
+      'Fish', coalesce(sum(fish_count),0),
+      'Mollusks', coalesce(sum(mollusks_count),0),
+      'Crustaceans', coalesce(sum(crustaceans_count),0),
+      'Fungi', coalesce(sum(fungi_count),0),
+      'Flora', coalesce(sum(flora_count),0)
     ) from wildlife_regions),
     'by_country', coalesce((select json_agg(x order by x.km2 desc) from (
       select country, count(*) as parks, round(sum(area_km2)::numeric) as km2,
@@ -226,7 +238,13 @@ create or replace function api.wildlife_regions() returns json language sql stab
     'birds_count', r.birds_count,
     'insects_count', r.insects_count,
     'reptiles_count', r.reptiles_count,
-    'amphibians_count', r.amphibians_count
+    'amphibians_count', r.amphibians_count,
+    'arachnids_count', coalesce(r.arachnids_count, 0),
+    'fish_count', coalesce(r.fish_count, 0),
+    'mollusks_count', coalesce(r.mollusks_count, 0),
+    'crustaceans_count', coalesce(r.crustaceans_count, 0),
+    'fungi_count', coalesce(r.fungi_count, 0),
+    'flora_count', coalesce(r.flora_count, 0)
   ) order by
     case r.country when 'India' then 0 when 'Nepal' then 1 when 'Sri Lanka' then 2 when 'Bhutan' then 3 when 'Thailand' then 4 when 'Vietnam' then 5 when 'Cambodia' then 6 else 7 end,
     r.total_species desc
@@ -259,7 +277,7 @@ begin
         where (grp = '' or lower(grp) = 'all' or lower(taxon_group) = lower(grp))
           and (not threatened_only or iucn_status in ('CR','EN','VU','NT'))
           and (not endemic_only or coalesce(regions_count, 0) = 1)
-          and (not nocturnal_only or taxon_group = 'Bats' or common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat)')
+          and (not nocturnal_only or taxon_group = 'Bats' or common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
           and (q = '' or common_name ilike '%'||q||'%' or sci_name ilike '%'||q||'%')
       )
       select json_build_object(
@@ -292,7 +310,7 @@ begin
         and (grp = '' or lower(grp) = 'all' or lower(s.taxon_group) = lower(grp))
         and (not threatened_only or s.is_threatened or s.iucn_status in ('CR','EN','VU','NT'))
         and (not endemic_only or coalesce(sc.regions_count, 0) = 1)
-        and (not nocturnal_only or s.taxon_group = 'Bats' or s.common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat)')
+        and (not nocturnal_only or s.taxon_group = 'Bats' or s.common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
         and (q = '' or s.common_name ilike '%'||q||'%' or s.sci_name ilike '%'||q||'%')
     )
     select json_build_object(
@@ -539,8 +557,8 @@ create or replace function api.wildlife_near(
       select *, row_number() over (partition by taxon_group order by pri, (iucn_status in ('CR','EN','VU')) desc, obs_count desc) as rn
       from sp_pool
     ) z
-    where rn <= 6
-    order by array_position(array['Animals','Bats','Birds','Insects','Reptiles','Amphibians'], taxon_group), rn
+    where rn <= 4
+    order by array_position(array['Animals','Bats','Birds','Insects','Reptiles','Amphibians','Arachnids','Fish','Mollusks','Crustaceans','Fungi','Flora'], taxon_group), rn
   )
   select json_build_object(
     'lat', round(lat::numeric, 4),

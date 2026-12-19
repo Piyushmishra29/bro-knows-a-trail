@@ -178,6 +178,12 @@ a{color:inherit}
 .gtabs button[data-g=Insects][aria-pressed=true]{background:#A45A1A;border-color:#A45A1A}
 .gtabs button[data-g=Reptiles][aria-pressed=true]{background:#4F6228;border-color:#4F6228}
 .gtabs button[data-g=Amphibians][aria-pressed=true]{background:#1D6F6A;border-color:#1D6F6A}
+.gtabs button[data-g=Arachnids][aria-pressed=true]{background:#6B3A2A;border-color:#6B3A2A}
+.gtabs button[data-g=Fish][aria-pressed=true]{background:#1A5C7A;border-color:#1A5C7A}
+.gtabs button[data-g=Mollusks][aria-pressed=true]{background:#5D4B7A;border-color:#5D4B7A}
+.gtabs button[data-g=Crustaceans][aria-pressed=true]{background:#9E472A;border-color:#9E472A}
+.gtabs button[data-g=Fungi][aria-pressed=true]{background:#7D5A2E;border-color:#7D5A2E}
+.gtabs button[data-g=Flora][aria-pressed=true]{background:#2B6E44;border-color:#2B6E44}
 
 .sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.95rem}
 .sp-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:.85rem;overflow:hidden;text-decoration:none;transition:transform .16s,box-shadow .16s,border-color .16s}
