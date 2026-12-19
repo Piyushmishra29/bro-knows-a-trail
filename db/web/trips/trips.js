@@ -104,20 +104,24 @@
   const wide=()=>innerWidth>=900;
   const pad=()=>wide()?{left:Math.min(innerWidth*.42,720),right:40,top:90,bottom:Math.min(innerHeight*.36,330)}:{left:28,right:28,top:70,bottom:190};
   const bounds=cs=>{let a=180,b=90,c=-180,d=-90;cs.forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)});return [[a,b],[c,d]]};
+  const fitCam=(cs,bearing,pitch)=>{const b=bounds(cs),q=pad(),c=map.cameraForBounds(b,{padding:q,bearing});return c&&{center:[(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2],zoom:Math.min(c.zoom-.25,13.2),bearing,pitch,offset:[(q.left-q.right)/2,(q.top-q.bottom)/2]}};
+  function cam(f){if(f==='over'||f==='all')return fitCam(legs.flatMap(l=>l.c),24,48);if(f==='fly')return fitCam(FL,0,34);
+    if(f.startsWith('leg:')){const n=Number(f.slice(4));return fitCam((n===3?[2,3]:[n]).flatMap(k=>legs[k].c),n===0?10:14,n===0?44:52)}
+    const p=P[f],q=pad(),city=f==='col';return {center:[p[0],p[1]],zoom:p[4]-(wide()?0:.7),pitch:HERE[f]?56:city?50:30,bearing:p[3],offset:[(q.left-q.right)/2-(innerWidth>=1100&&HERE[f]?7.6*parseFloat(getComputedStyle(document.documentElement).fontSize):0),(q.top-q.bottom)/2+(wide()?innerHeight*(city?.31:.2):city?120:54)]}}
   function fly(f){
     if(!ready)return;
     relief();
     const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     const go=o=>{if(calm){map.jumpTo(o);return}const c=map.getCenter(),near=Math.hypot(c.lng-o.center[0],c.lat-o.center[1])<.45&&Math.abs(map.getZoom()-o.zoom)<2.2;
       near?map.easeTo({...o,duration:3400,easing:ease,essential:true}):map.flyTo({...o,duration:3600,easing:ease,curve:1.15,essential:true})};
-    const fit=(cs,bearing,pitch)=>{const b=bounds(cs),q=pad(),c=map.cameraForBounds(b,{padding:q,bearing});if(c)go({center:[(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2],zoom:Math.min(c.zoom-.25,13.2),bearing,pitch,offset:[(q.left-q.right)/2,(q.top-q.bottom)/2]})};
+    {const o=cam(f);if(o)go(o)}
     let act=[-1],on=null;const all=legs.flatMap(l=>l.c),hot=f==='fly';
-    if(f==='over'){cardOff();fit(all,24,48);ride(null)}
-    else if(f==='all'){cardOff();fit(all,24,48);act=[0,1,2,3];ride('bus',all.slice().reverse(),5600,900)}
-    else if(f==='fly'){cardOff();fit(FL,0,34);air(0);ride('plane',FL,5200,1100,air)}
-    else if(f.startsWith('leg:')){const n=Number(f.slice(4));act=n===3?[2,3]:[n];const cs=act.flatMap(k=>legs[k].c);fit(cs,n===0?10:14,n===0?44:52);ride(n===0?'bus':n===1?'scooter':'tuk',cs,n===0?5200:4300,1100);
-      if(!wide())cardOff();else cardAt(n===0?'col':n===1?'aha':'wel',n===0?legCard('Day 1. The drive south','Colombo to Ahangama',[0]):n===1?legCard('Day 3. Scooter convoy','Ahangama to Weligama',[1]):n===2?legCard('Day 5. Tuk-tuks to the party','Weligama to Mirissa',[2]):legCard('Day 6. Tuk-tuks along the coast','Weligama to Hiriketiya',[2,3]))}
-    else{const p=P[f];on=f;ride(null);const q=pad(),city=f==='col';go({center:[p[0],p[1]],zoom:p[4]-(wide()?0:.7),pitch:HERE[f]?56:city?50:30,bearing:p[3],offset:[(q.left-q.right)/2-(innerWidth>=1100&&HERE[f]?7.6*parseFloat(getComputedStyle(document.documentElement).fontSize):0),(q.top-q.bottom)/2+(wide()?innerHeight*(city?.31:.2):city?120:54)]});cardAt(f,city?cityCard():placeCard(f),city?'city':'')}
+    if(f==='over'){cardOff();ride(null)}
+    else if(f==='all'){cardOff();act=[0,1,2,3];ride('bus',all.slice().reverse(),5600,900)}
+    else if(f==='fly'){cardOff();air(0);ride('plane',FL,5200,1100,air)}
+    else if(f.startsWith('leg:')){const n=Number(f.slice(4));act=n===3?[2,3]:[n];const cs=act.flatMap(k=>legs[k].c);ride(n===0?'bus':n===1?'scooter':'tuk',cs,n===0?5200:4300,1100);
+      if(!wide())cardOff();else cardAt(n===0?'col':n===3?'hir':'wel',n===0?legCard('Day 1. The drive south','Colombo to Ahangama',[0]):n===1?legCard('Day 3. Scooter convoy','Ahangama to Weligama',[1]):n===2?legCard('Day 5. Tuk-tuks to the party','Weligama to Mirissa',[2]):legCard('Day 6. Tuk-tuks along the coast','Weligama to Hiriketiya',[2,3]))}
+    else{on=f;ride(null);const city=f==='col';cardAt(f,city?cityCard():placeCard(f),city?'city':'')}
     if(!hot)air(1);map.setPaintProperty('air','line-color',hot||f==='all'?'#7CF0AC':'#F2E9CE');map.setPaintProperty('air','line-width',hot?3.5:2);
     map.setFilter('rt-act',['in',['get','i'],['literal',act]]);map.setFilter('rt-glow',['in',['get','i'],['literal',act]]);
     Object.keys(pins).forEach(k=>pins[k].classList.toggle('on',k===on));
@@ -128,22 +132,24 @@
   const air=n=>{if(map&&map.getSource('air'))map.getSource('air').setData({type:'Feature',geometry:{type:'LineString',coordinates:FL.slice(0,Math.max(2,Math.round(n*FL.length)))}})};
   /* the vehicle that makes each move: plane, bus, scooter or tuk-tuk. Loaded after the map; ride(null) puts it away */
   let relief=()=>{},veh=null,rideId=0;
-  const vehMod=calm?Promise.resolve(null):import('./veh.js?v=1').catch(()=>null);
+  const vehMod=calm?Promise.resolve(null):import('./veh.js?v=2').catch(()=>null);
   function ride(k,cs,dur,wait,tick){const id=++rideId;if(!k){if(veh)veh.hide();return}if(tick&&!veh)tick(1);vehReady.then(()=>{if(id!==rideId||!veh)return;veh.run(k,cs,dur,wait,tick)})}
   let vehOK,vehReady=new Promise(r=>vehOK=r);
   const TL=$('#tload'),step=(n,t)=>{if(!TL)return;$('#tl-fill').style.transform=`scaleX(${n})`;$('#tl-pl').style.left=n*100+'%';if(t)$('#tl-s').textContent=t;if(n>=1)TL.classList.add('done')};
   function boot(){
     const box=$('#gl');if(!box||!window.maplibregl){step(1);return}
     step(.45,'Drawing the globe');
+    const mkStyle=()=>({version:8,projection:{type:'globe'},
+          sky:{'sky-color':'#0B1512','horizon-color':'#3B6B58','fog-color':'#16241D','sky-horizon-blend':.7,'horizon-fog-blend':.8,'fog-ground-blend':.55,'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,.9,8,0]},
+          sources:{sat0:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:7},sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:17},
+            dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:12}},
+          layers:[{id:'bg',type:'background',paint:{'background-color':'#0B1512'}},{id:'sat0',type:'raster',source:'sat0',paint:{'raster-brightness-min':.06,'raster-brightness-max':.92,'raster-saturation':-.08,'raster-contrast':.1}},{id:'sat',type:'raster',source:'sat',paint:{'raster-brightness-min':.06,'raster-brightness-max':.92,'raster-saturation':-.08,'raster-contrast':.1,'raster-fade-duration':260}}]});
+    const PR=Math.max(.6,Math.min(devicePixelRatio||1,1.5,Math.sqrt(2.6e6/Math.max(1,box.clientWidth*box.clientHeight))));
     try{
       map=new maplibregl.Map({container:box,attributionControl:false,center:[79.2,10.6],zoom:wide()?4.4:3.6,pitch:0,bearing:0,maxPitch:75,
-        pixelRatio:Math.max(.6,Math.min(devicePixelRatio||1,1.5,Math.sqrt(2.6e6/Math.max(1,box.clientWidth*box.clientHeight)))),fadeDuration:0,scrollZoom:false,keyboard:false,doubleClickZoom:false,
+        pixelRatio:PR,fadeDuration:0,scrollZoom:false,keyboard:false,doubleClickZoom:false,
         interactive:!matchMedia('(pointer:coarse)').matches,
-        style:{version:8,projection:{type:'globe'},
-          sky:{'sky-color':'#0B1512','horizon-color':'#3B6B58','fog-color':'#16241D','sky-horizon-blend':.7,'horizon-fog-blend':.8,'fog-ground-blend':.55,'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,.9,8,0]},
-          sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:17},
-            dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:12}},
-          layers:[{id:'bg',type:'background',paint:{'background-color':'#0B1512'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-brightness-min':.06,'raster-brightness-max':.92,'raster-saturation':-.08,'raster-contrast':.1,'raster-fade-duration':260}}]}});
+        style:mkStyle()});
     }catch(e){step(1);return}
     map.on('error',()=>{});map.on('dragstart',()=>tourStop());
     Promise.all([fetch('route.json?v=2').then(r=>r.json()),new Promise(r=>map.once('load',r))]).then(([rt])=>{
@@ -163,12 +169,23 @@
       vehMod.then(m=>{if(m){try{veh=m.vehicles(map,maplibregl,'models/',calm);veh.preload()}catch(e){veh=null}}vehOK()});
       const far=()=>box.classList.toggle('far',map.getZoom()<10.6);map.on('zoom',far);far();
       relief=()=>{try{if(!map.getTerrain())map.setTerrain({source:'dem',exaggeration:1.6})}catch(e){}};
-      map.once('idle',()=>{DAYS.map(d=>d[3]).concat(CITY.ph.map(p=>p[0]),CITY.food[0],PLACE.mir[4]).forEach(s=>{const im=new Image();im.src=s});
-        /* fetch the satellite and height tiles around each stop ahead of time, a few at a time */
-        const t=(lng,lat,z)=>{const n=2**z,la=lat*R;return [Math.floor((lng+180)/360*n),Math.floor((1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n)]},q=[];
-        ['col','aha','wel','mir','hir'].forEach(k=>{const z=Math.floor(P[k][4]+(wide()?1:.3)),[x,y]=t(P[k][0],P[k][1],z);for(let dy=-2;dy<=1;dy++)for(let dx=-2;dx<=2;dx++)q.push(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y+dy}/${x+dx}`);
-          const [a,b]=t(P[k][0],P[k][1],12);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)q.push(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/${a+dx}/${b+dy}.png`)});
-        const u=[...new Set(q)];let i=0;const next=()=>{if(i>=u.length)return;const im=new Image();im.crossOrigin='anonymous';im.onload=im.onerror=next;im.src=u[i++]};for(let k=0;k<4;k++)next()});
+      map.once('idle',()=>{DAYS.map(d=>d[3]).concat(CITY.ph.map(p=>p[0]),CITY.food[0],PLACE.mir[4]).forEach(s=>{const im=new Image();im.src=s});});
+      /* load every view's tiles ahead of the trip: a hidden second map visits each scene's camera in order, so the
+         satellite and height tiles are already in the browser's cache when the real camera gets there */
+      const warm=()=>{const list=['col','leg:0','aha','leg:1','wel','leg:2','mir','leg:3','hir','over'],host=document.createElement('div');let pre,i=0;
+        host.style.cssText='position:absolute;inset:0;opacity:0;pointer-events:none;z-index:-1';host.setAttribute('aria-hidden','true');box.parentNode.insertBefore(host,box);
+        try{pre=new maplibregl.Map({container:host,interactive:false,attributionControl:false,fadeDuration:0,maxPitch:75,pixelRatio:PR,style:{...mkStyle(),projection:{type:'mercator'}},center:[80.2,6.4],zoom:8})}catch(e){host.remove();return}
+        pre.on('error',()=>{});
+        const next=()=>{if(i>=list.length){try{pre.remove()}catch(e){}host.remove();return}
+          /* the visible map goes first: only fetch ahead while it is still and fully drawn */
+          if(map.isMoving()||!map.areTilesLoaded()){setTimeout(next,350);return}
+          const o=cam(list[i++]);if(!o){next();return}
+          let done=false,t=0;const go=()=>{if(done)return;done=true;clearTimeout(t);next()};{const x=o.offset[0]*2,y=o.offset[1]*2;pre.jumpTo({center:o.center,zoom:o.zoom,bearing:o.bearing,pitch:o.pitch,padding:{left:Math.max(0,x),right:Math.max(0,-x),top:Math.max(0,y),bottom:Math.max(0,-y)}})}pre.once('idle',go);t=setTimeout(go,6000)};
+        pre.once('load',next)};
+      /* height tiles for the same stops, fetched straight into the cache a few at a time */
+      const warmDem=()=>{const t=(lng,lat,z)=>{const n=2**z,la=lat*R;return [Math.floor((lng+180)/360*n),Math.floor((1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n)]},q=new Set();
+        ['col','aha','wel','mir','hir'].forEach(k=>[[12,1],[11,1],[10,1],[9,0]].forEach(([z,r])=>{const [x,y]=t(P[k][0],P[k][1],z);for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)q.add(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x+dx}/${y+dy}.png`)}));
+        const u=[...q];let i=0;const nx=()=>{if(i<u.length)fetch(u[i++],{mode:'cors'}).then(r=>r.blob()).catch(()=>{}).then(nx)};for(let k=0;k<3;k++)nx()};
       /* show the map only when its first tiles are in, so the flight starts on a drawn globe */
       let shown=false;const show=()=>{if(shown)return;shown=true;step(1,'Ready');
       ready=true;$('#tmap').classList.add('live');$('#h-cred').textContent='Imagery © Esri. Route © OpenStreetMap contributors';
@@ -178,7 +195,7 @@
       else if(calm)fly('over');
       else setTimeout(()=>{if(cur>=0)return;if(autoOK&&!document.hidden)tourStart(0);else fly('over')},700);
       };
-      map.once('idle',show);setTimeout(show,5000);
+            let warmed=false;const sw=()=>{show();if(!warmed){warmed=true;warm();warmDem()}};map.once('idle',sw);setTimeout(sw,5000);
     }).catch(()=>step(1));
   }
   /* load the map library after the page has painted, so text and photo come first */

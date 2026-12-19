@@ -3,9 +3,9 @@
    Build: npx esbuild veh.src.js --bundle --minify --format=esm --outfile=../web/trips/veh.js */
 import {WebGLRenderer,Scene,PerspectiveCamera,HemisphereLight,DirectionalLight,Group,Box3,Vector3,Mesh,CircleGeometry,MeshBasicMaterial,CanvasTexture} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-const R=Math.PI/180,SZ=260;
+const R=Math.PI/180,SZ=180;
 /* yaw turns the file's nose to north; px is the model's length on screen */
-const KIND={plane:{yaw:180,px:150,air:1},bus:{yaw:180,px:96},scooter:{yaw:180,px:80,lean:1},tuk:{yaw:0,px:84}};
+const KIND={plane:{yaw:180,px:84,air:1},bus:{yaw:180,px:60},scooter:{yaw:180,px:52,lean:1},tuk:{yaw:0,px:56}};
 export function vehicles(map,maplibregl,base,calm){
   const el=document.createElement('div');el.className='veh';const cv=document.createElement('canvas');el.append(cv);
   const rn=new WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'low-power'});
