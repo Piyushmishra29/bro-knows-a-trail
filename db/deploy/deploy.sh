@@ -49,9 +49,10 @@ ssh "$HOST" "cd $DEST && [ -f .env ] || (umask 077; echo POSTGRES_PASSWORD=\$(op
 if [ "$MODE" = "--db" ]; then
   ssh "$HOST" "cd $DEST && docker compose up -d db"
   DUMP="$(mktemp -d)/trails.dump"
-  (cd "$DB" && docker compose exec -T db pg_dump -U trails -d trails -Fc -Z 6 \
-     --no-owner --exclude-table='public.osm_*' --exclude-table=public.trails_src) > "$DUMP"
   WANT="$(cd "$DB" && docker compose exec -T db psql -U trails -d trails -Atc 'select count(*) from trails')"
+  (cd "$DB" && docker compose exec -T db pg_dump -U trails -d trails -Fc -Z 6 \
+     --no-owner --exclude-table='public.osm_*' --exclude-table=public.trails_src \
+     --exclude-table='public.euna_*' --exclude-table-data=public.trails_archive --exclude-table-data=public.trail_curation) > "$DUMP"
   ls -lh "$DUMP"
   rsync -az --progress "$DUMP" "$HOST:$DEST/trails.dump"
   rm -f "$DUMP"

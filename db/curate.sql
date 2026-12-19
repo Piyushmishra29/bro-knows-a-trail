@@ -101,7 +101,8 @@ insert into public.park_access (country, collection, park_like, mode, note, url,
  ('South Africa',null,null,'Self-drive, or guided walk','Roads inside the big game parks are for vehicles and you must stay in the car. Walking is on guided bush walks or on marked trails in parks without dangerous game.',null,null),
  ('Malawi',null,null,'Game drive, or walk with a scout','Tracks inside Malawi''s game parks are for vehicles. Walking is with an armed scout arranged at the gate.',null,null);
 update public.park_access set self_ok = true where (park_like is null or park_like = '%kilimanjaro%') and country in ('Nepal','Tanzania','Namibia','Ethiopia','Kenya','Uganda','South Africa','Malawi');
-grant select on public.park_access, public.trails_archive to web_anon;
+create table if not exists public.park_held (park_name text, country text, n int, primary key (park_name, country));
+grant select on public.park_access, public.trails_archive, public.park_held to web_anon;
 
 create or replace function api.park_access(pname text, pcountry text) returns json language sql stable as $$
  select case when p.name is null then null else json_build_object(
@@ -109,7 +110,7 @@ create or replace function api.park_access(pname text, pcountry text) returns js
    'strict', (p.kind in ('national_park','wildlife_sanctuary','tiger_reserve') or p.protect_class in ('1a','1b','1','2')),
    'mode', a.mode, 'note', a.note, 'url', coalesce(a.url, p.website), 'url_label', case when a.url is not null then a.url_label when p.website is not null then p.name||' website' end,
    'self_ok', coalesce(a.self_ok, true),
-   'held_back', (select count(*) from trails_archive x where x.park_name = p.name and x.country = p.country and x.archived_reason = 'reserve')) end
+   'held_back', coalesce((select h.n from park_held h where h.park_name = p.name and h.country = p.country),0)) end
  from (select 1) one
  left join lateral (select * from parks where name = pname and country = pcountry
                     order by (kind in ('national_park','wildlife_sanctuary','tiger_reserve')) desc, area_km2 desc nulls last limit 1) p on true

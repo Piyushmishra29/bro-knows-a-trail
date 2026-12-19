@@ -23,6 +23,9 @@ where exists (select 1 from public.urban_areas u where st_intersects(u.geom, s.g
   and not exists (select 1 from public.places p where p.kind = 'park' and st_dwithin(p.geom, s.geom, 0.003));
 end if; end $do$;
 commit;
+-- small per-park count of held-back reserve tracks, so the live server does not need the archive rows
+truncate public.park_held;
+insert into public.park_held select park_name, country, count(*) from public.trails_archive where archived_reason='reserve' and park_name is not null group by 1,2;
 analyze public.trails; analyze public.places; analyze public.trails_archive;
 select archived_reason, count(*) from public.trails_archive group by 1 order by 2 desc;
 select count(*) trails_left from public.trails;
