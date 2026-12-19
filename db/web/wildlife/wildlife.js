@@ -61,7 +61,7 @@ const S={
   regSlug:'all', regGrp:'all', regThr:false, regEnd:false, regNoc:false, regQ:'', spOff:0, spLim:60, spTotal:0, spItems:[],
   c:'all', k:'all', sp:'', q:'', sort:'featured', off:0, lim:40, total:0, items:[],
   selId:null, map:null, gmap:null, gspin:true, gRaf:0, m3d:false, sat:false, parkCache:new Map(),
-  spCache:new Map(), wikiCache:new Map(), spMiniMap:null,
+  spCache:new Map(), wikiCache:new Map(), histCache:new Map(), spMiniMap:null,
   globeIdx:[], globeMap:new Map(), gMonth:-1, gRange:'', trekTheme:'all',
   nearLat:12.4244, nearLon:75.7382, nearKm:50, nearLabel:'Coorg (Madikeri)', nearPinMode:false,
 };
@@ -94,6 +94,7 @@ const G_CAMS={
   ne:{center:[93.4,26.8],zoom:6.3,pitch:56,bearing:-12,title:'Northeast India',sub:'Kaziranga, Manas, Namdapha & Meghalaya',hint:'Tap any glowing reserve on the map'},
   sl:{center:[80.75,7.8],zoom:7.1,pitch:52,bearing:-20,title:'Sri Lanka',sub:'Yala, Wilpattu, Sinharaja & Horton Plains',hint:'Tap any glowing reserve on the map'},
   sea:{center:[102.0,15.8],zoom:5.1,pitch:48,bearing:6,title:'Southeast Asia',sub:'Thailand, Vietnam, Laos & Cambodia',hint:'Tap any glowing reserve on the map'},
+  mn:{center:[103.5,46.8],zoom:4.6,pitch:52,bearing:-8,title:'Mongolia',sub:'Altai Tavan Bogd, Gorkhi-Terelj, Hustai & Gobi',hint:'Tap any glowing reserve on the map'},
 };
 let hlabelParkId=null;
 function setHeroLabel(title,sub,hint,parkId=null){
@@ -363,11 +364,12 @@ function renderSeasonCards(items){
 /* ── regional species field guide (12 taxonomic groups) ── */
 function renderRegionStrip(){
   const box=$('#reg-strip');
-  const nReg=S.regions.length||19;
+  const nReg=S.regions.length||21;
+  const nCtr=(S.stats&&S.stats.countries)||9;
   const totU=S.stats&&(S.stats.unique_species||S.stats.region_species_rows)||0;
   box.innerHTML=`<button class="reg-btn" data-slug="all" aria-pressed="${S.regSlug==='all'}">
     <b>All ${nReg} Regions</b>
-    <small>8 countries · ${fmt(totU)} unique</small>
+    <small>${nCtr} countries · ${fmt(totU)} unique</small>
   </button>`+S.regions.map(r=>`<button class="reg-btn" data-slug="${esc(r.slug)}" aria-pressed="${r.slug===S.regSlug}">
     <b>${esc(r.name)}</b>
     <small>${esc(r.country)} · ${fmt(r.total_species)} species</small>
@@ -854,6 +856,10 @@ async function openSpecies(tid){
         <p class="sh-story" id="sp-wiki" style="color:var(--dim)">Fetching field notes…</p>
       </div>
       <div class="sh-sec">
+        <h3>When to spot it (monthly sightings)</h3>
+        <div id="sp-hist" class="sp-hist-wrap"><span style="font-size:.8rem;color:var(--dim)">Loading 12-month sighting calendar…</span></div>
+      </div>
+      <div class="sh-sec">
         <h3>Real calls &amp; audio recordings</h3>
         <div id="sp-audio" class="audio-list"><span style="font-size:.8rem;color:var(--dim)">Checking iNaturalist audio archives…</span></div>
       </div>
@@ -912,6 +918,41 @@ async function openSpecies(tid){
         el.textContent='No Wikipedia summary found for this species yet. Check the iNaturalist link above for taxonomy and range details.';
       }
     });
+
+    // Async real 12-month sighting calendar from iNaturalist histogram API
+    (async()=>{
+      const box=$('#sp-hist');if(!box)return;
+      try{
+        let h=S.histCache.get(tid);
+        if(!h){
+          const r1=await fetch(`https://api.inaturalist.org/v1/observations/histogram?date_field=observed&interval=month_of_year&taxon_id=${tid}&quality_grade=research&swlat=5&swlng=68&nelat=52.5&nelng=120`).then(r=>r.json());
+          let m=(r1.results&&r1.results.month_of_year)||{};
+          let tot=Object.values(m).reduce((a,b)=>a+Number(b||0),0);
+          let scope='Asia region';
+          if(tot<5){
+            const r2=await fetch(`https://api.inaturalist.org/v1/observations/histogram?date_field=observed&interval=month_of_year&taxon_id=${tid}&quality_grade=research`).then(r=>r.json());
+            const m2=(r2.results&&r2.results.month_of_year)||{};
+            const t2=Object.values(m2).reduce((a,b)=>a+Number(b||0),0);
+            if(t2>tot){m=m2;tot=t2;scope='Global'}
+          }
+          h={m,tot,scope};S.histCache.set(tid,h);
+        }
+        const curBox=$('#sp-hist');if(!curBox)return;
+        if(!h.tot){curBox.innerHTML='<span style="font-size:.8rem;color:var(--dim)">No dated Research-Grade sightings recorded yet.</span>';return}
+        const vals=MONTHS.map((_,i)=>Number(h.m[String(i+1)]||0));
+        const mx=Math.max(1,...vals);
+        const peaks=[];
+        const bars=vals.map((v,i)=>{
+          const isPeak=v>0&&v>=mx*0.65;
+          if(isPeak)peaks.push(MONTHS[i]);
+          const pct=v>0?Math.max(8,Math.round(v/mx*100)):3;
+          return `<div class="sp-hcol${isPeak?' peak':''}" title="${MONTHS[i]}: ${fmt(v)} verified sightings"><div class="sp-hbar${isPeak?' peak':v===0?' zero':''}" style="height:${pct}%"></div><span>${MONTHS[i][0]}</span></div>`;
+        }).join('');
+        curBox.innerHTML=`<div class="sp-hist" role="img" aria-label="Monthly Research-Grade sightings bar chart">${bars}</div><p class="sp-hsum">Peak months: <b>${peaks.length?peaks.join(', '):'Year-round'}</b> · ${fmt(h.tot)} verified sightings (${esc(h.scope)} · iNaturalist)</p>`;
+      }catch{
+        const curBox=$('#sp-hist');if(curBox)curBox.innerHTML='<span style="font-size:.8rem;color:var(--dim)">Could not reach iNaturalist for monthly sightings right now.</span>';
+      }
+    })();
 
     // Async real audio recordings from iNaturalist Research-Grade observations
     fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tid}&sounds=true&quality_grade=research&per_page=4`)

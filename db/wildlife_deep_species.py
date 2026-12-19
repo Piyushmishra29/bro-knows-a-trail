@@ -7,7 +7,7 @@ Deep Regional Species Pull (100% real verified iNaturalist Research-Grade data):
   - Strictly enforces the CC / public-domain photo licence rule (public.wl_free).
   - Never overwrites an existing species_catalog.local_photo or its CC attribution.
 """
-import os, re, json, time, urllib.request, urllib.parse
+import os, sys, re, json, time, urllib.request, urllib.parse
 import psycopg2
 from psycopg2.extras import execute_values
 
@@ -111,12 +111,21 @@ def main():
         INSERT INTO public.wildlife_regions (slug, name, country, subtitle, bbox) VALUES
           ('gangetic-plains-terai', 'Gangetic Plains & Terai', 'India', 'Dudhwa, Valmiki, Chambal, Bharatpur wetlands & alluvial grasslands', '[77.5, 24.8, 88.5, 29.0]'::jsonb),
           ('deccan-coromandel', 'Deccan & Coromandel', 'India', 'Deccan scrublands, Nallamala hills, Daroji & Coromandel coast', '[76.2, 8.2, 80.5, 19.5]'::jsonb),
-          ('southern-thailand', 'Southern Thailand & Peninsula', 'Thailand', 'Khao Sok, Kaeng Krachan, Sundaic rainforest & Andaman coral reefs', '[98.0, 5.6, 102.2, 14.0]'::jsonb)
+          ('southern-thailand', 'Southern Thailand & Peninsula', 'Thailand', 'Khao Sok, Kaeng Krachan, Sundaic rainforest & Andaman coral reefs', '[98.0, 5.6, 102.2, 14.0]'::jsonb),
+          ('mongolia-altai-gobi', 'Mongolia — Altai & Gobi', 'Mongolia', 'Altai Tavan Bogd glaciers, Gobi Gurvansaikhan canyons & desert steppe', '[87.7, 41.5, 106.5, 49.5]'::jsonb),
+          ('mongolia-steppe-taiga', 'Mongolia — Khövsgöl, Khentii & Steppe', 'Mongolia', 'Lake Khövsgöl taiga, Hustai, Gorkhi-Terelj, Orkhon Valley & Eastern Steppe', '[97.5, 46.5, 119.9, 52.2]'::jsonb)
         ON CONFLICT (slug) DO NOTHING;
     """)
     conn.commit()
 
-    cur.execute("SELECT slug, name, bbox FROM wildlife_regions ORDER BY slug;")
+    only = None
+    for i, a in enumerate(sys.argv[1:]):
+        if a == "--only-slugs" and i + 2 <= len(sys.argv[1:]):
+            only = [x.strip() for x in sys.argv[i + 2].split(",") if x.strip()]
+    if only:
+        cur.execute("SELECT slug, name, bbox FROM wildlife_regions WHERE slug = ANY(%s) ORDER BY slug;", (only,))
+    else:
+        cur.execute("SELECT slug, name, bbox FROM wildlife_regions ORDER BY slug;")
     regions = cur.fetchall()
     print(f"[Deep Pull] Pulling full checklists across {len(regions)} biogeographic regions x {len(GROUP_SPECS)} groups (per_page=500)...", flush=True)
 

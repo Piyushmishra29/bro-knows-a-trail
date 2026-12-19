@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wildlife, national parks &amp; species field guide | Bro Knows A Spot</title>
-<meta name="description" content="Explore 1,997 national parks, tiger reserves, wildlife sanctuaries and verified regional biodiversity (animals, bats, birds, insects, reptiles, amphibians, arachnids, fish, mollusks, crustaceans, fungi and flora) across India, Nepal, Sri Lanka, Bhutan and Southeast Asia.">
+<meta name="description" content="Explore 2,014 national parks, tiger reserves, wildlife sanctuaries and verified regional biodiversity (12 groups) across India, Nepal, Sri Lanka, Bhutan, Southeast Asia and Mongolia.">
 <meta name="theme-color" content="#151A16">
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=12">
+<link rel="stylesheet" href="wildlife.css?v=13">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -21,6 +21,7 @@
     <button data-c="Sri Lanka" aria-pressed="false">Sri Lanka</button>
     <button data-c="Bhutan" aria-pressed="false">Bhutan</button>
     <button data-c="SEA" aria-pressed="false">SE Asia</button>
+    <button data-c="Mongolia" aria-pressed="false">Mongolia</button>
   </nav>
   <button type="button" class="ll-btn" id="ll-btn" aria-label="Open personal Life List">★ Life List <em id="ll-cnt">0</em></button>
 </header>
@@ -28,7 +29,7 @@
 <main>
   <section id="lhero">
     <div id="wglobe" aria-label="Interactive 3D Earth showing protected areas across South and Southeast Asia"></div>
-    <a class="hlabel" id="hlabel" href="#explore"><b>3D World View</b><span>1,997 reserves · 19 biodiversity regions</span><i>Drag the globe to look around</i></a>
+    <a class="hlabel" id="hlabel" href="#explore"><b>3D World View</b><span>2,014 reserves · 21 biodiversity regions</span><i>Drag the globe to look around</i></a>
     <div class="gmode" role="group" aria-label="3D Globe overlays">
       <label class="gscrub"><span>Season</span><input type="range" id="g-month" min="-1" max="11" value="-1" aria-label="Filter parks by peak season month"><em id="g-month-lbl">All</em></label>
       <select id="g-range" aria-label="Highlight species range on globe"><option value="">Species range: All</option></select>
@@ -41,12 +42,13 @@
       <button type="button" data-cam="ne" aria-pressed="false">Northeast</button>
       <button type="button" data-cam="sl" aria-pressed="false">Sri Lanka</button>
       <button type="button" data-cam="sea" aria-pressed="false">SE Asia</button>
+      <button type="button" data-cam="mn" aria-pressed="false">Mongolia</button>
       <button type="button" id="gspin" aria-pressed="true" title="Pause or resume slow Earth rotation">Spinning</button>
     </div>
     <div class="hrow">
       <div class="htext">
         <h1>Track the wild.</h1>
-        <p class="lede">Every mapped national park, tiger reserve and wildlife sanctuary across India, Nepal, Sri Lanka, Bhutan and Southeast Asia — paired with <span id="hero-sp-cnt">40,000+</span> verified regional species.</p>
+        <p class="lede">Every mapped national park, tiger reserve and wildlife sanctuary across India, Nepal, Sri Lanka, Bhutan, Southeast Asia and Mongolia — paired with <span id="hero-sp-cnt">45,000+</span> verified regional species.</p>
         <div id="hsearch">
           <div class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -73,7 +75,7 @@
     <div class="wrap">
       <p class="eyebrow">Regional field guide</p>
       <h2>Species by region</h2>
-      <p class="sub">Verified Research-Grade observations from iNaturalist across 19 biogeographic regions — separated into mammals (animals), bats, birds, insects, reptiles, amphibians, arachnids, fish, mollusks, crustaceans, fungi and flora with real IUCN status badges.</p>
+      <p class="sub">Verified Research-Grade observations from iNaturalist across 21 biogeographic regions — separated into mammals (animals), bats, birds, insects, reptiles, amphibians, arachnids, fish, mollusks, crustaceans, fungi and flora with real IUCN status badges.</p>
 
       <div class="reg-strip" id="reg-strip" role="group" aria-label="Biogeographic regions"></div>
 
@@ -279,6 +281,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=28"></script>
-<script src="wildlife.js?v=13"></script>
+<script src="wildlife.js?v=14"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

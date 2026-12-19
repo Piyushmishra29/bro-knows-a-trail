@@ -246,7 +246,7 @@ create or replace function api.wildlife_regions() returns json language sql stab
     'fungi_count', coalesce(r.fungi_count, 0),
     'flora_count', coalesce(r.flora_count, 0)
   ) order by
-    case r.country when 'India' then 0 when 'Nepal' then 1 when 'Sri Lanka' then 2 when 'Bhutan' then 3 when 'Thailand' then 4 when 'Vietnam' then 5 when 'Cambodia' then 6 else 7 end,
+    case r.country when 'India' then 0 when 'Nepal' then 1 when 'Sri Lanka' then 2 when 'Bhutan' then 3 when 'Thailand' then 4 when 'Vietnam' then 5 when 'Cambodia' then 6 when 'Laos' then 7 when 'Mongolia' then 8 else 9 end,
     r.total_species desc
   ), '[]'::json)
   from wildlife_regions r;

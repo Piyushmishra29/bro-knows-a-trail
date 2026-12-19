@@ -439,3 +439,15 @@ a{color:inherit}
 }
 
 .sp-ph .noimg{align-content:center;gap:.5rem;text-align:center}.sp-ph .noimg small{display:block;font:500 .68rem/1.2 var(--body);letter-spacing:0;text-transform:none;opacity:.8}
+
+/* 12-month species sighting calendar */
+.sp-hist-wrap{display:flex;flex-direction:column;gap:.45rem}
+.sp-hist{display:grid;grid-template-columns:repeat(12,1fr);gap:.28rem;align-items:end;height:5.4rem;padding:.55rem .5rem .35rem;background:var(--card);border:1px solid var(--line);border-radius:.6rem}
+.sp-hcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:.2rem}
+.sp-hbar{width:100%;min-height:3px;border-radius:.22rem .22rem .08rem .08rem;background:#B7C7B5;transition:background .15s}
+.sp-hbar.peak{background:var(--moss)}
+.sp-hbar.zero{background:rgba(21,26,22,.1);min-height:2px}
+.sp-hcol span{font:700 .6rem/1 var(--body);color:var(--dim);letter-spacing:.02em}
+.sp-hcol.peak span{color:var(--moss)}
+.sp-hsum{margin:0;font-size:.78rem;color:var(--dim)}
+.sp-hsum b{color:var(--moss)}
