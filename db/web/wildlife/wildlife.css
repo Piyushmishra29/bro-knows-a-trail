@@ -431,3 +431,5 @@ a{color:inherit}
   .season-row>.scard{flex:0 0 78vw;scroll-snap-align:center}
   .sp-grid{grid-template-columns:repeat(auto-fill,minmax(9.6rem,1fr))}
 }
+
+.sp-ph .noimg{align-content:center;gap:.5rem;text-align:center}.sp-ph .noimg small{display:block;font:500 .68rem/1.2 var(--body);letter-spacing:0;text-transform:none;opacity:.8}

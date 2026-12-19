@@ -423,7 +423,7 @@ async function loadRegionSpecies(reset=true){
       return `<article class="sp-card">
       <a href="#s/${s.taxon_id}" data-tid="${s.taxon_id}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;flex:1">
         <div class="sp-ph">
-          ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" title="${esc(s.photo_attr||'iNaturalist contributor')}" loading="lazy">`:`<div class="noimg">${esc(s.taxon_group)}</div>`}
+          ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" title="${esc(s.photo_attr||'iNaturalist contributor')}" loading="lazy">`:`<div class="noimg">${esc(s.taxon_group)}<small>Photo on iNaturalist</small></div>`}
           <span class="grp">${esc(s.taxon_group)}</span>
           ${s.iucn_status&&IUCN_LABEL[s.iucn_status]?`<span class="iucn ${esc(s.iucn_status)}">${esc(s.iucn_status)}</span>`:''}
           ${s.regions_count===1?`<span class="end-tag">Endemic</span>`:''}
@@ -767,14 +767,14 @@ async function openPark(id){
             taxon_id:r.taxon.id,common_name:r.taxon.preferred_common_name||r.taxon.name,sci_name:r.taxon.name,
             taxon_group:batIds.has(r.taxon.id)?'Bats':(IM[r.taxon.iconic_taxon_name]||'Animals'),
             iucn_status:((r.taxon.conservation_status||{}).status||'').toUpperCase()||null,
-            obs_count:r.count,photo_url:(r.taxon.default_photo||{}).medium_url||'',inat_url:`https://www.inaturalist.org/taxa/${r.taxon.id}`
+            obs_count:r.count,photo_url:((r.taxon.default_photo||{}).license_code?(r.taxon.default_photo||{}).medium_url:'')||'',inat_url:`https://www.inaturalist.org/taxa/${r.taxon.id}`
           }));
           drawParkSpecies(liveArr);
         }
         const obs=(rObs.results||[]).filter(o=>o.taxon);
         st.textContent=`${obs.length} recent verified sightings loaded`;
         ol.innerHTML=obs.map(o=>{
-          const ph=(o.photos&&o.photos[0]&&o.photos[0].url)||'';
+          const ph=(o.photos&&o.photos[0]&&o.photos[0].license_code&&o.photos[0].url)||'';
           return `<a class="obs-row" href="https://www.inaturalist.org/observations/${o.id}" target="_blank" rel="noopener">
             ${ph?`<img src="${esc(ph.replace('/square.','/small.'))}" alt="">`:`<div style="width:3.2rem;height:3.2rem;border-radius:.4rem;background:var(--canopy)"></div>`}
             <span><b>${esc(o.taxon.preferred_common_name||o.taxon.name)}</b><br><small style="color:var(--dim)">${esc(o.user?o.user.login:'Observer')} · ${esc(o.observed_on||'')}</small></span>
@@ -973,7 +973,7 @@ async function openSpecies(tid){
           S.spMiniMap=mm;
         }
         obsBox.innerHTML=obs.slice(0,6).map(o=>{
-          const ph=(o.photos&&o.photos[0]&&o.photos[0].url)||'';
+          const ph=(o.photos&&o.photos[0]&&o.photos[0].license_code&&o.photos[0].url)||'';
           return `<a class="obs-row" href="https://www.inaturalist.org/observations/${o.id}" target="_blank" rel="noopener">
             ${ph?`<img src="${esc(ph.replace('/square.','/small.'))}" alt="">`:`<div style="width:3.2rem;height:3.2rem;border-radius:.4rem;background:var(--canopy)"></div>`}
             <span><b>${esc(o.place_guess||'Verified sighting')}</b><br><small style="color:var(--dim)">${esc(o.user?o.user.login:'Observer')} · ${esc(o.observed_on||'')}</small></span>
@@ -1084,7 +1084,7 @@ async function loadNearby(lat,lon,label='Selected spot'){
       ${sps.length?`<h3 style="font:800 .72rem/1 var(--body);letter-spacing:var(--track);text-transform:uppercase;color:var(--terra);margin:0 0 .65rem">Local species snapshot (${sps.length} across 6 groups)</h3>
       <div class="near-sp">${sps.map(s=>`<a class="sp-card" href="#s/${s.taxon_id}" data-tid="${s.taxon_id}">
         <div class="sp-ph">
-          ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" loading="lazy">`:`<div class="noimg">${esc(s.taxon_group)}</div>`}
+          ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" loading="lazy">`:`<div class="noimg">${esc(s.taxon_group)}<small>Photo on iNaturalist</small></div>`}
           <span class="grp">${esc(s.taxon_group)}</span>
           ${s.iucn_status&&IUCN_LABEL[s.iucn_status]?`<span class="iucn ${esc(s.iucn_status)}">${esc(s.iucn_status)}</span>`:''}
         </div>
@@ -1102,7 +1102,7 @@ async function loadNearby(lat,lon,label='Selected spot'){
         const obs=(r.results||[]).filter(o=>o.taxon);
         ib.textContent=`${obs.length} live sightings loaded`;
         box.innerHTML=obs.length?obs.map(o=>{
-          const ph=(o.photos&&o.photos[0]&&o.photos[0].url)||'';
+          const ph=(o.photos&&o.photos[0]&&o.photos[0].license_code&&o.photos[0].url)||'';
           return `<a class="obs-row" href="https://www.inaturalist.org/observations/${o.id}" target="_blank" rel="noopener">
             ${ph?`<img src="${esc(ph.replace('/square.','/small.'))}" alt="">`:`<div style="width:3.2rem;height:3.2rem;border-radius:.4rem;background:var(--canopy)"></div>`}
             <span><b>${esc(o.taxon.preferred_common_name||o.taxon.name)}</b><br><small style="color:var(--dim)">${esc(o.place_guess||'Nearby')} · ${esc(o.observed_on||'')}</small></span>
