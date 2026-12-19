@@ -1,5 +1,5 @@
-/* Trips page. Ink ground, cream type, forest green for actions. Shrikhand for the two brand moments, Archivo for everything else. */
-@font-face{font-family:Shrikhand;src:url(../brand/shrikhand.woff2) format("woff2");font-display:swap}
+/* Trips page. Ink ground, cream type, forest green for actions. Montserrat for the two brand moments, Archivo for everything else. */
+@font-face{font-family:Montserrat;src:url(../brand/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Archivo;src:url(../brand/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--bg:#0E120F;--card:#171D18;--line:#2B332C;--ink:#F2E9CE;--dim:#A7AEA0;--go:#3FA56B;--go2:#7CF0AC;--pad:clamp(1.1rem,4vw,4.5rem);color-scheme:dark}
 *{box-sizing:border-box}
@@ -45,7 +45,7 @@ h3{font-weight:700;font-size:1.05rem;line-height:1.25}
 .h-copy{max-width:44rem;pointer-events:none}.h-copy a{pointer-events:auto}
 .status{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;font-size:.88rem;color:var(--ink);background:rgba(14,18,15,.6);border:1px solid rgba(242,233,206,.22);padding:.35rem .8rem;border-radius:999px}
 .status i{width:.5rem;height:.5rem;border-radius:50%;background:var(--go2)}
-h1{font:400 clamp(2.6rem,5.2vw,5rem)/.95 Shrikhand,Georgia,serif;margin:1rem 0 .9rem;max-width:11em;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+h1{font:400 clamp(2.6rem,5.2vw,5rem)/.95 Montserrat,Archivo,system-ui,sans-serif;margin:1rem 0 .9rem;max-width:11em;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.45)}
 .lede{font-size:1.12rem;max-width:30rem;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
 .h-dock{display:grid;gap:.7rem;justify-items:end;margin-top:1rem}
@@ -165,7 +165,7 @@ h1{font:400 clamp(2.6rem,5.2vw,5rem)/.95 Shrikhand,Georgia,serif;margin:1rem 0 .
 
 /* footer */
 #foot{background:#090C0A;border-top:1px solid var(--line);padding:clamp(3rem,7vw,5.5rem) var(--pad) 2rem}
-.f-big{font:400 clamp(2.8rem,8vw,6.5rem)/.95 Shrikhand,Georgia,serif;margin-bottom:.8rem}
+.f-big{font:400 clamp(2.8rem,8vw,6.5rem)/.95 Montserrat,Archivo,system-ui,sans-serif;margin-bottom:.8rem}
 .f-lead>p:not(.f-big):not(.cta){color:var(--dim);max-width:28rem}
 .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin:3.2rem 0 2.4rem;padding-top:2.2rem;border-top:1px solid var(--line)}
 .f-brand img{width:11rem;margin-bottom:.8rem}.f-brand p{color:var(--dim);font-size:.9rem;max-width:16rem}
@@ -183,7 +183,7 @@ h1{font:400 clamp(2.6rem,5.2vw,5rem)/.95 Shrikhand,Georgia,serif;margin:1rem 0 .
 .tload>div{width:min(100%,24rem);text-align:center}
 @media (min-width:900px){.tload{justify-items:end;padding-right:max(var(--pad),12vw);padding-bottom:18vh}}
 .tl-k{font-weight:700;font-size:.85rem;color:var(--go2)}
-.tl-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;margin:.7rem 0 .6rem;font:400 2.1rem/1 Shrikhand,Georgia,serif}
+.tl-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;margin:.7rem 0 .6rem;font:400 2.1rem/1 Montserrat,Archivo,system-ui,sans-serif}
 .tl-bar{position:relative;height:2px;background:rgba(242,233,206,.25);border-radius:2px}
 .tl-bar i{position:absolute;inset:0;background:var(--go2);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .tl-bar em{position:absolute;top:50%;left:0;width:.7rem;height:.7rem;margin:-.35rem 0 0 -.35rem;border-radius:50%;background:var(--ink);border:2px solid #0E120F;transition:left .7s cubic-bezier(.2,.7,.2,1)}
@@ -214,7 +214,7 @@ h1{font:400 clamp(2.6rem,5.2vw,5rem)/.95 Shrikhand,Georgia,serif;margin:1rem 0 .
 .glance dd{color:var(--dim);font-size:.9rem;margin-top:.3rem}
 @media (max-width:760px){.glance{grid-template-columns:repeat(3,minmax(0,1fr))}.glance div:nth-child(n+4){border-top:1px solid var(--line)}}
 .daylist li{display:grid;grid-template-columns:5.5rem minmax(0,1fr) auto;gap:.4rem 1.6rem;align-items:start;padding:1.25rem 0;border-bottom:1px solid var(--line)}
-.dy-n{font:400 1.5rem/1.1 Shrikhand,Georgia,serif;color:var(--go2)}
+.dy-n{font:400 1.5rem/1.1 Montserrat,Archivo,system-ui,sans-serif;color:var(--go2)}
 .daylist h3{font-weight:800;font-stretch:112%;font-size:1.25rem;line-height:1.2}
 .daylist h3 span{font-weight:500;font-stretch:100%;font-size:.9rem;color:var(--dim);margin-left:.5rem}
 .daylist p{color:#D9D3BF;max-width:44rem;margin-top:.3rem}

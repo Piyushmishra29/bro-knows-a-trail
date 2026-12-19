@@ -1,9 +1,9 @@
-@font-face{font-family:Shrikhand;src:url(../brand/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;src:url(../brand/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Archivo;src:url(../brand/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--cream:#F2E9CE;--card:#FBF6E6;--ink:#06181D;--dim:#6B5D4C;--line:#DDD0AE;--terra:#0E8C80;--terrad:#0A6E65;
  --deep:#0B2F38;--sea:#0F4C5C;--sea2:#1F7A8C;--foam:#CFE8E4;--spray:#8FC6C4;
  --q0:#A79C86;--q1:#C99A5B;--q2:#D8B642;--q3:#5E9C62;--q4:#1E8C9E;
- --voice:"Shrikhand",Georgia,serif;--disp:"Archivo","Arial Narrow",sans-serif;--body:"Archivo","Segoe UI",system-ui,sans-serif;--track:.18em;
+ --voice:"Montserrat","Archivo",system-ui,sans-serif;--disp:"Archivo","Arial Narrow",sans-serif;--body:"Archivo","Segoe UI",system-ui,sans-serif;--track:.18em;
  --hh:3.6rem}
 *{box-sizing:border-box}
 html{font-size:clamp(15px,.32vw + 10px,22px);scroll-behavior:smooth}
