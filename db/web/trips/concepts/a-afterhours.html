@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept A · Afterhours</title>
+<style>
+@font-face{font-family:Unb;src:url(fonts/unbounded.woff2) format("woff2");font-weight:200 900}
+@font-face{font-family:SM;src:url(fonts/spacemono.woff2) format("woff2")}
+:root{--bk:#0A0A09;--acid:#D4FF3A;--coral:#FF5A3C;--bone:#EDEAE0}
+*{box-sizing:border-box}body{margin:0;background:var(--bk);color:var(--bone);font:15px/1.5 SM,monospace;overflow-x:hidden}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:g 1s steps(4) infinite}
+@keyframes g{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:2rem;padding:1.1rem 2rem;mix-blend-mode:difference;color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+nav img{height:16px;filter:invert(0)}nav .sp{flex:1}nav a{color:inherit;text-decoration:none}
+.cta{mix-blend-mode:normal}
+.hero{position:relative;height:100vh;min-height:760px;overflow:hidden}
+.ph{position:absolute;right:0;top:0;width:58%;height:100%;background:url(../img/party.jpg) center/cover;filter:grayscale(1) contrast(1.3) brightness(.75)}
+.ph::after{content:"";position:absolute;inset:0;background:var(--coral);mix-blend-mode:multiply}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bk) 0%,transparent 40%)}
+h1{position:absolute;left:1.6rem;bottom:7.5rem;margin:0;font:900 clamp(5rem,13.5vw,15rem)/.82 Unb;letter-spacing:-.05em;text-transform:uppercase;z-index:2}
+h1 span{display:block}h1 .o{color:transparent;-webkit-text-stroke:2px var(--bone)}
+h1 .a{color:var(--acid)}
+.meta{position:absolute;left:2rem;top:6.5rem;display:grid;grid-template-columns:auto auto;gap:.3rem 2rem;font-size:12px;letter-spacing:.08em;text-transform:uppercase;z-index:2}
+.meta dt{opacity:.5}.meta dd{margin:0}
+.badge{position:absolute;right:6%;top:16%;width:190px;height:190px;z-index:3;animation:spin 14s linear infinite}
+.badge text{font:700 13.5px SM;letter-spacing:.32em;fill:var(--bk);text-transform:uppercase}
+.badge-c{position:absolute;right:calc(6% + 45px);top:calc(16% + 45px);width:100px;height:100px;border-radius:50%;background:var(--bk);color:var(--acid);display:grid;place-items:center;z-index:4;font:900 14px/1.05 Unb;text-align:center;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:stretch;z-index:5;border-top:1px solid rgba(237,234,224,.2)}
+.bar>div{flex:1;padding:1.1rem 2rem;border-right:1px solid rgba(237,234,224,.2);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.bar b{display:block;font:800 1.5rem/1.1 Unb;letter-spacing:-.02em;color:var(--bone);margin-top:.2rem;text-transform:none}
+.bar .go{flex:0 0 auto;display:flex;align-items:center;gap:.8rem;padding:0 2.4rem;background:var(--acid);color:var(--bk);font:800 15px Unb;text-decoration:none;letter-spacing:0}
+.bar .go:hover{background:var(--coral)}
+.mq{background:var(--acid);color:var(--bk);overflow:hidden;white-space:nowrap;font:900 2.4rem/1 Unb;text-transform:uppercase;letter-spacing:-.03em;padding:.6rem 0}
+.mq div{display:inline-block;animation:m 20s linear infinite}@keyframes m{to{transform:translateX(-50%)}}
+.mq i{font-style:normal;color:var(--coral);margin:0 1.2rem}
+.next{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--bk)}
+.next div{aspect-ratio:3/4;background:center/cover;filter:grayscale(1) contrast(1.2);position:relative;transition:filter .3s}
+.next div:hover{filter:none}
+.next span{position:absolute;left:1rem;bottom:1rem;font:900 1.6rem Unb;text-transform:uppercase;letter-spacing:-.03em}
+</style></head><body><div class="grain"></div>
+<nav><img src="../../brand/logo-cream.svg" alt="Bro Knows A Spot"><span>/ Trips</span><span class="sp"></span><a href="#">The plan</a><a href="#">Money</a><a href="#">FAQ</a><a href="#">Waitlist ↗</a></nav>
+<section class="hero">
+  <div class="ph"></div>
+  <dl class="meta"><dt>Trip</dt><dd>Nº 001</dd><dt>Where</dt><dd>South coast, LK</dd><dt>Coords</dt><dd>05°58′N 80°25′E</dd><dt>Crew</dt><dd>21 seats</dd></dl>
+  <svg class="badge" viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#D4FF3A"/><path id="c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" fill="none"/><text><textPath href="#c">Dates dropping soon • Feb 2027 • </textPath></text></svg>
+  <div class="badge-c">Feb<br>'27</div>
+  <h1><span>South</span><span class="o">Coast</span><span class="a">Sri Lanka</span></h1>
+  <div class="bar"><div>When<b>February 2027</b></div><div>Length<b>8 days · 4 towns</b></div><div>Per head<b>₹50,000</b></div><a class="go" href="#">Get on the list →</a></div>
+</section>
+<div class="mq"><div>Surf<i>✺</i>Party<i>✺</i>Self<i>✺</i>Nature<i>✺</i>Ahangama<i>✺</i>Weligama<i>✺</i>Mirissa<i>✺</i>Hiriketiya<i>✺</i>Surf<i>✺</i>Party<i>✺</i>Self<i>✺</i>Nature<i>✺</i>Ahangama<i>✺</i>Weligama<i>✺</i>Mirissa<i>✺</i>Hiriketiya<i>✺</i></div></div>
+<div class="next"><div style="background-image:url(../img/ahangama.jpg)"><span>Ahangama</span></div><div style="background-image:url(../img/weligama.jpg)"><span>Weligama</span></div><div style="background-image:url(../img/mirissa.jpg)"><span>Mirissa</span></div><div style="background-image:url(../img/hiriketiya.jpg)"><span>Hiriketiya</span></div></div>
+</body></html>

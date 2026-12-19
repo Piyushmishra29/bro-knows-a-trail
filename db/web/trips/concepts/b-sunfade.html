@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept B · Sunfade</title>
+<style>
+@font-face{font-family:Shr;src:url(../../brand/shrikhand.woff2) format("woff2")}
+@font-face{font-family:Arc;src:url(../../brand/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+:root{--sun:#FF7A2F;--pink:#F25C78;--butter:#FFE3A8;--cream:#FFF4DF;--choc:#2E1A12;--teal:#0E7C7B}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--choc);font:16px/1.5 Arc,sans-serif;overflow-x:hidden}
+nav{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:1.6rem;padding:1.3rem 2.2rem;font:800 12px Arc;letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
+nav img{height:17px}nav .sp{flex:1}nav a{color:inherit;text-decoration:none}
+nav .pill{background:var(--cream);color:var(--choc);padding:.7rem 1.1rem;border-radius:99px}
+.hero{position:relative;height:100vh;min-height:780px;overflow:hidden;background:linear-gradient(180deg,#F2A25C 0%,var(--sun) 30%,var(--pink) 62%,#7A3B6E 100%)}
+.sun{position:absolute;left:50%;top:44%;width:min(62vw,720px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:linear-gradient(180deg,var(--butter),#FFC56B 70%);
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 22px,transparent 22px 30px) bottom/100% 45% no-repeat,linear-gradient(#000,#000) top/100% 55.5% no-repeat;
+  mask:repeating-linear-gradient(180deg,#000 0 22px,transparent 22px 30px) bottom/100% 45% no-repeat,linear-gradient(#000,#000) top/100% 55.5% no-repeat}
+.arch{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(30vw,380px);aspect-ratio:3/4.3;border-radius:999px 999px 0 0;background:url(../img/hero.jpg) center/cover;border:10px solid var(--cream);border-bottom:0;box-shadow:0 -10px 60px rgba(46,26,18,.25)}
+h1{position:absolute;left:0;right:0;top:20%;margin:0;text-align:center;font:400 clamp(4.5rem,12vw,13rem)/.85 Shr;color:var(--cream);
+  text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--sun),12px 12px 0 var(--choc);transform:rotate(-4deg);z-index:2}
+h1 small{display:block;font:900 clamp(1rem,1.6vw,1.5rem)/1 Arc;font-stretch:125%;letter-spacing:.5em;text-shadow:none;margin-top:1.4rem;color:var(--choc)}
+.waves{position:absolute;left:0;right:0;bottom:0;height:180px;z-index:1}
+.side{position:absolute;bottom:3rem;z-index:3;font:800 12px Arc;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.side.l{left:2.2rem}.side.r{right:2.2rem;text-align:right}
+.side b{display:block;font:400 2.6rem/1 Shr;letter-spacing:0;text-transform:none;margin-top:.4rem}
+.stk{position:absolute;right:18%;top:58%;z-index:4;width:150px;height:150px;border-radius:50%;background:var(--teal);color:var(--butter);display:grid;place-items:center;text-align:center;
+  font:900 13px/1.15 Arc;letter-spacing:.12em;text-transform:uppercase;transform:rotate(12deg);box-shadow:5px 5px 0 var(--choc);border:3px dashed var(--butter);outline:6px solid var(--teal)}
+.stk b{display:block;font:400 1.8rem/1 Shr;letter-spacing:0;text-transform:none}
+.btn{position:absolute;left:2.2rem;top:58%;z-index:4;background:var(--choc);color:var(--butter);padding:1.1rem 1.6rem;border-radius:99px;text-decoration:none;font:900 13px Arc;letter-spacing:.14em;text-transform:uppercase;box-shadow:5px 5px 0 var(--butter)}
+.strip{display:flex;height:22px}.strip i{flex:1}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;padding:4rem 2.2rem;background:var(--cream)}
+.card{background:#fff;border-radius:1.4rem;padding:.7rem .7rem 1.2rem;box-shadow:6px 6px 0 var(--choc);border:2px solid var(--choc);transform:rotate(var(--r))}
+.card div{aspect-ratio:1;border-radius:1rem;background:center/cover}
+.card h3{font:400 1.8rem/1 Shr;margin:.9rem .4rem .2rem}.card p{margin:0 .4rem;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+</style></head><body>
+<nav><img src="../../brand/logo-cream.svg" alt="Bro Knows A Spot"><span>· Trips</span><span class="sp"></span><a href="#">The plan</a><a href="#">Money</a><a href="#">FAQ</a><a class="pill" href="#">Join the waitlist</a></nav>
+<section class="hero">
+  <div class="sun"></div>
+  <h1>South Coast<small>Sri Lanka · Feb 2027</small></h1>
+  <svg class="waves" viewBox="0 0 1440 180" preserveAspectRatio="none"><path d="M0 60 Q90 20 180 60 T360 60 T540 60 T720 60 T900 60 T1080 60 T1260 60 T1440 60 V180 H0Z" fill="#0E7C7B"/><path d="M0 100 Q90 60 180 100 T360 100 T540 100 T720 100 T900 100 T1080 100 T1260 100 T1440 100 V180 H0Z" fill="#139C97"/><path d="M0 140 Q90 105 180 140 T360 140 T540 140 T720 140 T900 140 T1080 140 T1260 140 T1440 140 V180 H0Z" fill="#FFF4DF"/></svg>
+  <div class="arch"></div>
+  <a class="btn" href="#">Save me a seat →</a>
+  <div class="stk"><span>Dates<b>soon!</b>21 seats</span></div>
+  <div class="side l">8 days · 4 surf towns<b>₹50,000</b></div>
+  <div class="side r">Trip Nº 001<b>Feb '27</b></div>
+</section>
+<div class="strip"><i style="background:#FF7A2F"></i><i style="background:#F25C78"></i><i style="background:#FFE3A8"></i><i style="background:#0E7C7B"></i><i style="background:#2E1A12"></i></div>
+<div class="cards">
+  <div class="card" style="--r:-2deg"><div style="background-image:url(../img/ahangama.jpg)"></div><h3>Ahangama</h3><p>2 nights · reef + cafés</p></div>
+  <div class="card" style="--r:1.5deg"><div style="background-image:url(../img/weligama.jpg)"></div><h3>Weligama</h3><p>3 nights · learn to surf</p></div>
+  <div class="card" style="--r:-1deg"><div style="background-image:url(../img/mirissa.jpg)"></div><h3>Mirissa</h3><p>The big nights</p></div>
+  <div class="card" style="--r:2deg"><div style="background-image:url(../img/hiriketiya.jpg)"></div><h3>Hiriketiya</h3><p>2 nights · the finale</p></div>
+</div>
+</body></html>

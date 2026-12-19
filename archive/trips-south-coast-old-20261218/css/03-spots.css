@@ -1,0 +1,192 @@
+/* THE SPOTS — horizontal card slider */
+.spots{
+  background:var(--cream);
+  padding:88px 0 96px;
+}
+
+.spots-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:36px;
+}
+
+.spots-head-text{ max-width:640px; }
+
+.spots-head-text .label{ color:var(--terra); margin:0 0 10px; }
+
+.spots-title{
+  font-size:clamp(30px, 5vw, 48px);
+  margin:0 0 12px;
+}
+
+.spots-intro{
+  margin:0;
+  font-size:16px;
+  color:var(--ink-soft);
+  max-width:46ch;
+}
+
+/* prev/next controls — desktop only, top-right of header row */
+.spots-controls{
+  display:none;
+  gap:10px;
+  flex-shrink:0;
+  padding-bottom:4px;
+}
+
+.spots-btn{
+  width:48px; height:48px;
+  border-radius:50%;
+  border:2px solid var(--ink);
+  background:transparent;
+  color:var(--ink);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  transition:background .2s, color .2s, transform .2s;
+}
+.spots-btn:hover:not(:disabled){
+  background:var(--ink);
+  color:var(--cream);
+  transform:scale(1.06);
+}
+.spots-btn:disabled{
+  opacity:.32;
+  cursor:default;
+}
+
+/* track */
+.spots-track{
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  margin:0 -22px;
+  padding:0 22px;
+}
+.spots-track::-webkit-scrollbar{ display:none; }
+.spots-track:focus-visible{
+  outline:2px solid var(--terra);
+  outline-offset:6px;
+}
+
+.spots-list{
+  display:flex;
+  gap:20px;
+  width:max-content;
+}
+
+.spots-card{
+  flex:0 0 78vw;
+  max-width:340px;
+  scroll-snap-align:start;
+  position:relative;
+}
+
+/* photo frame: postage stamp — paper mount + punched perforation edge */
+.spots-photo{
+  position:relative;
+  aspect-ratio:4/5;
+  box-shadow:var(--shadow);
+}
+.spots-card:nth-child(odd) .spots-photo{ transform:rotate(-1.1deg); }
+.spots-card:nth-child(even) .spots-photo{ transform:rotate(1.1deg); }
+
+.spots-stamp{
+  position:absolute;
+  inset:0;
+  padding:12px;
+  background:var(--paper);
+  border-radius:3px;
+}
+/* perforation: rows/columns of cream dots straddling the paper edge */
+.spots-stamp::before{
+  content:""; position:absolute; inset:-5px; pointer-events:none;
+  background:
+    radial-gradient(circle 5px at 10px 5px, var(--cream) 98%, transparent 100%) top left / 20px 10px repeat-x,
+    radial-gradient(circle 5px at 10px 5px, var(--cream) 98%, transparent 100%) bottom left / 20px 10px repeat-x;
+}
+.spots-stamp::after{
+  content:""; position:absolute; inset:-5px; pointer-events:none;
+  background:
+    radial-gradient(circle 5px at 5px 10px, var(--cream) 98%, transparent 100%) top left / 10px 20px repeat-y,
+    radial-gradient(circle 5px at 5px 10px, var(--cream) 98%, transparent 100%) top right / 10px 20px repeat-y;
+}
+.spots-stamp img{
+  display:block;
+  width:100%; height:100%;
+  object-fit:cover;
+}
+
+.spots-chip{
+  position:absolute;
+  top:14px; right:14px;
+  z-index:2;
+  width:40px; height:40px;
+  border-radius:50%;
+  background:var(--ink);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 18px rgba(34,26,18,.28);
+}
+.spots-chip img{
+  width:18px; height:18px;
+}
+
+/* nights/dates chip row — coral (villa nights) or forest (day-trip) */
+.spots-meta{
+  display:flex;
+  margin:16px 0 0;
+}
+.spots-tag{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 10px;
+  border-radius:4px;
+  line-height:1.4;
+}
+.spots-tag.mono{ color:#fff; }
+.spots-tag--coral{ background:var(--coral); }
+.spots-tag--forest{ background:var(--forest); }
+
+.spots-name-row{ position:relative; }
+
+.spots-name{
+  font-size:24px;
+  margin:10px 0 2px;
+}
+
+.spots-scribble{
+  position:absolute;
+  top:-16px; right:2px;
+  margin:0;
+  font-size:22px;
+  line-height:1;
+  color:var(--mustard);
+  transform:rotate(-7deg);
+  pointer-events:none;
+}
+
+.spots-coords{
+  margin:0 0 8px;
+}
+
+.spots-copy{
+  margin:0;
+  font-size:15px;
+  line-height:1.5;
+  color:var(--ink-soft);
+}
+
+/* desktop */
+@media (min-width:768px){
+  .spots-controls{ display:flex; }
+  .spots-card{ flex-basis:380px; max-width:380px; }
+  .spots-name{ font-size:26px; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .spots-track{ scroll-behavior:auto; }
+  .spots-btn{ transition:none; }
+}
