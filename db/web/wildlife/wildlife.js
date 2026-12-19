@@ -594,7 +594,7 @@ function initMap(){
 }
 
 /* ── NOAA solar / golden-hour / moon phase math + official booking portals ── */
-const TZ_OFFSET={'India':330,'Sri Lanka':330,'Nepal':345,'Bhutan':360,'Thailand':420,'Vietnam':420,'Laos':420,'Cambodia':420,'Mongolia':480,'Kyrgyzstan':360,'Tajikistan':300,'Pakistan':300,'Taiwan':480,'Kazakhstan':300,'Malaysia':480,'Philippines':480};
+const TZ_OFFSET={'India':330,'Sri Lanka':330,'Nepal':345,'Bhutan':360,'Thailand':420,'Vietnam':420,'Laos':420,'Cambodia':420,'Mongolia':480,'Kyrgyzstan':360,'Tajikistan':300,'Pakistan':300,'Taiwan':480,'Kazakhstan':300,'Malaysia':480,'Philippines':480,'Morocco':60,'Tanzania':180,'Kenya':180,'South Africa':120,'Ethiopia':180,'Uganda':180,'Namibia':120,'Rwanda':120,'Lesotho':120,'Malawi':120,'Mauritius':240,'Seychelles':240,'Cape Verde':-60};
 function fmtMin(m){const t=((Math.round(m)%1440)+1440)%1440;return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`}
 function calcFieldLight(lat,lon,country){
   const now=new Date(),tz=TZ_OFFSET[country]??330;

@@ -279,4 +279,26 @@ Added **3 more Asian trekking countries** (**13 → 16 countries**, **+29,885 tr
 - **Wildlife duplicate park thumbnail fix**: Previously `wildlife_seed_more_parks.py` chose each park's single most-observed Animal/Bird species on iNaturalist, causing multiple Western Ghats reserves (*Kalakkad Mundanthurai*, *Parambikulam ESZ*, etc.) to share the same Bonnet Macaque thumbnail (`img/43448.webp`; `145` distinct / `280` parks). Added [wildlife_dedup_park_photos.py](wildlife_dedup_park_photos.py) (prefers unused CC/PD local WebPs, deprioritizes ubiquitous tourist macaques `Macaca radiata/mulatta/fascicularis/nemestrina`, boosts flagship/threatened species) → **280 / 280 (100% unique)** reserve thumbnails (top 4: *Nilgiri Langur*, *Lion-tailed Macaque*, *Great Hornbill*, *Asian Elephant*). Also added defensive thumbnail dedup in `renderSeasonCards()` ([wildlife.js](web/wildlife/wildlife.js), `v=16`, plus Wave 5 `TZ_OFFSET` entries). `db/wildlife_licence.sql` confirmed **0** non-free photos.
 - **Verified live totals (`localhost:8796`)**: **16 countries**, **213,095 trails** (**862,024 km**, **0 NULLs** on `climate_monthly`, `best_months`, `best_time_note`, `terrain_note`), **59,456** `trails_major`, **51,083 places** (**0 NULL** climate), **2,684 parks**, **74,084 features**, **26,981 photos** (`+21` CC/PD, **0** new non-free), **38 `region_guides`**, **49,132 `species_catalog`**. Updated `seo.sql`, `stats.sql`, `web/app.js` (`v=83`), `web/index.html`, `web/data/index.html`, and `web/wildlife/wildlife.js` (`v=16`).
 
+## Missed Cards Fill & Wildlife 3-Source Photo Sweep (19 Dec 2026 — Fixes #68)
+
+Closed remaining story, guide, and CC/PD photo gaps using 100% verified open data:
+- **Missed Trail/Park/Place cards** ([fill_missed_cards.py](fill_missed_cards.py), batched Wikipedia Action API + Commons `extmetadata` CC/PD verification):
+  - **Region guides**: **+18 / 18** (`0` missing collections across all 16 Asian countries; `56` total before Africa).
+  - **Parks**: **+107** Wikipedia stories (**+457** inherited onto trails inside those parks), **+288** verified CC/PD park photos.
+  - **Named trails**: **+176** stories (`64` geo-verified nearby place inheritances + `112` direct Wikipedia articles), **+565** verified CC/PD trail photos.
+  - **Notable places**: **+304** verified Wikipedia stories, **+180** verified CC/PD place photos (top `8,000` checked).
+- **Wildlife 3-source CC/PD photo sweep** (`db/wildlife_sweep_remaining_photos.py`, `1,889` remaining species):
+  - Recovered **+786** new CC/PD local WebP files (`751` iNaturalist RG + `1` Wikimedia Commons + `34` GBIF; `4` tiny rejected, `135` dead URLs skipped, `0` rate limits).
+  - Coverage jumped to **48,029 / 49,132 (97.8%)** — **0 drift** vs disk (`48,029` `.webp` files in `db/web/wildlife/img/`, `1,007 MB`), **0** non-free photos (`db/wildlife_licence.sql`), **280 / 280** unique seeded park thumbnails (`db/wildlife_dedup_park_photos.py`).
+  - Per-group coverage: **Animals 100.0%** (`539/539`), **Birds 100.0%** (`1,899/1,899`), **Bats 99.5%** (`182/183`), **Fungi 99.4%** (`1,202/1,209`), **Flora 98.9%** (`15,059/15,222`), **Mollusks 98.5%** (`1,656/1,682`), **Fish 98.3%** (`2,516/2,559`), **Crustaceans 97.3%** (`944/970`), **Reptiles 97.0%** (`1,422/1,466`), **Insects 96.8%** (`20,574/21,250`), **Amphibians 96.3%** (`756/785`), **Arachnids 93.6%** (`1,280/1,368`).
+
+## Africa Trekking Expansion (13 Countries) & Pakistan Deep Pass (19 Dec 2026 — Fixes #69)
+
+Added **13 iconic African trekking countries** and deepened **Pakistan** using Geofabrik OSM PBFs, AWS Terrarium Z=11 DEM profiles, NASA POWER 30-year climate normals, Wikipedia/Wikivoyage CC BY-SA stories, and verified CC/PD Wikimedia Commons photos ([deepen_pakistan.py](deepen_pakistan.py), [import_africa.py](import_africa.py), [enrich_africa_wiki_photos.py](enrich_africa_wiki_photos.py)):
+- **Pakistan deep pass**: `6,274 → 9,336` trails (**+3,062 trails, +3,843 km**, `31,965 km` total; strictly deduped against existing Pakistan & India rows).
+- **Africa (13 countries, +184,138 trails, +733,902 km, 2,733 parks, 11,720 places, 22,235 features, 13/13 Wikivoyage guides, 10,796 Wikipedia stories, +96 CC/PD Commons photos, 13 landscape JPEG hero photos `r-{ma,tz,ke,za,et,ug,na,rw,ls,mw,mu,sc,cv}.jpg`)**:
+  - **Tanzania**: 62,434 (220,709 km) · **Uganda**: 25,779 (77,968 km) · **South Africa**: 19,204 (112,979 km) · **Morocco**: 18,563 (103,961 km) · **Kenya**: 15,745 (56,112 km) · **Rwanda**: 11,659 (25,863 km) · **Ethiopia**: 10,760 (48,405 km) · **Malawi**: 10,540 (37,003 km) · **Lesotho**: 5,636 (20,328 km) · **Namibia**: 2,640 (25,021 km) · **Cape Verde**: 816 (3,460 km) · **Mauritius**: 283 (1,891 km) · **Seychelles**: 79 (205 km).
+- **Verified live totals (`localhost:8796`, 29 countries across Asia & Africa)**: **400,295 trails** (**1,599,780 km**, **0 NULLs** on `climate_monthly`, `best_months`, `best_time_note`, `terrain_note`), **103,531** `trails_major`, **62,803 places** (**0 NULL** climate), **5,417 parks**, **96,319 features**, **27,822 `public.photos`**, **69 `region_guides`**, **0** leftover `imp_*`/`af_*` tables. Updated `seo.sql`, `stats.sql`, `web/app.js` (`v=84`), `web/index.html`, `web/data/index.html`, and `web/wildlife/wildlife.js` (`TZ_OFFSET`, `v=17`).
+
+
 
