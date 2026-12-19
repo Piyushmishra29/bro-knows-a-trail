@@ -583,7 +583,7 @@ function initMap(){
 }
 
 /* ── NOAA solar / golden-hour / moon phase math + official booking portals ── */
-const TZ_OFFSET={'India':330,'Sri Lanka':330,'Nepal':345,'Bhutan':360,'Thailand':420,'Vietnam':420,'Laos':420,'Cambodia':420};
+const TZ_OFFSET={'India':330,'Sri Lanka':330,'Nepal':345,'Bhutan':360,'Thailand':420,'Vietnam':420,'Laos':420,'Cambodia':420,'Mongolia':480};
 function fmtMin(m){const t=((Math.round(m)%1440)+1440)%1440;return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`}
 function calcFieldLight(lat,lon,country){
   const now=new Date(),tz=TZ_OFFSET[country]??330;
