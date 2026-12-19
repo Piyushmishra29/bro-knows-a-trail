@@ -647,3 +647,30 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
  .nsites a small{display:block;margin-top:.15rem;font-size:.88rem;color:rgba(242,233,206,.66)}
  .nmore a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .2rem}
 }
+
+/* country and region shelves on the landing page */
+.shelf{display:grid;gap:1.15rem;grid-auto-rows:17rem}
+.shelf.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shelf.c4{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:21rem}
+.shelf .pick{aspect-ratio:auto;border-radius:1rem;cursor:pointer;box-shadow:0 1px 0 rgba(21,26,22,.25),0 1.1rem 2.2rem -1.2rem rgba(21,26,22,.55);transition:transform .22s ease,box-shadow .22s ease}
+.shelf .pick img{filter:saturate(1.12) contrast(1.06)}
+.shelf .pick::after{background:linear-gradient(to top,rgba(14,18,15,.96) 0,rgba(14,18,15,.62) 34%,rgba(14,18,15,0) 68%)}
+.shelf .pick:hover,.shelf .pick:focus-visible{transform:translateY(-.3rem);box-shadow:0 1px 0 rgba(21,26,22,.25),0 1.8rem 2.6rem -1.2rem rgba(21,26,22,.7)}
+.shelf .pick div{left:1.25rem;right:1.25rem;bottom:1.15rem}
+.shelf .pick b{font-size:1.9rem;letter-spacing:-.005em}
+.shelf.c3 .pick b{font-size:2.3rem}
+.shelf .pick span{display:block;margin-top:.25rem;font-size:.95rem;opacity:.85;padding-right:3.2rem}
+.shelf .pick em{display:block;margin-top:.75rem;padding-top:.65rem;border-top:1px solid rgba(242,233,206,.28);font:500 .9rem/1 var(--body);font-style:normal;color:rgba(242,233,206,.85);padding-right:3.2rem}
+.shelf .pick em strong{font:800 1.05rem/1 var(--disp);font-stretch:85%;color:var(--cream);margin-right:.3rem}
+.shelf .pick em u{display:inline-block;width:1px;height:.9em;margin:0 .7rem;background:rgba(242,233,206,.4);vertical-align:-.1em;text-decoration:none}
+.shelf .pick .pgo{position:absolute;z-index:2;right:1.1rem;bottom:1.05rem;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--terra);color:var(--cream);transition:transform .22s ease}
+.shelf .pick .pgo svg{position:static;width:1.15rem;height:1.15rem}
+.shelf .pick:hover .pgo,.shelf .pick:focus-visible .pgo{transform:translateX(.25rem)}
+.shelf .pick .pn{position:absolute;z-index:2;left:1.1rem;top:1.05rem;padding:.32rem .7rem;border-radius:2rem;background:var(--terra);color:var(--cream);font:800 .72rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.shelf .pick .pc{top:.9rem;right:.9rem}
+@media (max-width:1100px){.shelf.c3,.shelf.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf.c4{grid-auto-rows:18rem}}
+@media (max-width:640px){.shelf.c3,.shelf.c4{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1.3rem;padding:0 1.3rem .6rem;scrollbar-width:none}
+ .shelf::-webkit-scrollbar{display:none}
+ .shelf .pick{flex:0 0 76vw;height:19rem;scroll-snap-align:center}
+ .shelf .pick b,.shelf.c3 .pick b{font-size:1.8rem}}
+@media (prefers-reduced-motion:reduce){.shelf .pick,.shelf .pick .pgo{transition:none}}

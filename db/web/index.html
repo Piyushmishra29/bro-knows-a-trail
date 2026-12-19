@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin><link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
 <link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=71">
+<link rel="stylesheet" href="app.css?v=72">
 <script defer src="vendor/maplibre-gl.js"></script>
 <script defer src="vendor/maplibre-contour.js"></script>
 </head><body class="lowz landing">
@@ -74,8 +74,18 @@
   </script>
   <section class="band" id="l-picks"><div class="wrap">
     <h2>Start somewhere</h2>
-    <p class="sub">Eight ways in. Each one opens the map already filtered.</p>
+    <p class="sub">Eight ways in. Each one opens the map already filtered to it.</p>
     <div class="picks" id="picks"></div>
+  </div></section>
+  <section class="band alt" id="l-ctry"><div class="wrap">
+    <h2>Nine countries, one map</h2>
+    <p class="sub">Pick a country. The map opens on its trails with the list beside it.</p>
+    <div class="shelf c3" id="ctry"></div>
+  </div></section>
+  <section class="band" id="l-reg"><div class="wrap">
+    <h2>Regions worth the journey</h2>
+    <p class="sub">Twelve corners of India with the most ground to cover.</p>
+    <div class="shelf c4" id="regs"></div>
   </div></section>
 
   <section class="band alt" id="l-map"><div class="wrap">
@@ -296,6 +306,6 @@
 </template>
 
 <script src="surf/nav-switch.js?v=28"></script>
-<script defer src="app.js?v=78"></script>
+<script defer src="app.js?v=79"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

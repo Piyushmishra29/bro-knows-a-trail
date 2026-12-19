@@ -244,6 +244,16 @@ const PICKS=[
  {t:'Waterfalls',ph:'falls',d:'Falls, pools and lakes',b:[74,11,78.5,15.5],img:[74.81,14.23,13],tab:'places',kinds:['water']},
  {t:'Sri Lanka hill country',ph:'lk',d:'Ella, Knuckles and Horton Plains',b:[80.3,6.6,81.2,7.5],img:[81.05,6.87,12]},
  {t:'Scouted by us',d:'Spots the crew has walked',b:[76.3,11.6,78.4,13.3],img:[77.37,12.5,12],coll:'BKAS scouted spots',tab:'places'}];
+const CTRY=[['India','him','Western Ghats to the high Himalaya'],['Nepal','r-np','The best-mapped trekking country'],['Mongolia','r-mg','Steppe, the Altai and Gobi canyons',1],['Bhutan','r-bt','Monastery paths and high passes'],['Sri Lanka','lk','Hill country and tea trails'],['Thailand','r-th','Northern hills and island paths'],['Vietnam','r-vn','Terraced valleys of the north'],['Laos','r-lao','Karst rivers and jungle ridges'],['Cambodia','r-kh','Cardamom forests and temple paths']],
+ REGS=[['Ladakh','High passes and cold desert'],['Himachal Pradesh','Kullu, Spiti and the Dhauladhar'],['Uttarakhand','Garhwal and Kumaon'],['Jammu and Kashmir','Alpine lakes and meadows'],['Sikkim','Under Kangchenjunga'],['Meghalaya','Khasi and Jaintia hills'],['Nagaland','Dzukou and the Naga hills'],['Arunachal Pradesh','The far-east ridges'],['Karnataka','Shola ridges of the Western Ghats'],['Kerala','Tea hills, falls and forest'],['Maharashtra','Sahyadri forts and plateaus'],['Tamil Nadu','Nilgiris and the Palani hills']];
+function shelfCard(t,ph,d,n,km,tag,go){const b=el('button','pick tc'),w=el('div');if(ph&&PHOTOS[ph]){const i=el('img');i.src='photos/'+ph+'.jpg';i.alt='';i.loading='lazy';i.decoding='async';b.append(i,el('small','pc',cred(ph)))}
+  const f=el('em',null,'');f.append(el('strong',null,fmt(n)),' trails',el('u',null,''),el('strong',null,fmt(km)),' km');w.append(el('b',null,t),el('span',null,d),f);
+  const g=el('i','pgo');g.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(tag)b.append(el('small','pn',tag));b.append(w,g);b.setAttribute('aria-label',`${t}: ${fmt(n)} trails, ${fmt(km)} km`);b.onclick=go;return b}
+function drawShelves(){const C=$('#ctry'),R=$('#regs');if(!C||!R||C.childElementCount)return;
+  for(const[c,ph,d,nw]of CTRY){const as=S.areas.filter(a=>a.country===c&&a.collection!=='BKAS scouted spots');if(!as.length)continue;const n=as.reduce((s,a)=>s+a.trails,0),km=as.reduce((s,a)=>s+a.trail_km,0);
+    C.append(shelfCard(c,ph,d,n,km,nw?'New':'',c==='India'?()=>pick({b:[68,6,97.5,36]}):()=>openRegion(c)))}
+  for(const[r,d]of REGS){const a=S.areas.find(x=>x.collection===r);if(a)R.append(shelfCard(r,RPH[r],d,a.trails,a.trail_km,'',()=>openRegion(r)))}}
 function resetFilters(){S.coll=S.len=S.gain=S.q='';S.diff.clear();S.kinds.clear();S.named=false;S.sort='best';$('#q').value=''}
 function listSoon(ms_){setView('list');$('#list').textContent='';$('#lhead').textContent='';if(location.hash)history.replaceState(null,'',location.pathname);clearSel();setTimeout(()=>load(true),ms_)}
 function goHome(){resetFilters();S.home=true;setTab('trails');mapFilters();if(location.hash)location.hash='';else route(true);$('#site').scrollTop=0}
@@ -286,7 +296,7 @@ function hmGlide(){const D=hmProf[hmProf.length-1][0],end=D*.62,dur=38000,look=D
     if(isFinite(tb))cur+=((tb-cur+540)%360-180)*.02;{const w=Math.min(1,t*7),m=w*w*(3-2*w);hm.jumpTo({center:[c0.lng+(p[0]-c0.lng)*m,c0.lat+(p[1]-c0.lat)*m],bearing:cur})}if(t<1)hmFly=requestAnimationFrame(step);else hmFly=0};hmFly=requestAnimationFrame(step)}
 function drawHome(){const L=$('#land');if(L.dataset.done||!S.areas.length)return;L.dataset.done=1;const tot=k=>S.areas.reduce((n,r)=>n+Number(r[k]||0),0);
   const hs=$('#hstats');for(const [v,l] of [[fmt(tot('trails')),'trails'],[fmt(tot('trail_km')),'kilometres'],[fmt(tot('places')),'peaks, falls and forts'],[new Set(S.areas.map(a=>a.country)).size,'countries']]){const d=el('div');d.append(el('dt',null,v),el('dd',null,l));hs.append(d);const fs=$('#fstats');if(fs){const f=el('div');f.append(el('dt',null,v),el('dd',null,l));fs.append(f)}}
-  const P=$('#picks');for(const p of PICKS){const b=el('button','pick'),d=el('div');const[x,y,z]=p.img;if(p.ph){const i=el('img');i.src='photos/'+p.ph+'.jpg';i.alt='';i.loading='lazy';b.append(i,el('small','pc',cred(p.ph)))}else{b.classList.add('ours');const s=el('img','ps');s.src='brand/seal-terracotta.svg';s.alt='';b.append(s)}d.append(el('b',null,p.t),el('span',null,p.d));const go=el('i','pgo');go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.append(d,go);b.onclick=()=>pick(p);P.append(b);
+  const P=$('#picks');for(const p of PICKS){const b=el('button','pick'),d=el('div');const[x,y,z]=p.img;if(p.ph){const i=el('img');i.src='photos/'+p.ph+'.jpg';i.alt='';i.loading='lazy';b.append(i,el('small','pc',cred(p.ph)))}else{b.classList.add('ours');const s=el('img','ps');s.src='brand/star-cream.svg';s.alt='';b.append(s)}d.append(el('b',null,p.t),el('span',null,p.d));const go=el('i','pgo');go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.append(d,go);b.onclick=()=>pick(p);P.append(b);
     if(!p.tab){const s=p.set||{},q={x1:p.b[0],y1:p.b[1],x2:p.b[2],y2:p.b[3],lim:1};if(s.named)q.named_only=true;if(s.gain)q.mingain=s.gain;if(s.len==='s')q.maxkm=2;api('explore',q).then(r=>{if(r&&r.total){const c=el('small','pn',fmt(r.total)+' trails');b.append(c)}}).catch(()=>{})}
     else b.append(el('small','pn',p.kinds?'Falls and lakes':'Our own pins'))}
   {const f=$('.fsky'),lp=$('#l-picks');if(f&&lp&&!$('.hridge',lp)){const s=f.cloneNode(true);s.setAttribute('class','hridge');s.setAttribute('aria-hidden','true');lp.prepend(s)}}
@@ -461,7 +471,7 @@ Q.addEventListener('input',()=>{clearTimeout(sgT);const v=Q.value.trim();if(v.le
 Q.addEventListener('keydown',e=>{if(e.key==='Enter'&&Q.value.trim()){S.q=Q.value.trim();S.home=false;SG.hidden=true;setView('list');if(S.tab==='saved')setTab('trails');map.fitBounds([[66,5],[98,37]],{duration:600});drawFilters();listSoon(700)}if(e.key==='Escape')SG.hidden=true});
 Q.addEventListener('blur',()=>setTimeout(()=>SG.hidden=true,150));
 
-api('areas').then(a=>{S.areas=a;buildRegMenu();drawFilters();const go=()=>{regionMarkers();route()};map.getSource('sel')?go():map.once('load',go)});
+api('areas').then(a=>{S.areas=a;buildRegMenu();drawShelves();drawFilters();const go=()=>{regionMarkers();route()};map.getSource('sel')?go():map.once('load',go)});
 drawFilters();
 
 /* ---------- landing chrome ---------- */
