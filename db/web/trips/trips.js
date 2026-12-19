@@ -139,18 +139,29 @@
   function boot(){
     const box=$('#gl');if(!box||!window.maplibregl){step(1);return}
     step(.45,'Drawing the globe');
+    /* wide views come from our own copy of Sentinel-2 cloudless 2016 (EOX, CC BY 4.0); Esri only for close-ups */
+    const OWN=location.origin+location.pathname.replace(/[^/]*$/,'')+'sat/{z}/{x}/{y}.jpg';
+    const RAS=['sat0','s2','sat'];
     const mkStyle=()=>({version:8,projection:{type:'globe'},
           sky:{'sky-color':'#0B1512','horizon-color':'#3B6B58','fog-color':'#16241D','sky-horizon-blend':.7,'horizon-fog-blend':.8,'fog-ground-blend':.55,'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,.9,8,0]},
-          sources:{sat0:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:7},sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:17},
+          sources:{sat0:{type:'raster',tiles:[OWN],tileSize:256,maxzoom:4},s2:{type:'raster',tiles:[OWN],tileSize:256,minzoom:5,maxzoom:10,bounds:[74,4,84,15]},sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:17},
             dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:12}},
-          layers:[{id:'bg',type:'background',paint:{'background-color':'#0B1512'}},{id:'sat0',type:'raster',source:'sat0',paint:{'raster-brightness-min':.06,'raster-brightness-max':.92,'raster-saturation':-.08,'raster-contrast':.1}},{id:'sat',type:'raster',source:'sat',paint:{'raster-brightness-min':.06,'raster-brightness-max':.92,'raster-saturation':-.08,'raster-contrast':.1,'raster-fade-duration':260}}]});
+          layers:[{id:'bg',type:'background',paint:{'background-color':'#0B1512'}},{id:'sat0',type:'raster',source:'sat0',paint:{'raster-brightness-min':.06,'raster-brightness-max':.92,'raster-saturation':-.08,'raster-contrast':.1}},{id:'s2',type:'raster',source:'s2',paint:{'raster-brightness-min':.06,'raster-brightness-max':.92,'raster-saturation':-.08,'raster-contrast':.1}},{id:'sat',type:'raster',source:'sat',minzoom:11,paint:{'raster-brightness-min':.06,'raster-brightness-max':.92,'raster-saturation':-.08,'raster-contrast':.1,'raster-fade-duration':260}}]});
     const PR=Math.max(.6,Math.min(devicePixelRatio||1,1.5,Math.sqrt(2.6e6/Math.max(1,box.clientWidth*box.clientHeight))));
     try{
       map=new maplibregl.Map({container:box,attributionControl:false,center:[79.2,10.6],zoom:wide()?4.4:3.6,pitch:0,bearing:0,maxPitch:75,
         pixelRatio:PR,fadeDuration:0,scrollZoom:false,keyboard:false,doubleClickZoom:false,
         interactive:!matchMedia('(pointer:coarse)').matches,
-        style:mkStyle()});
-    }catch(e){step(1);return}
+        style:(()=>{const s=mkStyle();s.layers.forEach(l=>{if(l.type==='raster'){l.paint['raster-opacity']=0;l.paint['raster-opacity-transition']={duration:1100,delay:0}}});return s})()});
+    }catch(e){$('#tmap').classList.add('nomap');step(1);return}
+    setTimeout(()=>{const m=$('#tmap');if(!/lines|live/.test(m.className))m.classList.add('nomap')},7000);
+    /* the loader is the map itself: contour lines of the same globe, drawn first, then the satellite fades in under them */
+    const CT=[['ct-sea',['<',['get','e'],0],'#3F7A62',.8,.6,0],['ct-coast',['==',['get','e'],0],'#8FE3B4',1.5,.95,260],['ct-land',['>',['get','e'],0],'#F2E9CE',.8,.5,520]];
+    Promise.all([fetch('contours.json?v=1').then(r=>r.json()),new Promise(r=>map.once('load',r))]).then(([d])=>{if(ready)return;
+      map.addSource('ct',{type:'geojson',data:d,tolerance:.2});const under=map.getLayer('rt-case')?'rt-case':undefined;
+      CT.forEach(([id,f,c,w,o,dl])=>{map.addLayer({id,type:'line',source:'ct',filter:f,layout:{'line-join':'round'},paint:{'line-color':c,'line-width':w,'line-opacity':calm?o:0,'line-opacity-transition':{duration:700,delay:0}}},under);
+        if(!calm)setTimeout(()=>{if(map.getLayer(id)&&!ready)map.setPaintProperty(id,'line-opacity',o)},60+dl)});
+      $('#tmap').classList.add('lines')}).catch(()=>{});
     map.on('error',()=>{});map.on('dragstart',()=>tourStop());
     Promise.all([fetch('route.json?v=2').then(r=>r.json()),new Promise(r=>map.once('load',r))]).then(([rt])=>{
       legs=rt.legs;step(.7,'Loading satellite tiles');
@@ -188,7 +199,10 @@
         const u=[...q];let i=0;const nx=()=>{if(i<u.length)fetch(u[i++],{mode:'cors'}).then(r=>r.blob()).catch(()=>{}).then(nx)};for(let k=0;k<3;k++)nx()};
       /* show the map only when its first tiles are in, so the flight starts on a drawn globe */
       let shown=false;const show=()=>{if(shown)return;shown=true;step(1,'Ready');
-      ready=true;$('#tmap').classList.add('live');$('#h-cred').textContent='Imagery © Esri. Route © OpenStreetMap contributors';
+      ready=true;$('#tmap').classList.add('live');$('#h-cred').textContent='Imagery © Esri, Sentinel-2 cloudless by EOX. Route © OpenStreetMap contributors';
+      RAS.forEach(id=>map.setPaintProperty(id,'raster-opacity',1));
+      CT.forEach(([id])=>{if(map.getLayer(id)){map.setPaintProperty(id,'line-opacity-transition',{duration:1300,delay:300});map.setPaintProperty(id,'line-opacity',0)}});
+      setTimeout(()=>{CT.forEach(([id])=>{if(map.getLayer(id))map.removeLayer(id)});if(map.getSource('ct'))map.removeSource('ct')},2200);
       const f=pending;pending=null;relief();air(1);
       /* on arrival the trip starts by itself, once: the plane leaves Bengaluru while the globe is still in view */
       if(f)scenes(f[0],f[1]);
