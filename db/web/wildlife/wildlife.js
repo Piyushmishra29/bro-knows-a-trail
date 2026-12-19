@@ -15,6 +15,7 @@ const S={
   regSlug:'all', regGrp:'all', regThr:false, regQ:'', spOff:0, spLim:60, spTotal:0, spItems:[],
   c:'all', k:'all', sp:'', q:'', sort:'featured', off:0, lim:40, total:0, items:[],
   selId:null, map:null, gmap:null, gspin:true, gRaf:0, m3d:false, sat:false, parkCache:new Map(),
+  spCache:new Map(), wikiCache:new Map(), spMiniMap:null,
 };
 
 async function api(fn,params={}){
@@ -296,20 +297,22 @@ async function loadRegionSpecies(reset=true){
       grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">No matching species in this filter. Try clearing the search or turning off Threatened-only.</p>';
       return;
     }
-    const cards=S.spItems.map(s=>`<a class="sp-card" href="${esc(s.inat_url)}" target="_blank" rel="noopener">
+    const cards=S.spItems.map(s=>`<a class="sp-card" href="#s/${s.taxon_id}" data-tid="${s.taxon_id}">
       <div class="sp-ph">
         ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" title="${esc(s.photo_attr||'iNaturalist contributor')}" loading="lazy">`:`<div class="noimg">${esc(s.taxon_group)}</div>`}
         <span class="grp">${esc(s.taxon_group)}</span>
         ${s.iucn_status&&IUCN_LABEL[s.iucn_status]?`<span class="iucn ${esc(s.iucn_status)}">${esc(s.iucn_status)}</span>`:''}
+        ${s.regions_count===1?`<span class="end-tag">Endemic</span>`:''}
       </div>
       <div class="sp-body">
         <b>${esc(s.common_name)}</b>
         <i>${esc(s.sci_name)}</i>
-        <div class="sp-meta"><span><strong>${fmt(s.obs_count)}</strong> obs</span><span>iNaturalist →</span></div>
+        <div class="sp-meta"><span><strong>${fmt(s.obs_count)}</strong> obs</span><span>Field card →</span></div>
       </div>
     </a>`).join('');
     const rem=S.spTotal-S.spItems.length;
     grid.innerHTML=cards+(rem>0?`<button class="more-btn" id="sp-more" style="grid-column:1/-1;padding:.85rem">Load more species (${fmt(rem)} remaining)</button>`:'');
+    $$('a[data-tid]',grid).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
     const mb=$('#sp-more');if(mb)mb.onclick=()=>{S.spOff+=S.spLim;loadRegionSpecies(false)};
   }catch(e){
     grid.innerHTML=`<p style="grid-column:1/-1;color:var(--cr)">Could not load species (${esc(e.message)}).</p>`;
@@ -444,6 +447,7 @@ function climateSVG(cm){
 }
 
 async function openPark(id){
+  destroyMiniMap();
   S.selId=id;
   history.replaceState(null,'',`#p/${id}`);
   renderParkList();
@@ -505,10 +509,11 @@ async function openPark(id){
       tabs.innerHTML=gs.map(g=>`<button data-pg="${g}" aria-pressed="${g==='all'}">${g==='all'?'All':g} <em>${g==='all'?arr.length:arr.filter(s=>s.taxon_group===g).length}</em></button>`).join('');
       const paint=sel=>{
         const list=sel==='all'?arr:arr.filter(s=>s.taxon_group===sel);
-        grid.innerHTML=list.map(s=>`<a class="sh-sp" href="${esc(s.inat_url)}" target="_blank" rel="noopener">
+        grid.innerHTML=list.map(s=>`<a class="sh-sp" href="#s/${s.taxon_id}" data-tid="${s.taxon_id}">
           ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" loading="lazy">`:`<div style="aspect-ratio:4/3;background:var(--canopy);display:grid;place-items:center;color:var(--sage);font-size:.66rem">${esc(s.taxon_group)}</div>`}
           <div><b>${esc(s.common_name)}</b><small>${esc(s.taxon_group)} · ${fmt(s.obs_count)} obs ${s.iucn_status?`· ${esc(s.iucn_status)}`:''}</small></div>
         </a>`).join('');
+        $$('a[data-tid]',grid).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
       };
       paint('all');
       $$('button',tabs).forEach(b=>b.onclick=()=>{$$('button',tabs).forEach(x=>x.setAttribute('aria-pressed',x===b));paint(b.dataset.pg)});
@@ -563,10 +568,191 @@ async function openPark(id){
   }
 }
 
+function destroyMiniMap(){
+  if(S.spMiniMap){try{S.spMiniMap.remove()}catch{}S.spMiniMap=null}
+}
+
+async function fetchWikiSummary(sciName,commonName){
+  const key=(sciName||commonName||'').toLowerCase();
+  if(S.wikiCache.has(key))return S.wikiCache.get(key);
+  const tries=[sciName,commonName].filter(Boolean).map(n=>n.trim().replace(/\s+/g,'_'));
+  for(const t of tries){
+    try{
+      const r=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);
+      if(r.ok){
+        const d=await r.json();
+        if(d&&d.extract&&d.type!=='disambiguation'){S.wikiCache.set(key,d);return d}
+      }
+    }catch{}
+  }
+  S.wikiCache.set(key,null);
+  return null;
+}
+
+async function openSpecies(tid){
+  destroyMiniMap();
+  S.selId=null;
+  history.replaceState(null,'',`#s/${tid}`);
+  const sh=$('#sheet'),panel=sh.querySelector('.panel');
+  sh.hidden=false;document.body.classList.add('lock');
+  panel.innerHTML='<div style="padding:2rem;color:var(--dim)">Loading species field card…</div>';
+  try{
+    let s=S.spCache.get(tid);
+    if(!s){s=await api('wildlife_species',{tid});S.spCache.set(tid,s)}
+    if(!s||!s.taxon_id)throw new Error('Species not found');
+    const regs=Array.isArray(s.regions)?s.regions:[];
+    const parks=Array.isArray(s.parks)?s.parks:[];
+    const iucnBadge=s.iucn_status&&IUCN_LABEL[s.iucn_status]?`<span class="iucn ${esc(s.iucn_status)}">${esc(IUCN_LABEL[s.iucn_status])}</span>`:'';
+    panel.innerHTML=`
+      <button class="sh-close" data-close aria-label="Close">×</button>
+      <div class="sh-hero" style="min-height:15.5rem">
+        ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" style="opacity:.85">`:''}
+        <div class="sh-hbody">
+          <div class="sh-badges">
+            <span class="kbadge national_park">${esc(s.taxon_group)}</span>
+            ${iucnBadge}
+            ${s.is_endemic?`<span class="badge-end">Regional Endemic</span>`:''}
+          </div>
+          <h2 id="sh-title">${esc(s.common_name)}</h2>
+          <p><i>${esc(s.sci_name)}</i> · ${fmt(s.total_obs)} verified sightings${s.photo_attr?` · ${esc(s.photo_attr)}`:''}</p>
+        </div>
+      </div>
+      <div class="sh-sec">
+        <div class="sh-facts">
+          <div><small>Group</small><b>${esc(s.taxon_group)}</b></div>
+          <div><small>IUCN status</small><b>${esc(s.iucn_status||'Least / Unlisted')}</b></div>
+          <div><small>Regions logged</small><b>${fmt(s.regions_count||regs.length)}</b></div>
+          <div><small>Total obs</small><b>${fmt(s.total_obs)}</b></div>
+        </div>
+        <div class="sp-acts">
+          <a class="btn pri" href="${esc(s.inat_url)}" target="_blank" rel="noopener">View on iNaturalist ↗</a>
+          <a class="btn outline" href="https://en.wikipedia.org/wiki/${encodeURIComponent((s.sci_name||s.common_name).replace(/\s+/g,'_'))}" target="_blank" rel="noopener">Wikipedia ↗</a>
+        </div>
+      </div>
+      <div class="sh-sec" id="sp-wiki-sec">
+        <h3>Field notes (Wikipedia)</h3>
+        <p class="sh-story" id="sp-wiki" style="color:var(--dim)">Fetching field notes…</p>
+      </div>
+      <div class="sh-sec">
+        <h3>Real calls &amp; audio recordings</h3>
+        <div id="sp-audio" class="audio-list"><span style="font-size:.8rem;color:var(--dim)">Checking iNaturalist audio archives…</span></div>
+      </div>
+      ${regs.length?`<div class="sh-sec">
+        <h3>Biogeographic regions (${regs.length})</h3>
+        <div class="reg-chips" id="sp-reg-chips">${regs.map(r=>`<button type="button" data-reg="${esc(r.slug)}">${esc(r.name)}<em>${fmt(r.obs_count)}</em></button>`).join('')}</div>
+      </div>`:''}
+      ${parks.length?`<div class="sh-sec">
+        <h3>Recorded inside these reserves (${parks.length})</h3>
+        <div class="sh-trails">${parks.map(p=>`<a href="#p/${p.id}" data-pid="${p.id}"><span><b>${esc(p.name)}</b> <small style="color:var(--dim)">${esc([p.collection,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '))}</small></span><span style="color:var(--dim);font-size:.76rem">${fmt(p.obs_count)} obs →</span></a>`).join('')}</div>
+      </div>`:''}
+      <div class="sh-sec">
+        <h3>Recent verified sightings</h3>
+        <div id="sp-mini-map" class="sp-mini-map"></div>
+        <div id="sp-obs" class="obs-list"><span style="font-size:.8rem;color:var(--dim)">Loading live sightings…</span></div>
+      </div>
+    `;
+    panel.focus();
+
+    $$('#sp-reg-chips button',panel).forEach(b=>b.onclick=()=>{
+      const slug=b.dataset.reg;
+      closeSheet();
+      S.regSlug=slug;
+      $$('#reg-strip button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.slug===slug));
+      loadRegionSpecies(true);
+      $('#species-guide').scrollIntoView({behavior:'smooth'});
+    });
+    $$('a[data-pid]',panel).forEach(a=>a.onclick=e=>{e.preventDefault();openPark(+a.dataset.pid)});
+
+    // Async Wikipedia summary
+    fetchWikiSummary(s.sci_name,s.common_name).then(w=>{
+      const el=$('#sp-wiki');if(!el)return;
+      if(w&&w.extract){
+        el.style.color='#2D2820';
+        el.textContent=w.extract;
+        const sec=$('#sp-wiki-sec');
+        const link=w.content_urls&&w.content_urls.desktop&&w.content_urls.desktop.page;
+        if(sec&&link)sec.insertAdjacentHTML('beforeend',`<p class="sh-cite">Source: <a href="${esc(link)}" target="_blank" rel="noopener">Wikipedia — ${esc(w.title||s.common_name)}</a> (CC BY-SA 4.0)</p>`);
+      }else{
+        el.textContent='No Wikipedia summary found for this species yet. Check the iNaturalist link above for taxonomy and range details.';
+      }
+    });
+
+    // Async real audio recordings from iNaturalist Research-Grade observations
+    fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tid}&sounds=true&quality_grade=research&per_page=4`)
+      .then(r=>r.json()).then(d=>{
+        const box=$('#sp-audio');if(!box)return;
+        const rows=[];
+        (d.results||[]).forEach(o=>{
+          const snd=(o.sounds||[])[0];
+          if(snd&&snd.file_url)rows.push({id:o.id,url:snd.file_url,attr:snd.attribution||(o.user?o.user.login:'Observer'),date:o.observed_on||'',place:o.place_guess||''});
+        });
+        if(!rows.length){
+          box.innerHTML='<span style="font-size:.8rem;color:var(--dim)">No Research-Grade audio recordings archived yet for this species on iNaturalist.</span>';
+          return;
+        }
+        box.innerHTML=rows.map(r=>`<div class="audio-row">
+          <audio controls preload="none" src="${esc(r.url)}"></audio>
+          <div class="audio-meta"><span>${esc(r.place||r.date||'Field recording')} · ${esc(r.attr)}</span><a href="https://www.inaturalist.org/observations/${r.id}" target="_blank" rel="noopener">Obs #${r.id} ↗</a></div>
+        </div>`).join('');
+      }).catch(()=>{const box=$('#sp-audio');if(box)box.innerHTML='<span style="font-size:.8rem;color:var(--dim)">Could not reach audio archive right now.</span>'});
+
+    // Async recent verified sightings + mini MapLibre map
+    fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tid}&swlat=5&swlng=67&nelat=37&nelng=110&quality_grade=research&per_page=15&order_by=observed_on&order=desc`)
+      .then(r=>r.json()).then(d=>{
+        const obsBox=$('#sp-obs'),mapEl=$('#sp-mini-map');if(!obsBox)return;
+        const obs=(d.results||[]).filter(o=>o.geojson&&o.geojson.coordinates);
+        if(!obs.length){
+          if(mapEl)mapEl.style.display='none';
+          obsBox.innerHTML='<span style="font-size:.8rem;color:var(--dim)">No recent georeferenced Research-Grade sightings in this region window.</span>';
+          return;
+        }
+        if(mapEl&&typeof maplibregl!=='undefined'&&!$('#sheet').hidden){
+          destroyMiniMap();
+          const feats=obs.map(o=>({
+            type:'Feature',
+            properties:{id:o.id,date:o.observed_on||'',place:o.place_guess||''},
+            geometry:{type:'Point',coordinates:o.geojson.coordinates}
+          }));
+          const lons=feats.map(f=>f.geometry.coordinates[0]),lats=feats.map(f=>f.geometry.coordinates[1]);
+          const mm=new maplibregl.Map({
+            container:'sp-mini-map',
+            bounds:[[Math.min(...lons)-1,Math.min(...lats)-1],[Math.max(...lons)+1,Math.max(...lats)+1]],
+            fitBoundsOptions:{padding:26,maxZoom:8},
+            attributionControl:false,
+            style:{
+              version:8,
+              sources:{
+                dark:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],tileSize:256},
+                pts:{type:'geojson',data:{type:'FeatureCollection',features:feats}},
+              },
+              layers:[
+                {id:'d',type:'raster',source:'dark'},
+                {id:'p',type:'circle',source:'pts',paint:{'circle-radius':6,'circle-color':'#F0B35B','circle-stroke-color':'#151A16','circle-stroke-width':1.6,'circle-opacity':0.92}}
+              ]
+            }
+          });
+          mm.on('click','p',e=>{const f=e.features&&e.features[0];if(f)window.open(`https://www.inaturalist.org/observations/${f.properties.id}`,'_blank','noopener')});
+          S.spMiniMap=mm;
+        }
+        obsBox.innerHTML=obs.slice(0,6).map(o=>{
+          const ph=(o.photos&&o.photos[0]&&o.photos[0].url)||'';
+          return `<a class="obs-row" href="https://www.inaturalist.org/observations/${o.id}" target="_blank" rel="noopener">
+            ${ph?`<img src="${esc(ph.replace('/square.','/small.'))}" alt="">`:`<div style="width:3.2rem;height:3.2rem;border-radius:.4rem;background:var(--canopy)"></div>`}
+            <span><b>${esc(o.place_guess||'Verified sighting')}</b><br><small style="color:var(--dim)">${esc(o.user?o.user.login:'Observer')} · ${esc(o.observed_on||'')}</small></span>
+            <span style="font-size:.7rem;color:var(--terra);font-weight:700">View →</span>
+          </a>`;
+        }).join('');
+      }).catch(()=>{const obsBox=$('#sp-obs');if(obsBox)obsBox.innerHTML='<span style="font-size:.8rem;color:var(--dim)">Could not reach iNaturalist right now.</span>'});
+  }catch(e){
+    panel.innerHTML=`<button class="sh-close" data-close aria-label="Close">×</button><div style="padding:2rem;color:var(--cr)">Could not load species (${esc(e.message)}).</div>`;
+  }
+}
+
 function closeSheet(){
+  destroyMiniMap();
   $('#sheet').hidden=true;document.body.classList.remove('lock');
   S.selId=null;renderParkList();
-  if(location.hash.startsWith('#p/'))history.replaceState(null,'',location.pathname);
+  if(location.hash.startsWith('#p/')||location.hash.startsWith('#s/'))history.replaceState(null,'',location.pathname);
 }
 
 /* ── 12-month biome calendar ────────────────────────────────────── */
@@ -656,4 +842,9 @@ Promise.all([api('wildlife_stats'),api('wildlife_regions')]).then(([st,regs])=>{
   if(S.regions.length)loadRegionSpecies();
 }).catch(e=>console.error(e));
 loadParks(true);
-const hm=location.hash.match(/^#p\/(\d+)/);if(hm)setTimeout(()=>openPark(+hm[1]),350);
+function routeHash(){
+  const hp=location.hash.match(/^#p\/(\d+)/);if(hp){openPark(+hp[1]);return}
+  const hs=location.hash.match(/^#s\/(\d+)/);if(hs){openSpecies(+hs[1]);return}
+}
+addEventListener('hashchange',routeHash);
+setTimeout(routeHash,350);

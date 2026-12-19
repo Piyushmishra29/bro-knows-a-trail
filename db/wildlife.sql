@@ -302,5 +302,51 @@ begin
   );
 end $$;
 
+create or replace function api.wildlife_species(tid int) returns json language sql stable as $$
+  select json_build_object(
+    'taxon_id', sc.taxon_id,
+    'common_name', sc.common_name,
+    'sci_name', sc.sci_name,
+    'taxon_group', sc.taxon_group,
+    'iucn_status', sc.iucn_status,
+    'photo_url', coalesce(sc.local_photo, sc.orig_photo_url),
+    'photo_attr', sc.photo_attr,
+    'inat_url', sc.inat_url,
+    'total_obs', sc.total_obs,
+    'regions_count', sc.regions_count,
+    'is_endemic', (coalesce(sc.regions_count, 0) = 1),
+    'regions', coalesce((
+      select json_agg(json_build_object(
+        'slug', wr.slug,
+        'name', wr.name,
+        'country', wr.country,
+        'obs_count', rs.obs_count,
+        'bbox', wr.bbox
+      ) order by rs.obs_count desc)
+      from region_species rs
+      join wildlife_regions wr on wr.slug = rs.region_slug
+      where rs.taxon_id = sc.taxon_id
+    ), '[]'::json),
+    'parks', coalesce((
+      select json_agg(json_build_object(
+        'id', p.id,
+        'name', p.name,
+        'kind', p.kind,
+        'country', p.country,
+        'collection', p.collection,
+        'obs_count', ps.obs_count,
+        'best_months', p.best_months
+      ) order by ps.obs_count desc)
+      from (
+        select park_id, obs_count from park_species
+        where taxon_id = sc.taxon_id
+        order by obs_count desc limit 16
+      ) ps
+      join parks p on p.id = ps.park_id
+    ), '[]'::json)
+  )
+  from species_catalog sc where sc.taxon_id = tid;
+$$;
+
 grant execute on all functions in schema api to web_anon;
 notify pgrst, 'reload schema';
