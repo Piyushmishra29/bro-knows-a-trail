@@ -12,7 +12,8 @@ alt(o,label,lo,hi) as (values (1,'Below 500 m',-1e9,500),(2,'500 to 1,500 m',500
 st(o,rel,label,what) as (values (1,'trails','Trails','Every route line, with its elevation profile, climate and story'),
   (2,'places','Places','Peaks, waterfalls, forts, viewpoints, lakes'),(3,'parks','Parks','National parks, sanctuaries and reserves as outlines'),
   (4,'photos','Photos','Links and credits for openly licensed photos, not the image files'),
-  (5,'features','Along the trail','Water, campsites, huts, viewpoints near a route'),(6,'region_guides','Region guides','Short travel notes per region'))
+  (5,'features','Along the trail','Water, campsites, huts, viewpoints near a route'),(6,'region_guides','Region guides','Short travel notes per region'),
+  (7,'species_catalog','Wildlife species','One row per species, with its group, names and photo credit'),(8,'region_species','Species by region','Which species have been recorded in which region'))
 select jsonb_build_object(
  'at', now(),
  'totals', (select to_jsonb(tot) from tot) || jsonb_build_object(
@@ -29,6 +30,10 @@ select jsonb_build_object(
  'place_kinds',(select jsonb_agg(x order by n desc) from (select kind name,count(*) n from places group by kind order by 2 desc limit 8) x),
  'feature_kinds',(select jsonb_agg(x order by n desc) from (select kind name,count(*) n from features group by kind order by 2 desc limit 8) x),
  'licenses',(select jsonb_agg(x order by n desc) from (select license name,count(*) n from photos group by license order by 2 desc limit 6) x),
+ 'wildlife',jsonb_build_object('species',(select count(*) from species_catalog),'with_photo',(select count(*) from species_catalog where local_photo is not null),
+    'regions',(select count(*) from wildlife_regions),'sightings',(select count(*) from region_species),'people',(api.photo_credits()->>'people')::int,
+    'credited_photos',(api.photo_credits()->>'photos')::int,
+    'groups',(select jsonb_agg(x order by n desc) from (select taxon_group name,count(*) n,count(local_photo) photo from species_catalog group by 1) x)),
  'stores',(select jsonb_agg(jsonb_build_object('name',label,'what',what,'rows',(xpath('/row/c/text()',query_to_xml(format('select count(*) c from public.%I',rel),false,true,'')))[1]::text::bigint,
     'bytes',pg_total_relation_size(to_regclass('public.'||rel))) order by o) from st where to_regclass('public.'||rel) is not null)
 ) as j;

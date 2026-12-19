@@ -340,7 +340,7 @@ st_simplify(geom, 0.0008)                      <span>-- trails_major, for low zo
     <h2>What runs it.</h2>
     <p class="lede">Five containers on one server we operate in India. No framework, no build step, no ORM: the front end is three hand-written files and every API route is a SQL function.</p>
     <div class="stack" id="stk"></div>
-    <p class="note">Photos are not copied: we keep the link and the credit and load them from Wikimedia. Visits are counted without cookies. The code is public on <a href="https://github.com/Piyushmishra29/bro-knows-a-trail">GitHub</a>.</p>
+    <p class="note">Trail photos are not copied: we keep the link and the credit and load them from Wikimedia. Wildlife photos are kept as small copies, and only when their licence allows it. Visits are counted without cookies. The code is public on <a href="https://github.com/Piyushmishra29/bro-knows-a-trail">GitHub</a>.</p>
   </section>
 
   <section id="numbers">
@@ -361,8 +361,13 @@ st_simplify(geom, 0.0008)                      <span>-- trails_major, for low zo
       <div class="panel"><h3>Places</h3><p>By kind.</p><ul class="rows" id="pk"></ul></div>
       <div class="panel"><h3>Photo licences</h3><p id="ph-s"></p><ul class="rows" id="lic"></ul></div>
     </div>
+    <div class="grid2" id="wl" hidden>
+      <div class="panel"><h3>Wildlife, by group</h3><p id="wl-s"></p><ul class="rows" id="wl-g"></ul></div>
+      <div class="panel"><h3>Wildlife photos</h3><p id="wl-p"></p><ul class="rows" id="wl-d"></ul>
+        <p style="margin-top:1.2rem"><a href="https://wildlife.broknowsaspot.online/">Open the wildlife guide</a></p></div>
+    </div>
   </section>
-  <p class="foot">Map data © OpenStreetMap contributors (ODbL). Elevation from open terrain tiles. Stories from Wikipedia (CC BY-SA). Photos from Wikimedia Commons under their own licences. Climate from NASA POWER. </p>
+  <p class="foot">Map data © OpenStreetMap contributors (ODbL). Elevation from open terrain tiles. Stories from Wikipedia (CC BY-SA). Photos from Wikimedia Commons under their own licences. Wildlife records and photos from iNaturalist contributors, under Creative Commons licences or in the public domain. Climate from NASA POWER. </p>
   <nav class="flinks" aria-label="More"><a href="/">Trail map</a><a href="/trails">Treks by region</a><a href="https://surf.broknowsaspot.online/">Tide charts</a><a href="https://broknowsaspot.online/">Trips</a><a href="/#credits">Data and credits</a><a href="/#privacy">Privacy</a><a href="https://github.com/Piyushmishra29/bro-knows-a-trail" rel="noopener">Source on GitHub</a></nav>
 </div>
 <script>
@@ -391,6 +396,11 @@ fetch('/api/rpc/data_stats').then(r=>r.json()).then(d=>{const t=d.totals;
   rows('#pk',d.place_kinds.filter(r=>r.n>10).map(r=>({n:({'peak / hike':'Peaks and hikes',water:'Waterfalls and lakes',fort:'Forts','scouted spot':'Spots we scouted'})[r.name]||cap(r.name),v:r.n})));
   $('#ph-s').textContent=fmt(t.photos)+' photos on '+fmt(t.photo_subjects)+' trails and places.';
   rows('#lic',d.licenses.map(r=>({n:r.name,v:r.n})));
+  const w=d.wildlife;if(w&&w.species){$('#wl').hidden=false;
+    $('#wl-s').textContent=fmt(w.species)+' species recorded across '+fmt(w.regions)+' regions.';
+    rows('#wl-g',w.groups.map(r=>({n:r.name==='Animals'?'Mammals':r.name,v:r.n,u:'species',s:fmt(r.photo)+' with a photo'})));
+    $('#wl-p').textContent='A photo is stored only when its licence is Creative Commons or public domain. Every other species links to iNaturalist.';
+    rows('#wl-d',[{n:'Species with a freely licensed photo',v:w.with_photo},{n:'Species that link out instead',v:w.species-w.with_photo},{n:'Species and region pairs',v:w.sightings},{n:'People credited for photos, across the site',v:w.people}])}
 }).catch(()=>{$('#asof').textContent='The numbers could not be loaded. Reload to try again.'});
 
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
