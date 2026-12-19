@@ -485,7 +485,7 @@ $('#site').addEventListener('scroll',solid,{passive:true});
 function regOpen(o){RMENU.hidden=!o;RBTN.setAttribute('aria-expanded',o)}
 function closeMenus(){regOpen(false);document.body.classList.remove('menu-open');MBTN.setAttribute('aria-expanded',false)}
 RBTN.onclick=e=>{e.stopPropagation();regOpen(RMENU.hidden)};
-MBTN.onclick=e=>{e.stopPropagation();const o=!document.body.classList.contains('menu-open');if(o&&$('#pswitch')&&!$('#nav .nsurf')){const l=el('a','nsurf','Tide charts');l.href='surf/';$('#nav .nmore').prepend(l)}document.body.classList.toggle('menu-open',o);MBTN.setAttribute('aria-expanded',o);if(!o)regOpen(false)};
+MBTN.onclick=e=>{e.stopPropagation();const o=!document.body.classList.contains('menu-open');if(o&&window.BKASites&&!$('#nav .nsites')){const S=window.BKASites,b=el('div','nsites');b.append(el('p',null,'More from Bro Knows A Spot'));S.items.filter(i=>i!==S.cur).forEach(i=>{const a=el('a');a.href=i.href;a.dataset.k=i.k;const ic=el('i');ic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+i.ic+'</svg>';const t=el('span');t.append(el('b',null,i.t),el('small',null,i.d));a.append(ic,t);b.append(a)});$('#nav .nmore').before(b)}document.body.classList.toggle('menu-open',o);MBTN.setAttribute('aria-expanded',o);if(!o)regOpen(false)};
 document.addEventListener('click',e=>{if(!e.target.closest('#nav'))closeMenus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!RMENU.hidden||document.body.classList.contains('menu-open'))){const f=!RMENU.hidden?RBTN:MBTN;closeMenus();f.focus()}});
 document.querySelectorAll('#nav .nmore a').forEach(a=>a.addEventListener('click',closeMenus));

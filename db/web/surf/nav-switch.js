@@ -25,32 +25,51 @@
   ];
   const cur=trips?items[0]:surf?items[2]:wildlife?items[3]:items[1];
   const css=`#pswitch{position:relative;flex:none}
-#pswitch>button{display:flex;align-items:center;gap:.45rem;margin-left:-.6rem;padding:.45rem .7rem .45rem .9rem;border:0;border-left:.18rem dotted rgba(242,233,206,.55);background:none;color:#F2E9CE;font:800 .78rem/1 Archivo,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-radius:0 .4rem .4rem 0}
+#pswitch>button{display:flex;align-items:center;gap:.45rem;margin-left:-.6rem;padding:.45rem .7rem .45rem .9rem;border:0;border-left:.18rem dotted rgba(242,233,206,.55);background:none;color:#F2E9CE;font:800 .78rem/1 Archivo,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-radius:0 .4rem .4rem 0;-webkit-tap-highlight-color:transparent}
 #pswitch>button:hover,#pswitch>button[aria-expanded=true]{background:rgba(242,233,206,.1)}
+#pswitch>button:focus-visible{outline:2px solid #63C48C;outline-offset:2px}
 #pswitch>button svg{width:.7rem;height:.7rem;transition:transform .2s}
 #pswitch>button[aria-expanded=true] svg{transform:rotate(180deg)}
-#pswitch ul{position:absolute;z-index:80;left:-.4rem;top:calc(100% + .5rem);min-width:17rem;margin:0;padding:.4rem;list-style:none;background:#FBF6E6;color:#221A12;border-radius:.8rem;box-shadow:0 18px 44px rgba(34,26,18,.38);transform-origin:top left;animation:psw .16s ease-out}
+#pswitch ul{position:absolute;z-index:80;left:-.4rem;top:calc(100% + .5rem);width:19rem;max-width:calc(100vw - 1.2rem);margin:0;padding:.45rem;list-style:none;background:#141B17;color:#F2E9CE;border:1px solid rgba(242,233,206,.16);border-radius:.9rem;box-shadow:0 22px 50px rgba(0,0,0,.55);transform-origin:top left;animation:psw .16s ease-out}
+#pswitch ul.flip{left:auto;right:0}
 @keyframes psw{from{opacity:0;transform:translateY(-4px) scale(.98)}}
-#pswitch a{display:grid;grid-template-columns:2.3rem 1fr auto;gap:.7rem;align-items:center;padding:.55rem .6rem;border-radius:.55rem;text-decoration:none;color:inherit}
-#pswitch a:hover,#pswitch a:focus-visible{background:#F2E9CE;outline:0}
-#pswitch a i{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:.5rem;background:#221A12;color:#F2E9CE}
+#pswitch a{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.8rem;align-items:center;min-height:3.6rem;padding:.5rem .7rem .5rem .55rem;border-radius:.6rem;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+#pswitch a:hover,#pswitch a:focus-visible{background:rgba(242,233,206,.09);outline:0}
+#pswitch a:active{background:rgba(99,196,140,.2)}
+#pswitch a[aria-current]{background:rgba(99,196,140,.13)}
+#pswitch a i{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.6rem;background:#1F6B47;color:#F2E9CE}
 #pswitch a[data-k=surf] i{background:#0F4C5C}
-#pswitch a[data-k=trips] i{background:#B4502A}
-#pswitch a[data-k=wildlife] i{background:#1E4D36}
-#pswitch a i svg{width:1.3rem;height:1.3rem}
-#pswitch a b{display:block;font:800 1rem/1.1 Archivo,system-ui,sans-serif;font-stretch:80%}
-#pswitch a small{display:block;color:#6B5D4C;font-size:.78rem;margin-top:.1rem}
-#pswitch a em{font:800 .6rem/1 Archivo,system-ui,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#B4502A}`;
+#pswitch a[data-k=trips] i{background:#2C7A50}
+#pswitch a[data-k=wildlife] i{background:#3A4F2A}
+#pswitch a i svg{width:1.4rem;height:1.4rem}
+#pswitch a b{display:block;font:800 1.02rem/1.15 Archivo,system-ui,sans-serif;font-stretch:80%}
+#pswitch a small{display:block;color:rgba(242,233,206,.66);font-size:.8rem;line-height:1.25;margin-top:.12rem}
+#pswitch a em{font:700 .72rem/1 Archivo,system-ui,sans-serif;font-style:normal;color:#63C48C}
+#pswitch-bg{position:fixed;inset:0;z-index:79;background:rgba(6,10,8,.6);display:none}
+@media (max-width:700px){
+#pswitch>button{min-height:2.75rem;padding:.6rem .7rem .6rem .8rem}
+#pswitch ul,#pswitch ul.flip{position:fixed;left:.6rem;right:.6rem;top:var(--psw-top,3.5rem);width:auto;max-width:none;padding:.5rem}
+#pswitch a{min-height:4.1rem;padding:.6rem .8rem .6rem .6rem}
+#pswitch a b{font-size:1.12rem}#pswitch a small{font-size:.86rem}
+#pswitch-bg.on{display:block}}
+@media (prefers-reduced-motion:reduce){#pswitch ul{animation:none}}`;
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const old=brand.querySelector('span');if(old)old.remove();
   const w=document.createElement('div');w.id='pswitch';
   w.innerHTML=`<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pswitch-m">${cur.t}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <ul id="pswitch-m" hidden>${items.map(i=>`<li><a href="${i.href}" data-k="${i.k}"${i===cur?' aria-current="page"':''}><i><svg viewBox="0 0 24 24" aria-hidden="true">${i.ic}</svg></i><span><b>${i.t}</b><small>${i.d}</small></span>${i===cur?'<em>Here</em>':''}</a></li>`).join('')}</ul>`;
   brand.after(w);
+  const bg=document.createElement('div');bg.id='pswitch-bg';w.appendChild(bg);
+  window.BKASites={items,cur};
   // keep the switcher glued to the logo if the page moves other header items around
   new MutationObserver(()=>{if(brand.nextElementSibling!==w&&brand.isConnected)brand.after(w)}).observe(brand.parentElement,{childList:true});
   const btn=w.querySelector('button'),menu=w.querySelector('ul');
-  const set=o=>{btn.setAttribute('aria-expanded',o);menu.hidden=!o;if(o)menu.querySelector('a').focus()};
+  const set=o=>{btn.setAttribute('aria-expanded',o);menu.hidden=!o;bg.classList.toggle('on',o);
+    if(o){menu.classList.remove('flip');const top=document.getElementById('top'),b=btn.getBoundingClientRect();
+      menu.style.setProperty('--psw-top',Math.round(Math.max(b.bottom,top?Math.min(top.getBoundingClientRect().bottom,b.bottom+40):0)+8)+'px');
+      if(menu.getBoundingClientRect().right>innerWidth-8)menu.classList.add('flip');
+      if(matchMedia('(hover:hover)').matches)menu.querySelector('a').focus()}};
+  bg.addEventListener('click',()=>set(false));
   btn.addEventListener('click',e=>{e.stopPropagation();set(menu.hidden)});
   menu.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('aria-current')){e.preventDefault();set(false)}});
   document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
