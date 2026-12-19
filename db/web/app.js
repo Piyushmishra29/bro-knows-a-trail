@@ -405,7 +405,7 @@ async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){lo
   const x=el('button','btn','Download GPX');x.onclick=()=>gpx(name,r.geom);const s=el('button','btn','Copy link');s.onclick=()=>{navigator.clipboard?.writeText(c.named&&c.name?location.origin+'/trail/'+c.id+'-'+((c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''))||'trail'):location.href);s.textContent='Link copied'};
   const z=el('button','btn','Zoom to trail');z.onclick=()=>map.fitBounds([[c.bbox[0],c.bbox[1]],[c.bbox[2],c.bbox[3]]],{padding:pad(),maxZoom:15});A.append(g,x,z);
   if(r.profile&&r.profile.length>3){const v=el('button','btn','See it in 3D'),f=el('button','btn','Fly the route');f.setAttribute('aria-pressed','false');v.onclick=()=>view3d(r.profile,c.bbox);f.onclick=()=>flyRoute(r.profile,c.bbox,f);A.append(v,f)}
-  A.append(s);B.append(A);
+  A.append(s);B.append(A);Trek.attach(A,r,c);
   const grade=c.gain>=50&&c.km>0?Math.round(c.gain/(c.km*10)):0;
   B.append(el('p','desc',`${c.route_type==='Loop'?'A loop':'A one-way route'} of ${c.km} km`+(c.gain>=50?` that climbs ${fmt(c.gain)} m, an average grade of about ${grade}%.`:' with almost no climbing.')+(r.profile&&r.profile.length&&c.max_ele!=null?` It starts near ${fmt(r.profile[0][1])} m and tops out at ${fmt(c.max_ele)} m.`:'')));
   {const pn=(r.terrain_note||'').match(/Passes near ([^.]+)\./),sp=(r.terrain_note||'').match(/steepest pitch ~(\d+)%/),fx=el('div','facts');if(pn)B.lastChild.append(` It passes near ${pn[1]}.`);
