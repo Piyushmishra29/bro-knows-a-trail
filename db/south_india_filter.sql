@@ -258,9 +258,9 @@ UPDATE si_candidates c SET name = CASE
   ELSE coalesce(
     (SELECT CASE WHEN c.kind = 'forest track' THEN 'Forest track to ' ELSE 'Trail to ' END || p.name
      FROM si_pois p WHERE st_dwithin(p.geom, c.geom, 0.006) ORDER BY p.geom <-> c.geom LIMIT 1),
-    (SELECT CASE WHEN c.kind = 'forest track' THEN 'Hill track near ' ELSE 'Path near ' END || p.name
+    (SELECT CASE WHEN c.kind = 'forest track' THEN 'Forest track near ' ELSE 'Path near ' END || p.name
      FROM si_pois p WHERE st_dwithin(p.geom, c.geom, 0.04) ORDER BY p.geom <-> c.geom LIMIT 1),
-    (SELECT CASE WHEN c.kind = 'forest track' THEN 'Track near ' ELSE 'Path near ' END || p.name
+    (SELECT CASE WHEN c.kind = 'forest track' THEN 'Forest track near ' ELSE 'Path near ' END || p.name
      FROM osm_poi p WHERE p.country = 'India' AND st_dwithin(p.geom, c.geom, 0.05) ORDER BY (p.kind = 'village'), p.geom <-> c.geom LIMIT 1),
     CASE WHEN c.kind = 'forest track' THEN 'Unnamed forest track' ELSE 'Unnamed path' END
   )
