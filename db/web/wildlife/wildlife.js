@@ -4,6 +4,51 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString('en-IN');
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const LL_KEY='bkw.lifelist.v1';
+function loadLL(){
+  try{
+    const d=JSON.parse(localStorage.getItem(LL_KEY)||'{}');
+    return {spotted:d.spotted||{},wishlist:d.wishlist||{},parks:d.parks||{}};
+  }catch{return {spotted:{},wishlist:{},parks:{}}}
+}
+let LL=loadLL();
+function saveLL(){
+  try{localStorage.setItem(LL_KEY,JSON.stringify(LL))}catch{}
+  updateLLBadge();
+}
+function updateLLBadge(){
+  const n=Object.keys(LL.spotted).length+Object.keys(LL.wishlist).length+Object.keys(LL.parks).length;
+  const el=$('#ll-cnt');if(el)el.textContent=n;
+}
+function toggleSpotted(s){
+  const k=String(s.taxon_id);
+  if(LL.spotted[k])delete LL.spotted[k];
+  else{
+    delete LL.wishlist[k];
+    LL.spotted[k]={id:s.taxon_id,name:s.common_name,sci:s.sci_name,grp:s.taxon_group,iucn:s.iucn_status||'',photo:s.photo_url||'',at:new Date().toISOString().slice(0,10)};
+  }
+  saveLL();
+}
+function toggleWishlist(s){
+  const k=String(s.taxon_id);
+  if(LL.wishlist[k])delete LL.wishlist[k];
+  else{
+    delete LL.spotted[k];
+    LL.wishlist[k]={id:s.taxon_id,name:s.common_name,sci:s.sci_name,grp:s.taxon_group,iucn:s.iucn_status||'',photo:s.photo_url||'',at:new Date().toISOString().slice(0,10)};
+  }
+  saveLL();
+}
+function toggleParkSave(p){
+  const k=String(p.id);
+  if(LL.parks[k])delete LL.parks[k];
+  else LL.parks[k]={id:p.id,name:p.name,kind:p.kind,country:p.country,col:p.collection||'',photo:p.photo_url||p.photo||'',bm:p.best_months||'',at:new Date().toISOString().slice(0,10)};
+  saveLL();
+}
+function dlFile(name,content,type){
+  const b=new Blob([content],{type}),u=URL.createObjectURL(b);
+  const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
 const KIND_LABEL={tiger_reserve:'Tiger Reserve',national_park:'National Park',wildlife_sanctuary:'Sanctuary',conservation_area:'Conservation',reserve_forest:'Reserve Forest',forest:'Forest',protected_area:'Protected Area'};
 const KIND_COLOR={tiger_reserve:'#D97724',national_park:'#2E7D54',wildlife_sanctuary:'#5E9B63',conservation_area:'#2C7A82',reserve_forest:'#6D805B',forest:'#6D805B',protected_area:'#6D805B'};
 const IUCN_LABEL={CR:'CR · Critical',EN:'EN · Endangered',VU:'VU · Vulnerable',NT:'NT · Near Thr.'};
@@ -372,22 +417,38 @@ async function loadRegionSpecies(reset=true){
       grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">No matching species in this filter. Try clearing the search or turning off Threatened-only.</p>';
       return;
     }
-    const cards=S.spItems.map(s=>`<a class="sp-card" href="#s/${s.taxon_id}" data-tid="${s.taxon_id}">
-      <div class="sp-ph">
-        ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" title="${esc(s.photo_attr||'iNaturalist contributor')}" loading="lazy">`:`<div class="noimg">${esc(s.taxon_group)}</div>`}
-        <span class="grp">${esc(s.taxon_group)}</span>
-        ${s.iucn_status&&IUCN_LABEL[s.iucn_status]?`<span class="iucn ${esc(s.iucn_status)}">${esc(s.iucn_status)}</span>`:''}
-        ${s.regions_count===1?`<span class="end-tag">Endemic</span>`:''}
+    const cards=S.spItems.map(s=>{
+      const k=String(s.taxon_id),isSp=!!LL.spotted[k],isWl=!!LL.wishlist[k];
+      return `<article class="sp-card">
+      <a href="#s/${s.taxon_id}" data-tid="${s.taxon_id}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;flex:1">
+        <div class="sp-ph">
+          ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" title="${esc(s.photo_attr||'iNaturalist contributor')}" loading="lazy">`:`<div class="noimg">${esc(s.taxon_group)}</div>`}
+          <span class="grp">${esc(s.taxon_group)}</span>
+          ${s.iucn_status&&IUCN_LABEL[s.iucn_status]?`<span class="iucn ${esc(s.iucn_status)}">${esc(s.iucn_status)}</span>`:''}
+          ${s.regions_count===1?`<span class="end-tag">Endemic</span>`:''}
+        </div>
+        <div class="sp-body">
+          <b>${esc(s.common_name)}</b>
+          <i>${esc(s.sci_name)}</i>
+          <div class="sp-meta"><span><strong>${fmt(s.obs_count)}</strong> obs</span><span>Field card →</span></div>
+        </div>
+      </a>
+      <div class="sp-ll-row" style="padding:0 .65rem .65rem">
+        <button type="button" class="sp-ll-btn${isSp?' on-sp':''}" data-act="sp" data-tid="${s.taxon_id}">${isSp?'✓ Spotted':'+ Spotted'}</button>
+        <button type="button" class="sp-ll-btn${isWl?' on-wl':''}" data-act="wl" data-tid="${s.taxon_id}">${isWl?'★ Wish':'☆ Wish'}</button>
       </div>
-      <div class="sp-body">
-        <b>${esc(s.common_name)}</b>
-        <i>${esc(s.sci_name)}</i>
-        <div class="sp-meta"><span><strong>${fmt(s.obs_count)}</strong> obs</span><span>Field card →</span></div>
-      </div>
-    </a>`).join('');
+    </article>`;
+    }).join('');
     const rem=S.spTotal-S.spItems.length;
     grid.innerHTML=cards+(rem>0?`<button class="more-btn" id="sp-more" style="grid-column:1/-1;padding:.85rem">Load more species (${fmt(rem)} remaining)</button>`:'');
     $$('a[data-tid]',grid).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
+    $$('button[data-act]',grid).forEach(b=>b.onclick=()=>{
+      const tid=+b.dataset.tid,s=S.spItems.find(x=>x.taxon_id===tid);if(!s)return;
+      if(b.dataset.act==='sp')toggleSpotted(s);else toggleWishlist(s);
+      const card=b.closest('.sp-card'),k=String(tid),spB=card.querySelector('[data-act=sp]'),wlB=card.querySelector('[data-act=wl]');
+      spB.classList.toggle('on-sp',!!LL.spotted[k]);spB.textContent=LL.spotted[k]?'✓ Spotted':'+ Spotted';
+      wlB.classList.toggle('on-wl',!!LL.wishlist[k]);wlB.textContent=LL.wishlist[k]?'★ Wish':'☆ Wish';
+    });
     const mb=$('#sp-more');if(mb)mb.onclick=()=>{S.spOff+=S.spLim;loadRegionSpecies(false)};
   }catch(e){
     grid.innerHTML=`<p style="grid-column:1/-1;color:var(--cr)">Could not load species (${esc(e.message)}).</p>`;
@@ -602,6 +663,9 @@ async function openPark(id){
           <div><small>Trails inside</small><b>${fmt(p.trails_count||0)}</b></div>
         </div>
         ${p.flagship&&p.flagship.length?`<div class="pk-flags" style="margin-top:.75rem">${p.flagship.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+        <div class="sp-acts">
+          <button type="button" class="btn outline${LL.parks[String(p.id)]?' on-wl':''}" id="sh-pk-save">${LL.parks[String(p.id)]?'★ Saved in Life List':'☆ Save reserve'}</button>
+        </div>
       </div>
       <div class="sh-sec">
         <h3>5-day weather at reserve</h3>
@@ -636,6 +700,13 @@ async function openPark(id){
       ${p.trails&&p.trails.length?`<div class="sh-sec"><h3>Trails inside this reserve</h3><div class="sh-trails">${p.trails.map(t=>`<a href="../#t/${t.id}"><span><b>${esc(t.name)}</b><br><small style="color:var(--dim)">${t.km} km${t.gain?` · ${fmt(t.gain)} m`:''}${t.avg_grade_pct!=null?` · ${t.avg_grade_pct}% avg`:''}</small></span><span class="sh-tmeta">${t.difficulty?`<span class="dpill ${esc(t.difficulty)}">${esc(t.difficulty)}</span>`:''}${t.water_count?`<span class="tag-wat">${t.water_count} water</span>`:''}${t.permit_likely?`<span class="tag-perm">Permit</span>`:''}<span>→</span></span></a>`).join('')}</div></div>`:''}
     `;
     panel.focus();
+    const pkSave=$('#sh-pk-save');
+    if(pkSave)pkSave.onclick=()=>{
+      toggleParkSave(p);
+      const on=!!LL.parks[String(p.id)];
+      pkSave.classList.toggle('on-wl',on);
+      pkSave.textContent=on?'★ Saved in Life List':'☆ Save reserve';
+    };
 
     const drawParkSpecies=arr=>{
       const tabs=$('#sh-sp-tabs'),grid=$('#sh-sp-grid');
@@ -760,6 +831,8 @@ async function openSpecies(tid){
           <div><small>Total obs</small><b>${fmt(s.total_obs)}</b></div>
         </div>
         <div class="sp-acts">
+          <button type="button" class="btn outline${LL.spotted[String(s.taxon_id)]?' on-sp':''}" id="sp-btn-sp">${LL.spotted[String(s.taxon_id)]?'✓ Spotted':'+ Mark Spotted'}</button>
+          <button type="button" class="btn outline${LL.wishlist[String(s.taxon_id)]?' on-wl':''}" id="sp-btn-wl">${LL.wishlist[String(s.taxon_id)]?'★ On Wishlist':'☆ Add to Wishlist'}</button>
           <a class="btn pri" href="${esc(s.inat_url)}" target="_blank" rel="noopener">View on iNaturalist ↗</a>
           <a class="btn outline" href="https://en.wikipedia.org/wiki/${encodeURIComponent((s.sci_name||s.common_name).replace(/\s+/g,'_'))}" target="_blank" rel="noopener">Wikipedia ↗</a>
         </div>
@@ -787,6 +860,22 @@ async function openSpecies(tid){
       </div>
     `;
     panel.focus();
+    const pkSave=$('#sh-pk-save');
+    if(pkSave)pkSave.onclick=()=>{
+      toggleParkSave(p);
+      const on=!!LL.parks[String(p.id)];
+      pkSave.classList.toggle('on-wl',on);
+      pkSave.textContent=on?'★ Saved in Life List':'☆ Save reserve';
+    };
+
+    const spB=$('#sp-btn-sp'),wlB=$('#sp-btn-wl');
+    const syncLL=()=>{
+      const k=String(s.taxon_id);
+      if(spB){spB.classList.toggle('on-sp',!!LL.spotted[k]);spB.textContent=LL.spotted[k]?'✓ Spotted':'+ Mark Spotted'}
+      if(wlB){wlB.classList.toggle('on-wl',!!LL.wishlist[k]);wlB.textContent=LL.wishlist[k]?'★ On Wishlist':'☆ Add to Wishlist'}
+    };
+    if(spB)spB.onclick=()=>{toggleSpotted(s);syncLL()};
+    if(wlB)wlB.onclick=()=>{toggleWishlist(s);syncLL()};
 
     $$('#sp-reg-chips button',panel).forEach(b=>b.onclick=()=>{
       const slug=b.dataset.reg;
@@ -881,6 +970,76 @@ async function openSpecies(tid){
   }catch(e){
     panel.innerHTML=`<button class="sh-close" data-close aria-label="Close">×</button><div style="padding:2rem;color:var(--cr)">Could not load species (${esc(e.message)}).</div>`;
   }
+}
+
+function openLifeList(tab='spotted'){
+  destroyMiniMap();
+  S.selId=null;
+  const sh=$('#sheet'),panel=sh.querySelector('.panel');
+  sh.hidden=false;document.body.classList.add('lock');
+  const spArr=Object.values(LL.spotted),wlArr=Object.values(LL.wishlist),pkArr=Object.values(LL.parks);
+  const gCnt=g=>spArr.filter(x=>x.grp===g).length;
+  const draw=cur=>{
+    const items=cur==='spotted'?spArr:cur==='wishlist'?wlArr:pkArr;
+    panel.innerHTML=`
+      <button class="sh-close" data-close aria-label="Close">×</button>
+      <div class="sh-hero" style="min-height:10rem">
+        <div class="sh-hbody">
+          <span class="kbadge tiger_reserve">Saved locally · No sign-up</span>
+          <h2 id="sh-title">Your Life List</h2>
+          <p>${spArr.length} spotted · ${wlArr.length} wishlist · ${pkArr.length} saved reserves (stored in your browser)</p>
+        </div>
+      </div>
+      <div class="sh-sec">
+        <h3>Spotted breakdown</h3>
+        <div class="ll-bars">${GROUPS.slice(1).map(g=>`<div class="ll-stat"><span>${g}</span><b>${gCnt(g)}</b></div>`).join('')}</div>
+        <div class="sp-acts">
+          <button type="button" class="btn pri" id="ll-csv">Export CSV</button>
+          <button type="button" class="btn outline" id="ll-json">Export JSON</button>
+          <button type="button" class="btn outline" id="ll-clear" style="margin-left:auto;color:var(--cr)">Clear list</button>
+        </div>
+      </div>
+      <div class="sh-sec">
+        <div class="gtabs" id="ll-tabs" style="margin-bottom:.8rem">
+          <button type="button" data-lt="spotted" aria-pressed="${cur==='spotted'}">Spotted <em>${spArr.length}</em></button>
+          <button type="button" data-lt="wishlist" aria-pressed="${cur==='wishlist'}">Wishlist <em>${wlArr.length}</em></button>
+          <button type="button" data-lt="parks" aria-pressed="${cur==='parks'}">Saved Reserves <em>${pkArr.length}</em></button>
+        </div>
+        <div class="ll-list" id="ll-list">
+          ${!items.length?`<p style="color:var(--dim);font-size:.86rem">Nothing here yet. Tap <b>+ Spotted</b> or <b>☆ Wish</b> on any species card, or save a reserve while exploring.</p>`:
+            items.map(it=>cur==='parks'
+              ?`<div class="ll-row">${it.photo?`<img src="${esc(it.photo)}" alt="">`:`<div class="ll-ph">${esc(it.country||'Park')}</div>`}<a href="#p/${it.id}" data-pid="${it.id}"><b>${esc(it.name)}</b><br><small style="color:var(--dim)">${esc([it.col,it.country,it.bm].filter(Boolean).join(' · '))}</small></a><button type="button" class="ll-rm" data-rm="${it.id}">Remove</button></div>`
+              :`<div class="ll-row">${it.photo?`<img src="${esc(it.photo)}" alt="">`:`<div class="ll-ph">${esc(it.grp||'Sp')}</div>`}<a href="#s/${it.id}" data-tid="${it.id}"><b>${esc(it.name)}</b><br><small style="color:var(--dim)"><i>${esc(it.sci)}</i> · ${esc(it.grp)}${it.iucn?` · ${esc(it.iucn)}`:''}</small></a><button type="button" class="ll-rm" data-rm="${it.id}">Remove</button></div>`
+            ).join('')}
+        </div>
+      </div>`;
+    panel.focus();
+    $$('#ll-tabs button',panel).forEach(b=>b.onclick=()=>openLifeList(b.dataset.lt));
+    $$('a[data-tid]',panel).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
+    $$('a[data-pid]',panel).forEach(a=>a.onclick=e=>{e.preventDefault();openPark(+a.dataset.pid)});
+    $$('button[data-rm]',panel).forEach(b=>b.onclick=()=>{
+      const k=b.dataset.rm;
+      if(cur==='spotted')delete LL.spotted[k];
+      else if(cur==='wishlist')delete LL.wishlist[k];
+      else delete LL.parks[k];
+      saveLL();openLifeList(cur);
+    });
+    $('#ll-json').onclick=()=>dlFile('bro-knows-wildlife-lifelist.json',JSON.stringify(LL,null,2),'application/json');
+    $('#ll-csv').onclick=()=>{
+      const escC=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+      const rows=[['list','id','name','scientific_or_country','group_or_kind','iucn_or_best_months','saved_date']];
+      spArr.forEach(x=>rows.push(['spotted',x.id,x.name,x.sci,x.grp,x.iucn,x.at]));
+      wlArr.forEach(x=>rows.push(['wishlist',x.id,x.name,x.sci,x.grp,x.iucn,x.at]));
+      pkArr.forEach(x=>rows.push(['reserve',x.id,x.name,x.country,x.kind,x.bm,x.at]));
+      dlFile('bro-knows-wildlife-lifelist.csv',rows.map(r=>r.map(escC).join(',')).join('\n'),'text/csv');
+    };
+    $('#ll-clear').onclick=()=>{
+      if(confirm('Clear your entire Life List and saved reserves from this browser?')){
+        LL={spotted:{},wishlist:{},parks:{}};saveLL();openLifeList(cur);
+      }
+    };
+  };
+  draw(tab);
 }
 
 function closeSheet(){
@@ -1022,6 +1181,8 @@ if(grEl){
   };
 }
 
+const llBtn=$('#ll-btn');if(llBtn)llBtn.onclick=()=>openLifeList('spotted');
+updateLLBadge();
 initHeroGlobe();
 renderCalendar();
 initMap();
