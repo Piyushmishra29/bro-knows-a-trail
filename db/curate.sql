@@ -11,9 +11,9 @@ with base as (
   select t.id, t.country, t.collection, t.kind, t.length_km, coalesce(t.gain_m,0) gain, t.max_ele, t.min_ele,
          t.nearest_town_km, t.viewpoint_count, t.water_count, t.camp_count, t.name, t.geom,
          (t.name is null or t.name ~* '^(path|forest track|track|trail|footpath|unnamed|service|route|camino|sendero)( (near|to|in|from|a)\M.*)?$'
-            or t.name ~* '^(unnamed|service|access|track|path|road)\M' or t.name ~* '^((taiwan )?(hiking|foot) route|by ?pass)$' or t.name ~* '\(unnamed\)'
+            or t.name ~* '^(unnamed|service|access|track|path|road)\M' or t.name ~* '^((\w+ ){0,3}(hiking|foot|walking) route|by ?pass)$' or t.name ~ '^[0-9 ./#~-]+( [Tt]rack)?$' or t.name ~* '^(untested|possible path|fixme.*|dig|>?adiexodo|camino sin salida|carrera [0-9a-z -]+|carreador .*)$' or t.name ~* '\(unnamed\)'
             or t.name ~* '^(forest trail|offbeat path|hiking path|foot ?path|mountain path|small hike|hike|trek|walk) near\M') generic,
-         (t.name ~* '\m(road|rd|street|st|avenue|ave|lane|highway|hwy|drive|access|break|marg|galli|calle|carrera|avenida|rua|ruta)\M\.?( (east|west|north|south))?$') roadish,
+         (t.name ~* '\m(road|rd|street|st|avenue|ave|lane|highway|hwy|drive|access|break|marg|galli|calle|carrera|avenida|rua|ruta)\M\.?( (east|west|north|south))?$' or t.name ~* '(strasse|straße|gasse|allee)$' or t.name ~* '^(rue|avenue|rua|calle|avenida) ') roadish,
          (t.name ~* '\m(trail|track|walk|walking|trek|trekking|hike|hiking|path|circuit|loop|way|route|falls|peak|summit|lookout|sendero|camino|senda)\M') walkword,
          (t.name ~* '^(path|forest track|track|trail) to ') to_dest,
          (t.name ~* '\m(bike|biking|cycle|cycling|cycleway|mtb|bicycle|moto|drive|driveway|service road|access road|4wd|4x4|management (track|trail|road)|fence ?line)\M') notwalk,

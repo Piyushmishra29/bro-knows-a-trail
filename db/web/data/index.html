@@ -192,7 +192,7 @@ section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08r
 <body>
 <header class="top"><a href="/" aria-label="Trail map home"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot"></a><span class="sp"></span><a class="l" href="#path">Request path</a><a class="l" href="#tiles">Tiles</a><a class="l" href="#terrain">Terrain</a><a class="l" href="#plans">Query plans</a><a class="l" href="#storage">Storage</a><a class="l" href="#pipeline">Pipeline</a><a class="l" href="#numbers">Numbers</a><a class="go" href="/#explore">Open the map</a></header>
 <div class="hero" id="mapbox">
-  <canvas id="hc" role="img" aria-label="Every major trail across 30 countries in Asia, Africa and Oceania, drawn from vector tiles and coloured by difficulty"></canvas><canvas id="ho" aria-hidden="true"></canvas>
+  <canvas id="hc" role="img" aria-label="Every major trail in 60+ countries across Asia, Africa, Europe, the Americas and Oceania, drawn from vector tiles and coloured by difficulty"></canvas><canvas id="ho" aria-hidden="true"></canvas>
   <div class="hero-in"><div class="hero-t">
     <h1>The data.</h1>
     <p>The map behind this text is <b>not an image</b>. Your browser has just fetched raw vector tiles from our tile server, parsed the protobuf with about sixty lines of JavaScript, and stroked every line onto a canvas. Move over it.</p>
@@ -316,7 +316,7 @@ section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08r
     <h2>How a line becomes a trail.</h2>
     <p class="lede">Open data arrives as millions of unconnected line pieces. Six steps turn it into trails with a measured climb.</p>
     <div class="pipe" id="pipe"><div class="rail" aria-hidden="true"><i id="rail"></i></div>
-      <div class="step" data-n="1"><h3>Pull every footpath from OpenStreetMap</h3><p>Paths, tracks, steps, bridleways and hiking routes for thirty countries across Asia, Africa and Oceania — India, Nepal, Bhutan, Sri Lanka, Cambodia, Thailand, Vietnam, Laos, Mongolia, Kyrgyzstan, Tajikistan, Pakistan, Taiwan, Kazakhstan, Malaysia, Philippines, Morocco, Tanzania, Kenya, South Africa, Ethiopia, Uganda, Namibia, Rwanda, Lesotho, Malawi, Mauritius, Seychelles, Cape Verde and Australia — extracted from Geofabrik OpenStreetMap PBFs and enriched with official state forest department trail metadata.</p></div>
+      <div class="step" data-n="1"><h3>Pull every footpath from OpenStreetMap</h3><p>Paths, tracks, steps, bridleways and hiking routes for 60+ countries across Asia, Africa, Europe, the Americas and Oceania, extracted from Geofabrik OpenStreetMap PBFs and enriched with official state forest department trail metadata.</p></div>
       <div class="step" data-n="2"><h3>Throw out what is not a trail</h3><p>City footpaths are dropped by testing the midpoint of each way against a built-up area mask. Designated cycle ways, mountain bike tracks, private and indoor ways go too.</p>
         <pre class="mono">where not exists (
   select 1 from osm_urban u
