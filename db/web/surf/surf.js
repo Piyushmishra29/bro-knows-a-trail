@@ -192,14 +192,51 @@ function cur(sp){
 }
 
 /* ── hero ─────────────────────────────────────────────── */
+function heroCurve(sp){
+  const d0=dayStart(S.now),d1=d0+DAY;
+  const pts=sp.tz.filter((r,i)=>r.t>=d0&&r.t<=d1&&r.sl!=null&&(i%3===0||r.t===d0||r.t===d1));
+  if(pts.length<3)return'';
+  const W=380,Hh=74,pl=4,pr=4,pt=10,pb=16,vs=pts.map(r=>r.sl),mn=Math.min(...vs)-.06,mx=Math.max(...vs)+.06,rng=Math.max(.05,mx-mn);
+  const X=t=>pl+(t-d0)/DAY*(W-pl-pr),Y=v=>pt+(1-(v-mn)/rng)*(Hh-pt-pb);
+  const yMid=(0>=mn&&0<=mx)?Y(0):(pt+Hh-pb)/2,P=pts.map(r=>[X(r.t),Y(r.sl)]),path=catmull(P);
+  const ex=sp.ex.filter(e=>e.t>=d0&&e.t<d1).map(e=>`<circle cx="${X(e.t).toFixed(1)}" cy="${Y(e.v).toFixed(1)}" r="2.8" fill="${e.hi?'#8FC6C4':'#9BE7DA'}" stroke="#0B2F38" stroke-width="1.2"/>`).join('');
+  const c=cur(sp),nx=X(Math.max(d0,Math.min(d1,S.now))),ny=c.sl!=null?Y(c.sl):yMid;
+  return`<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="hcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC6C4" stop-opacity=".42"/><stop offset="1" stop-color="#1F7A8C" stop-opacity=".04"/></linearGradient></defs>
+    <line x1="${pl}" x2="${W-pr}" y1="${yMid.toFixed(1)}" y2="${yMid.toFixed(1)}" stroke="rgba(242,233,206,.12)" stroke-dasharray="3 3"/>
+    <path d="${path} L${P.at(-1)[0].toFixed(1)} ${Hh-pb} L${P[0][0].toFixed(1)} ${Hh-pb} Z" fill="url(#hcg)"/>
+    <path d="${path}" fill="none" stroke="#8FC6C4" stroke-width="2"/>
+    ${ex}
+    <line x1="${nx.toFixed(1)}" x2="${nx.toFixed(1)}" y1="2" y2="${Hh-pb}" stroke="#9BE7DA" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="6" fill="rgba(155,231,218,.28)"/>
+    <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="3.2" fill="#0E8C80" stroke="#F2E9CE" stroke-width="1.5"/>
+    <text x="${pl}" y="${Hh-2}" fill="rgba(242,233,206,.45)" font-size="9" font-weight="700">00h</text>
+    <text x="${W/2}" y="${Hh-2}" text-anchor="middle" fill="rgba(242,233,206,.45)" font-size="9" font-weight="700">12h</text>
+    <text x="${W-pr}" y="${Hh-2}" text-anchor="end" fill="rgba(242,233,206,.45)" font-size="9" font-weight="700">24h</text>
+  </svg>`;
+}
 function heroData(){
-  const rows=SPOTS.map(sp=>({sp,c:cur(sp)})).filter(x=>x.c.s!=null).sort((a,b)=>b.c.s-a.c.s);
-  const good=rows.filter(x=>x.c.s>=6).length;
-  const reg={};rows.forEach(x=>{const k=coast(x.sp);(reg[k]??=[]).push(x.c.s)});
+  let rows=S.swellOK?SPOTS.map(sp=>({sp,c:cur(sp)})).filter(x=>x.c.s!=null).sort((a,b)=>b.c.s-a.c.s):[];
+  if(!rows.length)rows=['Sasihithlu, Mulki','Weligama Bay','Arugam Bay Main Point'].map(n=>SPOTS.find(s=>s.name===n)).filter(Boolean).map(sp=>({sp,c:cur(sp)}));
+  const good=S.swellOK?rows.filter(x=>x.c.s>=6).length:null;
+  const reg={};if(S.swellOK)rows.forEach(x=>{const k=coast(x.sp);(reg[k]??=[]).push(x.c.s)});
   const bestCoast=Object.entries(reg).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length]).sort((a,b)=>b[1]-a[1])[0];
-  $('#hstats').innerHTML=[[SPOTS.length,'surf spots'],[good,'good or better now'],[bestCoast?bestCoast[0].replace(/^Sri Lanka, /,'SL ').replace(/ \(.*\)/,''):'–','best coast now']]
+  $('#hstats').innerHTML=[[SPOTS.length,'surf spots'],[good!=null?good:'–','good or better now'],[bestCoast?bestCoast[0].replace(/^Sri Lanka, /,'SL ').replace(/ \(.*\)/,''):'–','best coast now']]
     .map(([v,l])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('');
-  $('#best').innerHTML=rows.slice(0,3).map((x,i)=>`<li><a href="#s/${x.sp.slug}"><span class="rk">${i+1}</span><span><b>${esc(x.sp.name)}</b><small>${esc(x.sp.region)} · ${surfRange(x.c.e)} · ${windInfo(x.sp,x.c.wdir,x.c.ws).l.toLowerCase()}</small></span>${ring(x.c.s)}</a></li>`).join('');
+  const top=rows[0],s1=$('#spot1');
+  if(top&&s1){
+    const {sp,c}=top,w=windInfo(sp,c.wdir,c.ws),nx=c.next;
+    s1.classList.remove('ghost');s1.href='#s/'+sp.slug;
+    s1.innerHTML=`<div class="s1-top"><span class="s1-rk">1</span><div><h3>${esc(sp.name)}</h3><p>${esc(sp.region)} · ${esc(sp.country)} · ${TY[sp.type]}</p></div>${ring(c.s)}</div>
+      <div class="s1-metrics">
+        <div><small>Surf</small><b>${S.swellOK?`${surfRange(c.e)} @ ${Math.round(c.sp??c.wp??0)}s`:'–'}</b></div>
+        <div><small>Wind</small><b>${S.windOK?`${arr(c.wdir)} ${w.l}${c.ws!=null?' · '+Math.round(c.ws)+' km/h':''}`:'–'}</b></div>
+        <div><small>Water &amp; tide</small><b>${c.sst!=null?Math.round(c.sst)+'°C · ':''}${c.rising?'▲ rising':'▼ falling'}</b></div>
+      </div>
+      <span class="s1-curve"><span class="s1-ch"><span>Today’s tide · <b>${c.sl!=null?c.sl.toFixed(2)+' m':'–'}</b></span><span>${nx?`${nx.hi?'High':'Low'} ${tm(nx.t)} (${nx.v.toFixed(2)} m)`:''}</span></span>${heroCurve(sp)}</span>`;
+    $('#btag').textContent=S.swellOK?(c.s>=8?'Firing now':c.s>=6?'Good now':'Top pick now'):'Live tides';
+  }
+  $('#best').innerHTML=rows.slice(1,3).map((x,i)=>`<li><a href="#s/${x.sp.slug}"><span class="rk">${i+2}</span><span><b>${esc(x.sp.name)}</b><small>${esc(x.sp.region)}${S.swellOK?` · ${surfRange(x.c.e)}`:''}${S.windOK?` · ${windInfo(x.sp,x.c.wdir,x.c.ws).l.toLowerCase()}`:''} · ${x.c.rising?'▲':'▼'} tide</small></span>${ring(x.c.s)}</a></li>`).join('');
   $('#updated').textContent=`Live · updated ${tm(S.now)} IST`;
 }
 const ring=(s,big)=>`<span class="ring${big?' big':''}" style="--v:${s??0};--c:${qc(s)}"><span>${s==null?'–':s.toFixed(1)}</span></span>`;
@@ -217,7 +254,7 @@ function spark(sp){
   const c=cur(sp),nx=X(S.now),ny=Y(c.sl);
   return`<svg class="spark" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg${sp.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC6C4" stop-opacity=".32"/><stop offset="1" stop-color="#8FC6C4" stop-opacity="0"/></linearGradient></defs>
 <path d="${p}L${W} ${Hh}L0 ${Hh}Z" fill="url(#sg${sp.id})"/><path d="${p}" fill="none" stroke="#8FC6C4" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-<line x1="${nx}" x2="${nx}" y1="0" y2="${Hh}" stroke="#F4B58F" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><circle cx="${nx}" cy="${ny}" r="2.6" fill="#F4B58F"/></svg>`;
+<line x1="${nx}" x2="${nx}" y1="0" y2="${Hh}" stroke="#9BE7DA" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><circle cx="${nx}" cy="${ny}" r="2.6" fill="#9BE7DA"/></svg>`;
 }
 function filtered(){
   const q=S.q.trim().toLowerCase(),exact=q&&COAST_SET.has(q);
@@ -359,7 +396,7 @@ function renderDay(){
   for(const e of sp.ex.filter(e=>e.t>=d0&&e.t<d1)){const x=X(e.t),y=Y(e.v),up=e.hi;
     g+=`<g class="ex"><circle cx="${x}" cy="${y}" r="4.5" fill="${up?'#0F4C5C':'#C99A5B'}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${up?y-20:y+22}" text-anchor="middle">${e.v.toFixed(2)} m</text><text class="sm" x="${x}" y="${up?y-8:y+34}" text-anchor="middle">${up?'High':'Low'} ${tm(e.t)}</text></g>`}
   if(S.now>=d0&&S.now<d1){const c=cur(sp),x=X(S.now),y=Y(c.sl);g+=`<line class="nowl" x1="${x}" x2="${x}" y1="${pt-14}" y2="${Hh-pb}"/><circle class="nowd" cx="${x}" cy="${y}" r="6"/><text class="ax" x="${x}" y="${pt-18}" text-anchor="middle" style="fill:var(--terra)">NOW ${tm(S.now)}</text>`}
-  g+=`</g><line id="scrub" x1="0" x2="0" y1="${pt-10}" y2="${Hh-pb}" stroke="#221A12" stroke-width="1" visibility="hidden"/><circle id="scrubd" r="5" fill="#221A12" visibility="hidden"/>`;
+  g+=`</g><line id="scrub" x1="0" x2="0" y1="${pt-10}" y2="${Hh-pb}" stroke="#06181D" stroke-width="1" visibility="hidden"/><circle id="scrubd" r="5" fill="#06181D" visibility="hidden"/>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" height="${Hh}" role="img" aria-label="Tide chart for ${esc(sp.name)}, ${dm(d0)}">${g}</svg><div class="tip" hidden></div>`;
   const svg=$('svg',el),tip=$('.tip',el),ln=$('#scrub',el),dot=$('#scrubd',el);
   const move=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*(W/r.width);if(px<pl||px>W-pr){leave();return}
@@ -405,11 +442,11 @@ function compass(sp,c){
   <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#DDD0AE" stroke-width="2"/>
   ${['N','E','S','W'].map((l,i)=>{const[x,y]=P(i*90,R-14);return`<text class="lbl" x="${x}" y="${y+5}" text-anchor="middle">${l}</text>`}).join('')}
   ${arrow(sp.swell,'#1F7A8C','IDEAL')}
-  ${c&&(c.sd??c.wd)!=null?arrow(c.sd??c.wd,'#221A12','',R-4,48):''}
+  ${c&&(c.sd??c.wd)!=null?arrow(c.sd??c.wd,'#06181D','',R-4,48):''}
   ${arrow(lb,'#5E9C62','',R-6,62)}
-  <circle cx="${cx}" cy="${cy}" r="6" fill="#B4502A" stroke="#fff" stroke-width="2"/>
+  <circle cx="${cx}" cy="${cy}" r="6" fill="#0E8C80" stroke="#fff" stroke-width="2"/>
   </svg>
-  <p style="font-size:.78rem;color:var(--dim);margin:.4rem 0 0"><span class="qdot" style="background:#1F7A8C"></span>Ideal swell <span class="qdot" style="background:#221A12;margin-left:.6rem"></span>Swell now <span class="qdot" style="background:#5E9C62;margin-left:.6rem"></span>Offshore wind</p></div>`;
+  <p style="font-size:.78rem;color:var(--dim);margin:.4rem 0 0"><span class="qdot" style="background:#1F7A8C"></span>Ideal swell <span class="qdot" style="background:#06181D;margin-left:.6rem"></span>Swell now <span class="qdot" style="background:#5E9C62;margin-left:.6rem"></span>Offshore wind</p></div>`;
 }
 
 /* ── routing and events ───────────────────────────────── */

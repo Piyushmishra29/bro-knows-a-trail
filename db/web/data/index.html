@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The data: architecture, query plans and numbers behind the trail map | Bro Knows A Trail</title>
-<meta name="description" content="How Bro Knows A Trail stores and serves 82,000 trails: PostGIS schema and indexes, real query plans, vector tiles decoded live in your browser, and the pipeline that turns open data into measured trails.">
+<meta name="description" content="How Bro Knows A Trail stores and serves 161,000+ trails across 613,000+ km: PostGIS schema and indexes, real query plans, vector tiles decoded live in your browser, and the pipeline that turns open data into measured trails.">
 <link rel="canonical" href="https://trails.broknowsaspot.online/data/">
 <meta name="theme-color" content="#0E120F">
 <link rel="icon" href="/brand/favicon-cream-32.png" type="image/png">
@@ -192,7 +192,7 @@ section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08r
 <body>
 <header class="top"><a href="/" aria-label="Trail map home"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot"></a><span class="sp"></span><a class="l" href="#path">Request path</a><a class="l" href="#tiles">Tiles</a><a class="l" href="#terrain">Terrain</a><a class="l" href="#plans">Query plans</a><a class="l" href="#storage">Storage</a><a class="l" href="#pipeline">Pipeline</a><a class="l" href="#numbers">Numbers</a><a class="go" href="/#explore">Open the map</a></header>
 <div class="hero" id="mapbox">
-  <canvas id="hc" role="img" aria-label="Every major trail in India, Nepal, Bhutan, Sri Lanka and Cambodia, drawn from vector tiles and coloured by difficulty"></canvas><canvas id="ho" aria-hidden="true"></canvas>
+  <canvas id="hc" role="img" aria-label="Every major trail in India, Nepal, Bhutan, Sri Lanka, Cambodia, Thailand, Vietnam and Laos, drawn from vector tiles and coloured by difficulty"></canvas><canvas id="ho" aria-hidden="true"></canvas>
   <div class="hero-in"><div class="hero-t">
     <h1>The data.</h1>
     <p>The map behind this text is <b>not an image</b>. Your browser has just fetched raw vector tiles from our tile server, parsed the protobuf with about sixty lines of JavaScript, and stroked every line onto a canvas. Move over it.</p>
@@ -316,7 +316,7 @@ section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08r
     <h2>How a line becomes a trail.</h2>
     <p class="lede">Open data arrives as millions of unconnected line pieces. Six steps turn it into trails with a measured climb.</p>
     <div class="pipe" id="pipe"><div class="rail" aria-hidden="true"><i id="rail"></i></div>
-      <div class="step" data-n="1"><h3>Pull every footpath from OpenStreetMap</h3><p>Paths, tracks and hiking routes for five countries, state by state, fetched from the Overpass API in parallel and loaded into staging tables.</p></div>
+      <div class="step" data-n="1"><h3>Pull every footpath from OpenStreetMap</h3><p>Paths, tracks, steps, bridleways and hiking routes for eight countries — India, Nepal, Bhutan, Sri Lanka, Cambodia, Thailand, Vietnam and Laos — extracted from Geofabrik OpenStreetMap PBFs and enriched with official state forest department trail metadata.</p></div>
       <div class="step" data-n="2"><h3>Throw out what is not a trail</h3><p>City footpaths are dropped by testing the midpoint of each way against a built-up area mask. Designated cycle ways, mountain bike tracks, private and indoor ways go too.</p>
         <pre class="mono">where not exists (
   select 1 from osm_urban u
@@ -425,7 +425,7 @@ const wireOf=(u,fallback)=>{const e=performance.getEntriesByName(abs(u)).pop();r
 /* ---- hero: the whole region, straight from the tile server ---- */
 (function(){const cv=$('#hc'),ov=$('#ho'),box=$('#mapbox'),tip=$('#h-tip'),ctx=cv.getContext('2d'),octx=ov.getContext('2d'),Z=5,X0=22,Y0=12,N=4,WX=21.95,WY=12.3,WW=3.8,WH=3.35;
   const COL=['#2C7A50','#63C48C','#F2E9CE'],DI={Easy:0,Moderate:1,Hard:2},all=[],grid=new Map(),ids=[new Set(),new Set(),new Set()],st={t:0,w:0,ms:0,f:0,p:0};
-  const LB=[['Himalaya',83.5,30.9],['Western Ghats',71.0,14.5],['Sri Lanka',84.3,7.6],['Cambodia',105,15.7],['Northeast',96,23.0],['Ladakh',77.6,36.3]].map(([n,lon,lat])=>{const l=el('span','lb',n);box.append(l);return[l,ll2t(lon,lat,Z)]});
+  const LB=[['Himalaya',83.5,30.9],['Western Ghats',71.0,14.5],['Sri Lanka',84.3,7.6],['Thailand',99.5,16.5],['Laos',102.8,19.8],['Vietnam',106.6,21.5],['Cambodia',105,14.0],['Northeast',95.5,24.2],['Ladakh',77.6,36.3]].map(([n,lon,lat])=>{const l=el('span','lb',n);box.append(l);return[l,ll2t(lon,lat,Z)]});
   let drawn=0,S=1,ox=0,oy=0,dpr=1,W=0,H=0,raf=0,t0=performance.now(),done=false,loaded=false;
   const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;for(const c of[cv,ov]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
     if(W>1000){S=Math.min(H*.96/WH,W*.6/WW);ox=W-WW*S-Math.max(16,(W-1512)/2);oy=(H-WH*S)/2}else{S=W/WW;ox=0;oy=H-WH*S-8}

@@ -6,7 +6,7 @@
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="surf.css?v=8">
+<link rel="stylesheet" href="surf.css?v=11">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#explore">Skip to the spots</a>
@@ -22,15 +22,21 @@
     <canvas id="ocean" aria-hidden="true"></canvas>
     <div class="hwrap">
       <div class="htext">
-        <p class="kicker"><i class="live"></i><span id="updated">Reading the ocean…</span></p>
-        <h1>Where are you<br><em>paddling out</em> this week?</h1>
-        <p class="lede">Every surf spot on India's two coasts, the Andamans and Sri Lanka, with the tide, the swell, the wind and a score for right now. From Mulki's river mouth to Arugam Bay's point.</p>
+        <div class="krow">
+          <p class="kicker"><i class="live"></i><span id="updated">Reading the ocean…</span></p>
+          <span class="coord" aria-hidden="true">05°N–20°N · 72°E–93°E</span>
+        </div>
+        <h1>Know before<br><em>you paddle out.</em></h1>
+        <p class="lede">80 surf spots across India, the Andamans and Sri Lanka. Tide, swell, wind and a score for right now.</p>
         <div class="hacts"><a class="btn pri big" href="#explore">Open the live ocean map</a><a class="btn ghost big" href="#seasons">When to go where</a></div>
+        <p class="hchips"><span>Jump to</span><a href="#s/sasihithlu-mulki">Mulki</a><a href="#s/arambol">Arambol</a><a href="#s/kovalam-lighthouse-beach">Kovalam</a><a href="#s/weligama-bay">Weligama</a><a href="#s/hiriketiya">Hiriketiya</a><a href="#s/arugam-bay-main-point">Arugam Bay</a></p>
         <dl class="hstats" id="hstats"></dl>
       </div>
       <aside class="best" aria-labelledby="best-h">
-        <h2 id="best-h">Best right now</h2>
-        <ol id="best"><li class="ghost"></li><li class="ghost"></li><li class="ghost"></li></ol>
+        <div class="bhead"><h2 id="best-h">Live surf dispatch</h2><span class="btag" id="btag">Top breaks now</span></div>
+        <a id="spot1" class="spot1 ghost" href="#explore"></a>
+        <ol id="best"><li class="ghost"></li><li class="ghost"></li></ol>
+        <div class="bfoot"><span>TPXO10 tides · Open-Meteo swell</span><a href="#explore">All 80 spots ↓</a></div>
       </aside>
     </div>
   </section>
@@ -84,7 +90,7 @@
       <span class="st upd"><i></i><em id="fupd">–</em></span>
     </div>
     <div class="wrap fcols">
-      <nav aria-label="Explore"><h3>Explore</h3><a href="#explore">Live ocean map</a><a href="#hero">Best right now</a><a href="#seasons">When to go where</a><a href="#howto">How to read a spot</a><a href="../">Trail maps</a></nav>
+      <nav aria-label="Explore"><h3>Explore</h3><a href="#explore">Live ocean map</a><a href="#hero">Best right now</a><a href="#seasons">When to go where</a><a href="#howto">How to read a spot</a><a href="../">Trail maps</a><a href="../wildlife/">Wildlife &amp; parks</a><a href="../trips/">Trips</a><a href="../data/">The data behind the maps</a></nav>
       <nav aria-label="Coasts"><h3>Coasts</h3><div id="fcoasts"></div></nav>
       <nav aria-label="About"><h3>About</h3><a href="../#about">About Bro Knows A Spot maps</a><a href="../#credits">Data and credits</a><a href="../#safety">Safety and terms</a><a href="../#privacy">Privacy</a><a href="../#cookies">Cookies and storage</a><a href="https://github.com/Piyushmishra29/bro-knows-a-trail/issues" rel="noopener">Report a wrong spot or a bug</a></nav>
       <section class="foss" aria-labelledby="foss-h"><h3 id="foss-h">Built on open source</h3><div class="osslist"><a href="https://github.com/cywhale/tide" rel="noopener" title="Tide constituents for every spot">ODB Open Tide API<small>MIT</small></a><a href="https://www.tpxo.net/global" rel="noopener" title="The global tide model">TPXO10-atlas<small>Free for non-commercial use</small></a><a href="https://github.com/tsutterley/pyTMD" rel="noopener" title="Tide maths behind the tide API">pyTMD<small>MIT</small></a><a href="https://open-meteo.com" rel="noopener" title="Swell, wind and sea temperature">Open-Meteo<small>AGPL-3.0, data CC BY 4.0</small></a><a href="https://maplibre.org" rel="noopener" title="Draws the map in your browser">MapLibre GL JS<small>BSD-3-Clause</small></a><a href="https://www.naturalearthdata.com" rel="noopener" title="Coastline for the ocean layer">Natural Earth<small>Public domain</small></a><a href="https://www.openstreetmap.org/about" rel="noopener" title="Surf spot positions in Sri Lanka">OpenStreetMap<small>ODbL 1.0</small></a><a href="https://www.esri.com/en-us/legal/terms/full-master-agreement" rel="noopener" title="Dark canvas and satellite tiles">Esri basemaps<small>Esri terms of use</small></a><a href="https://nginx.org" rel="noopener" title="Serves the site">nginx<small>BSD-2-Clause</small></a><a href="https://fonts.google.com/specimen/Archivo" rel="noopener" title="The interface typeface">Archivo<small>OFL-1.1</small></a><a href="https://fonts.google.com/specimen/Shrikhand" rel="noopener" title="The headline typeface">Shrikhand<small>OFL-1.1</small></a></div></section>
@@ -108,8 +114,9 @@
 </div>
 
 <script src="spots.js?v=1"></script>
-<script src="nav-switch.js?v=3"></script>
+<script src="nav-switch.js?v=27"></script>
 <script src="waves.js?v=4"></script>
 <script src="oceanmap.js?v=4"></script>
-<script src="surf.js?v=12"></script>
+<script src="surf.js?v=14"></script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>
