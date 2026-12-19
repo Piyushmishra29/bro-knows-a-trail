@@ -348,5 +348,21 @@ create or replace function api.wildlife_species(tid int) returns json language s
   from species_catalog sc where sc.taxon_id = tid;
 $$;
 
+create or replace function api.wildlife_globe_index() returns json language sql stable as $$
+  select coalesce(json_agg(json_build_object(
+    'id', p.id,
+    'n', p.name,
+    'k', p.kind,
+    'c', p.country,
+    'a', round(coalesce(p.area_km2, 0)::numeric),
+    'bm', p.best_months,
+    'sp', coalesce(p.species_count, 0),
+    'f', coalesce(p.flagship, '{}'::text[]),
+    'x', round(st_x(st_centroid(st_envelope(p.geom)))::numeric, 3),
+    'y', round(st_y(st_centroid(st_envelope(p.geom)))::numeric, 3)
+  )), '[]'::json)
+  from parks p;
+$$;
+
 grant execute on all functions in schema api to web_anon;
 notify pgrst, 'reload schema';

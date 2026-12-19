@@ -6,7 +6,7 @@
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=4">
+<link rel="stylesheet" href="wildlife.css?v=5">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -28,6 +28,10 @@
   <section id="lhero">
     <div id="wglobe" aria-label="Interactive 3D Earth showing protected areas across South and Southeast Asia"></div>
     <a class="hlabel" id="hlabel" href="#explore"><b>3D World View</b><span>1,997 reserves · 16 biodiversity regions</span><i>Drag the globe to look around</i></a>
+    <div class="gmode" role="group" aria-label="3D Globe overlays">
+      <label class="gscrub"><span>Season</span><input type="range" id="g-month" min="-1" max="11" value="-1" aria-label="Filter parks by peak season month"><em id="g-month-lbl">All</em></label>
+      <select id="g-range" aria-label="Highlight species range on globe"><option value="">Species range: All</option></select>
+    </div>
     <div class="gctl" role="group" aria-label="3D World View camera presets">
       <button type="button" data-cam="globe" aria-pressed="true">3D Globe</button>
       <button type="button" data-cam="wg" aria-pressed="false">Western Ghats</button>
@@ -210,6 +214,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=27"></script>
-<script src="wildlife.js?v=5"></script>
+<script src="wildlife.js?v=6"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

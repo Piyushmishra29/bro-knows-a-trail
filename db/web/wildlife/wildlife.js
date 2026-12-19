@@ -16,6 +16,7 @@ const S={
   c:'all', k:'all', sp:'', q:'', sort:'featured', off:0, lim:40, total:0, items:[],
   selId:null, map:null, gmap:null, gspin:true, gRaf:0, m3d:false, sat:false, parkCache:new Map(),
   spCache:new Map(), wikiCache:new Map(), spMiniMap:null,
+  globeIdx:[], globeMap:new Map(), gMonth:-1, gRange:'',
 };
 
 async function api(fn,params={}){
@@ -85,6 +86,7 @@ function initHeroGlobe(){
           dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:11},
           parks:{type:'vector',tiles:[`${base}tiles/public.parks/{z}/{x}/{y}.pbf?properties=id,name,kind,area_km2`],minzoom:2,maxzoom:12},
           regpts:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
+          hlpts:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
         },
         terrain:{source:'dem',exaggeration:1.55},
         layers:[
@@ -96,6 +98,18 @@ function initHeroGlobe(){
           {id:'g-pk-l',type:'line',source:'parks','source-layer':'public.parks',paint:{
             'line-color':['match',['get','kind'],'tiger_reserve','#FDE68A','national_park','#BBF7D0','wildlife_sanctuary','#DCFCE7','conservation_area','#99F6E4','#D9F99D'],
             'line-width':['interpolate',['linear'],['zoom'],2,0.6,7,1.8]
+          }},
+          {id:'g-hl-glow',type:'circle',source:'hlpts',paint:{
+            'circle-radius':['interpolate',['linear'],['zoom'],2,['match',['get','mode'],'range',9,5.5],6,['match',['get','mode'],'range',14,8.5]],
+            'circle-color':['match',['get','mode'],'range','#F0B35B','#5FD08F'],
+            'circle-opacity':['match',['get','mode'],'range',0.42,0.5],
+            'circle-blur':0.55
+          }},
+          {id:'g-hl-dot',type:'circle',source:'hlpts',paint:{
+            'circle-radius':['interpolate',['linear'],['zoom'],2,['match',['get','mode'],'range',4.5,2.6],6,['match',['get','mode'],'range',6.5,4]],
+            'circle-color':['match',['get','mode'],'range','#FDE68A','#86EFAC'],
+            'circle-stroke-color':'#09110C',
+            'circle-stroke-width':1
           }},
           {id:'g-reg-dot',type:'circle',source:'regpts',paint:{
             'circle-radius':['interpolate',['linear'],['zoom'],2,3.5,6,5.5],
@@ -110,8 +124,21 @@ function initHeroGlobe(){
   }catch(e){console.warn('3D globe init skipped',e);return}
 
   gmap.on('style.load',()=>{try{gmap.setProjection({type:'globe'})}catch{}});
+  const gPop=new maplibregl.Popup({closeButton:false,closeOnClick:false,className:'gpop',offset:10});
   gmap.on('mouseenter','g-pk-f',()=>gmap.getCanvas().style.cursor='pointer');
-  gmap.on('mouseleave','g-pk-f',()=>gmap.getCanvas().style.cursor='grab');
+  gmap.on('mouseleave','g-pk-f',()=>{gmap.getCanvas().style.cursor='grab';gPop.remove()});
+  gmap.on('mousemove','g-pk-f',e=>{
+    const f=e.features&&e.features[0];
+    if(!f||!f.properties||!f.properties.id){gPop.remove();return}
+    const id=+f.properties.id;
+    const rec=S.globeMap.get(id);
+    const nm=(rec&&rec.n)||f.properties.name||'Protected area';
+    const kind=KIND_LABEL[(rec&&rec.k)||f.properties.kind]||'Reserve';
+    const area=rec?rec.a:Math.round(f.properties.area_km2||0);
+    const meta=[kind,area?`${fmt(area)} km²`:'',rec&&rec.bm?`Best ${rec.bm}`:''].filter(Boolean).join(' · ');
+    const fl=rec&&rec.f&&rec.f.length?`<em>${esc(rec.f.slice(0,4).join(' · '))}</em>`:'';
+    gPop.setLngLat(e.lngLat).setHTML(`<b>${esc(nm)}</b><small>${esc(meta)}</small>${fl}`).addTo(gmap);
+  });
   gmap.on('click','g-pk-f',e=>{
     const f=e.features&&e.features[0];
     if(f&&f.properties&&f.properties.id)openPark(+f.properties.id);
@@ -163,6 +190,48 @@ function initHeroGlobe(){
   };
   S.gmap=gmap;
 }
+function updateGlobeOverlay(flyToMatch=false){
+  if(!S.gmap)return;
+  const src=S.gmap.getSource('hlpts');
+  const m=S.gMonth,sp=S.gRange;
+  const active=(m>=0)||!!sp;
+  let hits=[];
+  if(active&&S.globeIdx.length){
+    hits=S.globeIdx.filter(p=>{
+      const okM=m<0||monthSet(p.bm).has(m);
+      const okS=!sp||(Array.isArray(p.f)&&p.f.includes(sp));
+      return okM&&okS;
+    });
+  }
+  if(src){
+    src.setData({
+      type:'FeatureCollection',
+      features:hits.map(p=>({
+        type:'Feature',
+        properties:{id:p.id,mode:sp?'range':'season'},
+        geometry:{type:'Point',coordinates:[p.x,p.y]}
+      }))
+    });
+  }
+  try{
+    S.gmap.setPaintProperty('g-pk-f','fill-opacity',active?['interpolate',['linear'],['zoom'],2,0.12,6,0.16,11,0.18]:['interpolate',['linear'],['zoom'],2,0.58,6,0.46,11,0.28]);
+  }catch{}
+  if(sp&&m>=0){
+    setHeroLabel(`${sp} · ${MONTHS[m]}`,`${fmt(hits.length)} reserves in peak window`,'Click any glowing marker to open reserve');
+  }else if(sp){
+    setHeroLabel(`${sp} Range`,`${fmt(hits.length)} reserves carrying ${sp}`,'Click any amber ring to open reserve');
+  }else if(m>=0){
+    setHeroLabel(`${MONTHS[m]} Peak Season`,`${fmt(hits.length)} reserves in peak window`,'Slide Jan–Dec to watch monsoon shifts');
+  }else{
+    setHeroLabel(G_CAMS.globe.title,G_CAMS.globe.sub,G_CAMS.globe.hint);
+  }
+  if(flyToMatch&&hits.length){
+    const lons=hits.map(p=>p.x),lats=hits.map(p=>p.y);
+    if(hits.length===1)S.gmap.flyTo({center:[hits[0].x,hits[0].y],zoom:6.8,pitch:48,padding:heroPad(),duration:1400});
+    else S.gmap.fitBounds([[Math.min(...lons)-1.5,Math.min(...lats)-1.5],[Math.max(...lons)+1.5,Math.max(...lats)+1.5]],{padding:heroPad(),maxZoom:6.5,duration:1400});
+  }
+}
+
 function updateGlobeRegions(){
   if(!S.gmap||!S.regions.length)return;
   const src=S.gmap.getSource('regpts');if(!src)return;
@@ -199,6 +268,10 @@ function renderStats(st){
     S.sp=b.dataset.sp;$$('#flag-strip button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     loadParks(true);
   });
+  const gr=$('#g-range');
+  if(gr){
+    gr.innerHTML=`<option value="">Species range: All</option>`+(st.flagships||[]).map(f=>`<option value="${esc(f.name)}">${esc(f.name)} (${f.parks})</option>`).join('');
+  }
 }
 
 function renderSeasonCards(items){
@@ -830,15 +903,34 @@ $$('#hchips button[data-jump]').forEach(b=>b.onclick=()=>{
 $('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
+const gmEl=$('#g-month'),gmLbl=$('#g-month-lbl'),grEl=$('#g-range');
+if(gmEl){
+  gmEl.oninput=()=>{
+    const v=+gmEl.value;S.gMonth=v;
+    if(gmLbl)gmLbl.textContent=v<0?'All':MONTHS[v];
+    if(S.gmap){S.gspin=false;const sb=$('#gspin');if(sb){sb.setAttribute('aria-pressed','false');sb.textContent='Paused'}}
+    updateGlobeOverlay(false);
+  };
+}
+if(grEl){
+  grEl.onchange=()=>{
+    S.gRange=grEl.value;
+    if(S.gmap){S.gspin=false;const sb=$('#gspin');if(sb){sb.setAttribute('aria-pressed','false');sb.textContent='Paused'}}
+    updateGlobeOverlay(!!S.gRange);
+  };
+}
+
 initHeroGlobe();
 renderCalendar();
 initMap();
-Promise.all([api('wildlife_stats'),api('wildlife_regions')]).then(([st,regs])=>{
+Promise.all([api('wildlife_stats'),api('wildlife_regions'),api('wildlife_globe_index')]).then(([st,regs,gidx])=>{
   S.stats=st;S.regions=regs||[];
+  S.globeIdx=Array.isArray(gidx)?gidx:[];
+  S.globeMap=new Map(S.globeIdx.map(p=>[p.id,p]));
   renderStats(st);
   renderRegionStrip();
-  if(S.gmap&&S.gmap.isStyleLoaded())updateGlobeRegions();
-  else if(S.gmap)S.gmap.on('load',updateGlobeRegions);
+  if(S.gmap&&S.gmap.isStyleLoaded()){updateGlobeRegions();if(S.gMonth>=0||S.gRange)updateGlobeOverlay(false)}
+  else if(S.gmap)S.gmap.on('load',()=>{updateGlobeRegions();if(S.gMonth>=0||S.gRange)updateGlobeOverlay(false)});
   if(S.regions.length)loadRegionSpecies();
 }).catch(e=>console.error(e));
 loadParks(true);

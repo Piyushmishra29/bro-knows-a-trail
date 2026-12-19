@@ -60,12 +60,24 @@ a{color:inherit}
 .btn.ghost{background:rgba(242,233,206,.08);border-color:rgba(242,233,206,.35);color:#F2E9CE}.btn.ghost:hover{background:rgba(242,233,206,.16)}
 .btn.big{padding:.8rem 1.35rem;font-size:.92rem}
 
-/* bottom-right floating 3D label card (identical to Trails .hlabel) + sleek camera switcher below */
-.hlabel{position:absolute;z-index:3;right:max(1.3rem,calc((100% - 82rem)/2));bottom:11.6rem;display:block;max-width:21rem;padding:.8rem 1rem .85rem 1.1rem;border-left:4px solid #5FD08F;border-radius:.3rem .7rem .7rem .3rem;background:rgba(14,18,15,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#F2E9CE;text-decoration:none;font-size:.86rem;line-height:1.35;pointer-events:auto}
+/* bottom-right floating 3D label card (identical to Trails .hlabel) + sleek overlays & camera switcher below */
+.hlabel{position:absolute;z-index:3;right:max(1.3rem,calc((100% - 82rem)/2));bottom:14.2rem;display:block;max-width:21rem;padding:.8rem 1rem .85rem 1.1rem;border-left:4px solid #5FD08F;border-radius:.3rem .7rem .7rem .3rem;background:rgba(14,18,15,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#F2E9CE;text-decoration:none;font-size:.86rem;line-height:1.35;pointer-events:auto}
 .hlabel b{display:block;font:800 1.4rem/1.1 var(--disp);font-stretch:75%}
 .hlabel span{display:block;margin-top:.2rem;color:rgba(242,233,206,.85)}
 .hlabel i{display:block;margin-top:.45rem;font-style:normal;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,233,206,.6)}
 .hlabel:hover b{text-decoration:underline;text-underline-offset:.15em}
+.gmode{position:absolute;right:max(1.3rem,calc((100% - 82rem)/2));bottom:11.35rem;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.34rem .55rem;border-radius:2rem;background:rgba(14,18,15,.76);border:1px solid rgba(242,233,206,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:auto;max-width:calc(100% - 2.6rem);color:#F2E9CE;font-size:.72rem}
+.gscrub{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;white-space:nowrap}
+.gscrub span{text-transform:uppercase;letter-spacing:.08em;font-size:.62rem;color:var(--sage)}
+.gscrub input[type=range]{width:6.4rem;accent-color:#5FD08F;cursor:pointer}
+.gscrub em{font-style:normal;min-width:2.1rem;text-align:center;font-weight:800;color:#86EFAC;font-variant-numeric:tabular-nums}
+.gmode select{background:rgba(255,255,255,.1);color:#F2E9CE;border:1px solid rgba(242,233,206,.24);border-radius:2rem;padding:.24rem .6rem;font:700 .7rem/1.1 var(--body);max-width:12.5rem}
+.gmode select option{color:#151A16;background:#FBFAF5}
+.gpop .maplibregl-popup-content{background:rgba(14,18,15,.9);color:#F2E9CE;border:1px solid rgba(95,208,143,.45);border-radius:.55rem;padding:.5rem .7rem;font:600 .76rem/1.3 var(--body);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.gpop .maplibregl-popup-tip{border-top-color:rgba(14,18,15,.9);border-bottom-color:rgba(14,18,15,.9)}
+.gpop b{display:block;font:800 .88rem/1.15 var(--disp);color:#fff}
+.gpop small{display:block;color:rgba(242,233,206,.75);margin-top:.12rem}
+.gpop em{display:block;font-style:normal;color:#F0B35B;font-size:.68rem;margin-top:.18rem}
 .gctl{position:absolute;right:max(1.3rem,calc((100% - 82rem)/2));bottom:8.6rem;z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.26rem;padding:.3rem;border-radius:2rem;background:rgba(14,18,15,.72);border:1px solid rgba(242,233,206,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:auto;max-width:calc(100% - 2.6rem)}
 .gctl button{border:0;background:transparent;color:rgba(242,233,206,.86);padding:.34rem .62rem;border-radius:2rem;font:700 .7rem/1 var(--body);white-space:nowrap;transition:all .15s}
 .gctl button:hover{background:rgba(242,233,206,.14);color:#fff}
@@ -306,8 +318,9 @@ a{color:inherit}
   #lhero::before{background:linear-gradient(180deg,rgba(14,18,15,.82) 0,rgba(14,18,15,.65) 48%,rgba(14,18,15,.35) 75%,rgba(14,18,15,.92) 100%)}
   .hrow{padding:3.2rem 0 1rem}
   .hlabel{position:relative;right:auto;bottom:auto;margin:0 1.3rem .75rem;max-width:none;order:3}
-  .gctl{position:relative;right:auto;bottom:auto;margin:0 1.3rem 1.1rem;justify-content:flex-start;order:4;max-width:none}
-  #lhero .hstats{order:5}
+  .gmode{position:relative;right:auto;bottom:auto;margin:0 1.3rem .65rem;order:4;max-width:none;border-radius:1rem}
+  .gctl{position:relative;right:auto;bottom:auto;margin:0 1.3rem 1.1rem;justify-content:flex-start;order:5;max-width:none}
+  #lhero .hstats{order:6}
 }
 @media (max-width:640px){
   #top{flex-wrap:wrap;gap:.55rem;padding:.5rem .8rem}
