@@ -215,3 +215,11 @@ Combined **+7,264 new South India trails (+19,658 km)** extracted from local `in
   5. **#39** (`e6c9377`) — **Personal Life List & Saved Reserves** (`localStorage` key `bkw.lifelist.v1`): header badge counter, Spotted/Wishlist toggles, Save Reserve button, 6-group breakdown drawer, CSV & JSON export, and confirmed clear.
   6. **#40** (`045b339`) — **Wildlife near a spot** (`api.wildlife_place_search`, `api.wildlife_near`): PostGIS GiST-indexed radius lookup (0.04s for Coorg 50 km -> 5 reserves, 157 trails, 36 species across 6 groups) with town autocomplete, 9 gateway hub chips, browser GPS, 25/50/100 km pills, Drop-pin-on-map mode, and live iNaturalist sightings.
   - Note: `db/.gitignore` ignores `web/wildlife/img/` (12,405 `.webp` files / 238 MB reproducible via `db/wildlife_fetch_webp.py`).
+
+## Wildlife photo licence rule (19 Dec 2026)
+
+Only photos whose iNaturalist attribution carries a Creative Commons or public-domain
+statement are shown or stored. After any species import or photo fetch, re-run
+`db/wildlife_licence.sql` (idempotent) and do not download files for species where
+`public.wl_free(photo_attr)` is false. 3,717 all-rights-reserved photos were removed;
+8,688 remain. `db/web/wildlife/img/` is git-ignored.
