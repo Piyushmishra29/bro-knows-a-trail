@@ -138,18 +138,26 @@ let is3d=false;$('#b3d').onclick=e=>{is3d=!is3d;e.currentTarget.setAttribute('ar
 let fly=null;const brg=(a,b)=>{const r=Math.PI/180,y=Math.sin((b[0]-a[0])*r)*Math.cos(b[1]*r),x=Math.cos(a[1]*r)*Math.sin(b[1]*r)-Math.sin(a[1]*r)*Math.cos(b[1]*r)*Math.cos((b[0]-a[0])*r);return Math.atan2(y,x)/r};
 function set3d(on){if(is3d!==on)$('#b3d').click()}
 function stopFly(){if(!fly)return;cancelAnimationFrame(fly.raf);fly.off();fly.btn.textContent='Fly the route';fly.btn.setAttribute('aria-pressed','false');fly=null}
-function view3d(prof,bbox){stopFly();set3d(true);const b=brg([prof[0][2],prof[0][3]],[prof[prof.length-1][2],prof[prof.length-1][3]]);
-  map.fitBounds([[bbox[0],bbox[1]],[bbox[2],bbox[3]]],{padding:{top:120,bottom:120,left:90,right:90},pitch:60,bearing:isFinite(b)?b:0,maxZoom:15,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600})}
+function view3d(prof,bbox){stopFly();set3d(true);const ax=brg([prof[0][2],prof[0][3]],[prof[prof.length-1][2],prof[prof.length-1][3]]),h=prof.length>>1,lo=prof.slice(0,h).reduce((s,p)=>s+(p[1]||0),0)/h,hi=prof.slice(h).reduce((s,p)=>s+(p[1]||0),0)/(prof.length-h),b=isFinite(ax)?ax+(hi>=lo?-55:125):0,
+    c=map.cameraForBounds([[bbox[0],bbox[1]],[bbox[2],bbox[3]]],{padding:{top:80,bottom:60,left:50,right:50},bearing:b,maxZoom:15});
+  map.easeTo({center:c.center,zoom:Math.max(8,c.zoom-.1),pitch:56,bearing:b,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600})}
+/* fly-through: the camera follows a smoothed copy of the route (no zigzag on switchbacks), turns and climbs through
+   time-based low-pass filters, and eases in and out. Ground height comes from the profile so the camera never sinks into a ridge. */
 function flyRoute(prof,bbox,btn){if(fly){stopFly();return}if(matchMedia('(prefers-reduced-motion: reduce)').matches){view3d(prof,bbox);return}
-  set3d(true);const D=prof[prof.length-1][0]||.1,dur=Math.min(90000,Math.max(25000,D*4000)),look=Math.max(.12,D*.035),zoom=Math.max(12.6,Math.min(15.2,15.4-Math.log2(Math.max(D,2)/2)*.55));let i=0;
-  const at=d=>{while(i<prof.length-2&&prof[i+1][0]<d)i++;while(i>0&&prof[i][0]>d)i--;const a=prof[i],b=prof[i+1]||a,f=b[0]>a[0]?Math.min(1,Math.max(0,(d-a[0])/(b[0]-a[0]))):0;return [a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f]};
-  let cur=brg(at(0),at(look)),t0=null;if(!isFinite(cur))cur=0;const quit=()=>stopFly(),cv=map.getCanvas(),ev=['mousedown','touchstart','wheel'];ev.forEach(e=>cv.addEventListener(e,quit,{passive:true}));
+  set3d(true);const D=prof[prof.length-1][0]||.1,dur=Math.min(100000,Math.max(26000,D*3600)),win=Math.max(.15,Math.min(1.6,D*.03)),look=Math.max(.4,Math.min(3,D*.06)),zoom=Math.max(12.4,Math.min(14.6,15-Math.log2(Math.max(D,2)/2)*.5)),EX=1.5;let i=0;
+  const seg=d=>{d=Math.max(0,Math.min(D,d));while(i<prof.length-2&&prof[i+1][0]<d)i++;while(i>0&&prof[i][0]>d)i--;const a=prof[i],b=prof[i+1]||a,f=b[0]>a[0]?Math.min(1,Math.max(0,(d-a[0])/(b[0]-a[0]))):0;return [a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f,(a[1]||0)+((b[1]||0)-(a[1]||0))*f]},
+    at=d=>seg(d),sm=d=>{let x=0,y=0,z=0;for(let k=-4;k<=4;k++){const p=seg(d+k*win/4);x+=p[0];y+=p[1];z+=p[2]}return [x/9,y/9,z/9]},
+    ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,setEl=e=>{try{map.transform.elevation=e}catch(_){}};
+  const s0=sm(0);let cur=brg(s0,sm(look)),ele=s0[2]*EX,cx=s0[0],cy=s0[1],t0=null,last=null;if(!isFinite(cur))cur=0;const quit=()=>stopFly(),cv=map.getCanvas(),ev=['mousedown','touchstart','wheel'];ev.forEach(e=>cv.addEventListener(e,quit,{passive:true}));
   fly={btn,raf:0,off:()=>ev.forEach(e=>cv.removeEventListener(e,quit))};btn.textContent='Stop the flight';btn.setAttribute('aria-pressed','true');
   if(!hoverMk)hoverMk=new maplibregl.Marker({element:el('div','mk h')}).setLngLat(at(0)).addTo(map);
-  map.easeTo({center:at(0),zoom,pitch:64,bearing:cur,duration:1400});
-  const step=now=>{if(!fly)return;if(t0==null)t0=now+1400;const t=Math.max(0,(now-t0)/dur),d=Math.min(D,t*D),p=at(d),q=at(Math.min(D,d+look));
-    if(now>=t0){const tb=brg(p,q);if(isFinite(tb)&&d<D-look*.5)cur+=((tb-cur+540)%360-180)*.04;map.jumpTo({center:p,bearing:cur,pitch:64,zoom});hoverMk&&hoverMk.setLngLat(p)}
-    if(t>=1){stopFly();return}fly.raf=requestAnimationFrame(step)};fly.raf=requestAnimationFrame(step)}
+  map.easeTo({center:[cx,cy],zoom,pitch:62,bearing:cur,duration:1800});
+  const step=now=>{if(!fly)return;if(t0==null)t0=now+1850;
+    if(now>=t0){const dt=Math.min(.1,(now-(last??now))/1000);last=now;const t=Math.min(1,(now-t0)/dur),d=ease(t)*D,p=sm(d),q=sm(Math.min(D,d+look)),kp=1-Math.exp(-dt/.5),kb=1-Math.exp(-dt/1.6),ke=1-Math.exp(-dt/.7);
+      cx+=(p[0]-cx)*kp;cy+=(p[1]-cy)*kp;ele+=(p[2]*EX-ele)*ke;const tb=brg(p,q);if(isFinite(tb)&&d<D-look*.3)cur+=((tb-cur+540)%360-180)*kb;
+      setEl(ele);map.jumpTo({center:[cx,cy],bearing:cur,pitch:62,zoom});hoverMk&&hoverMk.setLngLat(at(d));
+      if(t>=1){stopFly();return}}
+    fly.raf=requestAnimationFrame(step)};fly.raf=requestAnimationFrame(step)}
 function clearSel(){stopFly();map.getSource('sel')&&map.getSource('sel').setData({type:'FeatureCollection',features:[]});selMk.forEach(m=>m.remove());selMk=[];if(hoverMk){hoverMk.remove();hoverMk=null}}
 function mk(c,ll){const m=new maplibregl.Marker({element:el('div','mk '+c)}).setLngLat(ll).addTo(map);selMk.push(m);return m}
 const pad=()=>({top:90,bottom:70,left:70,right:70});
