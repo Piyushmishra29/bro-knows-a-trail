@@ -2,170 +2,117 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trips: eight days on Sri Lanka's south coast, February 2027 | Bro Knows A Spot</title>
 <meta name="description" content="Trip 001: eight days on Sri Lanka's south coast. Ahangama to Hiriketiya, three villas, 21 seats, ₹50,000. February 2027, dates announced soon. Join the waitlist.">
-<meta name="theme-color" content="#F4F1EA">
-<meta property="og:title" content="Eight days on the south coast · February 2027 · Bro Knows A Spot">
+<meta name="theme-color" content="#0E120F">
+<meta property="og:title" content="Eight days on the south coast, February 2027 | Bro Knows A Spot">
 <meta property="og:description" content="Ahangama to Hiriketiya. Three villas, 21 seats. Dates announced soon.">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="../brand/app-icon-180.png">
-<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="trips.css?v=5">
+<link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../brand/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="trips.css?v=7">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header id="top">
   <a class="brand" href="./" aria-label="Bro Knows A Spot, trips home"><img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><span>Trips</span></a>
   <nav class="tnav" aria-label="Trip sections">
-    <a href="#route">Route</a><a href="#itinerary">Itinerary</a><a href="#fare">Fare</a><a href="#departures">Departures</a><a href="#faq">FAQ</a>
+    <a href="#stops">Stops</a><a href="#fare">Fare</a><a href="#waitlist">Waitlist</a><a href="#departures">Departures</a><a href="#faq">Questions</a>
   </nav>
-  <a class="btn ink sm" href="#waitlist">Join waitlist</a>
+  <a class="btn go sm" href="#waitlist">Join the waitlist</a>
 </header>
 
 <main id="main">
-<!-- ============ HERO ============ -->
-<section class="hero" aria-labelledby="hero-h">
-  <div class="h-l">
-    <p class="kick"><span>Trip 001</span><span>05°58′N 80°25′E</span><b><i></i>Dates announced soon</b></p>
-    <h1 id="hero-h" class="rise">Eight days<br>on the <em>south<br>coast.</em></h1>
-    <p class="lede rise d1">Ahangama to Hiriketiya. Three whole villas, a scooter each, surf, spa and the loudest Saturday in Sri Lanka. Twenty-one seats, February 2027.</p>
-    <div class="cta rise d2"><a class="btn sun" href="#waitlist">Join the waitlist</a><a class="btn line" href="#itinerary">Read the itinerary</a></div>
-
-    <div class="pass rise d3" aria-label="Trip summary">
-      <div class="pm">
-        <div class="route" aria-label="From home, via Colombo, to Hiriketiya"><span>HOME</span><i></i><span>CMB</span><i></i><span>HIRI</span></div>
-        <div><small>Departs</small><span>Feb 2027</span></div><div><small>Duration</small><span>8 days</span></div><div><small>Seats</small><span>21</span></div><div><small>Fare</small><span>₹50,000</span></div>
-      </div>
-      <div class="stub"><small>Boarding</small><b>Soon.</b><div class="bc" aria-hidden="true"></div></div>
-    </div>
+<section class="hero" id="plan" aria-labelledby="hero-h">
+  <div class="tmap" id="tmap"><img class="poster" src="img/hero.jpg" alt="" width="1920" height="1439" fetchpriority="high"><div id="gl" aria-hidden="true"></div></div>
+  <div class="h-copy">
+    <p class="status"><i aria-hidden="true"></i>Trip 001. February 2027, dates announced soon</p>
+    <h1 id="hero-h">Eight days on the south coast</h1>
+    <p class="lede">Ahangama to Hiriketiya, Sri Lanka. Three whole villas, a scooter each, surf, spa and the loudest Saturday on the island. Twenty-one seats.</p>
+    <div class="cta"><a class="btn go" href="#waitlist">Join the waitlist</a><a class="btn line" href="#fare">₹50,000, see what it covers</a></div>
   </div>
-  <div class="h-r">
-    <figure class="ph ph-a"><img src="img/hero.jpg" alt="Aerial view of Coconut Tree Hill, Mirissa" width="1920" height="1439" fetchpriority="high"><figcaption>Mirissa · Coconut Tree Hill</figcaption></figure>
-    <figure class="ph"><img src="img/hiriketiya.jpg" alt="Hiriketiya bay" width="1100" height="825"><figcaption>Hiriketiya</figcaption></figure>
-    <figure class="ph"><img src="img/weligama.jpg" alt="Weligama bay" width="1100" height="759"><figcaption>Weligama</figcaption></figure>
+  <div class="h-dock" aria-label="The plan, day by day">
+    <article class="dcard" id="dcard" aria-live="polite">
+      <img id="dc-img" src="img/hero.jpg" alt="" width="1100" height="733">
+      <div><p class="dc-w" id="dc-w">The route</p><h2 id="dc-t">Colombo, then four towns on one coast road</h2><p id="dc-p">A short flight from Bengaluru to Colombo. We pick you up at the airport and drive south together. After that every move is a short scooter ride. Pick a day to fly there.</p>
+        <p class="dc-nav"><button type="button" id="dc-prev" aria-label="Previous day">Back</button><button type="button" id="dc-next">Start with day 1</button></p></div>
+    </article>
+    <div class="dstrip" id="dstrip" role="group" aria-label="Choose a day"></div>
   </div>
+  <p class="h-cred" id="h-cred">Photo: Wikimedia Commons</p>
 </section>
 
-<!-- ============ ROUTE ============ -->
-<section id="route" class="route-sec" aria-labelledby="route-h">
-  <div class="sh wrap"><p class="lbl">§ 01 · The route</p><h2 id="route-h">Four towns, one <em>coast road.</em></h2>
-    <p class="note">All four sit on a 50 km stretch of the A2. Every hop is a short scooter ride, so no day is lost to travel.</p></div>
+<section id="stops" class="sec" aria-labelledby="stops-h">
+  <div class="sh"><h2 id="stops-h">Four towns, one coast road</h2>
+    <p>All four sit on a 50 km stretch of the A2. Every hop is a short scooter ride, so no day is lost to travel.</p></div>
   <ol class="towns">
-    <li class="rv"><figure><img src="img/ahangama.jpg" alt="Turquoise bay at Ahangama" loading="lazy" width="1100" height="825"></figure>
-      <p class="t-no">01 · 2 nights · Villa</p><h3>Ahangama</h3><p>Base camp. Reef breaks, slow mornings, café crawls and the villa with the long table.</p></li>
-    <li class="rv"><figure><img src="img/weligama.jpg" alt="Weligama bay" loading="lazy" width="1100" height="759"></figure>
-      <p class="t-no">02 · 3 nights · Villa</p><h3>Weligama</h3><p>The learning bay. Everyone stands up on a wave by sunset. Your surf lesson happens here.</p></li>
-    <li class="rv"><figure><img src="img/mirissa.jpg" alt="Fishing boats in Mirissa harbour" loading="lazy" width="1100" height="733"></figure>
-      <p class="t-no">03 · Nights out</p><h3>Mirissa</h3><p>Harbour colour, Secret Beach, Coconut Tree Hill and the loudest nights of the trip.</p></li>
-    <li class="rv"><figure><img src="img/hiriketiya.jpg" alt="Hiriketiya horseshoe cove" loading="lazy" width="1100" height="825"></figure>
-      <p class="t-no">04 · 2 nights · Villa</p><h3>Hiriketiya</h3><p>The horseshoe cove where jungle meets swell. We end here on purpose.</p></li>
+    <li><figure><img src="img/ahangama.jpg" alt="Turquoise bay at Ahangama" loading="lazy" width="1100" height="825"></figure>
+      <div><p class="t-m">2 nights, villa</p><h3>Ahangama</h3><p>Base camp. Reef breaks, slow mornings, café crawls and the villa with the long table.</p><button type="button" data-day="2">Show on the map</button></div></li>
+    <li><figure><img src="img/weligama.jpg" alt="Weligama bay" loading="lazy" width="1100" height="759"></figure>
+      <div><p class="t-m">3 nights, villa. 9 km on</p><h3>Weligama</h3><p>The learning bay. Everyone stands up on a wave by sunset. Your surf lesson happens here.</p><button type="button" data-day="4">Show on the map</button></div></li>
+    <li><figure><img src="img/mirissa.jpg" alt="Fishing boats in Mirissa harbour" loading="lazy" width="1100" height="733"></figure>
+      <div><p class="t-m">Nights out. 6 km on</p><h3>Mirissa</h3><p>Harbour colour, Secret Beach, Coconut Tree Hill and the loudest nights of the trip.</p><button type="button" data-day="5">Show on the map</button></div></li>
+    <li><figure><img src="img/hiriketiya.jpg" alt="Hiriketiya horseshoe cove" loading="lazy" width="1100" height="825"></figure>
+      <div><p class="t-m">2 nights, villa. 35 km on</p><h3>Hiriketiya</h3><p>The horseshoe cove where jungle meets swell. We end here on purpose.</p><button type="button" data-day="7">Show on the map</button></div></li>
   </ol>
 </section>
 
-<!-- ============ WHY FEB ============ -->
-<section class="why wrap" aria-labelledby="why-h">
-  <div class="why-q rv">
-    <p class="lbl">§ 02 · Why February</p>
-    <h2 id="why-h">“The south coast, <em>at its very best.</em>”</h2>
-  </div>
-  <dl class="why-l">
-    <div class="rv"><dt><span>i.</span>Dry season</dt><dd>The monsoon is long gone. Blue skies, calm evenings and warm water all day.</dd></div>
-    <div class="rv"><dt><span>ii.</span>Glassy mornings</dt><dd>Clean mornings on the reef and point breaks, and easy beginner waves in Weligama bay.</dd></div>
-    <div class="rv"><dt><span>iii.</span>Fully awake</dt><dd>Beach clubs, cafés and night markets are all open. The coast is at full volume.</dd></div>
+<section class="sec why" aria-labelledby="why-h">
+  <div class="sh"><h2 id="why-h">Why February</h2><p>It is the south coast at its best, and it is not close.</p></div>
+  <dl class="facts">
+    <div><dt>Dry season</dt><dd>The monsoon is long gone. Blue skies, calm evenings and warm water all day.</dd></div>
+    <div><dt>Glassy mornings</dt><dd>Clean mornings on the reef and point breaks, and easy beginner waves in Weligama bay.</dd></div>
+    <div><dt>Fully awake</dt><dd>Beach clubs, cafés and night markets are all open. The coast is at full volume.</dd></div>
   </dl>
 </section>
 
-<!-- ============ ITINERARY ============ -->
-<section id="itinerary" class="itin" aria-labelledby="itin-h">
-  <div class="wrap itin-in">
-    <div class="itin-side">
-      <p class="lbl">§ 03 · Itinerary</p>
-      <h2 id="itin-h">Day by day, <em>roughly.</em></h2>
-      <p class="note">Party, self and nature, with one of each built in. Everything else is optional, including getting up.</p>
-      <figure class="itin-ph"><img id="itin-img" src="img/scooter.jpg" alt="Scooter on a coastal road" loading="lazy" width="1100" height="733"><figcaption id="itin-cap">A scooter each, all week</figcaption></figure>
-    </div>
-    <ol class="days" id="days"></ol>
-  </div>
-</section>
-
-<!-- ============ FARE ============ -->
 <section id="fare" class="fare" aria-labelledby="fare-h">
-  <div class="wrap fare-in">
-    <div class="fare-t rv">
-      <p class="lbl light">§ 04 · The fare</p>
-      <h2 id="fare-h">One price. <em>No surprises.</em></h2>
+  <div class="fare-in">
+    <div class="fare-t">
+      <h2 id="fare-h">One price, no surprises</h2>
+      <p class="price"><b>₹50,000</b><span>per head</span></p>
       <p>No food kitty and no drinks bucket. You pay for what you eat and drink, and nothing else gets split.</p>
+      <a class="btn ink" href="#waitlist">Join the waitlist</a>
     </div>
-    <div class="receipt-wrap rv">
-      <div class="receipt" aria-label="Fare breakdown">
-        <div class="rc-head"><span>BKAS · TRIP 001</span><span>FEB 2027</span></div>
-        <p class="rc-k">Included</p>
-        <ul class="rc-list">
-          <li><span>7 nights, 3 whole villas with pools</span><b>✓</b></li>
-          <li><span>Airport transfers, both ways</span><b>✓</b></li>
-          <li><span>Your own scooter, all week</span><b>✓</b></li>
-          <li><span>Tuk-tuks on move days</span><b>✓</b></li>
-          <li><span>Surf lesson</span><b>×1</b></li>
-          <li><span>Luxury spa session</span><b>×1</b></li>
-          <li><span>Sauna and ice bath</span><b>×1</b></li>
-          <li><span>Sunrise yoga on the deck</span><b>✓</b></li>
-        </ul>
-        <div class="rc-total"><span>Per head</span><b>₹50,000</b></div>
-        <p class="rc-k">Not included</p>
-        <p class="rc-not">Flights and visa · Food · Bar tabs · Party entries</p>
-        <div class="rc-foot"><span>₹1 ≈ LKR 3.3</span><span>First paid, first confirmed</span></div>
-        <div class="bc dark" aria-hidden="true"></div>
-      </div>
+    <div class="fare-l">
+      <h3>Included</h3>
+      <ul class="inc">
+        <li>7 nights in 3 whole villas with pools</li><li>Airport transfers, both ways</li><li>Your own scooter, all week</li><li>Tuk-tuks on move days</li>
+        <li>One surf lesson</li><li>One luxury spa session</li><li>One sauna and ice bath</li><li>Sunrise yoga on the deck</li>
+      </ul>
+      <h3>Not included</h3>
+      <p class="exc">Flights and visa, food, bar tabs and party entries. For scale, ₹1 is about LKR 3.3.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ HOW ============ -->
-<section class="how wrap" aria-labelledby="how-h">
-  <div class="sh"><p class="lbl">§ 05 · How it works</p><h2 id="how-h">Waitlist first. <em>Then it's a race.</em></h2></div>
-  <ol class="steps">
-    <li class="rv"><span class="s-n">01</span><h3>Join the waitlist</h3><p>Ten seconds. No payment, no commitment.</p></li>
-    <li class="rv"><span class="s-n">02</span><h3>Dates drop</h3><p>The waitlist hears the exact February dates a day before anyone else.</p></li>
-    <li class="rv"><span class="s-n">03</span><h3>First paid, first confirmed</h3><p>Twenty-one seats. When they're gone, that's the whole trip.</p></li>
-  </ol>
-</section>
-
-<!-- ============ WAITLIST ============ -->
-<section id="waitlist" class="wl" aria-labelledby="wl-h">
-  <div class="wrap wl-in">
-    <div class="wl-t rv"><p class="lbl">§ 06 · Waitlist</p><h2 id="wl-h">Get your <em>boarding pass.</em></h2>
-      <p class="note">Fill this in and WhatsApp opens with your message ready to send. That's the whole sign-up.</p></div>
-    <form class="wl-pass rv" id="wl-form" novalidate>
-      <div class="wp-main">
-        <div class="wp-top"><span>Boarding pass · Trip 001</span><span>Waitlist</span></div>
-        <label class="wp-wide">Passenger name<input name="name" autocomplete="name" required placeholder="Your name"></label>
-        <label>From<input name="city" autocomplete="address-level2" placeholder="Your city"></label>
-        <label>Party size<select name="n"><option>Just me</option><option>2 of us</option><option>3 of us</option><option>4 or more</option></select></label>
-        <p class="wl-err" id="wl-err" role="alert" hidden>Add your name so we know who's in.</p>
-      </div>
-      <div class="wp-stub">
-        <div><small id="wp-route">YOU → CMB</small><b>CMB</b><small>Feb 2027</small></div>
-        <div class="bc wp-bc" aria-hidden="true"></div>
-        <button class="btn sun" type="submit">Issue my pass</button>
-      </div>
+<section id="waitlist" class="sec wl" aria-labelledby="wl-h">
+  <div class="wl-in">
+    <div>
+      <h2 id="wl-h">Waitlist first, then it is a race</h2>
+      <ol class="steps">
+        <li><h3>Join the waitlist</h3><p>Ten seconds. No payment, no commitment.</p></li>
+        <li><h3>Dates drop</h3><p>The waitlist hears the exact February dates a day before anyone else.</p></li>
+        <li><h3>First paid, first confirmed</h3><p>Twenty-one seats. When they are gone, that is the whole trip.</p></li>
+      </ol>
+    </div>
+    <form class="wform" id="wl-form" novalidate>
+      <p class="wf-h">Fill this in and WhatsApp opens with your message ready to send. That is the whole sign-up.</p>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Your city<input name="city" autocomplete="address-level2"></label>
+      <label>Who is coming<select name="n"><option>Just me</option><option>2 of us</option><option>3 of us</option><option>4 or more</option></select></label>
+      <p class="wl-err" id="wl-err" role="alert" hidden>Add your name so we know who is in.</p>
+      <button class="btn go" type="submit">Join the waitlist on WhatsApp</button>
     </form>
   </div>
 </section>
 
-<!-- ============ DEPARTURES ============ -->
-<section id="departures" class="dep" aria-labelledby="dep-h">
-  <div class="wrap">
-    <div class="sh"><p class="lbl light">§ 07 · Departures</p><h2 id="dep-h">All trips.</h2>
-      <p class="note">South Coast is trip number one. More are coming, and you can suggest the next one.</p></div>
-    <div class="board" role="table" aria-label="Upcoming trips">
-      <div class="b-row b-head" role="row"><span role="columnheader">Trip</span><span role="columnheader">Destination</span><span role="columnheader">When</span><span role="columnheader">Seats</span><span role="columnheader">Status</span></div>
-      <div id="board-rows"></div>
-    </div>
-  </div>
+<section id="departures" class="sec dep" aria-labelledby="dep-h">
+  <div class="sh"><h2 id="dep-h">All trips</h2><p>South Coast is trip number one. More are coming, and you can suggest the next one.</p></div>
+  <div class="board" id="board-rows"></div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section id="faq" class="faq wrap" aria-labelledby="faq-h">
-  <div class="sh"><p class="lbl">§ 08 · FAQ</p><h2 id="faq-h">Fair <em>questions.</em></h2></div>
+<section id="faq" class="sec faq" aria-labelledby="faq-h">
+  <div class="sh"><h2 id="faq-h">Fair questions</h2></div>
   <div class="qs">
     <details><summary>When exactly in February?</summary><p>We're locking the villas now. The exact eight days will be announced soon, and the waitlist hears first.</p></details>
     <details><summary>I've never surfed. Is that a problem?</summary><p>Not at all. The lesson is in Weligama bay, one of the friendliest beginner waves anywhere. Surfing is one part of the week, not the whole thing.</p></details>
@@ -178,68 +125,23 @@
 </main>
 
 <footer id="foot">
-  <div class="f-strip">
-    <div class="wrap f-strip-in">
-      <span>TRIP 001 · SOUTH COAST, LK</span>
-      <span class="f-strip-route">CMB → AHANGAMA → WELIGAMA → MIRISSA → HIRIKETIYA</span>
-      <span>05°58′N 80°25′E</span>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="f-hero">
-      <div class="f-lead">
-        <p class="f-big">Worth the <em>detour.</em></p>
-        <p class="f-sub">Small-group trips to places worth flying for. Twenty-one seats, three villas, no filler.</p>
-        <div class="f-acts">
-          <a class="btn sun" href="#waitlist">Join the waitlist</a>
-          <a class="btn f-ghost" href="https://wa.me/919063492584" target="_blank" rel="noopener">Message on WhatsApp ↗</a>
-        </div>
-      </div>
-      <svg class="f-stamp" viewBox="0 0 180 180" aria-hidden="true">
-        <defs><path id="fs-ring" d="M90,90 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"/></defs>
-        <circle cx="90" cy="90" r="84" fill="none" stroke="rgba(244,241,234,.24)" stroke-width="1.5"/>
-        <circle cx="90" cy="90" r="54" fill="none" stroke="rgba(244,241,234,.24)" stroke-width="1" stroke-dasharray="3 4"/>
-        <text><textPath href="#fs-ring">BRO KNOWS A SPOT • SOUTH COAST • FEB 2027 • </textPath></text>
-        <text class="fs-n" x="90" y="92" text-anchor="middle">Nº 001</text>
-        <text class="fs-d" x="90" y="112" text-anchor="middle">FEB ’27</text>
-      </svg>
+  <div class="f-in">
+    <div class="f-lead">
+      <p class="f-big">Worth the detour.</p>
+      <p>Small-group trips to places worth flying for. Twenty-one seats, three villas, no filler.</p>
+      <p class="cta"><a class="btn go" href="#waitlist">Join the waitlist</a><a class="btn line" href="https://wa.me/919063492584" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
     </div>
     <div class="f-grid">
-      <div class="f-brand">
-        <img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270">
-        <p class="f-imprint">Est. 2026 · India &amp; Sri Lanka<br>First paid, first confirmed<br>No food kitty · No drinks bucket</p>
-      </div>
-      <nav aria-label="Trip">
-        <small>South Coast ’27</small>
-        <a href="#route">The route</a>
-        <a href="#itinerary">Day by day</a>
-        <a href="#fare">The fare</a>
-        <a href="#waitlist">Join the waitlist</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <nav aria-label="Explore">
-        <small>Bro Knows A Spot</small>
-        <a href="../">Trail maps</a>
-        <a href="../surf/">Tide charts</a>
-        <a href="../data/">The data behind the maps</a>
-        <a href="#departures">All departures</a>
-      </nav>
-      <nav aria-label="Contact">
-        <small>Talk to us</small>
-        <a href="https://wa.me/919063492584" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://wa.me/919063492584?text=Bro%2C%20the%20next%20trip%20should%20be%20to%3A%20" target="_blank" rel="noopener">Suggest a trip</a>
-        <a href="../#safety">Safety &amp; terms</a>
-      </nav>
+      <div class="f-brand"><img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><p>India and Sri Lanka, since 2026. First paid, first confirmed.</p></div>
+      <nav aria-label="This trip"><h3>South Coast 2027</h3><a href="#plan">Day by day on the map</a><a href="#stops">The four towns</a><a href="#fare">The fare</a><a href="#waitlist">Join the waitlist</a><a href="#faq">Questions</a></nav>
+      <nav aria-label="Explore"><h3>Bro Knows A Spot</h3><a href="../">Trail maps</a><a href="../surf/">Tide charts</a><a href="../data/">The data behind the maps</a><a href="#departures">All departures</a></nav>
+      <nav aria-label="Contact"><h3>Talk to us</h3><a href="https://wa.me/919063492584" target="_blank" rel="noopener">WhatsApp</a><a href="https://wa.me/919063492584?text=Bro%2C%20the%20next%20trip%20should%20be%20to%3A%20" target="_blank" rel="noopener">Suggest a trip</a><a href="../#safety">Safety and terms</a></nav>
     </div>
-    <div class="f-fine">
-      <span>Photography: Wikimedia Commons &amp; Openverse contributors (CC licences).</span>
-      <span class="bc f-bc" aria-hidden="true"></span>
-      <span class="f-end"><span>© 2026 Bro Knows A Spot</span><a class="f-top" href="#" aria-label="Back to top">↑ Top</a></span>
-    </div>
+    <p class="f-fine">Map imagery © Esri. Elevation from Mapzen terrain tiles on AWS Open Data. Road route © OpenStreetMap contributors, routed with OSRM. Photos from Wikimedia Commons and Openverse contributors under Creative Commons licences. © 2026 Bro Knows A Spot. <a href="#top">Back to top</a></p>
   </div>
 </footer>
 
-<script src="../surf/nav-switch.js?v=26"></script>
-<script src="trips.js?v=3"></script>
+<script src="../surf/nav-switch.js?v=27"></script>
+<script src="trips.js?v=9"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>
