@@ -1384,7 +1384,7 @@ function parkExtras(panel,p,spList){
   const places=Array.isArray(p.places)?p.places:[];
   const placeSec=places.length?mk(`<h3>Landmarks inside</h3><div class="pk-places">${places.map(x=>`<span><b>${esc(x.name)}</b>${esc(String(x.kind||'').replace(/_/g,' '))}${x.ele?` · ${fmt(x.ele)} m`:''}</span>`).join('')}</div>`):null;
   const nearSec=p.y!=null?mk(`<h3>Reserves nearby</h3><div class="rsv-grid" id="pk-near"><p class="pk-sub">Finding reserves within 150 km…</p></div>`):null;
-  [secs().find(s=>s.querySelector('.pk-stars,.pk-des-row')),by('About'),kinds,riskSec,by('Species checklist'),by('Monthly climate'),by('5-day'),by("Today's"),by('Trails inside'),placeSec,nearSec].filter(Boolean).forEach(s=>panel.appendChild(s));
+  [secs().find(s=>s.querySelector('.pk-stars,.pk-des-row')),by('About'),kinds,riskSec,by('Species checklist'),by('Monthly climate'),by('5-day'),by("Today's"),by('Trails inside'),placeSec,by('Published field research'),nearSec].filter(Boolean).forEach(s=>panel.appendChild(s));
   $$('a[data-tid]',panel).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
   $$('.pk-kind',panel).forEach(b=>b.onclick=()=>{
     const t=$$('#sh-sp-tabs button').find(x=>x.dataset.pg===b.dataset.g);if(t)t.click();
