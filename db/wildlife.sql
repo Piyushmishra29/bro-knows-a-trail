@@ -144,14 +144,14 @@ create or replace function api.wildlife_parks(
     from parks p
     where (
         c = '' or lower(c) = 'all'
-        or (c = 'SEA' and p.country in ('Thailand','Vietnam','Laos','Cambodia','Malaysia','Philippines'))
-        or (c = 'Asia' and p.country in ('India','Nepal','Sri Lanka','Bhutan','Thailand','Vietnam','Laos','Cambodia','Mongolia','Pakistan','Malaysia','Philippines','Taiwan','Kazakhstan','Kyrgyzstan','Tajikistan'))
-        or (c = 'Africa' and p.country in ('South Africa','Kenya','Tanzania','Uganda','Namibia','Ethiopia','Malawi','Morocco','Rwanda','Lesotho','Cape Verde','Mauritius','Seychelles'))
-        or (c = 'Europe' and p.country in ('Austria','Romania','Greece','Scotland','Portugal','Croatia','Switzerland','Iceland','Slovenia','Georgia'))
+        or (c = 'SEA' and p.country in ('Thailand','Vietnam','Laos','Cambodia','Malaysia','Philippines','Indonesia'))
+        or (c = 'Asia' and p.country in ('India','Nepal','Sri Lanka','Bhutan','Thailand','Vietnam','Laos','Cambodia','Mongolia','Pakistan','Malaysia','Philippines','Indonesia','Taiwan','Kazakhstan','Kyrgyzstan','Tajikistan','South Korea','Uzbekistan','Jordan','Armenia','Azerbaijan'))
+        or (c = 'Africa' and p.country in ('South Africa','Kenya','Tanzania','Uganda','Namibia','Ethiopia','Malawi','Morocco','Rwanda','Lesotho','Cape Verde','Mauritius','Seychelles','Madagascar','Canary Islands'))
+        or (c = 'Europe' and p.country in ('Austria','Romania','Greece','Scotland','Portugal','Croatia','Switzerland','Iceland','Slovenia','Georgia','Slovakia','Bulgaria','Ireland','Serbia','Wales','Montenegro','Albania','Bosnia-Herzegovina','North Macedonia'))
         or (c = 'North America' and p.country in ('United States','Canada','Mexico','Greenland'))
-        or (c = 'Central America' and p.country in ('Guatemala','Cuba','Costa Rica','Belize','Honduras','Nicaragua','Panama','El Salvador','Jamaica'))
+        or (c = 'Central America' and p.country in ('Guatemala','Cuba','Costa Rica','Belize','Honduras','Nicaragua','Panama','El Salvador','Jamaica','Dominican Republic','Bahamas'))
         or (c = 'South America' and p.country in ('Brazil','Argentina','Chile','Colombia','Peru','Venezuela','Ecuador','Bolivia','Paraguay','Uruguay','Suriname','Guyana'))
-        or (c = 'Oceania' and p.country in ('Australia','New Zealand'))
+        or (c = 'Oceania' and p.country in ('Australia','New Zealand','Papua New Guinea','French Polynesia','Fiji'))
         or p.country = c
       )
       and (
@@ -321,6 +321,7 @@ $$;
 
 drop function if exists api.wildlife_region_species(text,text,boolean,text,int);
 drop function if exists api.wildlife_region_species(text,text,boolean,text,int,int);
+drop function if exists api.wildlife_region_species(text,text,boolean,text,int,int,boolean,boolean);
 create or replace function api.wildlife_region_species(
   reg text,
   grp text default '',
@@ -329,7 +330,11 @@ create or replace function api.wildlife_region_species(
   lim int default 60,
   off int default 0,
   endemic_only boolean default false,
-  nocturnal_only boolean default false
+  nocturnal_only boolean default false,
+  cz text default '',
+  iucn_f text default '',
+  peak_month int default -1,
+  sort text default 'iucn'
 ) returns json language plpgsql stable as $$
 begin
   if reg = 'all' or reg = '' then
@@ -340,13 +345,26 @@ begin
                total_obs::int as obs_count,
                (iucn_status in ('CR','EN','VU','NT')) as is_threatened,
                coalesce(local_photo, orig_photo_url) as photo_url,
-               photo_attr, inat_url, regions_count
+               photo_attr, inat_url, regions_count,
+               peak_months, climate_zone, family
         from species_catalog
         where (grp = '' or lower(grp) = 'all' or lower(taxon_group) = lower(grp))
           and (not threatened_only or coalesce(iucn_rank, 4) < 4)
+          and (iucn_f = '' or upper(iucn_status) = upper(iucn_f))
+          and (cz = '' or climate_zone = cz)
+          and (peak_month < 0 or (
+            monthly_obs is not null
+            and array_length(monthly_obs, 1) = 12
+            and monthly_obs[peak_month + 1] > 0
+            and monthly_obs[peak_month + 1] >= 0.65 * greatest(
+              monthly_obs[1], monthly_obs[2], monthly_obs[3], monthly_obs[4],
+              monthly_obs[5], monthly_obs[6], monthly_obs[7], monthly_obs[8],
+              monthly_obs[9], monthly_obs[10], monthly_obs[11], monthly_obs[12]
+            )
+          ))
           and (not endemic_only or coalesce(regions_count, 0) = 1)
           and (not nocturnal_only or taxon_group = 'Bats' or common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
-          and (q = '' or common_name ilike '%'||q||'%' or sci_name ilike '%'||q||'%')
+          and (q = '' or common_name ilike '%'||q||'%' or sci_name ilike '%'||q||'%' or family ilike '%'||q||'%' or taxon_order ilike '%'||q||'%')
       )
       select json_build_object(
         'total', (select count(*) from f),
@@ -356,11 +374,20 @@ begin
             'taxon_group', taxon_group, 'iucn_status', iucn_status,
             'obs_count', obs_count, 'is_threatened', is_threatened,
             'photo_url', photo_url, 'photo_attr', photo_attr, 'inat_url', inat_url,
-            'regions_count', regions_count
+            'regions_count', regions_count, 'peak_months', peak_months,
+            'climate_zone', climate_zone, 'family', family
           ))
           from (
             select * from f
-            order by iucn_rank asc, (photo_url is not null) desc, obs_count desc
+            order by
+              case when sort='obs' then -obs_count end,
+              case when sort='rare' then (case when obs_count > 0 then 0 else 1 end) end,
+              case when sort='rare' then obs_count end,
+              case when sort='alpha' then lower(common_name) end,
+              case when sort='iucn' or sort='' then iucn_rank end,
+              case when sort='iucn' or sort='' then (case when photo_url is not null then 0 else 1 end) end,
+              case when sort='iucn' or sort='' then -obs_count end,
+              iucn_rank asc, -obs_count
             limit least(greatest(lim,1), 150) offset greatest(off,0)
           ) s
         ), '[]'::json)
@@ -373,15 +400,28 @@ begin
       select s.taxon_id, s.common_name, s.sci_name, s.taxon_group, s.iucn_status,
              coalesce(s.iucn_rank, 4) as iucn_rank,
              s.obs_count, s.is_threatened, s.photo_url, s.photo_attr, s.inat_url,
-             coalesce(sc.regions_count, 1) as regions_count
+             coalesce(sc.regions_count, 1) as regions_count,
+             sc.peak_months, sc.climate_zone, sc.family
       from region_species s
       left join species_catalog sc on sc.taxon_id = s.taxon_id
       where s.region_slug = reg
         and (grp = '' or lower(grp) = 'all' or lower(s.taxon_group) = lower(grp))
         and (not threatened_only or s.is_threatened or coalesce(s.iucn_rank, 4) < 4)
+        and (iucn_f = '' or upper(s.iucn_status) = upper(iucn_f))
+        and (cz = '' or sc.climate_zone = cz)
+        and (peak_month < 0 or (
+          sc.monthly_obs is not null
+          and array_length(sc.monthly_obs, 1) = 12
+          and sc.monthly_obs[peak_month + 1] > 0
+          and sc.monthly_obs[peak_month + 1] >= 0.65 * greatest(
+            sc.monthly_obs[1], sc.monthly_obs[2], sc.monthly_obs[3], sc.monthly_obs[4],
+            sc.monthly_obs[5], sc.monthly_obs[6], sc.monthly_obs[7], sc.monthly_obs[8],
+            sc.monthly_obs[9], sc.monthly_obs[10], sc.monthly_obs[11], sc.monthly_obs[12]
+          )
+        ))
         and (not endemic_only or coalesce(sc.regions_count, 0) = 1)
         and (not nocturnal_only or s.taxon_group = 'Bats' or s.common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
-        and (q = '' or s.common_name ilike '%'||q||'%' or s.sci_name ilike '%'||q||'%')
+        and (q = '' or s.common_name ilike '%'||q||'%' or s.sci_name ilike '%'||q||'%' or sc.family ilike '%'||q||'%' or sc.taxon_order ilike '%'||q||'%')
     )
     select json_build_object(
       'total', (select count(*) from f),
@@ -391,11 +431,20 @@ begin
           'taxon_group', taxon_group, 'iucn_status', iucn_status,
           'obs_count', obs_count, 'is_threatened', is_threatened,
           'photo_url', photo_url, 'photo_attr', photo_attr, 'inat_url', inat_url,
-          'regions_count', regions_count
+          'regions_count', regions_count, 'peak_months', peak_months,
+          'climate_zone', climate_zone, 'family', family
         ))
         from (
           select * from f
-          order by iucn_rank asc, (photo_url is not null) desc, obs_count desc
+          order by
+            case when sort='obs' then -obs_count end,
+            case when sort='rare' then (case when obs_count > 0 then 0 else 1 end) end,
+            case when sort='rare' then obs_count end,
+            case when sort='alpha' then lower(common_name) end,
+            case when sort='iucn' or sort='' then iucn_rank end,
+            case when sort='iucn' or sort='' then (case when photo_url is not null then 0 else 1 end) end,
+            case when sort='iucn' or sort='' then -obs_count end,
+            iucn_rank asc, -obs_count
           limit least(greatest(lim,1), 150) offset greatest(off,0)
         ) s
       ), '[]'::json)
@@ -421,6 +470,34 @@ create or replace function api.wildlife_species(tid int) returns json language s
     'total_obs', sc.total_obs,
     'regions_count', sc.regions_count,
     'is_endemic', (coalesce(sc.regions_count, 0) = 1),
+    'monthly_obs', sc.monthly_obs,
+    'peak_months', sc.peak_months,
+    'climate_zone', sc.climate_zone,
+    'hemisphere', sc.hemisphere,
+    'lat_min', sc.lat_min,
+    'lat_max', sc.lat_max,
+    'lon_min', sc.lon_min,
+    'lon_max', sc.lon_max,
+    'relatives', case when sc.family is null then '[]'::json else coalesce((
+      select json_agg(json_build_object(
+        'taxon_id', r.taxon_id,
+        'common_name', r.common_name,
+        'sci_name', r.sci_name,
+        'taxon_group', r.taxon_group,
+        'iucn_status', r.iucn_status,
+        'total_obs', r.total_obs,
+        'photo_url', coalesce(r.local_photo, r.orig_photo_url)
+      ) order by r.total_obs desc)
+      from (
+        select taxon_id, common_name, sci_name, taxon_group, iucn_status, total_obs, local_photo, orig_photo_url
+        from species_catalog
+        where family = sc.family
+          and taxon_id <> sc.taxon_id
+          and coalesce(local_photo, orig_photo_url) is not null
+        order by iucn_rank asc, total_obs desc
+        limit 8
+      ) r
+    ), '[]'::json) end,
     'regions', coalesce((
       select json_agg(json_build_object(
         'slug', wr.slug,
@@ -452,6 +529,77 @@ create or replace function api.wildlife_species(tid int) returns json language s
     ), '[]'::json)
   )
   from species_catalog sc where sc.taxon_id = tid;
+$$;
+
+drop materialized view if exists public.wildlife_spotlight_mv;
+create materialized view public.wildlife_spotlight_mv as
+  with top_pk as (
+    select id, name, kind, country, area_km2, species_count, threatened_count, best_months, photo_url, flagship
+    from (
+      select p.*,
+             row_number() over (partition by p.country order by coalesce(p.species_count,0) desc, coalesce(p.area_km2,0) desc) as crn
+      from parks p
+      where coalesce(p.species_count, 0) > 0 and p.photo_url is not null
+    ) z
+    where crn <= 2
+    order by species_count desc
+    limit 12
+  ),
+  cr_sp as (
+    select taxon_id, common_name, sci_name, taxon_group, total_obs, local_photo, peak_months, climate_zone
+    from (
+      select sc.*,
+             row_number() over (partition by sc.taxon_group order by sc.total_obs desc) as grn
+      from species_catalog sc
+      where sc.iucn_status = 'CR'
+        and sc.local_photo is not null
+        and sc.common_name <> sc.sci_name
+        and sc.taxon_group in ('Animals','Birds','Fish','Reptiles','Amphibians','Invertebrates','Flora','Insects','Mollusks','Crustaceans','Fungi','Bats')
+    ) z
+    where grn = 1
+    order by total_obs desc
+    limit 12
+  ),
+  cont as (
+    select
+      case
+        when country in ('India','Nepal','Sri Lanka','Bhutan','Thailand','Vietnam','Laos','Cambodia','Mongolia','Pakistan','Malaysia','Philippines','Indonesia','Taiwan','Kazakhstan','Kyrgyzstan','Tajikistan','South Korea','Uzbekistan','Jordan','Armenia','Azerbaijan') then 'Asia'
+        when country in ('South Africa','Kenya','Tanzania','Uganda','Namibia','Ethiopia','Malawi','Morocco','Rwanda','Lesotho','Cape Verde','Mauritius','Seychelles','Madagascar','Canary Islands') then 'Africa'
+        when country in ('Austria','Romania','Greece','Scotland','Portugal','Croatia','Switzerland','Iceland','Slovenia','Georgia','Slovakia','Bulgaria','Ireland','Serbia','Wales','Montenegro','Albania','Bosnia-Herzegovina','North Macedonia') then 'Europe'
+        when country in ('United States','Canada','Mexico','Greenland') then 'North America'
+        when country in ('Guatemala','Cuba','Costa Rica','Belize','Honduras','Nicaragua','Panama','El Salvador','Jamaica','Dominican Republic','Bahamas') then 'Central America'
+        when country in ('Brazil','Argentina','Chile','Colombia','Peru','Venezuela','Ecuador','Bolivia','Paraguay','Uruguay','Suriname','Guyana') then 'South America'
+        when country in ('Australia','New Zealand','Papua New Guinea','French Polynesia','Fiji') then 'Oceania'
+        else 'Other'
+      end as continent,
+      count(*) as parks,
+      count(*) filter (where coalesce(species_count,0) > 0) as parks_with_species,
+      round(coalesce(sum(area_km2),0)::numeric) as km2
+    from parks
+    group by 1
+  )
+  select json_build_object(
+    'top_parks', coalesce((select json_agg(json_build_object(
+      'id', id, 'name', name, 'kind', kind, 'country', country,
+      'area_km2', round(coalesce(area_km2,0)::numeric),
+      'species_count', species_count, 'threatened_count', coalesce(threatened_count,0),
+      'best_months', best_months, 'photo', photo_url,
+      'flagship', coalesce(flagship, '{}'::text[])
+    ) order by species_count desc) from top_pk), '[]'::json),
+    'cr_species', coalesce((select json_agg(json_build_object(
+      'taxon_id', taxon_id, 'common_name', common_name, 'sci_name', sci_name,
+      'taxon_group', taxon_group, 'total_obs', total_obs,
+      'photo_url', local_photo, 'peak_months', peak_months, 'climate_zone', climate_zone
+    ) order by total_obs desc) from cr_sp), '[]'::json),
+    'continents', coalesce((select json_agg(json_build_object(
+      'name', continent, 'parks', parks, 'parks_with_species', parks_with_species, 'km2', km2
+    ) order by parks desc) from cont where continent <> 'Other'), '[]'::json)
+  ) as data;
+
+grant select on public.wildlife_spotlight_mv to web_anon;
+
+create or replace function api.wildlife_spotlight() returns json language sql stable as $$
+  select data from public.wildlife_spotlight_mv limit 1;
 $$;
 
 create or replace function api.wildlife_globe_index() returns json language sql stable as $$
@@ -495,16 +643,29 @@ create or replace function api.wildlife_treks(
       and coalesce(t.name, '') <> ''
       and (
         theme = '' or lower(theme) = 'all'
-        or (theme = 'tiger' and ('Tiger' = any(p.flagship) or p.kind = 'tiger_reserve'))
-        or (theme = 'elephant' and ('Asian Elephant' = any(p.flagship)))
-        or (theme = 'himalaya' and (
-          t.country in ('Nepal','Bhutan')
-          or p.collection in ('Himachal Pradesh','Uttarakhand','Jammu & Kashmir','Ladakh','Sikkim','Arunachal Pradesh')
-          or 'Snow Leopard' = any(p.flagship)
+        or (theme in ('bigcats','tiger') and (
+          p.flagship && array['Tiger','Lion','Leopard','Jaguar','Snow Leopard','Cougar','Cheetah','Clouded Leopard']
+          or p.kind = 'tiger_reserve'
         ))
-        or (theme = 'hornbill' and (
-          'Great Hornbill' = any(p.flagship)
-          or p.collection in ('Karnataka','Kerala','Tamil Nadu','Meghalaya','Arunachal Pradesh','Assam')
+        or (theme in ('safari','elephant') and (
+          p.flagship && array['Asian Elephant','African Elephant','Giraffe','White / Black Rhino','One-horned Rhino','Hippopotamus','Gaur']
+        ))
+        or (theme = 'bears' and (
+          p.flagship && array['Grizzly / Brown Bear','Polar Bear','Sloth Bear','Giant Panda','Wolf','Dhole']
+        ))
+        or (theme = 'marine' and (
+          p.flagship && array['Great White Shark','Whale Shark','Manta Ray','Blue Whale','Humpback Whale','Orca','Green Sea Turtle']
+          or p.name ~* '(marine|reef|coastal|fjord|atoll|island)'
+        ))
+        or (theme in ('alpine','himalaya') and (
+          t.country in ('Nepal','Bhutan','Switzerland','Austria','Iceland','Peru','Bolivia','Chile','Argentina')
+          or 'Snow Leopard' = any(p.flagship)
+          or 'Andean Condor' = any(p.flagship)
+          or coalesce(t.gain_m, 0) >= 800
+        ))
+        or (theme in ('rainforest','hornbill') and (
+          t.country in ('Brazil','Costa Rica','Ecuador','Colombia','Peru','Panama','Belize','Madagascar','Malaysia','Philippines','Indonesia','Thailand','Vietnam','Cambodia','Laos','Sri Lanka','Uganda','Rwanda','Papua New Guinea')
+          or p.flagship && array['Great Hornbill','Harpy Eagle','Orangutan','Gorilla','Chimpanzee','Jaguar']
         ))
         or (theme = 'easy' and t.length_km <= 8 and coalesce(t.difficulty, 'Easy') = 'Easy')
       )

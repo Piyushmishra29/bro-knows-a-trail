@@ -2,6 +2,13 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife API: Global Spotlight MV, 88-country filters, species specs & trigram search
+- Added `public.wildlife_spotlight_mv` and `api.wildlife_spotlight()` (**3.3 ms** warm) returning the 12 most biodiverse reserves (max 2/country), 12 Critically Endangered (`CR`) species across taxa, and 7-continent park summaries.
+- Expanded `api.wildlife_parks()` and continent mappings to all **88** countries (including newly imported Indonesia and 21 Europe/Asia/Africa/Caribbean/Oceania countries).
+- Upgraded `api.wildlife_region_species()` with optional `cz`, `iucn_f`, `peak_month`, and `sort` (`iucn`, `obs`, `rare`, `alpha`) parameters plus index-backed `family`/`taxon_order` trigram search (**7.1 ms** for `q=Felidae`, down from 1,175 ms after removing `coalesce()`).
+- Upgraded `api.wildlife_species()` to return `monthly_obs`, `peak_months`, `climate_zone`, `hemisphere`, `lat_min`/`lat_max`/`lon_min`/`lon_max`, and top 8 same-family `relatives`.
+- Globalized `api.wildlife_treks()` themes (`bigcats`, `safari`, `bears`, `marine`, `alpine`, `rainforest`, `easy`, preserving legacy aliases).
+
 ## 2026-12-20 — Wildlife specs: global seasonality, climate zones, range bboxes & 21-country catch-up
 - Added `db/enrich_global_wildlife_specs.py` (reuses local `observations.csv.gz` + `iucn-latest.zip`, zero large downloads).
 - Enriched **475,720** observed species with `monthly_obs[12]`, `lat_min`/`lat_max`/`lon_min`/`lon_max`, `climate_zone` (Tropical/Subtropical/Temperate/Subarctic-Alpine/Polar/Widespread), and `hemisphere` (**337,122** with `peak_months`).
