@@ -1,0 +1,25 @@
+/* Surf desktop hero (#100): fewer layers on the globe. Phones are handled in surf-phone.css. */
+@media (min-width:721px){
+  #lhero .kicker,#lhero .hdock,#lhero .hlabel,#lhero .gctl,#lhero .gscrub,#lhero #g-type,#lhero .hero-ctas .ghost-link{display:none}
+  #lhero .hrow{padding-top:2rem}
+  #lhero .hrow .htext>h1{max-width:13ch;font-size:clamp(3rem,5.6vw,5.4rem);line-height:.93}
+  #lhero .hrow .htext .lede{font-size:1.12rem;max-width:30rem}
+  #lhero #hsearch{margin-top:1.6rem;max-width:30rem}
+  #lhero .hero-ctas{margin-top:.8rem}
+  #lhero .gmode{bottom:2rem;padding:.28rem .5rem}
+  #lhero .hstats{padding-bottom:2rem;width:min(100% - 2.6rem,84rem)}
+  #lhero .hstats>div:nth-child(3),#lhero .hstats>div:nth-child(5){display:none}
+  #lhero .hstats>div:nth-child(4){padding-left:1.7rem;border-left:.16rem dotted rgba(155,231,218,.38)}
+}
+@media (min-width:721px) and (max-width:900px){
+  #lhero .gmode{position:static;margin:.6rem auto 0}
+}
+@media (min-width:721px){
+  #top .lineup-btn{box-sizing:border-box;height:2.3rem;padding:0 .75rem;border-radius:.6rem}
+  #top .lineup-btn .shaka{font-size:1rem;line-height:1}
+  #top .th-btn{box-sizing:border-box;width:2.3rem;height:2.3rem;border-radius:.6rem}
+}
+@media (min-width:721px){
+  #lhero .hero-ctas .btn{min-height:2.75rem;padding:0 1.1rem;font-size:.9rem;border-radius:.65rem;display:inline-flex;align-items:center}
+  #lhero .hero-ctas .btn.mint{background:var(--mint);border-color:var(--mint);color:var(--abyss)}
+}
