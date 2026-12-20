@@ -1745,8 +1745,12 @@ $('#sort').onchange=e=>{S.sort=e.target.value;loadParks(true)};
 function jumpReserve(q){
   $('#q').value=q;if(hqEl)hqEl.value=q;S.q=q;S.c='all';S.k='all';S.sp='';
   $$('.ctabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='all'));
-  loadParks(true).then(()=>{
-    const p=S.items&&S.items[0];
+  // the search also matches species names, so take the reserve whose own name carries the word
+  const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  loadParks(true);
+  api('wildlife_parks',{q,lim:40}).then(res=>{
+    const its=(res&&res.items)||[],w=plain(q),named=its.filter(x=>plain(x.name).includes(w));
+    const p=named.find(x=>x.kind==='national_park')||named[0]||its[0];
     if(p){
       if(S.gmap){
         S.gspin=false;
@@ -1759,7 +1763,7 @@ function jumpReserve(q){
       if(!$('#sheet').hidden&&!/^#[ps]\//.test(location.hash))hideSheet();
       $('#explore').scrollIntoView({behavior:'smooth'});
     }
-  });
+  }).catch(()=>{if(!$('#sheet').hidden&&!/^#[ps]\//.test(location.hash))hideSheet()});
 }
 $$('#hchips button[data-jump]').forEach(b=>b.onclick=()=>jumpReserve(b.dataset.jump));
 $('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
@@ -1982,7 +1986,7 @@ setTimeout(routeHash,350);
     const FAMOUS=[['Serengeti','Serengeti','Tanzania',41964,'Lion'],['Yellowstone','Yellowstone','United States',41641,'Brown Bear'],
       ['Kruger','Kruger','South Africa',41955,'Cheetah'],['Corbett','Jim Corbett','India',41967,'Tiger'],
       ['Galápagos','Galápagos','Ecuador',39659,'Green Turtle'],['Blue Mountains','Blue Mountains','Australia',42983,'Koala'],
-      ['Banff','Banff','Canada',0,''],['Fiordland','Fiordland','New Zealand',0,''],['Kaziranga','Kaziranga','India',0,''],['Komodo','Komodo','Indonesia',0,'']];
+      ['Banff','Banff','Canada',0,''],['Fiordland','Fiordland','New Zealand',0,''],['Kaziranga','Kaziranga','India',0,''],['Chitwan','Chitwan','Nepal',0,'']];
     const CONTS=[['all','Whole world'],['Asia','Asia'],['India','India'],['Africa','Africa'],['Europe','Europe'],['North America','North America'],['South America','South America'],['Oceania','Oceania']];
     const TYPES=[['national_park','National parks','national_parks'],['tiger_reserve','Tiger reserves','tiger_reserves'],['wildlife_sanctuary','Wildlife sanctuaries','sanctuaries'],
       ['conservation_area','Conservation areas','conservation_areas'],['forest_other','Forests and reserves','reserve_forests']];
