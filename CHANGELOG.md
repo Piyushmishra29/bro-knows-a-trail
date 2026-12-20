@@ -2,6 +2,12 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Conservation, CITES, danger/venomous & global invasive species (32.8K taxa)
+- Added `db/import_conservation_danger.py` populating `public.species_conservation` with **32,776** species across 6 open authoritative sources:
+  - **CITES Checklist (Species+):** **24,786** protected trade-listed species (`I`: 909, `II`: 23,684, `III`: 162, combined: 31; 24,768 with listing dates).
+  - **Venomous / Hazardous / Electric:** **2,306** flagged species (`Venomous`: 1,570, `Poisonous`: 296, `Traumatogenic`: 282, `Hazardous`: 118, `Electric`: 40) from FishBase, SeaLifeBase v21.08, and ReptTraits v1.2.
+  - **Global Invasive Species (GISD + 383/383 GRIIS national checklists):** **6,002** invasive species (5,953 with country counts across 241 ISO codes, max 89 countries for *Rattus rattus*).
+
 ## 2026-12-20 — Global protected designations (Ramsar, UNESCO) & park catch-up
 - Added `db/import_global_designations_catchup.py` (idempotent, supports `--part {all,a,b,b1,b2}`) loading **3,616** global protected designations into `public.protected_designations`: **2,537** Ramsar Wetlands (`rsis.ramsar.org` WFS), **797** active UNESCO MAB Biosphere Reserves, and **282** Natural & Mixed UNESCO World Heritage Sites (`data.unesco.org`).
 - Spatially linked **1,825** designations to `public.parks` polygons via PostGIS (`ST_Covers`: 1,018, nearest within 25 km: 807).
