@@ -5,14 +5,15 @@
   const brand=document.querySelector('#top .brand');if(!brand||document.getElementById('pswitch'))return;
   // In production each product has its own domain; locally they are sub-folders of one site.
   const H=location.hostname,prod=/(^|\.)broknowsaspot\.online$/.test(H);
-  const D={trips:'https://broknowsaspot.online/',trails:'https://trails.broknowsaspot.online/',surf:'https://surf.broknowsaspot.online/',wildlife:'https://wildlife.broknowsaspot.online/'};
+  const D={trips:'https://broknowsaspot.online/',trails:'https://trails.broknowsaspot.online/',surf:'https://surf.broknowsaspot.online/',wildlife:'https://wildlife.broknowsaspot.online/',glovebox:'https://glovebox.broknowsaspot.online/'};
   const surf=prod?H.indexOf('surf.')===0:/\/surf\/?/.test(location.pathname);
   const wildlife=prod?H.indexOf('wildlife.')===0:/\/wildlife\/?/.test(location.pathname);
   const trips=prod?(H==='broknowsaspot.online'||H==='www.broknowsaspot.online'):/\/trips\/?/.test(location.pathname);
-  const base=(surf||trips||wildlife)?'../':'';
+  const glovebox=prod?H.indexOf('glovebox.')===0:/\/glovebox\/?/.test(location.pathname);
+  const base=(surf||trips||wildlife||glovebox)?'../':'';
   if(prod)document.addEventListener('click',function(e){const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
-    if(h.indexOf('../surf/')===0)a.href=D.surf+h.slice(8);else if(h.indexOf('../trips/')===0)a.href=D.trips+h.slice(9);else if(h.indexOf('../wildlife/')===0)a.href=D.wildlife+h.slice(12);else if(h.indexOf('../')===0)a.href=D.trails+h.slice(3);
-    else if(h==='surf/'||h==='trips/'||h==='wildlife/')a.href=D[h.slice(0,-1)]},true);
+    if(h.indexOf('../surf/')===0)a.href=D.surf+h.slice(8);else if(h.indexOf('../trips/')===0)a.href=D.trips+h.slice(9);else if(h.indexOf('../wildlife/')===0)a.href=D.wildlife+h.slice(12);else if(h.indexOf('../glovebox/')===0)a.href=D.glovebox+h.slice(12);else if(h.indexOf('../')===0)a.href=D.trails+h.slice(3);
+    else if(h==='surf/'||h==='trips/'||h==='wildlife/'||h==='glovebox/')a.href=D[h.slice(0,-1)]},true);
   const items=[
     {k:'trips',href:prod?D.trips:base+'trips/',t:'Trips',d:'South Coast, Sri Lanka, Feb 2027',
      ic:'<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
@@ -21,9 +22,11 @@
     {k:'surf',href:prod?D.surf:base+'surf/',t:'Tide charts',d:'Surf spots, tides and swell',
      ic:'<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 11c0-4 3-7 7-7 3 0 5 2 5 4-2-1-5 0-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
     {k:'wildlife',href:prod?D.wildlife:base+'wildlife/',t:'Wildlife',d:'Parks, tiger reserves & species',
-     ic:'<circle cx="8" cy="9" r="1.7" fill="currentColor"/><circle cx="12" cy="6.8" r="1.7" fill="currentColor"/><circle cx="16" cy="9" r="1.7" fill="currentColor"/><circle cx="6.2" cy="13.5" r="1.5" fill="currentColor"/><path d="M12 11.5c-2.6 0-4.6 2.1-4.6 4.4 0 1.7 1.3 2.8 2.9 2.6.6-.1 1.1-.4 1.7-.4s1.1.3 1.7.4c1.6.2 2.9-.9 2.9-2.6 0-2.3-2-4.4-4.6-4.4z" fill="currentColor"/>'}
+     ic:'<circle cx="8" cy="9" r="1.7" fill="currentColor"/><circle cx="12" cy="6.8" r="1.7" fill="currentColor"/><circle cx="16" cy="9" r="1.7" fill="currentColor"/><circle cx="6.2" cy="13.5" r="1.5" fill="currentColor"/><path d="M12 11.5c-2.6 0-4.6 2.1-4.6 4.4 0 1.7 1.3 2.8 2.9 2.6.6-.1 1.1-.4 1.7-.4s1.1.3 1.7.4c1.6.2 2.9-.9 2.9-2.6 0-2.3-2-4.4-4.6-4.4z" fill="currentColor"/>'},
+    {k:'glovebox',href:prod?D.glovebox:base+'glovebox/',t:'Glovebox',d:'Free guides and maps to print',
+     ic:'<path d="M5 4h9l5 5v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v6m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'}
   ];
-  const cur=trips?items[0]:surf?items[2]:wildlife?items[3]:items[1];
+  const cur=trips?items[0]:surf?items[2]:wildlife?items[3]:glovebox?items[4]:items[1];
   const css=`#pswitch{position:relative;flex:none}
 #pswitch>button{display:flex;align-items:center;gap:.45rem;margin-left:-.6rem;padding:.45rem .7rem .45rem .9rem;border:0;border-left:.18rem dotted rgba(242,233,206,.55);background:none;color:#F2E9CE;font:800 .78rem/1 Archivo,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-radius:0 .4rem .4rem 0;-webkit-tap-highlight-color:transparent}
 #pswitch>button:hover,#pswitch>button[aria-expanded=true]{background:rgba(242,233,206,.1)}
@@ -41,6 +44,7 @@
 #pswitch a[data-k=surf] i{background:#0F4C5C}
 #pswitch a[data-k=trips] i{background:#F0A21E;color:#1A1206}#pswitch a[data-k=trips][aria-current]{background:rgba(240,162,30,.13)}#pswitch a[data-k=trips] em{color:#F0A21E}
 #pswitch a[data-k=wildlife] i{background:#3A4F2A}
+#pswitch a[data-k=glovebox] i{background:#5A3E2B}
 #pswitch a i svg{width:1.4rem;height:1.4rem}
 #pswitch a b{display:block;font:800 1.02rem/1.15 Archivo,system-ui,sans-serif;font-stretch:80%}
 #pswitch a small{display:block;color:rgba(242,233,206,.66);font-size:.8rem;line-height:1.25;margin-top:.12rem}
