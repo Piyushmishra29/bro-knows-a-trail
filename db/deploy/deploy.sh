@@ -83,7 +83,9 @@ echo "restored $GOT trails into trails_new"
 REMOTE
 fi
 
-rsync -az --delete --exclude trips/concepts --exclude '*.tmp' "$DB/web/" "$HOST:$DEST/web/"
+# HOLD="surf other" keeps those site folders on the server as they are (for a section still being rebuilt)
+HOLDS=(); for h in ${HOLD:-}; do HOLDS+=(--exclude "/$h"); done
+rsync -a --delete --info=progress2 --exclude trips/concepts --exclude '*.tmp' "${HOLDS[@]}" "$DB/web/" "$HOST:$DEST/web/"
 # test the new web server config in a throwaway container first; a rejected config never reaches the live site
 rsync -az "$HERE/nginx.prod.conf" "$HOST:$DEST/nginx.prod.conf.new"
 ssh "$HOST" "cd $DEST && if [ -f secrets/pulse.conf ] && docker network inspect trails_inner >/dev/null 2>&1; then docker run --rm --network trails_inner -v $DEST/nginx.prod.conf.new:/etc/nginx/conf.d/default.conf:ro -v $DEST/secrets/pulse.conf:/etc/nginx/secrets/pulse.conf:ro nginx:alpine nginx -t >/dev/null 2>nginx-test.log || { cat nginx-test.log; rm -f nginx.prod.conf.new; echo 'CONFIG REJECTED: live site left untouched'; exit 1; }; fi; cat nginx.prod.conf.new > nginx.prod.conf; rm -f nginx.prod.conf.new" || exit 1
