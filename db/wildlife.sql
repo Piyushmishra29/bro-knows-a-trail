@@ -10,6 +10,10 @@ grant select on public.park_species to web_anon;
 grant select on public.wildlife_regions to web_anon;
 grant select on public.region_species to web_anon;
 grant select on public.species_catalog to web_anon;
+grant select on public.species_conservation to web_anon;
+grant select on public.species_audio to web_anon;
+grant select on public.protected_designations to web_anon;
+grant select on public.species_names to web_anon;
 
 drop materialized view if exists public.wildlife_stats_mv;
 create materialized view public.wildlife_stats_mv as
@@ -30,8 +34,35 @@ create materialized view public.wildlife_stats_mv as
       count(*) filter (where local_photo is not null) as webp_photos,
       count(*) filter (where coalesce(local_photo, orig_photo_url) is not null) as photos_total,
       count(*) filter (where pop_estimate is not null) as species_with_population,
-      count(*) filter (where mass_g is not null or length_cm is not null or habitat is not null or diet is not null) as species_with_traits
+      count(*) filter (where mass_g is not null or length_cm is not null or habitat is not null or diet is not null or reproduction is not null or growth_form is not null) as species_with_traits
     from species_catalog
+  ),
+  cons_totals as (
+    select
+      count(*) filter (where cites_appendix is not null) as species_cites,
+      count(*) filter (where danger_flag is not null) as species_danger,
+      count(*) filter (where danger_flag = 'Venomous') as species_venomous,
+      count(*) filter (where is_invasive) as species_invasive
+    from species_conservation
+  ),
+  aud_totals as (
+    select
+      count(*) as audio_recordings,
+      count(distinct taxon_id) as species_with_audio
+    from species_audio
+  ),
+  nm_totals as (
+    select
+      count(*) as multilang_names,
+      count(distinct lang) as multilang_languages
+    from species_names
+  ),
+  des_totals as (
+    select
+      count(*) filter (where source = 'ramsar') as ramsar_sites,
+      count(*) filter (where source = 'unesco_wh') as unesco_wh_sites,
+      count(*) filter (where source = 'unesco_mab') as unesco_mab_sites
+    from protected_designations
   ),
   pk_totals as (
     select
@@ -84,6 +115,17 @@ create materialized view public.wildlife_stats_mv as
     'photos_total', ct.photos_total,
     'species_with_population', ct.species_with_population,
     'species_with_traits', ct.species_with_traits,
+    'species_cites', co.species_cites,
+    'species_danger', co.species_danger,
+    'species_venomous', co.species_venomous,
+    'species_invasive', co.species_invasive,
+    'audio_recordings', au.audio_recordings,
+    'species_with_audio', au.species_with_audio,
+    'multilang_names', nm.multilang_names,
+    'multilang_languages', nm.multilang_languages,
+    'ramsar_sites', ds.ramsar_sites,
+    'unesco_wh_sites', ds.unesco_wh_sites,
+    'unesco_mab_sites', ds.unesco_mab_sites,
     'catalog_by_group', json_build_object(
       'Animals', coalesce((select cnt from grp_cat where taxon_group='Animals'), 0),
       'Bats', coalesce((select cnt from grp_cat where taxon_group='Bats'), 0),
@@ -162,7 +204,7 @@ create materialized view public.wildlife_stats_mv as
       group by sp
     ) x), '[]'::json)
   ) as data
-  from pk_totals pk, cat_totals ct, reg_totals rt;
+  from pk_totals pk, cat_totals ct, reg_totals rt, cons_totals co, aud_totals au, nm_totals nm, des_totals ds;
 
 grant select on public.wildlife_stats_mv to web_anon;
 
@@ -327,6 +369,18 @@ create or replace function api.wildlife_park(pid int) returns json language sql 
         where pl.park_name = p.name and pl.country = p.country
         order by pl.ele_m desc nulls last limit 10
       ) pl
+    ), '[]'::json),
+    'designations', coalesce((
+      select json_agg(json_build_object(
+        'source', d.source,
+        'external_id', d.external_id,
+        'name', d.name,
+        'area_ha', d.area_ha,
+        'designated_year', d.designated_year,
+        'criteria', d.criteria,
+        'url', d.url
+      ) order by array_position(array['unesco_wh','unesco_mab','ramsar'], d.source), d.name)
+      from protected_designations d where d.park_id = p.id
     ), '[]'::json)
   )
   from parks p where p.id = pid;
@@ -362,6 +416,7 @@ $$;
 drop function if exists api.wildlife_region_species(text,text,boolean,text,int);
 drop function if exists api.wildlife_region_species(text,text,boolean,text,int,int);
 drop function if exists api.wildlife_region_species(text,text,boolean,text,int,int,boolean,boolean);
+drop function if exists api.wildlife_region_species(text,text,boolean,text,int,int,boolean,boolean,text,text,int,text);
 create or replace function api.wildlife_region_species(
   reg text,
   grp text default '',
@@ -374,39 +429,71 @@ create or replace function api.wildlife_region_species(
   cz text default '',
   iucn_f text default '',
   peak_month int default -1,
-  sort text default 'iucn'
+  sort text default 'iucn',
+  cites_only boolean default false,
+  venomous_only boolean default false,
+  audio_only boolean default false,
+  invasive_only boolean default false
 ) returns json language plpgsql stable as $$
+declare
+  q_ids int[];
 begin
+  if q <> '' then
+    select array_agg(distinct tid) into q_ids from (
+      select taxon_id as tid from public.species_catalog where common_name ilike '%'||q||'%'
+      union
+      select taxon_id from public.species_catalog where sci_name ilike '%'||q||'%'
+      union
+      select taxon_id from public.species_catalog where family ilike '%'||q||'%'
+      union
+      select taxon_id from public.species_catalog where taxon_order ilike '%'||q||'%'
+      union
+      select taxon_id from public.species_names where vernacular_name ilike '%'||q||'%'
+    ) m;
+    if q_ids is null or array_length(q_ids, 1) is null then
+      return json_build_object('total', 0, 'items', '[]'::json);
+    end if;
+  end if;
+
   if reg = 'all' or reg = '' then
     return (
       with f as (
-        select taxon_id, common_name, sci_name, taxon_group, iucn_status,
-               coalesce(iucn_rank, 4) as iucn_rank,
-               total_obs::int as obs_count,
-               (iucn_status in ('CR','EN','VU','NT')) as is_threatened,
-               coalesce(local_photo, orig_photo_url) as photo_url,
-               photo_attr, inat_url, regions_count,
-               peak_months, climate_zone, family,
-               pop_estimate, mass_g, length_cm, habitat, diet
-        from species_catalog
-        where coalesce(total_obs, 0) > 0
-          and (grp = '' or lower(grp) = 'all' or lower(taxon_group) = lower(grp))
-          and (not threatened_only or coalesce(iucn_rank, 4) < 4)
-          and (iucn_f = '' or upper(iucn_status) = upper(iucn_f))
-          and (cz = '' or climate_zone = cz)
+        select sc.taxon_id, sc.common_name, sc.sci_name, sc.taxon_group, sc.iucn_status,
+               coalesce(sc.iucn_rank, 4) as iucn_rank,
+               sc.total_obs::int as obs_count,
+               (sc.iucn_status in ('CR','EN','VU','NT')) as is_threatened,
+               coalesce(sc.local_photo, sc.orig_photo_url) as photo_url,
+               sc.photo_attr, sc.inat_url, sc.regions_count,
+               sc.peak_months, sc.climate_zone, sc.family,
+               sc.pop_estimate, sc.mass_g, sc.length_cm, sc.habitat, sc.diet,
+               c.cites_appendix, c.danger_flag,
+               coalesce(sc.venomous, c.danger_flag = 'Venomous', false) as venomous,
+               coalesce(c.is_invasive, false) as is_invasive,
+               exists (select 1 from public.species_audio a where a.taxon_id = sc.taxon_id) as has_audio
+        from species_catalog sc
+        left join public.species_conservation c on c.taxon_id = sc.taxon_id
+        where coalesce(sc.total_obs, 0) > 0
+          and (grp = '' or lower(grp) = 'all' or lower(sc.taxon_group) = lower(grp))
+          and (not threatened_only or coalesce(sc.iucn_rank, 4) < 4)
+          and (iucn_f = '' or upper(sc.iucn_status) = upper(iucn_f))
+          and (cz = '' or sc.climate_zone = cz)
+          and (not cites_only or c.cites_appendix is not null)
+          and (not venomous_only or sc.venomous is true or c.danger_flag in ('Venomous','Poisonous'))
+          and (not invasive_only or c.is_invasive is true)
+          and (not audio_only or sc.taxon_id in (select a.taxon_id from public.species_audio a))
           and (peak_month < 0 or (
-            monthly_obs is not null
-            and array_length(monthly_obs, 1) = 12
-            and monthly_obs[peak_month + 1] > 0
-            and monthly_obs[peak_month + 1] >= 0.65 * greatest(
-              monthly_obs[1], monthly_obs[2], monthly_obs[3], monthly_obs[4],
-              monthly_obs[5], monthly_obs[6], monthly_obs[7], monthly_obs[8],
-              monthly_obs[9], monthly_obs[10], monthly_obs[11], monthly_obs[12]
+            sc.monthly_obs is not null
+            and array_length(sc.monthly_obs, 1) = 12
+            and sc.monthly_obs[peak_month + 1] > 0
+            and sc.monthly_obs[peak_month + 1] >= 0.65 * greatest(
+              sc.monthly_obs[1], sc.monthly_obs[2], sc.monthly_obs[3], sc.monthly_obs[4],
+              sc.monthly_obs[5], sc.monthly_obs[6], sc.monthly_obs[7], sc.monthly_obs[8],
+              sc.monthly_obs[9], sc.monthly_obs[10], sc.monthly_obs[11], sc.monthly_obs[12]
             )
           ))
-          and (not endemic_only or coalesce(regions_count, 0) = 1)
-          and (not nocturnal_only or taxon_group = 'Bats' or activity = 'Nocturnal' or common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
-          and (q = '' or common_name ilike '%'||q||'%' or sci_name ilike '%'||q||'%' or family ilike '%'||q||'%' or taxon_order ilike '%'||q||'%')
+          and (not endemic_only or coalesce(sc.regions_count, 0) = 1)
+          and (not nocturnal_only or sc.taxon_group = 'Bats' or sc.activity = 'Nocturnal' or sc.common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
+          and (q = '' or sc.taxon_id = any(q_ids))
       )
       select json_build_object(
         'total', (select count(*) from f),
@@ -419,7 +506,9 @@ begin
             'regions_count', regions_count, 'peak_months', peak_months,
             'climate_zone', climate_zone, 'family', family,
             'pop_estimate', pop_estimate, 'mass_g', mass_g,
-            'length_cm', length_cm, 'habitat', habitat, 'diet', diet
+            'length_cm', length_cm, 'habitat', habitat, 'diet', diet,
+            'cites_appendix', cites_appendix, 'danger_flag', danger_flag,
+            'venomous', venomous, 'is_invasive', is_invasive, 'has_audio', has_audio
           ))
           from (
             select * from f
@@ -450,14 +539,23 @@ begin
              s.obs_count, s.is_threatened, s.photo_url, s.photo_attr, s.inat_url,
              coalesce(sc.regions_count, 1) as regions_count,
              sc.peak_months, sc.climate_zone, sc.family,
-             sc.pop_estimate, sc.mass_g, sc.length_cm, sc.habitat, sc.diet
+             sc.pop_estimate, sc.mass_g, sc.length_cm, sc.habitat, sc.diet,
+             c.cites_appendix, c.danger_flag,
+             coalesce(sc.venomous, c.danger_flag = 'Venomous', false) as venomous,
+             coalesce(c.is_invasive, false) as is_invasive,
+             exists (select 1 from public.species_audio a where a.taxon_id = s.taxon_id) as has_audio
       from region_species s
       left join species_catalog sc on sc.taxon_id = s.taxon_id
+      left join public.species_conservation c on c.taxon_id = s.taxon_id
       where s.region_slug = reg
         and (grp = '' or lower(grp) = 'all' or lower(s.taxon_group) = lower(grp))
         and (not threatened_only or s.is_threatened or coalesce(s.iucn_rank, 4) < 4)
         and (iucn_f = '' or upper(s.iucn_status) = upper(iucn_f))
         and (cz = '' or sc.climate_zone = cz)
+        and (not cites_only or c.cites_appendix is not null)
+        and (not venomous_only or sc.venomous is true or c.danger_flag in ('Venomous','Poisonous'))
+        and (not invasive_only or c.is_invasive is true)
+        and (not audio_only or s.taxon_id in (select a.taxon_id from public.species_audio a))
         and (peak_month < 0 or (
           sc.monthly_obs is not null
           and array_length(sc.monthly_obs, 1) = 12
@@ -470,7 +568,7 @@ begin
         ))
         and (not endemic_only or coalesce(sc.regions_count, 0) = 1)
         and (not nocturnal_only or s.taxon_group = 'Bats' or sc.activity = 'Nocturnal' or s.common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
-        and (q = '' or s.common_name ilike '%'||q||'%' or s.sci_name ilike '%'||q||'%' or sc.family ilike '%'||q||'%' or sc.taxon_order ilike '%'||q||'%')
+        and (q = '' or s.taxon_id = any(q_ids))
     )
     select json_build_object(
       'total', (select count(*) from f),
@@ -483,7 +581,9 @@ begin
           'regions_count', regions_count, 'peak_months', peak_months,
           'climate_zone', climate_zone, 'family', family,
           'pop_estimate', pop_estimate, 'mass_g', mass_g,
-          'length_cm', length_cm, 'habitat', habitat, 'diet', diet
+          'length_cm', length_cm, 'habitat', habitat, 'diet', diet,
+          'cites_appendix', cites_appendix, 'danger_flag', danger_flag,
+          'venomous', venomous, 'is_invasive', is_invasive, 'has_audio', has_audio
         ))
         from (
           select * from f
@@ -590,6 +690,58 @@ create or replace function api.wildlife_species(tid int) returns json language s
     'migration', sc.migration,
     'vulnerability', sc.vulnerability,
     'resilience', sc.resilience,
+    'reproduction', sc.reproduction,
+    'growth_form', sc.growth_form,
+    'venomous', sc.venomous,
+    'conservation', (
+      select json_build_object(
+        'cites_appendix', c.cites_appendix,
+        'cites_listing_date', c.cites_listing_date,
+        'danger_flag', c.danger_flag,
+        'danger_note', c.danger_note,
+        'is_invasive', c.is_invasive,
+        'invasive_countries', c.invasive_countries,
+        'sources', c.sources
+      )
+      from public.species_conservation c where c.taxon_id = sc.taxon_id
+    ),
+    'audio', coalesce((
+      select json_agg(json_build_object(
+        'audio_url', a.audio_url,
+        'source', a.source,
+        'source_url', a.source_url,
+        'recordist', a.recordist,
+        'license', a.license,
+        'country', a.country,
+        'call_type', a.call_type,
+        'duration_s', a.duration_s,
+        'quality', a.quality
+      ))
+      from (
+        select * from public.species_audio
+        where taxon_id = sc.taxon_id
+        order by array_position(array['A','B','C','D','E'], quality) asc nulls last, id asc
+        limit 3
+      ) a
+    ), '[]'::json),
+    'vernaculars', coalesce((
+      select json_agg(json_build_object(
+        'lang', v.lang,
+        'lang_label', v.lang_label,
+        'name', v.vernacular_name
+      ) order by coalesce(array_position(array['hi','mr','ta','kn','ml','bn','te','gu','ne','pa','ur','es','fr','de','ja','zh-CN','zh-TW','pt','ru','ar','sw','th','id','ko','it','nl','pl','tr','vi','sv'], v.lang), 999), v.lang_label, v.lang)
+      from (
+        select lang, lang_label, vernacular_name
+        from (
+          select distinct on (lang) lang, coalesce(lang_label, upper(lang)) as lang_label, vernacular_name
+          from public.species_names
+          where taxon_id = sc.taxon_id and lang <> 'en'
+          order by lang, length(vernacular_name) asc, vernacular_name asc
+        ) d
+        order by coalesce(array_position(array['hi','mr','ta','kn','ml','bn','te','gu','ne','pa','ur','es','fr','de','ja','zh-CN','zh-TW','pt','ru','ar','sw','th','id','ko','it','nl','pl','tr','vi','sv'], lang), 999), lang_label, lang
+        limit 30
+      ) v
+    ), '[]'::json),
     'relatives', case when sc.family is null then '[]'::json else coalesce((
       select json_agg(json_build_object(
         'taxon_id', r.taxon_id,
@@ -945,6 +1097,52 @@ create or replace function api.wildlife_near(
       'taxon_group', taxon_group, 'iucn_status', iucn_status,
       'obs_count', obs_count, 'photo_url', photo_url, 'source', source
     )) from sp_bal), '[]'::json)
+  );
+$$;
+
+create or replace function api.wildlife_designations(
+  src text default 'all',
+  q text default '',
+  lim int default 60,
+  off int default 0
+) returns json language sql stable as $$
+  with f as (
+    select d.id, d.source, d.external_id, d.name, d.country, d.region,
+           d.area_ha, d.designated_year, d.lat, d.lon, d.criteria, d.url,
+           d.park_id, p.name as park_name
+    from public.protected_designations d
+    left join public.parks p on p.id = d.park_id
+    where (src = '' or lower(src) = 'all' or d.source = lower(src))
+      and (q = '' or d.name ilike '%'||q||'%' or d.country ilike '%'||q||'%' or p.name ilike '%'||q||'%')
+  ),
+  bs as (
+    select json_build_object(
+      'ramsar', count(*) filter (where source = 'ramsar'),
+      'unesco_wh', count(*) filter (where source = 'unesco_wh'),
+      'unesco_mab', count(*) filter (where source = 'unesco_mab'),
+      'linked_parks', count(*) filter (where park_id is not null)
+    ) as obj
+    from public.protected_designations
+  )
+  select json_build_object(
+    'total', (select count(*) from f),
+    'by_source', (select obj from bs),
+    'items', coalesce((
+      select json_agg(json_build_object(
+        'id', id, 'source', source, 'external_id', external_id,
+        'name', name, 'country', country, 'region', region,
+        'area_ha', area_ha, 'designated_year', designated_year,
+        'lat', lat, 'lon', lon, 'criteria', criteria, 'url', url,
+        'park_id', park_id, 'park_name', park_name
+      ))
+      from (
+        select * from f
+        order by (park_id is not null) desc,
+                 array_position(array['unesco_wh','unesco_mab','ramsar'], source) asc,
+                 coalesce(area_ha, 0) desc, name asc
+        limit least(greatest(lim, 1), 150) offset greatest(off, 0)
+      ) x
+    ), '[]'::json)
   );
 $$;
 

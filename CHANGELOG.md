@@ -2,6 +2,13 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife API: CITES, danger, audio, multi-language search & designations
+- Extended `public.wildlife_stats_mv` (**27.7 ms**) with live counters for `species_cites` (**24,786**), `species_danger` (**2,306**), `species_venomous` (**1,570**), `species_invasive` (**6,002**), `audio_recordings` (**42,147**), `species_with_audio` (**15,776**), `multilang_names` (**1,267,905**), `multilang_languages` (**1,120**), `ramsar_sites` (**2,537**), `unesco_wh_sites` (**282**), `unesco_mab_sites` (**797**), and updated `species_with_traits` (**360,371** incl. `reproduction`/`growth_form`).
+- Upgraded `api.wildlife_region_species()` with `cites_only`, `venomous_only`, `audio_only`, and `invasive_only` filters, returned badge fields (`cites_appendix`, `danger_flag`, `venomous`, `is_invasive`, `has_audio`), and `UNION` GIN-trigram multi-language search (`q_ids` fast path: **Hindi `बाघ` 27.6 ms**, **Spanish `tigre` 31.2 ms**, **Family `Felidae` 32.2 ms**).
+- Upgraded `api.wildlife_species(tid)` with `reproduction`, `growth_form`, `venomous`, `conservation`, pre-indexed `audio` (top 3 CC recordings ordered by quality A–E), and curated `vernaculars` (up to 30 languages prioritizing Indian & global languages).
+- Upgraded `api.wildlife_park(pid)` with linked `designations` and added `api.wildlife_designations(src, q, lim, off)` (**49.3 ms**).
+- Granted `SELECT` on `species_conservation`, `species_audio`, `protected_designations`, and `species_names` to `web_anon`.
+
 ## 2026-12-20 — Wildlife calls & pre-indexed CC audio (42.1K recordings, 15.8K species)
 - Added `db/import_wildlife_audio.py` pre-indexing **42,147** Creative Commons / CC0 wildlife audio recordings across **15,776** species (up to 3 highest-quality calls per species, **`0`** non-free licences) into `public.species_audio`:
   - **Xeno-canto DwC-A (via GBIF / Naturalis):** **33,580** recordings across **12,022** species (Birds, Orthoptera, Chiroptera, Anura, plus per-recording-verified land mammals).
