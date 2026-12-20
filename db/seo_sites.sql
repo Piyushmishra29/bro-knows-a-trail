@@ -283,6 +283,7 @@ begin
  if site='trails' and kind='pages' then
   select '<url><loc>'||b||'/</loc><priority>1.0</priority></url><url><loc>'||b||'/trails</loc><priority>0.9</priority></url><url><loc>'||b||'/data/</loc><priority>0.5</priority></url>'
    ||coalesce(string_agg('<url><loc>'||b||'/region/'||api.slug(collection)||'</loc><priority>0.8</priority></url>',''),'') into u from (select distinct collection from trails where collection is not null) x;
+  u := u||'<url><loc>'||b||'/best</loc><priority>0.8</priority></url>'||coalesce((select string_agg('<url><loc>'||b||'/best/'||slug||'</loc><priority>0.8</priority></url>','') from collections where collections.site='trails'),'');
  elsif site='trails' and kind='trails' then
   select string_agg('<url><loc>'||b||'/trail/'||id||'-'||api.slug(name)||'</loc></url>','') into u from (select id,name from trails where named order by id offset n*sz limit sz) x;
  elsif site='wildlife' and kind='pages' then
@@ -296,6 +297,7 @@ begin
  elsif site='surf' and kind='pages' then
   select '<url><loc>'||b||'/</loc><priority>1.0</priority></url><url><loc>'||b||'/breaks</loc><priority>0.9</priority></url>'
    ||coalesce(string_agg('<url><loc>'||b||'/region/'||slug||'</loc><priority>0.8</priority></url>',''),'') into u from surf_regions;
+  u := u||'<url><loc>'||b||'/best</loc><priority>0.8</priority></url>'||coalesce((select string_agg('<url><loc>'||b||'/best/'||slug||'</loc><priority>0.8</priority></url>','') from collections where collections.site='surf'),'');
  elsif site='surf' and kind='breaks' then
   select string_agg('<url><loc>'||b||'/break/'||slug||'</loc></url>','') into u from (select slug from surf_spots order by id offset n*sz limit sz) x;
  end if;

@@ -93,3 +93,113 @@ begin
  return null;
 end $$;
 grant execute on function api.card_data(text,text) to web_anon;
+
+-- #107: curated collection pages at /best/<slug>
+create table if not exists collections (
+ slug text primary key, site text not null default 'trails', title text not null, h1 text not null, intro text not null,
+ lon float8, lat float8, radius_km int, near_name text, regions text[], country text, diff text[], month int, min_gain int,
+ surf_regions text[], surf_level text, lim int not null default 30, sort int not null default 100);
+alter table collections add column if not exists max_len float8, add column if not exists max_ele int;
+grant select on collections to web_anon;
+
+create or replace function api.month_in(bm text, m int) returns boolean language sql immutable as $$
+ select coalesce(bool_or(case when a<=b then m between a and b else m>=a or m<=b end),false)
+ from (select array_position(array['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],split_part(trim(r),'-',1)) a,
+              array_position(array['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],coalesce(nullif(split_part(trim(r),'-',2),''),split_part(trim(r),'-',1))) b
+       from unnest(string_to_array(replace(coalesce(bm,''),'–','-'),',')) r) x where a is not null and b is not null $$;
+
+create or replace function api.collection_items(s text) returns json language plpgsql stable as $$
+declare c collections; pt geometry;
+begin
+ select * into c from collections where slug=s; if c.slug is null then return null; end if;
+ if c.site='surf' then
+  return (select json_agg(row_to_json(x)) from (select b.slug,b.name,b.subregion,b.country,b.break_type,b.level,b.best_tide,b.photo_url
+    from surf_spots b where (c.surf_regions is null or b.region_slug=any(c.surf_regions)) and (c.country is null or b.country=c.country)
+      and (c.surf_level is null or b.level=c.surf_level)
+    order by b.is_featured desc nulls last, b.is_curated desc nulls last, (b.photo_url is not null) desc, b.name limit c.lim) x);
+ end if;
+ pt := case when c.lon is not null then st_setsrid(st_makepoint(c.lon,c.lat),4326) end;
+ return (select json_agg(to_jsonb(z) - 'ord' - 'nm' - 'fame' order by z.ord) from (select * from (
+  select y.*, row_number() over (partition by lower(regexp_replace(y.name,'(\s+(trek|trail|fort|climb|hike|hill|steps|path|route))+$','','i')) order by y.ord) nm from (
+   select x.*, row_number() over (order by x.fame desc, x.score desc) ord from (
+    select t.id,t.name,t.collection,t.country,round(t.length_km::numeric,1) len,t.gain_m gain,t.difficulty diff,t.best_months best,t.est_hours,t.score,
+     case when pt is not null then round((st_distance(t.geom::geography,pt::geography)/1000)::numeric) end km,
+     (select thumb from photos p where p.kind='t' and p.ref_id=t.id order by rank limit 1) thumb,
+     (case when t.wiki_title is not null or t.story is not null then 100 else 0 end)
+      + least((select count(*) from photos p where p.kind='t' and p.ref_id=t.id),3)*10
+      + case when t.name ~* '^(EST [0-9]+:|campsite|view ?point)' or t.name ~ ' to ' then 0 else 5 end fame
+    from (select * from trails t0 where t0.named and t0.name !~* '^(untitled|unnamed|no name)'
+          and (c.regions is null or t0.collection=any(c.regions)) and (c.country is null or t0.country=c.country)
+          and (c.diff is null or t0.difficulty=any(c.diff)) and (c.min_gain is null or t0.gain_m>=c.min_gain)
+          and (c.month is null or api.month_in(t0.best_months,c.month))
+          and (c.max_len is null or t0.length_km<=c.max_len) and (c.max_ele is null or t0.max_ele<=c.max_ele)
+          order by case when pt is not null then t0.geom <-> pt end limit case when pt is not null then 1500 else null end) t
+    where pt is null or st_dwithin(t.geom::geography,pt::geography,c.radius_km*1000)) x) y) z
+  where z.nm=1 order by z.ord limit c.lim) z);
+end $$;
+grant execute on function api.collection_items(text) to web_anon;
+
+create or replace function api.seo_best(site text, s text) returns "text/html" language plpgsql stable as $$
+declare c collections; j json; items text; ld text; body text; path text; img text; n int;
+begin
+ select * into c from collections x where x.slug=s and x.site=seo_best.site;
+ if c.slug is null then return api.seo_404(site,'List','/best','See all lists'); end if;
+ j := api.collection_items(s); n := coalesce(json_array_length(j),0); path := '/best/'||c.slug;
+ if site='surf' then
+  select string_agg('<li>'||coalesce('<img src="/'||api.h(ltrim(x->>'photo_url','/'))||'" alt="" loading="lazy" width="96" height="72">','<i></i>')||'<div><a href="/break/'||(x->>'slug')||'">'||api.h(x->>'name')||'</a><span>'||api.h(concat_ws(' · ',nullif(x->>'subregion',''),initcap(x->>'break_type')||' break',initcap(x->>'level'),case when coalesce(x->>'best_tide','all')<>'all' then (x->>'best_tide')||' tide' end))||'</span></div></li>','' order by o),
+         (select 'https://surf.broknowsaspot.online/card/break/'||(j->0->>'slug')||'.jpg')
+    into items, img from json_array_elements(j) with ordinality e(x,o);
+ else
+  select string_agg('<li>'||coalesce('<img src="'||api.h(regexp_replace(x->>'thumb','/(\d+)px-','/330px-'))||'" alt="" loading="lazy" width="96" height="72">','<i></i>')||'<div><a href="/trail/'||(x->>'id')||'-'||api.slug(x->>'name')||'">'||api.h(x->>'name')||'</a><span>'
+     ||api.h(concat_ws(' · ',(x->>'len')||' km',case when x->>'gain' is not null then (x->>'gain')||' m climb' end,x->>'diff',
+        case when x->>'km' is not null then (x->>'km')||' km from '||c.near_name else x->>'collection' end,case when x->>'best' is not null then 'best '||(x->>'best') end))||'</span></div></li>','' order by o),
+         api.seo_base()||'/card/trail/'||(j->0->>'id')||'.jpg'
+    into items, img from json_array_elements(j) with ordinality e(x,o);
+ end if;
+ ld := jsonb_build_object('@context','https://schema.org','@type','ItemList','name',c.h1,'numberOfItems',n,
+   'itemListElement',coalesce((select jsonb_agg(jsonb_build_object('@type','ListItem','position',o,'name',x->>'name',
+      'url',case when site='surf' then api.seo_site_base('surf')||'/break/'||(x->>'slug') else api.seo_base()||'/trail/'||(x->>'id')||'-'||api.slug(x->>'name') end) order by o)
+      from json_array_elements(j) with ordinality e(x,o)),'[]'::jsonb))::text;
+ body := '<section class="wrap"><p class="crumbs"><a href="/best">Lists</a></p><h1>'||api.h(c.h1)||'</h1><p class="lede">'||api.h(c.intro)||'</p>'
+  ||case when n=0 then '<p>Nothing matches this list yet.</p>' else '<ol class="list ranked">'||items||'</ol>' end
+  ||'<p class="note">Picked from open map data and ranked by how good the route looks on paper: length, climb, views and photos. Check access, permits and the weather before you go.</p>'
+  ||'<p class="more"><a href="/best">More lists</a></p></section>';
+ return api.seo_page(site,c.title,c.intro,path,img,ld,body);
+end $$;
+
+create or replace function api.seo_best_hub(site text) returns "text/html" language plpgsql stable as $$
+declare items text;
+begin
+ select string_agg('<li><a href="/best/'||slug||'">'||api.h(h1)||'</a><span>'||api.h(left(intro,120))||case when length(intro)>120 then '…' else '' end||'</span></li>','' order by sort,slug)
+  into items from collections c where c.site=seo_best_hub.site;
+ return api.seo_page(site,case when site='surf' then 'Surf spot lists: best breaks by region and level | Bro Knows A Spot Surf' else 'Trek lists: the best treks near your city | Bro Knows A Trail' end,
+  'Hand-built lists from our maps, ranked by how good each spot looks on paper.','/best',null,null,
+  '<section class="wrap"><h1>'||case when site='surf' then 'Surf spot lists' else 'Trek and hike lists' end||'</h1><ul class="list">'||coalesce(items,'')||'</ul></section>');
+end $$;
+grant execute on function api.seo_best(text,text), api.seo_best_hub(text) to web_anon;
+
+insert into collections (slug,site,title,h1,intro,lon,lat,radius_km,near_name,regions,country,diff,month,min_gain,surf_regions,surf_level,lim,sort) values
+ ('treks-near-bangalore','trails','Best treks near Bangalore (within 200 km) | Bro Knows A Trail','Best treks near Bangalore','The best day and weekend treks within about 200 km of Bangalore, from the Nandi Hills range to the Western Ghats edge. Distance, climb and best season for each.',77.5946,12.9716,200,'Bangalore',null,null,null,null,150,null,null,30,10),
+ ('easy-treks-near-bangalore','trails','Easy treks near Bangalore for beginners | Bro Knows A Trail','Easy treks near Bangalore','Gentle treks and hikes within 200 km of Bangalore that suit first-timers and families.',77.5946,12.9716,200,'Bangalore',null,null,array['Easy','Moderate'],null,null,null,null,30,11),
+ ('treks-near-mumbai','trails','Best treks near Mumbai (within 150 km) | Bro Knows A Trail','Best treks near Mumbai','Forts, ridges and waterfall trails in the Sahyadris within about 150 km of Mumbai.',72.8777,19.0760,150,'Mumbai',null,null,null,null,150,null,null,30,20),
+ ('easy-treks-near-mumbai','trails','Easy treks near Mumbai for beginners | Bro Knows A Trail','Easy treks near Mumbai','Short, beginner-friendly treks within 150 km of Mumbai.',72.8777,19.0760,150,'Mumbai',null,null,array['Easy','Moderate'],null,null,null,null,30,21),
+ ('treks-near-pune','trails','Best treks near Pune (within 120 km) | Bro Knows A Trail','Best treks near Pune','Sahyadri forts and ridge walks within about 120 km of Pune.',73.8567,18.5204,120,'Pune',null,null,null,null,150,null,null,30,30),
+ ('treks-near-delhi','trails','Best treks near Delhi (within 350 km) | Bro Knows A Trail','Best treks near Delhi','Hill treks you can reach from Delhi in a long day or a weekend, mostly in the lower Himalaya.',77.2090,28.6139,350,'Delhi',null,null,null,null,300,null,null,30,40),
+ ('treks-near-hyderabad','trails','Best treks and hikes near Hyderabad | Bro Knows A Trail','Best treks near Hyderabad','Rock hills, forest trails and day hikes within about 250 km of Hyderabad.',78.4867,17.3850,250,'Hyderabad',null,null,null,null,null,null,null,30,50),
+ ('treks-near-chennai','trails','Best treks near Chennai (within 250 km) | Bro Knows A Trail','Best treks near Chennai','Hill treks and forest walks within about 250 km of Chennai.',80.2707,13.0827,250,'Chennai',null,null,null,null,100,null,null,30,60),
+ ('hard-treks-in-himachal-pradesh','trails','Hard treks in Himachal Pradesh | Bro Knows A Trail','Hard treks in Himachal Pradesh','Big-climb Himalayan routes in Himachal Pradesh for fit, experienced trekkers.',null,null,null,null,array['Himachal Pradesh'],null,array['Hard','Very hard'],null,800,null,null,30,70),
+ ('hard-treks-in-uttarakhand','trails','Hard treks in Uttarakhand | Bro Knows A Trail','Hard treks in Uttarakhand','Demanding high-altitude treks in Garhwal and Kumaon.',null,null,null,null,array['Uttarakhand'],null,array['Hard','Very hard'],null,800,null,null,30,80),
+ ('winter-treks-in-india','trails','Best winter treks in India (December to February) | Bro Knows A Trail','Best winter treks in India','Treks that are at their best in January: clear skies in the hills of the south and west, and snow routes in the lower Himalaya.',null,null,null,null,null,'India',null,1,500,null,null,40,90),
+ ('summer-treks-in-the-himalaya','trails','Best summer treks in the Indian Himalaya | Bro Knows A Trail','Best summer treks in the Indian Himalaya','Routes in Himachal, Uttarakhand, Ladakh, Kashmir and Sikkim that open up in June.',null,null,null,null,array['Himachal Pradesh','Uttarakhand','Ladakh','Jammu and Kashmir','Sikkim'],null,null,6,800,null,null,40,100),
+ ('surf-spots-in-india','surf','Surf spots in India: every mapped break | Bro Knows A Spot Surf','Surf spots in India','Beach, reef and point breaks along India''s west coast, the east coast and the Andamans.',null,null,null,null,null,'India',null,null,null,null,null,60,10),
+ ('beginner-surf-spots-in-india','surf','Beginner surf spots in India | Bro Knows A Spot Surf','Beginner surf spots in India','Mellow beach breaks in India that suit your first sessions, most with surf schools nearby.',null,null,null,null,null,'India',null,null,null,null,'beginner',40,20),
+ ('surf-spots-in-bali','surf','Surf spots in Bali and Lombok | Bro Knows A Spot Surf','Surf spots in Bali and Lombok','The reefs of the Bukit, the beach breaks of Canggu and the waves of Lombok.',null,null,null,null,null,null,null,null,null,array['indonesia-bali-lombok'],null,60,30),
+ ('surf-spots-in-sri-lanka','surf','Surf spots in Sri Lanka | Bro Knows A Spot Surf','Surf spots in Sri Lanka','South coast breaks for the northern winter and Arugam Bay for the summer.',null,null,null,null,null,null,null,null,null,array['sri-lanka'],null,40,40)
+on conflict (slug) do update set site=excluded.site,title=excluded.title,h1=excluded.h1,intro=excluded.intro,lon=excluded.lon,lat=excluded.lat,radius_km=excluded.radius_km,
+ near_name=excluded.near_name,regions=excluded.regions,country=excluded.country,diff=excluded.diff,month=excluded.month,min_gain=excluded.min_gain,
+ surf_regions=excluded.surf_regions,surf_level=excluded.surf_level,lim=excluded.lim,sort=excluded.sort;
+
+update collections set max_len=25 where slug like 'treks-near-%' or slug like 'easy-treks-near-%';
+update collections set max_len=15 where slug like 'easy-treks-near-%';
+update collections set max_len=40, max_ele=3000 where slug='winter-treks-in-india';
+update collections set max_len=80 where slug in ('hard-treks-in-himachal-pradesh','hard-treks-in-uttarakhand','summer-treks-in-the-himalaya');
