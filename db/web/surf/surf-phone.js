@@ -43,7 +43,7 @@
     }
     const n=($('#lineup-cnt')?.textContent||'0').trim();
     const dark=document.documentElement.dataset.theme!=='light';
-    row.querySelector('[data-q=saved]').innerHTML='★ Saved spots <em>'+n+'</em>';
+    row.querySelector('[data-q=saved]').innerHTML='<span class="shaka" aria-hidden="true">🤙</span>Saved spots <em>'+n+'</em>';
     row.querySelector('[data-q=theme]').innerHTML=(dark?SUN+'Day mode':MOON+'Night mode');
   }
   function watch(){

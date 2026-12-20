@@ -59,6 +59,7 @@
   .sm-quick button{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.9rem;border-radius:.75rem;border:1px solid rgba(155,231,218,.22);background:rgba(255,255,255,.06);color:#F2E9CE;font:700 .86rem/1 var(--body);cursor:pointer}
   .sm-quick button em{font-style:normal;min-width:1.4rem;padding:.15rem .4rem;border-radius:1rem;background:var(--mint);color:var(--abyss);font-size:.72rem}
   .sm-quick svg{width:1.05rem;height:1.05rem}
+  .sm-quick .shaka{font-size:1.15rem;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 }
 @media (max-width:370px){
   html #top .brand img{width:6.1rem}
