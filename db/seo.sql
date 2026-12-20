@@ -66,6 +66,8 @@ begin
   ||'<a class="btn alt" href="/trail/'||t.id||'-'||api.slug(n)||'.gpx" download>Download GPX</a>'
   ||'<a class="btn alt" href="https://www.google.com/maps/dir/?api=1&amp;destination='||round(st_y(st)::numeric,5)||','||round(st_x(st)::numeric,5)||'" rel="noopener" target="_blank">Directions to the start</a>'
   ||'<span>Live map, 3D terrain and elevation profile. The GPX works in Gaia, OsmAnd, Komoot, Strava and most GPS watches. Free, no sign-up.</span></p>'
+  ||'<details class="embed"><summary>Embed this map on your site</summary><p>Copy this into your blog or website. The map stays up to date and links back here.</p><textarea readonly rows="3" onclick="this.select()" aria-label="Embed code">'
+  ||api.h('<iframe src="'||api.seo_base()||'/embed/trail/'||t.id||'" width="100%" height="420" style="border:0;border-radius:12px" loading="lazy" title="'||n||' map"></iframe>')||'</textarea></details>'
   ||'<h2>About the route</h2><p>'||api.h(coalesce(nullif(t.description,''),'A '||round(t.length_km::numeric,1)||' km '||coalesce(lower(t.route_type)||' ','')||'route'||coalesce(' that climbs '||t.gain_m||' m','')||coalesce(', from about '||t.min_ele||' m to '||t.max_ele||' m','')||'.'))||coalesce(' '||api.h(t.terrain_note),'')||'</p>'
   ||coalesce('<p>'||api.h(t.story)||coalesce(' <a href="'||api.h(t.wiki_url)||'" rel="noopener nofollow">Wikipedia</a> (CC BY-SA).','')||'</p>','')
   ||'<ul class="along">'||coalesce('<li>Surface: '||api.h(t.surface)||'</li>','')||coalesce('<li>Total descent: '||t.descent_m||' m</li>','')
