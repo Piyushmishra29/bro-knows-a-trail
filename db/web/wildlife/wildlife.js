@@ -3,6 +3,10 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString('en-IN');
+const fmtPop=n=>{n=Number(n);if(!n||n<=0)return '';if(n>=1e9)return (n/1e9).toFixed(2).replace(/\.?0+$/,'')+'B';if(n>=1e6)return (n/1e6).toFixed(1).replace(/\.0$/,'')+'M';if(n>=1e4)return (n/1e3).toFixed(1).replace(/\.0$/,'')+'K';return Math.round(n).toLocaleString('en-US')};
+const fmtMass=g=>{g=Number(g);if(!g||g<=0)return '';if(g>=1e6)return (g/1e6).toFixed(2).replace(/\.?0+$/,'')+' t';if(g>=1e3)return (g/1e3).toFixed(g>=1e4?0:1).replace(/\.0$/,'')+' kg';return (g>=10?Math.round(g):g.toFixed(1))+' g'};
+const fmtLen=cm=>{cm=Number(cm);if(!cm||cm<=0)return '';if(cm>=100)return (cm/100).toFixed(2).replace(/\.?0+$/,'')+' m';return cm.toFixed(cm>=10?0:1).replace(/\.0$/,'')+' cm'};
+const fmtBiomass=t=>{t=Number(t);if(!t||t<=0)return '';if(t>=1e6)return (t/1e6).toFixed(2).replace(/\.?0+$/,'')+' Mt';if(t>=1e3)return (t/1e3).toFixed(1).replace(/\.0$/,'')+'K t';return Math.round(t).toLocaleString('en-US')+' t'};
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const LL_KEY='bkw.lifelist.v1';
 function loadLL(){
@@ -447,7 +451,7 @@ async function loadRegionSpecies(reset=true){
         <div class="sp-body">
           <b>${esc(s.common_name)}</b>
           <i>${esc(s.sci_name)}</i>
-          ${(s.peak_months||s.climate_zone)?`<div class="sp-specs-pills">${s.peak_months?`<span class="pk">${esc(s.peak_months)}</span>`:''}${s.climate_zone?`<span class="cz">${esc(s.climate_zone)}</span>`:''}</div>`:''}
+          ${(s.pop_estimate||s.peak_months||s.climate_zone||s.diet)?`<div class="sp-specs-pills">${s.pop_estimate?`<span class="pop">~${esc(fmtPop(s.pop_estimate))} wild</span>`:''}${s.peak_months?`<span class="pk">${esc(s.peak_months)}</span>`:''}${s.climate_zone?`<span class="cz">${esc(s.climate_zone)}</span>`:''}${s.diet?`<span>${esc(s.diet.split('(')[0].trim())}</span>`:''}</div>`:''}
           <div class="sp-meta"><span><strong>${fmt(s.obs_count)}</strong> obs</span><span>Field card →</span></div>
         </div>
       </a>
@@ -882,14 +886,28 @@ async function openSpecies(tid){
           const hasLat=s.lat_min!=null&&s.lat_max!=null;
           const fmtLat=v=>`${Math.abs(Number(v)).toFixed(1)}°${Number(v)>=0?'N':'S'}`;
           const latSpan=hasLat?`${fmtLat(s.lat_min)} – ${fmtLat(s.lat_max)}`:'';
-          if(!s.peak_months&&!s.climate_zone&&!s.hemisphere&&!hasLat&&!s.family)return '';
-          return `<div class="sp-spec-grid" style="margin-top:.75rem">
-            ${s.peak_months?`<div class="sp-spec-card"><small>Peak season</small><b>${esc(s.peak_months)}</b></div>`:''}
-            ${s.climate_zone?`<div class="sp-spec-card"><small>Climate zone</small><b>${esc(s.climate_zone)}</b></div>`:''}
-            ${s.hemisphere?`<div class="sp-spec-card"><small>Hemisphere</small><b>${esc(s.hemisphere)}</b></div>`:''}
-            ${latSpan?`<div class="sp-spec-card"><small>Latitude span</small><b>${esc(latSpan)}</b></div>`:''}
-            ${s.family?`<div class="sp-spec-card"><small>Family</small><b>${esc(s.family)}</b></div>`:''}
-          </div>`;
+          const popRange=(s.pop_low&&s.pop_high)?` (${fmtPop(s.pop_low)}–${fmtPop(s.pop_high)})`:'';
+          const depthStr=(s.depth_max_m!=null)?`${s.depth_min_m!=null?s.depth_min_m:0}–${fmt(s.depth_max_m)} m`:'';
+          const cards=[
+            s.pop_estimate?['Wild population',`~${fmtPop(s.pop_estimate)}${popRange}`,s.pop_source||'']:null,
+            s.biomass_tonnes?['Global biomass',fmtBiomass(s.biomass_tonnes),'Greenspoon et al. 2023']:null,
+            s.mass_g?['Adult weight',fmtMass(s.mass_g),'']:null,
+            s.length_cm?['Body / max length',fmtLen(s.length_cm),'']:null,
+            s.lifespan_yr?['Max lifespan',`${Number(s.lifespan_yr).toFixed(s.lifespan_yr>=10?0:1)} yrs`,'']:null,
+            depthStr?['Depth range',depthStr,'FishBase v24.07']:null,
+            s.habitat?['Habitat',s.habitat,'']:null,
+            s.diet?['Diet',s.diet,'']:null,
+            s.activity?['Activity cycle',s.activity,'']:null,
+            s.migration?['Migration',s.migration,'']:null,
+            s.vulnerability!=null?['Fishing vulnerability',`${Number(s.vulnerability).toFixed(0)} / 100`,'FishBase v24.07']:null,
+            s.peak_months?['Peak season',s.peak_months,'']:null,
+            s.climate_zone?['Climate zone',s.climate_zone,'']:null,
+            s.hemisphere?['Hemisphere',s.hemisphere,'']:null,
+            latSpan?['Latitude span',latSpan,'']:null,
+            s.family?['Family',s.family,'']:null,
+          ].filter(Boolean);
+          if(!cards.length)return '';
+          return `<div class="sp-spec-grid" style="margin-top:.75rem">${cards.map(([k,v,tip])=>`<div class="sp-spec-card"${tip?` title="${esc(tip)}"`:''}><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>${s.pop_source?`<p style="font-size:.7rem;color:var(--dim);margin:.15rem 0 .4rem">Population source: ${esc(s.pop_source)}</p>`:''}`;
         })()}
         <div class="sp-acts">
           <button type="button" class="btn outline${LL.spotted[String(s.taxon_id)]?' on-sp':''}" id="sp-btn-sp">${LL.spotted[String(s.taxon_id)]?'✓ Spotted':'+ Mark Spotted'}</button>
@@ -1438,6 +1456,23 @@ function renderSpotlight(sp){
       </div>
     </a>`).join('');
     $$('a[data-tid]',spCr).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
+  }
+  const spPop=$('#spot-pop');
+  if(spPop&&Array.isArray(sp.rarest_by_pop)&&sp.rarest_by_pop.length){
+    spPop.innerHTML=sp.rarest_by_pop.map(s=>`<a class="sp-card" href="#s/${s.taxon_id}" data-tid="${s.taxon_id}">
+      <div class="sp-ph">
+        ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" loading="lazy">`:`<div class="noimg">${esc(s.taxon_group)}</div>`}
+        <span class="grp">${esc(s.taxon_group)}</span>
+        ${s.iucn_status&&IUCN_LABEL[s.iucn_status]?`<span class="iucn ${esc(s.iucn_status)}">${esc(s.iucn_status)}</span>`:''}
+      </div>
+      <div class="sp-body">
+        <b>${esc(s.common_name)}</b>
+        <i>${esc(s.sci_name)}</i>
+        <div class="sp-specs-pills"><span class="pop">~${esc(fmtPop(s.pop_estimate))} wild</span>${s.habitat?`<span>${esc(s.habitat.split('·')[0].trim())}</span>`:''}</div>
+        <div class="sp-meta"><span>${esc(s.pop_source?s.pop_source.split('(')[0].trim():'')}</span><span>View →</span></div>
+      </div>
+    </a>`).join('');
+    $$('a[data-tid]',spPop).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
   }
 }
 

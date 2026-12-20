@@ -2,6 +2,12 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife UI: global population badges, biological specs & rarest populations spotlight
+- Added **Smallest known wild populations** grid (`#spot-pop`) inside Global Wildlife Spotlight (`wildlife.js?v=23`, `wildlife.css?v=16`).
+- Added `Sort: Smallest population` (`pop_asc`) and `Sort: Largest population` (`pop_desc`) options to `#sp-sort` plus `~pop wild` amber pills & diet pills on species cards.
+- Expanded the **Global Specs** grid on species full pages (`openSpecies`, integrated with the `9c5673e` research side panel) to display wild population (+ 95% range & source), global biomass, adult weight, max length, max lifespan, fish depth range, habitat, diet, activity cycle, migration, and fishing vulnerability.
+- Added AVONET, COMBINE, FishBase v24.07, and PNAS Global Abundance credits to the wildlife footer.
+
 ## 2026-12-20 — Wildlife API: global population counts, biological traits & population sorting
 - Added `species_with_population` (`13,260`) and `species_with_traits` (`47,913`) to `public.wildlife_stats_mv` (**17.5 ms** warm).
 - Added `rarest_by_pop` (12 threatened, photographed species across distinct families with smallest known wild populations) to `public.wildlife_spotlight_mv` (**1.4 ms** warm).

@@ -469,6 +469,7 @@ a{color:inherit}
 .sp-specs-pills span{padding:.14rem .42rem;border-radius:2rem;font:700 .62rem/1.2 var(--body);background:var(--sand);color:#2D382F}
 .sp-specs-pills span.pk{background:#E1F2E8;color:#17533A}
 .sp-specs-pills span.cz{background:#E8F0F2;color:#1F4F56}
+.sp-specs-pills span.pop{background:#FEF3C7;color:#92400E}
 .sp-spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.8rem,1fr));gap:.55rem;margin-bottom:.65rem}
 .sp-spec-card{padding:.6rem .75rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card)}
 .sp-spec-card small{display:block;font:800 .62rem/1.1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.25rem}

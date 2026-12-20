@@ -6,7 +6,7 @@
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=15">
+<link rel="stylesheet" href="wildlife.css?v=16">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -82,6 +82,8 @@
       <div class="season-row" id="spot-parks"></div>
       <h3 class="spot-sub">Critically Endangered across all life</h3>
       <div class="spot-cr-grid" id="spot-cr"></div>
+      <h3 class="spot-sub">Smallest known wild populations</h3>
+      <div class="spot-cr-grid" id="spot-pop"></div>
     </div>
   </section>
 
@@ -121,6 +123,8 @@
           </select>
           <select id="sp-sort" aria-label="Sort species">
             <option value="iucn">Sort: IUCN priority</option>
+            <option value="pop_asc">Sort: Smallest population</option>
+            <option value="pop_desc">Sort: Largest population</option>
             <option value="obs">Sort: Most observed</option>
             <option value="rare">Sort: Rarest</option>
             <option value="alpha">Sort: A–Z</option>
@@ -312,6 +316,10 @@
         <a href="https://power.larc.nasa.gov" rel="noopener">NASA POWER<small>30-yr climate normals</small></a>
         <a href="https://open-meteo.com" rel="noopener">Open-Meteo<small>Live weather · CC BY 4.0</small></a>
         <a href="https://en.wikipedia.org" rel="noopener">Wikipedia<small>Park background · CC BY-SA</small></a>
+        <a href="https://zenodo.org/records/4723365" rel="noopener">PNAS Global Abundance<small>Birds &amp; Mammals · CC BY 4.0</small></a>
+        <a href="https://figshare.com/articles/dataset/AVONET_morphological_ecological_and_geographical_data_for_all_birds_Tobias_et_al_2022_Ecology_Letters_doi_https_doi_org_10_111_ele_13898_/16586228" rel="noopener">AVONET<small>11,009 bird traits · CC BY 4.0</small></a>
+        <a href="https://figshare.com/articles/dataset/COMBINE_a_Coalesced_Mammal_Database_of_Intrinsic_and_extrinsic_traits/13028255" rel="noopener">COMBINE<small>6,234 mammal traits · CC BY 4.0</small></a>
+        <a href="https://www.fishbase.org" rel="noopener">FishBase v24.07<small>35,700+ fish specs</small></a>
         <a href="https://maplibre.org" rel="noopener">MapLibre GL JS<small>BSD-3-Clause</small></a>
       </div></section>
     </div>
@@ -328,6 +336,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=28"></script>
-<script src="wildlife.js?v=22"></script>
+<script src="wildlife.js?v=23"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>
