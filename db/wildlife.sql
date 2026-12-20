@@ -16,7 +16,9 @@ create materialized view public.wildlife_stats_mv as
   with grp_cat as (
     select
       taxon_group,
-      count(*) as cnt
+      count(*) as cnt,
+      count(*) filter (where coalesce(total_obs,0) > 0) as obs_cnt,
+      count(*) filter (where coalesce(total_obs,0) = 0) as unobs_cnt
     from species_catalog
     group by taxon_group
   ),
@@ -24,6 +26,7 @@ create materialized view public.wildlife_stats_mv as
     select
       count(*) as unique_species,
       count(*) filter (where coalesce(total_obs,0) > 0) as observed_species,
+      count(*) filter (where coalesce(total_obs,0) = 0) as unobserved_species,
       count(*) filter (where local_photo is not null) as webp_photos,
       count(*) filter (where coalesce(local_photo, orig_photo_url) is not null) as photos_total,
       count(*) filter (where pop_estimate is not null) as species_with_population,
@@ -76,6 +79,7 @@ create materialized view public.wildlife_stats_mv as
     'region_species_rows', (select count(*) from region_species),
     'unique_species', ct.unique_species,
     'observed_species', ct.observed_species,
+    'unobserved_species', ct.unobserved_species,
     'webp_photos', ct.webp_photos,
     'photos_total', ct.photos_total,
     'species_with_population', ct.species_with_population,
@@ -95,6 +99,38 @@ create materialized view public.wildlife_stats_mv as
       'Fungi', coalesce((select cnt from grp_cat where taxon_group='Fungi'), 0),
       'Flora', coalesce((select cnt from grp_cat where taxon_group='Flora'), 0),
       'Microbes & Algae', coalesce((select cnt from grp_cat where taxon_group='Microbes & Algae'), 0)
+    ),
+    'observed_by_group', json_build_object(
+      'Animals', coalesce((select obs_cnt from grp_cat where taxon_group='Animals'), 0),
+      'Bats', coalesce((select obs_cnt from grp_cat where taxon_group='Bats'), 0),
+      'Birds', coalesce((select obs_cnt from grp_cat where taxon_group='Birds'), 0),
+      'Insects', coalesce((select obs_cnt from grp_cat where taxon_group='Insects'), 0),
+      'Reptiles', coalesce((select obs_cnt from grp_cat where taxon_group='Reptiles'), 0),
+      'Amphibians', coalesce((select obs_cnt from grp_cat where taxon_group='Amphibians'), 0),
+      'Arachnids', coalesce((select obs_cnt from grp_cat where taxon_group='Arachnids'), 0),
+      'Fish', coalesce((select obs_cnt from grp_cat where taxon_group='Fish'), 0),
+      'Mollusks', coalesce((select obs_cnt from grp_cat where taxon_group='Mollusks'), 0),
+      'Crustaceans', coalesce((select obs_cnt from grp_cat where taxon_group='Crustaceans'), 0),
+      'Invertebrates', coalesce((select obs_cnt from grp_cat where taxon_group='Invertebrates'), 0),
+      'Fungi', coalesce((select obs_cnt from grp_cat where taxon_group='Fungi'), 0),
+      'Flora', coalesce((select obs_cnt from grp_cat where taxon_group='Flora'), 0),
+      'Microbes & Algae', coalesce((select obs_cnt from grp_cat where taxon_group='Microbes & Algae'), 0)
+    ),
+    'unobserved_by_group', json_build_object(
+      'Animals', coalesce((select unobs_cnt from grp_cat where taxon_group='Animals'), 0),
+      'Bats', coalesce((select unobs_cnt from grp_cat where taxon_group='Bats'), 0),
+      'Birds', coalesce((select unobs_cnt from grp_cat where taxon_group='Birds'), 0),
+      'Insects', coalesce((select unobs_cnt from grp_cat where taxon_group='Insects'), 0),
+      'Reptiles', coalesce((select unobs_cnt from grp_cat where taxon_group='Reptiles'), 0),
+      'Amphibians', coalesce((select unobs_cnt from grp_cat where taxon_group='Amphibians'), 0),
+      'Arachnids', coalesce((select unobs_cnt from grp_cat where taxon_group='Arachnids'), 0),
+      'Fish', coalesce((select unobs_cnt from grp_cat where taxon_group='Fish'), 0),
+      'Mollusks', coalesce((select unobs_cnt from grp_cat where taxon_group='Mollusks'), 0),
+      'Crustaceans', coalesce((select unobs_cnt from grp_cat where taxon_group='Crustaceans'), 0),
+      'Invertebrates', coalesce((select unobs_cnt from grp_cat where taxon_group='Invertebrates'), 0),
+      'Fungi', coalesce((select unobs_cnt from grp_cat where taxon_group='Fungi'), 0),
+      'Flora', coalesce((select unobs_cnt from grp_cat where taxon_group='Flora'), 0),
+      'Microbes & Algae', coalesce((select unobs_cnt from grp_cat where taxon_group='Microbes & Algae'), 0)
     ),
     'regions', rt.regions,
     'trails_in_parks', (select count(*) from trails where park_name is not null),
@@ -353,7 +389,8 @@ begin
                peak_months, climate_zone, family,
                pop_estimate, mass_g, length_cm, habitat, diet
         from species_catalog
-        where (grp = '' or lower(grp) = 'all' or lower(taxon_group) = lower(grp))
+        where coalesce(total_obs, 0) > 0
+          and (grp = '' or lower(grp) = 'all' or lower(taxon_group) = lower(grp))
           and (not threatened_only or coalesce(iucn_rank, 4) < 4)
           and (iucn_f = '' or upper(iucn_status) = upper(iucn_f))
           and (cz = '' or climate_zone = cz)
@@ -469,6 +506,47 @@ begin
     )
   );
 end $$;
+
+create or replace function api.wildlife_unobserved_species(
+  grp text default '',
+  iucn_f text default '',
+  q text default '',
+  lim int default 48,
+  off int default 0
+) returns json language sql stable as $$
+  with f as (
+    select taxon_id, common_name, sci_name, taxon_group,
+           kingdom, phylum, taxon_class, taxon_order, family,
+           iucn_status, habitat, diet, mass_g, length_cm, pop_estimate, inat_url
+    from species_catalog
+    where coalesce(total_obs, 0) = 0
+      and (grp = '' or lower(grp) = 'all' or lower(taxon_group) = lower(grp))
+      and (iucn_f = '' or upper(iucn_status) = upper(iucn_f))
+      and (q = '' or common_name ilike '%'||q||'%' or sci_name ilike '%'||q||'%' or family ilike '%'||q||'%' or taxon_order ilike '%'||q||'%')
+  )
+  select json_build_object(
+    'total', (select count(*) from f),
+    'items', coalesce((
+      select json_agg(json_build_object(
+        'taxon_id', taxon_id, 'common_name', common_name, 'sci_name', sci_name,
+        'taxon_group', taxon_group, 'kingdom', kingdom, 'phylum', phylum,
+        'taxon_class', taxon_class, 'taxon_order', taxon_order, 'family', family,
+        'iucn_status', iucn_status, 'habitat', habitat, 'diet', diet,
+        'mass_g', mass_g, 'length_cm', length_cm, 'pop_estimate', pop_estimate,
+        'inat_url', inat_url
+      ))
+      from (
+        select * from f
+        order by
+          (case iucn_status when 'EX' then 0 when 'EW' then 1 when 'CR' then 2 when 'EN' then 3 when 'VU' then 4 when 'NT' then 5 else 6 end),
+          (common_name <> sci_name) desc,
+          (pop_estimate is not null or mass_g is not null or length_cm is not null) desc,
+          taxon_id asc
+        limit least(greatest(lim,1), 150) offset greatest(off,0)
+      ) s
+    ), '[]'::json)
+  );
+$$;
 
 create or replace function api.wildlife_species(tid int) returns json language sql stable as $$
   select json_build_object(

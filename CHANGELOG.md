@@ -2,6 +2,11 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife API: separate unobserved taxonomy archive (667K taxa)
+- Added `unobserved_species` (`667,089`), `observed_by_group`, and `unobserved_by_group` to `public.wildlife_stats_mv` (**17.9 ms** warm).
+- Filtered `api.wildlife_region_species(reg='all')` strictly to observed species (`total_obs > 0`, **478,536** species, **98.2%** local WebP cached).
+- Added `api.wildlife_unobserved_species(grp, iucn_f, q, lim, off)` (**239–858 ms**) backed by partial indexes (`species_catalog_obs_grp_idx`, `species_catalog_unobs_grp_idx`, `species_catalog_unobs_iucn_idx`), ordering Extinct/Threatened (`EX`, `EW`, `CR`, `EN`, `VU`, `NT`), English-named, and trait-enriched taxa first.
+
 ## 2026-12-20 — Wildlife UI: global population badges, biological specs & rarest populations spotlight
 - Added **Smallest known wild populations** grid (`#spot-pop`) inside Global Wildlife Spotlight (`wildlife.js?v=23`, `wildlife.css?v=16`).
 - Added `Sort: Smallest population` (`pop_asc`) and `Sort: Largest population` (`pop_desc`) options to `#sp-sort` plus `~pop wild` amber pills & diet pills on species cards.
