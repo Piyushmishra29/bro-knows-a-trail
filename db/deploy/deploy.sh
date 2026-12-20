@@ -48,6 +48,14 @@ ssh "$HOST" "cd $DEST && [ -f .env ] || (umask 077; echo POSTGRES_PASSWORD=\$(op
 
 if [ "$MODE" = "--db" ]; then
   ssh "$HOST" "cd $DEST && docker compose up -d db"
+  # pre-flight: nothing raw or unlicensed goes live
+  lq() { (cd "$DB" && docker compose exec -T db psql -U trails -d trails -Atc "$1" </dev/null); }
+  RAW="$(lq 'select count(*) from trails t where not exists (select 1 from trail_curation c where c.id=t.id)')"
+  [ "$RAW" = 0 ] || { echo "PRE-FLIGHT FAILED: $RAW trails have not been through the clean-up (run curate.sql and curate_apply.sh). Nothing was pushed."; exit 1; }
+  BAD="$(lq "select count(*) from species_catalog where local_photo is not null and not public.wl_free(photo_attr)")"
+  [ "$BAD" = 0 ] || { echo "PRE-FLIGHT FAILED: $BAD stored wildlife photos fail the licence rule (run wildlife_licence.sql). Nothing was pushed."; exit 1; }
+  echo "pre-flight passed: every listed trail is curated, every stored wildlife photo is freely licensed"
+  WANTC="$(lq 'select count(distinct country) from trails')"
   DUMP="$(mktemp -d)/trails.dump"
   WANT="$(cd "$DB" && docker compose exec -T db psql -U trails -d trails -Atc 'select count(*) from trails')"
   (cd "$DB" && docker compose exec -T db pg_dump -U trails -d trails -Fc -Z 6 \
@@ -75,10 +83,21 @@ echo "restored $GOT trails into trails_new"
 REMOTE
 fi
 
-rsync -az --delete --exclude trips/concepts "$DB/web/" "$HOST:$DEST/web/"
+rsync -az --delete --exclude trips/concepts --exclude '*.tmp' "$DB/web/" "$HOST:$DEST/web/"
 # test the new web server config in a throwaway container first; a rejected config never reaches the live site
 rsync -az "$HERE/nginx.prod.conf" "$HOST:$DEST/nginx.prod.conf.new"
 ssh "$HOST" "cd $DEST && if [ -f secrets/pulse.conf ] && docker network inspect trails_inner >/dev/null 2>&1; then docker run --rm --network trails_inner -v $DEST/nginx.prod.conf.new:/etc/nginx/conf.d/default.conf:ro -v $DEST/secrets/pulse.conf:/etc/nginx/secrets/pulse.conf:ro nginx:alpine nginx -t >/dev/null 2>nginx-test.log || { cat nginx-test.log; rm -f nginx.prod.conf.new; echo 'CONFIG REJECTED: live site left untouched'; exit 1; }; fi; cat nginx.prod.conf.new > nginx.prod.conf; rm -f nginx.prod.conf.new" || exit 1
 
 if [ "$MODE" = "--db" ]; then echo "$SWAP" | remote "FROM=trails_new"; fi
 ssh "$HOST" "cd $DEST && docker compose up -d && docker compose exec -T web nginx -s reload && sleep 2 && docker compose ps --format '{{.Name}} {{.Status}}' && docker exec site-trails wget -qO- 'http://127.0.0.1/api/rpc/areas' | head -c 120"
+
+# after every push: each site must answer, and after a database push the live counts must match this machine
+echo; FAIL=0
+for u in https://trails.broknowsaspot.online/ https://trails.broknowsaspot.online/data/ https://wildlife.broknowsaspot.online/ https://surf.broknowsaspot.online/ https://broknowsaspot.online/ https://trails.broknowsaspot.online/api/rpc/wildlife_stats https://trails.broknowsaspot.online/api/rpc/data_stats; do
+  c="$(curl -s -m 40 -o /dev/null -w '%{http_code}' "$u" || true)"; if [ "$c" = 200 ]; then echo "ok   $u"; else echo "FAIL $u ($c)"; FAIL=1; fi
+done
+if [ "$MODE" = "--db" ]; then
+  LIVE="$(curl -s -m 40 https://trails.broknowsaspot.online/api/rpc/areas | python3 -I -c 'import json,sys;d=json.load(sys.stdin);print(sum(r["trails"] for r in d),len({r["country"] for r in d}))' || true)"
+  if [ "$LIVE" = "$WANT $WANTC" ]; then echo "ok   live serves $WANT trails in $WANTC countries"; else echo "FAIL live serves '$LIVE', expected '$WANT $WANTC'"; FAIL=1; fi
+fi
+if [ "$FAIL" = 0 ]; then echo "POST-DEPLOY CHECKS PASSED"; else echo "POST-DEPLOY CHECKS FAILED: see the lines above; deploy.sh <host> --rollback restores the previous database"; exit 1; fi
