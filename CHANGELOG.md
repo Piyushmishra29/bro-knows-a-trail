@@ -2,6 +2,13 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife specs: global seasonality, climate zones, range bboxes & 21-country catch-up
+- Added `db/enrich_global_wildlife_specs.py` (reuses local `observations.csv.gz` + `iucn-latest.zip`, zero large downloads).
+- Enriched **475,720** observed species with `monthly_obs[12]`, `lat_min`/`lat_max`/`lon_min`/`lon_max`, `climate_zone` (Tropical/Subtropical/Temperate/Subarctic-Alpine/Polar/Widespread), and `hemisphere` (**337,122** with `peak_months`).
+- Backfilled **8,258** missing English common names from IUCN (bringing total English names to **177,150**).
+- Caught up **1,814 / 1,814** newly added parks across 21 countries with NASA POWER 30-year climate normals and populated **1,718** new parks with **186,305** `park_species` rows (**28,518** parks with species across **86** countries).
+- Added BTREE & `pg_trgm` indexes on `family`, `climate_zone`, and `taxon_order`.
+
 ## 2026-12-20 — Wildlife photos: DB-safe 96-thread local WebP cache fetcher
 - Added `db/wildlife_fetch_all_webp.py`: builds its queue purely from the local `species_catalog.tsv.gz` checkpoint (zero DB connections or locks while downloading so concurrent `pg_dump` / uploads stay unaffected).
 - Downloaded and converted **407,264** missing CC/PD photos to 420px WebP (`quality=74`) at **276.2 img/s**, bringing local WebP coverage to **469,994 / 477,425** photographed species (**98.4%**, 11 GB).
