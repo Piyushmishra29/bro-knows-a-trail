@@ -36,6 +36,7 @@ services:
       PGRST_DB_URI: postgres://trails:${POSTGRES_PASSWORD}@db/trails
       PGRST_DB_SCHEMAS: api
       PGRST_DB_ANON_ROLE: web_anon
+      PGRST_OPENAPI_MODE: disabled  # do not publish a listing of every function (#105)
     depends_on:
       db: {condition: service_healthy}
     networks: [inner]
