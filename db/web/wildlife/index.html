@@ -7,7 +7,7 @@
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../api/rpc/wildlife_stats" as="fetch" crossorigin="anonymous"><link rel="preload" href="../api/rpc/wildlife_regions" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=26">
+<link rel="stylesheet" href="wildlife.css?v=29">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -47,7 +47,8 @@
         <div id="hsearch">
           <div class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <input id="hq" type="search" placeholder="Find a tiger reserve, national park, bat, bird or state" autocomplete="off" aria-label="Search parks and species">
+            <input id="hq" type="search" placeholder="Find a tiger reserve, national park, bat, bird or state" autocomplete="off" aria-label="Search parks and species" role="combobox" aria-expanded="false" aria-controls="hsug" aria-autocomplete="list">
+            <div id="hsug" role="listbox" aria-label="Suggestions" hidden></div>
           </div>
         </div>
         <p class="hchips" id="hchips">Try <button type="button" data-jump="Serengeti">Serengeti</button><button type="button" data-jump="Yellowstone">Yellowstone</button><button type="button" data-jump="Corbett">Jim Corbett</button><button type="button" data-jump="Kruger">Kruger</button><button type="button" data-jump="Blue Mountains">Blue Mountains</button><button type="button" data-jump="Galápagos">Galápagos</button><button type="button" data-jump="Banff">Banff</button><button type="button" data-jump="Fiordland">Fiordland</button><a class="go-map" href="#species-guide">browse <span id="chip-sp-cnt">all</span> species</a><a class="go-map" href="#explore">or open the reserve map</a></p>
@@ -432,6 +433,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=28"></script>
-<script src="wildlife.js?v=36"></script>
+<script src="wildlife.js?v=40"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

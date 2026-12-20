@@ -1805,10 +1805,40 @@ let qT=0,sqT=0;
 $('#q').oninput=e=>{const v=e.target.value;const hq=$('#hq');if(hq&&hq.value!==v)hq.value=v;clearTimeout(qT);qT=setTimeout(()=>{S.q=v.trim();loadParks(true)},260)};
 const hqEl=$('#hq');
 if(hqEl){
-  hqEl.oninput=e=>{const v=e.target.value;$('#q').value=v;clearTimeout(qT);qT=setTimeout(()=>{S.q=v.trim();loadParks(true)},260)};
+  // suggestions under the hero search: reserves from the loaded index, species from the catalogue
+  const sug=$('#hsug');let sgT=0,sgN=0,sgI=-1;
+  const sgOpts=()=>$$('#hsug [role=option]');
+  const sgRow=hqEl.closest('.hrow'),sgHero=$('#lhero');
+  const sgFit=()=>{if(sgRow)sgRow.classList.add('sg-open');if(sgHero){const room=sgHero.getBoundingClientRect().bottom-hqEl.getBoundingClientRect().bottom-14;sug.style.maxHeight=Math.max(176,Math.min(room,innerHeight*.6,440))+'px'}};
+  const sgClose=()=>{if(sgRow)sgRow.classList.remove('sg-open');sug.hidden=true;sgI=-1;hqEl.setAttribute('aria-expanded','false');hqEl.removeAttribute('aria-activedescendant')};
+  const sgMark=i=>{const o=sgOpts();if(!o.length)return;sgI=(i+o.length)%o.length;o.forEach((x,k)=>x.setAttribute('aria-selected',k===sgI));hqEl.setAttribute('aria-activedescendant',o[sgI].id);o[sgI].scrollIntoView({block:'nearest'})};
+  const sgPick=o=>{if(!o)return;const t=o.dataset.t,id=+o.dataset.id;sgClose();hqEl.blur();if(t==='park')openPark(id);else if(t==='sp')openSpecies(id);else hqEl.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))};
+  const sgParks=v=>{const t=v.toLowerCase(),out=[];for(const p of S.globeIdx||[]){const n=(p.n||'').toLowerCase(),i=n.indexOf(t);if(i<0)continue;
+      const pos=i===0?0:n[i-1]===' '?1:2;out.push([pos===2?100:(p.k==='national_park'||p.k==='tiger_reserve'?0:10)+pos,-(p.a||0),p])}
+    return out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,4).map(x=>x[2])};
+  const sgDraw=(v,parks,sp,busy)=>{let k=0;const row=(t,id,inner)=>`<div class="sg-o" role="option" id="sg-${k++}" aria-selected="false" data-t="${t}" data-id="${id}">${inner}</div>`;
+    let html='';
+    if(parks.length)html+=`<p class="sg-h">Reserves</p>`+parks.map(p=>row('park',p.id,`<span class="sg-ic pk" aria-hidden="true"></span><span class="sg-t"><b>${esc(p.n)}</b><small>${esc([KIND_LABEL[p.k]||'Reserve',p.c].filter(Boolean).join(', '))}</small></span>`)).join('');
+    if(sp.length)html+=`<p class="sg-h">Species</p>`+sp.map(s=>row('sp',s.id,`${s.photo?`<img class="sg-ic" src="${esc(s.photo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="sg-ic" aria-hidden="true"></span>`}<span class="sg-t"><b>${esc(s.name)}</b><small><i>${esc(s.sci)}</i>, ${esc(s.group==='Animals'?'Mammals':s.group)}</small></span>${['CR','EN','VU'].includes(s.iucn)?`<span class="sg-st">${esc(s.iucn)}</span>`:''}`)).join('');
+    if(!parks.length&&!sp.length)html+=`<p class="sg-h">${busy?'Searching':'No reserve or species by that name'}</p>`;
+    html+=row('all',0,`<span class="sg-ic all" aria-hidden="true"></span><span class="sg-t"><b>Search everything for “${esc(v)}”</b></span>`);
+    sug.innerHTML=html;sug.hidden=false;sgFit();sgI=-1;hqEl.setAttribute('aria-expanded','true')};
+  const sgRun=()=>{const v=hqEl.value.trim();if(v.length<2){sgClose();return}const n=++sgN,parks=sgParks(v);sgDraw(v,parks,[],true);
+    api('wildlife_suggest',{q:v,lim:5}).then(sp=>{if(n===sgN&&document.activeElement===hqEl)sgDraw(v,parks,Array.isArray(sp)?sp:[],false)}).catch(()=>{if(n===sgN)sgDraw(v,parks,[],false)})};
+  sug.addEventListener('pointerdown',e=>e.preventDefault());
+  sug.addEventListener('click',e=>sgPick(e.target.closest('[role=option]')));
+  hqEl.addEventListener('focus',()=>{if(innerWidth<720)hqEl.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(hqEl.value.trim().length>=2)sgRun()});
+  hqEl.addEventListener('blur',()=>setTimeout(sgClose,120));
+  hqEl.oninput=e=>{const v=e.target.value;$('#q').value=v;clearTimeout(qT);qT=setTimeout(()=>{S.q=v.trim();loadParks(true)},260);clearTimeout(sgT);sgT=setTimeout(sgRun,140)};
   hqEl.onkeydown=e=>{
+    if(!sug.hidden){
+      if(e.key==='ArrowDown'){e.preventDefault();sgMark(sgI+1);return}
+      if(e.key==='ArrowUp'){e.preventDefault();sgMark(sgI<0?-1:sgI-1);return}
+      if(e.key==='Escape'){e.preventDefault();sgClose();return}
+      if(e.key==='Enter'&&e.isTrusted&&sgI>=0){e.preventDefault();sgPick(sgOpts()[sgI]);return}
+    }
     if(e.key==='Enter'){
-      e.preventDefault();
+      e.preventDefault();sgClose();
       const v=hqEl.value.trim();
       $('#q').value=v;S.q=v;S.c='all';S.k='all';S.sp='';
       $$('.ctabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='all'));

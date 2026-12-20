@@ -1148,5 +1148,27 @@ create or replace function api.wildlife_designations(
   );
 $$;
 
+-- Search suggestions for the hero search box: species by name, best match first.
+create or replace function api.wildlife_suggest(q text, lim int default 7)
+returns json language sql stable as $$
+  with a as (select btrim(q) as t),
+  c as (
+    select sc.taxon_id, sc.common_name, sc.sci_name, sc.taxon_group, sc.iucn_status, sc.local_photo, sc.total_obs,
+      case when lower(sc.common_name) = lower(a.t) then 0
+           when sc.common_name ilike '% ' || a.t or sc.common_name ilike '% ' || a.t || 's' then 1
+           when sc.common_name ilike a.t || '%' then 2
+           when sc.common_name ilike '% ' || a.t || '%' then 3
+           else 4 end as rk
+    from public.species_catalog sc, a
+    where length(a.t) >= 2 and sc.common_name is not null
+      and (sc.common_name ilike a.t || '%' or sc.common_name ilike '% ' || a.t || '%' or sc.sci_name ilike a.t || '%')
+    order by rk, (sc.local_photo is null), sc.total_obs desc nulls last
+    limit greatest(1, least(coalesce(lim, 7), 12))
+  )
+  select coalesce(json_agg(json_build_object('id', taxon_id, 'name', common_name, 'sci', sci_name,
+    'group', taxon_group, 'iucn', iucn_status, 'photo', local_photo) order by rk, (local_photo is null), total_obs desc nulls last), '[]'::json)
+  from c;
+$$;
+
 grant execute on all functions in schema api to web_anon;
 notify pgrst, 'reload schema';

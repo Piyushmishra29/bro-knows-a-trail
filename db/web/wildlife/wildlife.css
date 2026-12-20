@@ -833,3 +833,18 @@ a.pk-star:hover,a.pk-star:focus-visible{transform:translateY(-3px)}
   .sh-hero.pk-hero .maplibregl-ctrl-bottom-right{display:none}
   .panel .pg-bar~.sh-hero.pk-hero img{top:auto;bottom:auto;inset:1rem 1rem auto auto}
 }
+
+/* hero search suggestions */
+.hrow.sg-open{z-index:8}
+#hq{scroll-margin-top:8rem}
+#hsug{position:absolute;z-index:30;left:0;right:0;top:calc(100% + .4rem);max-height:min(26rem,60vh);overflow:auto;padding:.35rem;border:1px solid var(--line);border-radius:.7rem;background:var(--card);box-shadow:0 18px 48px rgba(14,18,15,.6);text-align:left}
+#hsug .sg-h{margin:0;padding:.5rem .65rem .25rem;color:var(--dim);font-size:.76rem;font-weight:600}
+#hsug .sg-o{display:flex;align-items:center;gap:.7rem;min-height:3rem;padding:.35rem .65rem;border-radius:.5rem;cursor:pointer;color:var(--ink)}
+#hsug .sg-o:hover,#hsug .sg-o[aria-selected=true]{background:rgba(63,165,107,.2)}
+#hsug .sg-ic{flex:none;width:2.3rem;height:2.3rem;border-radius:.45rem;object-fit:cover;background:rgba(63,165,107,.16)}
+#hsug .sg-ic.pk{background:rgba(63,165,107,.16) center/1.2rem no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C7A50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 5 13h4l-3 5h12l-3-5h4z'/%3E%3Cpath d='M12 18v3'/%3E%3C/svg%3E")}
+#hsug .sg-ic.all{background:rgba(63,165,107,.16) center/1.1rem no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C7A50' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m16.5 16.5 4.5 4.5'/%3E%3C/svg%3E")}
+#hsug .sg-t{flex:1;min-width:0;line-height:1.25}
+#hsug .sg-t b{display:block;font-weight:700;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hsug .sg-t small{display:block;color:var(--dim);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hsug .sg-st{flex:none;padding:.1rem .4rem;border-radius:.3rem;background:rgba(190,60,40,.14);color:#A8321F;font-size:.72rem;font-weight:700}
