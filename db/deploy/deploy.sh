@@ -75,6 +75,7 @@ docker compose cp trails.dump db:/tmp/trails.dump </dev/null
 docker compose exec -T db pg_restore -U trails -d trails_new --no-owner -j 4 /tmp/trails.dump </dev/null 2>&1 | tail -5 || true
 docker compose exec -T db rm -f /tmp/trails.dump </dev/null; rm -f trails.dump
 p -d trails_new -c "analyze" -c "do \$\$begin
+  if to_regclass('public.photo_credits_mv') is not null then refresh materialized view public.photo_credits_mv; end if;
   if to_regclass('public.site_stats') is not null then refresh materialized view public.site_stats; end if;
   if to_regprocedure('public.refresh_site_tech()') is not null then perform public.refresh_site_tech(); end if; end\$\$"
 GOT="$(p -d trails_new -c 'select count(*) from trails')"
