@@ -2,6 +2,11 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Global protected designations (Ramsar, UNESCO) & park catch-up
+- Added `db/import_global_designations_catchup.py` (idempotent, supports `--part {all,a,b,b1,b2}`) loading **3,616** global protected designations into `public.protected_designations`: **2,537** Ramsar Wetlands (`rsis.ramsar.org` WFS), **797** active UNESCO MAB Biosphere Reserves, and **282** Natural & Mixed UNESCO World Heritage Sites (`data.unesco.org`).
+- Spatially linked **1,825** designations to `public.parks` polygons via PostGIS (`ST_Covers`: 1,018, nearest within 25 km: 807).
+- Caught up unseeded parks globally using the NASA POWER 1° climate cache (**5,764 / 5,764** missing climate parks filled) and a 6-worker `pigz -dc` scan across 293.6M iNaturalist observations (**8,325 / 8,667** missing species parks seeded with **+588,214** `park_species` rows, `0` non-CC violations).
+
 ## 2026-12-20 — Wildlife traits: SeaLifeBase, ReptTraits, AmphiBIO & Kew WCVP (313K enriched)
 - Added `db/import_all_kingdom_traits.py` fetching and ingesting 4 open scientific trait databases: **SeaLifeBase v24.07** (HuggingFace CSV, 41,422 marine matches), **ReptTraits v1.2** (*Scientific Data* 2024, 11,725 reptiles), **AmphiBIO v1** (*Scientific Data* 2017, 5,323 amphibians), and **Kew WCVP** (254,741 vascular plants, accepted + synonym matching).
 - Enriched **313,109** `public.species_catalog` rows in `COALESCE` mode (preserving all prior AVONET/COMBINE/FishBase values): `habitat` (+309,643 → **357,463**), `growth_form` (+215,792), `reproduction` (+30,634), `length_cm` (+23,135 → **57,992**), `venomous` (+21,232, incl. **1,315** venomous taxa), `depth_min_m`/`depth_max_m` (+20,146/+20,189), `diet` (+11,145 → **34,360**), `mass_g` (+11,051 → **28,931**), `activity` (+8,180 → **13,390**), and `lifespan_yr` (+2,225 → **8,816**).
