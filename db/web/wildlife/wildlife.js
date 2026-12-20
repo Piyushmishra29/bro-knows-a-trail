@@ -102,7 +102,7 @@ const G_CAMS={
   ocean:{center:[-145,0],zoom:2.0,pitch:16,bearing:0,title:'Oceans & Marine Life',sub:'Pacific, Atlantic, Indian & Southern Ocean pelagic ecosystems',hint:'Drag the globe to explore reefs & open seas'},
 };
 let hlabelParkId=null;
-function setHeroLabel(title,sub,hint,parkId=null){
+function setHeroLabel(title,sub,hint,parkId=null){{const _h=$('#hlabel');if(_h)delete _h.dataset.tid}
   const el=$('#hlabel');if(!el)return;
   hlabelParkId=parkId;
   el.href=parkId?`#p/${parkId}`:'#explore';
@@ -1661,3 +1661,52 @@ function routeHash(){
 }
 addEventListener('popstate',()=>{if(!routeHash()&&!$('#sheet').hidden)hideSheet()});
 setTimeout(routeHash,350);
+
+/* ── home: hero animal dock, legend cards, kind-of-life cards ── */
+(()=>{
+  // taxon id, name, globe range option, where it lives
+  const LEGENDS=[
+    [41967,'Tiger','Tiger','Forests of Asia'],[74831,'Snow Leopard','Snow Leopard','High mountains of Asia'],
+    [41964,'Lion','Lion','African savanna and Gir'],[41644,'Polar Bear','Polar Bear','Arctic sea ice'],
+    [41566,'Humpback Whale','Humpback Whale','Every ocean'],[41653,'Red Panda','Red Panda','Eastern Himalaya'],
+    [68790,'Eastern Gorilla','Gorilla','Albertine Rift forests'],[52188,'Whale Shark','Whale Shark','Warm seas worldwide'],
+    [41955,'Cheetah','Cheetah','African grasslands'],[42983,'Koala','Koala','Eucalypt forests of Australia'],
+    [41641,'Brown Bear','Grizzly / Brown Bear','Northern forests and tundra'],[5536,'Great Hornbill','Great Hornbill','Rainforests of South Asia'],
+    [39659,'Green Turtle','Green Sea Turtle','Tropical coasts and reefs']];
+  const KINDS=[['Animals',41967,'Mammals'],['Birds',5536,'Birds'],['Reptiles',39659,'Reptiles'],['Amphibians',64968,'Amphibians'],
+    ['Fish',52188,'Fish'],['Bats',40905,'Bats'],['Insects',47219,'Insects'],['Arachnids',52628,'Spiders and kin'],
+    ['Mollusks',480298,'Molluscs'],['Crustaceans',56083,'Crustaceans'],['Invertebrates',49699,'Other invertebrates'],
+    ['Flora',52821,'Plants'],['Fungi',48715,'Fungi'],['Microbes & Algae',55483,'Microbes and algae']];
+  const dock=$('#hdock'),row=$('#legend-row'),kg=$('#kind-grid'),hl=$('#hlabel');
+  if(hl)hl.addEventListener('click',e=>{if(hl.dataset.tid){e.preventDefault();e.stopImmediatePropagation();openSpecies(+hl.dataset.tid)}},true);
+  const follow=(L,btn)=>{
+    const gr=$('#g-range');
+    if(!S.gmap||btn.getAttribute('aria-pressed')==='true'){openSpecies(L[0]);return}
+    $$('button',dock).forEach(x=>x.setAttribute('aria-pressed',x===btn));
+    if(gr&&[...gr.options].some(o=>o.value===L[2])){gr.value=L[2];gr.dispatchEvent(new Event('change'))}
+    S.gspin=false;const sb=$('#gspin');if(sb){sb.setAttribute('aria-pressed','false');sb.textContent='Paused'}
+    setTimeout(()=>{setHeroLabel(L[1],L[3],'Open species page',null);if(hl)hl.dataset.tid=L[0]},80);
+  };
+  if(dock){
+    dock.innerHTML='<span>Follow</span>'+LEGENDS.slice(0,6).map((L,i)=>`<button type="button" data-i="${i}" aria-pressed="false" title="${esc(L[1])}: ${esc(L[3])}"><img src="img/${L[0]}.webp" alt="" loading="lazy" width="84" height="84"><b>${esc(L[1])}</b></button>`).join('');
+    $$('button',dock).forEach(b=>b.onclick=()=>follow(LEGENDS[+b.dataset.i],b));
+  }
+  if(row){
+    row.innerHTML=LEGENDS.map(L=>`<a class="legend" href="#s/${L[0]}" data-tid="${L[0]}"><img src="img/${L[0]}.webp" alt="${esc(L[1])}" loading="lazy"><span><b>${esc(L[1])}</b><small>${esc(L[3])}</small></span></a>`).join('');
+    $$('a',row).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
+  }
+  if(kg){
+    kg.innerHTML=KINDS.map(K=>`<button type="button" class="kind" data-g="${esc(K[0])}"><img src="img/${K[1]}.webp" alt="" loading="lazy"><span><b>${esc(K[2])}</b><small data-cnt></small></span></button>`).join('');
+    $$('.kind',kg).forEach(b=>b.onclick=()=>{
+      const t=$$('#gtabs button').find(x=>x.dataset.g===b.dataset.g);if(t)t.click();
+      $('#species-guide').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    });
+    let n=0;const t=setInterval(()=>{
+      const c=S.stats&&S.stats.catalog_by_group;
+      if(c){$$('.kind',kg).forEach(b=>{const v=c[b.dataset.g];if(v)b.querySelector('[data-cnt]').textContent=`${fmt(v)} species`});clearInterval(t)}
+      else if(++n>40)clearInterval(t);
+    },400);
+  }
+  const hero=$('#lhero');
+  if(hero&&'IntersectionObserver' in window)new IntersectionObserver(es=>document.body.classList.toggle('at-hero',es[0].isIntersecting),{rootMargin:'-30% 0px 0px 0px'}).observe(hero);
+})();

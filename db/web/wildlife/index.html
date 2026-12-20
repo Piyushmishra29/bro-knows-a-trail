@@ -14,17 +14,8 @@
   <a class="brand" href="../" aria-label="Bro Knows A Spot, trail maps home"><img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><span>Wildlife</span></a>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="Find a tiger reserve, park, state or species" autocomplete="off" aria-label="Search parks and species"></div>
-  <nav class="ctabs" aria-label="Region">
-    <button data-c="all" aria-pressed="true">All</button>
-    <button data-c="Asia" aria-pressed="false">Asia</button>
-    <button data-c="India" aria-pressed="false">India</button>
-    <button data-c="Africa" aria-pressed="false">Africa</button>
-    <button data-c="Europe" aria-pressed="false">Europe</button>
-    <button data-c="North America" aria-pressed="false">N. America</button>
-    <button data-c="South America" aria-pressed="false">S. America</button>
-    <button data-c="Oceania" aria-pressed="false">Oceania</button>
-  </nav>
-  <button type="button" class="ll-btn" id="ll-btn" aria-label="Open personal Life List">★ Life List <em id="ll-cnt">0</em></button>
+  <nav class="tlinks" aria-label="Sections"><a href="#kinds">Species</a><a href="#explore">Reserves</a><a href="#near-me">Near me</a></nav>
+  <button type="button" class="ll-btn" id="ll-btn" aria-label="Open personal Life List" title="Your Life List">★ <em id="ll-cnt">0</em></button>
 </header>
 
 <main>
@@ -49,7 +40,7 @@
     <div class="hrow">
       <div class="htext">
         <h1>Track the wild.</h1>
-        <p class="lede">Every mapped national park, reserve and sanctuary across all continents and oceans — paired with <span id="hero-sp-cnt">all living</span> verified species worldwide: mammals, birds, fish, reptiles, amphibians, insects, invertebrates, fungi, flora, microbes &amp; algae.</p>
+        <p class="lede">Every mapped park, reserve and sanctuary on Earth, paired with <span id="hero-sp-cnt">all living</span> verified species. Pick an animal to follow it across the globe.</p>
         <div id="hsearch">
           <div class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -57,9 +48,27 @@
           </div>
         </div>
         <p class="hchips" id="hchips">Try <button type="button" data-jump="Serengeti">Serengeti</button><button type="button" data-jump="Yellowstone">Yellowstone</button><button type="button" data-jump="Corbett">Jim Corbett</button><button type="button" data-jump="Kruger">Kruger</button><button type="button" data-jump="Blue Mountains">Blue Mountains</button><button type="button" data-jump="Galápagos">Galápagos</button><button type="button" data-jump="Banff">Banff</button><button type="button" data-jump="Fiordland">Fiordland</button><a class="go-map" href="#species-guide">browse <span id="chip-sp-cnt">all</span> species</a><a class="go-map" href="#explore">or open the reserve map</a></p>
+        <div class="hdock" id="hdock" role="group" aria-label="Follow an animal on the globe"></div>
       </div>
     </div>
     <dl class="hstats" id="hstats"></dl>
+  </section>
+
+  <!-- LEGENDS + KINDS OF LIFE -->
+  <section class="band" id="legends">
+    <div class="wrap">
+      <h2>Animals people cross the world for</h2>
+      <p class="sub">Open one for its range, best months, calls, reserves and the data behind it.</p>
+      <div class="legend-row" id="legend-row"></div>
+    </div>
+  </section>
+  <section class="band alt" id="kinds">
+    <div class="wrap">
+      <h2>Pick a kind of life</h2>
+      <p class="sub">Fourteen groups, from big cats to slime moulds. Each opens the field guide filtered to that group.</p>
+      <div class="kind-grid" id="kind-grid"></div>
+      <p class="credit-note">Photos by iNaturalist contributors under Creative Commons licences, credited on each species page.</p>
+    </div>
   </section>
 
   <!-- IN SEASON RIGHT NOW -->
@@ -164,6 +173,16 @@
       <div><p class="eyebrow">Protected areas</p><h2>Explore reserves &amp; sanctuaries</h2></div>
       <p>Click any reserve polygon on the map or pick a flagship species below to filter tiger reserves, national parks, wildlife sanctuaries and reserve forests.</p>
     </div>
+    <nav class="ctabs light" aria-label="Region">
+    <button data-c="all" aria-pressed="true">All</button>
+    <button data-c="Asia" aria-pressed="false">Asia</button>
+    <button data-c="India" aria-pressed="false">India</button>
+    <button data-c="Africa" aria-pressed="false">Africa</button>
+    <button data-c="Europe" aria-pressed="false">Europe</button>
+    <button data-c="North America" aria-pressed="false">N. America</button>
+    <button data-c="South America" aria-pressed="false">S. America</button>
+    <button data-c="Oceania" aria-pressed="false">Oceania</button>
+    </nav>
     <div class="flag-strip" id="flag-strip" role="group" aria-label="Flagship species filter"></div>
     <div class="console">
       <div class="pane">
