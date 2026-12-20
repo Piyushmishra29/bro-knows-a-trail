@@ -16,7 +16,7 @@ select '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
  ||'<link rel="canonical" href="'||api.seo_base()||path||'">'
  ||'<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Knows A Trail"><meta property="og:title" content="'||api.h(title)||'"><meta property="og:description" content="'||api.h(descr)||'"><meta property="og:url" content="'||api.seo_base()||path||'">'
  ||'<meta property="og:image" content="'||api.h(coalesce(img,api.seo_base()||'/photos/hero.jpg'))||'"><meta name="twitter:card" content="summary_large_image">'
- ||'<meta name="theme-color" content="#0E120F"><link rel="icon" href="/brand/favicon-cream-32.png" type="image/png"><link rel="stylesheet" href="/seo.css?v=1">'
+ ||'<meta name="theme-color" content="#0E120F"><link rel="icon" href="/brand/favicon-cream-32.png" type="image/png"><link rel="stylesheet" href="/seo.css?v=2">'
  ||coalesce('<script type="application/ld+json">'||replace(ld,'</','<\/')||'</script>','')
  ||'</head><body><header class="top"><a class="logo" href="/"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot" width="220" height="27"></a><nav><a href="/trails">All regions</a><a href="/">Trail map</a></nav></header><main>'
  ||body
@@ -62,7 +62,10 @@ begin
   ||'<h1>'||api.h(kw)||'</h1><p class="where">'||api.h(coalesce(t.region||', ','')||case when t.collection<>t.country and position(t.collection in coalesce(t.region,''))=0 then t.collection||', ' else '' end||t.country)||'</p>'
   ||coalesce('<figure class="ph"><img src="'||api.h(ph.thumb)||'" alt="'||api.h(n)||'" loading="eager"><figcaption>Photo: <a href="'||api.h(ph.page)||'" rel="noopener nofollow">'||api.h(ph.author)||', '||api.h(ph.license)||'</a></figcaption></figure>','')
   ||facts
-  ||'<p class="cta"><a class="btn" href="/#t/'||t.id||'">Open the route on the map</a><span>Live map, 3D terrain, elevation profile and GPX download. Free, no sign-up.</span></p>'
+  ||'<p class="cta"><a class="btn" href="/#t/'||t.id||'">Open the route on the map</a>'
+  ||'<a class="btn alt" href="/trail/'||t.id||'-'||api.slug(n)||'.gpx" download>Download GPX</a>'
+  ||'<a class="btn alt" href="https://www.google.com/maps/dir/?api=1&amp;destination='||round(st_y(st)::numeric,5)||','||round(st_x(st)::numeric,5)||'" rel="noopener" target="_blank">Directions to the start</a>'
+  ||'<span>Live map, 3D terrain and elevation profile. The GPX works in Gaia, OsmAnd, Komoot, Strava and most GPS watches. Free, no sign-up.</span></p>'
   ||'<h2>About the route</h2><p>'||api.h(coalesce(nullif(t.description,''),'A '||round(t.length_km::numeric,1)||' km '||coalesce(lower(t.route_type)||' ','')||'route'||coalesce(' that climbs '||t.gain_m||' m','')||coalesce(', from about '||t.min_ele||' m to '||t.max_ele||' m','')||'.'))||coalesce(' '||api.h(t.terrain_note),'')||'</p>'
   ||coalesce('<p>'||api.h(t.story)||coalesce(' <a href="'||api.h(t.wiki_url)||'" rel="noopener nofollow">Wikipedia</a> (CC BY-SA).','')||'</p>','')
   ||'<ul class="along">'||coalesce('<li>Surface: '||api.h(t.surface)||'</li>','')||coalesce('<li>Total descent: '||t.descent_m||' m</li>','')
