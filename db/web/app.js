@@ -393,18 +393,18 @@ function hmGlide(){const D=hmProf[hmProf.length-1][0],end=D*.62,dur=38000,look=D
 /* live numbers count up once when they come into view (hero ones wait for the hero to finish loading) */
 function countUp(e,n){e.setAttribute('aria-label',fmt(n));e.style.fontVariantNumeric='tabular-nums';
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  requestAnimationFrame(()=>{const w=e.getBoundingClientRect().width;if(w){e.style.display='inline-block';e.style.minWidth=Math.ceil(w)+'px'}e.textContent='0';
-    const run=()=>{const t0=performance.now(),dur=1500+Math.min(700,String(n).length*90),step=t=>{const k=Math.min(1,(t-t0)/dur);e.textContent=fmt(Math.round(n*(1-Math.pow(1-k,4))));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  requestAnimationFrame(()=>{const w=e.getBoundingClientRect().width;if(w){e.style.display='inline-block';e.style.minWidth=Math.ceil(w)+'px'}e.style.visibility='hidden';
+    const run=()=>{e.style.visibility='';const t0=performance.now(),dur=1500+Math.min(700,String(n).length*90),step=t=>{const k=Math.min(1,(t-t0)/dur);e.textContent=fmt(Math.round(n*(1-Math.pow(1-k,4))));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
     const seen=()=>{const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();run()}},{threshold:.5});io.observe(e)};
-    const H=e.closest('#lhero'),ok=()=>!H||/\b(ready|nomap)\b/.test(H.className);
-    if(ok())seen();else{let fired=false;const go=()=>{if(fired)return;fired=true;mo.disconnect();seen()},mo=new MutationObserver(()=>{if(ok())go()});mo.observe(H,{attributes:true,attributeFilter:['class']});setTimeout(go,7000)}})}
+    seen()})}
 function drawHome(){const L=$('#land');if(L.dataset.done||!S.areas.length)return;L.dataset.done=1;const tot=k=>S.areas.reduce((n,r)=>n+Number(r[k]||0),0);
-  const hs=$('#hstats');for(const [n,l] of [[tot('trails'),'trails'],[tot('trail_km'),'kilometres'],[tot('places'),'peaks, falls and forts'],[new Set(S.areas.map(a=>a.country)).size,'countries']]){const v=fmt(n),d=el('div'),t=el('dt',null,v);d.append(t,el('dd',null,l));hs.append(d);countUp(t,n);const fs=$('#fstats');if(fs){const f=el('div'),u=el('dt',null,v);f.append(u,el('dd',null,l));fs.append(f);countUp(u,n)}}
+  const hs=$('#hstats'),pre=[...hs.children];for(const [i,[n,l]] of [[tot('trails'),'trails'],[tot('trail_km'),'kilometres'],[tot('places'),'peaks, falls and forts'],[new Set(S.areas.map(a=>a.country)).size,'countries']].entries()){const v=fmt(n);let d=pre[i],t;if(d&&d.querySelector('dt')){t=d.querySelector('dt');t.textContent=v;d.querySelector('dd').textContent=l}else{d=el('div');t=el('dt',null,v);d.append(t,el('dd',null,l));hs.append(d)}countUp(t,n);const fs=$('#fstats');if(fs){const f=el('div'),u=el('dt',null,v);f.append(u,el('dd',null,l));fs.append(f);countUp(u,n)}}
+  hs.classList.remove('hs-wait');
   const P=$('#picks');for(const p of PICKS){const b=el('button','pick'),d=el('div');const[x,y,z]=p.img;if(p.ph){const i=el('img');i.src='photos/t/'+p.ph+'.webp';i.alt='';i.loading='lazy';b.append(i,el('small','pc',cred(p.ph)))}else{b.classList.add('ours');const s=el('img','ps');s.src='brand/star-cream.svg';s.alt='';b.append(s)}d.append(el('b',null,p.t),el('span',null,p.d));const go=el('i','pgo');go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.append(d,go);b.onclick=()=>pick(p);P.append(b);
     if(!p.tab){const s=p.set||{},q={x1:p.b[0],y1:p.b[1],x2:p.b[2],y2:p.b[3],lim:1};if(s.named)q.named_only=true;if(s.gain)q.mingain=s.gain;if(s.len==='s')q.maxkm=2;api('explore',q).then(r=>{if(r&&r.total){const c=el('small','pn',fmt(r.total)+' trails');b.append(c)}}).catch(()=>{})}
     else b.append(el('small','pn',p.kinds?'Falls and lakes':'Our own pins'))}
   {const f=$('.fsky'),lp=$('#l-picks');if(f&&lp&&!$('.hridge',lp)){const s=f.cloneNode(true);s.setAttribute('class','hridge');s.setAttribute('aria-hidden','true');lp.prepend(s)}}
-  const byC={};S.areas.forEach(a=>{if(a.country)byC[a.country]=(byC[a.country]||0)+Number(a.trails||0)});const CN=Object.keys(byC).filter(k=>byC[k]).sort((x,y)=>byC[y]-byC[x]);CN.sort((x,y)=>(y==='India')-(x==='India'));if(CN.length)$('#lhero .lede').textContent='Treks and hikes worth the drive. Distance, climb and water points already worked out.';
+  const byC={};S.areas.forEach(a=>{if(a.country)byC[a.country]=(byC[a.country]||0)+Number(a.trails||0)});const CN=Object.keys(byC).filter(k=>byC[k]).sort((x,y)=>byC[y]-byC[x]);CN.sort((x,y)=>(y==='India')-(x==='India'));
   const hc=$('#hcred');hc.textContent='Map data © OpenStreetMap contributors. Terrain: Mapzen.';hc.href='#credits';hc.removeAttribute('rel');heroMap();
   api('explore',{ids:FEAT.join(','),lim:20,sort:'best'}).then(r=>{const F=$('#feat'),by=new Map(r.items.map(c=>[c.id,c]));for(const id of FEAT){const c=by.get(id);if(!c)continue;const k=tcard(c);F.append(k);$('.thumb',k)._fill()}if(!F.children.length)$('#l-feat').hidden=true}).catch(()=>$('#l-feat').hidden=true);
   const R=$('#regions'),srt=[...S.areas].sort((x,y)=>(y.trail_km||0)-(x.trail_km||0)),mxk=Math.max(...S.areas.map(a=>+a.trail_km||0));
@@ -582,7 +582,7 @@ Q.addEventListener('input',()=>{clearTimeout(sgT);const v=Q.value.trim();if(v.le
 Q.addEventListener('keydown',e=>{if(e.key==='Enter'&&Q.value.trim()){S.q=Q.value.trim();S.home=false;SG.hidden=true;setView('list');if(S.tab==='saved')setTab('trails');map.fitBounds([[66,5],[98,37]],{duration:600});drawFilters();listSoon(700)}if(e.key==='Escape')SG.hidden=true});
 Q.addEventListener('blur',()=>setTimeout(()=>SG.hidden=true,150));
 
-api('areas').then(a=>{S.areas=a;buildRegMenu();drawShelves();drawFilters();const go=()=>{regionMarkers();route()};map.getSource('sel')?go():map.once('load',go)});
+api('areas').then(a=>{S.areas=a;buildRegMenu();drawShelves();drawFilters();if(S.home&&location.hash.length<2&&document.body.classList.contains('landing'))drawHome();const go=()=>{regionMarkers();route()};map.getSource('sel')?go():map.once('load',go)});
 drawFilters();
 
 /* ---------- landing chrome ---------- */

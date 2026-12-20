@@ -10,8 +10,9 @@
 <link rel="icon" href="brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="brand/app-icon-180.png">
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin><link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
 <link rel="preload" href="brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="brand/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=78">
+<link rel="stylesheet" href="app.css?v=82">
 <script defer src="vendor/maplibre-gl.js"></script>
 <script defer src="vendor/maplibre-contour.js"></script>
 </head><body class="lowz landing">
@@ -48,12 +49,12 @@
     <div class="hrow">
     <div class="htext">
       <h1>Take the detour.</h1>
-      <p class="lede">Trails in 90+ countries across Asia, Africa, Europe, the Americas and Oceania. Distance, climb and water points already worked out.</p>
+      <p class="lede">Treks and hikes worth the drive. Distance, climb and water points already worked out.</p>
       <div id="hsearch"></div>
       <p class="hchips">Try <a href="#t/136">Kudremukh</a><a href="#t/121">Kumara Parvatha</a><a href="#t/65832">Rajmachi</a><a href="#t/65028">Gosain Kund</a><button class="go-map">or open the whole map</button></p>
     </div>
     </div>
-    <dl class="hstats" id="hstats"></dl>
+    <dl class="hstats" id="hstats"><div><dt>1,70,771</dt><dd>trails</dd></div><div><dt>16,76,119</dt><dd>kilometres</dd></div><div><dt>6,06,539</dt><dd>peaks, falls and forts</dd></div><div><dt>95</dt><dd>countries</dd></div></dl>
     <a class="pcred" id="hcred" rel="noopener"></a>
   </section>
 
@@ -69,7 +70,7 @@
     var d=P.map(function(l){return 'M'+l.map(function(p){return X(p)+' '+Y(p)}).join('L')}).join(''),a=P[0][0],L=P[P.length-1],z=L[L.length-1],q=function(c){return sv.querySelector(c)};
     q('.hc-g').setAttribute('d',d);q('.hc-r').setAttribute('d',d);q('.hc-s').setAttribute('cx',X(a));q('.hc-s').setAttribute('cy',Y(a));q('.hc-e').setAttribute('cx',X(z));q('.hc-e').setAttribute('cy',Y(z));sv.classList.add('on');sv._pts=P.map(function(l){return l.map(function(p){return [+X(p),+Y(p)]})});
     var bx=(x0+x1)/2,by=(y0+y1)/2;return {bc:[bx*360-180,Math.atan(Math.sinh(Math.PI*(1-2*by)))*180/Math.PI],zoom:Math.log(s/512)/Math.LN2,pad:{left:pl,right:pr,top:pt,bottom:pb}}};
-  (function(){if(/[?&]nohero/.test(location.search)||location.hash.length>1)return;document.body.classList.add('landing');var H=[136,121,83461,65824,76847,76765,75850,65894,73722,77936,65028,82825,9403,64895,66420,66408,6428,78289,80608],id=H[Math.floor(Math.random()*H.length)];
+  (function(){if(/[?&]nohero/.test(location.search)||location.hash.length>1)return;document.body.classList.add('landing');var se=document.querySelector('#top .search'),hs=document.getElementById('hsearch');if(se&&hs)hs.appendChild(se);document.getElementById('hstats').classList.add('hs-wait');var H=[136,121,83461,65824,76847,76765,75850,65894,73722,77936,65028,82825,9403,64895,66420,66408,6428,78289,80608],id=H[Math.floor(Math.random()*H.length)];
     window.__hero=fetch('api/rpc/trail?tid='+id).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){try{heroCut(r)}catch(e){}return r}).catch(function(){return null})})();
   </script>
   <section class="band" id="l-picks"><div class="wrap">
@@ -307,6 +308,6 @@
 
 <script src="surf/nav-switch.js?v=28"></script>
 <script defer src="trek.js?v=2"></script>
-<script defer src="app.js?v=91"></script>
+<script defer src="app.js?v=92"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

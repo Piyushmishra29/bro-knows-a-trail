@@ -742,3 +742,11 @@ body.trekking .mapctl,body.trekking .legend,body.trekking #mapwrap .maplibregl-c
  /* trail and place pages: a taller map strip */
  body[data-view=detail]:not(.landing):not(.mfull) main{grid-template-rows:32dvh minmax(0,1fr)}
 }
+
+/* hero stats: cells are in the page from the first paint; numbers stay hidden until the count starts */
+.hs-wait dt{visibility:hidden}
+/* trail label waits for the terrain loader to clear, so their text never overlaps */
+@media (min-width:901px){#lhero .hlabel{opacity:0;transition:opacity .5s ease .6s}#lhero.ready .hlabel,#lhero.nomap .hlabel{opacity:1}}
+@media (max-width:900px){#lhero:not(.ready):not(.nomap) .hlabel{display:none}#lhero.ready .hload{display:none}}
+/* wide screens: the stats box reaches under the loader and label, so lift them above it */
+@media (min-width:901px){#lhero .hload,#lhero .hlabel{bottom:15.8rem}}
