@@ -2,6 +2,10 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife traits: SeaLifeBase, ReptTraits, AmphiBIO & Kew WCVP (313K enriched)
+- Added `db/import_all_kingdom_traits.py` fetching and ingesting 4 open scientific trait databases: **SeaLifeBase v24.07** (HuggingFace CSV, 41,422 marine matches), **ReptTraits v1.2** (*Scientific Data* 2024, 11,725 reptiles), **AmphiBIO v1** (*Scientific Data* 2017, 5,323 amphibians), and **Kew WCVP** (254,741 vascular plants, accepted + synonym matching).
+- Enriched **313,109** `public.species_catalog` rows in `COALESCE` mode (preserving all prior AVONET/COMBINE/FishBase values): `habitat` (+309,643 → **357,463**), `growth_form` (+215,792), `reproduction` (+30,634), `length_cm` (+23,135 → **57,992**), `venomous` (+21,232, incl. **1,315** venomous taxa), `depth_min_m`/`depth_max_m` (+20,146/+20,189), `diet` (+11,145 → **34,360**), `mass_g` (+11,051 → **28,931**), `activity` (+8,180 → **13,390**), and `lifespan_yr` (+2,225 → **8,816**).
+
 ## 2026-12-20 — Wildlife multi-language common names (1.27M names, 1,120 languages)
 - Added `db/import_multilang_names.py` parsing 1,195 `VernacularNames-*.csv` files from the local `inaturalist-taxonomy.dwca.zip` archive (skipping 22 non-language code/formula CSVs, normalizing Unicode NFC, mapping iNat `und` lexicons to ISO codes/labels, deduplicating intra-language and exact English `common_name` matches).
 - Loaded **1,267,905** verified multi-language common names across **295,568** species and **1,120** languages into `public.species_names` (including Hindi, Malayalam, Marathi, Tamil, Kannada, Telugu, Bengali, Gujarati, Nepali, Punjabi, Odia, Urdu, Sanskrit, Chinese, Japanese, Spanish, French, German, Russian, Portuguese, Arabic, Swahili, and more).
