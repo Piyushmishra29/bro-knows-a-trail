@@ -278,7 +278,7 @@ def story_cover(R, ctx):
     parts.append(head)
     # ---- cover lines, small, with page numbers, opposite the headline
     cl_where = "bottom" if where != "bottom" else "upper"
-    lines = "".join(f'<li><b>{esc(x["name"])}</b> <span style="color:{lsub}">{R.fmt_km(x.get("km"))} · p.&nbsp;{4 + i}</span></li>'
+    lines = "".join(f'<li><b>{esc(x["name"])}</b> <span style="color:{lsub}">{R.fmt_km(x.get("km"))} · p.&nbsp;{5 + i}</span></li>'
                     for i, x in enumerate(feats[:4], 1))
     lpos = ""
     if cl_where == "bottom" and logo == "bottom":

@@ -317,7 +317,7 @@ def trips_page(R, name, lst, feats, api):
         mp = maps.map_svg(v, px_per_mm=5, layers=routes, contour_target=6, cid=f"tr{g[0]['id']}")
         days = "".join(f'<li><i style="background:{cols[i]}"></i><span>Day {i + 1}</span><b>{esc(x["name"])}</b>'
                        f'<em>{R.fmt_km(x.get("km"))}{" · +" + R.fmt_m(x["gain"]) if x.get("gain") else ""} · {R.fmt_h(x.get("hours"))}'
-                       f'{" · p. " + str(5 + feats.index(x)) if x in feats else ""}</em></li>' for i, x in enumerate(g))
+                       f'{" · p. " + str(6 + feats.index(x)) if x in feats else ""}</em></li>' for i, x in enumerate(g))
         title = f"Base: {base}" if base else esc(g[0].get("region") or name)
         blocks += f'<div class="trip"><div class="tmap">{mp}</div><div class="ttx"><h3>{esc(title)}</h3><ol>{days}</ol></div></div>'
     return (f'<section class="page paper mag trips">{R.runhead(name, "weekend trips")}'
@@ -450,4 +450,188 @@ ul.plist em{font:800 7pt Montserrat;font-style:normal}
 .egrid figure{width:100.5mm}
 .egrid img{width:100.5mm;height:46mm;object-fit:cover;display:block}
 .mh.light{color:#F2A91E;position:absolute;left:12mm;top:132mm;font-size:30pt;margin:0}
+'''
+
+
+# ------------------------------------------------------------------------------------------------
+# Feature pages in four layouts, so an issue doesn't read like one template repeated twelve times.
+LAYOUT_ORDERS = [
+    ["bleed", "classic", "column"],
+    ["column", "bleed", "classic"],
+    ["classic", "column", "bleed"],
+    ["bleed", "column", "classic", "column"],
+]
+ROBOT = __import__("re").compile(r"^(mapped osm|official openstreetmap|footpaths mapped|osm trail)", __import__("re").I)
+
+
+def plain_summary(R, c):
+    bits = [f'A {R.fmt_km(c.get("km"))} {(c.get("route_type") or "route").lower()}']
+    if c.get("gain"):
+        bits.append(f'with {R.fmt_m(c["gain"])} of climbing')
+    s = " ".join(bits)
+    if c.get("max_ele"):
+        s += f', topping out at {R.fmt_m(c["max_ele"])}'
+    s += "."
+    if c.get("hours"):
+        s += f' Most people take about {R.fmt_h(c["hours"])}.'
+    return s
+
+
+def story_bits(R, t, c, near):
+    """(pull quote, body, story box html). Prefers the trail's own text, then a nearby place's story."""
+    desc = t.get("description") or ""
+    if ROBOT.search(desc.strip()):
+        desc = ""
+    pq, body = R.pull_and_body(desc or t.get("terrain_note") or "", 200)
+    if not (pq or body):
+        body = plain_summary(R, c)
+    box = ""
+    st = t.get("story")
+    if st:
+        box = (f'<div class="story"><h5>The story</h5><p>{esc(R.trim(st, 230))}</p>'
+               f'<span>From Wikipedia{" · " + esc(t["wiki_title"]) if t.get("wiki_title") else ""} (CC BY-SA)</span></div>')
+    elif near:
+        n = near[0]
+        box = (f'<div class="story"><h5>Nearby: {esc(n["name"])}</h5><p>{esc(R.trim(n["story"], 220))}</p>'
+               f'<span>From Wikipedia (CC BY-SA)</span></div>')
+    return pq, body, box
+
+
+def feature_page(R, i, x, t, c, name, uri, ph, caption, layout, near, page_no):
+    where = c.get("region") if c.get("region") and c["region"] != "Trail lines" else name
+    u = R.trail_url(c["id"], c["name"])
+    pq, body, story = story_bits(R, t, c, near)
+    credit = (esc(caption) + " · " if caption else "") + R.credit_line(ph) if ph else "Shaded relief from Mapzen terrain tiles"
+    foot = (f'<div class="ffoot">{R.qr(u, 14)}<p><b>Full route, GPX and live map</b><br>{esc(u.replace("https://", ""))}</p>'
+            f'<p class="pg">{esc(name.lower())} — {page_no}</p></div>')
+    prof = lambda w, h: f'<div class="profile">{maps.profile_svg(t.get("profile"), w, h, compact=True)}</div>'
+    quote = f'<blockquote>{esc(pq)}</blockquote>' if pq else ""
+    title = f'<p class="kicker">{esc(where)}</p><h2>{esc(c["name"])}</h2>'
+    if layout == "bleed":
+        m, _ = R.trail_map(t, 92, 70, px_per_mm=6, cid=f"f{i}")
+        return (f'<section class="page paper feature lay-bleed">'
+                f'<div class="bleed"><img src="{uri}"><span class="num">{i:02d}</span>{R.stickers(t)}'
+                f'<div class="btitle">{title}</div></div><p class="fcredit">{credit}</p>'
+                f'<div class="inner2">{R.stats_line(c)}<div class="fcols"><div class="fmap">{m}</div><div class="ftext">{quote}<p>{esc(body)}</p>'
+                f'{R.bro_tip(t)}</div></div>{story}{prof(182, 18)}{foot}</div></section>')
+    if layout == "column":
+        m, _ = R.trail_map(t, 182, 54, px_per_mm=6, cid=f"f{i}")
+        return (f'<section class="page paper feature lay-column"><div class="ctop">'
+                f'<div class="cimg"><img src="{uri}"><span class="num">{i:02d}</span><p class="fcredit">{credit}</p></div>'
+                f'<div class="ctext">{title}{R.stats_line(c)}{quote}<p class="dropcap">{esc(body)}</p>{R.bro_tip(t)}{story}</div></div>'
+                f'<div class="fmapw">{m}</div>{prof(182, 18)}{foot}</section>')
+    if layout == "maphero":
+        m, _ = R.trail_map(t, 182, 116, px_per_mm=6, cid=f"f{i}")
+        return (f'<section class="page paper feature lay-map"><div class="mhero">{m}<span class="num">{i:02d}</span>{R.stickers(t)}</div>'
+                f'{title}{R.stats_line(c)}<div class="fcols"><div class="ftext wide">{quote}<p>{esc(body)}</p>{story}</div>'
+                f'<div class="fside">{R.bro_tip(t)}{R.facts_html(t, compact=True)}</div></div>{prof(182, 20)}{foot}</section>')
+    # classic
+    m, _ = R.trail_map(t, 104, 80, px_per_mm=6, cid=f"f{i}")
+    return (f'<section class="page paper feature">'
+            f'<div class="fphoto"><img src="{uri}"><span class="num">{i:02d}</span>{R.stickers(t)}</div><p class="fcredit">{credit}</p>'
+            f'{title}{R.stats_line(c)}<div class="fcols"><div class="fmap">{m}</div><div class="ftext">{quote}<p>{esc(body)}</p>'
+            f'{R.bro_tip(t)}{story or R.facts_html(t, compact=True)}</div></div>{prof(182, 22)}{foot}</section>')
+
+
+# ------------------------------------------------------------------------------------------------
+# A look for each issue: accent colours and the headline face follow the cover's story.
+PALETTES = [("#B3242B", "#F2A91E"), ("#27708E", "#E9C46A"), ("#3E4129", "#E0A43A"), ("#8C2F39", "#E8BE7A"),
+            ("#1F6F6A", "#F2C14E"), ("#6B3A5B", "#EBC57A"), ("#C8572B", "#F0D27A")]
+
+
+def theme_css(edition_no, font):
+    a, b = PALETTES[(edition_no * 3) % len(PALETTES)]
+    head = {"serif": "font-family:DMSerif!important;letter-spacing:-.01em;text-transform:none",
+            "wide": "font-family:Montserrat!important;font-weight:800!important;letter-spacing:.14em;font-size:.72em",
+            }.get(font, "")
+    out = f'''
+.kicker,.runhead .r,.mh3,.rec h5,.mo h5,.crest li span,.ctx .pg,table.cal tbody th b,table.acc tbody th b,.story h5{{color:{a}!important}}
+.fphoto .num,.bleed .num,.cimg .num,.mhero .num{{background:{b}!important}}
+.tip{{background:{b}!important}}
+.ftext blockquote{{border-left-color:{b}!important}}
+.ct .noimg,table.cal td.on{{background:{a}!important}}
+table.cal.bars .bar{{background:{b}!important}}
+.sos{{background:{a}!important}}
+.back{{background:{b}!important}}
+.story{{border-top-color:{a}!important}}
+'''
+    if head:
+        out += f'.feature h2,.mh,.idxh,.nright h2,.trip h3,.ttx h3{{{head}}}\n'
+    return out
+
+
+def editor_page(R, name, r, lst, feats, story, photo_uri, photo, theme_font):
+    subs = sorted(r.get("subregions") or [], key=lambda s: -(s.get("n") or 0))
+    subs = [s for s in subs if s.get("region") and s["region"] != "Trail lines"]
+    hi = max((x for x in lst if x.get("max_ele")), key=lambda x: x["max_ele"], default=None)
+    cl = max((x for x in lst if x.get("gain")), key=lambda x: x["gain"], default=None)
+    sc = [0] * 12
+    for x in lst:
+        for m in maps.best_set(x.get("best_months")):
+            sc[m] += 1
+    order = sorted(range(12), key=lambda m: -sc[m])[:3]
+    months = [MONTHS[m] for m in sorted(order) if sc[m]]
+    paras = [f'{esc(name)} has {len(lst):,} named trails on our map, {sum(x.get("km") or 0 for x in lst):,.0f} km of walking in all.']
+    if subs:
+        top = subs[0]
+        paras[-1] += f' The most are around {esc(top["region"])} ({top["n"]})' + (f', then {esc(subs[1]["region"])} ({subs[1]["n"]}).' if len(subs) > 1 else '.')
+    if hi:
+        p = f'The highest you can walk to is {R.fmt_m(hi["max_ele"])}, on {esc(hi["name"])}.'
+        if cl and cl is not hi:
+            p += f' The biggest single climb is {R.fmt_m(cl["gain"])}, on {esc(cl["name"])}.'
+        paras.append(p)
+    if months:
+        paras.append(f'Most trails here are at their best in {", ".join(months[:-1]) + " and " + months[-1] if len(months) > 1 else months[0]}. '
+                     "Check each trail's page for its own months.")
+    paras.append(f'We picked {len(feats)} trails for their own pages: well-known ones, ones with good photos, and a spread across the state. '
+                 f'The rest are listed at the back with a box to tick. If something on a trail has changed, tell us on the website so the next issue is right.')
+    img = (f'<figure class="edimg"><img src="{photo_uri}"><figcaption>{photo}</figcaption></figure>') if photo_uri else ""
+    return (f'<section class="page paper mag editor">{R.runhead(name, "from the editor")}'
+            f'<p class="edkick">{esc(story["small"])}</p><h2 class="mh edh">{esc(story["big"])}</h2>'
+            f'<div class="edcols"><div class="edtext">{"".join(f"<p>{p}</p>" for p in paras)}<p class="sig">— Bro Knows A Trail</p></div>{img}</div></section>')
+
+
+CSS3 = r'''
+.feature{overflow:hidden;break-inside:avoid}
+.feature .fcols{max-height:82mm;overflow:hidden}
+.lay-map .fcols{max-height:70mm}
+
+.lay-bleed{padding:0}
+.bleed{position:relative;height:118mm;overflow:hidden}
+.bleed img{width:210mm;height:118mm;object-fit:cover;display:block}
+.bleed .num{position:absolute;left:14mm;top:12mm;background:#F2A91E;color:#241C1A;font:30pt Disp;padding:1.6mm 3.6mm 1mm}
+.bleed .stk{right:14mm}
+.btitle{position:absolute;left:14mm;right:14mm;bottom:8mm;color:#F4ECD8}
+.btitle .kicker{color:#F2A91E!important}
+.btitle h2{color:#F4ECD8;font-size:42pt!important;margin:0}
+.lay-bleed .fcredit{margin:1mm 14mm 0}
+.inner2{padding:2mm 14mm 0}
+.lay-bleed .fmap{width:92mm}
+.lay-column .ctop{display:flex;gap:6mm;height:160mm;overflow:hidden}
+.cimg{width:84mm;flex:none;position:relative}
+.cimg img{width:84mm;height:152mm;object-fit:cover;display:block}
+.cimg .num{position:absolute;left:0;top:0;background:#F2A91E;color:#241C1A;font:28pt Disp;padding:1.6mm 3.4mm 1mm}
+.ctext{flex:1;font-size:7.9pt;overflow:hidden;max-height:160mm}
+.ctext h2{font-size:30pt!important}
+.ctext .sline{flex-wrap:wrap}.ctext .sline div{width:33%;flex:none;margin-bottom:1.5mm}
+.ctext p{margin:0 0 2.6mm}
+p.dropcap::first-letter{float:left;font:400 34pt/.8 Disp;padding:1mm 1.6mm 0 0;color:#241C1A}
+.fmapw{margin-top:3mm}
+.lay-map .mhero{position:relative}
+.lay-map .mhero .num{position:absolute;left:0;top:0;background:#F2A91E;color:#241C1A;font:28pt Disp;padding:1.6mm 3.4mm 1mm}
+.lay-map h2{margin-top:3mm!important}
+.ftext.wide{flex:1}.fside{width:70mm;flex:none}
+.story{border-top:.8mm solid #B3242B;background:rgba(255,255,255,.35);padding:2.2mm 3mm;margin:2mm 0 3mm;font-size:7.6pt}
+.story h5{margin:0 0 1mm;font:800 6pt Montserrat;letter-spacing:.24em;text-transform:uppercase}
+.story p{margin:0 0 1mm;font:italic 9pt/1.32 DMSerif}
+.story span{font-size:5.6pt;color:#6a5b4a}
+.editor .edkick{font:italic 18pt DMSerif;margin:4mm 0 0}
+.editor .edh{font-size:64pt!important;line-height:.9;margin:0 0 6mm}
+.edcols{display:flex;gap:8mm}
+.edtext{flex:1;font:400 10.5pt/1.5 Archivo;columns:1}
+.edtext p:first-child::first-letter{float:left;font:400 44pt/.8 Disp;padding:1.4mm 2mm 0 0}
+.edtext .sig{font:italic 13pt DMSerif;margin-top:6mm}
+.edimg{width:78mm;flex:none;margin:0}
+.edimg img{width:78mm;height:120mm;object-fit:cover;display:block}
+.edimg figcaption{font-size:5.4pt;color:#7A6A58;margin-top:1mm}
 '''

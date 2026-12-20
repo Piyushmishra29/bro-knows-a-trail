@@ -59,3 +59,34 @@ create or replace function api.print_editions() returns text[] language sql immu
   select array['himachal-pradesh','maharashtra','uttarakhand','jammu-and-kashmir','ladakh','karnataka','kerala','tamil-nadu','odisha','sikkim','meghalaya','arunachal-pradesh','andhra-pradesh','goa','manipur','rajasthan','west-bengal','gujarat','telangana','uttar-pradesh','jharkhand','assam','madhya-pradesh','bihar','andaman-and-nicobar']::text[]
 $$;
 grant execute on function api.print_editions() to web_anon;
+
+-- Photos near a point (places and trails), only ones the photo review marked good, with full credits.
+create or replace function api.print_near_photos(lon float8, lat float8, km float8 default 8, n int default 6)
+returns table(name text, kind text, thumb text, page text, title text, author text, license text, source text, dist_km float8)
+language sql stable security definer set search_path = public, pg_temp as $$
+  with pt as (select st_setsrid(st_makepoint(lon, lat), 4326) g)
+  select x.name, x.kind, ph.thumb, ph.page, ph.title, ph.author, ph.license, ph.source, x.d
+  from (
+    select p.id, p.name, 'p'::text k, p.kind, st_distance(p.geom::geography, pt.g::geography) / 1000 d
+    from places p, pt where st_dwithin(p.geom::geography, pt.g::geography, km * 1000)
+  ) x
+  join photos ph on ph.kind = x.k and ph.ref_id = x.id
+  join photo_score sc on sc.page = ph.page and sc.good and not coalesce(sc.bad, false)
+  order by x.d, ph.rank
+  limit n
+$$;
+revoke all on function api.print_near_photos(float8, float8, float8, int) from public;
+grant execute on function api.print_near_photos(float8, float8, float8, int) to web_anon;
+
+-- Short stories about places near a trail (from Wikipedia, credited on the page).
+create or replace function api.print_near_stories(lon float8, lat float8, km float8 default 10)
+returns table(name text, kind text, ele_m int, story text, wiki_url text, dist_km float8)
+language sql stable as $$
+  select p.name, p.kind, p.ele_m, p.story, p.wiki_url,
+         st_distance(p.geom::geography, st_setsrid(st_makepoint(lon, lat), 4326)::geography) / 1000
+  from places p
+  where p.story is not null and length(p.story) > 80
+    and st_dwithin(p.geom::geography, st_setsrid(st_makepoint(lon, lat), 4326)::geography, km * 1000)
+  order by 6 limit 3
+$$;
+grant execute on function api.print_near_stories(float8, float8, float8) to web_anon;

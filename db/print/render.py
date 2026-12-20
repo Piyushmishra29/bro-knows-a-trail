@@ -826,46 +826,46 @@ def state_guide(s, trials=False):
                 f'<path d="{inside}" fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round"/>'
                 f'<path d="{inside}" fill="none" stroke="{INK}" stroke-width=".45" stroke-dasharray="2.2 .9" stroke-linejoin="round"/>')
     om = maps.map_svg(view, px_per_mm=6, parks=oparks, layers=mask + lines + "".join(marks), contour_target=10, park_labels=True, cid="om")
-    flist = "".join(f'<li><b>{i}</b>{esc(x["name"])}<span>p. {4 + i}</span></li>' for i, x in enumerate(feats, 1))
+    flist = "".join(f'<li><b>{i}</b>{esc(x["name"])}<span>p. {5 + i}</span></li>' for i, x in enumerate(feats, 1))
     p3 = (f'<section class="page paper inner">{runhead(name, "the lay of the land")}'
           f'<div class="mapbox">{om}</div>{legend_html(set(), route_label="Named trail")}<ol class="flist">{flist}</ol></section>')
 
     pages = []; thumbs = []
+    import magpages
+    photo_layouts = magpages.LAYOUT_ORDERS[edition_no % len(magpages.LAYOUT_ORDERS)]
     for i, x in enumerate(feats, 1):
         t = trails.get(x["id"])
         if not t or not t.get("card"):
             continue
         c = t["card"]
         ph = best_photo([p for p in (t.get("photos") or []) if p["thumb"] not in used_thumbs])
+        caption = None
+        if not ph and c.get("start"):
+            # no photo of the trail itself: a reviewed photo of a place on or near it, with its own credit
+            for q in api("print_near_photos", lon=c["start"][0], lat=c["start"][1], km=8, n=6) or []:
+                if q["thumb"] not in used_thumbs and not BAD_PHOTO.search((q.get("title") or "") + q["thumb"]):
+                    ph, caption = q, f"Near the trail: {q['name']}"
+                    break
         if ph:
             used_thumbs.add(ph["thumb"])
-        uri = photo_uri(ph["thumb"], 1700, vignette=0.1) if ph else None
+        layout = photo_layouts[(i - 1) % len(photo_layouts)] if ph else "maphero"
+        uri = photo_uri(ph["thumb"], 1900 if layout in ("bleed", "column") else 1700, vignette=0.1,
+                        fade_bottom=.7 if layout == "bleed" else 0) if ph else None
         if uri: cr.add(ph, c["name"])
         thumbs.append(photo_uri(ph["thumb"], 420, vignette=0.05) if ph else None)
-        m, used = trail_map(t, 104, 86, px_per_mm=6, cid=f"f{i}")
-        where = c.get("region") if c.get("region") and c["region"] != "Trail lines" else name
-        u = trail_url(c["id"], c["name"])
-        pq, body = pull_and_body(t.get("description") or t.get("story") or t.get("terrain_note"), 260)
-        pages.append(
-            f'<section class="page paper feature">'
-            + (f'<div class="fphoto"><img src="{uri}"><span class="num">{i:02d}</span>{stickers(t)}</div><p class="fcredit">{credit_line(ph)}</p>'
-               if uri else f'<div class="fphoto relief">{relief_hero(t, i)}<span class="num">{i:02d}</span>{stickers(t)}</div><p class="fcredit">Shaded relief from Mapzen terrain tiles</p>')
-            + f'<p class="kicker">{esc(where)}</p><h2>{esc(c["name"])}</h2>{stats_line(c)}'
-            f'<div class="fcols"><div class="fmap">{m}</div><div class="ftext">'
-            + (f'<blockquote>{esc(pq)}</blockquote>' if pq else "")
-            + f'<p>{esc(body)}</p>{bro_tip(t)}{facts_html(t, compact=True)}</div></div>'
-            f'<div class="profile">{maps.profile_svg(t.get("profile"), 182, 24, compact=True)}</div>'
-            f'<div class="ffoot">{qr(u, 14)}<p><b>Full route, GPX and live map</b><br>{esc(u.replace("https://", ""))}</p><p class="pg">{esc(name.lower())} — {4 + i}</p></div></section>')
+        near = []
+        if not t.get("story") and c.get("start"):
+            near = api("print_near_stories", lon=c["start"][0], lat=c["start"][1], km=10) or []
+        pages.append(magpages.feature_page(R, i, x, t, c, name, uri, ph, caption, layout, near, 5 + i))
 
-    import magpages
-    nf = len(pages); after = 5 + nf
-    pk = magpages.picker_page(R, name, feats, lst, 5)
+    nf = len(pages); after = 6 + nf
+    pk = magpages.picker_page(R, name, feats, lst, 6)
     big = len(feats) >= 4  # small states get a slimmer issue: no charts with one dot in them
     # photo essay: photos we haven't used yet, from featured and other trails
     shots = []
     for t2 in list(trails.values()) + more:
         for ph in (t2 or {}).get("photos") or []:
-            if len(shots) >= 5:
+            if len(shots) >= 6:
                 break
             if not ph or ph["thumb"] in used_thumbs or BAD_PHOTO.search((ph.get("title") or "") + ph["thumb"]):
                 continue
@@ -876,9 +876,9 @@ def state_guide(s, trials=False):
     extra_spec = [
         ("Pick your trail", pk if big else ""),
         ("The records", magpages.records_page(R, name, lst, feats, trails) if big else ""),
-        ("A trail for every month", magpages.month_page(R, name, lst, feats, 5) if big else ""),
+        ("A trail for every month", magpages.month_page(R, name, lst, feats, 6) if big else ""),
         ("When to go", magpages.season_page(R, name, feats, lst) if big else ""),
-        ("Getting there and the weather", magpages.access_page(R, name, feats, trails, 5) if feats else ""),
+        ("Getting there and the weather", magpages.access_page(R, name, feats, trails, 6) if feats else ""),
         ("Weekend trips", magpages.trips_page(R, name, lst, feats, api)),
         ("Into the parks", magpages.parks_page(R, name, lst)),
         ("Along the way", magpages.places_page(R, name, trails)),
@@ -888,10 +888,10 @@ def state_guide(s, trials=False):
     ]
     extra_pages = [h for _, h in extra_spec]
     extra_titles = [t for t, _ in extra_spec]
-    extra = [(5 - 2, "In numbers"), (4, "The map")] + [(after + j, t) for j, t in enumerate([t for pg_, t in zip(extra_pages, extra_titles) if pg_])]
+    extra = [(3, "From the editor"), (4, "In numbers"), (5, "The map")] + [(after + j, t) for j, t in enumerate([t for pg_, t in zip(extra_pages, extra_titles) if pg_])]
     if len(lst) > len(feats):
         extra += [(after + len([p for p in extra_pages if p]), "Every trail, to tick off")]
-    contents = magpages.contents_page(R, name, feats, thumbs, 5, extra) if feats else ""
+    contents = magpages.contents_page(R, name, feats, thumbs, 6, extra) if feats else ""
     if not feats:  # nothing to list: shift the page numbers the cover would print
         pass
     idx = (magpages.checklist(R, name, lst, SITE) if len(lst) > len(feats) else "") + (f'<section class="flow"><div class="endcard">{SAFETY}<div class="credits-block">{cr.html()}{DATA_CREDITS}</div></div></section>')
@@ -900,8 +900,14 @@ def state_guide(s, trials=False):
             f'<p class="bsub">Every trail in {esc(name)} on the live map, with photos and GPX downloads. Free, no sign-up.</p>'
             f'<div class="bqr">{qr(url, 34)}<p>{esc(url.replace("https://", ""))}</p></div>'
             f'<div class="bfoot"><span>Bro Knows A Trail</span><span>{esc(EDITION)}</span>{barcode(s + "back", color=INK)}</div></section>')
-    return to_pdf(page_doc(f"{name} · Trail guide", p1 + contents + p2 + p3 + "".join(pages) + "".join(p for p in extra_pages if p) + idx + back,
-                           covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS + magpages.CSS + magpages.CSS2))
+    st_ = storycover.story(name, lst, max((x.get("max_ele") or 0 for x in lst), default=0), r.get("km") or 0)
+    ed_uri = ed_cr = None
+    if len(shots) >= 6:  # the essay uses five; a sixth goes with the editor's note
+        ed_uri, _, ed_cr = shots.pop()
+    editor = magpages.editor_page(R, name, r, lst, feats, st_, ed_uri, ed_cr, st_["font"])
+    theme = magpages.theme_css(edition_no, st_["font"])
+    return to_pdf(page_doc(f"{name} · Trail guide", p1 + contents + editor + p2 + p3 + "".join(pages) + "".join(p for p in extra_pages if p) + idx + back,
+                           covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS + magpages.CSS + magpages.CSS2 + magpages.CSS3 + theme))
 
 
 if __name__ == "__main__":
