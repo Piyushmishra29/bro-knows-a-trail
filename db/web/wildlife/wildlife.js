@@ -876,15 +876,14 @@ async function openSpecies(tid){
           </div>
           <h2 id="sh-title">${esc(s.common_name)}</h2>
           <p><i>${esc(s.sci_name)}</i> · ${fmt(s.total_obs)} verified sightings${s.photo_attr?` · ${esc(s.photo_attr)}`:''}</p>
-          ${(()=>{const tx=[s.kingdom,s.phylum,s.taxon_class,s.taxon_order,s.family].filter(Boolean);return tx.length?`<p style="font-size:.76rem;opacity:.88;margin:.25rem 0 0">${esc(tx.join(' › '))}</p>`:''})()}
         </div>
       </div>
       <div class="sh-sec">
-        <div class="sh-facts">
-          <div><small>Group</small><b>${esc(s.taxon_group)}</b></div>
-          <div><small>IUCN status</small><b>${esc(s.iucn_status||'Least / Unlisted')}</b></div>
-          <div><small>Regions logged</small><b>${fmt(s.regions_count||regs.length)}</b></div>
-          <div><small>Total obs</small><b>${fmt(s.total_obs)}</b></div>
+        <div class="sp-head4">
+          <div class="st-${esc(s.iucn_status||'NA')}"><small>Conservation status</small><b>${esc(IUCN_FULL[s.iucn_status]||'Not assessed')}</b><span>${s.iucn_status?`IUCN Red List category ${esc(s.iucn_status)}`:'No IUCN category on record'}</span></div>
+          ${s.pop_estimate?`<div><small>Wild population</small><b>~${esc(fmtPop(s.pop_estimate))}</b><span>${(s.pop_low&&s.pop_high)?`Range ${esc(fmtPop(s.pop_low))} to ${esc(fmtPop(s.pop_high))}`:'Estimated individuals'}</span></div>`:`<div><small>Verified sightings</small><b>${fmt(s.total_obs)}</b><span>Research-grade, iNaturalist</span></div>`}
+          <div><small>Best months to see it</small><b>${esc(s.peak_months||'Year-round')}</b><span>From dated sightings</span></div>
+          <div><small>Recorded in</small><b>${fmt(s.regions_count||regs.length)} region${(s.regions_count||regs.length)===1?'':'s'}</b><span>${parks.length?`${parks.length} reserve${parks.length>1?'s':''} listed below`:'No reserve records yet'}</span></div>
         </div>
         ${(()=>{
           const hasLat=s.lat_min!=null&&s.lat_max!=null;
@@ -893,7 +892,6 @@ async function openSpecies(tid){
           const popRange=(s.pop_low&&s.pop_high)?` (${fmtPop(s.pop_low)}–${fmtPop(s.pop_high)})`:'';
           const depthStr=(s.depth_max_m!=null)?`${s.depth_min_m!=null?s.depth_min_m:0}–${fmt(s.depth_max_m)} m`:'';
           const cards=[
-            s.pop_estimate?['Wild population',`~${fmtPop(s.pop_estimate)}${popRange}`,s.pop_source||'']:null,
             s.biomass_tonnes?['Global biomass',fmtBiomass(s.biomass_tonnes),'Greenspoon et al. 2023']:null,
             s.mass_g?['Adult weight',fmtMass(s.mass_g),'']:null,
             s.length_cm?['Body / max length',fmtLen(s.length_cm),'']:null,
@@ -904,22 +902,12 @@ async function openSpecies(tid){
             s.activity?['Activity cycle',s.activity,'']:null,
             s.migration?['Migration',s.migration,'']:null,
             s.vulnerability!=null?['Fishing vulnerability',`${Number(s.vulnerability).toFixed(0)} / 100`,'FishBase v24.07']:null,
-            s.peak_months?['Peak season',s.peak_months,'']:null,
             s.climate_zone?['Climate zone',s.climate_zone,'']:null,
             s.hemisphere?['Hemisphere',s.hemisphere,'']:null,
-            latSpan?['Latitude span',latSpan,'']:null,
-            s.family?['Family',s.family,'']:null,
           ].filter(Boolean);
           if(!cards.length)return '';
-          return `<div class="sp-spec-grid" style="margin-top:.75rem">${cards.map(([k,v,tip])=>`<div class="sp-spec-card"${tip?` title="${esc(tip)}"`:''}><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>${s.pop_source?`<p style="font-size:.7rem;color:var(--dim);margin:.15rem 0 .4rem">Population source: ${esc(s.pop_source)}</p>`:''}`;
+          return `</div><div class="sh-sec"><h3>Biology</h3><dl class="bio">${cards.map(([k,v,tip])=>`<div${tip?` title="${esc(tip)}"`:''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${s.pop_source?`<p class="pg-note">Population source: ${esc(s.pop_source)}</p>`:''}`;
         })()}
-        <div class="sp-acts">
-          <button type="button" class="btn outline${LL.spotted[String(s.taxon_id)]?' on-sp':''}" id="sp-btn-sp">${LL.spotted[String(s.taxon_id)]?'✓ Spotted':'+ Mark Spotted'}</button>
-          <button type="button" class="btn outline${LL.wishlist[String(s.taxon_id)]?' on-wl':''}" id="sp-btn-wl">${LL.wishlist[String(s.taxon_id)]?'★ On Wishlist':'☆ Add to Wishlist'}</button>
-          ${(s.lat_min!=null&&s.lon_min!=null&&S.gmap)?`<button type="button" class="btn outline" id="sp-btn-globe">Show range on 3D Globe</button>`:''}
-          <a class="btn pri" href="${esc(s.inat_url)}" target="_blank" rel="noopener">View on iNaturalist ↗</a>
-          <a class="btn outline" href="https://en.wikipedia.org/wiki/${encodeURIComponent((s.sci_name||s.common_name).replace(/\s+/g,'_'))}" target="_blank" rel="noopener">Wikipedia ↗</a>
-        </div>
       </div>
       <div class="sh-sec" id="sp-wiki-sec">
         <h3>Field notes (Wikipedia)</h3>
@@ -942,11 +930,11 @@ async function openSpecies(tid){
       </div>`:''}
       ${regs.length?`<div class="sh-sec">
         <h3>Biogeographic regions (${regs.length})</h3>
-        <div class="reg-chips" id="sp-reg-chips">${regs.map(r=>`<button type="button" data-reg="${esc(r.slug)}">${esc(r.name)}<em>${fmt(r.obs_count)}</em></button>`).join('')}</div>
+        <div class="reg-chips" id="sp-reg-chips">${regs.map(r=>`<button type="button" data-reg="${esc(r.slug)}" data-name="${esc(r.name)}">${esc(r.name)}<em>${fmt(r.obs_count)}</em></button>`).join('')}</div>
       </div>`:''}
       ${parks.length?`<div class="sh-sec">
-        <h3>Recorded inside these reserves (${parks.length})</h3>
-        <div class="sh-trails">${parks.map(p=>`<a href="#p/${p.id}" data-pid="${p.id}"><span><b>${esc(p.name)}</b> <small style="color:var(--dim)">${esc([p.collection,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '))}</small></span><span style="color:var(--dim);font-size:.76rem">${fmt(p.obs_count)} obs →</span></a>`).join('')}</div>
+        <h3>Where to see it: reserves (${parks.length})</h3>
+        <div class="rsv-grid" id="sp-parks">${(()=>{const mx=Math.max(1,...parks.map(p=>+p.obs_count||0));return parks.map(p=>`<a class="rsv" href="#p/${p.id}" data-pid="${p.id}"><span class="kbadge ${esc(p.kind)}">${esc(KIND_LABEL[p.kind]||p.kind)}</span><b>${esc(p.name)}</b><small>${esc([p.collection,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '))}</small><span class="rsv-meta"><span>${p.best_months?`Best <b>${esc(p.best_months)}</b>`:''}</span><span><b>${fmt(p.obs_count)}</b> sightings</span></span><i class="rsv-bar" style="width:${Math.max(4,Math.round((+p.obs_count||0)/mx*100))}%"></i></a>`).join('')})()}</div>
       </div>`:''}
       <div class="sh-sec">
         <h3>Recent verified sightings</h3>
@@ -954,7 +942,7 @@ async function openSpecies(tid){
         <div id="sp-obs" class="obs-list"><span style="font-size:.8rem;color:var(--dim)">Loading live sightings…</span></div>
       </div>
     `;
-    addRangeSec(panel,s,regs);pageify(panel,{kind:'Species',title:s.common_name,photo:s.photo_url,aside:speciesAside(s)});bindSpeciesAside(panel,s,parks,regs);drawRangeMap(s,regs);
+    addRangeSec(panel,s,regs,parks);pageify(panel,{kind:'Species',title:s.common_name,photo:s.photo_url,aside:speciesAside(s),actions:`<button type="button" class="pg-back${LL.spotted[String(s.taxon_id)]?' on-sp':''}" id="sp-btn-sp">${LL.spotted[String(s.taxon_id)]?'✓ Spotted':'+ Mark Spotted'}</button><button type="button" class="pg-back${LL.wishlist[String(s.taxon_id)]?' on-wl':''}" id="sp-btn-wl">${LL.wishlist[String(s.taxon_id)]?'★ On Wishlist':'☆ Add to Wishlist'}</button>`});bindSpeciesAside(panel,s,parks,regs);drawRangeMap(s,regs,parks);
     panel.focus();
     const pkSave=$('#sh-pk-save');
     if(pkSave)pkSave.onclick=()=>{
@@ -1025,13 +1013,14 @@ async function openSpecies(tid){
       if(!tot){curBox.innerHTML='<span style="font-size:.8rem;color:var(--dim)">No dated Research-Grade sightings recorded yet.</span>';return}
       const mx=Math.max(1,...vals);
       const peaks=[];
+      const nowM=new Date().getMonth();let peakSum=0;
       const bars=vals.map((v,i)=>{
         const isPeak=v>0&&v>=mx*0.65;
-        if(isPeak)peaks.push(MONTHS[i]);
-        const pct=v>0?Math.max(8,Math.round(v/mx*100)):3;
-        return `<div class="sp-hcol${isPeak?' peak':''}" title="${MONTHS[i]}: ${fmt(v)} verified sightings"><div class="sp-hbar${isPeak?' peak':v===0?' zero':''}" style="height:${pct}%"></div><span>${MONTHS[i][0]}</span></div>`;
+        if(isPeak){peaks.push(MONTHS[i]);peakSum+=v}
+        const pct=v>0?Math.max(4,Math.round(v/mx*100)):1;
+        return `<div class="ss-col${isPeak?' peak':''}${i===nowM?' now':''}" tabindex="0" title="${MONTHS[i]}: ${fmt(v)} verified sightings (${Math.round(v/tot*100)}% of the year)"><em>${fmt(v)}</em><div class="ss-bar" style="height:${pct}%"></div><span>${MONTHS[i]}</span></div>`;
       }).join('');
-      curBox.innerHTML=`<div class="sp-hist" role="img" aria-label="Monthly Research-Grade sightings bar chart">${bars}</div><p class="sp-hsum">Peak months: <b>${s.peak_months||(peaks.length?peaks.join(', '):'Year-round')}</b> · ${fmt(tot)} verified sightings (${esc(scope)} · iNaturalist)</p>`;
+      curBox.innerHTML=`<div class="sp-season" role="img" aria-label="Verified sightings by month">${bars}</div><p class="sp-hsum"><b>${esc(s.peak_months||(peaks.length?peaks.join(', '):'Year-round'))}</b> ${peaks.length?`hold ${Math.round(peakSum/tot*100)}% of ${fmt(tot)} dated sightings`:`· ${fmt(tot)} dated sightings`} (${esc(scope)}, iNaturalist). The outlined month is now. More sightings can also mean more visitors, not only more animals.</p>`;
     };
     if(Array.isArray(s.monthly_obs)&&s.monthly_obs.length===12){
       const vals=s.monthly_obs.map(v=>Number(v||0));
@@ -1233,11 +1222,8 @@ function speciesAside(s){
   const cite=`Bro Knows A Spot Wildlife (${new Date().getFullYear()}). ${s.common_name} (${s.sci_name}), species record. Compiled from iNaturalist research-grade observations and the IUCN Red List. ${recordUrl()} (accessed ${today()}).`;
   return `
     <div class="pg-card"><h4>Classification</h4><dl>${tx.map(r=>`<dt>${r[0]}</dt><dd>${r[0]==='Species'?`<i>${esc(r[1])}</i>`:esc(r[1])}</dd>`).join('')}</dl></div>
-    <div class="pg-card"><h4>Record summary</h4><dl>
-      <dt>IUCN status</dt><dd>${esc(IUCN_LABEL[s.iucn_status]||s.iucn_status||'Not assessed here')}</dd>
+    <div class="pg-card"><h4>Range and counts</h4><dl>
       <dt>Verified sightings</dt><dd>${fmt(s.total_obs)}</dd>
-      <dt>Regions</dt><dd>${fmt(s.regions_count||0)}</dd>
-      ${s.peak_months?`<dt>Peak months</dt><dd>${esc(s.peak_months)}</dd>`:''}
       ${s.lat_min!=null?`<dt>Latitude</dt><dd>${Number(s.lat_min).toFixed(2)} to ${Number(s.lat_max).toFixed(2)}</dd>`:''}
       ${s.lon_min!=null?`<dt>Longitude</dt><dd>${Number(s.lon_min).toFixed(2)} to ${Number(s.lon_max).toFixed(2)}</dd>`:''}
     </dl><p class="pg-note">Sighting counts follow where people look, so they show observer effort as much as abundance.</p></div>
@@ -1251,8 +1237,9 @@ function speciesAside(s){
       <a href="https://www.gbif.org/species/search?q=${sci}" target="_blank" rel="noopener">GBIF occurrence records <span>↗</span></a>
       <a href="https://www.iucnredlist.org/search?query=${sci}&searchType=species" target="_blank" rel="noopener">IUCN Red List assessment <span>↗</span></a>
       <a href="https://scholar.google.com/scholar?q=%22${sci}%22" target="_blank" rel="noopener">Papers on Google Scholar <span>↗</span></a>
+      <a href="https://en.wikipedia.org/wiki/${encodeURIComponent((s.sci_name||s.common_name).replace(/\s+/g,'_'))}" target="_blank" rel="noopener">Wikipedia article <span>↗</span></a>
     </div>
-    ${s.photo_attr?`<div class="pg-card"><h4>Photo</h4><p class="pg-note" style="margin:0">${esc(s.photo_attr)}</p></div>`:''}`;
+`;
 }
 function bindSpeciesAside(panel,s,parks,regs){
   const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1293,7 +1280,9 @@ function bindParkAside(panel,p,spList){
 /* world map of where a species is recorded: shaded regions + full range outline */
 function killRangeMap(){if(S.spRangeMap){try{S.spRangeMap.remove()}catch{}S.spRangeMap=null}}
 const rangeBox=s=>(s.lat_min!=null&&s.lon_min!=null)?[Math.max(-180,+s.lon_min),Math.max(-85,+s.lat_min),Math.min(180,+s.lon_max),Math.min(85,+s.lat_max)]:null;
-function addRangeSec(panel,s,regs){
+const IUCN_FULL={EX:'Extinct',EW:'Extinct in the wild',CR:'Critically endangered',EN:'Endangered',VU:'Vulnerable',NT:'Near threatened',LC:'Least concern',DD:'Data deficient'};
+function addRangeSec(panel,s,regs,parks=[]){
+  {const pk=panel.querySelector('#sp-parks'),hist=panel.querySelector('#sp-hist');if(pk&&hist)hist.closest('.sh-sec').after(pk.closest('.sh-sec'))}
   const withBox=regs.filter(r=>Array.isArray(r.bbox)&&r.bbox.length===4);
   if(!withBox.length&&!rangeBox(s))return;
   const hero=panel.querySelector('.sh-hero');if(!hero)return;
@@ -1302,10 +1291,10 @@ function addRangeSec(panel,s,regs){
   map.setAttribute('role','img');map.setAttribute('aria-label',`World map of regions where ${s.common_name} is recorded`);
   hero.prepend(map);
   const key=document.createElement('p');key.className='range-key';
-  key.innerHTML=`${withBox.length?`<span><i class="k-reg"></i>${withBox.length} region${withBox.length>1?'s':''} with verified sightings, stronger colour for more</span>`:''}${rangeBox(s)?`<span><i class="k-box"></i>Full recorded range</span>`:''}<span class="k-note">Regions are broad areas: a shaded box means recorded somewhere inside it.</span>`;
+  key.innerHTML=`${withBox.length?`<span><i class="k-reg"></i>${withBox.length} region${withBox.length>1?'s':''} with verified sightings, stronger colour for more</span>`:''}${rangeBox(s)?`<span><i class="k-box"></i>Full recorded range</span>`:''}${parks.length?`<span><i class="k-pk"></i>Reserves where it is recorded (click a dot)</span>`:''}<span class="k-note">Regions are broad areas: a shaded box means recorded somewhere inside it.</span>${S.gmap?`<button type="button" class="pg-back" id="sp-btn-globe">Show on 3D globe</button>`:''}`;
   hero.after(key);
 }
-function drawRangeMap(s,regs){
+function drawRangeMap(s,regs,parks=[]){
   killRangeMap();
   const el=$('#sp-range-map');if(!el)return;
   if(typeof maplibregl==='undefined'){el.remove();return}
@@ -1325,18 +1314,41 @@ function drawRangeMap(s,regs){
       style:{version:8,sources:{
         dark:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Esri'},
         reg:{type:'geojson',data:{type:'FeatureCollection',features:feats}},
-        box:{type:'geojson',data:{type:'FeatureCollection',features:rb?[{type:'Feature',properties:{},geometry:poly(rb)}]:[]}}},
+        box:{type:'geojson',data:{type:'FeatureCollection',features:rb?[{type:'Feature',properties:{},geometry:poly(rb)}]:[]}},
+        pk:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
       layers:[
         {id:'d',type:'raster',source:'dark'},
         {id:'rf',type:'fill',source:'reg',filter:['==',['get','big'],0],paint:{'fill-color':'#5FD08F','fill-opacity':['+',0.16,['*',0.5,['get','w']]]}},
         {id:'rl',type:'line',source:'reg',paint:{'line-color':'#9BE7BC','line-width':['case',['==',['get','big'],1],0.8,1.2],'line-opacity':['case',['==',['get','big'],1],0.35,1]}},
-        {id:'bx',type:'line',source:'box',paint:{'line-color':'#F0B35B','line-width':1.6,'line-dasharray':[2,2]}}]}
+        {id:'rh',type:'line',source:'reg',filter:['==',['get','name'],''],paint:{'line-color':'#FFFFFF','line-width':3}},
+        {id:'bx',type:'line',source:'box',paint:{'line-color':'#F0B35B','line-width':1.6,'line-dasharray':[2,2]}},
+        {id:'pk',type:'circle',source:'pk',paint:{'circle-radius':4.5,'circle-color':'#F0B35B','circle-stroke-color':'#151A16','circle-stroke-width':1.4}},
+        {id:'pkh',type:'circle',source:'pk',filter:['==',['get','id'],-1],paint:{'circle-radius':9,'circle-color':'#F0B35B','circle-stroke-color':'#FFFFFF','circle-stroke-width':2.5}}]}
     });
     m.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
     m.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-left');
     const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,className:'gpop',offset:8});
     const show=e=>{const f=e.features&&e.features[0];if(!f)return;m.getCanvas().style.cursor='pointer';pop.setLngLat(e.lngLat).setHTML(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.obs)} verified sightings`).addTo(m)};
-    m.on('mousemove','rf',show);m.on('click','rf',show);
+    m.on('mousemove','rf',show);
+    const overPk=e=>m.queryRenderedFeatures(e.point,{layers:['pk']})[0];
+    m.on('click','rf',e=>{
+      if(overPk(e))return;
+      const f=e.features&&e.features[0];if(!f)return;
+      const chip=$$('#sp-reg-chips button').find(b=>b.dataset.name===f.properties.name);
+      if(chip){chip.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});chip.classList.add('hit');setTimeout(()=>chip.classList.remove('hit'),1800)}
+    });
+    const setDots=()=>{
+      const fs=parks.map(p=>{const g=S.globeMap.get(p.id);return g&&g.x!=null?{type:'Feature',properties:{id:p.id,name:p.name,obs:+p.obs_count||0},geometry:{type:'Point',coordinates:[g.x,g.y]}}:null}).filter(Boolean);
+      const src=m.getSource('pk');if(src)src.setData({type:'FeatureCollection',features:fs});
+      return fs.length;
+    };
+    m.on('load',()=>{if(!setDots()&&parks.length)setTimeout(()=>{if(S.spRangeMap===m)setDots()},3000)});
+    m.on('mousemove','pk',e=>{const f=e.features[0];m.getCanvas().style.cursor='pointer';pop.setLngLat(f.geometry.coordinates).setHTML(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.obs)} sightings · click to open`).addTo(m)});
+    m.on('mouseleave','pk',()=>{m.getCanvas().style.cursor='';pop.remove()});
+    m.on('click','pk',e=>{const f=e.features[0];if(f)openPark(+f.properties.id)});
+    const lit=(layer,key,val)=>{try{m.setFilter(layer,['==',['get',key],val])}catch{}};
+    $$('#sp-parks [data-pid]').forEach(a=>{const on=()=>lit('pkh','id',+a.dataset.pid),off=()=>lit('pkh','id',-1);a.addEventListener('mouseenter',on);a.addEventListener('focus',on);a.addEventListener('mouseleave',off);a.addEventListener('blur',off)});
+    $$('#sp-reg-chips button').forEach(b=>{const on=()=>lit('rh','name',b.dataset.name),off=()=>lit('rh','name','');b.addEventListener('mouseenter',on);b.addEventListener('focus',on);b.addEventListener('mouseleave',off);b.addEventListener('blur',off)});
     m.on('mouseleave','rf',()=>{m.getCanvas().style.cursor='';pop.remove()});
     S.spRangeMap=m;
   }catch(e){el.remove()}
@@ -1355,7 +1367,7 @@ function pageify(panel,o){
   const bar=document.createElement('div');bar.className='pg-bar';
   bar.innerHTML=`<button type="button" class="pg-back" data-close>← Back</button>
     <span class="pg-crumbs">Wildlife <i>/</i> ${esc(o.kind)} <i>/</i> <b>${esc(o.title)}</b></span>
-    <button type="button" class="pg-back" data-copy="${esc(recordUrl())}">Copy link</button>`;
+    ${o.actions||''}<button type="button" class="pg-back" data-copy="${esc(recordUrl())}">Copy link</button>`;
   panel.prepend(bar);
   panel.scrollTop=0;
   document.title=`${o.title} | Wildlife | Bro Knows A Spot`;

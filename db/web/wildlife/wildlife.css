@@ -610,3 +610,54 @@ body.at-hero #top>.search{opacity:0;pointer-events:none}
   .panel .pg-bar~.sh-hero.has-map .sh-hbody>*{max-width:34rem}
   .range-key{padding-inline:max(clamp(1rem,3vw,2.2rem),calc((100% - 76rem)/2 + clamp(1rem,3vw,2.2rem)))}
 }
+
+/* species page: headline row, biology table, season chart, reserve cards */
+.sp-head4{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem}
+.sp-head4>div{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:.85rem 1rem;display:grid;gap:.25rem;align-content:start;border-top:4px solid var(--moss)}
+.sp-head4 small{font:700 .72rem/1.2 var(--body);color:var(--dim)}
+.sp-head4 b{font:800 1.45rem/1.1 var(--disp);font-stretch:76%;font-variant-numeric:tabular-nums}
+.sp-head4 span{font-size:.74rem;color:var(--dim)}
+.sp-head4 .st-CR,.sp-head4 .st-EW,.sp-head4 .st-EX{border-top-color:#B3261E}
+.sp-head4 .st-EN{border-top-color:#C8501C}
+.sp-head4 .st-VU{border-top-color:#C98A2B}
+.sp-head4 .st-NT{border-top-color:#8A8F2B}
+.sp-head4 .st-NA,.sp-head4 .st-DD{border-top-color:var(--line)}
+.bio{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0 2rem;margin:0}
+.bio>div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.bio dt{color:var(--dim)}
+.bio dd{margin:0;font-weight:650;text-align:right}
+.sp-season{display:grid;grid-template-columns:repeat(12,1fr);gap:.35rem;align-items:end;height:11rem;padding:1.6rem .7rem .5rem;background:var(--card);border:1px solid var(--line);border-radius:.8rem}
+.ss-col{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.3rem;outline:0}
+.ss-bar{width:100%;max-width:2.6rem;border-radius:4px 4px 0 0;background:#B9C9BC}
+.ss-col.peak .ss-bar{background:var(--moss)}
+.ss-col.now .ss-bar{box-shadow:0 0 0 2px var(--ink)}
+.ss-col span{font:700 .68rem/1 var(--body);color:var(--dim)}
+.ss-col.now span{color:var(--ink)}
+.ss-col em{font:700 .66rem/1 var(--body);font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink);visibility:hidden;white-space:nowrap}
+.ss-col.peak em,.ss-col:hover em,.ss-col:focus-visible em{visibility:visible}
+.ss-col:hover .ss-bar,.ss-col:focus-visible .ss-bar{background:var(--fern)}
+.sp-hsum{font-size:.82rem;line-height:1.5;color:var(--dim);margin:.6rem 0 0}
+.sp-hsum b{color:var(--ink)}
+.rsv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:.7rem}
+.rsv{position:relative;display:grid;gap:.3rem;align-content:start;padding:.85rem .95rem 1.1rem;background:var(--card);border:1px solid var(--line);border-radius:.8rem;color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .15s,transform .15s}
+.rsv:hover,.rsv:focus-visible{border-color:var(--moss);transform:translateY(-2px)}
+.rsv .kbadge{justify-self:start}
+.rsv>b{font:800 1.02rem/1.15 var(--disp);font-stretch:76%}
+.rsv>small{font-size:.76rem;color:var(--dim)}
+.rsv-meta{display:flex;justify-content:space-between;gap:.6rem;margin-top:.35rem;font-size:.76rem;color:var(--dim)}
+.rsv-meta b{color:var(--ink)}
+.rsv-bar{position:absolute;left:0;bottom:0;height:4px;background:var(--moss);border-radius:0 4px 0 0}
+.reg-chips button.hit{background:var(--moss);color:#fff;border-color:var(--moss)}
+.pg-back.on-sp{background:#1F6B45;border-color:#1F6B45}
+.pg-back.on-wl{background:#D97724;border-color:#D97724}
+.range-key .k-pk{width:.75rem;border-radius:50%;background:#F0B35B;border:1.4px solid #151A16}
+.range-key .pg-back{margin-left:auto;min-height:2rem;padding:.3rem .8rem}
+@media(max-width:40rem){
+  .pg-bar{overflow-x:auto;gap:.5rem}
+  .pg-crumbs{display:none}
+  .pg-bar .pg-back[data-close]{margin-right:auto}
+  .sp-season{gap:.2rem;padding-inline:.4rem}
+  .ss-col span{font-size:.58rem}
+  .range-key .pg-back{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.rsv{transition:none}}
