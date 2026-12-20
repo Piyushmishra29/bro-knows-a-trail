@@ -16,6 +16,7 @@ with base as (
          (t.name ~* '\m(road|rd|street|st|avenue|ave|lane|highway|hwy|drive|access|break|marg|galli|calle|carrera|avenida|rua|ruta)\M\.?( (east|west|north|south))?$' or t.name ~* '(strasse|straße|gasse|allee)$' or t.name ~* '^(rue|avenue|rua|calle|avenida) ') roadish,
          (t.name ~* '\m(trail|track|walk|walking|trek|trekking|hike|hiking|path|circuit|loop|way|route|falls|peak|summit|lookout|sendero|camino|senda)\M') walkword,
          (t.name ~* '^(path|forest track|track|trail) to ') to_dest,
+         (t.name ~* '\m(peak|summit|ri|pass|viewpoint|falls|waterfall|glacier|volcano|ridge|base camp)\M') peak_dest,
          (t.name ~* '\m(bike|biking|cycle|cycling|cycleway|mtb|bicycle|moto|drive|driveway|service road|access road|4wd|jeep|atv|ohv|orv|snowmobile|quad|tractor|motorcycle|4x4|management (track|trail|road)|fence ?line)\M') notwalk,
          p.kind pkind, p.protect_class pclass, p.name pname
   from trails t left join lateral (select kind, protect_class, name from parks p where p.name = t.park_name and p.country = t.country
@@ -37,7 +38,7 @@ f as (
 q as (
   select f.*,
     -- terrain quality for unnamed lines: where it goes, how much it climbs, whether it is a footpath or a vehicle track
-    least(dest,2)*2.5 + (case when to_dest then 1 else 0 end)
+    least(greatest(dest, case when peak_dest then 1 else 0 end), 2)*2.5 + (case when to_dest then 1 else 0 end)
     + least(gain,1500)/300.0
     + (case when kind <> 'forest track' then 2 else 0 end)
     + least(coalesce(viewpoint_count,0),2) + least(coalesce(camp_count,0),1)*0.5
@@ -55,9 +56,9 @@ select id, country, collection, generic, qual::real qual,
     when not generic and length_km < 0.3 then 'stub'
     when not generic and kind = 'forest track' and not walkword and not (dest > 0 and gain >= 300) then 'track'
     when not generic then 'keep'
-    when length_km < 2 or length_km > 60 then 'generic'
+    when (length_km < 2 and not (length_km >= 1.0 and gain >= 300 and (dest > 0 or peak_dest or coalesce(viewpoint_count,0) > 0) and kind <> 'forest track')) or length_km > 60 then 'generic'
     when kind = 'forest track' and not (dest > 0 and gain >= 300) then 'generic'
-    when kind <> 'forest track' and not (dest > 0 or gain >= 400) then 'generic'
+    when kind <> 'forest track' and not (dest > 0 or peak_dest or gain >= 400) then 'generic'
     else 'candidate' end verdict,
   strict_park, pname
 from q;

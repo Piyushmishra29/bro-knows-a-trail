@@ -104,7 +104,7 @@ def run_climate(conn):
     updates = []
     for tid, clat, clon, ele_m in rows:
         rec = cache.get((clat, clon))
-        if not rec: continue
+        if not rec or "elev_m" not in rec: continue
         lapse = (float(ele_m) - rec["elev_m"]) / 1000.0 * -6.5
         clim = [[round(rec["tmin"][i] + lapse, 1), round(rec["tmax"][i] + lapse, 1), int(round(rec["rain"][i]))] for i in range(12)]
         bm, note = best_window(clim)

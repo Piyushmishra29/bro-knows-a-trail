@@ -393,7 +393,7 @@ def enrich_country(conn, country, meta, existing_meta, used_urls):
     print(f"[Climate] {country}: {len(pup)} parks updated", flush=True)
 
     # 3. Parks Wikipedia stories & CC/PD photos (batched)
-    cur.execute("SELECT id, name FROM public.parks WHERE country=%s AND (story IS NULL OR story='') ORDER BY coalesce(area_km2,0) DESC LIMIT 2000;", (country,))
+    cur.execute("SELECT id, name FROM public.parks WHERE country=%s AND (story IS NULL OR story='') ORDER BY coalesce(area_km2,0) DESC LIMIT 3000;", (country,))
     parks = cur.fetchall()
     pnames = list({nm.strip(): None for _, nm in parks if len(nm.strip()) >= 4}.keys())
     wmap = {}
@@ -439,7 +439,7 @@ def enrich_country(conn, country, meta, existing_meta, used_urls):
     inh = cur.rowcount
     conn.commit()
 
-    # 4. Top 800 named trails Wikipedia stories & CC/PD photos
+    # 4. Top 3000 named trails Wikipedia stories & CC/PD photos
     cur.execute("""
         SELECT id, name FROM public.trails
         WHERE country=%s AND (story IS NULL OR story='')
@@ -447,7 +447,7 @@ def enrich_country(conn, country, meta, existing_meta, used_urls):
           AND name NOT LIKE 'Path near %%' AND name NOT LIKE 'Track near %%'
           AND name NOT LIKE 'Path in %%'
         ORDER BY (kind='osm hiking route') DESC, length_km DESC
-        LIMIT 800;
+        LIMIT 3000;
     """, (country,))
     tlist = cur.fetchall()
     tcand = list({re.sub(r"\s*\([^)]*\)\s*$", "", nm.strip()).strip(): None for _, nm in tlist if len(nm.strip()) >= 5}.keys())
@@ -482,13 +482,13 @@ def enrich_country(conn, country, meta, existing_meta, used_urls):
             t_ph += 1
     conn.commit()
 
-    # 5. Top 800 notable places Wikipedia stories & CC/PD photos
+    # 5. Top 3000 notable places Wikipedia stories & CC/PD photos
     cur.execute("""
         SELECT id, name FROM public.places
         WHERE country=%s AND (story IS NULL OR story='')
           AND kind IN ('peak','volcano','glacier','waterfall','cave','hot_spring','pass','ruins','fort','castle')
         ORDER BY coalesce(ele_m,0) DESC, (kind IN ('peak','volcano','glacier','waterfall')) DESC
-        LIMIT 800;
+        LIMIT 3000;
     """, (country,))
     plist = cur.fetchall()
     pcand = list({re.sub(r"\s*\([^)]*\)\s*$", "", nm.strip()).strip(): None for _, nm in plist if len(nm.strip()) >= 5}.keys())
