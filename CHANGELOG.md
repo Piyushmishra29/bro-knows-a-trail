@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
+
+## 2026-12-20 — Wildlife photos: DB-safe 96-thread local WebP cache fetcher
+- Added `db/wildlife_fetch_all_webp.py`: builds its queue purely from the local `species_catalog.tsv.gz` checkpoint (zero DB connections or locks while downloading so concurrent `pg_dump` / uploads stay unaffected).
+- Downloaded and converted **407,264** missing CC/PD photos to 420px WebP (`quality=74`) at **276.2 img/s**, bringing local WebP coverage to **469,994 / 477,425** photographed species (**98.4%**, 11 GB).
+- Waits for any active `pg_dump` / `COPY TO STDOUT` session to finish before syncing `species_catalog`, `region_species`, `park_species`, `parks`, and refreshing `public.wildlife_stats_mv`.
+- Strict CC/PD licence enforcement: `0` non-CC violations across all tables.
+
+## 2026-12-20 — Deploy safety checks (`b254fa1`)
+- Hardened deploy checks: refuses raw or unlicensed data, skips half-downloaded files, and verifies live counts after every push.
+
+## 2026-12-20 — Global wildlife ingestion (`3c1a2a0`)
+- Added `db/import_global_wildlife.py` (48-stream HTTP Range downloader, dynamic iNaturalist Taxonomy + headerless IUCN Red List DwC-A parsers, 8-worker fork-COW `pigz` scan across 293.6M observations & 521.1M photo lines, CSV `COPY` bulk load).
+- Populated **1,145,625** global species across **14 living-being groups**, **82** world & ocean regions, **175,979** IUCN Red List statuses, and **26,800** parks across **66** countries.
+- Added `public.wildlife_stats_mv` materialized view (`~1 ms` warm latency) and stopped tracking `.gstack` logs.
