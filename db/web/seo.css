@@ -25,3 +25,5 @@ summary{cursor:pointer;padding:.75rem 0;font-weight:700}details p{margin:0 0 .9r
 .foot{border-top:1px solid #2B332C;padding:1.6rem 1.2rem 2.4rem;color:#A7AEA0;font-size:.85rem}.foot p{width:min(100%,46rem);margin:.4rem auto}
 :focus-visible{outline:2px solid #63C48C;outline-offset:3px}
 .top nav a{white-space:nowrap}
+@media(max-width:34rem){.top{padding:.7rem .9rem;gap:.6rem}.top .logo img{width:min(8.5rem,34vw)}.top nav{gap:.75rem;font-size:.82rem}}
+html,body{overflow-x:clip}

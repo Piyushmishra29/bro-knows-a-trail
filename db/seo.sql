@@ -107,11 +107,6 @@ create or replace function api.seo_hub() returns "text/html" language sql stable
      from (select collection,count(*) n,round(sum(length_km))::int km,count(*) filter (where named) nn from trails where collection is not null group by 1) x)
   ||'</ul></section>')::"text/html" $$;
 
-create or replace function api.seo_sitemap() returns "application/xml" language sql stable as $$
- select ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-  ||'<url><loc>'||api.seo_base()||'/</loc><priority>1.0</priority></url><url><loc>'||api.seo_base()||'/trails</loc><priority>0.9</priority></url>'
-  ||(select string_agg('<url><loc>'||api.seo_base()||'/region/'||api.slug(collection)||'</loc><priority>0.8</priority></url>','') from (select distinct collection from trails where collection is not null) x)
-  ||(select string_agg('<url><loc>'||api.seo_base()||'/trail/'||id||'-'||api.slug(name)||'</loc><priority>0.6</priority></url>','' order by id) from trails where named)
-  ||'</urlset>')::"application/xml" $$;
+-- sitemaps live in seo_sites.sql: one index per site, files of 40,000 addresses each
 grant execute on all functions in schema api to web_anon;
 notify pgrst, 'reload schema';

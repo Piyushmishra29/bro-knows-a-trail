@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /tiles/
+Disallow: /pulse/
+Disallow: /stats/
+Sitemap: https://wildlife.broknowsaspot.online/sitemap.xml
