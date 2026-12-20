@@ -14,6 +14,9 @@ grant select on public.species_conservation to web_anon;
 grant select on public.species_audio to web_anon;
 grant select on public.protected_designations to web_anon;
 grant select on public.species_names to web_anon;
+grant select on public.research_papers to web_anon;
+grant select on public.species_papers to web_anon;
+grant select on public.park_papers to web_anon;
 
 drop materialized view if exists public.wildlife_stats_mv;
 create materialized view public.wildlife_stats_mv as
@@ -63,6 +66,14 @@ create materialized view public.wildlife_stats_mv as
       count(*) filter (where source = 'unesco_wh') as unesco_wh_sites,
       count(*) filter (where source = 'unesco_mab') as unesco_mab_sites
     from protected_designations
+  ),
+  rp_totals as (
+    select
+      count(*) as research_papers,
+      count(*) filter (where is_oa) as oa_papers,
+      (select count(distinct taxon_id) from public.species_papers) as species_with_papers,
+      (select count(distinct park_id) from public.park_papers) as parks_with_papers
+    from public.research_papers
   ),
   pk_totals as (
     select
@@ -126,6 +137,10 @@ create materialized view public.wildlife_stats_mv as
     'ramsar_sites', ds.ramsar_sites,
     'unesco_wh_sites', ds.unesco_wh_sites,
     'unesco_mab_sites', ds.unesco_mab_sites,
+    'research_papers', rp.research_papers,
+    'oa_papers', rp.oa_papers,
+    'species_with_papers', rp.species_with_papers,
+    'parks_with_papers', rp.parks_with_papers,
     'catalog_by_group', json_build_object(
       'Animals', coalesce((select cnt from grp_cat where taxon_group='Animals'), 0),
       'Bats', coalesce((select cnt from grp_cat where taxon_group='Bats'), 0),
@@ -204,7 +219,7 @@ create materialized view public.wildlife_stats_mv as
       group by sp
     ) x), '[]'::json)
   ) as data
-  from pk_totals pk, cat_totals ct, reg_totals rt, cons_totals co, aud_totals au, nm_totals nm, des_totals ds;
+  from pk_totals pk, cat_totals ct, reg_totals rt, cons_totals co, aud_totals au, nm_totals nm, des_totals ds, rp_totals rp;
 
 grant select on public.wildlife_stats_mv to web_anon;
 
@@ -383,6 +398,23 @@ create or replace function api.wildlife_park(pid int) returns json language sql 
         'url', d.url
       ) order by array_position(array['unesco_wh','unesco_mab','ramsar'], d.source), d.name)
       from protected_designations d where d.park_id = p.id
+    ), '[]'::json),
+    'papers_count', (select count(*) from public.park_papers pp where pp.park_id = p.id),
+    'papers', coalesce((
+      select json_agg(json_build_object(
+        'id', rp.id, 'doi', rp.doi, 'title', rp.title, 'authors', rp.authors,
+        'year', rp.year, 'journal', rp.journal, 'cited_by', rp.cited_by,
+        'is_oa', rp.is_oa, 'oa_url', rp.oa_url, 'url', rp.url,
+        'abstract', rp.abstract, 'source', rp.source, 'match_type', rp.match_type
+      ))
+      from (
+        select r.*, pp.match_type
+        from public.park_papers pp
+        join public.research_papers r on r.id = pp.paper_id
+        where pp.park_id = p.id
+        order by (pp.match_type in ('title','direct')) desc, r.cited_by desc, r.year desc nulls last
+        limit 8
+      ) rp
     ), '[]'::json)
   )
   from parks p where p.id = pid;
@@ -651,7 +683,7 @@ create or replace function api.wildlife_unobserved_species(
 $$;
 
 create or replace function api.wildlife_species(tid int) returns json language sql stable as $$
-  select json_build_object(
+  select (json_build_object(
     'taxon_id', sc.taxon_id,
     'common_name', sc.common_name,
     'sci_name', sc.sci_name,
@@ -793,7 +825,25 @@ create or replace function api.wildlife_species(tid int) returns json language s
       ) ps
       join parks p on p.id = ps.park_id
     ), '[]'::json)
-  )
+  )::jsonb || jsonb_build_object(
+    'papers_count', (select count(*) from public.species_papers sp where sp.taxon_id = sc.taxon_id),
+    'papers', coalesce((
+      select json_agg(json_build_object(
+        'id', rp.id, 'doi', rp.doi, 'title', rp.title, 'authors', rp.authors,
+        'year', rp.year, 'journal', rp.journal, 'cited_by', rp.cited_by,
+        'is_oa', rp.is_oa, 'oa_url', rp.oa_url, 'url', rp.url,
+        'abstract', rp.abstract, 'source', rp.source, 'match_type', rp.match_type
+      ))
+      from (
+        select r.*, sp.match_type
+        from public.species_papers sp
+        join public.research_papers r on r.id = sp.paper_id
+        where sp.taxon_id = sc.taxon_id
+        order by (sp.match_type in ('title','direct')) desc, r.cited_by desc, r.year desc nulls last
+        limit 8
+      ) rp
+    ), '[]'::json)
+  ))::json
   from species_catalog sc where sc.taxon_id = tid;
 $$;
 
@@ -1169,6 +1219,82 @@ returns json language sql stable as $$
     'group', taxon_group, 'iucn', iucn_status, 'photo', local_photo) order by rk, (local_photo is null), total_obs desc nulls last), '[]'::json)
   from c;
 $$;
+
+create or replace function api.wildlife_papers(
+  q text default '',
+  grp text default 'all',
+  oa_only boolean default false,
+  sort text default 'cited',
+  lim int default 24,
+  off int default 0
+) returns json language plpgsql stable as $$
+declare
+  qt text := btrim(coalesce(q, ''));
+  unfilt boolean := (btrim(coalesce(q, '')) = '' and (grp = '' or lower(grp) = 'all') and not oa_only);
+begin
+  if unfilt then
+    return json_build_object(
+      'total', (select (data->>'research_papers')::int from public.wildlife_stats_mv limit 1),
+      'oa_total', (select (data->>'oa_papers')::int from public.wildlife_stats_mv limit 1),
+      'items', coalesce((
+        select json_agg(json_build_object(
+          'id', id, 'doi', doi, 'title', title, 'authors', authors,
+          'year', year, 'journal', journal, 'cited_by', cited_by,
+          'is_oa', is_oa, 'oa_url', oa_url, 'url', url,
+          'abstract', abstract, 'source', source,
+          'topics', topics, 'taxon_groups', taxon_groups
+        ))
+        from (
+          select * from public.research_papers
+          order by
+            case when sort = 'recent' then year end desc nulls last,
+            case when sort = 'recent' then cited_by end desc,
+            cited_by desc,
+            year desc nulls last,
+            id asc
+          limit least(greatest(lim, 1), 100) offset greatest(off, 0)
+        ) x
+      ), '[]'::json)
+    );
+  end if;
+  return (
+    with f as (
+      select r.id, r.doi, r.title, r.authors, r.year, r.journal,
+             r.cited_by, r.is_oa, r.oa_url, r.url, r.abstract,
+             r.source, r.topics, r.taxon_groups
+      from public.research_papers r
+      where (grp = '' or lower(grp) = 'all' or r.taxon_groups @> array[grp])
+        and (not oa_only or r.is_oa)
+        and (
+          qt = ''
+          or to_tsvector('english', coalesce(r.title,'') || ' ' || coalesce(r.abstract,'')) @@ websearch_to_tsquery('english', qt)
+        )
+    )
+    select json_build_object(
+      'total', (select count(*) from f),
+      'oa_total', (select count(*) from f where is_oa),
+      'items', coalesce((
+        select json_agg(json_build_object(
+          'id', id, 'doi', doi, 'title', title, 'authors', authors,
+          'year', year, 'journal', journal, 'cited_by', cited_by,
+          'is_oa', is_oa, 'oa_url', oa_url, 'url', url,
+          'abstract', abstract, 'source', source,
+          'topics', topics, 'taxon_groups', taxon_groups
+        ))
+        from (
+          select * from f
+          order by
+            case when sort = 'recent' then year end desc nulls last,
+            case when sort = 'recent' then cited_by end desc,
+            cited_by desc,
+            year desc nulls last,
+            id asc
+          limit least(greatest(lim, 1), 100) offset greatest(off, 0)
+        ) x
+      ), '[]'::json)
+    )
+  );
+end $$;
 
 grant execute on all functions in schema api to web_anon;
 notify pgrst, 'reload schema';

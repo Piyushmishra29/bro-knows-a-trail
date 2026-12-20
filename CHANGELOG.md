@@ -2,6 +2,12 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife API: research papers RPC & species/park paper links
+- Granted `SELECT` on `public.research_papers`, `public.species_papers`, and `public.park_papers` to `web_anon`.
+- Extended `public.wildlife_stats_mv` (**26.2 ms**) with `research_papers` (**295,277**), `oa_papers` (**107,737**), `species_with_papers` (**71,107**), and `parks_with_papers` (**1,090**).
+- Extended `api.wildlife_species(tid)` (**13.8–33.2 ms**) and `api.wildlife_park(pid)` with `papers_count` and top 8 linked peer-reviewed papers ordered by `title`/`direct` match, citations, and year (merged via `jsonb ||` to stay under Postgres's 100-arg `json_build_object` limit).
+- Added `api.wildlife_papers(q, grp, oa_only, sort, lim, off)` with GIN full-text search, `taxon_groups` filtering, Open Access toggle, `cited`/`recent` sorting, and cached unfiltered totals (**15.6 ms** unfiltered, **5.8 ms** FTS `'camera trap tiger'`, **31.3 ms** `Reptiles OA`).
+
 ## 2026-12-20 — Global wildlife research library (295K papers, 71K species & 1,090 parks linked)
 - Added 5 parallel open-literature harvesters (`db/fetch_papers_openalex.py`, `db/fetch_papers_gbif.py`, `db/fetch_papers_crossref.py`, `db/fetch_papers_europepmc.py`, `db/fetch_papers_biorxiv_parks.py`) collecting **305,902 raw records** (~118 MB gzipped JSONL, `0` schema errors) from **Crossref** (36 premier taxonomy/conservation/ecology journals), **GBIF Literature** (incl. 25,199 IUCN Red List assessments), **Europe PMC** (9 full-abstract biodiversity streams), **OpenAlex** (9 biodiversity subfields + flagship OR-batches), and **bioRxiv + direct reserve studies**.
 - Added `db/load_wildlife_papers.py` deduplicating into **`295,277`** unique papers in `public.research_papers` (**`107,737`** Open Access, **`235,381`** abstracts, **`282,688`** DOIs, max cited `78,193`, years `1775–2028`), linking **`157,800`** species-paper edges across **`71,107`** distinct species spanning all 14 living-being groups (`public.species_papers`) and **`6,778`** park-paper edges across **`1,090`** reserves & designations (`public.park_papers`), with GIN FTS, trigram, and `taxon_groups` indexes.
