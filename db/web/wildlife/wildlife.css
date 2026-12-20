@@ -589,9 +589,24 @@ body.at-hero #top>.search{opacity:0;pointer-events:none}
 .tx-foot a:hover{text-decoration:underline}
 @media(max-width:640px){.tx-grid{grid-template-columns:1fr}.tx-count{margin-left:0;width:100%}}
 
-/* species page: world range map */
-.sp-range-map{width:100%;height:clamp(15rem,36vw,22rem);border-radius:.8rem;overflow:hidden;border:1px solid var(--line);background:#101813}
-.range-key{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;align-items:center;margin:.6rem 0 0;font-size:.8rem;color:var(--ink)}
+/* species page: world range map as the hero */
+.panel .pg-bar~.sh-hero.has-map{min-height:clamp(24rem,56vh,36rem)!important;background:#101813}
+.sh-hero.has-map .sp-range-map{position:absolute;inset:0;z-index:0;background:#101813}
+.sh-hero.has-map::before{display:none!important}
+.sh-hero.has-map::after{pointer-events:none;z-index:1;background:linear-gradient(to top,rgba(10,23,16,.94) 0%,rgba(10,23,16,.5) 34%,rgba(10,23,16,0) 60%)}
+.sh-hero.has-map .sh-hbody{pointer-events:none}
+.panel .pg-bar~.sh-hero.has-map img{position:absolute;inset:1rem 1rem auto auto;width:5.6rem;height:5.6rem;border-radius:.8rem;object-fit:cover;opacity:1!important;z-index:3;border:2px solid rgba(242,233,206,.85);box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.sh-hero.has-map .maplibregl-ctrl-bottom-right{z-index:4}
+.sh-hero.has-map .maplibregl-ctrl-bottom-left{z-index:4;opacity:.8}
+.range-key{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;align-items:center;margin:0;padding:.6rem clamp(1rem,3vw,2.2rem);background:#0E1711;color:rgba(242,233,206,.86);font-size:.78rem}
 .range-key i{display:inline-block;width:1.1rem;height:.75rem;margin-right:.4rem;vertical-align:-.08rem;border-radius:.15rem}
-.range-key .k-reg{background:rgba(95,208,143,.55);border:1px solid #2F8F5B}
-.range-key .k-box{border:1.6px dashed #C98A2B}
+.range-key .k-reg{background:rgba(95,208,143,.55);border:1px solid #9BE7BC}
+.range-key .k-box{border:1.6px dashed #F0B35B}
+.range-key .k-note{color:rgba(242,233,206,.58)}
+@media(min-width:62.01rem){
+  .sh-hero.has-map::after{background:linear-gradient(90deg,rgba(10,23,16,.95) 0%,rgba(10,23,16,.72) 26%,rgba(10,23,16,0) 52%),linear-gradient(to top,rgba(10,23,16,.55),rgba(10,23,16,0) 30%)}
+  .panel .pg-bar~.sh-hero.has-map img{inset:1.6rem auto auto max(clamp(1rem,3vw,2.2rem),calc((100% - 76rem)/2 + clamp(1rem,3vw,2.2rem)));width:12rem;height:8.6rem;border-radius:.9rem}
+  .panel .pg-bar~.sh-hero.has-map:has(img) .sh-hbody{padding-right:clamp(1rem,3vw,2.2rem);max-width:76rem}
+  .panel .pg-bar~.sh-hero.has-map .sh-hbody>*{max-width:34rem}
+  .range-key{padding-inline:max(clamp(1rem,3vw,2.2rem),calc((100% - 76rem)/2 + clamp(1rem,3vw,2.2rem)))}
+}

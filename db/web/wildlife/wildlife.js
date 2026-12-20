@@ -1296,13 +1296,14 @@ const rangeBox=s=>(s.lat_min!=null&&s.lon_min!=null)?[Math.max(-180,+s.lon_min),
 function addRangeSec(panel,s,regs){
   const withBox=regs.filter(r=>Array.isArray(r.bbox)&&r.bbox.length===4);
   if(!withBox.length&&!rangeBox(s))return;
-  const first=[...panel.children].find(el=>el.classList.contains('sh-sec'));if(!first)return;
-  const sec=document.createElement('div');sec.className='sh-sec';
-  sec.innerHTML=`<h3>Where it lives (world map)</h3>
-    <div id="sp-range-map" class="sp-range-map" role="img" aria-label="World map of regions where ${esc(s.common_name)} is recorded"></div>
-    <p class="range-key">${withBox.length?`<span><i class="k-reg"></i>${withBox.length} region${withBox.length>1?'s':''} with verified sightings, stronger colour for more</span>`:''}${rangeBox(s)?`<span><i class="k-box"></i>Full recorded range</span>`:''}</p>
-    <p class="pg-note" style="margin:.3rem 0 0">Regions are broad biogeographic areas, so a shaded box means the species is recorded somewhere inside it, not across all of it.</p>`;
-  first.after(sec);
+  const hero=panel.querySelector('.sh-hero');if(!hero)return;
+  hero.classList.add('has-map');
+  const map=document.createElement('div');map.id='sp-range-map';map.className='sp-range-map';
+  map.setAttribute('role','img');map.setAttribute('aria-label',`World map of regions where ${s.common_name} is recorded`);
+  hero.prepend(map);
+  const key=document.createElement('p');key.className='range-key';
+  key.innerHTML=`${withBox.length?`<span><i class="k-reg"></i>${withBox.length} region${withBox.length>1?'s':''} with verified sightings, stronger colour for more</span>`:''}${rangeBox(s)?`<span><i class="k-box"></i>Full recorded range</span>`:''}<span class="k-note">Regions are broad areas: a shaded box means recorded somewhere inside it.</span>`;
+  hero.after(key);
 }
 function drawRangeMap(s,regs){
   killRangeMap();
@@ -1316,11 +1317,11 @@ function drawRangeMap(s,regs){
   const tight=withBox.filter(r=>!isBig(r.bbox)).map(r=>r.bbox);
   const all=tight.length||rb?[...tight,...(rb?[rb]:[])]:withBox.map(r=>r.bbox);
   let x1=Math.min(...all.map(b=>b[0])),y1=Math.min(...all.map(b=>b[1])),x2=Math.max(...all.map(b=>b[2])),y2=Math.max(...all.map(b=>b[3]));
-  if(x2-x1>300){x1=-170;x2=170;y1=Math.min(y1,-55);y2=Math.max(y2,72)}
+  if(x2-x1>300){x1=-170;x2=170}
   try{
     const m=new maplibregl.Map({
-      container:el,bounds:[[x1,Math.max(-80,y1)],[x2,Math.min(84,y2)]],fitBoundsOptions:{padding:28,maxZoom:4.5},
-      attributionControl:false,renderWorldCopies:false,dragRotate:false,pitchWithRotate:false,scrollZoom:false,maxZoom:7,
+      container:el,bounds:[[x1,Math.max(-80,y1)],[x2,Math.min(84,y2)]],fitBoundsOptions:{padding:(w=>w>900?(x2-x1>150?{left:40,right:40,top:24,bottom:24}:{left:Math.round(w*.4),right:70,top:30,bottom:30}):{left:16,right:100,top:16,bottom:Math.round(el.clientHeight*.5)})(el.clientWidth),maxZoom:4.5},
+      attributionControl:false,renderWorldCopies:el.clientWidth<=900,dragRotate:false,pitchWithRotate:false,scrollZoom:false,maxZoom:7,
       style:{version:8,sources:{
         dark:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Esri'},
         reg:{type:'geojson',data:{type:'FeatureCollection',features:feats}},
@@ -1331,8 +1332,8 @@ function drawRangeMap(s,regs){
         {id:'rl',type:'line',source:'reg',paint:{'line-color':'#9BE7BC','line-width':['case',['==',['get','big'],1],0.8,1.2],'line-opacity':['case',['==',['get','big'],1],0.35,1]}},
         {id:'bx',type:'line',source:'box',paint:{'line-color':'#F0B35B','line-width':1.6,'line-dasharray':[2,2]}}]}
     });
-    m.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
-    m.addControl(new maplibregl.AttributionControl({compact:true}));
+    m.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
+    m.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-left');
     const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,className:'gpop',offset:8});
     const show=e=>{const f=e.features&&e.features[0];if(!f)return;m.getCanvas().style.cursor='pointer';pop.setLngLat(e.lngLat).setHTML(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.obs)} verified sightings`).addTo(m)};
     m.on('mousemove','rf',show);m.on('click','rf',show);
