@@ -2,6 +2,14 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife populations & traits: global birds, mammals & FishBase specs
+- Added `db/import_global_populations_traits.py` ingesting 5 peer-reviewed CC-BY 4.0 open datasets (~320 MB local archives, zero auth): **Callaghan et al. 2021 (PNAS)**, **Greenspoon et al. 2023 (PNAS)**, **AVONET (Tobias et al. 2022)**, **COMBINE (Soria et al. 2021)**, and **FishBase v24.07**.
+- Matched & enriched **48,297** species in `public.species_catalog`:
+  - **13,260** global wild population estimates (**8,822** birds + **3,536** mammals + **902** bats) + **4,413** global mammal biomass estimates (tonnes).
+  - **17,880** adult mass records, **34,856** body/max length records, **14,629** fish depth ranges, **47,819** habitats, **23,215** diets, activity cycles, migration & vulnerability.
+- Spot-checked: Tiger **3,913**, Blue Whale **27,500** (2.83M t biomass), African Bush Elephant **441,684** (1.33M t), Emperor Penguin **551,142**, Bald Eagle **9,140,160**, House Sparrow **1.62B**, Great White Shark **6.4 m / 1,280 m depth**.
+- Added partial BTREE indexes on `pop_estimate` (ASC/DESC) and `activity`.
+
 ## 2026-12-20 — Wildlife UI: Global Spotlight, species specs, 3D globe range & 14-biome calendar
 - Added **Global Wildlife Spotlight** section (`#spotlight`): interactive 7-continent park bars, Earth's most biodiverse reserves, and Critically Endangered species spanning every kingdom.
 - Upgraded species explorer controls with `Peak this month`, `Climate zone`, `IUCN`, `Sort` (`IUCN priority`, `Most observed`, `Rarest`, `A–Z`), `family`/`taxon_order` search placeholder, and `peak_months`/`climate_zone` spec pills on cards.
