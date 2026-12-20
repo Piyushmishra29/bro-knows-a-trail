@@ -16,7 +16,7 @@ select '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
  ||'<link rel="canonical" href="'||api.seo_base()||path||'">'
  ||'<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Knows A Trail"><meta property="og:title" content="'||api.h(title)||'"><meta property="og:description" content="'||api.h(descr)||'"><meta property="og:url" content="'||api.seo_base()||path||'">'
  ||'<meta property="og:image" content="'||api.h(coalesce(img,api.seo_base()||'/photos/hero.jpg'))||'"><meta name="twitter:card" content="summary_large_image">'
- ||'<meta name="theme-color" content="#0E120F"><link rel="icon" href="/brand/favicon-cream-32.png" type="image/png"><link rel="stylesheet" href="/seo.css?v=2">'
+ ||'<meta name="theme-color" content="#0E120F"><link rel="icon" href="/brand/favicon-cream-32.png" type="image/png"><link rel="stylesheet" href="/seo.css?v=3">'
  ||coalesce('<script type="application/ld+json">'||replace(ld,'</','<\/')||'</script>','')
  ||'</head><body><header class="top"><a class="logo" href="/"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot" width="220" height="27"></a><nav><a href="/trails">All regions</a><a href="/">Trail map</a></nav></header><main>'
  ||body
