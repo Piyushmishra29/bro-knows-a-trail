@@ -373,22 +373,63 @@ def read_and_dedup(files, valid_taxons, valid_parks):
 def match_and_load(conn, papers, species_map, taxon_group_by_id, park_by_anchor):
     wait_for_pg_dump(conn)
     t0 = time.perf_counter()
+    CHUNK = 100000
 
-    # Load existing dedup_key -> id if re-running
-    # First bulk COPY papers via temp table + upsert
-    print("Preparing COPY buffer for public.research_papers...", flush=True)
-    buf = io.StringIO()
-    writer = csv.writer(buf, lineterminator="\n")
-
-    sp_links = {}  # (paper_key, tid) -> match_type
-    pk_links = {}  # (paper_key, pid) -> match_type
-    # Actually keep lists indexed by integer index to minimize memory!
     paper_keys = list(papers.keys())
     sp_pairs = []  # (dedup_key, taxon_id, match_type)
     pk_pairs = []  # (dedup_key, park_id, match_type)
 
     matched_species_set = set()
     matched_parks_set = set()
+
+    print(f"Matching & chunk-loading {len(paper_keys):,} unique papers (chunk={CHUNK:,})...", flush=True)
+    with conn.cursor() as cur:
+        cur.execute("""
+            CREATE TEMP TABLE tmp_papers (
+              doi text, dedup_key text, source text, source_id text, title text,
+              authors text, year smallint, journal text, cited_by integer,
+              is_oa boolean, oa_url text, url text, abstract text,
+              topics text[], taxon_groups text[]
+            )
+        """)
+        conn.commit()
+
+    def flush_papers(buf):
+        wait_for_pg_dump(conn)
+        buf.seek(0)
+        with conn.cursor() as cur:
+            cur.execute("TRUNCATE tmp_papers")
+            cur.copy_expert("""
+                COPY tmp_papers (
+                  doi, dedup_key, source, source_id, title, authors, year, journal,
+                  cited_by, is_oa, oa_url, url, abstract, topics, taxon_groups
+                ) FROM STDIN WITH (FORMAT csv, NULL '')
+            """, buf)
+            cur.execute("""
+                INSERT INTO public.research_papers (
+                  doi, dedup_key, source, source_id, title, authors, year, journal,
+                  cited_by, is_oa, oa_url, url, abstract, topics, taxon_groups
+                )
+                SELECT
+                  doi, dedup_key, source, source_id, title, authors, year, journal,
+                  cited_by, is_oa, oa_url, url, abstract, topics, taxon_groups
+                FROM tmp_papers
+                ON CONFLICT (dedup_key) DO UPDATE SET
+                  cited_by = GREATEST(public.research_papers.cited_by, EXCLUDED.cited_by),
+                  is_oa = public.research_papers.is_oa OR EXCLUDED.is_oa,
+                  oa_url = COALESCE(public.research_papers.oa_url, EXCLUDED.oa_url),
+                  abstract = CASE
+                    WHEN length(COALESCE(EXCLUDED.abstract,'')) > length(COALESCE(public.research_papers.abstract,''))
+                    THEN EXCLUDED.abstract ELSE public.research_papers.abstract END,
+                  taxon_groups = (
+                    SELECT ARRAY(SELECT DISTINCT unnest(public.research_papers.taxon_groups || EXCLUDED.taxon_groups))
+                  )
+            """)
+            conn.commit()
+
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    buf_rows = 0
 
     for idx, key in enumerate(paper_keys):
         p = papers[key]
@@ -434,7 +475,6 @@ def match_and_load(conn, papers, species_map, taxon_group_by_id, park_by_anchor)
 
         title_l = title.lower()
         abs_l = abstract.lower() if abstract else ""
-        # Check tokens from title first
         checked_anchors = set()
         for tok in NON_ALNUM_RE.split(title_l):
             if len(tok) >= 5 and tok in park_by_anchor and tok not in checked_anchors:
@@ -456,7 +496,6 @@ def match_and_load(conn, papers, species_map, taxon_group_by_id, park_by_anchor)
             pk_pairs.append((key, pid, mt))
             matched_parks_set.add(pid)
 
-        # Keyword fallback for taxon_groups when no species binomial matched (or supplement)
         if not tgroups:
             blob = title if not abstract else f"{title} {abstract[:500]}"
             for grp, rx in GROUP_KEYWORDS:
@@ -483,56 +522,30 @@ def match_and_load(conn, papers, species_map, taxon_group_by_id, park_by_anchor)
             topics_arr,
             groups_arr,
         ])
-        if (idx + 1) % 50000 == 0:
-            print(f"  Linked {idx+1:,}/{len(paper_keys):,} papers | sp_links={len(sp_pairs):,} pk_links={len(pk_pairs):,}", flush=True)
+        buf_rows += 1
+        if buf_rows >= CHUNK:
+            flush_papers(buf)
+            buf = io.StringIO()
+            writer = csv.writer(buf, lineterminator="\n")
+            buf_rows = 0
+            print(f"  Linked & flushed {idx+1:,}/{len(paper_keys):,} papers | sp_links={len(sp_pairs):,} pk_links={len(pk_pairs):,}", flush=True)
 
+    if buf_rows > 0:
+        flush_papers(buf)
+        del buf
+
+    with conn.cursor() as cur:
+        cur.execute("DROP TABLE IF EXISTS tmp_papers")
+        conn.commit()
+
+    # Release large dict before loading link tables
+    papers.clear()
     print(
-        f"Matching done in {time.perf_counter()-t0:.1f}s: "
+        f"Matching + research_papers load done in {time.perf_counter()-t0:.1f}s: "
         f"{len(paper_keys):,} papers | {len(sp_pairs):,} species links ({len(matched_species_set):,} distinct species) | "
         f"{len(pk_pairs):,} park links ({len(matched_parks_set):,} distinct parks)",
         flush=True,
     )
-
-    wait_for_pg_dump(conn)
-    t1 = time.perf_counter()
-    with conn.cursor() as cur:
-        cur.execute("""
-            CREATE TEMP TABLE tmp_papers (
-              doi text, dedup_key text, source text, source_id text, title text,
-              authors text, year smallint, journal text, cited_by integer,
-              is_oa boolean, oa_url text, url text, abstract text,
-              topics text[], taxon_groups text[]
-            ) ON COMMIT DROP
-        """)
-        buf.seek(0)
-        cur.copy_expert("""
-            COPY tmp_papers (
-              doi, dedup_key, source, source_id, title, authors, year, journal,
-              cited_by, is_oa, oa_url, url, abstract, topics, taxon_groups
-            ) FROM STDIN WITH (FORMAT csv, NULL '')
-        """, buf)
-        cur.execute("""
-            INSERT INTO public.research_papers (
-              doi, dedup_key, source, source_id, title, authors, year, journal,
-              cited_by, is_oa, oa_url, url, abstract, topics, taxon_groups
-            )
-            SELECT
-              doi, dedup_key, source, source_id, title, authors, year, journal,
-              cited_by, is_oa, oa_url, url, abstract, topics, taxon_groups
-            FROM tmp_papers
-            ON CONFLICT (dedup_key) DO UPDATE SET
-              cited_by = GREATEST(public.research_papers.cited_by, EXCLUDED.cited_by),
-              is_oa = public.research_papers.is_oa OR EXCLUDED.is_oa,
-              oa_url = COALESCE(public.research_papers.oa_url, EXCLUDED.oa_url),
-              abstract = CASE
-                WHEN length(COALESCE(EXCLUDED.abstract,'')) > length(COALESCE(public.research_papers.abstract,''))
-                THEN EXCLUDED.abstract ELSE public.research_papers.abstract END,
-              taxon_groups = (
-                SELECT ARRAY(SELECT DISTINCT unnest(public.research_papers.taxon_groups || EXCLUDED.taxon_groups))
-              )
-        """)
-        conn.commit()
-    print(f"Loaded public.research_papers in {time.perf_counter()-t1:.1f}s", flush=True)
 
     # Fetch dedup_key -> paper_id map
     key_to_id = {}
@@ -541,57 +554,73 @@ def match_and_load(conn, papers, species_map, taxon_group_by_id, park_by_anchor)
         for pid, dkey in cur:
             key_to_id[dkey] = pid
 
-    # Load species_papers in batches
+    # Load species_papers in chunks
     t2 = time.perf_counter()
     if sp_pairs:
-        sp_buf = io.StringIO()
-        sp_w = csv.writer(sp_buf, lineterminator="\n")
-        for dkey, tid, mt in sp_pairs:
-            pid = key_to_id.get(dkey)
-            if pid is not None:
-                sp_w.writerow([tid, pid, mt])
+        wait_for_pg_dump(conn)
         with conn.cursor() as cur:
-            cur.execute("CREATE TEMP TABLE tmp_sp (taxon_id integer, paper_id integer, match_type text) ON COMMIT DROP")
-            sp_buf.seek(0)
-            cur.copy_expert("COPY tmp_sp (taxon_id, paper_id, match_type) FROM STDIN WITH (FORMAT csv)", sp_buf)
-            cur.execute("""
-                INSERT INTO public.species_papers (taxon_id, paper_id, match_type)
-                SELECT taxon_id, paper_id, match_type FROM tmp_sp
-                ON CONFLICT (taxon_id, paper_id) DO UPDATE SET
-                  match_type = CASE
-                    WHEN EXCLUDED.match_type = 'direct' OR public.species_papers.match_type = 'direct' THEN 'direct'
-                    WHEN EXCLUDED.match_type = 'title' OR public.species_papers.match_type = 'title' THEN 'title'
-                    ELSE public.species_papers.match_type
-                  END
-            """)
+            cur.execute("CREATE TEMP TABLE tmp_sp (taxon_id integer, paper_id integer, match_type text)")
             conn.commit()
-    print(f"Loaded public.species_papers in {time.perf_counter()-t2:.1f}s", flush=True)
+        for start in range(0, len(sp_pairs), CHUNK):
+            sp_buf = io.StringIO()
+            sp_w = csv.writer(sp_buf, lineterminator="\n")
+            for dkey, tid, mt in sp_pairs[start : start + CHUNK]:
+                pid = key_to_id.get(dkey)
+                if pid is not None:
+                    sp_w.writerow([tid, pid, mt])
+            sp_buf.seek(0)
+            with conn.cursor() as cur:
+                cur.execute("TRUNCATE tmp_sp")
+                cur.copy_expert("COPY tmp_sp (taxon_id, paper_id, match_type) FROM STDIN WITH (FORMAT csv)", sp_buf)
+                cur.execute("""
+                    INSERT INTO public.species_papers (taxon_id, paper_id, match_type)
+                    SELECT taxon_id, paper_id, match_type FROM tmp_sp
+                    ON CONFLICT (taxon_id, paper_id) DO UPDATE SET
+                      match_type = CASE
+                        WHEN EXCLUDED.match_type = 'direct' OR public.species_papers.match_type = 'direct' THEN 'direct'
+                        WHEN EXCLUDED.match_type = 'title' OR public.species_papers.match_type = 'title' THEN 'title'
+                        ELSE public.species_papers.match_type
+                      END
+                """)
+                conn.commit()
+        with conn.cursor() as cur:
+            cur.execute("DROP TABLE IF EXISTS tmp_sp")
+            conn.commit()
+    print(f"Loaded public.species_papers ({len(sp_pairs):,} rows) in {time.perf_counter()-t2:.1f}s", flush=True)
 
-    # Load park_papers
+    # Load park_papers in chunks
     t3 = time.perf_counter()
     if pk_pairs:
-        pk_buf = io.StringIO()
-        pk_w = csv.writer(pk_buf, lineterminator="\n")
-        for dkey, park_id, mt in pk_pairs:
-            pid = key_to_id.get(dkey)
-            if pid is not None:
-                pk_w.writerow([park_id, pid, mt])
+        wait_for_pg_dump(conn)
         with conn.cursor() as cur:
-            cur.execute("CREATE TEMP TABLE tmp_pk (park_id integer, paper_id integer, match_type text) ON COMMIT DROP")
-            pk_buf.seek(0)
-            cur.copy_expert("COPY tmp_pk (park_id, paper_id, match_type) FROM STDIN WITH (FORMAT csv)", pk_buf)
-            cur.execute("""
-                INSERT INTO public.park_papers (park_id, paper_id, match_type)
-                SELECT park_id, paper_id, match_type FROM tmp_pk
-                ON CONFLICT (park_id, paper_id) DO UPDATE SET
-                  match_type = CASE
-                    WHEN EXCLUDED.match_type = 'direct' OR public.park_papers.match_type = 'direct' THEN 'direct'
-                    WHEN EXCLUDED.match_type = 'title' OR public.park_papers.match_type = 'title' THEN 'title'
-                    ELSE public.park_papers.match_type
-                  END
-            """)
+            cur.execute("CREATE TEMP TABLE tmp_pk (park_id integer, paper_id integer, match_type text)")
             conn.commit()
-    print(f"Loaded public.park_papers in {time.perf_counter()-t3:.1f}s", flush=True)
+        for start in range(0, len(pk_pairs), CHUNK):
+            pk_buf = io.StringIO()
+            pk_w = csv.writer(pk_buf, lineterminator="\n")
+            for dkey, park_id, mt in pk_pairs[start : start + CHUNK]:
+                pid = key_to_id.get(dkey)
+                if pid is not None:
+                    pk_w.writerow([park_id, pid, mt])
+            pk_buf.seek(0)
+            with conn.cursor() as cur:
+                cur.execute("TRUNCATE tmp_pk")
+                cur.copy_expert("COPY tmp_pk (park_id, paper_id, match_type) FROM STDIN WITH (FORMAT csv)", pk_buf)
+                cur.execute("""
+                    INSERT INTO public.park_papers (park_id, paper_id, match_type)
+                    SELECT park_id, paper_id, match_type FROM tmp_pk
+                    ON CONFLICT (park_id, paper_id) DO UPDATE SET
+                      match_type = CASE
+                        WHEN EXCLUDED.match_type = 'direct' OR public.park_papers.match_type = 'direct' THEN 'direct'
+                        WHEN EXCLUDED.match_type = 'title' OR public.park_papers.match_type = 'title' THEN 'title'
+                        ELSE public.park_papers.match_type
+                      END
+                """)
+                conn.commit()
+        with conn.cursor() as cur:
+            cur.execute("DROP TABLE IF EXISTS tmp_pk")
+            conn.commit()
+    print(f"Loaded public.park_papers ({len(pk_pairs):,} rows) in {time.perf_counter()-t3:.1f}s", flush=True)
 
     # Create indexes & ANALYZE
     t4 = time.perf_counter()

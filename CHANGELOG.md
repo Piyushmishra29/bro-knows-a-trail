@@ -2,6 +2,16 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wave 2 research papers: 502K unique papers, 102.5K species & 1,903 parks linked
+- Added 5 parallel Wave 2 harvesters collecting **223,370 net-new papers** (`0` schema errors, `0` API errors):
+  - `db/fetch_papers_crossref_w2a.py`: **80,598** net-new Crossref articles (completed remaining Wave 1 journals + 16 new taxon-gap journals; 21/23 complete).
+  - `db/fetch_papers_epmc_deep_w2.py`: **63,729** net-new Europe PMC papers across 8 deep taxon/conservation streams (**99.95%** abstracts, **29,689** OA).
+  - `db/fetch_papers_biorxiv_plos_w2.py`: **57,568** net-new 100%-OA papers (**40,815** PLOS CC-BY 4.0 + **16,753** bioRxiv 2020–2026 preprints).
+  - `db/fetch_papers_epmc_species_w2.py`: **17,057** targeted papers matching **4,652** brand-new unlinked species across all 14 groups.
+  - `db/fetch_papers_parks_w2.py`: **4,418** targeted field studies matching **546** brand-new parks across 80 countries (340 UNESCO/Ramsar).
+- Upgraded `db/load_wildlife_papers.py` to 100K-row chunked `COPY` and reloaded all 10 archives (**529,272** raw → **`502,050`** unique papers, **`199,366`** OA, **`409,429`** abstracts, **`485,784`** DOIs), doubling species links to **`317,655`** (**`102,498`** distinct species across all 14 groups) and park links to **`12,344`** (**`1,903`** distinct parks).
+- Refreshed `public.wildlife_stats_mv` & `public.wildlife_spotlight_mv` (`wildlife_stats` **32.5 ms**, `wildlife_papers` **12.1–233.2 ms**, `wildlife_species` **36.6 ms**).
+
 ## 2026-12-20 — Wildlife UI: Global Research Library & linked papers on species/reserves
 - Updated `db/web/wildlife/{index.html,wildlife.css,wildlife.js}` (`wildlife.css?v=30`, `wildlife.js?v=41`):
   - Added **Global wildlife research library** (`#research-library`) powered by `api.wildlife_papers` — full-text search, 14-group filter, `Open Access` toggle, `Most cited` / `Most recent` sort, collapsible abstract previews, **Free PDF** buttons, and pagination.
