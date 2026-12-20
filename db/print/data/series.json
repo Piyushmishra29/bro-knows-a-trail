@@ -1,6 +1,6 @@
 {
  "note": "Frozen trail lists for the series books. Built by plan_series.py; a trail is in at most one book, never one featured in a state issue.",
- "state_featured": 252,
+ "state_featured": 250,
  "books": [
   {
    "slug": "high-ladakh",
@@ -376,7 +376,6 @@
     74907,
     74908,
     74910,
-    74912,
     74913,
     74915,
     74917,
@@ -938,13 +937,13 @@
    ]
   },
   {
-   "slug": "nepal-dolpo",
-   "title": "Dolpo",
+   "slug": "nepal-jumla",
+   "title": "Jumla and Kanjiroba",
    "series": "Nepal",
    "headline": [
-    "Beyond the mountains:",
-    "DOLPO",
-    "Shey Phoksundo and the hidden valleys",
+    "Apple country and the high pastures of",
+    "JUMLA",
+    "Kanjiroba and the Tila valley",
     "anton"
    ],
    "country": "Nepal",
@@ -1033,13 +1032,13 @@
    ]
   },
   {
-   "slug": "nepal-dhaulagiri",
-   "title": "Dhaulagiri",
+   "slug": "nepal-dolpo",
+   "title": "Dolpo",
    "series": "Nepal",
    "headline": [
-    "Round",
-    "DHAULAGIRI",
-    "the circuit and the Myagdi valleys",
+    "Beyond the mountains:",
+    "DOLPO",
+    "Dunai, Phoksundo and the hidden valleys",
     "wide"
    ],
    "country": "Nepal",
@@ -1172,13 +1171,13 @@
    ]
   },
   {
-   "slug": "nepal-dhorpatan",
-   "title": "Dhorpatan",
+   "slug": "nepal-rukum",
+   "title": "Rukum and the middle hills",
    "series": "Nepal",
    "headline": [
-    "Hunting-reserve country:",
-    "Dhorpatan",
-    "the quiet middle hills",
+    "The quiet middle hills of",
+    "Rukum",
+    "west of Dhorpatan",
     "serif"
    ],
    "country": "Nepal",
@@ -1243,7 +1242,6 @@
     41808,
     43490,
     44138,
-    46043,
     52696,
     52705,
     52774,
@@ -1537,7 +1535,6 @@
    "ids": [
     171,
     172,
-    175,
     6651,
     26306,
     67708,
@@ -1757,7 +1754,6 @@
     77371,
     77380,
     77386,
-    77388,
     77390,
     77391,
     77392,
@@ -3705,13 +3701,13 @@
   },
   {
    "slug": "china-east-tibet",
-   "title": "Eastern Tibet and Sichuan",
+   "title": "Lhasa, Sichuan and central China",
    "series": "China",
    "headline": [
-    "Pilgrim trails of",
-    "Kham",
-    "eastern Tibet and western Sichuan",
-    "serif"
+    "Pilgrim trails from",
+    "LHASA",
+    "through Kham to the sacred peaks of central China",
+    "anton"
    ],
    "country": "China",
    "ids": [

@@ -346,10 +346,10 @@ def month_page(R, name, lst, feats, first_feat_page):
     cells = ""
     for m, x in enumerate(picks):
         if not x:
-            cells += f'<div class="mo off"><h5>{MONTHS[m]}</h5><p>Too wet or too hot for most trails here.</p></div>'
+            cells += f'<div class="mcard off"><h5>{MONTHS[m]}</h5><p>Too wet or too hot for most trails here.</p></div>'
             continue
         pg = f'<span class="pg">p. {first_feat_page + feats.index(x)}</span>' if x in feats else f'<span class="pg">No. {x["id"]}</span>'
-        cells += (f'<div class="mo{" mon" if m in (5, 6, 7, 8) else ""}"><h5>{MONTHS[m]}</h5><b>{esc(x["name"])}</b>'
+        cells += (f'<div class="mcard{" mon" if m in (5, 6, 7, 8) else ""}"><h5>{MONTHS[m]}</h5><b>{esc(x["name"])}</b>'
                   f'<p>{R.fmt_km(x.get("km"))}{" · +" + R.fmt_m(x["gain"]) if x.get("gain") else ""} · {esc((x.get("difficulty") or "").lower())}</p>{pg}</div>')
     return (f'<section class="page paper mag months">{R.runhead(name, "a trail for every month")}'
             f'<h2 class="mh">A trail for every month</h2><p class="lead">One trail picked for each month, from the ones in season then. '
@@ -479,12 +479,12 @@ CSS2 = r'''
 .gbar div{display:flex;align-items:center;padding-left:2mm;overflow:hidden}
 .gbar span{font:800 6pt Montserrat;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .mgrid{display:flex;flex-wrap:wrap;gap:3mm}
-.mo{width:42.4mm;height:52mm;background:#E2D6BB;padding:3mm;position:relative}
-.mo.mon{background:#d6e0e2}.mo.off{background:none;border:.3mm dashed #9b8b72}
-.mo h5{margin:0 0 2mm;font:400 22pt/1 Disp;color:#B3242B;text-transform:uppercase}
-.mo b{display:block;font:400 11pt/1.05 Disp;text-transform:uppercase}
-.mo p{margin:1.5mm 0 0;font:600 7pt/1.3 Archivo;color:#5a4c3e}
-.mo .pg{position:absolute;left:3mm;bottom:2.5mm;font:800 6pt Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#241C1A}
+.mcard{width:42.4mm;height:52mm;background:#E2D6BB;padding:3mm;position:relative}
+.mcard.mcardn{background:#d6e0e2}.mcard.off{background:none;border:.3mm dashed #9b8b72}
+.mcard h5{margin:0 0 2mm;font:400 22pt/1 Disp;color:#B3242B;text-transform:uppercase}
+.mcard b{display:block;font:400 11pt/1.05 Disp;text-transform:uppercase}
+.mcard p{margin:1.5mm 0 0;font:600 7pt/1.3 Archivo;color:#5a4c3e}
+.mcard .pg{position:absolute;left:3mm;bottom:2.5mm;font:800 6pt Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#241C1A}
 .trip{display:flex;gap:6mm;margin-bottom:6mm;border-top:.3mm solid #241C1A;padding-top:4mm}
 .tmap{width:62mm;flex:none}
 .ttx h3{margin:0 0 2mm;font:400 18pt/1 Disp;text-transform:uppercase}
@@ -616,7 +616,7 @@ def theme_css(edition_no, font):
             "wide": "font-family:Montserrat!important;font-weight:800!important;letter-spacing:.14em;font-size:.72em",
             }.get(font, "")
     out = f'''
-.kicker,.runhead .r,.mh3,.rec h5,.mo h5,.crest li span,.ctx .pg,table.cal tbody th b,table.acc tbody th b,.story h5{{color:{a}!important}}
+.kicker,.runhead .r,.mh3,.rec h5,.mcard h5,.crest li span,.ctx .pg,table.cal tbody th b,table.acc tbody th b,.story h5{{color:{a}!important}}
 .fphoto .num,.bleed .num,.cimg .num,.mhero .num{{background:{b}!important}}
 .tip{{background:{b}!important}}
 .ftext blockquote{{border-left-color:{b}!important}}
@@ -628,12 +628,17 @@ table.cal.bars .bar{{background:{b}!important}}
 '''
     if head:
         out += f'.feature h2,.mh,.idxh,.nright h2,.trip h3,.ttx h3{{{head}}}\n'
+    if font == "wide":  # letter-spaced caps run long: keep titles inside their column
+        out += '.nright h2{font-size:17pt!important;line-height:1.15}.edh{font-size:40pt!important}.btitle h2{font-size:30pt!important}\n'
+    # a long title must never widen its column and push the page sideways
+    out += '.ngrid>div{min-width:0}.nright{overflow:hidden}.nright h2,.feature h2,.mh,.edh{overflow-wrap:break-word;hyphens:manual}\n'
     return out
 
 
 def editor_page(R, name, r, lst, feats, story, photo_uri, photo, theme_font):
     subs = sorted(r.get("subregions") or [], key=lambda s: -(s.get("n") or 0))
-    subs = [s for s in subs if s.get("region") and s["region"] != "Trail lines"]
+    subs = [s for s in subs if s.get("region") and s["region"] != "Trail lines" and s["region"] not in (r.get("country"), name)
+            and not s["region"].lower().startswith((r.get("country") or "~").lower())]
     hi = max((x for x in lst if x.get("max_ele")), key=lambda x: x["max_ele"], default=None)
     cl = max((x for x in lst if x.get("gain")), key=lambda x: x["gain"], default=None)
     sc = [0] * 12
@@ -663,6 +668,8 @@ def editor_page(R, name, r, lst, feats, story, photo_uri, photo, theme_font):
 
 
 CSS3 = r'''
+.sline b{white-space:nowrap}.sline div:last-child{flex:1.5}
+
 .feature{overflow:hidden;break-inside:avoid}
 .feature .fcols{max-height:82mm;overflow:hidden}
 .lay-map .fcols{max-height:70mm}

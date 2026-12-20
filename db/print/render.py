@@ -57,10 +57,42 @@ def api_post(fn, body):
         return json.load(r)
 
 
+# the site's landscape test (photo_score.sql), for photos it never reviewed: read from the file title instead of categories
+LANDSCAPE = re.compile(r"mountain|\bhills?\b|\bpeaks?\b|trek|trail|waterfall|\bfalls\b|landscape|\bviews?\b|valley|\blakes?\b|\bforts?\b|forest|"
+                       r"national park|\brivers?\b|sunrise|sunset|\bpass\b|glacier|ridge|summit|panoram|meadow|cliff|gorge|canyon|\brange\b|caves?|"
+                       r"\bmt\.?\s|\bmount\b|gunung|\bdake\b|-dake|\byama\b|-san\b|\bshan\b|\bsan\b|\bbong\b|\bdoi\b|\bphu\b|crater|volcano|caldera|"
+                       r"\bkora\b|plateau|alpine|snow|\bcamp\b|hiking|scenery|vista", re.I)
+
+
+def unscored_ok(p):
+    t = (p.get("title") or "") + " " + (p.get("page") or "")
+    if BAD_PHOTO.search(t):
+        return False
+    words = LANDSCAPE.search(t)
+    unreadable = not re.search(r"[A-Za-z]{4}", re.sub(r"https?://\S+|File:|\.jpe?g", "", p.get("title") or ""))  # e.g. a Japanese title
+    if not (words or unreadable):
+        return False
+    im = photo_img(p["thumb"], 300)
+    if im is None:
+        return False
+    g = np.asarray(im.convert("L"), np.float32) / 255
+    ok = float(np.abs(np.diff(g, axis=1)).mean()) > 0.012 and 0.12 < float(g.mean()) < 0.9
+    if ok and not words:  # no words to go on: it has to look like an outdoor view (sky above, detail below)
+        h = g.shape[0] // 3
+        ok = float(g[:h].mean()) > float(g[-h:].mean()) + 0.04 and float(np.abs(np.diff(g[-h:], axis=1)).mean()) > 0.02
+    return ok
+
+
 def keep_reviewed(*trails):
-    """Drop photos that did not pass the landscape review (the site's raw photo set has selfies, cars and huts)."""
+    """Drop photos that did not pass the landscape review (the site's raw photo set has selfies, cars and huts).
+    Photos the review never saw (no categories, mostly abroad) get the print-side check instead."""
     pages = [p.get("page") for t in trails if t for p in (t.get("photos") or []) if p.get("page")]
     good = set(api_post("print_good_photos", {"pages": pages}) or []) if pages else set()
+    fresh = set(api_post("print_unscored", {"pages": pages}) or []) if pages else set()
+    for t in trails:
+        for p in (t or {}).get("photos") or []:
+            if p.get("page") in fresh and unscored_ok(p):
+                good.add(p["page"])
     for t in trails:
         if t:
             t["photos"] = [p for p in (t.get("photos") or []) if p.get("page") in good]
@@ -128,7 +160,8 @@ def photo_uri(url, max_px=1800, grade=True, **kw):
 
 BAD_PHOTO = re.compile(r"view of earth|\biss0|nasa|\bmap\b|logo|diagram|sign ?board|\bsign\b|board|plaque|inscription|notice|poster|satellite|selfie|portrait|driving|\bcar\b|bus stand"
                        r"|caf[eé]|restaurant|hotel|lobby|interior|inside|\bshop|market|\bmall\b|\broom\b|kitchen|\bfood|dish|thali|menu|office|school|hospital|museum|"
-                       r"railway station|airport|wiki loves schools|\bward\b|toilet|parking|traffic", re.I)
+                       r"railway station|airport|wiki loves schools|\bward\b|toilet|parking|traffic|construction|excavator|digger|truck|bulldozer|crane|lorry|jcb|"
+                       r"behind bars|\bcage|\bzoo\b|captive|at night|illuminated|\bextent\b|\barmy\b|soldier|personnel|\.png\b|\.svg\b|\.gif\b", re.I)
 
 
 def best_photo(photos):
@@ -138,6 +171,13 @@ def best_photo(photos):
         return None
     scored = [p for p in ok if p["thumb"] in SCORES]
     return max(scored, key=lambda p: SCORES[p["thumb"]]) if scored else ok[0]
+
+
+def tidy_title(t):
+    """Commons file titles for the credits: no leading '...', Flickr ids or '- panoramio' tails."""
+    t = re.sub(r"^[.…\s_-]+", "", t or "Photo")
+    t = re.sub(r"\s*-\s*panoramio(\s*\(\d+\))?$|\s*\(\d{6,}\)$", "", t, flags=re.I).strip()
+    return (t[:88] + "…") if len(t) > 90 else (t or "Photo")
 
 
 class Credits:
@@ -152,7 +192,7 @@ class Credits:
     def html(self):
         if not self.items:
             return ""
-        li = "".join(f'<li><b>{esc(w)}</b> · “{esc((p.get("title") or "Photo")[:90])}” by {esc(p.get("author") or "unknown")}'
+        li = "".join(f'<li><b>{esc(w)}</b> · “{esc(tidy_title(p.get("title")))}” by {esc(p.get("author") or "unknown")}'
                      f' · {esc(p.get("license") or "")} · {esc(p.get("source") or "")}'
                      f'{" · " + esc(p["page"]) if p.get("page") else ""}</li>' for w, p in self.items)
         return f'<h3>Photographs</h3><ol class="credits">{li}</ol>'
@@ -289,10 +329,29 @@ def did_you_know(lst):
     return '<div class="dyk">' + "".join(f'<div class="dbox"><h5>{esc(a)}</h5><b>{esc(b)}</b><p>{esc(c)}</p></div>' for a, b, c in boxes[:4]) + "</div>"
 
 
+MON_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def fmt_months(best):
+    """'jan-may, oct-dec' -> 'Oct–May'; at most two ranges, so the stats row never overflows."""
+    ms = maps.best_set(str(best).title() if best else best)
+    if not ms:
+        return "–"
+    if len(ms) == 12:
+        return "year-round"
+    runs = []
+    for a in [i for i in range(12) if i in ms and (i - 1) % 12 not in ms]:
+        b = a
+        while (b + 1) % 12 in ms and (b + 1) % 12 != a:
+            b = (b + 1) % 12
+        runs.append(MON_ABBR[a] if a == b else f"{MON_ABBR[a]}–{MON_ABBR[b]}")
+    return " · ".join(runs[:2]) + (" +" if len(runs) > 2 else "")
+
+
 def stats_line(c):
     cells = [(fmt_km(c.get("km")), "distance"), ("+" + fmt_m(c.get("gain")) if c.get("gain") is not None else "–", "climb"),
              (fmt_m(c.get("max_ele")), "high point"), (fmt_h(c.get("hours")), "walking"),
-             ((c.get("difficulty") or "–").lower(), "grade"), ((c.get("best_months") or "year-round").lower(), "best")]
+             ((c.get("difficulty") or "–").lower(), "grade"), (fmt_months(c.get("best_months")), "best")]
     return '<div class="sline">' + "".join(f'<div><b>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in cells) + "</div>"
 
 
@@ -566,7 +625,7 @@ def poster(tid, size="a3"):
     where = " · ".join(x for x in [c.get("region") if c.get("region") != "Trail lines" else None, c.get("collection"), c.get("country")] if x)
     cells = [(fmt_km(c.get("km")), "distance"), ("+" + fmt_m(c.get("gain")) if c.get("gain") else "–", "climb"),
              (fmt_m(c.get("max_ele")), "high point"), (fmt_h(c.get("hours")), "walking"), ((c.get("difficulty") or "–").lower(), "grade"),
-             ((c.get("best_months") or "year-round").lower(), "best")]
+             (fmt_months(c.get("best_months")), "best")]
     st = "".join(f'<div><b>{esc(v)}</b><span>{esc(kk)}</span></div>' for v, kk in cells)
     name = c["name"].lower()
     tsize = title_size(name, mw * 0.95, 96 * k, 0.5)
@@ -596,6 +655,12 @@ except (OSError, ValueError, KeyError):
     SERIES = {}
 
 
+try:
+    COVER_SKIP = json.load(open(os.path.join(HERE, "data", "cover_skip.json")))
+except (OSError, ValueError):
+    COVER_SKIP = {}
+
+
 def edition_of(slug):
     lst = EDITIONS.get("India") or []
     if slug in lst:
@@ -616,7 +681,7 @@ SMALL = {"to", "of", "and", "the", "via", "from", "in", "on", "at", "ka", "ki", 
 # names that are not walks someone would choose: bits of town, farm and station, and placeholders
 NAME_BAD = re.compile(r"\b(basti|colony|campus|platform|walkaway|rice mill|cattle|foot?h?path|sarani|exclusively|private|college|school|"
                       r"hospital|apartment|layout|society|sector|phase|block|plot|gate no|ward|restricted|closed|nonaktif|descent|marshrut|hiking route$|"
-                      r"main bund|mawatha)\b|\d+\s?km\b|^(trek|trail|hike|walk|loop|ghat|bandha|"
+                      r"main bund|mawatha|unverified|unnamed|unknown|untitled|no name)\b|\d+\s?km\b|^(trek|trail|hike|walk|loop|ghat|bandha|"
                       r"trek route|trail route|hiking route|route|summit trail|nature trail)$|\w\(", re.I)
 
 
@@ -624,7 +689,7 @@ def clean_name(n):
     n = CODE_PREFIX.sub("", (n or "").strip())
     n = OPERATORS.sub("", n).strip(" -–:")
     n = re.sub(r"^jalur (pendakian )?", "", n, flags=re.I)  # Indonesian "climbing route": keep the mountain's name
-    n = re.sub(r"\s*,\s*", ", ", re.sub(r"\s+", " ", n))
+    n = re.sub(r"\s*,\s*", ", ", re.sub(r"\s+", " ", n)).replace("{", "(").replace("}", ")")
     if n.isupper() and len(n) > 4:  # "PANCHI KA PURA, KHANDER"
         n = n.lower()
     words = n.split(" ")
@@ -710,7 +775,7 @@ def numbers_page(r, lst, name, photo_uri2, photo2, feats_n, strip=""):
         f'<i class="{"on" if j < round(6 * v / mx) else ""}"></i>' for j in range(6)) + f'</div><span>{MON[i]}</span></div>' for i, v in enumerate(sc))
     high = max((x.get("max_ele") or 0 for x in lst), default=0)
     longest = max((x.get("km") or 0 for x in lst), default=0)
-    big = [(f'{r["named"]:,}', "named treks &amp; hikes"), (f'{r["km"]:,}', "km of mapped trail"),
+    big = [(f'{len(lst):,}', "named treks &amp; hikes"), (f'{round(sum(x.get("km") or 0 for x in lst)):,}', "km of mapped trail"),
            (f'{high:,}', "m, the highest trail point"), (f'{r.get("parks") or 0:,}', "protected areas")]
     nums = "".join(f'<div class="bn"><b>{v}</b><span>{k}</span></div>' for v, k in big)
     framed = (f'<div class="framed"><img src="{photo_uri2}"></div><p class="fcredit">{credit_line(photo2)}</p>') if photo_uri2 else ""
@@ -767,7 +832,7 @@ def pick_featured(lst, n):
                 return out
             if x in out or (pass_photo and not x.get("photo")) or JUNK.search(x.get("name") or ""):
                 continue
-            if any(same_route(x, y) for y in out) or not route_shape_ok(x):
+            if any(same_route(x, y) or x["name"].lower() == y["name"].lower() for y in out) or not route_shape_ok(x):
                 continue
             out.append(x)
     return out
@@ -786,6 +851,8 @@ def state_guide(s, trials=False):
             raise NotFound()
         url = f"{SITE}/region/{s}"
     name = r["collection"]; cr = Credits(); lst = clean_list(r.get("list") or [])
+    # every count in the book comes from the cleaned list, so the cover, numbers page and text agree
+    r["list"] = lst; r["named"] = len(lst); r["km"] = round(sum(x.get("km") or 0 for x in lst))
     if len(lst) < MIN_STATE_TRAILS:  # a guide with one or two real trails is padding; wait until more are mapped
         raise NotFound()
     feats = pick_featured(lst, FEATURED)
@@ -817,6 +884,8 @@ def state_guide(s, trials=False):
             return False
         g = np.asarray(im.convert("L"), np.float32) / 255
         return float(np.abs(np.diff(g, axis=1)).mean()) > 0.012
+    skip = COVER_SKIP.get(s, [])
+    picks = [p for p in picks if not any(k.lower() in (p.get("title") or "").lower() for k in skip)]
     good = [p for p in picks if cover_ok(p)]
     if good:
         picks = good + [p for p in picks if p not in good]
@@ -930,7 +999,7 @@ def state_guide(s, trials=False):
         if not ph and c.get("start"):
             # no photo of the trail itself: a reviewed photo of a place on or near it, with its own credit
             for q in api("print_near_photos", lon=c["start"][0], lat=c["start"][1], km=8, n=6) or []:
-                if q["thumb"] not in used_thumbs and not BAD_PHOTO.search((q.get("title") or "") + q["thumb"]):
+                if q["thumb"] not in used_thumbs and not BAD_PHOTO.search((q.get("title") or "") + q["thumb"]) and (q.get("reviewed") or unscored_ok(q)):
                     ph, caption = q, f"Near the trail: {q['name']}"
                     break
         if ph:

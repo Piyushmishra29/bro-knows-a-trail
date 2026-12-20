@@ -87,7 +87,7 @@ ABROAD = [
                   ("lat", "japan-alps", "Fuji and the Japan Alps", "Up", "FUJI", "and the Japan Alps", "anton"),
                   ("lat", "japan-north", "Northern Japan", "Wild country of", "THE NORTH", "Tohoku and Hokkaido", "wide")]),
     ("China", 4, [("lon", "china-west", "Kailash and the far west", "The kora round", "KAILASH", "and the far west", "anton"),
-                  ("lon", "china-east-tibet", "Eastern Tibet and Sichuan", "Pilgrim trails of", "Kham", "eastern Tibet and western Sichuan", "serif"),
+                  ("lon", "china-east-tibet", "Lhasa, Sichuan and central China", "Pilgrim trails from", "LHASA", "through Kham to the sacred peaks of central China", "anton"),
                   ("lon", "china-south", "South China and Hong Kong", "Ridges of", "SOUTH CHINA", "Huangshan, Wugong and the Hong Kong trails", "wide"),
                   ("lon", "china-north", "North China", "Peaks and walls of", "THE NORTH", "Changbai and the hills round Beijing", "anton")]),
     ("Indonesia", 4, [("lon", "indonesia-sumatra", "Sumatra", "Volcanoes of", "SUMATRA", "Kerinci, Marapi and the Barisan range", "anton"),
@@ -140,9 +140,9 @@ def main():
             dd = [x for x in idx if free(x) and "Dolpo" in (x.get("region") or "")]
             g = kmeans(dd, 3, lambda x: (x["lat"], x["lon"]))
             g.sort(key=lambda gr: -sum(p["lat"] for p in gr) / len(gr))       # north first
-            claim("nepal-dolpo", "Dolpo", "Nepal", "Beyond the mountains:", "DOLPO", "Shey Phoksundo and the hidden valleys", "anton", g[0])
-            claim("nepal-dhaulagiri", "Dhaulagiri", "Nepal", "Round", "DHAULAGIRI", "the circuit and the Myagdi valleys", "wide", g[1])
-            claim("nepal-dhorpatan", "Dhorpatan", "Nepal", "Hunting-reserve country:", "Dhorpatan", "the quiet middle hills", "serif", g[2])
+            claim("nepal-jumla", "Jumla and Kanjiroba", "Nepal", "Apple country and the high pastures of", "JUMLA", "Kanjiroba and the Tila valley", "anton", g[0])
+            claim("nepal-dolpo", "Dolpo", "Nepal", "Beyond the mountains:", "DOLPO", "Dunai, Phoksundo and the hidden valleys", "wide", g[1])
+            claim("nepal-rukum", "Rukum and the middle hills", "Nepal", "The quiet middle hills of", "Rukum", "west of Dhorpatan", "serif", g[2])
             fw = [x for x in idx if free(x) and "Far West" in (x.get("region") or "")]
             g = kmeans(fw, 2, lambda x: (x["lon"], x["lat"]))
             g.sort(key=lambda gr: -sum(p["lon"] for p in gr) / len(gr))       # east first

@@ -14,7 +14,7 @@ Exit code 1 if anything is marked FAIL.
 import collections, glob, json, os, re, subprocess, sys
 
 A4 = (595, 842)
-LEAKS = re.compile(r"\bNone\b|\bnan\b|\bnull\b|undefined|\{|\}|&amp;|&#\d+;|&lt;|&gt;|\bNaN\b|Traceback|\b0 trails\b|\b1 trails\b|\bp\.\s*(?![\d–])|\.\.(?!\.)")
+LEAKS = re.compile(r"\bNone\b|\bnan\b|\bnull\b|undefined|\{|\}|&amp;|&#\d+;|&lt;|&gt;|\bNaN\b|Traceback|\b0 trails\b|\b1 trails\b|\bp\.(?!\s*[\d–])|(?<![.…])\.\.(?![.…/])")
 DOUBLE = re.compile(r"\b(\w{2,})\s+\1\b", re.I)
 TRAIL_URL = re.compile(r"/trail/(\d+)")
 
@@ -48,7 +48,9 @@ def edge_words(pdf):
             page += 1
             w = float(re.search(r'width="([\d.]+)"', line).group(1))
         m = re.search(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>', line)
-        if m and float(m.group(3)) > w - 5.5:
+        # past the 13 mm page margin (covers: 8 mm); map attributions sit inside the map frame by design
+        lim = 22 if page == 1 else 36
+        if m and m.group(5) not in ("©", "OpenStreetMap") and (float(m.group(3)) > w - lim or float(m.group(1)) < lim - 6):
             bad.append((page, m.group(5)))
     return bad
 
@@ -57,7 +59,10 @@ def check_book(pdf):
     issues = []
     name = os.path.basename(pdf)
     info = sh("pdfinfo", pdf)
-    n = int(re.search(r"Pages:\s+(\d+)", info).group(1))
+    m = re.search(r"Pages:\s+(\d+)", info)
+    if not m:
+        return dict(book=name, pages=0, issues=[("FAIL", "not a readable PDF (render failed?)")], featured=[])
+    n = int(m.group(1))
     size = re.search(r"Page size:\s+([\d.]+) x ([\d.]+)", info)
     if abs(float(size.group(1)) - A4[0]) > 2 or abs(float(size.group(2)) - A4[1]) > 2:
         issues.append(("FAIL", f"page size {size.group(1)} x {size.group(2)}, not A4"))
@@ -85,7 +90,7 @@ def check_book(pdf):
         if r > n:
             issues.append(("FAIL", f"page reference p. {r} but the book has {n} pages"))
     for p, w in edge_words(pdf)[:10]:
-        issues.append(("WARN", f"p{p} text at the page edge: {w!r}"))
+        issues.append(("FAIL", f"p{p} text outside the page margin: {w!r}"))
     # featured trails: the trail pages carry the trail's URL in their footer
     feats = []
     for i, t in enumerate(texts, 1):

@@ -61,17 +61,19 @@ $$;
 grant execute on function api.print_editions() to web_anon;
 
 -- Photos near a point (places and trails), only ones the photo review marked good, with full credits.
+drop function if exists api.print_near_photos(float8, float8, float8, int);
 create or replace function api.print_near_photos(lon float8, lat float8, km float8 default 8, n int default 6)
-returns table(name text, kind text, thumb text, page text, title text, author text, license text, source text, dist_km float8)
+returns table(name text, kind text, thumb text, page text, title text, author text, license text, source text, dist_km float8, reviewed boolean)
 language sql stable security definer set search_path = public, pg_temp as $$
   with pt as (select st_setsrid(st_makepoint(lon, lat), 4326) g)
-  select x.name, x.kind, ph.thumb, ph.page, ph.title, ph.author, ph.license, ph.source, x.d
+  select x.name, x.kind, ph.thumb, ph.page, ph.title, ph.author, ph.license, ph.source, x.d, sc.page is not null
   from (
     select p.id, p.name, 'p'::text k, p.kind, st_distance(p.geom::geography, pt.g::geography) / 1000 d
     from places p, pt where st_dwithin(p.geom::geography, pt.g::geography, km * 1000)
   ) x
   join photos ph on ph.kind = x.k and ph.ref_id = x.id
-  join photo_score sc on sc.page = ph.page and sc.good and not coalesce(sc.bad, false)
+  left join photo_score sc on sc.page = ph.page
+  where sc.page is null or (sc.good and not coalesce(sc.bad, false))  -- unreviewed photos are checked by the print code
   order by x.d, ph.rank
   limit n
 $$;
@@ -118,3 +120,11 @@ create or replace function api.print_pool(ids int[], title text) returns json la
  ) $$;
 grant execute on function api.print_index(text[]) to web_anon;
 grant execute on function api.print_pool(int[], text) to web_anon;
+
+-- Photos the site's review never saw (no Wikimedia categories fetched, mostly outside India and Nepal): the print code checks these itself.
+create or replace function api.print_unscored(pages text[]) returns text[]
+language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce(array_agg(p), '{}') from unnest(pages) p where not exists (select 1 from photo_score s where s.page = p)
+$$;
+revoke all on function api.print_unscored(text[]) from public;
+grant execute on function api.print_unscored(text[]) to web_anon;
