@@ -7,7 +7,7 @@
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../api/rpc/wildlife_stats" as="fetch" crossorigin="anonymous"><link rel="preload" href="../api/rpc/wildlife_regions" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=22">
+<link rel="stylesheet" href="wildlife.css?v=23">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -112,7 +112,7 @@
           <p id="reg-sub"></p>
         </div>
         <div class="reg-controls">
-          <input id="sp-q" type="search" placeholder="Search species, family or order (e.g. shark, Felidae)…" aria-label="Filter species">
+          <input id="sp-q" type="search" placeholder="Search species, family, order or any language (e.g. shark, Felidae, बाघ)…" aria-label="Filter species">
           <select id="sp-cz" aria-label="Filter by climate zone">
             <option value="">Climate: All</option>
             <option value="Tropical">Tropical</option>
@@ -143,6 +143,10 @@
           <label class="thr-toggle peak"><input type="checkbox" id="sp-peak"> Peak this month</label>
           <label class="thr-toggle end"><input type="checkbox" id="sp-end"> Endemic</label>
           <label class="thr-toggle noc"><input type="checkbox" id="sp-noc"> Nocturnal</label>
+          <label class="thr-toggle cites"><input type="checkbox" id="sp-cites"> CITES</label>
+          <label class="thr-toggle ven"><input type="checkbox" id="sp-ven"> Venomous</label>
+          <label class="thr-toggle aud"><input type="checkbox" id="sp-aud"> Audio ♪</label>
+          <label class="thr-toggle inv"><input type="checkbox" id="sp-inv"> Invasive</label>
         </div>
       </div>
 
@@ -268,6 +272,25 @@
     </div>
   </section>
 
+  <!-- GLOBAL PROTECTED DESIGNATIONS (RAMSAR + UNESCO) -->
+  <section class="band alt" id="designations">
+    <div class="wrap">
+      <p class="eyebrow">International designations</p>
+      <h2>Ramsar wetlands &amp; UNESCO sites</h2>
+      <p class="sub" id="des-sub">Global wetlands of international importance, natural &amp; mixed World Heritage sites, and Man and the Biosphere reserves — linked directly to matching protected areas.</p>
+      <div class="des-controls">
+        <div class="seg" id="des-tabs" role="group" aria-label="Designation type">
+          <button type="button" data-ds="all" aria-pressed="true">All <em id="ds-cnt-all"></em></button>
+          <button type="button" data-ds="unesco_wh" aria-pressed="false">UNESCO World Heritage <em id="ds-cnt-wh"></em></button>
+          <button type="button" data-ds="unesco_mab" aria-pressed="false">UNESCO Biosphere <em id="ds-cnt-mab"></em></button>
+          <button type="button" data-ds="ramsar" aria-pressed="false">Ramsar Wetlands <em id="ds-cnt-ramsar"></em></button>
+        </div>
+        <input id="des-q" type="search" placeholder="Search designation, country or reserve…" aria-label="Search international designations">
+      </div>
+      <div class="des-grid" id="des-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- WILDLIFE NEAR ME / ANY TOWN -->
   <section class="band" id="near-me">
     <div class="wrap">
@@ -382,6 +405,15 @@
         <a href="https://figshare.com/articles/dataset/AVONET_morphological_ecological_and_geographical_data_for_all_birds_Tobias_et_al_2022_Ecology_Letters_doi_https_doi_org_10_111_ele_13898_/16586228" rel="noopener">AVONET<small>11,009 bird traits · CC BY 4.0</small></a>
         <a href="https://figshare.com/articles/dataset/COMBINE_a_Coalesced_Mammal_Database_of_Intrinsic_and_extrinsic_traits/13028255" rel="noopener">COMBINE<small>6,234 mammal traits · CC BY 4.0</small></a>
         <a href="https://www.fishbase.org" rel="noopener">FishBase v24.07<small>35,700+ fish specs</small></a>
+        <a href="https://www.sealifebase.org" rel="noopener">SeaLifeBase v24.07<small>Marine species traits</small></a>
+        <a href="https://figshare.com/articles/dataset/ReptTraits_a_comprehensive_dataset_of_ecological_traits_in_reptiles/24572683" rel="noopener">ReptTraits v1.2<small>11,725 reptiles · CC BY 4.0</small></a>
+        <a href="https://figshare.com/articles/dataset/AmphiBIO_a_global_database_for_amphibian_ecological_traits/4644424" rel="noopener">AmphiBIO v1<small>5,323 amphibians · CC BY 4.0</small></a>
+        <a href="https://powo.science.kew.org" rel="noopener">Kew WCVP<small>254,741 plant traits · CC BY</small></a>
+        <a href="https://www.speciesplus.net" rel="noopener">CITES Species+<small>24,786 trade-listed taxa</small></a>
+        <a href="https://www.griis.org" rel="noopener">GRIIS &amp; GISD<small>6,002 invasive taxa · CC0</small></a>
+        <a href="https://xeno-canto.org" rel="noopener">Xeno-canto<small>33,580 CC wildlife calls</small></a>
+        <a href="https://rsis.ramsar.org" rel="noopener">Ramsar Sites<small>2,537 wetlands of intl. imp.</small></a>
+        <a href="https://data.unesco.org" rel="noopener">UNESCO WHC &amp; MAB<small>1,079 World Heritage / Biosphere</small></a>
         <a href="https://maplibre.org" rel="noopener">MapLibre GL JS<small>BSD-3-Clause</small></a>
       </div></section>
     </div>
@@ -398,6 +430,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=28"></script>
-<script src="wildlife.js?v=30"></script>
+<script src="wildlife.js?v=31"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

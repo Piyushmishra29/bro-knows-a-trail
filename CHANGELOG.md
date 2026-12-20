@@ -2,6 +2,13 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife UI: CITES/venomous/audio/invasive filters, instant calls, multilingual names & Ramsar/UNESCO
+- Updated `db/web/wildlife/{index.html,wildlife.css,wildlife.js}` (`wildlife.css?v=23`, `wildlife.js?v=31`):
+  - **Field Guide Filters & Cards:** Added `CITES`, `Venomous`, `Audio ♪`, and `Invasive` filter toggles; updated `#sp-q` placeholder for multi-language search (`e.g. shark, Felidae, बाघ`); added compact `CITES`, `Venomous`/`Danger`, `Invasive`, and `♪ Call` pills on species cards.
+  - **Species Detail Page:** Added **Conservation, trade & safety** callout (`CITES` appendix + listing date, danger flag + note, global invasive country count), **Names around the world** multilingual chip strip, `Growth form` / `Reproduction` / `Venomous` rows in Biology specs, and **instant pre-indexed CC/CC0 `<audio>` playback** (with quality badges & source links; live iNaturalist fallback only when empty).
+  - **Protected Designations:** Added `#designations` showcase (**Ramsar wetlands & UNESCO sites** with tabs, search, pagination & reserve links) plus designation badges inside reserve detail pages (`openPark`).
+  - **Footer Credits:** Added SeaLifeBase, ReptTraits v1.2, AmphiBIO v1, Kew WCVP, CITES Species+, GRIIS & GISD, Xeno-canto, Ramsar Sites, and UNESCO WHC & MAB.
+
 ## 2026-12-20 — Wildlife API: CITES, danger, audio, multi-language search & designations
 - Extended `public.wildlife_stats_mv` (**27.7 ms**) with live counters for `species_cites` (**24,786**), `species_danger` (**2,306**), `species_venomous` (**1,570**), `species_invasive` (**6,002**), `audio_recordings` (**42,147**), `species_with_audio` (**15,776**), `multilang_names` (**1,267,905**), `multilang_languages` (**1,120**), `ramsar_sites` (**2,537**), `unesco_wh_sites` (**282**), `unesco_mab_sites` (**797**), and updated `species_with_traits` (**360,371** incl. `reproduction`/`growth_form`).
 - Upgraded `api.wildlife_region_species()` with `cites_only`, `venomous_only`, `audio_only`, and `invasive_only` filters, returned badge fields (`cites_appendix`, `danger_flag`, `venomous`, `is_invasive`, `has_audio`), and `UNION` GIN-trigram multi-language search (`q_ids` fast path: **Hindi `बाघ` 27.6 ms**, **Spanish `tigre` 31.2 ms**, **Family `Felidae` 32.2 ms**).

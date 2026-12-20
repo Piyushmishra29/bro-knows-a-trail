@@ -63,8 +63,9 @@ const NOW_M=new Date().getMonth(); // 0..11
 
 const S={
   stats:null, regions:[],
-  regSlug:'all', regGrp:'all', regThr:false, regEnd:false, regNoc:false, regPeak:false, regCz:'', regIucn:'', regSort:'iucn', regQ:'', spOff:0, spLim:60, spTotal:0, spItems:[],
+  regSlug:'all', regGrp:'all', regThr:false, regEnd:false, regNoc:false, regPeak:false, regCites:false, regVen:false, regAudio:false, regInv:false, regCz:'', regIucn:'', regSort:'iucn', regQ:'', spOff:0, spLim:60, spTotal:0, spItems:[],
   txGrp:'all', txIucn:'', txQ:'', txOff:0, txLim:48, txTotal:0, txItems:[],
+  desSrc:'all', desQ:'', desOff:0, desLim:24, desTotal:0, desItems:[],
   c:'all', k:'all', sp:'', q:'', sort:'featured', off:0, lim:40, total:0, items:[],
   selId:null, map:null, gmap:null, gspin:true, gRaf:0, m3d:false, sat:false, parkCache:new Map(),
   spCache:new Map(), wikiCache:new Map(), histCache:new Map(), spMiniMap:null,
@@ -427,6 +428,10 @@ async function loadRegionSpecies(reset=true){
       threatened_only:S.regThr?'true':'false',
       endemic_only:S.regEnd?'true':'false',
       nocturnal_only:S.regNoc?'true':'false',
+      cites_only:S.regCites?'true':'false',
+      venomous_only:S.regVen?'true':'false',
+      audio_only:S.regAudio?'true':'false',
+      invasive_only:S.regInv?'true':'false',
       cz:S.regCz,
       iucn_f:S.regIucn,
       peak_month:S.regPeak?NOW_M:'',
@@ -454,7 +459,7 @@ async function loadRegionSpecies(reset=true){
         <div class="sp-body">
           <b>${esc(s.common_name)}</b>
           <i>${esc(s.sci_name)}</i>
-          ${(s.pop_estimate||s.peak_months||s.climate_zone||s.diet)?`<div class="sp-specs-pills">${s.pop_estimate?`<span class="pop">~${esc(fmtPop(s.pop_estimate))} wild</span>`:''}${s.peak_months?`<span class="pk">${esc(s.peak_months)}</span>`:''}${s.climate_zone?`<span class="cz">${esc(s.climate_zone)}</span>`:''}${s.diet?`<span>${esc(s.diet.split('(')[0].trim())}</span>`:''}</div>`:''}
+          ${(s.pop_estimate||s.cites_appendix||s.venomous||s.danger_flag||s.is_invasive||s.has_audio||s.peak_months||s.climate_zone||s.diet)?`<div class="sp-specs-pills">${s.cites_appendix?`<span class="cites">CITES ${esc(s.cites_appendix)}</span>`:''}${s.venomous?`<span class="ven">Venomous</span>`:(s.danger_flag?`<span class="ven">${esc(s.danger_flag)}</span>`:'')}${s.is_invasive?`<span class="inv">Invasive</span>`:''}${s.has_audio?`<span class="aud">♪ Call</span>`:''}${s.pop_estimate?`<span class="pop">~${esc(fmtPop(s.pop_estimate))} wild</span>`:''}${s.peak_months?`<span class="pk">${esc(s.peak_months)}</span>`:''}${s.climate_zone?`<span class="cz">${esc(s.climate_zone)}</span>`:''}${s.diet?`<span>${esc(s.diet.split('(')[0].trim())}</span>`:''}</div>`:''}
           <div class="sp-meta"><span><strong>${fmt(s.obs_count)}</strong> obs</span><span>Field card →</span></div>
         </div>
       </a>
@@ -754,6 +759,7 @@ async function openPark(id){
           <div><small>Trails inside</small><b>${fmt(p.trails_count||0)}</b></div>
         </div>
         ${p.flagship&&p.flagship.length?`<div class="pk-flags" style="margin-top:.75rem">${p.flagship.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+        ${(Array.isArray(p.designations)&&p.designations.length)?`<div class="pk-des-row">${p.designations.map(d=>{const lbl=d.source==='unesco_wh'?'UNESCO World Heritage':d.source==='unesco_mab'?'UNESCO Biosphere':'Ramsar Wetland';return `<a class="des-badge ${esc(d.source)}" href="${esc(d.url||'#designations')}" ${d.url?'target="_blank" rel="noopener"':''}>${esc(lbl)}${d.designated_year?` (${d.designated_year})`:''}${d.name&&d.name!==p.name?` · ${esc(d.name)}`:''}</a>`}).join('')}</div>`:''}
         <div class="sp-acts">
           <button type="button" class="btn outline${LL.parks[String(p.id)]?' on-wl':''}" id="sh-pk-save">${LL.parks[String(p.id)]?'★ Saved in Life List':'☆ Save reserve'}</button>
         </div>
@@ -938,9 +944,12 @@ async function openSpecies(tid){
             s.lifespan_yr?['Max lifespan',`${Number(s.lifespan_yr).toFixed(s.lifespan_yr>=10?0:1)} yrs`,'']:null,
             depthStr?['Depth range',depthStr,'FishBase v24.07']:null,
             s.habitat?['Habitat',s.habitat,'']:null,
+            s.growth_form?['Growth form',s.growth_form,'Kew WCVP']:null,
             s.diet?['Diet',s.diet,'']:null,
+            s.reproduction?['Reproduction',s.reproduction,'']:null,
             s.activity?['Activity cycle',s.activity,'']:null,
             s.migration?['Migration',s.migration,'']:null,
+            s.venomous!=null?['Venomous',s.venomous?'Yes':'No','']:null,
             s.vulnerability!=null?['Fishing vulnerability',`${Number(s.vulnerability).toFixed(0)} / 100`,'FishBase v24.07']:null,
             s.climate_zone?['Climate zone',s.climate_zone,'']:null,
             s.hemisphere?['Hemisphere',s.hemisphere,'']:null,
@@ -953,6 +962,16 @@ async function openSpecies(tid){
         <h3>Field notes (Wikipedia)</h3>
         <p class="sh-story" id="sp-wiki" style="color:var(--dim)">Fetching field notes…</p>
       </div>
+      ${(()=>{const c=s.conservation;if(!c||(!c.cites_appendix&&!c.danger_flag&&!c.is_invasive))return '';const cards=[];
+        if(c.cites_appendix)cards.push(`<div class="cons-card cites"><small>International Trade</small><b>CITES Appendix ${esc(c.cites_appendix)}</b><span>${c.cites_listing_date?`Listed ${esc(c.cites_listing_date)} · `:''}Regulated under CITES</span></div>`);
+        if(c.danger_flag)cards.push(`<div class="cons-card danger"><small>Safety &amp; Defense</small><b>${esc(c.danger_flag)}</b><span>${esc(c.danger_note||'Documented biological hazard')}</span></div>`);
+        if(c.is_invasive)cards.push(`<div class="cons-card inv"><small>Introduced Range</small><b>Global Invasive Species</b><span>${c.invasive_countries>0?`Reported invasive in ${c.invasive_countries} countries/territories`:'Listed in GISD / GRIIS global invasive registries'}</span></div>`);
+        return `<div class="sh-sec"><h3>Conservation, trade &amp; safety</h3><div class="cons-grid">${cards.join('')}</div>${c.sources?`<p class="pg-note">Sources: ${esc(c.sources)}</p>`:''}</div>`;
+      })()}
+      ${(Array.isArray(s.vernaculars)&&s.vernaculars.length)?`<div class="sh-sec">
+        <h3>Names around the world (${s.vernaculars.length})</h3>
+        <div class="vern-chips">${s.vernaculars.map(v=>`<span class="vern-chip"><em>${esc(v.lang_label||v.lang)}</em><b>${esc(v.name)}</b></span>`).join('')}</div>
+      </div>`:''}
       <div class="sh-sec">
         <h3>When to spot it (monthly sightings)</h3>
         <div id="sp-hist" class="sp-hist-wrap"><span style="font-size:.8rem;color:var(--dim)">Loading 12-month sighting calendar…</span></div>
@@ -1084,24 +1103,34 @@ async function openSpecies(tid){
       })();
     }
 
-    // Async real audio recordings from iNaturalist Research-Grade observations
-    fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tid}&sounds=true&quality_grade=research&per_page=4`)
-      .then(r=>r.json()).then(d=>{
-        const box=$('#sp-audio');if(!box)return;
-        const rows=[];
-        (d.results||[]).forEach(o=>{
-          const snd=(o.sounds||[])[0];
-          if(snd&&snd.file_url)rows.push({id:o.id,url:snd.file_url,attr:snd.attribution||(o.user?o.user.login:'Observer'),date:o.observed_on||'',place:o.place_guess||''});
-        });
-        if(!rows.length){
-          box.innerHTML='<span style="font-size:.8rem;color:var(--dim)">No Research-Grade audio recordings archived yet for this species on iNaturalist.</span>';
-          return;
-        }
-        box.innerHTML=rows.map(r=>`<div class="audio-row">
-          <audio controls preload="none" src="${esc(r.url)}"></audio>
-          <div class="audio-meta"><span>${esc(r.place||r.date||'Field recording')} · ${esc(r.attr)}</span><a href="https://www.inaturalist.org/observations/${r.id}" target="_blank" rel="noopener">Obs #${r.id} ↗</a></div>
+    // Real audio recordings: INSTANT from pre-indexed CC/CC0 DB table, fallback to live iNaturalist API
+    if(Array.isArray(s.audio)&&s.audio.length){
+      const box=$('#sp-audio');
+      if(box){
+        box.innerHTML=s.audio.map(r=>`<div class="audio-row">
+          <audio controls preload="none" src="${esc(r.audio_url)}"></audio>
+          <div class="audio-meta"><span>${r.quality?`<b class="audio-q">Q:${esc(r.quality)}</b>`:''}${esc([r.call_type,r.country,r.duration_s?`${Math.round(r.duration_s)}s`:'',r.recordist,r.license].filter(Boolean).join(' · '))}</span>${r.source_url?`<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source||'Source')} ↗</a>`:''}</div>
         </div>`).join('');
-      }).catch(()=>{const box=$('#sp-audio');if(box)box.innerHTML='<span style="font-size:.8rem;color:var(--dim)">Could not reach audio archive right now.</span>'});
+      }
+    }else{
+      fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tid}&sounds=true&quality_grade=research&per_page=4`)
+        .then(r=>r.json()).then(d=>{
+          const box=$('#sp-audio');if(!box)return;
+          const rows=[];
+          (d.results||[]).forEach(o=>{
+            const snd=(o.sounds||[])[0];
+            if(snd&&snd.file_url)rows.push({id:o.id,url:snd.file_url,attr:snd.attribution||(o.user?o.user.login:'Observer'),date:o.observed_on||'',place:o.place_guess||''});
+          });
+          if(!rows.length){
+            box.innerHTML='<span style="font-size:.8rem;color:var(--dim)">No Research-Grade audio recordings archived yet for this species.</span>';
+            return;
+          }
+          box.innerHTML=rows.map(r=>`<div class="audio-row">
+            <audio controls preload="none" src="${esc(r.url)}"></audio>
+            <div class="audio-meta"><span>${esc(r.place||r.date||'Field recording')} · ${esc(r.attr)}</span><a href="https://www.inaturalist.org/observations/${r.id}" target="_blank" rel="noopener">Obs #${r.id} ↗</a></div>
+          </div>`).join('');
+        }).catch(()=>{const box=$('#sp-audio');if(box)box.innerHTML='<span style="font-size:.8rem;color:var(--dim)">Could not reach audio archive right now.</span>'});
+    }
 
     // Async recent verified sightings + mini MapLibre map (global)
     fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tid}&quality_grade=research&per_page=15&order_by=observed_on&order=desc`)
@@ -1696,6 +1725,10 @@ const iucnEl=$('#sp-iucn');if(iucnEl)iucnEl.onchange=e=>{S.regIucn=e.target.valu
 const spSortEl=$('#sp-sort');if(spSortEl)spSortEl.onchange=e=>{S.regSort=e.target.value;loadRegionSpecies()};
 const endEl=$('#sp-end');if(endEl)endEl.onchange=e=>{S.regEnd=e.target.checked;loadRegionSpecies()};
 const nocEl=$('#sp-noc');if(nocEl)nocEl.onchange=e=>{S.regNoc=e.target.checked;loadRegionSpecies()};
+const citesEl=$('#sp-cites');if(citesEl)citesEl.onchange=e=>{S.regCites=e.target.checked;loadRegionSpecies()};
+const venEl=$('#sp-ven');if(venEl)venEl.onchange=e=>{S.regVen=e.target.checked;loadRegionSpecies()};
+const audEl=$('#sp-aud');if(audEl)audEl.onchange=e=>{S.regAudio=e.target.checked;loadRegionSpecies()};
+const invEl=$('#sp-inv');if(invEl)invEl.onchange=e=>{S.regInv=e.target.checked;loadRegionSpecies()};
 $$('#gtabs button').forEach(b=>b.onclick=()=>{
   S.regGrp=b.dataset.g;$$('#gtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   loadRegionSpecies();
@@ -1843,6 +1876,40 @@ api('wildlife_globe_index').then(gidx=>{
   whenGlobe(()=>{if(S.gMonth>=0||S.gRange)updateGlobeOverlay(false)});
 }).catch(e=>console.error(e));
 loadParks(true);
+async function loadDesignations(reset=true){
+  const grid=$('#des-grid');if(!grid)return;
+  if(reset){S.desOff=0;S.desItems=[];grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">Loading designations…</p>'}
+  try{
+    const res=await api('wildlife_designations',{src:S.desSrc,q:S.desQ,lim:S.desLim,off:S.desOff});
+    const bs=res.by_source||{};
+    const setT=(id,v)=>{const el=document.getElementById(id);if(el&&v!=null)el.textContent=fmt(v)};
+    setT('ds-cnt-all',(bs.ramsar||0)+(bs.unesco_wh||0)+(bs.unesco_mab||0));
+    setT('ds-cnt-wh',bs.unesco_wh);setT('ds-cnt-mab',bs.unesco_mab);setT('ds-cnt-ramsar',bs.ramsar);
+    S.desTotal=res.total||0;
+    S.desItems=reset?(res.items||[]):[...S.desItems,...(res.items||[])];
+    if(!S.desItems.length){grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">No matching designations found.</p>';return}
+    const lbl={unesco_wh:'UNESCO World Heritage',unesco_mab:'UNESCO Biosphere',ramsar:'Ramsar Wetland'};
+    grid.innerHTML=S.desItems.map(d=>{
+      const href=d.park_id?`#p/${d.park_id}`:(d.url||'#designations');
+      const attrs=d.park_id?`data-pid="${d.park_id}"`:(d.url?'target="_blank" rel="noopener"':'');
+      return `<a class="des-card" href="${esc(href)}" ${attrs}>
+        <span class="des-badge ${esc(d.source)}" style="align-self:flex-start">${esc(lbl[d.source]||d.source)}</span>
+        <b>${esc(d.name)}</b>
+        <small>${esc([d.country,d.designated_year?`Since ${d.designated_year}`:'',d.area_ha?`${fmt(Math.round(d.area_ha/100))} km²`:''].filter(Boolean).join(' · '))}</small>
+        <span class="des-foot"><span>${d.park_name?`Linked: <strong>${esc(d.park_name)}</strong>`:'Official record'}</span><span>${d.park_id?'Open reserve →':'↗'}</span></span>
+      </a>`;
+    }).join('')+(S.desItems.length<S.desTotal?`<button type="button" class="more-btn" id="des-more" style="grid-column:1/-1;padding:.8rem">Load more (${fmt(S.desTotal-S.desItems.length)} remaining)</button>`:'');
+    $$('a[data-pid]',grid).forEach(a=>a.onclick=e=>{e.preventDefault();openPark(+a.dataset.pid)});
+    const mb=$('#des-more');if(mb)mb.onclick=()=>{S.desOff+=S.desLim;loadDesignations(false)};
+  }catch(e){grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">Designations unavailable right now.</p>'}
+}
+$$('#des-tabs button').forEach(b=>b.onclick=()=>{
+  S.desSrc=b.dataset.ds;$$('#des-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  loadDesignations(true);
+});
+const desQ=$('#des-q');let desQT=0;
+if(desQ)desQ.oninput=e=>{clearTimeout(desQT);desQT=setTimeout(()=>{S.desQ=e.target.value.trim();loadDesignations(true)},240)};
+loadDesignations(true);
 function routeHash(){
   const hp=location.hash.match(/^#p\/(\d+)/);if(hp){openPark(+hp[1]);return true}
   const hs=location.hash.match(/^#s\/(\d+)/);if(hs){openSpecies(+hs[1]);return true}

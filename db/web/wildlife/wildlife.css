@@ -667,3 +667,44 @@ body.at-hero #top>.search{opacity:0;pointer-events:none}
 .sh-wait{display:grid;gap:.7rem;max-width:60rem}
 .sh-wait i{display:block;height:1rem;border-radius:.3rem;background:rgba(242,233,206,.08)}
 .sh-wait i:nth-child(1){height:3.4rem}.sh-wait i:nth-child(2){width:82%}.sh-wait i:nth-child(3){width:64%}.sh-wait i:nth-child(4){height:9rem}
+
+/* CITES, danger/venomous, invasive, audio & multilingual additions */
+.sp-specs-pills span.cites{background:#1E3A5F;color:#DBEAFE}
+.sp-specs-pills span.ven{background:#7F1D1D;color:#FEE2E2}
+.sp-specs-pills span.inv{background:#78350F;color:#FEF3C7}
+.sp-specs-pills span.aud{background:#14532D;color:#DCFCE7}
+.thr-toggle.cites:has(input:checked){border-color:#2563EB;background:#EFF6FF;color:#1E3A8A}
+.thr-toggle.ven:has(input:checked){border-color:#B91C1C;background:#FEF2F2;color:#991B1B}
+.thr-toggle.aud:has(input:checked){border-color:#15803D;background:#F0FDF4;color:#166534}
+.thr-toggle.inv:has(input:checked){border-color:#B45309;background:#FFFBEB;color:#92400E}
+
+.cons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.65rem}
+.cons-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--moss);border-radius:.65rem;padding:.75rem .9rem;display:grid;gap:.2rem}
+.cons-card.cites{border-left-color:#2563EB}
+.cons-card.danger{border-left-color:#B91C1C}
+.cons-card.inv{border-left-color:#B45309}
+.cons-card small{font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.cons-card b{font-size:1rem;color:var(--ink)}
+.cons-card span{font-size:.76rem;color:var(--dim);line-height:1.35}
+
+.vern-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.vern-chip{display:inline-flex;align-items:baseline;gap:.35rem;padding:.28rem .58rem;border:1px solid var(--line);border-radius:2rem;background:var(--card);font-size:.78rem;line-height:1.25}
+.vern-chip em{font-style:normal;font-size:.66rem;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.02em}
+.vern-chip b{font-weight:650;color:var(--ink)}
+
+.audio-q{display:inline-block;padding:.1rem .4rem;border-radius:2rem;font-size:.62rem;font-weight:800;background:#14532D;color:#DCFCE7;margin-right:.35rem}
+.pk-des-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.65rem}
+.des-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .58rem;border-radius:2rem;font-size:.72rem;font-weight:700;text-decoration:none;border:1px solid transparent}
+.des-badge.unesco_wh{background:#EFF6FF;color:#1E3A8A;border-color:#BFDBFE}
+.des-badge.unesco_mab{background:#ECFDF5;color:#065F46;border-color:#A7F3D0}
+.des-badge.ramsar{background:#ECFEFF;color:#155E75;border-color:#A5F3FC}
+
+.des-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-bottom:.9rem}
+.des-controls input{flex:1 1 15rem;max-width:24rem;padding:.48rem .75rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;font-size:.86rem}
+.des-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:.7rem}
+.des-card{display:flex;flex-direction:column;gap:.35rem;padding:.85rem .95rem;border:1px solid var(--line);border-radius:.75rem;background:var(--card);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.des-card:hover{border-color:var(--moss);transform:translateY(-1px)}
+.des-card b{font-size:.95rem;line-height:1.25;color:var(--ink)}
+.des-card small{font-size:.76rem;color:var(--dim)}
+.des-card .des-foot{margin-top:auto;padding-top:.4rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--dim)}
+.des-card .des-foot strong{color:var(--moss)}
