@@ -2,6 +2,10 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Global wildlife research library (295K papers, 71K species & 1,090 parks linked)
+- Added 5 parallel open-literature harvesters (`db/fetch_papers_openalex.py`, `db/fetch_papers_gbif.py`, `db/fetch_papers_crossref.py`, `db/fetch_papers_europepmc.py`, `db/fetch_papers_biorxiv_parks.py`) collecting **305,902 raw records** (~118 MB gzipped JSONL, `0` schema errors) from **Crossref** (36 premier taxonomy/conservation/ecology journals), **GBIF Literature** (incl. 25,199 IUCN Red List assessments), **Europe PMC** (9 full-abstract biodiversity streams), **OpenAlex** (9 biodiversity subfields + flagship OR-batches), and **bioRxiv + direct reserve studies**.
+- Added `db/load_wildlife_papers.py` deduplicating into **`295,277`** unique papers in `public.research_papers` (**`107,737`** Open Access, **`235,381`** abstracts, **`282,688`** DOIs, max cited `78,193`, years `1775–2028`), linking **`157,800`** species-paper edges across **`71,107`** distinct species spanning all 14 living-being groups (`public.species_papers`) and **`6,778`** park-paper edges across **`1,090`** reserves & designations (`public.park_papers`), with GIN FTS, trigram, and `taxon_groups` indexes.
+
 ## 2026-12-20 — Observed species photo gap backfilled to 99.75% (+7,351 WebPs, 0 dead URLs)
 - Added `db/wildlife_backfill_observed_photos.py` closing the observed species local WebP gap from **98.2150%** (`469,994 / 478,536`) to **99.7511%** (**`477,345 / 478,536`**, exact 1:1 DB-to-disk match, `0` download failures):
   - **Pass 1 — iNaturalist `/v1/taxa`:** **+7,269** CC/PD WebPs saved (incl. high-observation icons like White-tailed Deer, Eastern Gray Squirrel, Red-tailed Hawk).
