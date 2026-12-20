@@ -830,6 +830,7 @@ async function openPark(id){
 
 function destroyMiniMap(){
   if(S.spMiniMap){try{S.spMiniMap.remove()}catch{}S.spMiniMap=null}
+  if(S.spRangeMap&&!document.body.contains(S.spRangeMap.getContainer()))killRangeMap();
 }
 
 async function fetchWikiSummary(sciName,commonName){
@@ -953,7 +954,7 @@ async function openSpecies(tid){
         <div id="sp-obs" class="obs-list"><span style="font-size:.8rem;color:var(--dim)">Loading live sightings…</span></div>
       </div>
     `;
-    pageify(panel,{kind:'Species',title:s.common_name,photo:s.photo_url,aside:speciesAside(s)});bindSpeciesAside(panel,s,parks,regs);
+    addRangeSec(panel,s,regs);pageify(panel,{kind:'Species',title:s.common_name,photo:s.photo_url,aside:speciesAside(s)});bindSpeciesAside(panel,s,parks,regs);drawRangeMap(s,regs);
     panel.focus();
     const pkSave=$('#sh-pk-save');
     if(pkSave)pkSave.onclick=()=>{
@@ -1202,7 +1203,7 @@ function setRoute(h){
   history.pushState({wl:((history.state&&history.state.wl)||0)+1},'',h);
 }
 function hideSheet(){
-  destroyMiniMap();
+  destroyMiniMap();killRangeMap();
   $('#sheet').hidden=true;document.body.classList.remove('lock');
   S.selId=null;renderParkList();document.title=BASE_TITLE;
 }
@@ -1288,6 +1289,56 @@ function bindParkAside(panel,p,spList){
   const b=$('#pg-csv-check');if(!b)return;
   if(!spList.length){b.closest('.pg-card').remove();return}
   b.onclick=()=>dlCSV(`${slugify(p.name)}-species-checklist.csv`,[['reserve','taxon_id','common_name','scientific_name','group','iucn_status','verified_sightings'],...spList.map(s=>[p.name,s.taxon_id,s.common_name,s.sci_name||'',s.taxon_group,s.iucn_status||'',s.obs_count])]);
+}
+/* world map of where a species is recorded: shaded regions + full range outline */
+function killRangeMap(){if(S.spRangeMap){try{S.spRangeMap.remove()}catch{}S.spRangeMap=null}}
+const rangeBox=s=>(s.lat_min!=null&&s.lon_min!=null)?[Math.max(-180,+s.lon_min),Math.max(-85,+s.lat_min),Math.min(180,+s.lon_max),Math.min(85,+s.lat_max)]:null;
+function addRangeSec(panel,s,regs){
+  const withBox=regs.filter(r=>Array.isArray(r.bbox)&&r.bbox.length===4);
+  if(!withBox.length&&!rangeBox(s))return;
+  const first=[...panel.children].find(el=>el.classList.contains('sh-sec'));if(!first)return;
+  const sec=document.createElement('div');sec.className='sh-sec';
+  sec.innerHTML=`<h3>Where it lives (world map)</h3>
+    <div id="sp-range-map" class="sp-range-map" role="img" aria-label="World map of regions where ${esc(s.common_name)} is recorded"></div>
+    <p class="range-key">${withBox.length?`<span><i class="k-reg"></i>${withBox.length} region${withBox.length>1?'s':''} with verified sightings, stronger colour for more</span>`:''}${rangeBox(s)?`<span><i class="k-box"></i>Full recorded range</span>`:''}</p>
+    <p class="pg-note" style="margin:.3rem 0 0">Regions are broad biogeographic areas, so a shaded box means the species is recorded somewhere inside it, not across all of it.</p>`;
+  first.after(sec);
+}
+function drawRangeMap(s,regs){
+  killRangeMap();
+  const el=$('#sp-range-map');if(!el)return;
+  if(typeof maplibregl==='undefined'){el.remove();return}
+  const withBox=regs.filter(r=>Array.isArray(r.bbox)&&r.bbox.length===4),rb=rangeBox(s);
+  const poly=b=>({type:'Polygon',coordinates:[[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]],[b[0],b[1]]]]});
+  const isBig=b=>(b[2]-b[0]>90||b[3]-b[1]>55);
+  const mx=Math.max(1,...withBox.map(r=>+r.obs_count||0));
+  const feats=withBox.map(r=>({type:'Feature',properties:{name:r.name,obs:+r.obs_count||0,w:Math.sqrt((+r.obs_count||0)/mx),big:isBig(r.bbox)?1:0},geometry:poly(r.bbox)})).sort((a,b)=>b.properties.big-a.properties.big);
+  const tight=withBox.filter(r=>!isBig(r.bbox)).map(r=>r.bbox);
+  const all=tight.length||rb?[...tight,...(rb?[rb]:[])]:withBox.map(r=>r.bbox);
+  let x1=Math.min(...all.map(b=>b[0])),y1=Math.min(...all.map(b=>b[1])),x2=Math.max(...all.map(b=>b[2])),y2=Math.max(...all.map(b=>b[3]));
+  if(x2-x1>300){x1=-170;x2=170;y1=Math.min(y1,-55);y2=Math.max(y2,72)}
+  try{
+    const m=new maplibregl.Map({
+      container:el,bounds:[[x1,Math.max(-80,y1)],[x2,Math.min(84,y2)]],fitBoundsOptions:{padding:28,maxZoom:4.5},
+      attributionControl:false,renderWorldCopies:false,dragRotate:false,pitchWithRotate:false,scrollZoom:false,maxZoom:7,
+      style:{version:8,sources:{
+        dark:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Esri'},
+        reg:{type:'geojson',data:{type:'FeatureCollection',features:feats}},
+        box:{type:'geojson',data:{type:'FeatureCollection',features:rb?[{type:'Feature',properties:{},geometry:poly(rb)}]:[]}}},
+      layers:[
+        {id:'d',type:'raster',source:'dark'},
+        {id:'rf',type:'fill',source:'reg',filter:['==',['get','big'],0],paint:{'fill-color':'#5FD08F','fill-opacity':['+',0.16,['*',0.5,['get','w']]]}},
+        {id:'rl',type:'line',source:'reg',paint:{'line-color':'#9BE7BC','line-width':['case',['==',['get','big'],1],0.8,1.2],'line-opacity':['case',['==',['get','big'],1],0.35,1]}},
+        {id:'bx',type:'line',source:'box',paint:{'line-color':'#F0B35B','line-width':1.6,'line-dasharray':[2,2]}}]}
+    });
+    m.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+    m.addControl(new maplibregl.AttributionControl({compact:true}));
+    const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,className:'gpop',offset:8});
+    const show=e=>{const f=e.features&&e.features[0];if(!f)return;m.getCanvas().style.cursor='pointer';pop.setLngLat(e.lngLat).setHTML(`<b>${esc(f.properties.name)}</b><br>${fmt(f.properties.obs)} verified sightings`).addTo(m)};
+    m.on('mousemove','rf',show);m.on('click','rf',show);
+    m.on('mouseleave','rf',()=>{m.getCanvas().style.cursor='';pop.remove()});
+    S.spRangeMap=m;
+  }catch(e){el.remove()}
 }
 function pageify(panel,o){
   const secs=[...panel.children].filter(el=>el.classList.contains('sh-sec'));
