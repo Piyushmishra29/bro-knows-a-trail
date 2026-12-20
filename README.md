@@ -41,32 +41,62 @@ Open-source **3D trail explorer**, **live tide & surf forecast console**, and **
 <table>
   <tr>
     <td width="50%" align="center">
-      <a href="docs/images/trails-hero.jpg"><img src="docs/images/trails-hero.jpg" alt="Bro Knows A Trail — 3D Terrain Hero (Annapurna Base Camp Trek)" width="100%"></a>
-      <br><sub><b>Trail Maps Hero</b> — Live 3D MapLibre terrain showcase featuring a famous trek on every load (Annapurna Base Camp shown).</sub>
+      <a href="docs/images/trails-hero.jpg"><img src="docs/images/trails-hero.jpg" alt="Trail Maps home" width="100%"></a>
+      <br><sub><b>Trail Maps home</b>: Live 3D terrain hero, search, and the running totals: 3,11,338 trails in 103 countries.</sub>
     </td>
     <td width="50%" align="center">
-      <a href="docs/images/trails-detail.jpg"><img src="docs/images/trails-detail.jpg" alt="Kudremukh Trek Detail Page" width="100%"></a>
-      <br><sub><b>Trail Detail View</b> — Kudremukh Trek (8.5 km, 1,037 m gain) with photo hero, metrics, park permit notice, and colour-graded route line.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <a href="docs/images/surf-hero.jpg"><img src="docs/images/surf-hero.jpg" alt="Tide Charts & Surf Spots Hero" width="100%"></a>
-      <br><sub><b>Tide Charts Hero</b> — Live Surf Dispatch (#1 spotlight + TPXO10 tide curve + #2/#3 breaks) over animated Gerstner waves and swash foam.</sub>
-    </td>
-    <td width="50%" align="center">
-      <a href="docs/images/surf-ocean-map.jpg"><img src="docs/images/surf-ocean-map.jpg" alt="Windy-Style Live Ocean Map" width="100%"></a>
-      <br><sub><b>Live Ocean Console</b> — Bilinear wave/period/wind colour field, animated flow streamlines, 3-day playback slider, and 80 scored surf pins.</sub>
+      <a href="docs/images/trails-detail.jpg"><img src="docs/images/trails-detail.jpg" alt="Trail page" width="100%"></a>
+      <br><sub><b>Trail page</b>: Kudremukh Trek: photo, distance, climb, highest point, time and difficulty.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="docs/images/surf-tide-chart.jpg"><img src="docs/images/surf-tide-chart.jpg" alt="Mulki Interactive TPXO10 Tide Chart & 7-Day Surf Forecast" width="100%"></a>
-      <br><sub><b>Spot Tide &amp; Forecast Sheet</b> — Sasihithlu, Mulki: 7-day interactive TPXO10 tide curve, daylight shading, and 3-hourly surf/wind tape.</sub>
+      <a href="docs/images/wildlife-hero.jpg"><img src="docs/images/wildlife-hero.jpg" alt="Wildlife home" width="100%"></a>
+      <br><sub><b>Wildlife home</b>: Every protected area on Earth on one globe, with 11 lakh+ species and a reserve search.</sub>
     </td>
     <td width="50%" align="center">
-      <a href="docs/images/trips-hero.jpg"><img src="docs/images/trips-hero.jpg" alt="Bro Knows A Spot — South Coast Sri Lanka Trip" width="100%"></a>
-      <br><sub><b>Trips Hub</b> — Editorial boarding-pass site for small-group trips (Trip 001: 8 days along Sri Lanka's south coast, Feb 2027).</sub>
+      <a href="docs/images/wildlife-reserve.jpg"><img src="docs/images/wildlife-reserve.jpg" alt="Reserve page" width="100%"></a>
+      <br><sub><b>Reserve page</b>: Bandipur National Park: satellite hero with the boundary, neighbouring reserves, species and best months.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/wildlife-species.jpg"><img src="docs/images/wildlife-species.jpg" alt="Species page" width="100%"></a>
+      <br><sub><b>Species page</b>: Tiger: range map in the hero, conservation status, population and where to see it.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/surf-hero.jpg"><img src="docs/images/surf-hero.jpg" alt="Tide Charts home" width="100%"></a>
+      <br><sub><b>Tide Charts home</b>: 3D swell globe with live scores for 5,700+ surf breaks and 1,100+ schools.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/surf-ocean-map.jpg"><img src="docs/images/surf-ocean-map.jpg" alt="Live ocean console" width="100%"></a>
+      <br><sub><b>Live ocean console</b>: Waves, period and wind over a world map of scored spots, filterable by region and level.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/surf-tide-chart.jpg"><img src="docs/images/surf-tide-chart.jpg" alt="Spot sheet" width="100%"></a>
+      <br><sub><b>Spot sheet</b>: Sasihithlu, Mulki: 7-day tide curve with daylight shading, swell and wind.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/trips-hero.jpg"><img src="docs/images/trips-hero.jpg" alt="Trips" width="100%"></a>
+      <br><sub><b>Trips</b>: Trip 001: eight days along Sri Lanka's south coast, with the day-by-day route on the map.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/trip-planner.jpg"><img src="docs/images/trip-planner.jpg" alt="Trip planner" width="100%"></a>
+      <br><sub><b>Trip planner</b>: Pick a base and see treks, wildlife reserves and surf breaks within your drive time.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/glovebox.jpg"><img src="docs/images/glovebox.jpg" alt="Glovebox" width="100%"></a>
+      <br><sub><b>Glovebox</b>: 77 free printable trail guides (India, Nepal and Asia), each with its own cover and download.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/data.jpg"><img src="docs/images/data.jpg" alt="The data" width="100%"></a>
+      <br><sub><b>The data</b>: How the maps are built: one PostGIS database, vector tiles and the live numbers behind them.</sub>
     </td>
   </tr>
 </table>
