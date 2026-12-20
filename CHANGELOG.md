@@ -2,6 +2,11 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife multi-language common names (1.27M names, 1,120 languages)
+- Added `db/import_multilang_names.py` parsing 1,195 `VernacularNames-*.csv` files from the local `inaturalist-taxonomy.dwca.zip` archive (skipping 22 non-language code/formula CSVs, normalizing Unicode NFC, mapping iNat `und` lexicons to ISO codes/labels, deduplicating intra-language and exact English `common_name` matches).
+- Loaded **1,267,905** verified multi-language common names across **295,568** species and **1,120** languages into `public.species_names` (including Hindi, Malayalam, Marathi, Tamil, Kannada, Telugu, Bengali, Gujarati, Nepali, Punjabi, Odia, Urdu, Sanskrit, Chinese, Japanese, Spanish, French, German, Russian, Portuguese, Arabic, Swahili, and more).
+- Built `species_names_taxon_idx`, `species_names_lang_idx`, and `pg_trgm` GIN index `species_names_trgm_idx` (**1.7 ms** Hindi `%बाघ%`, **1.4 ms** Spanish `%tigre%`, **2.4 ms** 3-char Japanese `%トラフ%`).
+
 ## 2026-12-20 — Wildlife UI: dedicated World Taxonomy Archive section
 - Added `#taxonomy-archive` section right below `#species-guide` (`wildlife.css?v=17`, `wildlife.js?v=24`) displaying the **667,089** unobserved taxonomy-only species (`total_obs = 0`, including `EX`/`EW` extinct, rare, deep-sea, microscopic & hybrid taxa) as clean classification ledger cards with zero empty photo frames.
 - Added search (`#tx-q`), IUCN filter (`#tx-iucn` incl. `EX`/`EW`), 14-group tabs (`#tx-gtabs`) with live counts, pagination, biological trait pills, and iNat/Wiki links.
