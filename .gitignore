@@ -1,1 +1,3 @@
 db/web/wildlife/img/
+.gstack/
+db/__pycache__/

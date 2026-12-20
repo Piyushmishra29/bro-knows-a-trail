@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wildlife, national parks &amp; species field guide | Bro Knows A Spot</title>
-<meta name="description" content="Explore 2,014 national parks, tiger reserves, wildlife sanctuaries and verified regional biodiversity (12 groups) across India, Nepal, Sri Lanka, Bhutan, Southeast Asia and Mongolia.">
+<title>Global wildlife, national parks &amp; species field guide | Bro Knows A Spot</title>
+<meta name="description" content="Explore 28,751 national parks, reserves and sanctuaries worldwide with verified biodiversity across all 14 living-being groups — mammals, bats, birds, fish, reptiles, amphibians, insects, arachnids, mollusks, crustaceans, invertebrates, fungi, flora, microbes &amp; algae.">
 <meta name="theme-color" content="#151A16">
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,41 +14,42 @@
   <a class="brand" href="../" aria-label="Bro Knows A Spot, trail maps home"><img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="2253" height="270"><span>Wildlife</span></a>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="q" type="search" placeholder="Find a tiger reserve, park, state or species" autocomplete="off" aria-label="Search parks and species"></div>
-  <nav class="ctabs" aria-label="Country">
+  <nav class="ctabs" aria-label="Region">
     <button data-c="all" aria-pressed="true">All</button>
+    <button data-c="Asia" aria-pressed="false">Asia</button>
     <button data-c="India" aria-pressed="false">India</button>
-    <button data-c="Nepal" aria-pressed="false">Nepal</button>
-    <button data-c="Sri Lanka" aria-pressed="false">Sri Lanka</button>
-    <button data-c="Bhutan" aria-pressed="false">Bhutan</button>
-    <button data-c="SEA" aria-pressed="false">SE Asia</button>
-    <button data-c="Mongolia" aria-pressed="false">Mongolia</button>
+    <button data-c="Africa" aria-pressed="false">Africa</button>
+    <button data-c="Europe" aria-pressed="false">Europe</button>
+    <button data-c="North America" aria-pressed="false">N. America</button>
+    <button data-c="South America" aria-pressed="false">S. America</button>
+    <button data-c="Oceania" aria-pressed="false">Oceania</button>
   </nav>
   <button type="button" class="ll-btn" id="ll-btn" aria-label="Open personal Life List">★ Life List <em id="ll-cnt">0</em></button>
 </header>
 
 <main>
   <section id="lhero">
-    <div id="wglobe" aria-label="Interactive 3D Earth showing protected areas across South and Southeast Asia"></div>
-    <a class="hlabel" id="hlabel" href="#explore"><b>3D World View</b><span>2,014 reserves · 21 biodiversity regions</span><i>Drag the globe to look around</i></a>
+    <div id="wglobe" aria-label="Interactive 3D Earth showing protected areas and biodiversity regions worldwide"></div>
+    <a class="hlabel" id="hlabel" href="#explore"><b>3D World View</b><span>28,751 reserves · 82 biodiversity regions</span><i>Drag the globe to look around</i></a>
     <div class="gmode" role="group" aria-label="3D Globe overlays">
       <label class="gscrub"><span>Season</span><input type="range" id="g-month" min="-1" max="11" value="-1" aria-label="Filter parks by peak season month"><em id="g-month-lbl">All</em></label>
       <select id="g-range" aria-label="Highlight species range on globe"><option value="">Species range: All</option></select>
     </div>
     <div class="gctl" role="group" aria-label="3D World View camera presets">
       <button type="button" data-cam="globe" aria-pressed="true">3D Globe</button>
-      <button type="button" data-cam="wg" aria-pressed="false">Western Ghats</button>
-      <button type="button" data-cam="ci" aria-pressed="false">Central India</button>
-      <button type="button" data-cam="him" aria-pressed="false">Himalayas</button>
-      <button type="button" data-cam="ne" aria-pressed="false">Northeast</button>
-      <button type="button" data-cam="sl" aria-pressed="false">Sri Lanka</button>
-      <button type="button" data-cam="sea" aria-pressed="false">SE Asia</button>
-      <button type="button" data-cam="mn" aria-pressed="false">Mongolia</button>
+      <button type="button" data-cam="asia" aria-pressed="false">Asia</button>
+      <button type="button" data-cam="africa" aria-pressed="false">Africa</button>
+      <button type="button" data-cam="europe" aria-pressed="false">Europe</button>
+      <button type="button" data-cam="na" aria-pressed="false">N. America</button>
+      <button type="button" data-cam="sa" aria-pressed="false">S. America</button>
+      <button type="button" data-cam="oce" aria-pressed="false">Australia &amp; NZ</button>
+      <button type="button" data-cam="ocean" aria-pressed="false">Oceans</button>
       <button type="button" id="gspin" aria-pressed="true" title="Pause or resume slow Earth rotation">Spinning</button>
     </div>
     <div class="hrow">
       <div class="htext">
         <h1>Track the wild.</h1>
-        <p class="lede">Every mapped national park, tiger reserve and wildlife sanctuary across India, Nepal, Sri Lanka, Bhutan, Southeast Asia and Mongolia — paired with <span id="hero-sp-cnt">45,000+</span> verified regional species.</p>
+        <p class="lede">Every mapped national park, reserve and sanctuary across all continents and oceans — paired with <span id="hero-sp-cnt">all living</span> verified species worldwide: mammals, birds, fish, reptiles, amphibians, insects, invertebrates, fungi, flora, microbes &amp; algae.</p>
         <div id="hsearch">
           <div class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -73,9 +74,9 @@
   <!-- REGIONAL SPECIES FIELD GUIDE -->
   <section class="band alt" id="species-guide">
     <div class="wrap">
-      <p class="eyebrow">Regional field guide</p>
+      <p class="eyebrow">Global field guide</p>
       <h2>Species by region</h2>
-      <p class="sub">Verified Research-Grade observations from iNaturalist across 21 biogeographic regions — separated into mammals (animals), bats, birds, insects, reptiles, amphibians, arachnids, fish, mollusks, crustaceans, fungi and flora with real IUCN status badges.</p>
+      <p class="sub">Global taxonomy and verified Research-Grade observations from iNaturalist &amp; IUCN Red List across 82 land, island and ocean regions — spanning all 14 living-being groups with real conservation status badges.</p>
 
       <div class="reg-strip" id="reg-strip" role="group" aria-label="Biogeographic regions"></div>
 
@@ -104,8 +105,10 @@
         <button data-g="Fish" aria-pressed="false">Fish <em id="cnt-Fish"></em></button>
         <button data-g="Mollusks" aria-pressed="false">Mollusks <em id="cnt-Mollusks"></em></button>
         <button data-g="Crustaceans" aria-pressed="false">Crustaceans <em id="cnt-Crustaceans"></em></button>
+        <button data-g="Invertebrates" aria-pressed="false">Invertebrates <em id="cnt-Invertebrates"></em></button>
         <button data-g="Fungi" aria-pressed="false">Fungi <em id="cnt-Fungi"></em></button>
         <button data-g="Flora" aria-pressed="false">Flora <em id="cnt-Flora"></em></button>
+        <button data-g="Microbes & Algae" aria-pressed="false">Microbes &amp; Algae <em id="cnt-Microbes-Algae"></em></button>
       </div>
 
       <div class="sp-grid" id="sp-grid" aria-live="polite"></div>
@@ -243,7 +246,7 @@
   <footer id="foot">
     <div class="wrap fhero">
       <div><p class="fbig">Worth the detour.</p>
-      <p class="fsub">Free trail maps, tide charts and wildlife field guides for South &amp; Southeast Asia — built from open data and open-source software.</p></div>
+      <p class="fsub">Free trail maps, tide charts and global wildlife field guides covering every continent and ocean — built from open data and open-source software.</p></div>
       <div class="fcta">
         <a class="btn pri big" href="#species-guide">Species field guide</a>
         <a class="btn big ghost" href="../">Trail maps →</a>
@@ -281,6 +284,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=28"></script>
-<script src="wildlife.js?v=18"></script>
+<script src="wildlife.js?v=20"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

@@ -11,51 +11,105 @@ grant select on public.wildlife_regions to web_anon;
 grant select on public.region_species to web_anon;
 grant select on public.species_catalog to web_anon;
 
-create or replace function api.wildlife_stats() returns json language sql stable as $$
+drop materialized view if exists public.wildlife_stats_mv;
+create materialized view public.wildlife_stats_mv as
+  with grp_cat as (
+    select
+      taxon_group,
+      count(*) as cnt
+    from species_catalog
+    group by taxon_group
+  ),
+  cat_totals as (
+    select
+      count(*) as unique_species,
+      count(*) filter (where coalesce(total_obs,0) > 0) as observed_species,
+      count(*) filter (where local_photo is not null) as webp_photos,
+      count(*) filter (where coalesce(local_photo, orig_photo_url) is not null) as photos_total
+    from species_catalog
+  ),
+  pk_totals as (
+    select
+      count(*) as parks,
+      coalesce(round(sum(area_km2)::numeric),0) as km2,
+      count(distinct country) as countries,
+      count(*) filter (where kind='tiger_reserve') as tiger_reserves,
+      count(*) filter (where kind='national_park') as national_parks,
+      count(*) filter (where kind='wildlife_sanctuary') as sanctuaries,
+      count(*) filter (where kind='conservation_area') as conservation_areas,
+      count(*) filter (where kind in ('reserve_forest','forest','protected_area')) as reserve_forests,
+      count(*) filter (where coalesce(species_count,0) > 0) as parks_with_species
+    from parks
+  ),
+  reg_totals as (
+    select
+      count(*) as regions,
+      coalesce(sum(animals_count),0) as "Animals",
+      coalesce(sum(bats_count),0) as "Bats",
+      coalesce(sum(birds_count),0) as "Birds",
+      coalesce(sum(insects_count),0) as "Insects",
+      coalesce(sum(reptiles_count),0) as "Reptiles",
+      coalesce(sum(amphibians_count),0) as "Amphibians",
+      coalesce(sum(arachnids_count),0) as "Arachnids",
+      coalesce(sum(fish_count),0) as "Fish",
+      coalesce(sum(mollusks_count),0) as "Mollusks",
+      coalesce(sum(crustaceans_count),0) as "Crustaceans",
+      coalesce(sum(invertebrates_count),0) as "Invertebrates",
+      coalesce(sum(fungi_count),0) as "Fungi",
+      coalesce(sum(flora_count),0) as "Flora",
+      coalesce(sum(microbes_algae_count),0) as "Microbes & Algae"
+    from wildlife_regions
+  )
   select json_build_object(
-    'parks', (select count(*) from parks),
-    'km2', (select coalesce(round(sum(area_km2)::numeric),0) from parks),
-    'countries', (select count(distinct country) from parks),
-    'tiger_reserves', (select count(*) from parks where kind='tiger_reserve'),
-    'national_parks', (select count(*) from parks where kind='national_park'),
-    'sanctuaries', (select count(*) from parks where kind='wildlife_sanctuary'),
-    'conservation_areas', (select count(*) from parks where kind='conservation_area'),
-    'reserve_forests', (select count(*) from parks where kind in ('reserve_forest','forest','protected_area')),
-    'parks_with_species', (select count(*) from parks where coalesce(species_count,0) > 0),
+    'parks', pk.parks,
+    'km2', pk.km2,
+    'countries', pk.countries,
+    'tiger_reserves', pk.tiger_reserves,
+    'national_parks', pk.national_parks,
+    'sanctuaries', pk.sanctuaries,
+    'conservation_areas', pk.conservation_areas,
+    'reserve_forests', pk.reserve_forests,
+    'parks_with_species', pk.parks_with_species,
     'park_species_rows', (select count(*) from park_species),
     'region_species_rows', (select count(*) from region_species),
-    'unique_species', (select count(*) from species_catalog),
-    'webp_photos', (select count(*) from species_catalog where local_photo is not null),
-    'catalog_by_group', (select json_build_object(
-      'Animals', (select count(*) from species_catalog where taxon_group='Animals'),
-      'Bats', (select count(*) from species_catalog where taxon_group='Bats'),
-      'Birds', (select count(*) from species_catalog where taxon_group='Birds'),
-      'Insects', (select count(*) from species_catalog where taxon_group='Insects'),
-      'Reptiles', (select count(*) from species_catalog where taxon_group='Reptiles'),
-      'Amphibians', (select count(*) from species_catalog where taxon_group='Amphibians'),
-      'Arachnids', (select count(*) from species_catalog where taxon_group='Arachnids'),
-      'Fish', (select count(*) from species_catalog where taxon_group='Fish'),
-      'Mollusks', (select count(*) from species_catalog where taxon_group='Mollusks'),
-      'Crustaceans', (select count(*) from species_catalog where taxon_group='Crustaceans'),
-      'Fungi', (select count(*) from species_catalog where taxon_group='Fungi'),
-      'Flora', (select count(*) from species_catalog where taxon_group='Flora')
-    )),
-    'regions', (select count(*) from wildlife_regions),
+    'unique_species', ct.unique_species,
+    'observed_species', ct.observed_species,
+    'webp_photos', ct.webp_photos,
+    'photos_total', ct.photos_total,
+    'catalog_by_group', json_build_object(
+      'Animals', coalesce((select cnt from grp_cat where taxon_group='Animals'), 0),
+      'Bats', coalesce((select cnt from grp_cat where taxon_group='Bats'), 0),
+      'Birds', coalesce((select cnt from grp_cat where taxon_group='Birds'), 0),
+      'Insects', coalesce((select cnt from grp_cat where taxon_group='Insects'), 0),
+      'Reptiles', coalesce((select cnt from grp_cat where taxon_group='Reptiles'), 0),
+      'Amphibians', coalesce((select cnt from grp_cat where taxon_group='Amphibians'), 0),
+      'Arachnids', coalesce((select cnt from grp_cat where taxon_group='Arachnids'), 0),
+      'Fish', coalesce((select cnt from grp_cat where taxon_group='Fish'), 0),
+      'Mollusks', coalesce((select cnt from grp_cat where taxon_group='Mollusks'), 0),
+      'Crustaceans', coalesce((select cnt from grp_cat where taxon_group='Crustaceans'), 0),
+      'Invertebrates', coalesce((select cnt from grp_cat where taxon_group='Invertebrates'), 0),
+      'Fungi', coalesce((select cnt from grp_cat where taxon_group='Fungi'), 0),
+      'Flora', coalesce((select cnt from grp_cat where taxon_group='Flora'), 0),
+      'Microbes & Algae', coalesce((select cnt from grp_cat where taxon_group='Microbes & Algae'), 0)
+    ),
+    'regions', rt.regions,
     'trails_in_parks', (select count(*) from trails where park_name is not null),
-    'group_totals', (select json_build_object(
-      'Animals', coalesce(sum(animals_count),0),
-      'Bats', coalesce(sum(bats_count),0),
-      'Birds', coalesce(sum(birds_count),0),
-      'Insects', coalesce(sum(insects_count),0),
-      'Reptiles', coalesce(sum(reptiles_count),0),
-      'Amphibians', coalesce(sum(amphibians_count),0),
-      'Arachnids', coalesce(sum(arachnids_count),0),
-      'Fish', coalesce(sum(fish_count),0),
-      'Mollusks', coalesce(sum(mollusks_count),0),
-      'Crustaceans', coalesce(sum(crustaceans_count),0),
-      'Fungi', coalesce(sum(fungi_count),0),
-      'Flora', coalesce(sum(flora_count),0)
-    ) from wildlife_regions),
+    'group_totals', json_build_object(
+      'Animals', rt."Animals",
+      'Bats', rt."Bats",
+      'Birds', rt."Birds",
+      'Insects', rt."Insects",
+      'Reptiles', rt."Reptiles",
+      'Amphibians', rt."Amphibians",
+      'Arachnids', rt."Arachnids",
+      'Fish', rt."Fish",
+      'Mollusks', rt."Mollusks",
+      'Crustaceans', rt."Crustaceans",
+      'Invertebrates', rt."Invertebrates",
+      'Fungi', rt."Fungi",
+      'Flora', rt."Flora",
+      'Microbes & Algae', rt."Microbes & Algae"
+    ),
     'by_country', coalesce((select json_agg(x order by x.km2 desc) from (
       select country, count(*) as parks, round(sum(area_km2)::numeric) as km2,
              count(*) filter (where kind='tiger_reserve') as tiger_reserves,
@@ -67,7 +121,13 @@ create or replace function api.wildlife_stats() returns json language sql stable
       from parks, unnest(flagship) as sp
       group by sp
     ) x), '[]'::json)
-  );
+  ) as data
+  from pk_totals pk, cat_totals ct, reg_totals rt;
+
+grant select on public.wildlife_stats_mv to web_anon;
+
+create or replace function api.wildlife_stats() returns json language sql stable as $$
+  select data from public.wildlife_stats_mv limit 1;
 $$;
 
 create or replace function api.wildlife_parks(
@@ -84,7 +144,14 @@ create or replace function api.wildlife_parks(
     from parks p
     where (
         c = '' or lower(c) = 'all'
-        or (c = 'SEA' and p.country in ('Thailand','Vietnam','Laos','Cambodia'))
+        or (c = 'SEA' and p.country in ('Thailand','Vietnam','Laos','Cambodia','Malaysia','Philippines'))
+        or (c = 'Asia' and p.country in ('India','Nepal','Sri Lanka','Bhutan','Thailand','Vietnam','Laos','Cambodia','Mongolia','Pakistan','Malaysia','Philippines','Taiwan','Kazakhstan','Kyrgyzstan','Tajikistan'))
+        or (c = 'Africa' and p.country in ('South Africa','Kenya','Tanzania','Uganda','Namibia','Ethiopia','Malawi','Morocco','Rwanda','Lesotho','Cape Verde','Mauritius','Seychelles'))
+        or (c = 'Europe' and p.country in ('Austria','Romania','Greece','Scotland','Portugal','Croatia','Switzerland','Iceland','Slovenia','Georgia'))
+        or (c = 'North America' and p.country in ('United States','Canada','Mexico','Greenland'))
+        or (c = 'Central America' and p.country in ('Guatemala','Cuba','Costa Rica','Belize','Honduras','Nicaragua','Panama','El Salvador','Jamaica'))
+        or (c = 'South America' and p.country in ('Brazil','Argentina','Chile','Colombia','Peru','Venezuela','Ecuador','Bolivia','Paraguay','Uruguay','Suriname','Guyana'))
+        or (c = 'Oceania' and p.country in ('Australia','New Zealand'))
         or p.country = c
       )
       and (
@@ -243,11 +310,11 @@ create or replace function api.wildlife_regions() returns json language sql stab
     'fish_count', coalesce(r.fish_count, 0),
     'mollusks_count', coalesce(r.mollusks_count, 0),
     'crustaceans_count', coalesce(r.crustaceans_count, 0),
+    'invertebrates_count', coalesce(r.invertebrates_count, 0),
     'fungi_count', coalesce(r.fungi_count, 0),
-    'flora_count', coalesce(r.flora_count, 0)
-  ) order by
-    case r.country when 'India' then 0 when 'Nepal' then 1 when 'Sri Lanka' then 2 when 'Bhutan' then 3 when 'Thailand' then 4 when 'Vietnam' then 5 when 'Cambodia' then 6 when 'Laos' then 7 when 'Mongolia' then 8 else 9 end,
-    r.total_species desc
+    'flora_count', coalesce(r.flora_count, 0),
+    'microbes_algae_count', coalesce(r.microbes_algae_count, 0)
+  ) order by r.total_species desc, r.name asc
   ), '[]'::json)
   from wildlife_regions r;
 $$;
@@ -269,13 +336,14 @@ begin
     return (
       with f as (
         select taxon_id, common_name, sci_name, taxon_group, iucn_status,
+               coalesce(iucn_rank, 4) as iucn_rank,
                total_obs::int as obs_count,
                (iucn_status in ('CR','EN','VU','NT')) as is_threatened,
                coalesce(local_photo, orig_photo_url) as photo_url,
                photo_attr, inat_url, regions_count
         from species_catalog
         where (grp = '' or lower(grp) = 'all' or lower(taxon_group) = lower(grp))
-          and (not threatened_only or iucn_status in ('CR','EN','VU','NT'))
+          and (not threatened_only or coalesce(iucn_rank, 4) < 4)
           and (not endemic_only or coalesce(regions_count, 0) = 1)
           and (not nocturnal_only or taxon_group = 'Bats' or common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
           and (q = '' or common_name ilike '%'||q||'%' or sci_name ilike '%'||q||'%')
@@ -292,8 +360,7 @@ begin
           ))
           from (
             select * from f
-            order by (case iucn_status when 'CR' then 0 when 'EN' then 1 when 'VU' then 2 when 'NT' then 3 else 4 end),
-                     obs_count desc
+            order by iucn_rank asc, (photo_url is not null) desc, obs_count desc
             limit least(greatest(lim,1), 150) offset greatest(off,0)
           ) s
         ), '[]'::json)
@@ -303,12 +370,15 @@ begin
 
   return (
     with f as (
-      select s.*, coalesce(sc.regions_count, 1) as regions_count
+      select s.taxon_id, s.common_name, s.sci_name, s.taxon_group, s.iucn_status,
+             coalesce(s.iucn_rank, 4) as iucn_rank,
+             s.obs_count, s.is_threatened, s.photo_url, s.photo_attr, s.inat_url,
+             coalesce(sc.regions_count, 1) as regions_count
       from region_species s
       left join species_catalog sc on sc.taxon_id = s.taxon_id
       where s.region_slug = reg
         and (grp = '' or lower(grp) = 'all' or lower(s.taxon_group) = lower(grp))
-        and (not threatened_only or s.is_threatened or s.iucn_status in ('CR','EN','VU','NT'))
+        and (not threatened_only or s.is_threatened or coalesce(s.iucn_rank, 4) < 4)
         and (not endemic_only or coalesce(sc.regions_count, 0) = 1)
         and (not nocturnal_only or s.taxon_group = 'Bats' or s.common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
         and (q = '' or s.common_name ilike '%'||q||'%' or s.sci_name ilike '%'||q||'%')
@@ -325,8 +395,7 @@ begin
         ))
         from (
           select * from f
-          order by (case iucn_status when 'CR' then 0 when 'EN' then 1 when 'VU' then 2 when 'NT' then 3 else 4 end),
-                   obs_count desc
+          order by iucn_rank asc, (photo_url is not null) desc, obs_count desc
           limit least(greatest(lim,1), 150) offset greatest(off,0)
         ) s
       ), '[]'::json)
@@ -340,6 +409,11 @@ create or replace function api.wildlife_species(tid int) returns json language s
     'common_name', sc.common_name,
     'sci_name', sc.sci_name,
     'taxon_group', sc.taxon_group,
+    'kingdom', sc.kingdom,
+    'phylum', sc.phylum,
+    'taxon_class', sc.taxon_class,
+    'taxon_order', sc.taxon_order,
+    'family', sc.family,
     'iucn_status', sc.iucn_status,
     'photo_url', coalesce(sc.local_photo, sc.orig_photo_url),
     'photo_attr', sc.photo_attr,
@@ -558,7 +632,7 @@ create or replace function api.wildlife_near(
       from sp_pool
     ) z
     where rn <= 4
-    order by array_position(array['Animals','Bats','Birds','Insects','Reptiles','Amphibians','Arachnids','Fish','Mollusks','Crustaceans','Fungi','Flora'], taxon_group), rn
+    order by array_position(array['Animals','Bats','Birds','Insects','Reptiles','Amphibians','Arachnids','Fish','Mollusks','Crustaceans','Invertebrates','Fungi','Flora','Microbes & Algae'], taxon_group), rn
   )
   select json_build_object(
     'lat', round(lat::numeric, 4),
