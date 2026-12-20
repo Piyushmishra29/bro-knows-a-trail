@@ -579,6 +579,22 @@ function mvt(buf){const out=[];new PB(new Uint8Array(buf)).each((n,t,r)=>{if(n!=
   r.sub().each((n,t,r)=>{if(n===1&&t===2)L.name=pstr(r);else if(n===2&&t===2)raw.push(r.sub());else if(n===3&&t===2)L.keys.push(pstr(r));else if(n===4&&t===2)L.vals.push(pval(r.sub()));else if(n===5&&t===0)L.extent=r.v()});
   L.feats=raw.map(f=>pfeat(f,L));out.push(L)});return out}
 const wireOf=(u,fallback)=>{const e=performance.getEntriesByName(abs(u)).pop();return e&&e.transferSize?e.transferSize:fallback};
+/* Decode a tile into flat typed arrays (runs in a worker when it can, so the page never freezes; #104) */
+function pack(buf){const a=performance.now(),L=mvt(buf),ms=performance.now()-a;let nf=0,nl=0,nc=0,pts=0;
+  for(const ly of L)for(const f of ly.feats){if(!f.lines.length)continue;nf++;nl+=f.lines.length;pts+=f.n;for(const l of f.lines)nc+=l.length}
+  const C=new Float32Array(nc),LS=new Uint32Array(nl+1),FL=new Uint32Array(nf+1),E=new Float32Array(nf),ID=new Float64Array(nf),DF=new Int16Array(nf),CI=new Int32Array(nf),dk=[],dm=new Map(),ck=[],cm=new Map();
+  let fi=0,li=0,ci=0;for(const ly of L)for(const f of ly.feats){if(!f.lines.length)continue;FL[fi]=li;E[fi]=ly.extent;ID[fi]=f.props.id??f.id;
+    const d=String(f.props.difficulty??'');if(!dm.has(d)){dm.set(d,dk.length);dk.push(d)}DF[fi]=dm.get(d);
+    const c=String(f.props.collection||'');if(!cm.has(c)){cm.set(c,ck.length);ck.push(c)}CI[fi]=cm.get(c);
+    for(const l of f.lines){LS[li++]=ci;C.set(l,ci);ci+=l.length}fi++}
+  FL[nf]=li;LS[nl]=ci;return{ms,pts,C,LS,FL,E,ID,DF,CI,dk,ck}}
+const SRC=document.currentScript?document.currentScript.textContent:'';
+const dec=(()=>{let wk=null,n=0;const wait=new Map();
+  try{const i=SRC.indexOf('function PB(b,p,e)'),j=SRC.indexOf('const SRC=document.currentScript');
+    if(i>=0&&j>i){wk=new Worker(URL.createObjectURL(new Blob([SRC.slice(i,j)+'\nonmessage=e=>{const r=pack(e.data.buf);postMessage({id:e.data.id,r},[r.C.buffer,r.LS.buffer,r.FL.buffer,r.E.buffer,r.ID.buffer,r.DF.buffer,r.CI.buffer])};'],{type:'text/javascript'})));
+      wk.onmessage=e=>{const f=wait.get(e.data.id);wait.delete(e.data.id);f&&f(e.data.r)};wk.onerror=()=>{wk=null}}}catch(e){wk=null}
+  return buf=>wk?new Promise(res=>{const id=++n;wait.set(id,res);wk.postMessage({id,buf},[buf])}):Promise.resolve(pack(buf))})();
+const idle=()=>new Promise(r=>setTimeout(r,0));
 
 /* ---- hero: the whole world, straight from the tile server ---- */
 (function(){const cv=$('#hc'),ov=$('#ho'),box=$('#mapbox'),tip=$('#h-tip'),ctx=cv.getContext('2d'),octx=ov.getContext('2d'),Z=1,X0=0,Y0=0,NX=2,NY=2,TN=2**Z,WX=0,WY=.275,WW=2,WH=1.15;
@@ -608,9 +624,13 @@ const wireOf=(u,fallback)=>{const e=performance.getEntriesByName(abs(u)).pop();r
     tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(W-tw-8,mx+R+10+tw>W?mx-R-10-tw:mx+R+10))+'px';tip.style.top=Math.max(8,Math.min(H-th-8,my-th/2))+'px'}
   let pr=0;box.addEventListener('pointermove',e=>{if(pr)return;pr=requestAnimationFrame(()=>{pr=0;probe(e)})});box.addEventListener('pointerdown',probe);box.addEventListener('pointerleave',hide);
   const jobs=[];for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const u='/tiles/public.trails_major/'+Z+'/'+(X0+x)+'/'+(Y0+y)+'.pbf?properties=id,difficulty,collection';
-    jobs.push(fetch(u).then(r=>r.ok?r.arrayBuffer():new ArrayBuffer(0)).then(buf=>{const a=performance.now(),L=mvt(buf);st.ms+=performance.now()-a;st.t++;st.w+=wireOf(u,buf.byteLength);
-      for(const ly of L)for(const f of ly.feats){if(!f.lines.length)continue;const d=DI[f.props.difficulty]??0,l=f.lines[0],m=(l.length>>2)<<1,o={x:X0+x,y:Y0+y,e:ly.extent,l:f.lines,d,id:f.props.id??f.id,c:f.props.collection||'',mx:X0+x+l[m]/ly.extent,my:Y0+y+l[m+1]/ly.extent};
-        all.push(o);ids[d].add(o.id);const k=Math.floor(o.mx/G)+','+Math.floor(o.my/G);(grid.get(k)||grid.set(k,[]).get(k)).push(o);st.f++;st.p+=f.n}read();kick()}).catch(()=>{}))}
+    jobs.push(fetch(u).then(r=>r.ok?r.arrayBuffer():new ArrayBuffer(0)).then(buf=>{const bl=buf.byteLength;return dec(buf).then(async R=>{st.ms+=R.ms;st.t++;st.w+=wireOf(u,bl);st.p+=R.pts;
+      const nf=R.FL.length-1,dd=R.dk.map(k=>DI[k]??0);
+      for(let i=0;i<nf;i++){const ls=[];for(let q=R.FL[i];q<R.FL[i+1];q++)ls.push(R.C.subarray(R.LS[q],R.LS[q+1]));
+        const d=dd[R.DF[i]],e=R.E[i],l=ls[0],m=(l.length>>2)<<1,o={x:X0+x,y:Y0+y,e,l:ls,d,id:R.ID[i],c:R.ck[R.CI[i]],mx:X0+x+l[m]/e,my:Y0+y+l[m+1]/e};
+        all.push(o);ids[d].add(o.id);const k=Math.floor(o.mx/G)+','+Math.floor(o.my/G);(grid.get(k)||grid.set(k,[]).get(k)).push(o);st.f++;
+        if(i%2500===2499){read();kick();await idle()}}
+      read();kick()})}).catch(()=>{}))}
   Promise.all(jobs).then(()=>{loaded=true;if(!all.length)$('#h-cap').textContent='The tiles could not be loaded. Reload to try again.';kick()});
 })();
 

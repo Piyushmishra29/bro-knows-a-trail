@@ -53,3 +53,7 @@
   }
   if(!watch())addEventListener('DOMContentLoaded',watch);
 })();
+/* #104: wave-style card photos load when the section is near */
+(function(){const s=document.getElementById('styles');if(!s)return;
+  if(!('IntersectionObserver' in window)){s.classList.add('bg-on');return}
+  const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){s.classList.add('bg-on');o.disconnect()}},{rootMargin:'900px 0px'});o.observe(s)})();
