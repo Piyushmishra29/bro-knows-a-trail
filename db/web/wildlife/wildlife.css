@@ -566,3 +566,25 @@ body.at-hero #top>.search{opacity:0;pointer-events:none}
   .legend-row{grid-auto-columns:11rem}
   .legend b{font-size:1.2rem}
 }
+
+/* world taxonomy archive (unobserved species ledger) */
+.tx-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-bottom:.9rem}
+.tx-controls input{flex:1 1 16rem;max-width:26rem;padding:.48rem .75rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;font-size:.86rem}
+.tx-controls select{padding:.46rem .65rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;font-size:.82rem;font-weight:600}
+.tx-count{font-size:.8rem;color:var(--dim);margin-left:auto;font-variant-numeric:tabular-nums}
+.tx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:.65rem;margin-top:.85rem}
+.tx-card{display:flex;flex-direction:column;gap:.35rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:.7rem;background:var(--card);transition:border-color .15s,transform .15s}
+.tx-card:hover{border-color:var(--terra);transform:translateY(-1px)}
+.tx-top{display:flex;justify-content:space-between;align-items:center;gap:.4rem;font-size:.66rem}
+.tx-top .grp-pill{padding:.14rem .45rem;border-radius:2rem;background:var(--sand);color:#2D382F;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.tx-card .iucn{position:static;display:inline-block;padding:.14rem .42rem;border-radius:2rem;font-size:.62rem;font-weight:800}
+.iucn.EX{background:#1F2421;color:#F2E9CE}
+.iucn.EW{background:#4A1D4E;color:#FCE7F3}
+.tx-link{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:.16rem}
+.tx-link b{font-size:.92rem;line-height:1.2;color:var(--ink)}
+.tx-link i{font-size:.76rem;color:var(--dim)}
+.tx-crumb{font-size:.68rem;color:var(--dim);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto;padding-top:.35rem;border-top:1px dashed var(--line);font-size:.7rem;color:var(--dim)}
+.tx-foot a{text-decoration:none;font-weight:700;color:var(--terra)}
+.tx-foot a:hover{text-decoration:underline}
+@media(max-width:640px){.tx-grid{grid-template-columns:1fr}.tx-count{margin-left:0;width:100%}}

@@ -6,7 +6,7 @@
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=16">
+<link rel="stylesheet" href="wildlife.css?v=17">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -164,6 +164,48 @@
       </div>
 
       <div class="sp-grid" id="sp-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- WORLD TAXONOMY ARCHIVE (UNOBSERVED ON iNATURALIST) -->
+  <section class="band" id="taxonomy-archive">
+    <div class="wrap">
+      <p class="eyebrow">Taxonomy archive · Unobserved on iNaturalist</p>
+      <h2>World taxonomy archive</h2>
+      <p class="sub">Global species in scientific taxonomy with <strong>zero Research-Grade observations</strong> on iNaturalist yet — including rare, deep-sea, microscopic, hybrid, and extinct (EX/EW) taxa. Indexed by classification, IUCN status, and biological traits without empty photo frames.</p>
+      <div class="tx-controls">
+        <input id="tx-q" type="search" placeholder="Search unobserved species, family or order…" aria-label="Search taxonomy archive">
+        <select id="tx-iucn" aria-label="Filter taxonomy archive by IUCN status">
+          <option value="">IUCN: All</option>
+          <option value="EX">EX · Extinct</option>
+          <option value="EW">EW · Extinct in Wild</option>
+          <option value="CR">CR · Critical</option>
+          <option value="EN">EN · Endangered</option>
+          <option value="VU">VU · Vulnerable</option>
+          <option value="NT">NT · Near Thr.</option>
+          <option value="DD">DD · Data Deficient</option>
+          <option value="LC">LC · Least Concern</option>
+        </select>
+        <span class="tx-count" id="tx-count">Loading archive…</span>
+      </div>
+      <div class="gtabs" id="tx-gtabs" role="group" aria-label="Taxonomy archive group">
+        <button data-tg="all" aria-pressed="true">All <em id="tx-cnt-all"></em></button>
+        <button data-tg="Animals" aria-pressed="false">Animals <em id="tx-cnt-Animals"></em></button>
+        <button data-tg="Bats" aria-pressed="false">Bats <em id="tx-cnt-Bats"></em></button>
+        <button data-tg="Birds" aria-pressed="false">Birds <em id="tx-cnt-Birds"></em></button>
+        <button data-tg="Insects" aria-pressed="false">Insects <em id="tx-cnt-Insects"></em></button>
+        <button data-tg="Reptiles" aria-pressed="false">Reptiles <em id="tx-cnt-Reptiles"></em></button>
+        <button data-tg="Amphibians" aria-pressed="false">Amphibians <em id="tx-cnt-Amphibians"></em></button>
+        <button data-tg="Arachnids" aria-pressed="false">Arachnids <em id="tx-cnt-Arachnids"></em></button>
+        <button data-tg="Fish" aria-pressed="false">Fish <em id="tx-cnt-Fish"></em></button>
+        <button data-tg="Mollusks" aria-pressed="false">Mollusks <em id="tx-cnt-Mollusks"></em></button>
+        <button data-tg="Crustaceans" aria-pressed="false">Crustaceans <em id="tx-cnt-Crustaceans"></em></button>
+        <button data-tg="Invertebrates" aria-pressed="false">Invertebrates <em id="tx-cnt-Invertebrates"></em></button>
+        <button data-tg="Fungi" aria-pressed="false">Fungi <em id="tx-cnt-Fungi"></em></button>
+        <button data-tg="Flora" aria-pressed="false">Flora <em id="tx-cnt-Flora"></em></button>
+        <button data-tg="Microbes & Algae" aria-pressed="false">Microbes &amp; Algae <em id="tx-cnt-Microbes-Algae"></em></button>
+      </div>
+      <div class="tx-grid" id="tx-grid" aria-live="polite"></div>
     </div>
   </section>
 
@@ -327,7 +369,7 @@
       <span class="st"><i></i>Vector tiles<em>public.parks</em></span>
     </div>
     <div class="wrap fcols">
-      <nav aria-label="Explore"><h3>Explore</h3><a href="#species-guide">Species by region</a><a href="#explore">Reserve map</a><a href="#seasons">Season calendar</a><a href="../">Trail maps</a><a href="../surf/">Tide charts</a><a href="../trips/">Trips</a><a href="../data/">The data behind the maps</a></nav>
+      <nav aria-label="Explore"><h3>Explore</h3><a href="#species-guide">Species by region</a><a href="#taxonomy-archive">Taxonomy archive</a><a href="#explore">Reserve map</a><a href="#seasons">Season calendar</a><a href="../">Trail maps</a><a href="../surf/">Tide charts</a><a href="../trips/">Trips</a><a href="../data/">The data behind the maps</a></nav>
       <nav aria-label="About"><h3>About</h3><a href="../#about">About Bro Knows A Spot</a><a href="../#credits">Data and credits</a><a href="../#safety">Safety and terms</a><a href="../#privacy">Privacy</a></nav>
       <section aria-labelledby="w-oss"><h3 id="w-oss">Open data sources</h3><div class="osslist">
         <a href="https://www.inaturalist.org" rel="noopener">iNaturalist<small>Research-Grade · CC</small></a>
@@ -355,6 +397,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=28"></script>
-<script src="wildlife.js?v=23"></script>
+<script src="wildlife.js?v=24"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

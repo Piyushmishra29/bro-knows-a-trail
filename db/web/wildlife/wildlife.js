@@ -55,7 +55,7 @@ function dlFile(name,content,type){
 }
 const KIND_LABEL={tiger_reserve:'Tiger Reserve',national_park:'National Park',wildlife_sanctuary:'Sanctuary',conservation_area:'Conservation',reserve_forest:'Reserve Forest',forest:'Forest',protected_area:'Protected Area'};
 const KIND_COLOR={tiger_reserve:'#D97724',national_park:'#2E7D54',wildlife_sanctuary:'#5E9B63',conservation_area:'#2C7A82',reserve_forest:'#6D805B',forest:'#6D805B',protected_area:'#6D805B'};
-const IUCN_LABEL={CR:'CR · Critical',EN:'EN · Endangered',VU:'VU · Vulnerable',NT:'NT · Near Thr.'};
+const IUCN_LABEL={EX:'EX · Extinct',EW:'EW · Extinct in Wild',CR:'CR · Critical',EN:'EN · Endangered',VU:'VU · Vulnerable',NT:'NT · Near Thr.'};
 const GROUPS=['all','Animals','Bats','Birds','Insects','Reptiles','Amphibians','Arachnids','Fish','Mollusks','Crustaceans','Invertebrates','Fungi','Flora','Microbes & Algae'];
 const GRP_COL={Animals:'animals_count',Bats:'bats_count',Birds:'birds_count',Insects:'insects_count',Reptiles:'reptiles_count',Amphibians:'amphibians_count',Arachnids:'arachnids_count',Fish:'fish_count',Mollusks:'mollusks_count',Crustaceans:'crustaceans_count',Invertebrates:'invertebrates_count',Fungi:'fungi_count',Flora:'flora_count', 'Microbes & Algae':'microbes_algae_count'};
 const grpCntId=g=>'cnt-'+g.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -64,6 +64,7 @@ const NOW_M=new Date().getMonth(); // 0..11
 const S={
   stats:null, regions:[],
   regSlug:'all', regGrp:'all', regThr:false, regEnd:false, regNoc:false, regPeak:false, regCz:'', regIucn:'', regSort:'iucn', regQ:'', spOff:0, spLim:60, spTotal:0, spItems:[],
+  txGrp:'all', txIucn:'', txQ:'', txOff:0, txLim:48, txTotal:0, txItems:[],
   c:'all', k:'all', sp:'', q:'', sort:'featured', off:0, lim:40, total:0, items:[],
   selId:null, map:null, gmap:null, gspin:true, gRaf:0, m3d:false, sat:false, parkCache:new Map(),
   spCache:new Map(), wikiCache:new Map(), histCache:new Map(), spMiniMap:null,
@@ -382,10 +383,10 @@ function renderRegionStrip(){
   const box=$('#reg-strip');
   const nReg=S.regions.length||82;
   const nCtr=(S.stats&&S.stats.countries)||66;
-  const totU=S.stats&&(S.stats.unique_species||S.stats.region_species_rows)||0;
+  const totU=S.stats&&(S.stats.observed_species||S.stats.unique_species||S.stats.region_species_rows)||0;
   box.innerHTML=`<button class="reg-btn" data-slug="all" aria-pressed="${S.regSlug==='all'}">
     <b>All ${nReg} Regions</b>
-    <small>${nCtr} countries · ${fmt(totU)} species</small>
+    <small>${nCtr} countries · ${fmt(totU)} observed</small>
   </button>`+S.regions.map(r=>`<button class="reg-btn" data-slug="${esc(r.slug)}" aria-pressed="${r.slug===S.regSlug}">
     <b>${esc(r.name)}</b>
     <small>${esc(r.country)} · ${fmt(r.total_species)} species</small>
@@ -401,10 +402,12 @@ async function loadRegionSpecies(reset=true){
   if(reset){S.spOff=0;S.spItems=[]}
   if(S.regSlug==='all'&&S.stats){
     const nReg=S.regions.length||82;
-    const cg=S.stats.catalog_by_group||S.stats.group_totals||{};
+    const cg=S.stats.observed_by_group||S.stats.catalog_by_group||S.stats.group_totals||{};
+    const obsTot=S.stats.observed_species||S.stats.unique_species||0;
+    const unobsTot=S.stats.unobserved_species||0;
     $('#reg-title').textContent=`All ${nReg} Global Regions & Oceans`;
-    $('#reg-sub').textContent=`${fmt(S.stats.unique_species||0)} global species (${fmt(S.stats.observed_species||0)} observed Research-Grade) with ${fmt(S.stats.photos_total||S.stats.webp_photos||0)} CC-licensed photos (${fmt(S.stats.webp_photos||0)} cached local WebP).`;
-    $('#cnt-all').textContent=fmt(S.stats.unique_species||0);
+    $('#reg-sub').innerHTML=`${fmt(obsTot)} observed Research-Grade species with ${fmt(S.stats.webp_photos||0)} local WebP photos (${fmt(S.stats.photos_total||0)} CC URLs). ${unobsTot?`Browse the <a href="#taxonomy-archive" style="color:var(--terra);font-weight:700">${fmt(unobsTot)} unobserved taxonomy-only species ↓</a>`:''}`;
+    $('#cnt-all').textContent=fmt(obsTot);
     GROUPS.slice(1).forEach(g=>{const el=document.getElementById(grpCntId(g));if(el)el.textContent=fmt(cg[g]||0)});
   }else{
     const reg=S.regions.find(r=>r.slug===S.regSlug)||S.regions[0];
@@ -1404,6 +1407,64 @@ async function loadWildlifeTreks(theme='all'){
   }
 }
 
+/* ── world taxonomy archive (unobserved species) ────────────────── */
+async function loadTaxonomyArchive(reset=true){
+  if(reset){S.txOff=0;S.txItems=[]}
+  if(S.stats){
+    const ug=S.stats.unobserved_by_group||{};
+    const ca=$('#tx-cnt-all');if(ca)ca.textContent=fmt(S.stats.unobserved_species||0);
+    GROUPS.slice(1).forEach(g=>{const el=document.getElementById('tx-'+grpCntId(g));if(el)el.textContent=fmt(ug[g]||0)});
+  }
+  const grid=$('#tx-grid'),cntEl=$('#tx-count');
+  if(!grid)return;
+  if(reset)grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">Loading taxonomy archive…</p>';
+  try{
+    const res=await api('wildlife_unobserved_species',{
+      grp:S.txGrp==='all'?'':S.txGrp,
+      iucn_f:S.txIucn,
+      q:S.txQ,
+      lim:S.txLim,
+      off:S.txOff
+    });
+    S.txTotal=res.total||0;
+    S.txItems=reset?(res.items||[]):[...S.txItems,...(res.items||[])];
+    if(cntEl)cntEl.textContent=`${fmt(S.txTotal)} taxonomy-only species`;
+    if(!S.txItems.length){
+      grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">No unobserved species match this filter.</p>';
+      return;
+    }
+    const cards=S.txItems.map(s=>{
+      const crumb=[s.kingdom,s.phylum,s.taxon_class,s.taxon_order,s.family].filter(Boolean).join(' › ');
+      const iucn=(s.iucn_status&&IUCN_LABEL[s.iucn_status])?`<span class="iucn ${esc(s.iucn_status)}">${esc(s.iucn_status)}</span>`:(s.iucn_status?`<span class="iucn" style="background:var(--sand);color:var(--dim)">${esc(s.iucn_status)}</span>`:'');
+      const pills=[
+        s.pop_estimate?`<span class="pop">~${esc(fmtPop(s.pop_estimate))} wild</span>`:'',
+        s.mass_g?`<span>${esc(fmtMass(s.mass_g))}</span>`:'',
+        s.length_cm?`<span>${esc(fmtLen(s.length_cm))}</span>`:'',
+        s.habitat?`<span>${esc(s.habitat.split('·')[0].trim())}</span>`:'',
+      ].filter(Boolean).join('');
+      return `<article class="tx-card">
+        <div class="tx-top"><span class="grp-pill">${esc(s.taxon_group)}</span>${iucn}</div>
+        <a class="tx-link" href="#s/${s.taxon_id}" data-tid="${s.taxon_id}">
+          <b>${esc(s.common_name)}</b>
+          <i>${esc(s.sci_name)}</i>
+        </a>
+        ${crumb?`<div class="tx-crumb" title="${esc(crumb)}">${esc(crumb)}</div>`:''}
+        ${pills?`<div class="sp-specs-pills">${pills}</div>`:''}
+        <div class="tx-foot">
+          <a href="#s/${s.taxon_id}" data-tid="${s.taxon_id}">Species page →</a>
+          <span><a href="${esc(s.inat_url)}" target="_blank" rel="noopener">iNat ↗</a> · <a href="https://en.wikipedia.org/wiki/${encodeURIComponent((s.sci_name||s.common_name).replace(/\s+/g,'_'))}" target="_blank" rel="noopener">Wiki ↗</a></span>
+        </div>
+      </article>`;
+    }).join('');
+    const rem=S.txTotal-S.txItems.length;
+    grid.innerHTML=cards+(rem>0?`<button class="more-btn" id="tx-more" style="grid-column:1/-1;padding:.8rem">Load more archive taxa (${fmt(rem)} remaining)</button>`:'');
+    $$('a[data-tid]',grid).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
+    const mb=$('#tx-more');if(mb)mb.onclick=()=>{S.txOff+=S.txLim;loadTaxonomyArchive(false)};
+  }catch(e){
+    grid.innerHTML=`<p style="grid-column:1/-1;color:var(--cr)">Could not load taxonomy archive (${esc(e.message)}).</p>`;
+  }
+}
+
 /* ── global biodiversity spotlight ──────────────────────────────── */
 function renderSpotlight(sp){
   if(!sp)return;
@@ -1622,7 +1683,16 @@ $$('#near-hubs button').forEach(b=>b.onclick=()=>{
 $$('#near-km button').forEach(b=>b.onclick=()=>{
   S.nearKm=+b.dataset.km;
   $$('#near-km button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  loadNearby(S.nearLat,S.nearLon,S.nearLabel);
+  const txQ=$('#tx-q');let txQT=0;
+if(txQ)txQ.oninput=e=>{clearTimeout(txQT);txQT=setTimeout(()=>{S.txQ=e.target.value.trim();loadTaxonomyArchive(true)},240)};
+const txIucn=$('#tx-iucn');
+if(txIucn)txIucn.onchange=e=>{S.txIucn=e.target.value;loadTaxonomyArchive(true)};
+$$('#tx-gtabs button').forEach(b=>b.onclick=()=>{
+  S.txGrp=b.dataset.tg;
+  $$('#tx-gtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  loadTaxonomyArchive(true);
+});
+loadNearby(S.nearLat,S.nearLon,S.nearLabel);
 });
 const nearGps=$('#near-gps');
 if(nearGps)nearGps.onclick=()=>{
@@ -1641,6 +1711,15 @@ if(nearPin)nearPin.onclick=()=>{
   if(S.map)S.map.getCanvas().style.cursor=S.nearPinMode?'crosshair':'';
   if(S.nearPinMode)$('#explore').scrollIntoView({behavior:'smooth'});
 };
+const txQ=$('#tx-q');let txQT=0;
+if(txQ)txQ.oninput=e=>{clearTimeout(txQT);txQT=setTimeout(()=>{S.txQ=e.target.value.trim();loadTaxonomyArchive(true)},240)};
+const txIucn=$('#tx-iucn');
+if(txIucn)txIucn.onchange=e=>{S.txIucn=e.target.value;loadTaxonomyArchive(true)};
+$$('#tx-gtabs button').forEach(b=>b.onclick=()=>{
+  S.txGrp=b.dataset.tg;
+  $$('#tx-gtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  loadTaxonomyArchive(true);
+});
 loadNearby(S.nearLat,S.nearLon,S.nearLabel);
 Promise.all([api('wildlife_stats'),api('wildlife_regions'),api('wildlife_globe_index'),api('wildlife_spotlight')]).then(([st,regs,gidx,spot])=>{
   S.stats=st;S.regions=regs||[];
@@ -1649,6 +1728,7 @@ Promise.all([api('wildlife_stats'),api('wildlife_regions'),api('wildlife_globe_i
   renderStats(st);
   renderRegionStrip();
   renderSpotlight(spot);
+  loadTaxonomyArchive(true);
   if(S.gmap&&S.gmap.isStyleLoaded()){updateGlobeRegions();if(S.gMonth>=0||S.gRange)updateGlobeOverlay(false)}
   else if(S.gmap)S.gmap.on('load',()=>{updateGlobeRegions();if(S.gMonth>=0||S.gRange)updateGlobeOverlay(false)});
   if(S.regions.length)loadRegionSpecies();

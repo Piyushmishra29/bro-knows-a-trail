@@ -2,6 +2,11 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife UI: dedicated World Taxonomy Archive section
+- Added `#taxonomy-archive` section right below `#species-guide` (`wildlife.css?v=17`, `wildlife.js?v=24`) displaying the **667,089** unobserved taxonomy-only species (`total_obs = 0`, including `EX`/`EW` extinct, rare, deep-sea, microscopic & hybrid taxa) as clean classification ledger cards with zero empty photo frames.
+- Added search (`#tx-q`), IUCN filter (`#tx-iucn` incl. `EX`/`EW`), 14-group tabs (`#tx-gtabs`) with live counts, pagination, biological trait pills, and iNat/Wiki links.
+- Updated `#species-guide` (`reg='all'`) to display the **478,536** observed species (`observed_by_group`) with a jump link down to `#taxonomy-archive`, and added `Taxonomy archive` to the footer navigation.
+
 ## 2026-12-20 — Wildlife API: separate unobserved taxonomy archive (667K taxa)
 - Added `unobserved_species` (`667,089`), `observed_by_group`, and `unobserved_by_group` to `public.wildlife_stats_mv` (**17.9 ms** warm).
 - Filtered `api.wildlife_region_species(reg='all')` strictly to observed species (`total_obs > 0`, **478,536** species, **98.2%** local WebP cached).
