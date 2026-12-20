@@ -2,6 +2,12 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife UI: Global Spotlight, species specs, 3D globe range & 14-biome calendar
+- Added **Global Wildlife Spotlight** section (`#spotlight`): interactive 7-continent park bars, Earth's most biodiverse reserves, and Critically Endangered species spanning every kingdom.
+- Upgraded species explorer controls with `Peak this month`, `Climate zone`, `IUCN`, `Sort` (`IUCN priority`, `Most observed`, `Rarest`, `A–Z`), `family`/`taxon_order` search placeholder, and `peak_months`/`climate_zone` spec pills on cards.
+- Upgraded species field cards (`openSpecies`) with the **Global Specs** grid (`Peak season`, `Climate zone`, `Hemisphere`, `Latitude span`, `Family`), **Show range on 3D Globe** polygon overlay (`spbox`), instant precomputed 12-month sighting charts from `monthly_obs`, and **Related species in same family** cards.
+- Globalized remaining Asia-only sections: hero quick-jump chips, 12 global gateway hubs, global wildlife trek theme tabs, 14-biome global season calendar, field ethics copy, and 88-country `TZ_OFFSET` + national park booking portals (`wildlife.css?v=14`, `wildlife.js?v=21`).
+
 ## 2026-12-20 — Wildlife API: Global Spotlight MV, 88-country filters, species specs & trigram search
 - Added `public.wildlife_spotlight_mv` and `api.wildlife_spotlight()` (**3.3 ms** warm) returning the 12 most biodiverse reserves (max 2/country), 12 Critically Endangered (`CR`) species across taxa, and 7-continent park summaries.
 - Expanded `api.wildlife_parks()` and continent mappings to all **88** countries (including newly imported Indonesia and 21 Europe/Asia/Africa/Caribbean/Oceania countries).

@@ -451,3 +451,32 @@ a{color:inherit}
 .sp-hcol.peak span{color:var(--moss)}
 .sp-hsum{margin:0;font-size:.78rem;color:var(--dim)}
 .sp-hsum b{color:var(--moss)}
+
+/* global spotlight, continent bars, species specs & relatives */
+.spot-sub{margin:1.8rem 0 .8rem;font:800 .78rem/1 var(--body);letter-spacing:var(--track);text-transform:uppercase;color:var(--terra)}
+.cont-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.6rem;margin-bottom:1.1rem}
+.cont-card{display:flex;flex-direction:column;gap:.25rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:.75rem;background:var(--card);text-align:left;transition:border-color .15s,transform .15s}
+.cont-card:hover{border-color:var(--terra);transform:translateY(-2px)}
+.cont-card b{font-size:.9rem;color:var(--ink)}
+.cont-card small{font-size:.74rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.cont-track{height:.34rem;border-radius:2rem;background:var(--sand);overflow:hidden;margin-top:.2rem}
+.cont-track i{display:block;height:100%;background:linear-gradient(90deg,var(--moss),var(--fern));border-radius:2rem}
+.spot-cr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:.75rem}
+.reg-controls select{padding:.42rem .6rem;border:1px solid var(--line);border-radius:.48rem;background:#fff;font-size:.8rem;color:var(--ink);font-weight:600}
+.thr-toggle.peak input{accent-color:var(--moss)}
+.sp-specs-pills{display:flex;flex-wrap:wrap;gap:.26rem;margin-top:.32rem}
+.sp-specs-pills span{padding:.14rem .42rem;border-radius:2rem;font:700 .62rem/1.2 var(--body);background:var(--sand);color:#2D382F}
+.sp-specs-pills span.pk{background:#E1F2E8;color:#17533A}
+.sp-specs-pills span.cz{background:#E8F0F2;color:#1F4F56}
+.sp-spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.8rem,1fr));gap:.55rem;margin-bottom:.65rem}
+.sp-spec-card{padding:.6rem .75rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card)}
+.sp-spec-card small{display:block;font:800 .62rem/1.1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.25rem}
+.sp-spec-card b{font-size:.86rem;color:var(--ink)}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.4rem,1fr));gap:.55rem}
+.rel-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:.55rem;overflow:hidden;text-decoration:none;background:#fff;transition:border-color .15s,transform .15s}
+.rel-card:hover{border-color:var(--terra);transform:translateY(-2px)}
+.rel-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--canopy)}
+.rel-card div{padding:.42rem .5rem}
+.rel-card b{display:block;font-size:.72rem;line-height:1.2;color:var(--ink)}
+.rel-card small{font-size:.62rem;color:var(--dim)}
+@media(max-width:640px){.reg-controls select{flex:1 1 46%}.spot-cr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

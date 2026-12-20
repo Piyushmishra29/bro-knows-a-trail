@@ -6,7 +6,7 @@
 <link rel="icon" href="../brand/favicon-ink-32.png" type="image/png" media="(prefers-color-scheme: light)"><link rel="icon" href="../brand/favicon-cream-32.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=13">
+<link rel="stylesheet" href="wildlife.css?v=14">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -56,7 +56,7 @@
             <input id="hq" type="search" placeholder="Find a tiger reserve, national park, bat, bird or state" autocomplete="off" aria-label="Search parks and species">
           </div>
         </div>
-        <p class="hchips" id="hchips">Try <button type="button" data-jump="Corbett">Jim Corbett</button><button type="button" data-jump="Bandipur">Bandipur</button><button type="button" data-jump="Kaziranga">Kaziranga</button><button type="button" data-jump="Ranthambore">Ranthambore</button><button type="button" data-jump="Chitwan">Chitwan</button><button type="button" data-jump="Yala">Yala</button><a class="go-map" href="#species-guide">browse <span id="chip-sp-cnt">all</span> species</a><a class="go-map" href="#explore">or open the reserve map</a></p>
+        <p class="hchips" id="hchips">Try <button type="button" data-jump="Serengeti">Serengeti</button><button type="button" data-jump="Yellowstone">Yellowstone</button><button type="button" data-jump="Corbett">Jim Corbett</button><button type="button" data-jump="Kruger">Kruger</button><button type="button" data-jump="Blue Mountains">Blue Mountains</button><button type="button" data-jump="Galápagos">Galápagos</button><button type="button" data-jump="Banff">Banff</button><button type="button" data-jump="Fiordland">Fiordland</button><a class="go-map" href="#species-guide">browse <span id="chip-sp-cnt">all</span> species</a><a class="go-map" href="#explore">or open the reserve map</a></p>
       </div>
     </div>
     <dl class="hstats" id="hstats"></dl>
@@ -66,8 +66,22 @@
   <section class="band" id="l-season">
     <div class="wrap">
       <h2>In season right now</h2>
-      <p class="sub" id="season-sub">Peak wildlife sighting windows for this month, scored from 30-year NASA POWER climate normals and verified park checklists.</p>
+      <p class="sub" id="season-sub">Peak wildlife sighting windows worldwide for this month, scored from 30-year NASA POWER climate normals and verified park checklists.</p>
       <div class="season-row" id="season-row"></div>
+    </div>
+  </section>
+
+  <!-- GLOBAL BIODIVERSITY SPOTLIGHT -->
+  <section class="band" id="spotlight">
+    <div class="wrap">
+      <p class="eyebrow">World biodiversity index</p>
+      <h2>Global wildlife spotlight</h2>
+      <p class="sub">Earth's most species-rich protected areas, Critically Endangered wildlife spanning every kingdom, and reserve coverage across all continents.</p>
+      <div class="cont-bars" id="cont-bars" role="group" aria-label="Parks by continent"></div>
+      <h3 class="spot-sub">Most biodiverse reserves on Earth</h3>
+      <div class="season-row" id="spot-parks"></div>
+      <h3 class="spot-sub">Critically Endangered across all life</h3>
+      <div class="spot-cr-grid" id="spot-cr"></div>
     </div>
   </section>
 
@@ -86,9 +100,34 @@
           <p id="reg-sub"></p>
         </div>
         <div class="reg-controls">
-          <input id="sp-q" type="search" placeholder="Filter species by name…" aria-label="Filter species">
-          <label class="thr-toggle"><input type="checkbox" id="sp-thr"> Threatened (IUCN)</label>
-          <label class="thr-toggle end"><input type="checkbox" id="sp-end"> Endemic only</label>
+          <input id="sp-q" type="search" placeholder="Search species, family or order (e.g. shark, Felidae)…" aria-label="Filter species">
+          <select id="sp-cz" aria-label="Filter by climate zone">
+            <option value="">Climate: All</option>
+            <option value="Tropical">Tropical</option>
+            <option value="Subtropical">Subtropical</option>
+            <option value="Temperate">Temperate</option>
+            <option value="Subarctic / Alpine">Subarctic / Alpine</option>
+            <option value="Polar">Polar</option>
+            <option value="Widespread">Widespread</option>
+          </select>
+          <select id="sp-iucn" aria-label="Filter by IUCN status">
+            <option value="">IUCN: All</option>
+            <option value="CR">CR · Critical</option>
+            <option value="EN">EN · Endangered</option>
+            <option value="VU">VU · Vulnerable</option>
+            <option value="NT">NT · Near Thr.</option>
+            <option value="LC">LC · Least Concern</option>
+            <option value="DD">DD · Data Deficient</option>
+          </select>
+          <select id="sp-sort" aria-label="Sort species">
+            <option value="iucn">Sort: IUCN priority</option>
+            <option value="obs">Sort: Most observed</option>
+            <option value="rare">Sort: Rarest</option>
+            <option value="alpha">Sort: A–Z</option>
+          </select>
+          <label class="thr-toggle"><input type="checkbox" id="sp-thr"> Threatened</label>
+          <label class="thr-toggle peak"><input type="checkbox" id="sp-peak"> Peak this month</label>
+          <label class="thr-toggle end"><input type="checkbox" id="sp-end"> Endemic</label>
           <label class="thr-toggle noc"><input type="checkbox" id="sp-noc"> Nocturnal</label>
         </div>
       </div>
@@ -183,16 +222,19 @@
           <button type="button" data-km="100" aria-pressed="false">100 km</button>
         </div>
       </div>
-      <div class="near-hubs" id="near-hubs" role="group" aria-label="Popular gateway towns">
+      <div class="near-hubs" id="near-hubs" role="group" aria-label="Popular global wildlife hubs">
         <span>Try</span>
         <button type="button" data-lat="12.4244" data-lon="75.7382" data-lbl="Coorg (Madikeri)">Coorg</button>
-        <button type="button" data-lat="13.3161" data-lon="75.7720" data-lbl="Chikmagalur">Chikmagalur</button>
-        <button type="button" data-lat="10.0889" data-lon="77.0595" data-lbl="Munnar">Munnar</button>
-        <button type="button" data-lat="15.2993" data-lon="74.1240" data-lbl="Goa">Goa</button>
-        <button type="button" data-lat="30.0869" data-lon="78.2676" data-lbl="Rishikesh">Rishikesh</button>
-        <button type="button" data-lat="25.5788" data-lon="91.8933" data-lbl="Shillong">Shillong</button>
+        <button type="button" data-lat="-1.2921" data-lon="36.8219" data-lbl="Nairobi">Nairobi</button>
+        <button type="button" data-lat="-33.9249" data-lon="18.4241" data-lbl="Cape Town">Cape Town</button>
+        <button type="button" data-lat="-16.9186" data-lon="145.7781" data-lbl="Cairns (GBR)">Cairns</button>
+        <button type="button" data-lat="43.4799" data-lon="-110.7624" data-lbl="Jackson Hole">Jackson Hole</button>
+        <button type="button" data-lat="-3.1190" data-lon="-60.0217" data-lbl="Manaus (Amazon)">Manaus</button>
+        <button type="button" data-lat="9.9281" data-lon="-84.0907" data-lbl="San José">San José</button>
+        <button type="button" data-lat="-45.0312" data-lon="168.6626" data-lbl="Queenstown">Queenstown</button>
+        <button type="button" data-lat="64.1466" data-lon="-21.9426" data-lbl="Reykjavik">Reykjavik</button>
+        <button type="button" data-lat="-18.8792" data-lon="47.5079" data-lbl="Antananarivo">Antananarivo</button>
         <button type="button" data-lat="27.7172" data-lon="85.3240" data-lbl="Kathmandu">Kathmandu</button>
-        <button type="button" data-lat="6.8667" data-lon="81.0466" data-lbl="Ella">Ella</button>
         <button type="button" data-lat="18.7883" data-lon="98.9853" data-lbl="Chiang Mai">Chiang Mai</button>
       </div>
       <div id="near-out" class="near-out" aria-live="polite">
@@ -209,10 +251,12 @@
       <p class="sub">Named hiking trails that run right inside mapped national parks, tiger reserves and sanctuaries — jump straight to the elevation profile &amp; GPX download on Trail maps, or inspect the reserve checklist.</p>
       <div class="trek-tabs" id="trek-tabs" role="group" aria-label="Wildlife trek theme">
         <button type="button" data-th="all" aria-pressed="true">All wildlife treks</button>
-        <button type="button" data-th="tiger" aria-pressed="false">Tiger reserves</button>
-        <button type="button" data-th="elephant" aria-pressed="false">Elephant forests</button>
-        <button type="button" data-th="himalaya" aria-pressed="false">High Himalaya</button>
-        <button type="button" data-th="hornbill" aria-pressed="false">Hornbill ridges</button>
+        <button type="button" data-th="bigcats" aria-pressed="false">Big cats</button>
+        <button type="button" data-th="safari" aria-pressed="false">Safari &amp; elephants</button>
+        <button type="button" data-th="bears" aria-pressed="false">Bears &amp; wolves</button>
+        <button type="button" data-th="marine" aria-pressed="false">Marine &amp; coastal</button>
+        <button type="button" data-th="alpine" aria-pressed="false">High alpine</button>
+        <button type="button" data-th="rainforest" aria-pressed="false">Rainforest</button>
         <button type="button" data-th="easy" aria-pressed="false">Easy walks</button>
       </div>
       <div class="trek-grid" id="trek-grid" aria-live="polite"></div>
@@ -235,10 +279,10 @@
       <p class="eyebrow" style="color:var(--gold)">Field ethics</p>
       <h2>Before you head into the forest</h2>
       <div class="hgrid">
-        <div><b class="hi">Permits &amp; core zones</b><p>Tiger reserves and national parks cap daily safari vehicles and require advance booking through official state forest portals. Buffer zones often open earlier than core areas.</p></div>
-        <div><b class="hi">Monsoon closures</b><p>Most Central and North Indian tiger reserves close core zones between July and September for breeding season and muddy tracks. Southern evergreen parks remain partly accessible.</p></div>
-        <div><b class="hi">Bats &amp; nocturnal life</b><p>Roosts, caves and forest trails come alive at dusk — keep bright white torches off bats and nesting birds, use low red light where permitted, and never disturb roosting colonies.</p></div>
-        <div><b class="hi">Real citizen science</b><p>Every species card here comes from Research-Grade observations verified by the iNaturalist community. Missing a species does not mean it is absent — remote reserves simply have fewer uploads.</p></div>
+        <div><b class="hi">Permits &amp; park passes</b><p>National parks, marine reserves and sanctuaries worldwide cap daily entries and require advance permits through official agencies (NPS, SANParks, Parks Canada, DOC NZ, state forest portals, and more).</p></div>
+        <div><b class="hi">Seasonal closures &amp; migrations</b><p>Breeding windows, monsoon flooding, alpine snowpack and wildlife migrations shift trail and core-zone access across hemispheres. Check local park advisories before booking travel.</p></div>
+        <div><b class="hi">Nocturnal &amp; reef etiquette</b><p>Keep bright white lights off bats, owls and nesting turtles at night; use low red light where allowed. On coral reefs, never touch or stand on living corals and use reef-safe sunscreen.</p></div>
+        <div><b class="hi">Real citizen science</b><p>Every species card combines global taxonomy, IUCN Red List status, and Research-Grade observations from iNaturalist contributors. Remote seas and forests simply have fewer uploads.</p></div>
       </div>
     </div>
   </section>
@@ -284,6 +328,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=28"></script>
-<script src="wildlife.js?v=20"></script>
+<script src="wildlife.js?v=21"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

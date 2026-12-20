@@ -59,7 +59,7 @@ const NOW_M=new Date().getMonth(); // 0..11
 
 const S={
   stats:null, regions:[],
-  regSlug:'all', regGrp:'all', regThr:false, regEnd:false, regNoc:false, regQ:'', spOff:0, spLim:60, spTotal:0, spItems:[],
+  regSlug:'all', regGrp:'all', regThr:false, regEnd:false, regNoc:false, regPeak:false, regCz:'', regIucn:'', regSort:'iucn', regQ:'', spOff:0, spLim:60, spTotal:0, spItems:[],
   c:'all', k:'all', sp:'', q:'', sort:'featured', off:0, lim:40, total:0, items:[],
   selId:null, map:null, gmap:null, gspin:true, gRaf:0, m3d:false, sat:false, parkCache:new Map(),
   spCache:new Map(), wikiCache:new Map(), histCache:new Map(), spMiniMap:null,
@@ -136,6 +136,7 @@ function initHeroGlobe(){
           parks:{type:'vector',tiles:[`${base}tiles/public.parks/{z}/{x}/{y}.pbf?properties=id,name,kind,area_km2`],minzoom:2,maxzoom:12},
           regpts:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
           hlpts:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
+          spbox:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
         },
         terrain:{source:'dem',exaggeration:1.55},
         layers:[
@@ -148,6 +149,8 @@ function initHeroGlobe(){
             'line-color':['match',['get','kind'],'tiger_reserve','#FDE68A','national_park','#BBF7D0','wildlife_sanctuary','#DCFCE7','conservation_area','#99F6E4','#D9F99D'],
             'line-width':['interpolate',['linear'],['zoom'],2,0.6,7,1.8]
           }},
+          {id:'g-sp-fill',type:'fill',source:'spbox',paint:{'fill-color':'#F0B35B','fill-opacity':0.16}},
+          {id:'g-sp-line',type:'line',source:'spbox',paint:{'line-color':'#FDE68A','line-width':2.4,'line-dasharray':[3,2]}},
           {id:'g-hl-glow',type:'circle',source:'hlpts',paint:{
             'circle-radius':['interpolate',['linear'],['zoom'],2,['match',['get','mode'],'range',9,5.5],6,['match',['get','mode'],'range',14,8.5]],
             'circle-color':['match',['get','mode'],'range','#F0B35B','#5FD08F'],
@@ -331,7 +334,7 @@ function renderSeasonCards(items){
   const inSeason=items.filter(p=>monthSet(p.best_months).has(NOW_M));
   const pool=inSeason.length>=4?inSeason:items;
   const sub=$('#season-sub');
-  if(sub)sub.textContent=`Peak ${MONTHS[NOW_M]} sighting windows across South & Southeast Asia, scored from 30-year NASA POWER climate normals and verified park checklists.`;
+  if(sub)sub.textContent=`Peak ${MONTHS[NOW_M]} sighting windows worldwide, scored from 30-year NASA POWER climate normals and verified park checklists.`;
   const row=$('#season-row');
   if(!row||!pool.length)return;
   const picks=[];
@@ -417,6 +420,10 @@ async function loadRegionSpecies(reset=true){
       threatened_only:S.regThr?'true':'false',
       endemic_only:S.regEnd?'true':'false',
       nocturnal_only:S.regNoc?'true':'false',
+      cz:S.regCz,
+      iucn_f:S.regIucn,
+      peak_month:S.regPeak?NOW_M:-1,
+      sort:S.regSort,
       q:S.regQ,
       lim:S.spLim,
       off:S.spOff
@@ -424,7 +431,7 @@ async function loadRegionSpecies(reset=true){
     S.spTotal=res.total;
     S.spItems=reset?res.items:[...S.spItems,...res.items];
     if(!S.spItems.length){
-      grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">No matching species in this filter. Try clearing the search or turning off Threatened-only.</p>';
+      grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">No matching species in this filter. Try clearing the search or loosening filters.</p>';
       return;
     }
     const cards=S.spItems.map(s=>{
@@ -440,6 +447,7 @@ async function loadRegionSpecies(reset=true){
         <div class="sp-body">
           <b>${esc(s.common_name)}</b>
           <i>${esc(s.sci_name)}</i>
+          ${(s.peak_months||s.climate_zone)?`<div class="sp-specs-pills">${s.peak_months?`<span class="pk">${esc(s.peak_months)}</span>`:''}${s.climate_zone?`<span class="cz">${esc(s.climate_zone)}</span>`:''}</div>`:''}
           <div class="sp-meta"><span><strong>${fmt(s.obs_count)}</strong> obs</span><span>Field card →</span></div>
         </div>
       </a>
@@ -594,7 +602,7 @@ function initMap(){
 }
 
 /* ── NOAA solar / golden-hour / moon phase math + official booking portals ── */
-const TZ_OFFSET={'India':330,'Sri Lanka':330,'Nepal':345,'Bhutan':360,'Thailand':420,'Vietnam':420,'Laos':420,'Cambodia':420,'Mongolia':480,'Kyrgyzstan':360,'Tajikistan':300,'Pakistan':300,'Taiwan':480,'Kazakhstan':300,'Malaysia':480,'Philippines':480,'Morocco':60,'Tanzania':180,'Kenya':180,'South Africa':120,'Ethiopia':180,'Uganda':180,'Namibia':120,'Rwanda':120,'Lesotho':120,'Malawi':120,'Mauritius':240,'Seychelles':240,'Cape Verde':-60,'Australia':600,'United States':-420,'Canada':-420,'Mexico':-360,'Greenland':-120,'Switzerland':60,'Austria':60,'Portugal':0,'Slovenia':60,'Romania':120,'Greece':120,'Croatia':60,'Scotland':0,'Georgia':240,'Iceland':0,'New Zealand':720,'Brazil':-180,'Chile':-240,'Colombia':-300,'Argentina':-180,'Ecuador':-300,'Bolivia':-240,'Peru':-300,'Uruguay':-180,'Venezuela':-240,'Paraguay':-240,'Suriname':-180,'Guyana':-240,'Costa Rica':-360,'Cuba':-300,'Panama':-300,'Nicaragua':-360,'Guatemala':-360,'Honduras':-360,'El Salvador':-360,'Jamaica':-300,'Belize':-360};
+const TZ_OFFSET={'India':330,'Sri Lanka':330,'Nepal':345,'Bhutan':360,'Thailand':420,'Vietnam':420,'Laos':420,'Cambodia':420,'Mongolia':480,'Kyrgyzstan':360,'Tajikistan':300,'Pakistan':300,'Taiwan':480,'Kazakhstan':300,'Uzbekistan':300,'South Korea':540,'Jordan':180,'Armenia':240,'Azerbaijan':240,'Malaysia':480,'Philippines':480,'Morocco':60,'Canary Islands':0,'Madagascar':180,'Tanzania':180,'Kenya':180,'South Africa':120,'Ethiopia':180,'Uganda':180,'Namibia':120,'Rwanda':120,'Lesotho':120,'Malawi':120,'Mauritius':240,'Seychelles':240,'Cape Verde':-60,'Australia':600,'Papua New Guinea':600,'French Polynesia':-600,'Fiji':720,'United States':-420,'Canada':-420,'Mexico':-360,'Greenland':-120,'Switzerland':60,'Austria':60,'Slovakia':60,'Bulgaria':120,'Ireland':0,'Serbia':60,'Wales':0,'Montenegro':60,'Albania':60,'Bosnia-Herzegovina':60,'North Macedonia':60,'Portugal':0,'Slovenia':60,'Romania':120,'Greece':120,'Croatia':60,'Scotland':0,'Georgia':240,'Iceland':0,'New Zealand':720,'Brazil':-180,'Chile':-240,'Colombia':-300,'Argentina':-180,'Ecuador':-300,'Bolivia':-240,'Peru':-300,'Uruguay':-180,'Venezuela':-240,'Paraguay':-240,'Suriname':-180,'Guyana':-240,'Costa Rica':-360,'Cuba':-300,'Dominican Republic':-240,'Bahamas':-300,'Panama':-300,'Nicaragua':-360,'Guatemala':-360,'Honduras':-360,'El Salvador':-360,'Jamaica':-300,'Belize':-360};
 function fmtMin(m){const t=((Math.round(m)%1440)+1440)%1440;return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`}
 function calcFieldLight(lat,lon,country){
   const now=new Date(),tz=TZ_OFFSET[country]??330;
@@ -627,6 +635,21 @@ const OFFICIAL_PORTALS={
   'Sri Lanka':{name:'Dept of Wildlife Conservation (Sri Lanka)',url:'https://www.dwc.gov.lk/'},
   'Nepal':{name:'National Trust for Nature Conservation',url:'https://ntnc.org.np/'},
   'Thailand':{name:'Dept of National Parks (Thailand)',url:'https://portal.dnp.go.th/'},
+  'United States':{name:'National Park Service (NPS)',url:'https://www.nps.gov/'},
+  'Canada':{name:'Parks Canada Reservations',url:'https://reservation.pc.gc.ca/'},
+  'Australia':{name:'Parks Australia',url:'https://parksaustralia.gov.au/'},
+  'New Zealand':{name:'Department of Conservation (DOC NZ)',url:'https://www.doc.govt.nz/'},
+  'South Africa':{name:'SANParks Reservations',url:'https://www.sanparks.org/'},
+  'Kenya':{name:'Kenya Wildlife Service (KWS)',url:'https://www.kws.go.ke/'},
+  'Tanzania':{name:'Tanzania National Parks (TANAPA)',url:'https://www.tanzaniaparks.go.tz/'},
+  'Costa Rica':{name:'SINAC Costa Rica',url:'https://www.sinac.go.cr/'},
+  'Ecuador':{name:'Galápagos National Park',url:'https://www.galapagos.gob.ec/'},
+  'Madagascar':{name:'Madagascar National Parks',url:'https://www.parcs-madagascar.com/'},
+  'Namibia':{name:'MEFT Namibia Parks',url:'https://www.meft.gov.na/'},
+  'Brazil':{name:'ICMBio (Brazil)',url:'https://www.gov.br/icmbio/'},
+  'Peru':{name:'SERNANP Peru',url:'https://www.gob.pe/sernanp'},
+  'Switzerland':{name:'Swiss National Park',url:'https://www.nationalpark.ch/'},
+  'Iceland':{name:'Vatnajökull & Iceland Parks',url:'https://www.vatnajokulsthjodgardur.is/'},
 };
 function portalForPark(p){
   if(p.website&&/^https?:\/\//.test(p.website))return {name:'Official reserve website',url:p.website};
@@ -854,9 +877,23 @@ async function openSpecies(tid){
           <div><small>Regions logged</small><b>${fmt(s.regions_count||regs.length)}</b></div>
           <div><small>Total obs</small><b>${fmt(s.total_obs)}</b></div>
         </div>
+        ${(()=>{
+          const hasLat=s.lat_min!=null&&s.lat_max!=null;
+          const fmtLat=v=>`${Math.abs(Number(v)).toFixed(1)}°${Number(v)>=0?'N':'S'}`;
+          const latSpan=hasLat?`${fmtLat(s.lat_min)} – ${fmtLat(s.lat_max)}`:'';
+          if(!s.peak_months&&!s.climate_zone&&!s.hemisphere&&!hasLat&&!s.family)return '';
+          return `<div class="sp-spec-grid" style="margin-top:.75rem">
+            ${s.peak_months?`<div class="sp-spec-card"><small>Peak season</small><b>${esc(s.peak_months)}</b></div>`:''}
+            ${s.climate_zone?`<div class="sp-spec-card"><small>Climate zone</small><b>${esc(s.climate_zone)}</b></div>`:''}
+            ${s.hemisphere?`<div class="sp-spec-card"><small>Hemisphere</small><b>${esc(s.hemisphere)}</b></div>`:''}
+            ${latSpan?`<div class="sp-spec-card"><small>Latitude span</small><b>${esc(latSpan)}</b></div>`:''}
+            ${s.family?`<div class="sp-spec-card"><small>Family</small><b>${esc(s.family)}</b></div>`:''}
+          </div>`;
+        })()}
         <div class="sp-acts">
           <button type="button" class="btn outline${LL.spotted[String(s.taxon_id)]?' on-sp':''}" id="sp-btn-sp">${LL.spotted[String(s.taxon_id)]?'✓ Spotted':'+ Mark Spotted'}</button>
           <button type="button" class="btn outline${LL.wishlist[String(s.taxon_id)]?' on-wl':''}" id="sp-btn-wl">${LL.wishlist[String(s.taxon_id)]?'★ On Wishlist':'☆ Add to Wishlist'}</button>
+          ${(s.lat_min!=null&&s.lon_min!=null&&S.gmap)?`<button type="button" class="btn outline" id="sp-btn-globe">Show range on 3D Globe</button>`:''}
           <a class="btn pri" href="${esc(s.inat_url)}" target="_blank" rel="noopener">View on iNaturalist ↗</a>
           <a class="btn outline" href="https://en.wikipedia.org/wiki/${encodeURIComponent((s.sci_name||s.common_name).replace(/\s+/g,'_'))}" target="_blank" rel="noopener">Wikipedia ↗</a>
         </div>
@@ -873,6 +910,13 @@ async function openSpecies(tid){
         <h3>Real calls &amp; audio recordings</h3>
         <div id="sp-audio" class="audio-list"><span style="font-size:.8rem;color:var(--dim)">Checking iNaturalist audio archives…</span></div>
       </div>
+      ${(Array.isArray(s.relatives)&&s.relatives.length)?`<div class="sh-sec">
+        <h3>Related species in ${esc(s.family||'same family')} (${s.relatives.length})</h3>
+        <div class="rel-grid">${s.relatives.map(r=>`<a class="rel-card" href="#s/${r.taxon_id}" data-tid="${r.taxon_id}">
+          ${r.photo_url?`<img src="${esc(r.photo_url)}" alt="${esc(r.common_name)}" loading="lazy">`:''}
+          <div><b>${esc(r.common_name)}</b><small>${esc(r.iucn_status||r.taxon_group)} · ${fmt(r.total_obs)} obs</small></div>
+        </a>`).join('')}</div>
+      </div>`:''}
       ${regs.length?`<div class="sh-sec">
         <h3>Biogeographic regions (${regs.length})</h3>
         <div class="reg-chips" id="sp-reg-chips">${regs.map(r=>`<button type="button" data-reg="${esc(r.slug)}">${esc(r.name)}<em>${fmt(r.obs_count)}</em></button>`).join('')}</div>
@@ -904,6 +948,28 @@ async function openSpecies(tid){
     };
     if(spB)spB.onclick=()=>{toggleSpotted(s);syncLL()};
     if(wlB)wlB.onclick=()=>{toggleWishlist(s);syncLL()};
+    const gRangeBtn=$('#sp-btn-globe');
+    if(gRangeBtn&&S.gmap){
+      gRangeBtn.onclick=()=>{
+        const x1=Math.max(-180,Number(s.lon_min)),x2=Math.min(180,Number(s.lon_max));
+        const y1=Math.max(-85,Number(s.lat_min)),y2=Math.min(85,Number(s.lat_max));
+        closeSheet();
+        S.gspin=false;
+        const sb=$('#gspin');if(sb){sb.setAttribute('aria-pressed','false');sb.textContent='Paused'}
+        const src=S.gmap.getSource('spbox');
+        if(src){
+          src.setData({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Polygon',coordinates:[[[x1,y1],[x2,y1],[x2,y2],[x1,y2],[x1,y1]]]}}]});
+        }
+        setHeroLabel(s.common_name,`${s.climate_zone||'Global'} · ${s.peak_months||'Year-round'} · ${fmt(s.total_obs)} obs`,'Observed range extent across Earth');
+        $('#lhero').scrollIntoView({behavior:'smooth'});
+        if(Math.abs(x2-x1)>200){
+          S.gmap.flyTo({center:[0,(y1+y2)/2],zoom:1.5,pitch:16,padding:heroPad(),duration:1600});
+        }else{
+          S.gmap.fitBounds([[x1,y1],[x2,y2]],{padding:heroPad(),maxZoom:5.5,duration:1600});
+        }
+      };
+    }
+    $$('.rel-card[data-tid]',panel).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
 
     $$('#sp-reg-chips button',panel).forEach(b=>b.onclick=()=>{
       const slug=b.dataset.reg;
@@ -929,33 +995,41 @@ async function openSpecies(tid){
       }
     });
 
-    // Async real 12-month sighting calendar from iNaturalist histogram API
-    (async()=>{
-      const box=$('#sp-hist');if(!box)return;
-      try{
-        let h=S.histCache.get(tid);
-        if(!h){
-          const rGlobal=await fetch(`https://api.inaturalist.org/v1/observations/histogram?date_field=observed&interval=month_of_year&taxon_id=${tid}&quality_grade=research`).then(r=>r.json());
-          const m=(rGlobal.results&&rGlobal.results.month_of_year)||{};
-          const tot=Object.values(m).reduce((a,b)=>a+Number(b||0),0);
-          h={m,tot,scope:'Global'};S.histCache.set(tid,h);
+    // 12-month sighting calendar: INSTANT 0ms from precomputed DB monthly_obs (live fallback if missing)
+    const drawHist=(vals,tot,scope)=>{
+      const curBox=$('#sp-hist');if(!curBox)return;
+      if(!tot){curBox.innerHTML='<span style="font-size:.8rem;color:var(--dim)">No dated Research-Grade sightings recorded yet.</span>';return}
+      const mx=Math.max(1,...vals);
+      const peaks=[];
+      const bars=vals.map((v,i)=>{
+        const isPeak=v>0&&v>=mx*0.65;
+        if(isPeak)peaks.push(MONTHS[i]);
+        const pct=v>0?Math.max(8,Math.round(v/mx*100)):3;
+        return `<div class="sp-hcol${isPeak?' peak':''}" title="${MONTHS[i]}: ${fmt(v)} verified sightings"><div class="sp-hbar${isPeak?' peak':v===0?' zero':''}" style="height:${pct}%"></div><span>${MONTHS[i][0]}</span></div>`;
+      }).join('');
+      curBox.innerHTML=`<div class="sp-hist" role="img" aria-label="Monthly Research-Grade sightings bar chart">${bars}</div><p class="sp-hsum">Peak months: <b>${s.peak_months||(peaks.length?peaks.join(', '):'Year-round')}</b> · ${fmt(tot)} verified sightings (${esc(scope)} · iNaturalist)</p>`;
+    };
+    if(Array.isArray(s.monthly_obs)&&s.monthly_obs.length===12){
+      const vals=s.monthly_obs.map(v=>Number(v||0));
+      const tot=vals.reduce((a,b)=>a+b,0);
+      drawHist(vals,tot,'Global · precomputed');
+    }else{
+      (async()=>{
+        const box=$('#sp-hist');if(!box)return;
+        try{
+          let h=S.histCache.get(tid);
+          if(!h){
+            const rGlobal=await fetch(`https://api.inaturalist.org/v1/observations/histogram?date_field=observed&interval=month_of_year&taxon_id=${tid}&quality_grade=research`).then(r=>r.json());
+            const m=(rGlobal.results&&rGlobal.results.month_of_year)||{};
+            const tot=Object.values(m).reduce((a,b)=>a+Number(b||0),0);
+            h={m,tot,scope:'Global'};S.histCache.set(tid,h);
+          }
+          drawHist(MONTHS.map((_,i)=>Number(h.m[String(i+1)]||0)),h.tot,h.scope);
+        }catch{
+          const curBox=$('#sp-hist');if(curBox)curBox.innerHTML='<span style="font-size:.8rem;color:var(--dim)">Could not reach iNaturalist for monthly sightings right now.</span>';
         }
-        const curBox=$('#sp-hist');if(!curBox)return;
-        if(!h.tot){curBox.innerHTML='<span style="font-size:.8rem;color:var(--dim)">No dated Research-Grade sightings recorded yet.</span>';return}
-        const vals=MONTHS.map((_,i)=>Number(h.m[String(i+1)]||0));
-        const mx=Math.max(1,...vals);
-        const peaks=[];
-        const bars=vals.map((v,i)=>{
-          const isPeak=v>0&&v>=mx*0.65;
-          if(isPeak)peaks.push(MONTHS[i]);
-          const pct=v>0?Math.max(8,Math.round(v/mx*100)):3;
-          return `<div class="sp-hcol${isPeak?' peak':''}" title="${MONTHS[i]}: ${fmt(v)} verified sightings"><div class="sp-hbar${isPeak?' peak':v===0?' zero':''}" style="height:${pct}%"></div><span>${MONTHS[i][0]}</span></div>`;
-        }).join('');
-        curBox.innerHTML=`<div class="sp-hist" role="img" aria-label="Monthly Research-Grade sightings bar chart">${bars}</div><p class="sp-hsum">Peak months: <b>${peaks.length?peaks.join(', '):'Year-round'}</b> · ${fmt(h.tot)} verified sightings (${esc(h.scope)} · iNaturalist)</p>`;
-      }catch{
-        const curBox=$('#sp-hist');if(curBox)curBox.innerHTML='<span style="font-size:.8rem;color:var(--dim)">Could not reach iNaturalist for monthly sightings right now.</span>';
-      }
-    })();
+      })();
+    }
 
     // Async real audio recordings from iNaturalist Research-Grade observations
     fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tid}&sounds=true&quality_grade=research&per_page=4`)
@@ -1196,19 +1270,81 @@ async function loadWildlifeTreks(theme='all'){
   }
 }
 
-/* ── 12-month biome calendar ────────────────────────────────────── */
+/* ── global biodiversity spotlight ──────────────────────────────── */
+function renderSpotlight(sp){
+  if(!sp)return;
+  const cb=$('#cont-bars');
+  if(cb&&Array.isArray(sp.continents)&&sp.continents.length){
+    const mx=Math.max(1,...sp.continents.map(c=>c.parks));
+    cb.innerHTML=sp.continents.map(c=>`<button type="button" class="cont-card" data-cont="${esc(c.name)}">
+      <b>${esc(c.name)}</b>
+      <small>${fmt(c.parks)} reserves · ${fmt(c.parks_with_species)} with species</small>
+      <div class="cont-track"><i style="width:${Math.max(6,Math.round(c.parks/mx*100))}%"></i></div>
+    </button>`).join('');
+    $$('.cont-card[data-cont]',cb).forEach(b=>b.onclick=()=>{
+      S.c=b.dataset.cont;
+      $$('.ctabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===S.c));
+      loadParks(true);
+      $('#explore').scrollIntoView({behavior:'smooth'});
+    });
+  }
+  const spPk=$('#spot-parks');
+  if(spPk&&Array.isArray(sp.top_parks)&&sp.top_parks.length){
+    spPk.innerHTML=sp.top_parks.slice(0,8).map(p=>`<a class="scard" href="#p/${p.id}" data-pid="${p.id}">
+      <div class="sc-ph">
+        ${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="sc-no">${esc(p.country)}</div>`}
+        <span class="kbadge ${esc(p.kind)}">${esc(KIND_LABEL[p.kind]||p.kind)}</span>
+      </div>
+      <div class="sc-body">
+        <b>${esc(p.name)}</b>
+        <span class="sc-loc">${esc(p.country)}</span>
+        <div class="sc-meta">
+          <span><strong>${fmt(p.species_count)}</strong> sp</span>
+          <span><strong>${fmt(p.threatened_count)}</strong> thr</span>
+        </div>
+      </div>
+    </a>`).join('');
+    $$('a[data-pid]',spPk).forEach(a=>a.onclick=e=>{e.preventDefault();openPark(+a.dataset.pid)});
+  }
+  const spCr=$('#spot-cr');
+  if(spCr&&Array.isArray(sp.cr_species)&&sp.cr_species.length){
+    spCr.innerHTML=sp.cr_species.map(s=>`<a class="sp-card" href="#s/${s.taxon_id}" data-tid="${s.taxon_id}">
+      <div class="sp-ph">
+        ${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" loading="lazy">`:`<div class="noimg">${esc(s.taxon_group)}</div>`}
+        <span class="grp">${esc(s.taxon_group)}</span>
+        <span class="iucn CR">CR</span>
+      </div>
+      <div class="sp-body">
+        <b>${esc(s.common_name)}</b>
+        <i>${esc(s.sci_name)}</i>
+        ${(s.peak_months||s.climate_zone)?`<div class="sp-specs-pills">${s.peak_months?`<span class="pk">${esc(s.peak_months)}</span>`:''}${s.climate_zone?`<span class="cz">${esc(s.climate_zone)}</span>`:''}</div>`:''}
+        <div class="sp-meta"><span><strong>${fmt(s.total_obs)}</strong> obs</span><span>View →</span></div>
+      </div>
+    </a>`).join('');
+    $$('a[data-tid]',spCr).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
+  }
+}
+
+/* ── 12-month global biome calendar ─────────────────────────────── */
 function renderCalendar(){
   const BIOMES=[
-    ['Central India Tiger Reserves','Kanha, Bandhavgarh, Tadoba, Pench','pppppg....gp'],
-    ['Western Ghats & Nilgiris','Bandipur, Nagarhole, Periyar, Silent Valley','ppppp.....gp'],
-    ['Northeast & Kaziranga','Kaziranga, Manas, Namdapha, Meghalaya','pppp......gp'],
-    ['High Himalaya (Snow Leopard)','Hemis, Spiti, Great Himalayan','pp..gg..pppp'],
-    ['Nepal Terai & Foothills','Chitwan, Bardia, Annapurna','ppppg....ppp'],
-    ['Sri Lanka Dry Zone','Yala, Wilpattu, Udawalawe, Minneriya','pppppgg..ppp'],
-    ['Thailand, Vietnam & Laos','Khao Yai, Cat Tien, Nam Et-Phou Louey','ppppg....ppp'],
+    ['East Africa Savanna','Serengeti, Masai Mara, Ngorongoro','gg...ppppgpp'],
+    ['Southern Africa Dry Season','Kruger, Etosha, Okavango, Chobe','..ggpppppp..'],
+    ['Central India Tiger Belt','Kanha, Bandhavgarh, Tadoba, Pench','pppppg....gp'],
+    ['Western Ghats & Sri Lanka','Bandipur, Periyar, Yala, Sinharaja','pppppgg...gp'],
+    ['High Himalaya & Karakoram','Hemis, Annapurna, Sagarmatha, K2','pp..gg..pppp'],
+    ['Southeast Asia Rainforests','Khao Yai, Borneo, Cat Tien, Palawan','ppppg...ggpp'],
+    ['Amazon Basin & Pantanal','Manu, Yasuní, Pantanal, Madidi','..g.ppppppg.'],
+    ['Andes & Patagonia','Torres del Paine, Atacama, Los Glaciares','ppp..g...ppp'],
+    ['Galápagos Archipelago','Santa Cruz, Isabela, Fernandina','ppppppgggppp'],
+    ['North American Rockies','Yellowstone, Banff, Jasper, Glacier','..ggpppppp..'],
+    ['Arctic, Alaska & Iceland','Denali, Svalbard, Greenland, Westfjords','....ggppp...'],
+    ['European Alps & Carpathians','Hohe Tauern, Swiss Alps, Triglav','...gpppppg..'],
+    ['Great Barrier Reef & Australia','GBR, Kakadu, Daintree, Ningaloo','..gpppppppg.'],
+    ['New Zealand Alpine & Fjords','Fiordland, Tongariro, Stewart Island','ppp......ppp'],
   ];
   const el=$('#cal');
-  el.innerHTML=`<div class="cal-row hd"><span>Biome</span>${MONTHS.map(m=>`<span>${m}</span>`).join('')}</div>`+
+  el.innerHTML=`<div class="cal-row hd"><span>Global biome</span>${MONTHS.map(m=>`<span>${m}</span>`).join('')}</div>`+
     BIOMES.map(([n,sub,pat])=>`<div class="cal-row"><div class="cal-nm"><b>${n}</b><small>${sub}</small></div>${[...pat].map(c=>`<div class="cal-c ${c==='p'?'peak':c==='g'?'good':'rain'}"><i></i></div>`).join('')}</div>`).join('');
 }
 
@@ -1237,6 +1373,10 @@ if(hqEl){
 }
 $('#sp-q').oninput=e=>{clearTimeout(sqT);sqT=setTimeout(()=>{S.regQ=e.target.value.trim();loadRegionSpecies()},220)};
 $('#sp-thr').onchange=e=>{S.regThr=e.target.checked;loadRegionSpecies()};
+const peakEl=$('#sp-peak');if(peakEl)peakEl.onchange=e=>{S.regPeak=e.target.checked;loadRegionSpecies()};
+const czEl=$('#sp-cz');if(czEl)czEl.onchange=e=>{S.regCz=e.target.value;loadRegionSpecies()};
+const iucnEl=$('#sp-iucn');if(iucnEl)iucnEl.onchange=e=>{S.regIucn=e.target.value;loadRegionSpecies()};
+const spSortEl=$('#sp-sort');if(spSortEl)spSortEl.onchange=e=>{S.regSort=e.target.value;loadRegionSpecies()};
 const endEl=$('#sp-end');if(endEl)endEl.onchange=e=>{S.regEnd=e.target.checked;loadRegionSpecies()};
 const nocEl=$('#sp-noc');if(nocEl)nocEl.onchange=e=>{S.regNoc=e.target.checked;loadRegionSpecies()};
 $$('#gtabs button').forEach(b=>b.onclick=()=>{
@@ -1351,12 +1491,13 @@ if(nearPin)nearPin.onclick=()=>{
   if(S.nearPinMode)$('#explore').scrollIntoView({behavior:'smooth'});
 };
 loadNearby(S.nearLat,S.nearLon,S.nearLabel);
-Promise.all([api('wildlife_stats'),api('wildlife_regions'),api('wildlife_globe_index')]).then(([st,regs,gidx])=>{
+Promise.all([api('wildlife_stats'),api('wildlife_regions'),api('wildlife_globe_index'),api('wildlife_spotlight')]).then(([st,regs,gidx,spot])=>{
   S.stats=st;S.regions=regs||[];
   S.globeIdx=Array.isArray(gidx)?gidx:[];
   S.globeMap=new Map(S.globeIdx.map(p=>[p.id,p]));
   renderStats(st);
   renderRegionStrip();
+  renderSpotlight(spot);
   if(S.gmap&&S.gmap.isStyleLoaded()){updateGlobeRegions();if(S.gMonth>=0||S.gRange)updateGlobeOverlay(false)}
   else if(S.gmap)S.gmap.on('load',()=>{updateGlobeRegions();if(S.gMonth>=0||S.gRange)updateGlobeOverlay(false)});
   if(S.regions.length)loadRegionSpecies();
