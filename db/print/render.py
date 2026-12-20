@@ -581,6 +581,19 @@ def poster(tid, size="a3"):
 
 # ----- state guide (A4) -----
 FEATURED = 12
+MIN_STATE_TRAILS = 3
+try:  # issue numbers are fixed once given out, like a magazine's; new states are numbered after the list
+    EDITIONS = json.load(open(os.path.join(HERE, "data", "editions.json")))
+except (OSError, ValueError):
+    EDITIONS = {}
+
+
+def edition_of(slug):
+    lst = EDITIONS.get("India") or []
+    if slug in lst:
+        return lst.index(slug) + 1
+    extra = [x["slug"] for x in (api("print_states", cn="India") or []) if x["slug"] not in lst]
+    return len(lst) + (extra.index(slug) + 1 if slug in extra else 0)
 
 
 def relief_hero(t, i):
@@ -603,6 +616,14 @@ def filmstrip(uris):
 
 
 def numbers_page(r, lst, name, photo_uri2, photo2, feats_n, strip=""):
+    n = len(lst)
+    if feats_n == 0:
+        intro = f"{esc(name)} has {n} named trail{'s' if n != 1 else ''} on our map so far. More get added as people map them."
+    elif feats_n == n:
+        intro = f"{esc(name)} has {n} named trail{'s' if n != 1 else ''} on our map, and each one gets a page here with a map, an elevation profile and the facts you need."
+    else:
+        intro = (f"{esc(name)} has {n:,} named trails on our map. The {feats_n} we like best get a page each, with a map, "
+                 f"an elevation profile and the facts you need. The rest are listed at the back.")
     diff = {"Easy": 0, "Moderate": 0, "Hard": 0}
     for x in lst:
         if x.get("difficulty") in diff:
@@ -626,12 +647,11 @@ def numbers_page(r, lst, name, photo_uri2, photo2, feats_n, strip=""):
             f'<h4>how hard</h4><div class="dbar">{bar}</div><div class="dleg">{leg}</div>'
             f'<h4>best months to walk</h4><div class="dots">{dots}</div>'
             f'<p class="small">Each column counts the routes whose best season includes that month. Longest single route: {longest:g} km.</p></div></div>'
-            f'{strip or did_you_know(lst)}<p class="intro">{esc(name)} has {r["named"]:,} named treks and hikes on our map. The {feats_n} we like best get a page each, '
-            f'with a map, an elevation profile and the facts you need. Every other named route is listed at the back.</p></section>')
+            f'{strip or did_you_know(lst)}<p class="intro">{intro}</p></section>')
 
 
 JUNK = re.compile(r"^(short ?cut|overpass|underpass|pedestrian path|walking path|walkway|footpath|foot path|path|steps|stairs|trail|track|bridge|road|"
-                  r"kacha rasta|kachcha rasta|dirt track|walking park|jogging track|ct|pt)\b|\b(path|walkway|overpass|walking park|footpath|jogging track)$|^.{0,3}$", re.I)
+                  r"kacha rasta|kachcha rasta|dirt track|dirt path|walking park|jogging track|way to|ct|pt)\b|\b(path|walkway|overpass|walking park|footpath|jogging track)$|^.{0,3}$", re.I)
 
 
 def _km(a, b):
@@ -668,6 +688,8 @@ def state_guide(s, trials=False):
     name = r["collection"]; cr = Credits(); lst = r.get("list") or []
     url = f"{SITE}/region/{s}"
     lst = [x for x in lst if not JUNK.search((x.get("name") or "").strip())]
+    if len(lst) < MIN_STATE_TRAILS:  # a guide with one or two real trails is padding; wait until more are mapped
+        raise NotFound()
     feats = pick_featured(lst, FEATURED)
     feats.sort(key=lambda x: lst.index(x))
     trails = {x["id"]: api("trail", tid=x["id"]) for x in feats}
@@ -713,7 +735,7 @@ def state_guide(s, trials=False):
                      dots=[(x["start"][0], x["start"][1], str(i)) for i, x in enumerate(lines3, 1) if x.get("start") and None not in x["start"]])
     cover_lines = "".join(f'<li><i>{i}</i><b>{esc(x["name"])}</b><span>{fmt_km(x.get("km"))}{" · +" + fmt_m(x.get("gain")) if x.get("gain") else ""} · p. {3 + i}</span></li>'
                           for i, x in enumerate(lines3, 1))
-    edition_no = next((i for i, x in enumerate(api("print_states", cn="India") or [], 1) if x["slug"] == s), 0)
+    edition_no = edition_of(s)
     p1 = (f'<section class="page cover">'
           + cover_base(cover_uri, f"Bro Knows A Trail · Trail guide · India · No. {edition_no:02d}", name,
                        f"{r['named']:,} treks and hikes", credit_line(cover))
@@ -733,8 +755,9 @@ def state_guide(s, trials=False):
         ctx["dark"] = photo_uri(cover["thumb"], 2200, vignette=0.3, fade_top=.8, fade_bottom=.9) if cover else None
         ctx["thumbs"] = [u for u in (photo_uri(p["thumb"], 500, vignette=0) for t in trails.values() for p in (t.get("photos") or [])[:1]) if u]
     R = sys.modules[__name__]
+    import storycover
     if not trials:
-        p1 = covers.chosen(R, ctx)
+        p1 = storycover.story_cover(R, ctx)
     else:
         first = covers.all_covers(R, ctx)
         more = covers.more_covers(R, ctx, only={"Torn layers", "Vertical +"})
@@ -784,11 +807,11 @@ def state_guide(s, trials=False):
                 f'<path d="{inside}" fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round"/>'
                 f'<path d="{inside}" fill="none" stroke="{INK}" stroke-width=".45" stroke-dasharray="2.2 .9" stroke-linejoin="round"/>')
     om = maps.map_svg(view, px_per_mm=6, parks=oparks, layers=mask + lines + "".join(marks), contour_target=10, park_labels=True, cid="om")
-    flist = "".join(f'<li><b>{i}</b>{esc(x["name"])}<span>p. {3 + i}</span></li>' for i, x in enumerate(feats, 1))
+    flist = "".join(f'<li><b>{i}</b>{esc(x["name"])}<span>p. {4 + i}</span></li>' for i, x in enumerate(feats, 1))
     p3 = (f'<section class="page paper inner">{runhead(name, "the lay of the land")}'
           f'<div class="mapbox">{om}</div>{legend_html(set(), route_label="Named trail")}<ol class="flist">{flist}</ol></section>')
 
-    pages = []
+    pages = []; thumbs = []
     for i, x in enumerate(feats, 1):
         t = trails.get(x["id"])
         if not t or not t.get("card"):
@@ -799,6 +822,7 @@ def state_guide(s, trials=False):
             used_thumbs.add(ph["thumb"])
         uri = photo_uri(ph["thumb"], 1700, vignette=0.1) if ph else None
         if uri: cr.add(ph, c["name"])
+        thumbs.append(photo_uri(ph["thumb"], 420, vignette=0.05) if ph else None)
         m, used = trail_map(t, 104, 86, px_per_mm=6, cid=f"f{i}")
         where = c.get("region") if c.get("region") and c["region"] != "Trail lines" else name
         u = trail_url(c["id"], c["name"])
@@ -812,21 +836,28 @@ def state_guide(s, trials=False):
             + (f'<blockquote>{esc(pq)}</blockquote>' if pq else "")
             + f'<p>{esc(body)}</p>{bro_tip(t)}{facts_html(t, compact=True)}</div></div>'
             f'<div class="profile">{maps.profile_svg(t.get("profile"), 182, 24, compact=True)}</div>'
-            f'<div class="ffoot">{qr(u, 14)}<p><b>Full route, GPX and live map</b><br>{esc(u.replace("https://", ""))}</p><p class="pg">{esc(name.lower())} — {3 + i}</p></div></section>')
+            f'<div class="ffoot">{qr(u, 14)}<p><b>Full route, GPX and live map</b><br>{esc(u.replace("https://", ""))}</p><p class="pg">{esc(name.lower())} — {4 + i}</p></div></section>')
 
-    rows = "".join(f'<tr><td class="n">{x["id"]}</td><td><b>{esc(x["name"])}</b>{"<br><span>" + esc(x["region"]) + "</span>" if x.get("region") and x["region"] != "Trail lines" else ""}</td>'
-                   f'<td class="r">{fmt_km(x.get("km"))}</td><td class="r">{"+" + fmt_m(x.get("gain")) if x.get("gain") is not None else "–"}</td>'
-                   f'<td class="r">{fmt_m(x.get("max_ele"))}</td><td>{esc((x.get("difficulty") or "–").lower())}</td><td>{esc((x.get("best_months") or "–").lower())}</td></tr>' for x in lst)
-    idx = (f'<section class="flow"><h2 class="idxh">every named trail<br><em>in {esc(name)}.</em></h2>'
-           f'<p class="small">In our pick order. Open any of them at {esc(SITE.replace("https://", ""))}/trail/<i>number</i>.</p>'
-           f'<table class="idx"><thead><tr><th class="n">No.</th><th>Trail</th><th class="r">Distance</th><th class="r">Climb</th><th class="r">High</th><th>Grade</th><th>Best</th></tr></thead><tbody>{rows}</tbody></table>'
-           f'<div class="endcard">{SAFETY}<div class="credits-block">{cr.html()}{DATA_CREDITS}</div></div></section>')
+    import magpages
+    nf = len(pages); after = 5 + nf
+    pk = magpages.picker_page(R, name, feats, lst, 5)
+    big = len(feats) >= 4  # small states get a slimmer issue: no charts with one dot in them
+    extra_pages = [pk if big else "", magpages.season_page(R, name, feats, lst) if big else "", magpages.kit_page(R, name), magpages.notes_page(R, name)]
+    extra_titles = ["Pick your trail", "When to go", "Before you go", "Field notes"]
+    extra = [(5 - 2, "In numbers"), (4, "The map")] + [(after + j, t) for j, (pg_, t) in enumerate(zip(extra_pages, extra_titles)) if pg_]
+    if len(lst) > len(feats):
+        extra += [(after + len([p for p in extra_pages if p]), "Every trail, to tick off")]
+    contents = magpages.contents_page(R, name, feats, thumbs, 5, extra) if feats else ""
+    if not feats:  # nothing to list: shift the page numbers the cover would print
+        pass
+    idx = (magpages.checklist(R, name, lst, SITE) if len(lst) > len(feats) else "") + (f'<section class="flow"><div class="endcard">{SAFETY}<div class="credits-block">{cr.html()}{DATA_CREDITS}</div></div></section>')
     bov = overlay_svg(96, 112, ob, polys=outline, routes=[x.get("line") for x in lst], stroke=INK, cid="bk")
-    back = (f'<section class="page back">{star(150, ink=True, cls="bstar")}<div class="bmap">{bov}</div><h2>the hills<br>are calling.</h2>'
-            f'<p class="bsub">All of {esc(name)} on the live map. Filter by length, climb and difficulty, see photos and download GPX for every route. Free, no sign-up.</p>'
+    back = (f'<section class="page back">{star(150, ink=True, cls="bstar")}<div class="bmap">{bov}</div><h2>see it all<br>on the map.</h2>'
+            f'<p class="bsub">Every trail in {esc(name)} on the live map, with photos and GPX downloads. Free, no sign-up.</p>'
             f'<div class="bqr">{qr(url, 34)}<p>{esc(url.replace("https://", ""))}</p></div>'
             f'<div class="bfoot"><span>Bro Knows A Trail</span><span>{esc(EDITION)}</span>{barcode(s + "back", color=INK)}</div></section>')
-    return to_pdf(page_doc(f"{name} · Trail guide", p1 + p2 + p3 + "".join(pages) + idx + back, covers.CSS + covers.CSS2 + covers.CSS4))
+    return to_pdf(page_doc(f"{name} · Trail guide", p1 + contents + p2 + p3 + "".join(pages) + "".join(p for p in extra_pages if p) + idx + back,
+                           covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS + magpages.CSS))
 
 
 if __name__ == "__main__":
