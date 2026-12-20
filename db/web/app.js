@@ -184,7 +184,7 @@ document.querySelectorAll('.tabs button[data-tab]').forEach(b=>b.onclick=()=>goT
 function goTab(t){S.home=false;setView('list');setTab(t);if(location.hash)location.hash='';else route(true)}
 function setRegion(v){S.coll=v;S.home=false;const a=S.areas.find(x=>x.collection===v);if(a)map.fitBounds([[a.x1,a.y1],[a.x2,a.y2]],{padding:60,maxZoom:11,duration:900})}
 function saveBtn(id){const b=el('button','save'+(SAVED.has(id)?' on':''));b.setAttribute('aria-label','Save trail');b.setAttribute('aria-pressed',SAVED.has(id));b.append(sv('svg',{viewBox:'0 0 24 24'}));b.firstChild.append(sv('path',{d:'M6 3h12v18l-6-4.5L6 21z','stroke-linejoin':'round'}));
-  b.onclick=e=>{e.stopPropagation();SAVED.has(id)?SAVED.delete(id):SAVED.add(id);localStorage.setItem('bkat.saved',JSON.stringify([...SAVED]));document.querySelectorAll('.save[data-id="'+id+'"]').forEach(x=>{x.classList.toggle('on',SAVED.has(id));x.setAttribute('aria-pressed',SAVED.has(id))});savedCount()};b.dataset.id=id;return b}
+  b.onclick=e=>{e.stopPropagation();SAVED.has(id)?SAVED.delete(id):SAVED.add(id);localStorage.setItem('bkat.saved',JSON.stringify([...SAVED]));offline(id,SAVED.has(id));document.querySelectorAll('.save[data-id="'+id+'"]').forEach(x=>{x.classList.toggle('on',SAVED.has(id));x.setAttribute('aria-pressed',SAVED.has(id))});savedCount()};b.dataset.id=id;return b}
 function savedCount(){$('#savedn').textContent=SAVED.size||''}savedCount();
 function ms(cls,cap,big,unit){const m=el('div','ms '+cls);m.append(el('i',null,cap),el('b',null,big),el('small',null,unit));return m}
 
@@ -541,6 +541,7 @@ async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){lo
   const A=el('div','acts'),g=el('a','btn pri','Directions to start');g.href=`https://www.google.com/maps/dir/?api=1&destination=${r.start[1]},${r.start[0]}`;g.target='_blank';g.rel='noopener';
   const x=el('button','btn','Download GPX');x.onclick=()=>gpx(name,r.geom);const s=el('button','btn','Copy link');s.onclick=()=>{navigator.clipboard?.writeText(c.named&&c.name?location.origin+'/trail/'+c.id+'-'+((c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''))||'trail'):location.href);s.textContent='Link copied'};
   const z=el('button','btn','Zoom to trail');z.onclick=()=>map.fitBounds([[c.bbox[0],c.bbox[1]],[c.bbox[2],c.bbox[3]]],{padding:pad(),maxZoom:15});A.append(g,x,z);
+  {const ob=el('span','offl','Saved for offline use');ob.dataset.id=c.id;ob.hidden=true;A.append(ob);if(window.caches)caches.open('bkat-data').then(k=>k.match('/offline/'+c.id)).then(h=>{if(h)ob.hidden=false}).catch(()=>{})}
   if(r.profile&&r.profile.length>3){const v=el('button','btn','See it in 3D'),f=el('button','btn','Fly the route');f.setAttribute('aria-pressed','false');v.onclick=()=>view3d(r.profile,c.bbox);f.onclick=()=>flyRoute(r.profile,c.bbox,f);A.append(v,f)}
   A.append(s);B.append(A);Trek.attach(A,r,c);
   const grade=c.gain>=50&&c.km>0?Math.round(c.gain/(c.km*10)):0;
@@ -689,3 +690,19 @@ function mfull(on){const b=document.body,t=document.getElementById('mtog'),L=S.v
 
 /* count trail and place views (cookie-free GoatCounter on our own server) */
 addEventListener('hashchange',()=>{const m=location.hash.match(/^#([tp])\/(\d+)/);if(m&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.host+'/'+(m[1]==='t'?'trail':'place')+'/'+m[2]})});
+
+/* offline saved trails (#110): a service worker keeps each saved trail's data, photos and map tiles */
+function tileTemplates(){const T=[],add=(n,a,b)=>{const src=map.getSource(n);if(src&&src.tiles&&src.tiles[0])T.push({url:src.tiles[0],minzoom:a,maxzoom:b})};
+  add('omt',9,14);add('trails',10,14);add('feat',11,14);add('places',10,14);return T}
+function offline(id,on){const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!sw)return;
+  sw.postMessage(on?{type:'offline-save',id,templates:tileTemplates()}:{type:'offline-drop',id})}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1')){
+  navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+    // saved before offline existed? store them now, a few at a time
+    const c=await caches.open('bkat-data');const todo=[];for(const id of SAVED)if(!await c.match('/offline/'+id))todo.push(id);
+    const go=()=>{const id=todo.shift();if(id==null)return;offline(id,true);setTimeout(go,4000)};
+    if(navigator.serviceWorker.controller)map.loaded()?go():map.once('idle',go)}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='offline-ready'){const b=document.querySelector('.dbody .offl[data-id="'+e.data.id+'"]');if(b)b.hidden=false}});
+}
+addEventListener('offline',()=>document.documentElement.classList.add('is-offline'));addEventListener('online',()=>document.documentElement.classList.remove('is-offline'));
+if(!navigator.onLine)document.documentElement.classList.add('is-offline');
