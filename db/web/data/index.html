@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The data: trails, wildlife and surf for the whole world, and how it is served | Bro Knows A Spot</title>
-<meta name="description" content="One open database behind Bro Knows A Spot: 310,000+ curated trails in 103 countries, a wildlife catalogue of 1.1 million species across 46,000 reserves, and a surf atlas of 5,700 breaks. Live counts, the PostGIS schema, real query plans and vector tiles decoded in your browser.">
+<meta name="description" content="One open database behind Bro Knows A Spot: 310,000+ curated trails in 103 countries, a wildlife catalogue of 1.1 million species across 63,000 reserves, and a surf atlas of 5,700 breaks. Live counts, the PostGIS schema, real query plans and vector tiles decoded in your browser.">
 <link rel="canonical" href="https://trails.broknowsaspot.online/data/">
 <meta name="theme-color" content="#0E120F">
 <link rel="icon" href="/brand/favicon-cream-32.png" type="image/png">
@@ -347,7 +347,7 @@ section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08r
     <h2>How a line becomes a trail.</h2>
     <p class="lede">Open data arrives as millions of unconnected line pieces. Six steps turn it into trails with a measured climb.</p>
     <div class="pipe" id="pipe"><div class="rail" aria-hidden="true"><i id="rail"></i></div>
-      <div class="step" data-n="1"><h3>Pull every footpath from OpenStreetMap</h3><p>Paths, tracks, steps, bridleways and hiking routes for 90+ countries across Asia, Africa, Europe, the Americas and Oceania, extracted from Geofabrik OpenStreetMap PBFs and enriched with official state forest department trail metadata.</p></div>
+      <div class="step" data-n="1"><h3>Pull every footpath from OpenStreetMap</h3><p>Paths, tracks, steps, bridleways and hiking routes for 100+ countries across Asia, Africa, Europe, the Americas and Oceania, extracted from Geofabrik OpenStreetMap PBFs and enriched with official state forest department trail metadata.</p></div>
       <div class="step" data-n="2"><h3>Throw out what is not a trail</h3><p>City footpaths are dropped by testing the midpoint of each way against a built-up area mask. Designated cycle ways, mountain bike tracks, private and indoor ways go too.</p>
         <pre class="mono">where not exists (
   select 1 from osm_urban u
