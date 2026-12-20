@@ -475,6 +475,23 @@ function openDoc(k){setView('doc');const D=$('#doc');D.textContent='';const nav=
 
 /* ---------- detail pages ---------- */
 function stat(v,l){const d=el('div');d.append(el('strong',null,v),el('span',null,l));return d}
+const TAGS={'trail-clear':'Trail clear','overgrown':'Overgrown','slippery':'Slippery','leeches':'Leeches','water-ok':'Water on the way','water-dry':'Water sources dry','permit-needed':'Permit needed','guide-needed':'Guide needed','crowded':'Crowded','closed':'Closed'};
+function conds(B,id){const W=el('section','conds');W.append(el('h4',null,'Trail conditions'));const L=el('div','creps');W.append(L);B.append(W);
+  const show=()=>api('trail_reports',{tid:id}).then(rs=>{L.textContent='';if(!rs.length){L.append(el('p','dim','No reports yet. Walked it lately? Tell the next person what to expect.'));return}
+    rs.slice(0,5).forEach(x=>{const d=el('div','crep'),t=el('div','ctags');(x.tags||[]).forEach(k=>t.append(el('span','ctag'+(k==='closed'?' bad':''),TAGS[k]||k)));d.append(t);if(x.note)d.append(el('p',null,x.note));d.append(el('small',null,'Walked '+x.walked+' · posted '+x.ago));L.append(d)})}).catch(()=>{});
+  show();
+  const open=el('button','btn','I walked this trail');open.type='button';W.append(open);
+  open.onclick=()=>{open.remove();const F=el('form','cform');const sel=new Set();
+    const G=el('div','ctags cpick');Object.entries(TAGS).forEach(([k,v])=>{const b=el('button','ctag',v);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k))};G.append(b)});
+    const lw=el('label',null,'When did you walk it?'),wd=el('input');wd.type='date';const today=new Date().toISOString().slice(0,10);wd.max=today;wd.value=today;wd.min=new Date(Date.now()-365*864e5).toISOString().slice(0,10);lw.append(wd);
+    const ln=el('label',null,'Anything the next person should know? (optional)'),nt=el('textarea');nt.maxLength=280;nt.rows=3;nt.placeholder='Leeches after the first stream, gate opens at 6 am, water at the temple…';ln.append(nt);
+    const msg=el('p','cmsg');msg.setAttribute('role','status');const go=el('button','btn pri','Post report');go.type='submit';
+    F.append(el('p','dim','Pick what you saw. No sign-up; we do not store who you are. Links and phone numbers are not allowed.'),G,lw,ln,go,msg);
+    F.onsubmit=async e=>{e.preventDefault();go.disabled=true;msg.textContent='Posting…';
+      try{const r=await fetch('api/rpc/report_trail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tid:id,tags:[...sel],note:nt.value.trim()||null,walked:wd.value||null})});
+        const j=await r.json();if(j.ok){F.replaceWith(el('p','cmsg ok','Thanks, your report is up. It helps the next person.'));show()}else{msg.textContent=j.why||'Could not post that. Try again.';go.disabled=false}}
+      catch(err){msg.textContent='Could not post right now. Check your connection and try again.';go.disabled=false}};
+    W.append(F);G.querySelector('button').focus()}}
 function xnear(B,pt,id){if(!pt)return;const X=el('div','xnear');B.append(X);
   api('xsite_near',{lon:pt[0],lat:pt[1],here:'trail',skip:id}).then(j=>{const L=[['reserves','Wildlife reserves nearby',x=>(x.km<.5?'Right here':x.km+' km away')+' · '+x.kind],['breaks','Surf breaks nearby',x=>x.km+' km away'+(x.type?' · '+x.type+' break':'')]];
    L.forEach(([k,h,sub])=>{if(!j[k]||!j[k].length)return;X.append(el('h4',null,h));const g=el('div','pois');j[k].forEach(x=>{const a=el('a','poi xn');a.href=x.url;a.target='_blank';a.rel='noopener';const t=el('div');t.append(el('b',null,x.name),el('small',null,sub(x)));a.append(t);g.append(a)});X.append(g)});
@@ -557,6 +574,7 @@ async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){lo
   along(B,feats,r.profile);climate(B,r);B.append(wxb);weather(wxb,r.start[1],r.start[0]);wikiStory(B,r);
   if(r.places.length){B.append(el('h4',null,'On and near this trail'));const p=el('div','pois');r.places.forEach(q=>p.append(poi(q)));B.append(p)}
   if(r.nearby.length){B.append(el('h4',null,'Nearby trails'));const n=el('div','grid tight');const sn=new Set([name]);r.nearby.filter(q=>!q.name||!sn.has(q.name)&&sn.add(q.name)).forEach(q=>n.append(tcard(q)));if(n.children.length)B.append(n);else B.lastChild.remove()}
+  if(c.named)conds(B,c.id);
   xnear(B,r.start,c.id);
   B.append(el('div','note','Route data from OpenStreetMap contributors. Not checked on the ground: confirm access, permits and conditions before you go.'));f.append(B);show(f);sectionNav(B);
   clearSel();map.getSource('sel').setData({type:'Feature',properties:{color:col},geometry:r.geom});const P=r.geom.coordinates;

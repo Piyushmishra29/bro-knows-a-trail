@@ -246,3 +246,51 @@ create or replace function api.plan_resolve(items text) returns json language sq
   select api.plan_item(left(x,1),substr(x,2)) j, o from unnest(string_to_array(left(items,2000),',')) with ordinality u(x,o)
   where x ~ '^[trb][a-z0-9-]{1,120}$' and (left(x,1)='b' or substr(x,2) ~ '^\d{1,9}$') limit 30) s where j is not null $$;
 grant execute on function api.plan_item(text,text), api.plan_near(float8,float8,int), api.plan_search(text), api.plan_resolve(text) to web_anon;
+
+-- #111: trail check-ins and conditions. Anyone can post; nothing personal is stored (the address is kept only as a salted hash for rate limits).
+create table if not exists trail_reports (
+ id bigserial primary key, trail_id int not null references trails(id) on delete cascade,
+ tags text[] not null default '{}', note text, walked_on date, created_at timestamptz not null default now(),
+ who text not null, hidden boolean not null default false);
+create index if not exists trail_reports_trail on trail_reports (trail_id, created_at desc) where not hidden;
+create index if not exists trail_reports_who on trail_reports (who, created_at desc);
+revoke all on trail_reports from public, web_anon;
+
+create or replace function api.report_tags() returns text[] language sql immutable as $$
+ select array['trail-clear','overgrown','slippery','leeches','water-ok','water-dry','permit-needed','guide-needed','crowded','closed'] $$;
+
+create or replace function api.trail_reports(tid int) returns json language sql stable security definer set search_path=public,api as $$
+ select coalesce(json_agg(json_build_object('tags',tags,'note',note,'walked',to_char(walked_on,'Mon YYYY'),'ago',
+   case when now()-created_at<interval '1 day' then 'today' when now()-created_at<interval '2 days' then 'yesterday'
+        when now()-created_at<interval '30 days' then extract(day from now()-created_at)::int||' days ago'
+        else to_char(created_at,'Mon YYYY') end) order by created_at desc),'[]')
+ from (select * from trail_reports where trail_id=tid and not hidden and created_at>now()-interval '18 months' order by created_at desc limit 12) r $$;
+
+create or replace function api.report_trail(tid int, tags text[] default '{}', note text default null, walked date default null)
+returns json language plpgsql volatile security definer set search_path=public,api as $$
+declare h json := coalesce(nullif(current_setting('request.headers',true),''),'{}')::json; ip text; v_who text; n text; t text[];
+begin
+ ip := coalesce(nullif(split_part(h->>'x-forwarded-for',',',1),''),h->>'x-real-ip','unknown');
+ v_who := encode(sha256(convert_to(trim(ip)||coalesce(current_setting('app.report_salt',true),'bkat'),'UTF8')),'hex');
+ if not exists (select 1 from trails where id=tid and named) then return json_build_object('ok',false,'why','This trail cannot take reports.'); end if;
+ select coalesce(array_agg(distinct x),'{}') into t from unnest(coalesce(tags,'{}')) x where x = any(api.report_tags());
+ n := nullif(btrim(regexp_replace(coalesce(note,''),'\s+',' ','g')),'');
+ if n is not null and length(n)>280 then return json_build_object('ok',false,'why','Keep the note under 280 characters.'); end if;
+ if n ~* '(https?://|www\.|\.(com|in|net|org|io)\b|@[a-z0-9-]+\.|\d[\d\s-]{8,}\d)' then return json_build_object('ok',false,'why','Notes cannot include links, emails or phone numbers.'); end if;
+ if n is null and cardinality(t)=0 then return json_build_object('ok',false,'why','Pick at least one condition or write a short note.'); end if;
+ if walked is not null and (walked>current_date or walked<current_date-365) then walked := null; end if;
+ if (select count(*) from trail_reports where trail_reports.who=v_who and created_at>now()-interval '1 hour')>=5
+  or (select count(*) from trail_reports where trail_reports.who=v_who and created_at>now()-interval '1 day')>=20
+  or exists (select 1 from trail_reports where trail_reports.who=v_who and trail_id=tid and created_at>now()-interval '12 hours')
+ then return json_build_object('ok',false,'why','Thanks, we already have your report. Try again later.'); end if;
+ insert into trail_reports(trail_id,tags,note,walked_on,who) values (tid,t,n,coalesce(walked,current_date),v_who);
+ return json_build_object('ok',true);
+end $$;
+revoke all on function api.report_trail(int,text[],text,date) from public;
+grant execute on function api.report_trail(int,text[],text,date), api.trail_reports(int), api.report_tags() to web_anon;
+
+-- moderation (run by hand): select * from trail_reports order by id desc limit 50;  update trail_reports set hidden=true where id=...;
+create or replace function api.report_label(k text) returns text language sql immutable as $$
+ select case k when 'trail-clear' then 'Trail clear' when 'overgrown' then 'Overgrown' when 'slippery' then 'Slippery' when 'leeches' then 'Leeches'
+  when 'water-ok' then 'Water on the way' when 'water-dry' then 'Water sources dry' when 'permit-needed' then 'Permit needed'
+  when 'guide-needed' then 'Guide needed' when 'crowded' then 'Crowded' when 'closed' then 'Closed' else k end $$;

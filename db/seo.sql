@@ -73,6 +73,9 @@ begin
   ||'<ul class="along">'||coalesce('<li>Surface: '||api.h(t.surface)||'</li>','')||coalesce('<li>Total descent: '||t.descent_m||' m</li>','')
   ||case when coalesce(t.water_count,0)+coalesce(t.camp_count,0)+coalesce(t.viewpoint_count,0)>0 then '<li>Mapped along the way: '||concat_ws(', ',nullif(t.water_count,0)||' water point'||case when t.water_count>1 then 's' else '' end,nullif(t.camp_count,0)||' campsite'||case when t.camp_count>1 then 's' else '' end,nullif(t.viewpoint_count,0)||' viewpoint'||case when t.viewpoint_count>1 then 's' else '' end)||'</li>' else '' end
   ||coalesce('<li>Nearest village: '||api.h(t.nearest_town)||'</li>','')||'</ul>'
+  ||coalesce((select '<h2>Latest reports from walkers</h2><ul class="list">'||string_agg('<li><span>'||api.h(coalesce(nullif(array_to_string(array(select api.report_label(x) from json_array_elements_text(r->'tags') x),', '),''),'Report'))
+      ||coalesce(': '||api.h(r->>'note'),'')||'</span><span>walked '||api.h(r->>'walked')||'</span></li>','')||'</ul>'
+     from (select r from json_array_elements(api.trail_reports(t.id)) r limit 5) z having count(*)>0),'')
   ||'<h2>Questions about the '||api.h(kw)||'</h2>'||coalesce(faq,'')
   ||coalesce('<h2>Trails nearby</h2><ul class="list">'||near||'</ul>','')
   ||coalesce('<h2>Also near here</h2><p class="lede">From our other guides: trails, wildlife reserves and surf breaks close by.</p>'||api.xsite_near_html(st_x(st),st_y(st),'trail',t.id),'')
