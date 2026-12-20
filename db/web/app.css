@@ -766,3 +766,4 @@ body.trekking .mapctl,body.trekking .legend,body.trekking #mapwrap .maplibregl-c
 .ctabs .chip[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:var(--cream)}
 .ctabs .chip[aria-pressed=true] small{opacity:.85}
 @media (max-width:640px){.cindex{columns:1}.cbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-.8rem -1.3rem 1.2rem;padding:0 1.3rem .2rem}.cbar::-webkit-scrollbar{display:none}.ctabs{flex-wrap:nowrap}.ctabs .chip,.cshuf{flex:none}.cshuf{margin-left:0}}
+a.poi{color:inherit;text-decoration:none}a.poi:hover b{color:var(--acc,#63C48C)}

@@ -475,6 +475,10 @@ function openDoc(k){setView('doc');const D=$('#doc');D.textContent='';const nav=
 
 /* ---------- detail pages ---------- */
 function stat(v,l){const d=el('div');d.append(el('strong',null,v),el('span',null,l));return d}
+function xnear(B,pt,id){if(!pt)return;const X=el('div','xnear');B.append(X);
+  api('xsite_near',{lon:pt[0],lat:pt[1],here:'trail',skip:id}).then(j=>{const L=[['reserves','Wildlife reserves nearby',x=>(x.km<.5?'Right here':x.km+' km away')+' · '+x.kind],['breaks','Surf breaks nearby',x=>x.km+' km away'+(x.type?' · '+x.type+' break':'')]];
+   L.forEach(([k,h,sub])=>{if(!j[k]||!j[k].length)return;X.append(el('h4',null,h));const g=el('div','pois');j[k].forEach(x=>{const a=el('a','poi xn');a.href=x.url;a.target='_blank';a.rel='noopener';const t=el('div');t.append(el('b',null,x.name),el('small',null,sub(x)));a.append(t);g.append(a)});X.append(g)});
+   if(!X.children.length)X.remove()}).catch(()=>X.remove())}
 function gpx(name,geom){const x='<?xml version="1.0"?>\n<gpx version="1.1" creator="bro-knows-a-trail" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>'+name.replace(/[<&>]/g,'')+'</name>'+geom.coordinates.map(p=>'<trkseg>'+p.map(c=>`<trkpt lat="${c[1]}" lon="${c[0]}"/>`).join('')+'</trkseg>').join('')+'</trk></gpx>';
   const a=el('a');a.href=URL.createObjectURL(new Blob([x],{type:'application/gpx+xml'}));a.download=name.replace(/[^\w]+/g,'-').toLowerCase()+'.gpx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function chart(prof,color,feats){const W=640,H=190,P={l:44,r:8,t:14,b:24},box=el('div','chart'),tip=el('div','tip','Hover to trace the route'),svg=sv('svg',{viewBox:`0 0 ${W} ${H}`});
@@ -552,6 +556,7 @@ async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){lo
   along(B,feats,r.profile);climate(B,r);B.append(wxb);weather(wxb,r.start[1],r.start[0]);wikiStory(B,r);
   if(r.places.length){B.append(el('h4',null,'On and near this trail'));const p=el('div','pois');r.places.forEach(q=>p.append(poi(q)));B.append(p)}
   if(r.nearby.length){B.append(el('h4',null,'Nearby trails'));const n=el('div','grid tight');const sn=new Set([name]);r.nearby.filter(q=>!q.name||!sn.has(q.name)&&sn.add(q.name)).forEach(q=>n.append(tcard(q)));if(n.children.length)B.append(n);else B.lastChild.remove()}
+  xnear(B,r.start,c.id);
   B.append(el('div','note','Route data from OpenStreetMap contributors. Not checked on the ground: confirm access, permits and conditions before you go.'));f.append(B);show(f);sectionNav(B);
   clearSel();map.getSource('sel').setData({type:'Feature',properties:{color:col},geometry:r.geom});const P=r.geom.coordinates;
   if(P.length===1){mk('s',P[0][0]);mk('e',P[0][P[0].length-1])}

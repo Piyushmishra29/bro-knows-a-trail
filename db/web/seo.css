@@ -28,3 +28,4 @@ summary{cursor:pointer;padding:.75rem 0;font-weight:700}details p{margin:0 0 .9r
 .top nav a{white-space:nowrap}
 @media(max-width:34rem){.top{padding:.7rem .9rem;gap:.6rem}.top .logo img{width:min(8.5rem,34vw)}.top nav{gap:.75rem;font-size:.82rem}}
 html,body{overflow-x:clip}
+h3{margin:1.6rem 0 .5rem;font-size:1.05rem;color:#E8E4D8;font-weight:700}

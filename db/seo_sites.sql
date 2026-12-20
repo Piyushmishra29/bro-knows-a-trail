@@ -157,6 +157,7 @@ begin
   ||case when coalesce(p.trails_count,0)>0 then '<p>'||p.trails_count||' mapped walking trails run through or beside it. <a href="https://trails.broknowsaspot.online/" rel="noopener">See them on the trail map</a>.</p>' else '' end
   ||'<h2>Questions about '||api.h(p.name)||'</h2>'||coalesce(faq,'')
   ||coalesce('<h2>Reserves nearby</h2><ul class="list">'||near||'</ul>','')
+  ||coalesce('<h2>Also near here</h2><p class="lede">From our other guides: trails, wildlife reserves and surf breaks close by.</p>'||api.xsite_near_html(st_x(c),st_y(c),'reserve',p.id),'')
   ||'<p class="more"><a href="/reserves/'||api.slug(p.country)||'">All parks and reserves in '||api.h(p.country)||'</a></p></section>';
  return api.seo_page('wildlife',ttl,d,path,p.photo_url,ld,body);
 end $$;
@@ -232,6 +233,7 @@ begin
   ||coalesce('<h2>Surf schools and shops nearby</h2><ul class="list">'||sch||'</ul>','')
   ||'<h2>Questions about '||api.h(b.name)||'</h2>'||coalesce(faq,'')
   ||coalesce('<h2>Breaks nearby</h2><ul class="list">'||near||'</ul>','')
+  ||coalesce('<h2>Also near here</h2><p class="lede">From our other guides: trails, wildlife reserves and surf breaks close by.</p>'||api.xsite_near_html(b.lon,b.lat,'break',b.id),'')
   ||'<p class="more"><a href="/region/'||api.h(b.region_slug)||'">All surf breaks in '||api.h(coalesce(r.name,b.country))||'</a></p></section>';
  return api.seo_page('surf',ttl,d,path,b.photo_url,ld,body);
 end $$;
