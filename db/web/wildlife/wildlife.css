@@ -661,3 +661,8 @@ body.at-hero #top>.search{opacity:0;pointer-events:none}
   .range-key .pg-back{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){.rsv{transition:none}}
+
+/* record opening: static placeholder rows under the known photo and name */
+.sh-wait{display:grid;gap:.7rem;max-width:60rem}
+.sh-wait i{display:block;height:1rem;border-radius:.3rem;background:rgba(242,233,206,.08)}
+.sh-wait i:nth-child(1){height:3.4rem}.sh-wait i:nth-child(2){width:82%}.sh-wait i:nth-child(3){width:64%}.sh-wait i:nth-child(4){height:9rem}

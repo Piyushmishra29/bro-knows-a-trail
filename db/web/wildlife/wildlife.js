@@ -681,6 +681,43 @@ function climateSVG(cm){
   return `<svg class="clim-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly temperature and rainfall">${bars}<polyline fill="none" stroke="#D97724" stroke-width="2.4" points="${maxL}"/><polyline fill="none" stroke="#2C7A82" stroke-width="2" stroke-dasharray="4 3" points="${minL}"/>${lbls}</svg>`;
 }
 
+const PEND={s:new Map(),p:new Map()};
+function getSpecies(tid){
+  if(S.spCache.has(tid))return Promise.resolve(S.spCache.get(tid));
+  if(!PEND.s.has(tid))PEND.s.set(tid,api('wildlife_species',{tid}).then(s=>{S.spCache.set(tid,s);return s}).finally(()=>PEND.s.delete(tid)));
+  return PEND.s.get(tid);
+}
+function getPark(id){
+  if(S.parkCache.has(id))return Promise.resolve(S.parkCache.get(id));
+  if(!PEND.p.has(id))PEND.p.set(id,api('wildlife_park',{pid:id}).then(p=>{S.parkCache.set(id,p);return p}).finally(()=>PEND.p.delete(id)));
+  return PEND.p.get(id);
+}
+{
+  let hov=0;
+  const ahead=e=>{
+    const el=e.target.closest&&e.target.closest('[data-tid],[data-pid]');if(!el)return;
+    const tid=+el.dataset.tid,pid=+el.dataset.pid;
+    const go=()=>{if(tid)getSpecies(tid).catch(()=>{});else if(pid)getPark(pid).catch(()=>{})};
+    clearTimeout(hov);
+    if(e.type==='touchstart')go();else hov=setTimeout(go,70);
+  };
+  document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')ahead(e)},{passive:true});
+  document.addEventListener('touchstart',ahead,{passive:true});
+}
+// what a card already shows, so a record can open before its data arrives
+function shellFrom(sel,word){
+  let img='',name='';
+  for(const el of document.querySelectorAll(sel)){
+    if(el.closest('#sheet .panel'))continue;
+    const i=el.matches('img')?el:el.querySelector('img');
+    if(i&&(i.currentSrc||i.src)){img=i.currentSrc||i.src;name=i.alt||'';break}
+  }
+  return `<button class="sh-close" data-close aria-label="Close">×</button>
+    <div class="sh-hero" style="min-height:15.5rem">${img?`<img src="${esc(img)}" alt="" style="opacity:.85">`:''}
+      <div class="sh-hbody"><h2>${esc(name||'Loading '+word)}</h2><p>${name?'Loading '+word+'…':'\u00a0'}</p></div></div>
+    <div class="sh-sec sh-wait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
+}
+let openTok=0;
 async function openPark(id){
   destroyMiniMap();
   S.selId=id;
@@ -688,10 +725,11 @@ async function openPark(id){
   renderParkList();
   const sh=$('#sheet'),panel=sh.querySelector('.panel');
   sh.hidden=false;document.body.classList.add('lock');
-  panel.innerHTML='<div style="padding:2rem;color:var(--dim)">Loading reserve profile…</div>';
+  const tok=++openTok;
+  if(!S.parkCache.has(id)){panel.innerHTML=shellFrom(`[data-pid="${id}"]`,'reserve');sh.scrollTop=0;panel.scrollTop=0}
   try{
-    let p=S.parkCache.get(id);
-    if(!p){p=await api('wildlife_park',{pid:id});S.parkCache.set(id,p)}
+    const p=await getPark(id);
+    if(tok!==openTok)return;
     if(S.map&&p.bbox){
       const [x1,y1,x2,y2]=p.bbox;
       S.map.getSource('sel')?.setData({type:'Feature',geometry:{type:'Polygon',coordinates:[[[x1,y1],[x2,y1],[x2,y2],[x1,y2],[x1,y1]]]}});
@@ -824,6 +862,7 @@ async function openPark(id){
       }catch(e){st.textContent='Could not reach iNaturalist right now.'}
     };
   }catch(e){
+    if(tok!==openTok)return;
     panel.innerHTML=`<button class="sh-close" data-close aria-label="Close">×</button><div style="padding:2rem;color:var(--cr)">Could not load reserve (${esc(e.message)}).</div>`;
   }
 }
@@ -856,10 +895,11 @@ async function openSpecies(tid){
   setRoute(`#s/${tid}`);
   const sh=$('#sheet'),panel=sh.querySelector('.panel');
   sh.hidden=false;document.body.classList.add('lock');
-  panel.innerHTML='<div style="padding:2rem;color:var(--dim)">Loading species field card…</div>';
+  const tok=++openTok;
+  if(!S.spCache.has(tid)){panel.innerHTML=shellFrom(`[data-tid="${tid}"]`,'species');sh.scrollTop=0;panel.scrollTop=0}
   try{
-    let s=S.spCache.get(tid);
-    if(!s){s=await api('wildlife_species',{tid});S.spCache.set(tid,s)}
+    const s=await getSpecies(tid);
+    if(tok!==openTok)return;
     if(!s||!s.taxon_id)throw new Error('Species not found');
     const regs=Array.isArray(s.regions)?s.regions:[];
     const parks=Array.isArray(s.parks)?s.parks:[];
@@ -1111,6 +1151,7 @@ async function openSpecies(tid){
         }).join('');
       }).catch(()=>{const obsBox=$('#sp-obs');if(obsBox)obsBox.innerHTML='<span style="font-size:.8rem;color:var(--dim)">Could not reach iNaturalist right now.</span>'});
   }catch(e){
+    if(tok!==openTok)return;
     panel.innerHTML=`<button class="sh-close" data-close aria-label="Close">×</button><div style="padding:2rem;color:var(--cr)">Could not load species (${esc(e.message)}).</div>`;
   }
 }
@@ -1785,17 +1826,21 @@ $$('#tx-gtabs button').forEach(b=>b.onclick=()=>{
   loadTaxonomyArchive(true);
 });
 loadNearby(S.nearLat,S.nearLon,S.nearLabel);
-Promise.all([api('wildlife_stats'),api('wildlife_regions'),api('wildlife_globe_index'),api('wildlife_spotlight').catch(()=>null)]).then(([st,regs,gidx,spot])=>{
+const whenGlobe=fn=>{if(!S.gmap)return;if(S.gmap.isStyleLoaded())fn();else S.gmap.on('load',fn)};
+Promise.all([api('wildlife_stats'),api('wildlife_regions')]).then(([st,regs])=>{
   S.stats=st;S.regions=regs||[];
-  S.globeIdx=Array.isArray(gidx)?gidx:[];
-  S.globeMap=new Map(S.globeIdx.map(p=>[p.id,p]));
   renderStats(st);
   renderRegionStrip();
-  renderSpotlight(spot);
   loadTaxonomyArchive(true);
-  if(S.gmap&&S.gmap.isStyleLoaded()){updateGlobeRegions();if(S.gMonth>=0||S.gRange)updateGlobeOverlay(false)}
-  else if(S.gmap)S.gmap.on('load',()=>{updateGlobeRegions();if(S.gMonth>=0||S.gRange)updateGlobeOverlay(false)});
+  whenGlobe(updateGlobeRegions);
   if(S.regions.length)loadRegionSpecies();
+}).catch(e=>console.error(e));
+api('wildlife_spotlight').catch(()=>null).then(renderSpotlight);
+// the reserve index is large: it only feeds the globe overlays, so nothing else waits for it
+api('wildlife_globe_index').then(gidx=>{
+  S.globeIdx=Array.isArray(gidx)?gidx:[];
+  S.globeMap=new Map(S.globeIdx.map(p=>[p.id,p]));
+  whenGlobe(()=>{if(S.gMonth>=0||S.gRange)updateGlobeOverlay(false)});
 }).catch(e=>console.error(e));
 loadParks(true);
 function routeHash(){
