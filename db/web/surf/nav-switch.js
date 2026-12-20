@@ -39,7 +39,7 @@
 #pswitch a[aria-current]{background:rgba(99,196,140,.13)}
 #pswitch a i{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.6rem;background:#1F6B47;color:#F2E9CE}
 #pswitch a[data-k=surf] i{background:#0F4C5C}
-#pswitch a[data-k=trips] i{background:#2C7A50}
+#pswitch a[data-k=trips] i{background:#F0A21E;color:#1A1206}#pswitch a[data-k=trips][aria-current]{background:rgba(240,162,30,.13)}#pswitch a[data-k=trips] em{color:#F0A21E}
 #pswitch a[data-k=wildlife] i{background:#3A4F2A}
 #pswitch a i svg{width:1.4rem;height:1.4rem}
 #pswitch a b{display:block;font:800 1.02rem/1.15 Archivo,system-ui,sans-serif;font-stretch:80%}

@@ -11,6 +11,10 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes: ["trails_pg:/var/lib/postgresql/data"]
     shm_size: 1g
+    # Tuned for the 4-core / 16 GB SSD server (defaults assume a tiny machine with spinning disks)
+    command: ["postgres", "-c", "shared_buffers=4GB", "-c", "effective_cache_size=10GB", "-c", "work_mem=32MB",
+              "-c", "maintenance_work_mem=1GB", "-c", "random_page_cost=1.1", "-c", "effective_io_concurrency=200",
+              "-c", "jit=off", "-c", "max_parallel_workers_per_gather=2", "-c", "wal_buffers=16MB"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U trails -d trails"]
       interval: 5s
