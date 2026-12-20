@@ -1854,9 +1854,7 @@ function jumpReserve(q){
   // the search also matches species names, so take the reserve whose own name carries the word
   const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   loadParks(true);
-  api('wildlife_parks',{q,lim:40}).then(res=>{
-    const its=(res&&res.items)||[],w=plain(q),named=its.filter(x=>plain(x.name).includes(w));
-    const p=named.find(x=>x.kind==='national_park')||named[0]||its[0];
+  const land=p=>{
     if(p){
       if(S.gmap){
         S.gspin=false;
@@ -1869,6 +1867,15 @@ function jumpReserve(q){
       if(!$('#sheet').hidden&&!/^#[ps]\//.test(location.hash))hideSheet();
       $('#explore').scrollIntoView({behavior:'smooth'});
     }
+  };
+  // the index the globe already holds answers at once; the search is the slow fallback
+  const w=plain(q),byArea=(a,b)=>(b.a||0)-(a.a||0);
+  const hits=(S.globeIdx||[]).filter(g=>plain(g.n).includes(w)).sort(byArea);
+  const g=hits.find(h=>h.k==='national_park')||hits[0];
+  if(g){land({id:g.id,name:g.n,kind:g.k,country:g.c,x:g.x,y:g.y});return}
+  api('wildlife_parks',{q,lim:40}).then(res=>{
+    const its=(res&&res.items)||[],named=its.filter(x=>plain(x.name).includes(w));
+    land(named.find(x=>x.kind==='national_park')||named[0]||its[0]);
   }).catch(()=>{if(!$('#sheet').hidden&&!/^#[ps]\//.test(location.hash))hideSheet()});
 }
 $$('#hchips button[data-jump]').forEach(b=>b.onclick=()=>jumpReserve(b.dataset.jump));
