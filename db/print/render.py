@@ -126,7 +126,9 @@ def photo_uri(url, max_px=1800, grade=True, **kw):
     return film.to_uri(film.grade(im, **kw) if grade else im)
 
 
-BAD_PHOTO = re.compile(r"view of earth|\biss0|nasa|\bmap\b|logo|diagram|sign ?board|\bsign\b|board|plaque|inscription|notice|poster|satellite|selfie|portrait|driving|\bcar\b|bus stand", re.I)
+BAD_PHOTO = re.compile(r"view of earth|\biss0|nasa|\bmap\b|logo|diagram|sign ?board|\bsign\b|board|plaque|inscription|notice|poster|satellite|selfie|portrait|driving|\bcar\b|bus stand"
+                       r"|caf[eé]|restaurant|hotel|lobby|interior|inside|\bshop|market|\bmall\b|\broom\b|kitchen|\bfood|dish|thali|menu|office|school|hospital|museum|"
+                       r"railway station|airport|wiki loves schools|\bward\b|toilet|parking|traffic", re.I)
 
 
 def best_photo(photos):
@@ -588,12 +590,83 @@ except (OSError, ValueError):
     EDITIONS = {}
 
 
+try:  # series books (cities, high altitude, Nepal, regional): frozen trail lists, numbered after the state issues
+    SERIES = {b["slug"]: b for b in json.load(open(os.path.join(HERE, "data", "series.json")))["books"]}
+except (OSError, ValueError, KeyError):
+    SERIES = {}
+
+
 def edition_of(slug):
     lst = EDITIONS.get("India") or []
     if slug in lst:
         return lst.index(slug) + 1
+    books = list(SERIES)
+    if slug in books:
+        return len(lst) + books.index(slug) + 1
     extra = [x["slug"] for x in (api("print_states", cn="India") or []) if x["slug"] not in lst]
-    return len(lst) + (extra.index(slug) + 1 if slug in extra else 0)
+    return len(lst) + len(books) + (extra.index(slug) + 1 if slug in extra else 0)
+
+
+CODE_PREFIX = re.compile(r"^(EST|ET|MT|TR)\s?\d+[a-z]?\s*[:\-–]\s*", re.I)
+
+
+# trekking companies' names are not part of a trail's name, and we don't print them
+OPERATORS = re.compile(r"\b(indiahikes|trek the himalayas|bikat adventures|thrillophilia|trekmunk|bmc trek|tth)\b\s*", re.I)
+SMALL = {"to", "of", "and", "the", "via", "from", "in", "on", "at", "ka", "ki", "ke", "se", "da", "la", "ri", "tso", "or"}
+# names that are not walks someone would choose: bits of town, farm and station, and placeholders
+NAME_BAD = re.compile(r"\b(basti|colony|campus|platform|walkaway|rice mill|cattle|foot?h?path|sarani|exclusively|private|college|school|"
+                      r"hospital|apartment|layout|society|sector|phase|block|plot|gate no|ward|restricted|closed|nonaktif|descent|marshrut|hiking route$|"
+                      r"main bund|mawatha)\b|\d+\s?km\b|^(trek|trail|hike|walk|loop|ghat|bandha|"
+                      r"trek route|trail route|hiking route|route|summit trail|nature trail)$|\w\(", re.I)
+
+
+def clean_name(n):
+    n = CODE_PREFIX.sub("", (n or "").strip())
+    n = OPERATORS.sub("", n).strip(" -–:")
+    n = re.sub(r"^jalur (pendakian )?", "", n, flags=re.I)  # Indonesian "climbing route": keep the mountain's name
+    n = re.sub(r"\s*,\s*", ", ", re.sub(r"\s+", " ", n))
+    if n.isupper() and len(n) > 4:  # "PANCHI KA PURA, KHANDER"
+        n = n.lower()
+    words = n.split(" ")
+    n = " ".join(w if (w[:1].isupper() or w[:1].isdigit() or (i and w in SMALL)) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+    return n
+
+
+def clean_list(lst):
+    """The trails a book may use: tidy names, no junk, no summit expeditions (a trail guide stops at 6,500 m).
+    plan_series.py uses this too, so the planner and the books agree on what is featured."""
+    out = []
+    for x in lst:
+        x["name"] = clean_name(x.get("name"))
+        if x.get("region"):
+            x["region"] = re.sub(r"\s+,", ",", x["region"])
+        if name_ok(x["name"]) and (x.get("max_ele") or 0) <= 6500:
+            out.append(x)
+    return out
+
+
+def name_ok(n):
+    return bool(n) and not NAME_BAD.search(n) and not JUNK.search(n)
+
+
+def safety_kind(slug):
+    b = SERIES.get(slug)
+    if not b:
+        return None
+    if b["country"] == "Nepal":
+        return "Nepal"
+    if b["series"] == "High Altitude" or b["slug"] in ("bhutan", "kyrgyzstan", "china-west", "china-east-tibet"):
+        return "High Altitude"
+    if any(k in slug for k in ("mumbai", "pune", "kerala", "malnad", "coorg", "deccan")):
+        return "monsoon"
+    return None
+
+
+def series_label(slug):
+    b = SERIES.get(slug)
+    if not b:
+        return "India"
+    return b["series"] if b["country"] == "India" else b["country"]
 
 
 def relief_hero(t, i):
@@ -618,11 +691,11 @@ def filmstrip(uris):
 def numbers_page(r, lst, name, photo_uri2, photo2, feats_n, strip=""):
     n = len(lst)
     if feats_n == 0:
-        intro = f"{esc(name)} has {n} named trail{'s' if n != 1 else ''} on our map so far. More get added as people map them."
+        intro = f"This issue covers {n} named trail{'s' if n != 1 else ''} so far. More get added as people map them."
     elif feats_n == n:
-        intro = f"{esc(name)} has {n} named trail{'s' if n != 1 else ''} on our map, and each one gets a page here with a map, an elevation profile and the facts you need."
+        intro = f"This issue covers {n} named trail{'s' if n != 1 else ''}, and each one gets a page with a map, an elevation profile and the facts you need."
     else:
-        intro = (f"{esc(name)} has {n:,} named trails on our map. The {feats_n} we like best get a page each, with a map, "
+        intro = (f"This issue covers {n:,} named trails. The {feats_n} we like best get a page each, with a map, "
                  f"an elevation profile and the facts you need. The rest are listed at the back.")
     diff = {"Easy": 0, "Moderate": 0, "Hard": 0}
     for x in lst:
@@ -641,16 +714,16 @@ def numbers_page(r, lst, name, photo_uri2, photo2, feats_n, strip=""):
            (f'{high:,}', "m, the highest trail point"), (f'{r.get("parks") or 0:,}', "protected areas")]
     nums = "".join(f'<div class="bn"><b>{v}</b><span>{k}</span></div>' for v, k in big)
     framed = (f'<div class="framed"><img src="{photo_uri2}"></div><p class="fcredit">{credit_line(photo2)}</p>') if photo_uri2 else ""
-    return (f'<section class="page paper numbers">{runhead(name, "the state in numbers")}'
+    return (f'<section class="page paper numbers">{runhead(name, "in numbers")}'
             f'<div class="ngrid"><div class="nleft">{framed}</div>'
-            f'<div class="nright"><h2>{esc(name)},<br><em>in numbers.</em></h2>{nums}'
+            f'<div class="nright"><h2 style="font-size:{min(34, max(19, 34 * 13 / max(len(name), 13))):.0f}pt">{esc(name)},<br><em>in numbers.</em></h2>{nums}'
             f'<h4>how hard</h4><div class="dbar">{bar}</div><div class="dleg">{leg}</div>'
             f'<h4>best months to walk</h4><div class="dots">{dots}</div>'
-            f'<p class="small">Each column counts the routes whose best season includes that month. Longest single route: {longest:g} km.</p></div></div>'
+            f'<p class="small">Each column counts the trails that are at their best that month.</p></div></div>'
             f'{strip or did_you_know(lst)}<p class="intro">{intro}</p></section>')
 
 
-JUNK = re.compile(r"^(short ?cut|overpass|underpass|pedestrian path|walking path|walkway|footpath|foot path|path|steps|stairs|trail|track|bridge|road|"
+JUNK = re.compile(r"^(campsite|[a-z] ward|ward no|short ?cut|overpass|underpass|pedestrian path|walking path|walkway|footpath|foot path|path|steps|stairs|trail|track|bridge|road|"
                   r"kacha rasta|kachcha rasta|dirt track|dirt path|walking park|jogging track|way to|ct|pt)\b|\b(path|walkway|overpass|walking park|footpath|jogging track)$|^.{0,3}$", re.I)
 
 
@@ -701,26 +774,40 @@ def pick_featured(lst, n):
 
 
 def state_guide(s, trials=False):
-    r = api("print_region", s=s)
-    if not r or r.get("country") != "India":
-        raise NotFound()
-    name = r["collection"]; cr = Credits(); lst = r.get("list") or []
-    url = f"{SITE}/region/{s}"
-    lst = [x for x in lst if not JUNK.search((x.get("name") or "").strip())]
+    book = SERIES.get(s)
+    if book:
+        import storycover
+        r = api("print_pool", ids="{" + ",".join(map(str, book["ids"])) + "}", title=book["title"])
+        storycover.EDITORS.setdefault(book["title"], tuple(book["headline"]))
+        url = SITE
+    else:
+        r = api("print_region", s=s)
+        if not r or r.get("country") != "India":
+            raise NotFound()
+        url = f"{SITE}/region/{s}"
+    name = r["collection"]; cr = Credits(); lst = clean_list(r.get("list") or [])
     if len(lst) < MIN_STATE_TRAILS:  # a guide with one or two real trails is padding; wait until more are mapped
         raise NotFound()
     feats = pick_featured(lst, FEATURED)
     feats.sort(key=lambda x: lst.index(x))
     trails = {x["id"]: api("trail", tid=x["id"]) for x in feats}
+    for t_ in trails.values():
+        if t_ and t_.get("card"):
+            t_["card"]["name"] = clean_name(t_["card"].get("name"))
+            if t_["card"].get("region"):
+                t_["card"]["region"] = re.sub(r"\s+,", ",", t_["card"]["region"])
     keep_reviewed(*trails.values())
 
     picks = [p for p in (COVERS.get("states", {}).get(s) or []) if not BAD_PHOTO.search((p.get("title") or "") + p["thumb"])]
     if not picks:
-        seen = set()
+        # series books: the best-scored landscape among all the featured trails' photos, not just the first trail's
+        seen = set(); pool = []
         for x in feats:
-            p = best_photo((trails.get(x["id"]) or {}).get("photos"))
-            if p and p["thumb"] not in seen:
-                seen.add(p["thumb"]); picks.append(p)
+            for p in ((trails.get(x["id"]) or {}).get("photos") or [])[:4]:
+                if p and p["thumb"] not in seen and not BAD_PHOTO.search((p.get("title") or "") + " " + p["thumb"]):
+                    seen.add(p["thumb"]); pool.append(p)
+        land = re.compile(r"peak|mount|himal|lake|valley|pass\b|\bla\b|glacier|view|panorama|ridge|range|summit|falls|meadow|forest|river|sunrise|sunset|from ", re.I)
+        picks = sorted(pool, key=lambda p: (-SCORES.get(p["thumb"], 0), -bool(land.search(p.get("title") or ""))))
     # a cover photo has to be a place: no gates, banners or statues, and not a near-empty frame (night sky, haze)
     def cover_ok(p):
         if re.search(r"\b(banner|entrance|gate|statue|sculpture|idol|signage|board)\b", (p.get("title") or ""), re.I):
@@ -756,7 +843,7 @@ def state_guide(s, trials=False):
                           for i, x in enumerate(lines3, 1))
     edition_no = edition_of(s)
     p1 = (f'<section class="page cover">'
-          + cover_base(cover_uri, f"Bro Knows A Trail · Trail guide · India · No. {edition_no:02d}", name,
+          + cover_base(cover_uri, f"Bro Knows A Trail · Trail guide · {series_label(s)} · No. {edition_no:02d}", name,
                        f"{r['named']:,} treks and hikes", credit_line(cover))
           + f'<div class="ovl state">{ov}</div><ol class="clines">{cover_lines}</ol>'
           + f'<div class="cvfoot"><span>{esc(EDITION)} · free edition</span><span>{esc(url.replace("https://", ""))}</span>{barcode(s)}</div>'
@@ -767,7 +854,7 @@ def state_guide(s, trials=False):
     phs = [u for u in (photo_uri(p["thumb"], 1800, vignette=0.1) for p in picks[:5]) if u]
     if cover_uri:
         phs[0:1] = [cover_uri]
-    ctx = dict(name=name, s=s, r=r, feats=feats, outline=outline, ob=ob, parks=parks, edition_no=edition_no, url=url,
+    ctx = dict(series=series_label(s), name=name, s=s, r=r, feats=feats, outline=outline, ob=ob, parks=parks, edition_no=edition_no, url=url,
                photos=phs, credit=credit_line(cover), poster=p1, cover_img=photo_img(cover["thumb"], 900) if (cover and cover_uri) else None, cover_thumb=cover["thumb"] if (cover and cover_uri) else None,
                bbox_txt=f"{ob[1]:.1f}°N {ob[0]:.1f}°E — {ob[3]:.1f}°N {ob[2]:.1f}°E")
     if trials:
@@ -883,7 +970,7 @@ def state_guide(s, trials=False):
         ("Into the parks", magpages.parks_page(R, name, lst)),
         ("Along the way", magpages.places_page(R, name, trails)),
         ("Seen from the trail", magpages.essay_page(R, name, shots)),
-        ("Before you go", magpages.kit_page(R, name)),
+        ("Before you go", magpages.safety_page(R, name, safety_kind(s), r.get("country")) if safety_kind(s) else magpages.kit_page(R, name, r.get("country"))),
         ("Field notes", magpages.notes_page(R, name)),
     ]
     extra_pages = [h for _, h in extra_spec]

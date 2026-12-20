@@ -130,7 +130,78 @@ LNT = [("Plan ahead", "Check the weather, permits and how long the walk takes.")
        ("Keep it quiet", "No speakers. Let other people hear the place.")]
 
 
-def kit_page(R, name):
+# One safety page per kind of book, so the series doesn't print the same page twenty times.
+SAFETY_PAGES = {
+    "High Altitude": ("Going high", "Above about 3,000 m the air is thin. Anyone can get altitude sickness, fit or not.", [
+        ("Go up slowly", "Above 3,000 m, sleep no more than 300–500 m higher than the night before."),
+        ("Rest day", "Take one every 1,000 m or every three or four days."),
+        ("Climb high, sleep low", "Walk up in the day if you like, but come back down to sleep."),
+        ("Know the signs", "Headache, no appetite, nausea, bad sleep. If they get worse, don't go higher."),
+        ("Go down", "Confusion, stumbling or breathlessness at rest means go down now, even at night."),
+        ("Water and warmth", "Drink often. Nights are below freezing for much of the year."),
+        ("Permits", "Many border areas need an Inner Line or Protected Area permit. Carry copies of your ID."),
+    ], ("112", "all emergencies", "108", "ambulance")),
+    "Nepal": ("Trekking in Nepal", "Most trekking areas need a permit, and some can only be walked with a licensed guide.", [
+        ("Permits", "National park and conservation area fees are paid in Kathmandu or Pokhara, or at the entry post. Restricted areas need a guide and a special permit."),
+        ("Teahouses", "Most popular routes have lodges. Off them, carry a tent and food."),
+        ("Go up slowly", "Above 3,000 m, sleep no more than 300–500 m higher each night and rest every 1,000 m."),
+        ("Insurance", "Buy cover that includes helicopter rescue at the height you are going to."),
+        ("Cash", "There are few ATMs past the road head. Carry enough rupees for the whole trek."),
+        ("Weather", "Spring and autumn are the main seasons. The monsoon brings leeches and landslides."),
+        ("Respect", "Walk clockwise round stupas and mani walls. Ask before you photograph people."),
+    ], ("100", "police", "1144", "tourist police")),
+    "monsoon": ("Walking in the rain", "These hills are at their greenest from June to September, and at their most slippery.", [
+        ("Check the forecast", "Skip the trail on red-alert days. Streams rise within an hour."),
+        ("Don't cross fast water", "If a stream is above your knees, wait or turn back."),
+        ("Grip", "Wear shoes with a deep tread. Rock and laterite get very slick."),
+        ("Leeches", "Salt, tobacco water or leech socks help. Check your ankles at every stop."),
+        ("Cliff edges", "Many forts have unfenced drops. Stay back from edges in mist."),
+        ("Start early", "Be off the hill before the afternoon rain and before dark."),
+        ("Crowds", "Popular forts get very busy on monsoon weekends. Go on a weekday if you can."),
+    ], ("112", "all emergencies", "108", "ambulance")),
+}
+
+
+# emergency numbers by country (checked against each government's published numbers before printing)
+EMERGENCY = {
+    "India": [("112", "all emergencies"), ("108", "ambulance")],
+    "Nepal": [("100", "police"), ("1144", "tourist police"), ("102", "ambulance")],
+    "Sri Lanka": [("119", "police"), ("1990", "ambulance")],
+    "Bhutan": [("113", "police"), ("112", "ambulance")],
+    "Japan": [("110", "police"), ("119", "fire and ambulance")],
+    "China": [("110", "police"), ("120", "ambulance")],
+    "Indonesia": [("112", "all emergencies"), ("118", "ambulance")],
+    "Georgia": [("112", "all emergencies")],
+    "Philippines": [("911", "all emergencies")],
+    "South Korea": [("112", "police"), ("119", "fire and ambulance")],
+    "Malaysia": [("999", "all emergencies")],
+    "Taiwan": [("110", "police"), ("119", "fire and ambulance")],
+    "Kyrgyzstan": [("112", "all emergencies"), ("103", "ambulance")],
+    "Thailand": [("191", "police"), ("1669", "ambulance")],
+}
+
+
+def sos_html(country):
+    nums = EMERGENCY.get(country or "India", EMERGENCY["India"])
+    return "<br>".join(f"<b>{n}</b> {esc(l)}" for n, l in nums)
+
+
+def safety_page(R, name, kind, country="India"):
+    title, lead, rules, _ = SAFETY_PAGES[kind]
+    if country != "India":  # Inner Line permits are Indian; elsewhere say it plainly
+        rules = [(a, "Border and protected areas often need a permit, and some only with a licensed guide. Check before you go and carry your passport.")
+                 if a == "Permits" else (a, b) for a, b in rules]
+    rows = "".join(f'<li><b>{esc(a)}</b>{esc(b)}</li>' for a, b in rules)
+    box = lambda items: "".join(f'<li><i></i>{esc(t)}</li>' for t in items)
+    return (f'<section class="page paper mag kit">{R.runhead(name, "before you go")}'
+            f'<h2 class="mh">{esc(title)}</h2><p class="lead">{esc(lead)}</p>'
+            f'<div class="kcols"><div><ol class="lnt">{rows}</ol></div>'
+            f'<div><h3 class="mh3">Pack</h3><ul class="tick">{box(KIT_DAY)}</ul>'
+            f'<div class="sos"><h3>In an emergency</h3><p>{sos_html(country)}</p>'
+            f'<p class="small">Tell someone your route and when you will be back. Phone signal is patchy in the hills.</p></div></div></div></section>')
+
+
+def kit_page(R, name, country="India"):
     box = lambda items: "".join(f'<li><i></i>{esc(t)}</li>' for t in items)
     lnt = "".join(f'<li><b>{esc(a)}</b>{esc(b)}</li>' for a, b in LNT)
     return (f'<section class="page paper mag kit">{R.runhead(name, "before you go")}'
@@ -138,7 +209,7 @@ def kit_page(R, name):
             f'<div class="kcols"><div><h3 class="mh3">Day hike</h3><ul class="tick">{box(KIT_DAY)}</ul>'
             f'<h3 class="mh3">Overnight, add</h3><ul class="tick">{box(KIT_MORE)}</ul></div>'
             f'<div><h3 class="mh3">On the trail</h3><ol class="lnt">{lnt}</ol>'
-            f'<div class="sos"><h3>In an emergency</h3><p><b>112</b> all emergencies<br><b>108</b> ambulance</p>'
+            f'<div class="sos"><h3>In an emergency</h3><p>{sos_html(country)}</p>'
             f'<p class="small">Tell someone your route and when you will be back. Phone signal is patchy in the hills.</p></div></div></div></section>')
 
 
@@ -571,7 +642,7 @@ def editor_page(R, name, r, lst, feats, story, photo_uri, photo, theme_font):
             sc[m] += 1
     order = sorted(range(12), key=lambda m: -sc[m])[:3]
     months = [MONTHS[m] for m in sorted(order) if sc[m]]
-    paras = [f'{esc(name)} has {len(lst):,} named trails on our map, {sum(x.get("km") or 0 for x in lst):,.0f} km of walking in all.']
+    paras = [f'This issue covers {len(lst):,} trails, {sum(x.get("km") or 0 for x in lst):,.0f} km of walking in all.']
     if subs:
         top = subs[0]
         paras[-1] += f' The most are around {esc(top["region"])} ({top["n"]})' + (f', then {esc(subs[1]["region"])} ({subs[1]["n"]}).' if len(subs) > 1 else '.')

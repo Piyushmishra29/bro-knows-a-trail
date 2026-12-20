@@ -242,7 +242,7 @@ def story_cover(R, ctx):
     if logo in ("top", "small") and where == "top" and (no_n % 2):
         where = "bottom"  # give the logo the top to itself on alternate issues
     lu = logo_uri(txt)
-    parts.append(f'<div class="s-strap" style="color:{txt}"><span>India · No. {no_n:02d}</span><span>{esc(ed)}</span><span>Free trail guide</span></div>')
+    parts.append(f'<div class="s-strap" style="color:{txt}"><span>{esc(ctx.get("series") or "India")} · No. {no_n:02d}</span><span>{esc(ed)}</span><span>Free trail guide</span></div>')
     if logo == "top":
         parts.append(f'<img class="s-logo" src="{lu}">'); head_top = 42
     elif logo == "small":

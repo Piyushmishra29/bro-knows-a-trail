@@ -1,0 +1,175 @@
+"""Plan the series books (city, high-altitude, Nepal, regional) so that no trail is in two books.
+
+Run once:  python -I /app/plan_series.py > data/series.json
+The trail lists are frozen in that file, so the books stay the same as the data grows; rerun only to plan new books.
+
+Rules
+- A trail featured in one of the 25 state issues is never used again.
+- Books are filled in the order below; a trail goes to the first book that wants it, so pools never overlap.
+- A book needs at least MIN trails, or it is dropped and its trails stay free.
+"""
+import json, math, sys
+sys.path.insert(0, "/app")
+import render as R
+
+MIN = 12
+CITIES = {"Delhi": (77.21, 28.61), "Mumbai": (72.88, 19.08), "Pune": (73.86, 18.52), "Bengaluru": (77.59, 12.97), "Chennai": (80.27, 13.08)}
+KTM = (85.32, 27.71)
+
+
+def km(a, b):
+    dx = (a[0] - b[0]) * 111.32 * math.cos(math.radians((a[1] + b[1]) / 2)); dy = (a[1] - b[1]) * 110.57
+    return math.hypot(dx, dy)
+
+
+def pt(x): return (x["lon"], x["lat"])
+def coll(*cs): return lambda x: x["collection"] in cs
+def reg(*parts): return lambda x: any(p.lower() in (x.get("region") or "").lower() for p in parts)
+def alt(m): return lambda x: (x.get("max_ele") or 0) >= m
+def near(c, r, rivals=()): return lambda x: km(pt(x), CITIES[c]) <= r and all(km(pt(x), CITIES[c]) < km(pt(x), CITIES[o]) for o in rivals)
+def both(*fs): return lambda x: all(f(x) for f in fs)
+
+
+def kmeans(items, k, seed_order):
+    """Tiny deterministic k-means on start points; seeds are the items furthest apart along seed_order."""
+    pts = sorted(items, key=seed_order)
+    cents = [pt(pts[int(i * (len(pts) - 1) / (k - 1))]) for i in range(k)]
+    for _ in range(30):
+        groups = [[] for _ in range(k)]
+        for x in items:
+            groups[min(range(k), key=lambda j: km(pt(x), cents[j]))].append(x)
+        cents = [(sum(p["lon"] for p in g) / len(g), sum(p["lat"] for p in g) / len(g)) if g else cents[j] for j, g in enumerate(groups)]
+    return groups
+
+
+# (slug, title, series, small, BIG, tail, font, filter)
+BOOKS = [
+    # high altitude, India
+    ("high-ladakh", "Ladakh above 5,000 m", "High Altitude", "The passes of", "LADAKH", "every trail here tops 5,000 m", "anton", both(coll("Ladakh"), alt(5000))),
+    ("high-spiti", "Himachal and Spiti, high", "High Altitude", "Over the top in", "SPITI", "and the high passes of Himachal", "wide", both(coll("Himachal Pradesh"), alt(4000))),
+    ("high-kashmir", "Kashmir and Kishtwar, high", "High Altitude", "High lakes of", "Kashmir", "and the Kishtwar ranges", "serif", both(coll("Jammu and Kashmir"), alt(3500))),
+    ("high-garhwal", "Garhwal high country", "High Altitude", "Glaciers and meadows of", "GARHWAL", "Uttarakhand above 3,500 m", "anton", both(coll("Uttarakhand"), alt(3500))),
+    ("high-east", "The eastern Himalaya", "High Altitude", "Up in the", "EAST", "Sikkim, Arunachal and the Darjeeling hills", "wide", both(coll("Sikkim", "Arunachal Pradesh", "Bagdogra area", "West Bengal"), alt(3000))),
+    # Nepal
+    ("nepal-everest", "Everest and Makalu", "Nepal", "Walking to", "EVEREST", "Khumbu, Gokyo and Makalu", "anton", reg("Everest")),
+    ("nepal-kanchenjunga", "Kanchenjunga and the far east", "Nepal", "The long walk to", "Kanchenjunga", "far eastern Nepal", "serif", reg("Kanchenjunga")),
+    ("nepal-manaslu", "Manaslu and Tsum", "Nepal", "Around", "MANASLU", "Tsum valley and Ganesh Himal", "anton", reg("Manaslu")),
+    ("nepal-langtang", "Langtang and Rolwaling", "Nepal", "Valleys of", "LANGTANG", "Helambu, Gosainkund and Rolwaling", "wide", both(reg("Langtang"), lambda x: x["lat"] >= 27.9)),
+    ("nepal-kathmandu", "Day hikes from Kathmandu", "Nepal", "Day hikes from", "Kathmandu", "the rim of the valley", "serif", lambda x: x["country"] == "Nepal" and km(pt(x), KTM) <= 45),
+    ("nepal-mustang", "Mustang", "Nepal", "Into the", "MUSTANG", "Lo Manthang, Muktinath and the dry side", "anton", both(reg("Annapurna"), lambda x: x["lat"] >= 28.7)),
+    ("nepal-annapurna", "Annapurna and Mardi", "Nepal", "Under", "Annapurna", "Mardi, Poon Hill and the sanctuary", "serif", reg("Annapurna")),
+    # Dolpo / Dhaulagiri / Dhorpatan and the Far West are split by where the trails are (below)
+    # Kerala, regional
+    ("kerala-north", "North Kerala", "Regional", "Hills of", "WAYANAD", "and Nilambur, North Kerala", "anton", both(coll("Kerala"), reg("Wayanad", "Nilambur"))),
+    ("kerala-high-range", "The High Range", "Regional", "Tea country and the", "High Range", "Munnar, Idukki and the coast", "serif", both(coll("Kerala"), reg("Munnar", "Coast"))),
+    ("kerala-south", "South Kerala", "Regional", "Down south to", "AGASTHYAMALA", "Ponmudi, Gavi and the southern hills", "wide", both(coll("Kerala"), reg("South"))),
+    # Karnataka, regional
+    ("karnataka-malnad", "Malnad", "Regional", "Rain country:", "MALNAD", "Chikmagalur, Shivamogga and Sharavathi", "anton", both(coll("Karnataka"), reg("Chikmagalur", "Shivamogga"))),
+    ("karnataka-coorg", "Coorg and the south", "Regional", "Coffee hills of", "Coorg", "Kodagu, Mysuru and the Cauvery", "serif", both(coll("Karnataka"), reg("Kodagu", "Mysuru", "Mysore", "MM Hills", "Denkanikottai"))),
+    ("karnataka-north", "North Karnataka", "Regional", "Rocks and ruins of", "THE NORTH", "Hampi, Badami and the Deccan edge", "wide", both(coll("Karnataka"), reg("North Karnataka", "Central", "Hills, caves"))),
+    # weekends from the cities (after the regional books, so these are the trails left nearest each city)
+    ("from-delhi", "Weekends from Delhi", "From the City", "Weekends from", "DELHI", "hills within 300 km", "anton", near("Delhi", 300)),
+    ("from-mumbai", "Weekends from Mumbai", "From the City", "Monsoon weekends from", "MUMBAI", "the Sahyadri edge within 150 km", "anton", near("Mumbai", 150, ["Pune"])),
+    ("from-pune", "Weekends from Pune", "From the City", "Forts within reach of", "PUNE", "Sahyadri weekends within 150 km", "wide", near("Pune", 150, ["Mumbai"])),
+    ("from-bengaluru", "Weekends from Bengaluru", "From the City", "Weekends from", "Bengaluru", "boulders and hills within 250 km", "serif", near("Bengaluru", 250, ["Chennai"])),
+    ("from-chennai", "Weekends from Chennai", "From the City", "Out of", "CHENNAI", "the Eastern Ghats within 400 km", "anton", near("Chennai", 400, ["Bengaluru"])),
+    # the Deccan: forts and boulders left over across the plateau
+    ("deccan", "Forts of the Deccan", "Regional", "Forts and boulders of the", "DECCAN", "Maharashtra, Karnataka, Telangana and Andhra", "anton",
+     lambda x: x["collection"] in ("Maharashtra", "Karnataka", "Telangana", "Andhra Pradesh") and __import__("re").search(r"fort|durg|gad\b|gadh|killa|qila|betta|rock|boulder", (x["name"] or ""), __import__("re").I)),
+]
+
+
+# (country, number of books, [(sort key, slug, title, small, BIG, tail, font) in that sort order: south->north by "lat", west->east by "lon"])
+ABROAD = [
+    ("Sri Lanka", 1, [("lat", "sri-lanka", "Sri Lanka", "Tea trails of", "Sri Lanka", "the hill country and the Knuckles", "serif")]),
+    ("Bhutan", 1, [("lat", "bhutan", "Bhutan", "High passes of", "BHUTAN", "the Snowman, Jomolhari and the Druk Path", "wide")]),
+    ("Japan", 3, [("lat", "japan-south", "Southern Japan", "Shrines and volcanoes of", "Southern Japan", "Kyushu, Shikoku and the Kii peninsula", "serif"),
+                  ("lat", "japan-alps", "Fuji and the Japan Alps", "Up", "FUJI", "and the Japan Alps", "anton"),
+                  ("lat", "japan-north", "Northern Japan", "Wild country of", "THE NORTH", "Tohoku and Hokkaido", "wide")]),
+    ("China", 4, [("lon", "china-west", "Kailash and the far west", "The kora round", "KAILASH", "and the far west", "anton"),
+                  ("lon", "china-east-tibet", "Eastern Tibet and Sichuan", "Pilgrim trails of", "Kham", "eastern Tibet and western Sichuan", "serif"),
+                  ("lon", "china-south", "South China and Hong Kong", "Ridges of", "SOUTH CHINA", "Huangshan, Wugong and the Hong Kong trails", "wide"),
+                  ("lon", "china-north", "North China", "Peaks and walls of", "THE NORTH", "Changbai and the hills round Beijing", "anton")]),
+    ("Indonesia", 4, [("lon", "indonesia-sumatra", "Sumatra", "Volcanoes of", "SUMATRA", "Kerinci, Marapi and the Barisan range", "anton"),
+                      ("lon", "indonesia-java", "Java", "The fire mountains of", "JAVA", "Semeru, Slamet and the Bromo massif", "wide"),
+                      ("lon", "indonesia-lombok", "Bali, Lombok and Sulawesi", "Crater rim to crater lake:", "Rinjani", "Bali, Lombok and Sulawesi", "serif"),
+                      ("lon", "indonesia-east", "Maluku and Papua", "Into the highlands of", "PAPUA", "and the Maluku islands", "anton")]),
+    ("Georgia", 2, [("lon", "georgia-svaneti", "Svaneti and the west", "Towers and glaciers of", "SVANETI", "Racha and western Georgia", "anton"),
+                    ("lon", "georgia-kazbegi", "Kazbegi, Tusheti and the east", "Under", "Kazbek", "Tusheti, Khevsureti and the east", "serif")]),
+    ("Philippines", 2, [("lat", "philippines-south", "Visayas and Mindanao", "Up", "APO", "the Visayas and Mindanao", "anton"),
+                        ("lat", "philippines-luzon", "Luzon", "The sea of clouds:", "Pulag", "and the Cordillera of Luzon", "serif")]),
+    ("South Korea", 2, [("lat", "korea-south", "Jeju and the south", "Volcano to", "JIRISAN", "Hallasan, Jeju and the south", "wide"),
+                        ("lat", "korea-north", "Seoraksan and the north", "Granite ridges of", "Seoraksan", "and the hills round Seoul", "serif")]),
+    ("Malaysia", 2, [("lon", "malaysia-peninsula", "Peninsular Malaysia", "Rainforest of", "TAMAN NEGARA", "and the Main Range", "wide"),
+                     ("lon", "malaysia-borneo", "Malaysian Borneo", "Up", "KINABALU", "Sabah and Sarawak", "anton")]),
+    ("Taiwan", 1, [("lat", "taiwan", "Taiwan", "The high peaks of", "TAIWAN", "Yushan, Xueshan and the central range", "anton")]),
+    ("Kyrgyzstan", 1, [("lat", "kyrgyzstan", "Kyrgyzstan", "Yurts and high lakes of", "Kyrgyzstan", "the Tian Shan and the Alay", "serif")]),
+    ("Thailand", 1, [("lat", "thailand", "Thailand", "Forest trails of", "THAILAND", "Doi Inthanon and the northern hills", "wide")]),
+]
+
+
+def main():
+    # 1. trails already featured in the 25 state issues
+    taken = set()
+    for s in R.EDITIONS["India"]:
+        r = R.api("print_region", s=s)
+        lst = R.clean_list(r["list"])
+        if len(lst) < R.MIN_STATE_TRAILS:
+            continue
+        for x in R.pick_featured(lst, R.FEATURED):
+            taken.add(x["id"])
+    state_feats = len(taken)
+    cns = ["India", "Nepal"] + [c for c, _, _ in ABROAD]
+    idx = R.clean_list(R.api("print_index", cns="{" + ",".join(f'"{c}"' for c in cns) + "}"))
+    free = lambda x: x["id"] not in taken
+
+    out = []
+    def claim(slug, title, series, sm, big, tail, font, members):
+        members = [x for x in members if free(x)]
+        if len(members) < MIN:
+            print(f"skip {slug}: only {len(members)}", file=sys.stderr); return
+        for x in members: taken.add(x["id"])
+        out.append(dict(slug=slug, title=title, series=series, headline=[sm, big, tail, font], country=members[0]["country"],
+                        ids=sorted(x["id"] for x in members)))
+
+    for b in BOOKS:
+        slug, title, series, sm, big, tail, font, f = b
+        claim(slug, title, series, sm, big, tail, font, [x for x in idx if f(x)])
+        if slug == "nepal-annapurna":
+            # west Nepal: split by where the trails actually are
+            dd = [x for x in idx if free(x) and "Dolpo" in (x.get("region") or "")]
+            g = kmeans(dd, 3, lambda x: (x["lat"], x["lon"]))
+            g.sort(key=lambda gr: -sum(p["lat"] for p in gr) / len(gr))       # north first
+            claim("nepal-dolpo", "Dolpo", "Nepal", "Beyond the mountains:", "DOLPO", "Shey Phoksundo and the hidden valleys", "anton", g[0])
+            claim("nepal-dhaulagiri", "Dhaulagiri", "Nepal", "Round", "DHAULAGIRI", "the circuit and the Myagdi valleys", "wide", g[1])
+            claim("nepal-dhorpatan", "Dhorpatan", "Nepal", "Hunting-reserve country:", "Dhorpatan", "the quiet middle hills", "serif", g[2])
+            fw = [x for x in idx if free(x) and "Far West" in (x.get("region") or "")]
+            g = kmeans(fw, 2, lambda x: (x["lon"], x["lat"]))
+            g.sort(key=lambda gr: -sum(p["lon"] for p in gr) / len(gr))       # east first
+            claim("nepal-rara", "Rara and Karnali", "Nepal", "Lakes of the", "KARNALI", "Rara and the far west", "anton", g[0])
+            claim("nepal-far-west", "Api, Saipal and Khaptad", "Nepal", "Nepal's far", "WEST", "Api, Saipal and Khaptad", "wide", g[1])
+            # Nepal trails with only the country as their region: to the nearest Nepal book already made
+            nepal = [o for o in out if o["country"] == "Nepal"]
+            byid = {x["id"]: x for x in idx}
+            cents = [(o, (sum(byid[i]["lon"] for i in o["ids"]) / len(o["ids"]), sum(byid[i]["lat"] for i in o["ids"]) / len(o["ids"]))) for o in nepal]
+            for x in idx:
+                if free(x) and x["country"] == "Nepal":
+                    o = min(cents, key=lambda c: km(pt(x), c[1]))[0]
+                    o["ids"].append(x["id"]); o["ids"].sort(); taken.add(x["id"])
+
+    # abroad: countries with no useful regions in the data, split by where the trails are, named by hand
+    for c, k, names in ABROAD:
+        xs = [x for x in idx if free(x) and x["country"] == c]
+        gs = kmeans(xs, k, lambda x: (x["lon"], x["lat"])) if k > 1 else [xs]
+        gs.sort(key=lambda g: (sum(p["lat"] for p in g) / len(g)) if names[0][0] == "lat" else (sum(p["lon"] for p in g) / len(g)))
+        for g, (_, slug, title, sm, big, tail, font) in zip(gs, names):
+            claim(slug, title, c, sm, big, tail, font, g)
+
+    print(json.dumps(dict(note="Frozen trail lists for the series books. Built by plan_series.py; a trail is in at most one book, never one featured in a state issue.",
+                          state_featured=state_feats, books=out), indent=1))
+    for o in out:
+        print(f'{o["slug"]:22} {len(o["ids"]):4}  {o["title"]}', file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

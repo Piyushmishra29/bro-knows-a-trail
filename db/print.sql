@@ -90,3 +90,31 @@ language sql stable as $$
   order by 6 limit 3
 $$;
 grant execute on function api.print_near_stories(float8, float8, float8) to web_anon;
+
+-- Every named trail in a set of countries, light: used once to plan the series books.
+create or replace function api.print_index(cns text[]) returns json language sql stable as $$
+ select coalesce(json_agg(json_build_object('id',id,'name',name,'collection',collection,'region',region,'country',country,'max_ele',max_ele,'km',round(length_km::numeric,1),
+   'lon',round(st_x(st_startpoint(st_geometryn(geom,1)))::numeric,4),'lat',round(st_y(st_startpoint(st_geometryn(geom,1)))::numeric,4))),'[]'::json)
+ from trails where named and country = any(cns) $$;
+
+-- A series book: the same shape as print_region, for a fixed list of trails.
+create or replace function api.print_pool(ids int[], title text) returns json language sql stable as $$
+ with t as (select * from trails where id = any(ids) and named)
+ select json_build_object(
+  'collection', title, 'country', (select max(country) from t),
+  'trails', (select count(*) from t), 'named', (select count(*) from t),
+  'km', (select round(sum(length_km))::int from t),
+  'parks', (select count(distinct park_name) from t where park_name is not null),
+  'places', 0,
+  'subregions', (select json_agg(json_build_object('region',region,'n',n) order by n desc) from
+     (select coalesce(region, collection) region, count(*) n from t group by 1 order by 2 desc limit 12) x),
+  'bbox', (select json_build_array(st_xmin(e),st_ymin(e),st_xmax(e),st_ymax(e)) from (select st_extent(geom)::geometry e from t) x),
+  'list', (select coalesce(json_agg(json_build_object('id',id,'name',name,'region',region,'km',round(length_km::numeric,1),'gain',gain_m,'descent',descent_m,
+        'max_ele',max_ele,'difficulty',difficulty,'hours',est_hours,'route_type',route_type,'best_months',best_months,'park',park_name,'permit',permit_likely,
+        'photo',(select thumb from photos ph where ph.kind='t' and ph.ref_id=t.id order by rank limit 1),
+        'start',json_build_array(round(st_x(st_startpoint(st_geometryn(geom,1)))::numeric,4),round(st_y(st_startpoint(st_geometryn(geom,1)))::numeric,4)),
+        'line',st_asgeojson(st_simplify(geom,0.0015),4)::json->'coordinates')
+      order by score desc nulls last, length_km desc),'[]'::json) from t)
+ ) $$;
+grant execute on function api.print_index(text[]) to web_anon;
+grant execute on function api.print_pool(int[], text) to web_anon;
