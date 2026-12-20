@@ -2,6 +2,12 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife calls & pre-indexed CC audio (42.1K recordings, 15.8K species)
+- Added `db/import_wildlife_audio.py` pre-indexing **42,147** Creative Commons / CC0 wildlife audio recordings across **15,776** species (up to 3 highest-quality calls per species, **`0`** non-free licences) into `public.species_audio`:
+  - **Xeno-canto DwC-A (via GBIF / Naturalis):** **33,580** recordings across **12,022** species (Birds, Orthoptera, Chiroptera, Anura, plus per-recording-verified land mammals).
+  - **iNaturalist Research-Grade sounds:** **8,567** recordings across **4,237** species (Reptilia, Fish, Mammals, Amphibians, Insects, and bird gap-fill).
+- Coverage: **10,177** Birds, **2,707** Insects, **1,670** Amphibians, **732** Mammals, **311** Bats, **139** Reptiles, and **40** Fish (**27,112** Quality A, **5,295** Quality B; HTTP 206 playback verified 6/6).
+
 ## 2026-12-20 — Conservation, CITES, danger/venomous & global invasive species (32.8K taxa)
 - Added `db/import_conservation_danger.py` populating `public.species_conservation` with **32,776** species across 6 open authoritative sources:
   - **CITES Checklist (Species+):** **24,786** protected trade-listed species (`I`: 909, `II`: 23,684, `III`: 162, combined: 31; 24,768 with listing dates).
