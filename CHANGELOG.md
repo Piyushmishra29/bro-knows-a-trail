@@ -2,6 +2,10 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife UI: live Wave 2 research library counts & PLOS Open Access credit
+- Updated `db/web/wildlife/wildlife.js` (`?v=42`) so `#rp-sub` dynamically renders live `research_papers` (**502,050**), `oa_papers` (**199,366**), `species_with_papers` (**102,498**), and `parks_with_papers` (**1,903**) from `api.wildlife_stats`.
+- Updated `db/web/wildlife/index.html` fallback copy and footer credits (**52** Crossref journals, **138,277** Europe PMC, **37,741** PLOS Open Access CC-BY 4.0, **31,210** bioRxiv).
+
 ## 2026-12-20 — Wave 2 research papers: 502K unique papers, 102.5K species & 1,903 parks linked
 - Added 5 parallel Wave 2 harvesters collecting **223,370 net-new papers** (`0` schema errors, `0` API errors):
   - `db/fetch_papers_crossref_w2a.py`: **80,598** net-new Crossref articles (completed remaining Wave 1 journals + 16 new taxon-gap journals; 21/23 complete).

@@ -323,6 +323,10 @@ function renderStats(st){
     const chEl=$('#chip-sp-cnt');if(chEl)chEl.textContent=fmt(st.unique_species);
   }
   if(st.parks&&st.regions)G_CAMS.globe.sub=`${fmt(st.parks)} reserves · ${st.regions} biodiversity regions`;
+  if(st.research_papers){
+    const rpSub=$('#rp-sub');
+    if(rpSub)rpSub.textContent=`Search ${fmt(st.research_papers)} peer-reviewed studies & open preprints (${fmt(st.oa_papers||0)} Open Access) across all 14 living-being groups, linked directly to ${fmt(st.species_with_papers||0)} species and ${fmt(st.parks_with_papers||0)} protected areas worldwide.`;
+  }
 
   const fs=$('#flag-strip');
   fs.innerHTML=`<button data-sp="" aria-pressed="${!S.sp}">All species</button>`+
