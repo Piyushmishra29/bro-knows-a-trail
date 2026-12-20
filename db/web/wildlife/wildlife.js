@@ -1742,8 +1742,8 @@ $$('#kseg button').forEach(b=>b.onclick=()=>{
   loadParks(true);
 });
 $('#sort').onchange=e=>{S.sort=e.target.value;loadParks(true)};
-$$('#hchips button[data-jump]').forEach(b=>b.onclick=()=>{
-  const q=b.dataset.jump;$('#q').value=q;if(hqEl)hqEl.value=q;S.q=q;S.c='all';S.k='all';S.sp='';
+function jumpReserve(q){
+  $('#q').value=q;if(hqEl)hqEl.value=q;S.q=q;S.c='all';S.k='all';S.sp='';
   $$('.ctabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='all'));
   loadParks(true).then(()=>{
     const p=S.items&&S.items[0];
@@ -1756,10 +1756,12 @@ $$('#hchips button[data-jump]').forEach(b=>b.onclick=()=>{
       setHeroLabel(p.name,[p.collection,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '),'Tap to open reserve page',p.id);
       openPark(p.id);
     }else{
+      if(!$('#sheet').hidden&&!/^#[ps]\//.test(location.hash))hideSheet();
       $('#explore').scrollIntoView({behavior:'smooth'});
     }
   });
-});
+}
+$$('#hchips button[data-jump]').forEach(b=>b.onclick=()=>jumpReserve(b.dataset.jump));
 $('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
@@ -1963,6 +1965,138 @@ setTimeout(routeHash,350);
       else if(++n>40)clearInterval(t);
     },400);
   }
+
+  /* ── main menu: four detailed panels, photo preview on desktop, drawer on phones ── */
+  (()=>{
+    const nav=$('#wnav'),mega=$('#wmega'),burger=$('#wm-burger'),top=$('#top');
+    if(!nav||!mega)return;
+    const small=()=>matchMedia('(max-width:62rem)').matches;
+    const GROUPS_OF={'South Asia':['India','Nepal','Bhutan','Sri Lanka','Pakistan'],
+      'Rest of Asia':['China','Japan','Taiwan','Mongolia','Kazakhstan','Russia','Georgia','Middle East','Thailand','Vietnam','Laos','Cambodia','Malaysia','Indonesia','Philippines'],
+      'Africa':['Tanzania','Uganda','Ethiopia','Malawi','Madagascar','Mauritius','Namibia','South Africa','Morocco','North Africa','West Africa','Central Africa','Cape Verde'],
+      'Europe':['Europe','Croatia','Greece','Iceland','Portugal','Romania','Scandinavia','Scotland','Switzerland'],
+      'Americas':['United States','Canada','Mexico','Cuba','Costa Rica','Guatemala','Colombia','Peru','Brazil','Argentina','Ecuador','Suriname'],
+      'Oceania and oceans':['Australia','New Zealand','Oceania','Ocean','Antarctica']};
+    const groupOf=c=>Object.keys(GROUPS_OF).find(g=>GROUPS_OF[g].includes(c))||'Elsewhere';
+    // reserve search word, name, country, flagship animal photo (taxon id) and its name
+    const FAMOUS=[['Serengeti','Serengeti','Tanzania',41964,'Lion'],['Yellowstone','Yellowstone','United States',41641,'Brown Bear'],
+      ['Kruger','Kruger','South Africa',41955,'Cheetah'],['Corbett','Jim Corbett','India',41967,'Tiger'],
+      ['Galápagos','Galápagos','Ecuador',39659,'Green Turtle'],['Blue Mountains','Blue Mountains','Australia',42983,'Koala'],
+      ['Banff','Banff','Canada',0,''],['Fiordland','Fiordland','New Zealand',0,''],['Kaziranga','Kaziranga','India',0,''],['Komodo','Komodo','Indonesia',0,'']];
+    const CONTS=[['all','Whole world'],['Asia','Asia'],['India','India'],['Africa','Africa'],['Europe','Europe'],['North America','North America'],['South America','South America'],['Oceania','Oceania']];
+    const TYPES=[['national_park','National parks','national_parks'],['tiger_reserve','Tiger reserves','tiger_reserves'],['wildlife_sanctuary','Wildlife sanctuaries','sanctuaries'],
+      ['conservation_area','Conservation areas','conservation_areas'],['forest_other','Forests and reserves','reserve_forests']];
+    const PV=new Map();let pvN=0,cur=null,built=false,tO=0,tC=0;
+    const pv=o=>{const k='k'+(pvN++);PV.set(k,o);return k};
+    const th=id=>id?`<img class="wm-th" src="img/${id}.webp" alt="" loading="lazy" width="64" height="64">`:'<i class="wm-th"></i>';
+    const it=(a,label,note,key,thumb)=>`<button type="button" class="wm-i" data-a="${esc(a)}"${key?` data-pv="${key}"`:''}>${thumb||''}<span>${esc(label)}</span>${note?`<small>${esc(note)}</small>`:''}</button>`;
+    const prevBox=p=>`<div class="wm-prev" data-prev="${p}"><div class="wm-ph"><img alt="" hidden><div class="wm-cap"><b></b><small></small></div></div><dl class="wm-stat"></dl><p class="wm-note"></p><button type="button" class="wm-go"></button></div>`;
+    const foot=(text,btns)=>`<div class="wm-foot"><span>${esc(text)}</span>${btns.map(b=>`<button type="button" class="wm-btn${b[2]?' pri':''}" data-a="${esc(b[1])}">${esc(b[0])}</button>`).join('')}</div>`;
+    const sec=(p,title,body)=>`<section class="wm-p" data-p="${p}"><button type="button" class="wm-acc" aria-expanded="false">${esc(title)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="wm-body">${body}</div></section>`;
+    function build(){
+      const st=S.stats||{},cat=st.catalog_by_group||{},obs=st.observed_by_group||{},tot=st.unique_species||0;
+      PV.clear();pvN=0;
+      const kinds=KINDS.map(K=>it('kind:'+K[0],K[2],cat[K[0]]?fmt(cat[K[0]]):'',pv({img:K[1],name:K[2],sub:'Field guide',a:'kind:'+K[0],go:'Browse '+K[2].toLowerCase(),
+        stats:[[cat[K[0]]?fmt(cat[K[0]]):'–','species listed'],[obs[K[0]]?fmt(obs[K[0]]):'–','seen in the wild'],[tot&&cat[K[0]]?(cat[K[0]]/tot*100).toFixed(cat[K[0]]/tot<.1?1:0)+'%':'–','of all species']]}),th(K[1]))).join('');
+      const legends=LEGENDS.map(L=>it('sp:'+L[0],L[1],'',pv({img:L[0],name:L[1],sub:L[3],a:'sp:'+L[0],go:'Open '+L[1],note:'Range map, best months, reserves where it is recorded and where to see it.'}),th(L[0]))).join('');
+      const species=prevBox('species')+`<div class="wm-col"><h3>Kinds of life</h3><div class="wm-list two">${kinds}</div></div><div class="wm-col"><h3>Animals people cross the world for</h3><div class="wm-list two">${legends}</div></div>`
+        +foot(tot?`${fmt(tot)} species, ${fmt(st.observed_species||0)} of them seen and logged`:'Every species in the field guide',[['In season now','go:l-season'],['Open the field guide','go:species-guide',1]]);
+      const conts=CONTS.map(c=>it('cont:'+c[0],c[1],'',pv({name:c[1],sub:'Reserves',a:'cont:'+c[0],go:'Show reserves in '+(c[0]==='all'?'the whole world':c[1]),note:'Opens the reserve map and list filtered to this part of the world.'}))).join('');
+      const types=TYPES.map(t=>it('type:'+t[0],t[1],st[t[2]]?fmt(st[t[2]]):'',pv({name:t[1],sub:'Reserve type',a:'type:'+t[0],go:'Show '+t[1].toLowerCase(),stats:[[st[t[2]]?fmt(st[t[2]]):'–','mapped'],[st.parks?fmt(st.parks):'–','reserves in all'],[st.countries||'–','countries']]}))).join('');
+      const famous=FAMOUS.map(f=>it('jump:'+f[0],f[1],f[2],pv({img:f[3],name:f[1],sub:f[2],a:'jump:'+f[0],go:'Open '+f[1],note:f[4]?`Photo: ${f[4]}, a flagship animal here.`:'Flies the globe there and opens the reserve page.'}),th(f[3]))).join('');
+      const reserves=prevBox('reserves')+`<div class="wm-col"><h3>By part of the world</h3><div class="wm-list two">${conts}</div><h3>By type</h3><div class="wm-list">${types}</div></div><div class="wm-col"><h3>Famous reserves</h3><div class="wm-list two">${famous}</div>
+        <h3>Listed sites</h3><div class="wm-list">${it('go:designations','Ramsar wetlands and UNESCO sites',st.ramsar_sites?fmt((st.ramsar_sites||0)+(st.unesco_wh_sites||0)+(st.unesco_mab_sites||0)):'',pv({name:'Ramsar and UNESCO',sub:'Listed sites',a:'go:designations',go:'See listed sites',stats:[[st.ramsar_sites?fmt(st.ramsar_sites):'–','Ramsar wetlands'],[st.unesco_wh_sites?fmt(st.unesco_wh_sites):'–','World Heritage'],[st.unesco_mab_sites?fmt(st.unesco_mab_sites):'–','biosphere reserves']]}))}</div></div>`
+        +foot(st.parks?`${fmt(st.parks)} reserves in ${st.countries} countries`:'Every mapped reserve',[['Wildlife near me','go:near-me'],['Open the reserve map','go:explore',1]]);
+      const byG={};(S.regions||[]).forEach(r=>{(byG[groupOf(r.country)]=byG[groupOf(r.country)]||[]).push(r)});
+      const regs=[...Object.keys(GROUPS_OF),'Elsewhere'].filter(g=>byG[g]).map(g=>`<div class="wm-grp"><h3>${esc(g)}</h3>${byG[g].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>it('reg:'+r.slug,r.name,fmt(r.total_species),pv({name:r.name,sub:r.country,a:'reg:'+r.slug,go:'Open this region',note:r.subtitle||'',
+        stats:[[fmt(r.total_species),'species'],[fmt(r.birds_count||0),'birds'],[fmt(r.animals_count||0),'mammals']]}))).join('')}</div>`).join('');
+      const regions=prevBox('regions')+`<div class="wm-col wide"><div class="wm-cols">${regs||'<p class="wm-note">Regions are still loading.</p>'}</div></div>`
+        +foot(`${(S.regions||[]).length||82} biodiversity regions, each with its own species list`,[['All regions','reg:all',1]]);
+      const vis=id=>{const x=document.getElementById(id);return x&&!x.hidden};
+      const PLAN=[['go:near-me','Wildlife near a spot','Pick a place and see the reserves and species around it.'],
+        ['go:wildlife-treks','Best wildlife treks','Trails chosen for what you can see on them, by theme.'],
+        ['go:seasons','When each biome peaks','A month by month calendar for forests, wetlands, mountains and coasts.'],
+        ['go:l-season','In season right now','Reserves at their best this month.'],
+        vis('spotlight')&&['go:spotlight','Global wildlife spotlight','Standout species and records from the catalogue.'],
+        ['go:designations','Ramsar wetlands and UNESCO sites','Internationally listed wetlands, heritage sites and biosphere reserves.'],
+        vis('taxonomy-archive')&&['go:taxonomy-archive','World taxonomy archive','Named species that nobody has logged in the wild yet.'],
+        ['go:howto','Before you head into the forest','Permits, distance, noise and what to carry.'],
+        ['ll','Your life list','Species you have spotted and the ones on your wishlist, kept on this device.']].filter(Boolean);
+      const plan=`<div class="wm-col wide"><div class="wm-plan">${PLAN.map(p=>`<button type="button" class="wm-card" data-a="${p[0]}"><b>${esc(p[1])}</b><span>${esc(p[2])}</span></button>`).join('')}</div></div>`
+        +foot('Free to use, built from open data',[['Trail maps','href:../'],['How the data works','href:../data/']]);
+      mega.innerHTML=sec('species','Species',species)+sec('reserves','Reserves',reserves)+sec('regions','Regions',regions)+sec('plan','Plan a trip',plan);
+      $$('.wm-p',mega).forEach(s=>{const f=s.querySelector('[data-pv]');if(f)show(s,f.dataset.pv)});
+      built=!!S.stats&&(S.regions||[]).length>0;
+    }
+    function show(s,key){
+      const o=PV.get(key),box=s.querySelector('.wm-prev');if(!o||!box)return;
+      const img=box.querySelector('img');
+      if(o.img){img.hidden=false;if(img.dataset.id!==String(o.img)){img.dataset.id=o.img;img.src=`img/${o.img}.webp`}}else img.hidden=true;
+      box.classList.toggle('noimg',!o.img);
+      box.querySelector('.wm-cap b').textContent=o.name;box.querySelector('.wm-cap small').textContent=o.sub||'';
+      const dl=box.querySelector('.wm-stat');dl.hidden=!o.stats;dl.innerHTML=(o.stats||[]).map(x=>`<div><dt>${esc(x[1])}</dt><dd>${esc(String(x[0]))}</dd></div>`).join('');
+      const n=box.querySelector('.wm-note');n.textContent=o.note||'';n.hidden=!o.note;
+      const go=box.querySelector('.wm-go');go.textContent=o.go||'Open';go.dataset.a=o.a;
+      $$('.wm-i.on',s).forEach(x=>x.classList.remove('on'));const cur=s.querySelector(`[data-pv="${key}"]`);if(cur)cur.classList.add('on');
+    }
+    const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+    const goTo=id=>{const x=document.getElementById(id);if(x)x.scrollIntoView({behavior:smooth()})};
+    function act(a){
+      const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
+      close();
+      if(!$('#sheet').hidden&&k!=='sp'&&k!=='jump'&&k!=='ll'&&k!=='href')closeSheet(true);
+      if(k==='kind'){const b=$$('#kind-grid .kind').find(x=>x.dataset.g===v);if(b)b.click()}
+      else if(k==='sp')openSpecies(+v);
+      else if(k==='cont'){const b=$$('.ctabs button').find(x=>x.dataset.c===v);if(b)b.click();goTo('explore')}
+      else if(k==='type'){const b=$$('#kseg button').find(x=>x.dataset.k===v);if(b)b.click();goTo('explore')}
+      else if(k==='jump'){
+        // the name search can take a few seconds: show the page shell straight away
+        const f=FAMOUS.find(x=>x[0]===v),sh=$('#sheet');
+        if(sh.hidden){sh.hidden=false;document.body.classList.add('lock');
+          sh.querySelector('.panel').innerHTML=`<button class="sh-close" data-close aria-label="Close">×</button><div class="sh-hero" style="min-height:15.5rem">${f&&f[3]?`<img src="img/${f[3]}.webp" alt="" style="opacity:.85">`:''}<div class="sh-hbody"><h2>${esc(f?f[1]:v)}</h2><p>Finding the reserve…</p></div></div><div class="sh-sec sh-wait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`}
+        jumpReserve(v);
+      }
+      else if(k==='reg'){const b=$$('#reg-strip button').find(x=>x.dataset.slug===v);if(b)b.click();goTo('species-guide')}
+      else if(k==='go')goTo(v);
+      else if(k==='ll')openLifeList('spotted');
+      else if(k==='href')location.href=v;
+    }
+    function open(p){
+      if(!built)build();
+      cur=p;mega.hidden=false;
+      $$('.wm-p',mega).forEach(s=>s.classList.toggle('on',s.dataset.p===p));
+      $$('button',nav).forEach(b=>b.setAttribute('aria-expanded',b.dataset.p===p));
+    }
+    function openDrawer(){
+      if(!built)build();
+      cur='drawer';mega.style.top=Math.round(top.getBoundingClientRect().bottom)+'px';mega.hidden=false;mega.scrollTop=0;
+      document.body.classList.add('wm-open');burger.setAttribute('aria-expanded','true');
+      if(!mega.querySelector('.wm-p.open')){const f=mega.querySelector('.wm-p');f.classList.add('open');f.querySelector('.wm-acc').setAttribute('aria-expanded','true')}
+    }
+    function close(){
+      if(!cur)return;cur=null;mega.hidden=true;mega.style.top='';
+      document.body.classList.remove('wm-open');if(burger)burger.setAttribute('aria-expanded','false');
+      $$('button',nav).forEach(b=>b.setAttribute('aria-expanded','false'));
+    }
+    $$('button',nav).forEach(b=>{
+      b.onclick=()=>{clearTimeout(tO);cur===b.dataset.p?close():open(b.dataset.p)};
+      b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(tC);clearTimeout(tO);tO=setTimeout(()=>open(b.dataset.p),cur?40:140)});
+      b.addEventListener('pointerleave',()=>clearTimeout(tO));
+    });
+    if(burger)burger.onclick=()=>cur?close():openDrawer();
+    top.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||small()||!cur)return;clearTimeout(tC);tC=setTimeout(close,320)});
+    top.addEventListener('pointerenter',()=>clearTimeout(tC));
+    mega.addEventListener('click',e=>{
+      const acc=e.target.closest('.wm-acc');
+      if(acc){const s=acc.parentElement,on=!s.classList.contains('open');s.classList.toggle('open',on);acc.setAttribute('aria-expanded',on);return}
+      const a=e.target.closest('[data-a]');if(a)act(a.dataset.a);
+    });
+    const peek=e=>{const i=e.target.closest&&e.target.closest('[data-pv]');if(i&&!small())show(i.closest('.wm-p'),i.dataset.pv)};
+    mega.addEventListener('pointerover',peek);mega.addEventListener('focusin',peek);
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const was=cur;close();const b=was==='drawer'?burger:$$('button',nav).find(x=>x.dataset.p===was);if(b)b.focus()}});
+    document.addEventListener('pointerdown',e=>{if(cur&&!top.contains(e.target))close()});
+    addEventListener('resize',()=>{if(cur&&((cur==='drawer')!==small()))close()});
+  })();
   // sections whose data is not in this database yet stay out of sight
   api('wildlife_unobserved_species',{lim:1}).catch(()=>{const x=$('#taxonomy-archive');if(x)x.hidden=true});
   const hero=$('#lhero');
