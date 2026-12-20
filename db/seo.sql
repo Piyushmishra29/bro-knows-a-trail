@@ -20,7 +20,7 @@ select '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
  ||coalesce('<script type="application/ld+json">'||replace(ld,'</','<\/')||'</script>','')
  ||'</head><body><header class="top"><a class="logo" href="/"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot" width="220" height="27"></a><nav><a href="/trails">All regions</a><a href="/">Trail map</a></nav></header><main>'
  ||body
- ||'</main><footer class="foot"><p><a href="/">Bro Knows A Trail</a> is the free trail map of Bro Knows A Spot: treks and hikes picked from open data in 90+ countries across Asia, Africa, Europe, the Americas and Oceania.</p><p>Trail data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors. Elevation: Mapzen terrain tiles. Check conditions and permits locally before you go.</p><p><a href="/trails">All regions</a> · <a href="/data/">The data</a> · <a href="https://surf.broknowsaspot.online/">Tide charts</a> · <a href="https://broknowsaspot.online/">Trips</a> · <a href="/#about">About</a> · <a href="/#safety">Safety</a> · <a href="/#privacy">Privacy</a></p></footer><script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script></body></html>' $$;
+ ||'</main><footer class="foot"><p><a href="/">Bro Knows A Trail</a> is the free trail map of Bro Knows A Spot: treks and hikes picked from open data in 100+ countries across Asia, Africa, Europe, the Americas and Oceania.</p><p>Trail data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors. Elevation: Mapzen terrain tiles. Check conditions and permits locally before you go.</p><p><a href="/trails">All regions</a> · <a href="/data/">The data</a> · <a href="https://surf.broknowsaspot.online/">Tide charts</a> · <a href="https://broknowsaspot.online/">Trips</a> · <a href="/#about">About</a> · <a href="/#safety">Safety</a> · <a href="/#privacy">Privacy</a></p></footer><script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script></body></html>' $$;
 
 create or replace function api.seo_trail(tid int) returns "text/html" language plpgsql stable as $$
 declare t trails; n text; kw text; path text; ttl text; d text; facts text; body text; ph record; near text; faq text; faqld text; ld text; hrs text; st geometry; q jsonb := '[]'::jsonb; a text;
@@ -99,7 +99,7 @@ begin
 end $$;
 
 create or replace function api.seo_hub() returns "text/html" language sql stable as $$
- select api.seo_shell('Treks and hikes by region across 95 countries | Bro Knows A Trail',
+ select api.seo_shell('Treks and hikes by region across 103 countries | Bro Knows A Trail',
   'Browse '||to_char((select count(*) from trails),'FM999,999')||' mapped trails by state and country. Distance, climb, difficulty and best season for every named trek. Free maps and GPX.',
   '/trails',null,null,
   '<section class="wrap"><h1>Treks and hikes by region</h1><p class="lede">Pick a state or country. Every list links to route pages with distance, climb, difficulty and best season.</p><ul class="list regions">'

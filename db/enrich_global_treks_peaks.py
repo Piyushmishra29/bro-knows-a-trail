@@ -427,7 +427,9 @@ def pass_c_geosearch(conn, geo_trails, geo_peaks, countries=None):
                 ORDER BY t.score DESC NULLS LAST, t.length_km DESC
                 LIMIT %s;
             """, (geo_trails,))
-        fetch_and_attach("t", cur.fetchall(), "trails")
+        _rows = cur.fetchall()
+        conn.commit()
+        fetch_and_attach("t", _rows, "trails")
 
     if geo_peaks > 0:
         if countries:
@@ -448,7 +450,9 @@ def pass_c_geosearch(conn, geo_trails, geo_peaks, countries=None):
                 ORDER BY coalesce(p.ele_m, 0) DESC, (p.story IS NOT NULL AND p.story <> '') DESC
                 LIMIT %s;
             """, (list(PEAK_KINDS), geo_peaks))
-        fetch_and_attach("p", cur.fetchall(), "peaks")
+        _rows = cur.fetchall()
+        conn.commit()
+        fetch_and_attach("p", _rows, "peaks")
 
 
 def main():

@@ -355,3 +355,23 @@ Paused cleanly at a **95-country** curated checkpoint for live production upload
 - **Curation refinement** ([curate.sql](curate.sql)): allowed steep unnamed summit/viewpoint footpaths (`1.0–2.0 km`, `≥300 m` climb, non-`forest track`) and rescued `6,567` previously archived steep approaches (`Trail to Gokyo Ri` and `Path near Chembra peak` now live!).
 - **Climate `elev_m` guard** ([enrich_incremental_all.py](enrich_incremental_all.py), [finish_enrichment_fast.py](finish_enrichment_fast.py)): guarded cached NASA POWER JSONs lacking `elev_m`; nearest-valid-cell fallback backfilled the last `86` trails & `2,472` places → **`0` NULL `climate_monthly` across `trails`, `places`, and `parks`**.
 - **Frontend**: Generated `29×2` thumbnails (`116/116` Wave 6 files complete), wired all **95 countries** into `web/app.js` (`CTRY` = `95`, `PHOTOS` = `134`, `RPH`, `document.title`), updated `seo.sql` (`90+` / `95 countries`), `web/index.html` (`v=91`), and `web/data/index.html` (`170,000+` curated / `1,676,000+ km` / `95 countries`).
+
+## Wave 6 Part 2: 103 Countries Worldwide + All 50 US States + All 13 Canada Provinces + Russia (9/9 Districts) + Global Photo Sweep (20 Dec 2026 — Fixes #81)
+
+Completed the full **103-country** global open-data dataset:
+- **8 new countries** (`China` `r-cn`, `England` `r-eng`, `Japan` `r-jp`, `Poland` `r-pl`, `Italy` `r-it`, `Germany` `r-de`, `France` `r-fr`, `Russia` `r-ru`):
+  - **Russia (9/9 undisputed federal districts)** — [import_russia.py](import_russia.py) (excluding `crimean-fed-district`; Kaliningrad deduped against NW district): `48,372` raw trails (`173,130 km`), `2,611` parks, `37,435` places, `54,072` features.
+  - **Wave 6 Batch B final 7** — [import_wave6_global.py](import_wave6_global.py): China, England, Japan, Poland, Italy, Germany, France (France alone added `140,492` raw trails / `455,467 km`).
+  - **United States (all 50/50 states complete)**: added `us-south` (`nae_*` temp tables cleaned, PBFs removed).
+- **Global Trail & Peak Photo Sweep** — [enrich_global_photos.py](enrich_global_photos.py):
+  - 4-pass strict CC0/CC-BY/CC-BY-SA/PD pipeline (Pass 0 SQL proximity, Pass 1 batched Wiki `pageimages`, Pass 2 hub-ranked `0.04°` Commons geosearch, Pass 3 2.5 km SQL cascade; `max_parallel_workers_per_gather=0` guard for Docker `/dev/shm`).
+  - Global sweep (excl. IT/DE/FR): `+295,482` new verified rows; IT/DE/FR Pass 2 (600 hubs): `+56,338` rows; post-`api.sql` Pass 0+1+3 cascade across all 8 new countries: `+85,723` rows.
+  - Cleaned `12,089` archived-trail orphan photo rows (`0` orphans, `0` duplicates, `0` NC/ND).
+- **Enrichment & Climate**:
+  - [enrich_wave6_global.py](enrich_wave6_global.py) + [enrich_europe_north_america.py](enrich_europe_north_america.py): Wikivoyage guides, Wikipedia stories, and `37/37` unique CC/PD hero images (`wave6_hero_meta.json`, `0` collisions) across all 8 new countries + US South.
+  - Nearest-cached-cell fallback across `9,215` valid NASA POWER JSONs (`-6.5°C/km` lapse) cleared all remaining climate NULLs → **`(0, 0, 0)`** across `trails`, `places`, and `parks`.
+- **Verified curated live totals (`localhost:8796`, 103 countries)**:
+  - **311,338 active curated trails** (**2,812,798 km**, `301,386` named, `311,320` with elevation, `311,338` with climate, `126,345` inside parks, `44,291` trail stories), **309,551** `trails_major`, **859,681 places** (`15,211` stories), **63,143 parks**, **1,006,103 features**, **143 `region_guides`**.
+  - **477,439 verified CC/PD `public.photos` rows** (`340,379` photo subjects: **`110,062` unique trails = `35.35%`**, **`109,241` named trails = `36.25%`**, **`230,317` unique places = `26.79%`**).
+  - **DB size**: `22 GB` total (`16 GB` active excl. `trails_archive` + `trail_curation`), `0` staging tables, `0` orphan photos, `wildlife_licence.sql` **`UPDATE 0` × 4**.
+- **Frontend**: Generated `32` new image/thumb files (`r-*.jpg`, `r-*.webp`, `t-r-*.jpg`, `t/r-*.webp` for the 8 new codes), wired **103 countries** into `web/app.js` (`CTRY` = `103` exact DB match, `PHOTOS` = `142`, `RPH`, `CONTS`, `document.title`), updated `seo.sql` (`100+` / `103 countries`), `web/index.html` (`v=95`), and `web/data/index.html` (`meta description` only, preserving redesign).
