@@ -93,7 +93,7 @@ begin
  body := '<section class="wrap"><p class="crumbs"><a href="/trails">Trails</a></p><h1>Treks and hikes in '||api.h(c)||'</h1>'
   ||'<p class="lede">'||to_char(nt,'FM999,999')||' trails covering '||to_char(km,'FM9,999,999')||' km'||case when np>0 then ', and '||to_char(np,'FM999,999')||' peaks, waterfalls and forts' else '' end||'. Each one has its distance, climb and elevation profile worked out.</p>'
   ||'<p class="cta"><a class="btn" href="/#r/'||api.h(replace(c,' ','%20'))||'">Open '||api.h(c)||' on the map</a><span>Filter by length, climb and difficulty. Free, no sign-up.</span></p>'
-  ||case when cn='India' and nn>0 and c !~* '(area|scouted|trail lines)' then '<p class="cta print"><a class="btn alt" href="/print/state/'||s||'.pdf" target="_blank" rel="noopener">Download the '||api.h(c)||' trail guide (PDF)</a><span>Free, printable: the best routes with maps and profiles, and every named trail.</span></p>' else '' end
+  ||case when s = any(api.print_editions()) then '<p class="cta print"><a class="btn alt" href="/print/state/'||s||'.pdf" target="_blank" rel="noopener">Download the '||api.h(c)||' trail guide (PDF)</a><span>Free, printable: the best routes with maps and profiles, and every named trail.</span></p>' else '' end
   ||coalesce('<h2>Where the trails are</h2><p>'||subs||'.</p>','')
   ||coalesce('<h2>Named treks and hikes in '||api.h(c)||'</h2><ul class="list">'||items||'</ul>','<p>No named routes here yet. The map still shows every mapped footpath.</p>')
   ||'</section>';

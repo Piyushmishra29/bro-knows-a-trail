@@ -53,3 +53,9 @@ language sql stable security definer set search_path = public, pg_temp as $$
 $$;
 revoke all on function api.print_good_photos(text[]) from public;
 grant execute on function api.print_good_photos(text[]) to web_anon;
+
+-- State guides exist only for states with enough real trails (issue list fixed in print/data/editions.json).
+create or replace function api.print_editions() returns text[] language sql immutable as $$
+  select array['himachal-pradesh','maharashtra','uttarakhand','jammu-and-kashmir','ladakh','karnataka','kerala','tamil-nadu','odisha','sikkim','meghalaya','arunachal-pradesh','andhra-pradesh','goa','manipur','rajasthan','west-bengal','gujarat','telangana','uttar-pradesh','jharkhand','assam','madhya-pradesh','bihar','andaman-and-nicobar']::text[]
+$$;
+grant execute on function api.print_editions() to web_anon;
