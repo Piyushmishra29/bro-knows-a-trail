@@ -346,10 +346,29 @@ function shelfCard(t,ph,d,n,km,tag,go){const b=el('button','pick tc'),w=el('div'
   const f=el('em',null,'');f.append(el('strong',null,fmt(n)),' trails',el('u',null,''),el('strong',null,fmt(km)),' km');w.append(el('b',null,t),el('span',null,d),f);
   const g=el('i','pgo');g.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if(tag)b.append(el('small','pn',tag));b.append(w,g);b.setAttribute('aria-label',`${t}: ${fmt(n)} trails, ${fmt(km)} km`);b.onclick=go;return b}
-function drawShelves(){const C=$('#ctry'),R=$('#regs');if(!C||!R||C.childElementCount)return;
-  for(const[c,ph,d,nw]of CTRY){const as=S.areas.filter(a=>a.country===c&&a.collection!=='BKAS scouted spots');if(!as.length)continue;const n=as.reduce((s,a)=>s+a.trails,0),km=as.reduce((s,a)=>s+a.trail_km,0);
-    C.append(shelfCard(c,ph,d,n,km,nw?'New':'',c==='India'?()=>pick({b:[68,6,97.5,36]}):()=>openRegion(c)))}
-  for(const[r,d]of REGS){const a=S.areas.find(x=>x.collection===r);if(a)R.append(shelfCard(r,RPH[r],d,a.trails,a.trail_km,'',()=>openRegion(r)))}}
+const CONTS={Asia:['India','Nepal','Sri Lanka','Bhutan','Thailand','Vietnam','Laos','Cambodia','Mongolia','Pakistan','Malaysia','Philippines','Indonesia','Taiwan','Kazakhstan','Kyrgyzstan','Tajikistan','South Korea','Uzbekistan','Jordan','Armenia','Azerbaijan','Georgia','Turkey','China','Japan'],
+  Europe:['Austria','Romania','Greece','Scotland','Portugal','Croatia','Switzerland','Iceland','Slovenia','Slovakia','Bulgaria','Ireland','Serbia','Wales','Montenegro','Albania','Bosnia-Herzegovina','North Macedonia','Spain','Norway','Sweden','Finland','Czech Republic','Faroe Islands','England','Poland','Italy','Germany','France'],
+  Africa:['South Africa','Kenya','Tanzania','Uganda','Namibia','Ethiopia','Malawi','Morocco','Rwanda','Lesotho','Cape Verde','Mauritius','Seychelles','Madagascar','Canary Islands'],
+  Americas:['United States','Canada','Mexico','Greenland','Guatemala','Cuba','Costa Rica','Belize','Honduras','Nicaragua','Panama','El Salvador','Jamaica','Dominican Republic','Bahamas','Brazil','Argentina','Chile','Colombia','Peru','Venezuela','Ecuador','Bolivia','Paraguay','Uruguay','Suriname','Guyana'],
+  Oceania:['Australia','New Zealand','Papua New Guinea','French Polynesia','Fiji']};
+const contOf=n=>{for(const k in CONTS)if(CONTS[k].includes(n))return k;return ''};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function drawShelves(){const C=$('#ctry'),R=$('#regs');if(!C||!R||C.dataset.done)return;C.dataset.done=1;
+  const all=[],seen=new Set(),tot=c=>{const as=S.areas.filter(a=>a.country===c&&a.collection!=='BKAS scouted spots');return [as.length,as.reduce((s,a)=>s+a.trails,0),as.reduce((s,a)=>s+a.trail_km,0)]};
+  const add=(c,ph,d,nw)=>{if(seen.has(c))return;const[k,n,km]=tot(c);if(!k||!n)return;seen.add(c);all.push({c,ph,d,nw,n,km,k:contOf(c),go:c==='India'?()=>pick({b:[68,6,97.5,36]}):()=>openRegion(c)})};
+  for(const[c,ph,d,nw]of CTRY)add(c,ph,d,nw);
+  for(const a of S.areas)if(a.country)add(a.country,'','',false);
+  const T=$('#ctabs'),X=$('#cindex'),M=$('#cmore'),H=$('#cih');let cur='All',open=false;
+  const pool=k=>k==='All'?all:all.filter(x=>x.k===k),hasPh=x=>x.ph&&PHOTOS[x.ph];
+  const cards=()=>{const p=pool(cur);C.textContent='';for(const x of shuffle(p.filter(hasPh)).concat(shuffle(p.filter(x=>!hasPh(x)))).slice(0,6))C.append(shelfCard(x.c,x.ph,x.d,x.n,x.km,x.nw?'New':'',x.go))};
+  const list=()=>{const p=pool(cur).slice().sort((a,b)=>b.n-a.n),lim=innerWidth<640?10:24,cap=open||p.length<=lim+4?p.length:lim;X.textContent='';
+    for(const x of p.slice(0,cap)){const li=el('li'),b=el('button');b.type='button';b.append(el('span',null,x.c),el('small',null,fmt(x.n)+' trails'));b.onclick=x.go;li.append(b);X.append(li)}
+    H.textContent=(cur==='All'?'All '+p.length+' countries':p.length+' countries in '+cur)+' by number of trails';
+    M.hidden=p.length<=lim+4;M.textContent=open?'Show the top '+lim+' only':'Show all '+p.length+' countries'};
+  for(const k of ['All','Asia','Europe','Africa','Americas','Oceania']){const n=pool(k).length;if(!n)continue;const b=el('button','chip');b.type='button';b.append(k+' ',el('small',null,String(n)));b.setAttribute('aria-pressed',k===cur);
+    b.onclick=()=>{cur=k;open=false;T.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b));cards();list()};T.append(b)}
+  $('#cshuf').onclick=cards;M.onclick=()=>{open=!open;list();if(!open)H.scrollIntoView({block:'nearest'})};cards();list();
+  for(const[r,d]of shuffle(REGS)){const a=S.areas.find(x=>x.collection===r);if(a)R.append(shelfCard(r,RPH[r],d,a.trails,a.trail_km,'',()=>openRegion(r)))}}
 function resetFilters(){S.coll=S.len=S.gain=S.q='';S.diff.clear();S.kinds.clear();S.named=false;S.sort='best';$('#q').value=''}
 function listSoon(ms_){setView('list');$('#list').textContent='';$('#lhead').textContent='';if(location.hash)history.replaceState(null,'',location.pathname);clearSel();setTimeout(()=>load(true),ms_)}
 function goHome(){resetFilters();S.home=true;setTab('trails');mapFilters();if(location.hash)location.hash='';else route(true);$('#site').scrollTop=0}
@@ -400,13 +419,13 @@ function countUp(e,n){e.setAttribute('aria-label',fmt(n));e.style.fontVariantNum
 function drawHome(){const L=$('#land');if(L.dataset.done||!S.areas.length)return;L.dataset.done=1;const tot=k=>S.areas.reduce((n,r)=>n+Number(r[k]||0),0);
   const hs=$('#hstats'),pre=[...hs.children];for(const [i,[n,l]] of [[tot('trails'),'trails'],[tot('trail_km'),'kilometres'],[tot('places'),'peaks, falls and forts'],[new Set(S.areas.map(a=>a.country)).size,'countries']].entries()){const v=fmt(n);let d=pre[i],t;if(d&&d.querySelector('dt')){t=d.querySelector('dt');t.textContent=v;d.querySelector('dd').textContent=l}else{d=el('div');t=el('dt',null,v);d.append(t,el('dd',null,l));hs.append(d)}countUp(t,n);const fs=$('#fstats');if(fs){const f=el('div'),u=el('dt',null,v);f.append(u,el('dd',null,l));fs.append(f);countUp(u,n)}}
   hs.classList.remove('hs-wait');
-  const P=$('#picks');for(const p of PICKS){const b=el('button','pick'),d=el('div');const[x,y,z]=p.img;if(p.ph){const i=el('img');i.src='photos/t/'+p.ph+'.webp';i.alt='';i.loading='lazy';b.append(i,el('small','pc',cred(p.ph)))}else{b.classList.add('ours');const s=el('img','ps');s.src='brand/star-cream.svg';s.alt='';b.append(s)}d.append(el('b',null,p.t),el('span',null,p.d));const go=el('i','pgo');go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.append(d,go);b.onclick=()=>pick(p);P.append(b);
+  const P=$('#picks');for(const p of shuffle(PICKS)){const b=el('button','pick'),d=el('div');const[x,y,z]=p.img;if(p.ph){const i=el('img');i.src='photos/t/'+p.ph+'.webp';i.alt='';i.loading='lazy';b.append(i,el('small','pc',cred(p.ph)))}else{b.classList.add('ours');const s=el('img','ps');s.src='brand/star-cream.svg';s.alt='';b.append(s)}d.append(el('b',null,p.t),el('span',null,p.d));const go=el('i','pgo');go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.append(d,go);b.onclick=()=>pick(p);P.append(b);
     if(!p.tab){const s=p.set||{},q={x1:p.b[0],y1:p.b[1],x2:p.b[2],y2:p.b[3],lim:1};if(s.named)q.named_only=true;if(s.gain)q.mingain=s.gain;if(s.len==='s')q.maxkm=2;api('explore',q).then(r=>{if(r&&r.total){const c=el('small','pn',fmt(r.total)+' trails');b.append(c)}}).catch(()=>{})}
     else b.append(el('small','pn',p.kinds?'Falls and lakes':'Our own pins'))}
   {const f=$('.fsky'),lp=$('#l-picks');if(f&&lp&&!$('.hridge',lp)){const s=f.cloneNode(true);s.setAttribute('class','hridge');s.setAttribute('aria-hidden','true');lp.prepend(s)}}
   const byC={};S.areas.forEach(a=>{if(a.country)byC[a.country]=(byC[a.country]||0)+Number(a.trails||0)});const CN=Object.keys(byC).filter(k=>byC[k]).sort((x,y)=>byC[y]-byC[x]);CN.sort((x,y)=>(y==='India')-(x==='India'));
   const hc=$('#hcred');hc.textContent='Map data © OpenStreetMap contributors. Terrain: Mapzen.';hc.href='#credits';hc.removeAttribute('rel');heroMap();
-  api('explore',{ids:FEAT.join(','),lim:20,sort:'best'}).then(r=>{const F=$('#feat'),by=new Map(r.items.map(c=>[c.id,c]));for(const id of FEAT){const c=by.get(id);if(!c)continue;const k=tcard(c);F.append(k);$('.thumb',k)._fill()}if(!F.children.length)$('#l-feat').hidden=true}).catch(()=>$('#l-feat').hidden=true);
+  api('explore',{ids:FEAT.join(','),lim:20,sort:'best'}).then(r=>{const F=$('#feat'),by=new Map(r.items.map(c=>[c.id,c]));for(const id of shuffle(FEAT)){const c=by.get(id);if(!c)continue;const k=tcard(c);F.append(k);$('.thumb',k)._fill()}if(!F.children.length)$('#l-feat').hidden=true}).catch(()=>$('#l-feat').hidden=true);
   const R=$('#regions'),srt=[...S.areas].sort((x,y)=>(y.trail_km||0)-(x.trail_km||0)),mxk=Math.max(...S.areas.map(a=>+a.trail_km||0));
   for(const a of srt){const b=el('button','reg'),n=el('div'),bar=el('div','bar'),i=el('i'),c=el('div','n');
     n.append(el('b',null,a.collection),el('small',null,`${fmt(a.places)} peaks and places`));i.style.width=Math.max(1.5,(a.trail_km||0)/mxk*100)+'%';bar.append(i);c.append(fmt(a.trail_km||0)+' km',el('small',null,' '+fmt(a.trails)+' trails'));

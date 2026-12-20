@@ -750,3 +750,19 @@ body.trekking .mapctl,body.trekking .legend,body.trekking #mapwrap .maplibregl-c
 @media (max-width:900px){#lhero:not(.ready):not(.nomap) .hlabel{display:none}#lhero.ready .hload{display:none}}
 /* wide screens: the stats box reaches under the loader and label, so lift them above it */
 @media (min-width:901px){#lhero .hload,#lhero .hlabel{bottom:15.8rem}}
+/* countries: continent tabs, six shuffled cards, compact index of the rest */
+.cbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:-.4rem 0 1.4rem}
+.ctabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.ctabs .chip,.cshuf,.cmore{min-height:2.75rem;cursor:pointer;font:inherit;font-weight:600;font-size:.95rem;color:inherit}
+.ctabs .chip small{font-weight:700;opacity:.6;font-variant-numeric:tabular-nums}
+.cshuf{margin-left:auto}.cshuf svg{width:1.1rem;height:1.1rem}
+.cih{margin:2.6rem 0 .6rem;font:800 1.2rem/1.2 var(--disp);font-stretch:85%}
+.cindex{list-style:none;margin:0;padding:0;columns:4 12rem;column-gap:2.2rem}
+.cindex li{break-inside:avoid}
+.cindex button{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;min-height:2.75rem;padding:.5rem 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.cindex button:hover span,.cindex button:focus-visible span{text-decoration:underline;text-underline-offset:.18em}
+.cindex small{flex:none;color:var(--dim);font-weight:500;font-size:.88rem;font-variant-numeric:tabular-nums}
+.cmore{margin-top:1.2rem}
+.ctabs .chip[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:var(--cream)}
+.ctabs .chip[aria-pressed=true] small{opacity:.85}
+@media (max-width:640px){.cindex{columns:1}.cbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-.8rem -1.3rem 1.2rem;padding:0 1.3rem .2rem}.cbar::-webkit-scrollbar{display:none}.ctabs{flex-wrap:nowrap}.ctabs .chip,.cshuf{flex:none}.cshuf{margin-left:0}}
