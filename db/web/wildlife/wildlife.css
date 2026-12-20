@@ -653,7 +653,8 @@ body.at-hero #top>.search{opacity:0;pointer-events:none}
 .range-key .k-pk{width:.75rem;border-radius:50%;background:#F0B35B;border:1.4px solid #151A16}
 .range-key .pg-back{margin-left:auto;min-height:2rem;padding:.3rem .8rem}
 @media(max-width:40rem){
-  .pg-bar{overflow-x:auto;gap:.5rem}
+  .pg-bar{overflow-x:auto;gap:.35rem;padding-inline:.6rem}
+  .pg-bar .pg-back{padding-inline:.62rem;font-size:.76rem}
   .pg-crumbs{display:none}
   .pg-bar .pg-back[data-close]{margin-right:auto}
   .sp-season{gap:.2rem;padding-inline:.4rem}

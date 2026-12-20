@@ -982,7 +982,7 @@ async function openSpecies(tid){
         <div id="sp-obs" class="obs-list"><span style="font-size:.8rem;color:var(--dim)">Loading live sightings…</span></div>
       </div>
     `;
-    addRangeSec(panel,s,regs,parks);pageify(panel,{kind:'Species',title:s.common_name,photo:s.photo_url,aside:speciesAside(s),actions:`<button type="button" class="pg-back${LL.spotted[String(s.taxon_id)]?' on-sp':''}" id="sp-btn-sp">${LL.spotted[String(s.taxon_id)]?'✓ Spotted':'+ Mark Spotted'}</button><button type="button" class="pg-back${LL.wishlist[String(s.taxon_id)]?' on-wl':''}" id="sp-btn-wl">${LL.wishlist[String(s.taxon_id)]?'★ On Wishlist':'☆ Add to Wishlist'}</button>`});bindSpeciesAside(panel,s,parks,regs);drawRangeMap(s,regs,parks);
+    addRangeSec(panel,s,regs,parks);pageify(panel,{kind:'Species',title:s.common_name,photo:s.photo_url,aside:speciesAside(s),actions:`<button type="button" class="pg-back${LL.spotted[String(s.taxon_id)]?' on-sp':''}" id="sp-btn-sp">${LL.spotted[String(s.taxon_id)]?'✓ Spotted':'+ Spotted'}</button><button type="button" class="pg-back${LL.wishlist[String(s.taxon_id)]?' on-wl':''}" id="sp-btn-wl">${LL.wishlist[String(s.taxon_id)]?'★ Wishlisted':'☆ Wishlist'}</button>`});bindSpeciesAside(panel,s,parks,regs);drawRangeMap(s,regs,parks);
     panel.focus();
     const pkSave=$('#sh-pk-save');
     if(pkSave)pkSave.onclick=()=>{
@@ -995,8 +995,8 @@ async function openSpecies(tid){
     const spB=$('#sp-btn-sp'),wlB=$('#sp-btn-wl');
     const syncLL=()=>{
       const k=String(s.taxon_id);
-      if(spB){spB.classList.toggle('on-sp',!!LL.spotted[k]);spB.textContent=LL.spotted[k]?'✓ Spotted':'+ Mark Spotted'}
-      if(wlB){wlB.classList.toggle('on-wl',!!LL.wishlist[k]);wlB.textContent=LL.wishlist[k]?'★ On Wishlist':'☆ Add to Wishlist'}
+      if(spB){spB.classList.toggle('on-sp',!!LL.spotted[k]);spB.textContent=LL.spotted[k]?'✓ Spotted':'+ Spotted'}
+      if(wlB){wlB.classList.toggle('on-wl',!!LL.wishlist[k]);wlB.textContent=LL.wishlist[k]?'★ Wishlisted':'☆ Wishlist'}
     };
     if(spB)spB.onclick=()=>{toggleSpotted(s);syncLL()};
     if(wlB)wlB.onclick=()=>{toggleWishlist(s);syncLL()};
