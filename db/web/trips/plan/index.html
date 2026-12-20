@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trip planner: treks, wildlife and surf on one map | Bro Knows A Spot</title>
+<meta name="description" content="Pick a base and see the treks, wildlife reserves and surf breaks around it on one map, with rough drive times. Build a plan and share the link.">
+<link rel="canonical" href="https://broknowsaspot.online/plan/">
+<meta property="og:title" content="Trip planner | Bro Knows A Spot">
+<meta property="og:description" content="Treks, wildlife reserves and surf breaks around any base, on one map. Build a plan and share it.">
+<meta property="og:image" content="https://trails.broknowsaspot.online/photos/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E120F">
+<link rel="icon" href="/brand/favicon-cream-32.png" type="image/png">
+<link rel="preload" href="/brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="plan.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot" width="200" height="24"></a>
+  <nav aria-label="Sites"><a href="https://trails.broknowsaspot.online/">Trails</a><a href="https://wildlife.broknowsaspot.online/">Wildlife</a><a href="https://surf.broknowsaspot.online/">Surf</a></nav>
+</header>
+<main class="app">
+  <aside class="side">
+    <section class="base">
+      <h1>Plan a trip</h1>
+      <p class="lede">Pick a base. We show the treks, wildlife reserves and surf breaks around it. Add what you like to your plan and share the link.</p>
+      <div class="find">
+        <label class="sr" for="q">Search a trek, reserve or surf break</label>
+        <input id="q" type="search" placeholder="Search a trek, reserve or surf break" autocomplete="off">
+        <ul id="sugg" class="sugg" role="listbox" hidden></ul>
+      </div>
+      <div class="bases" id="bases" aria-label="Popular bases"></div>
+      <p class="hint">Or tap anywhere on the map to set your base.</p>
+      <div class="radius"><label for="km">Within</label><input id="km" type="range" min="20" max="200" step="10" value="80"><output id="kmv">80 km</output></div>
+    </section>
+    <section class="plan" id="plan" hidden>
+      <div class="ph"><h2>Your plan</h2><button class="btn" id="share" type="button">Copy link</button></div>
+      <ol id="planlist"></ol>
+      <p class="tot" id="tot"></p>
+    </section>
+    <section class="near" id="near" hidden>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-k="t">Treks <span></span></button>
+        <button role="tab" aria-selected="false" data-k="r">Wildlife <span></span></button>
+        <button role="tab" aria-selected="false" data-k="b">Surf <span></span></button>
+      </div>
+      <ul id="list" class="cards"></ul>
+    </section>
+    <p class="note">Drive times are rough: straight-line distance stretched for real roads at about 40 km/h. Check the road, permits and weather before you go.</p>
+  </aside>
+  <div id="map" class="map" role="region" aria-label="Map"></div>
+</main>
+<script src="/vendor/maplibre-gl.js"></script>
+<script src="plan.js?v=1"></script>
+</body>
+</html>

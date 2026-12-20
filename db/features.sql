@@ -203,3 +203,46 @@ update collections set max_len=25 where slug like 'treks-near-%' or slug like 'e
 update collections set max_len=15 where slug like 'easy-treks-near-%';
 update collections set max_len=40, max_ele=3000 where slug='winter-treks-in-india';
 update collections set max_len=80 where slug in ('hard-treks-in-himachal-pradesh','hard-treks-in-uttarakhand','summer-treks-in-the-himalaya');
+
+-- #112: trip planner on the trips site
+create or replace function api.plan_item(k text, ref text) returns json language sql stable as $$
+ select case k
+  when 't' then (select json_build_object('k','t','id',id::text,'name',name,'lon',round(st_x(st_startpoint(st_geometryn(geom,1)))::numeric,5),'lat',round(st_y(st_startpoint(st_geometryn(geom,1)))::numeric,5),
+     'sub',concat_ws(' · ',round(length_km::numeric,1)||' km',gain_m||' m climb',difficulty),'url','https://trails.broknowsaspot.online/trail/'||id||'-'||api.slug(name),
+     'photo',(select thumb from photos p where p.kind='t' and p.ref_id=trails.id order by rank limit 1)) from trails where id=ref::int and named)
+  when 'r' then (select json_build_object('k','r','id',id::text,'name',name,'lon',round(st_x(st_pointonsurface(geom))::numeric,5),'lat',round(st_y(st_pointonsurface(geom))::numeric,5),
+     'sub',concat_ws(' · ',initcap(replace(kind,'_',' ')),case when species_count>0 then species_count||' species' end),'url','https://wildlife.broknowsaspot.online/reserve/'||id||'-'||api.slug(name),
+     'photo',case when photo_url like 'http%' then photo_url when photo_url<>'' then 'https://wildlife.broknowsaspot.online/'||photo_url end) from parks where id=ref::int)
+  when 'b' then (select json_build_object('k','b','id',slug,'name',name,'lon',round(lon::numeric,5),'lat',round(lat::numeric,5),
+     'sub',concat_ws(' · ',initcap(break_type)||' break',initcap(level)),'url','https://surf.broknowsaspot.online/break/'||slug,
+     'photo',case when photo_url like 'http%' then photo_url when photo_url<>'' then 'https://surf.broknowsaspot.online/'||photo_url end) from surf_spots where slug=ref)
+ end $$;
+
+create or replace function api.plan_near(lon float8, lat float8, km int default 80) returns json language sql stable as $$
+ with g as (select st_setsrid(st_makepoint(lon,lat),4326) g, st_setsrid(st_makepoint(lon,lat),4326)::geography gg, least(greatest(km,10),200)*1000 r)
+ select json_build_object(
+  'trails',(select coalesce(json_agg(api.plan_item('t',id::text)::jsonb || jsonb_build_object('km',d) order by fame desc, score desc),'[]') from (
+     select x.id,x.score,round((st_distance(x.geom::geography,g.gg)/1000)::numeric) d,
+       (case when x.wiki_title is not null or x.story is not null then 2 else 0 end)+(case when exists(select 1 from photos p where p.kind='t' and p.ref_id=x.id) then 1 else 0 end) fame
+     from g, lateral (select id,geom,score,wiki_title,story from trails where named and name !~* '^(untitled|unnamed)' order by geom <-> g.g limit 400) x
+     where st_dwithin(x.geom::geography,g.gg,g.r) order by fame desc, x.score desc limit 25) t),
+  'reserves',(select coalesce(json_agg(api.plan_item('r',id::text)::jsonb || jsonb_build_object('km',d) order by d),'[]') from (
+     select x.id,round((st_distance(x.geom::geography,g.gg)/1000)::numeric) d
+     from g, lateral (select id,geom from parks where coalesce(species_count,0)>0 and kind in ('national_park','wildlife_sanctuary','tiger_reserve','protected_area','conservation_area')
+       order by geom <-> g.g limit 40) x where st_dwithin(x.geom::geography,g.gg,g.r) order by d limit 12) r),
+  'breaks',(select coalesce(json_agg(api.plan_item('b',slug)::jsonb || jsonb_build_object('km',d) order by d),'[]') from (
+     select x.slug,round((st_distance(x.geom::geography,g.gg)/1000)::numeric) d
+     from g, lateral (select slug,geom from surf_spots order by geom <-> g.g limit 40) x where st_dwithin(x.geom::geography,g.gg,g.r) order by d limit 12) b))
+ from g $$;
+
+create or replace function api.plan_search(q text) returns json language sql stable as $$
+ select coalesce(json_agg(r),'[]'::json) from (
+  (select 't' k, id::text id, name, collection sub from trails where named and length(q)>=3 and name ilike '%'||q||'%' order by (name ilike q||'%') desc, score desc limit 5)
+  union all (select 'r', id::text, name, country from parks where length(q)>=3 and name ilike '%'||q||'%' and coalesce(species_count,0)>0 order by (name ilike q||'%') desc, species_count desc limit 4)
+  union all (select 'b', slug, name, country from surf_spots where length(q)>=3 and name ilike '%'||q||'%' order by (name ilike q||'%') desc limit 4)) r $$;
+
+create or replace function api.plan_resolve(items text) returns json language sql stable as $$
+ select coalesce(json_agg(j order by o),'[]'::json) from (
+  select api.plan_item(left(x,1),substr(x,2)) j, o from unnest(string_to_array(left(items,2000),',')) with ordinality u(x,o)
+  where x ~ '^[trb][a-z0-9-]{1,120}$' and (left(x,1)='b' or substr(x,2) ~ '^\d{1,9}$') limit 30) s where j is not null $$;
+grant execute on function api.plan_item(text,text), api.plan_near(float8,float8,int), api.plan_search(text), api.plan_resolve(text) to web_anon;
