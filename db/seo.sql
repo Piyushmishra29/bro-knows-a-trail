@@ -99,7 +99,7 @@ begin
 end $$;
 
 create or replace function api.seo_hub() returns "text/html" language sql stable as $$
- select api.seo_shell('Treks and hikes by region: India, Nepal, Bhutan, Sri Lanka & Southeast Asia | Bro Knows A Trail',
+ select api.seo_shell('Treks and hikes by region across 66 countries | Bro Knows A Trail',
   'Browse '||to_char((select count(*) from trails),'FM999,999')||' mapped trails by state and country. Distance, climb, difficulty and best season for every named trek. Free maps and GPX.',
   '/trails',null,null,
   '<section class="wrap"><h1>Treks and hikes by region</h1><p class="lede">Pick a state or country. Every list links to route pages with distance, climb, difficulty and best season.</p><ul class="list regions">'
