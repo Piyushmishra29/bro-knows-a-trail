@@ -211,3 +211,243 @@ ol.lnt b{display:block;font:400 11pt/1.1 Disp;text-transform:uppercase}
 table.chk td.cb{width:6mm}
 table.chk td span{color:#6a5b4a;font-size:.85em}
 '''
+
+
+# ------------------------------------------------------------------------------------------------
+# More pages: records, trail of the month, weekend trips, weather and access, parks, places, photo essay.
+
+def _hav(a, b):
+    if not a or not b or None in a or None in b:
+        return 1e9
+    return math.hypot((a[0] - b[0]) * 111 * math.cos(math.radians(a[1])), (a[1] - b[1]) * 111)
+
+
+def records_page(R, name, lst, feats, trails):
+    def top(key, rows=lst):
+        xs = [x for x in rows if x.get(key) is not None]
+        return max(xs, key=lambda x: x[key]) if xs else None
+    recs = []
+    hi, lo, cl, hr = top("max_ele"), top("km"), top("gain"), top("hours")
+    if hi: recs.append(("Highest", R.fmt_m(hi["max_ele"]), hi["name"]))
+    if cl: recs.append(("Biggest climb", "+" + R.fmt_m(cl["gain"]), cl["name"]))
+    if lo: recs.append(("Longest", R.fmt_km(lo["km"]), lo["name"]))
+    if hr: recs.append(("Longest day", R.fmt_h(hr["hours"]), hr["name"]))
+    steep = [t for t in trails.values() if t and t.get("max_grade_pct")]
+    if steep:
+        st = max(steep, key=lambda t: t["max_grade_pct"])
+        recs.append(("Steepest stretch", f'{st["max_grade_pct"]}%', st["card"]["name"]))
+    vw = [t for t in trails.values() if t and t.get("viewpoint_count")]
+    if vw:
+        v = max(vw, key=lambda t: t["viewpoint_count"])
+        recs.append(("Most viewpoints", str(v["viewpoint_count"]), v["card"]["name"]))
+    sh = [x for x in lst if x.get("km")]
+    if sh:
+        s = min(sh, key=lambda x: x["km"])
+        recs.append(("Shortest", R.fmt_km(s["km"]), s["name"]))
+    cells = "".join(f'<div class="rec"><h5>{esc(a)}</h5><b>{esc(b)}</b><p>{esc(c)}</p></div>' for a, b, c in recs[:8])
+    n = len(lst)
+    loops = sum(1 for x in lst if (x.get("route_type") or "").lower().startswith(("loop", "circular")))
+    parks = sum(1 for x in lst if x.get("park"))
+    permit = sum(1 for x in lst if str(x.get("permit")).lower() == "true")
+    grades = {}
+    for x in lst:
+        g = _grade(x) or "unrated"
+        grades[g] = grades.get(g, 0) + 1
+    facts = [(f"{loops}", "loop routes"), (f"{parks}", "inside protected areas"), (f"{permit}", "likely need a permit"),
+             (f'{sum(x.get("km") or 0 for x in lst):,.0f} km', "of trail in all")]
+    frow = "".join(f'<div><b>{a}</b><span>{esc(b)}</span></div>' for a, b in facts)
+    gl = "".join(f'<div style="flex:{v};background:{GRADE_COL.get(k, "#9b8b72")}"><span>{esc(k)} {v}</span></div>' for k, v in sorted(grades.items(), key=lambda kv: -kv[1]))
+    return (f'<section class="page paper mag records">{R.runhead(name, "records")}'
+            f'<h2 class="mh">The records</h2><p class="lead">The extremes among {n:,} named trails in {esc(name)}.</p>'
+            f'<div class="recs">{cells}</div><div class="frow">{frow}</div><h3 class="mh3">By grade</h3><div class="gbar">{gl}</div></section>')
+
+
+def month_page(R, name, lst, feats, first_feat_page):
+    used, picks = set(), []
+    order = list(feats) + [x for x in lst if x not in feats]
+    for m in range(12):
+        pick = next((x for x in order if x["id"] not in used and m in maps.best_set(x.get("best_months"))), None)
+        if pick:
+            used.add(pick["id"])
+        picks.append(pick)
+    if sum(1 for p in picks if p) < 6:
+        return ""
+    cells = ""
+    for m, x in enumerate(picks):
+        if not x:
+            cells += f'<div class="mo off"><h5>{MONTHS[m]}</h5><p>Too wet or too hot for most trails here.</p></div>'
+            continue
+        pg = f'<span class="pg">p. {first_feat_page + feats.index(x)}</span>' if x in feats else f'<span class="pg">No. {x["id"]}</span>'
+        cells += (f'<div class="mo{" mon" if m in (5, 6, 7, 8) else ""}"><h5>{MONTHS[m]}</h5><b>{esc(x["name"])}</b>'
+                  f'<p>{R.fmt_km(x.get("km"))}{" · +" + R.fmt_m(x["gain"]) if x.get("gain") else ""} · {esc((x.get("difficulty") or "").lower())}</p>{pg}</div>')
+    return (f'<section class="page paper mag months">{R.runhead(name, "a trail for every month")}'
+            f'<h2 class="mh">A trail for every month</h2><p class="lead">One trail picked for each month, from the ones in season then. '
+            f'Page numbers point to the trail pages; the rest you can look up by number on the website.</p><div class="mgrid">{cells}</div></section>')
+
+
+def trips_page(R, name, lst, feats, api):
+    """Weekend trips: trails whose starts lie within 20 km of each other, with the nearest town as a base."""
+    pts = [x for x in lst if x.get("start") and None not in x["start"]]
+    order = list(feats) + [x for x in pts if x not in feats]
+    taken, groups = set(), []
+    for lead in order:
+        if lead["id"] in taken or not lead.get("start"):
+            continue
+        near = [x for x in pts if x["id"] not in taken and x is not lead and _hav(lead["start"], x["start"]) < 20]
+        if len(near) < 1:
+            continue
+        near.sort(key=lambda x: (x not in feats, -(x.get("gain") or 0)))
+        grp = [lead] + near[:2]
+        for x in grp:
+            taken.add(x["id"])
+        groups.append(grp)
+        if len(groups) == 3:
+            break
+    if len(groups) < 2:
+        return ""
+    blocks = ""
+    for g in groups:
+        t = api("trail", tid=g[0]["id"]) or {}
+        base = t.get("nearest_town")
+        xs = [p for x in g for line in (x.get("line") or []) for p in line] or [x["start"] for x in g]
+        lons = [p[0] for p in xs]; lats = [p[1] for p in xs]
+        v = maps.View([min(lons), min(lats), max(lons), max(lats)], 62, 62, pad=0.18)
+        cols = [TOMATO, SLATE, FOREST]
+        routes = "".join(R.route_layer(v, x.get("line") or [], width=1.1, casing=2.2, color=cols[i]) for i, x in enumerate(g))
+        mp = maps.map_svg(v, px_per_mm=5, layers=routes, contour_target=6, cid=f"tr{g[0]['id']}")
+        days = "".join(f'<li><i style="background:{cols[i]}"></i><span>Day {i + 1}</span><b>{esc(x["name"])}</b>'
+                       f'<em>{R.fmt_km(x.get("km"))}{" · +" + R.fmt_m(x["gain"]) if x.get("gain") else ""} · {R.fmt_h(x.get("hours"))}'
+                       f'{" · p. " + str(5 + feats.index(x)) if x in feats else ""}</em></li>' for i, x in enumerate(g))
+        title = f"Base: {base}" if base else esc(g[0].get("region") or name)
+        blocks += f'<div class="trip"><div class="tmap">{mp}</div><div class="ttx"><h3>{esc(title)}</h3><ol>{days}</ol></div></div>'
+    return (f'<section class="page paper mag trips">{R.runhead(name, "weekend trips")}'
+            f'<h2 class="mh">Weekend trips</h2><p class="lead">Trails that start within 20 km of each other, so you can stay in one place and walk a different one each day.</p>{blocks}</section>')
+
+
+def access_page(R, name, feats, trails, first_feat_page):
+    rows = ""
+    for i, x in enumerate(feats, 1):
+        t = trails.get(x["id"]) or {}
+        cm = t.get("climate_monthly") or []
+        def cl(m):
+            if len(cm) == 12 and cm[m]:
+                lo, hi, rain = cm[m]
+                return f'<td class="c">{lo}–{hi}°<br><span>{rain} mm</span></td>'
+            return '<td class="c">–</td>'
+        town = t.get("nearest_town")
+        dist = t.get("nearest_town_km")
+        acc = t.get("access") or {}
+        rows += (f'<tr><th><b>{first_feat_page + i - 1}</b>{esc(x["name"])}</th>'
+                 f'<td>{esc(town) if town else "–"}{f"<br><span>{dist:g} km to the start</span>" if dist is not None and town else ""}</td>'
+                 f'<td>{"Yes" if t.get("permit_likely") else "Not usually"}{"<br><span>" + esc(acc.get("mode")) + "</span>" if acc.get("mode") else ""}</td>'
+                 f'{cl(0)}{cl(3)}{cl(6)}{cl(9)}</tr>')
+    return (f'<section class="page paper mag access">{R.runhead(name, "getting there")}'
+            f'<h2 class="mh">Getting there and the weather</h2><p class="lead">The nearest village or town to each start, whether you need a permit, '
+            f'and the usual low and high temperature and rain at the start in January, April, July and October.</p>'
+            f'<table class="acc"><thead><tr><th>Trail</th><th>Nearest town</th><th>Permit</th><th>Jan</th><th>Apr</th><th>Jul</th><th>Oct</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table><p class="small">Climate: long-term monthly averages for the start point. Check the forecast before you go.</p></section>')
+
+
+def parks_page(R, name, lst):
+    counts = {}
+    for x in lst:
+        if x.get("park"):
+            counts[x["park"]] = counts.get(x["park"], 0) + 1
+    if len(counts) < 2:
+        return ""
+    top = sorted(counts.items(), key=lambda kv: -kv[1])[:24]
+    mx = top[0][1]
+    rows = "".join(f'<li><b>{esc(k)}</b><span class="bar" style="width:{60 * v / mx:.1f}mm"></span><em>{v}</em></li>' for k, v in top)
+    return (f'<section class="page paper mag parks">{R.runhead(name, "protected areas")}'
+            f'<h2 class="mh">Into the parks</h2><p class="lead">{sum(counts.values())} of the trails here run through national parks, '
+            f'wildlife sanctuaries and reserves. Most need a permit or a forest guide, and some close in the monsoon.</p>'
+            f'<ul class="plist">{rows}</ul></section>')
+
+
+def places_page(R, name, trails):
+    seen, by = set(), {}
+    for t in trails.values():
+        for p in (t or {}).get("places") or []:
+            k = p.get("name")
+            if not k or k in seen:
+                continue
+            seen.add(k)
+            kind = (p.get("kind") or "place").split("/")[0].strip()
+            by.setdefault(kind, []).append(p)
+    if sum(len(v) for v in by.values()) < 4:
+        return ""
+    blocks = ""
+    for kind, ps in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        items = "".join(f'<li><b>{esc(p["name"])}</b>{"<span>" + R.fmt_m(p["ele"]) + "</span>" if p.get("ele") else ""}</li>'
+                        for p in sorted(ps, key=lambda p: -(p.get("ele") or 0))[:14])
+        blocks += f'<div class="pk"><h3 class="mh3">{esc(kind)}s</h3><ul>{items}</ul></div>'
+    return (f'<section class="page paper mag places">{R.runhead(name, "along the way")}'
+            f'<h2 class="mh">Along the way</h2><p class="lead">Peaks, waterfalls, forts and other places you pass on the featured trails.</p>'
+            f'<div class="pcols">{blocks}</div></section>')
+
+
+def essay_page(R, name, shots):
+    """shots: [(uri, caption, credit_html)]"""
+    if len(shots) < 4:
+        return ""
+    big, rest = shots[0], shots[1:5]
+    cells = "".join(f'<figure><img src="{u}"><figcaption><b>{esc(c)}</b> {cr}</figcaption></figure>' for u, c, cr in rest)
+    return (f'<section class="page mag essay"><figure class="big"><img src="{big[0]}"><figcaption><b>{esc(big[1])}</b> {big[2]}</figcaption></figure>'
+            f'<div class="egrid">{cells}</div><h2 class="mh light">{esc(name)}, seen from the trail</h2></section>')
+
+
+CSS2 = r'''
+.recs{display:flex;flex-wrap:wrap;gap:4mm}
+.rec{width:87mm;border-top:.6mm solid #241C1A;padding-top:2mm}
+.rec h5{margin:0;font:800 6pt Montserrat;letter-spacing:.26em;text-transform:uppercase;color:#B3242B}
+.rec b{display:block;font:400 34pt/1 Disp;margin:1mm 0}
+.rec p{margin:0;font:400 11pt/1.15 DMSerif}
+.frow{display:flex;margin-top:8mm;border-top:.3mm solid #241C1A;border-bottom:.3mm solid #241C1A}
+.frow div{flex:1;padding:3mm 2mm}.frow b{display:block;font:400 22pt/1 Disp}.frow span{font:700 5.8pt Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#6a5b4a}
+.gbar{display:flex;height:12mm;color:#F4ECD8}
+.gbar div{display:flex;align-items:center;padding-left:2mm;overflow:hidden}
+.gbar span{font:800 6pt Montserrat;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.mgrid{display:flex;flex-wrap:wrap;gap:3mm}
+.mo{width:42.4mm;height:52mm;background:#E2D6BB;padding:3mm;position:relative}
+.mo.mon{background:#d6e0e2}.mo.off{background:none;border:.3mm dashed #9b8b72}
+.mo h5{margin:0 0 2mm;font:400 22pt/1 Disp;color:#B3242B;text-transform:uppercase}
+.mo b{display:block;font:400 11pt/1.05 Disp;text-transform:uppercase}
+.mo p{margin:1.5mm 0 0;font:600 7pt/1.3 Archivo;color:#5a4c3e}
+.mo .pg{position:absolute;left:3mm;bottom:2.5mm;font:800 6pt Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#241C1A}
+.trip{display:flex;gap:6mm;margin-bottom:6mm;border-top:.3mm solid #241C1A;padding-top:4mm}
+.tmap{width:62mm;flex:none}
+.ttx h3{margin:0 0 2mm;font:400 18pt/1 Disp;text-transform:uppercase}
+.ttx ol{list-style:none;margin:0;padding:0}
+.ttx li{margin-bottom:3mm;padding-left:6mm;position:relative}
+.ttx li i{position:absolute;left:0;top:1.2mm;width:3mm;height:3mm;border-radius:50%}
+.ttx li span{display:block;font:800 5.8pt Montserrat;letter-spacing:.22em;text-transform:uppercase;color:#6a5b4a}
+.ttx li b{display:block;font:400 12pt/1.05 Disp;text-transform:uppercase}
+.ttx li em{font:600 7.5pt Archivo;font-style:normal;color:#5a4c3e}
+table.acc{width:100%;border-collapse:collapse;font:500 7.6pt/1.25 Archivo}
+table.acc th{font:800 5.8pt Montserrat;letter-spacing:.18em;text-transform:uppercase;text-align:left;border-bottom:.4mm solid #241C1A;padding:1.5mm}
+table.acc tbody th{font:400 10pt/1.05 Disp;letter-spacing:0;border-bottom:.2mm solid #cdbf9f;width:52mm}
+table.acc tbody th b{display:inline-block;width:7mm;color:#B3242B;font-weight:400}
+table.acc td{border-bottom:.2mm solid #cdbf9f;padding:1.8mm 1.5mm;vertical-align:top}
+table.acc td span{color:#6a5b4a;font-size:6.6pt}
+table.acc td.c{text-align:center;white-space:nowrap}
+ul.plist{list-style:none;margin:0;padding:0}
+ul.plist li{display:flex;align-items:center;gap:3mm;padding:1.6mm 0;border-bottom:.2mm solid #cdbf9f}
+ul.plist b{width:92mm;font:400 10.5pt/1.1 Disp;text-transform:uppercase}
+ul.plist .bar{height:3mm;background:#3E4129}
+ul.plist em{font:800 7pt Montserrat;font-style:normal}
+.pcols{columns:2;column-gap:10mm}
+.pk{break-inside:avoid;margin-bottom:4mm}
+.pk ul{list-style:none;margin:0;padding:0}
+.pk li{display:flex;justify-content:space-between;padding:1.2mm 0;border-bottom:.2mm solid #cdbf9f;font:400 10pt/1.1 Disp;text-transform:uppercase}
+.pk li span{font:700 6.6pt Montserrat;color:#6a5b4a}
+.essay{background:#241C1A;color:#F4ECD8;padding:0}
+.essay figure{margin:0;position:relative}
+.essay figure.big img{width:210mm;height:150mm;object-fit:cover;display:block}
+.essay figcaption{font:500 6.4pt/1.3 Archivo;color:#cdbf9f;padding:1.5mm 3mm}
+.essay figcaption b{color:#F4ECD8;font:400 8.5pt Disp;text-transform:uppercase;letter-spacing:.02em}
+.essay figcaption a{color:#cdbf9f}
+.egrid{display:flex;flex-wrap:wrap;gap:2mm;padding:2mm 3mm 0}
+.egrid figure{width:100.5mm}
+.egrid img{width:100.5mm;height:46mm;object-fit:cover;display:block}
+.mh.light{color:#F2A91E;position:absolute;left:12mm;top:132mm;font-size:30pt;margin:0}
+'''

@@ -667,6 +667,25 @@ def same_route(a, b):
     return d < 2.5 or (d < 15 and ea > 400 and abs(ea - eb) < 60)
 
 
+def route_shape_ok(x):
+    """A featured trail has to look like a walk, not a street grid or plantation tracks merged into one 'route'."""
+    lines = [l for l in (x.get("line") or []) if l and len(l) > 1]
+    km = x.get("km") or 0
+    if not lines:
+        return True
+    pts = [p for l in lines for p in l]
+    lon0, lat0 = min(p[0] for p in pts), min(p[1] for p in pts)
+    lon1, lat1 = max(p[0] for p in pts), max(p[1] for p in pts)
+    diag = math.hypot((lon1 - lon0) * 111 * math.cos(math.radians((lat0 + lat1) / 2)), (lat1 - lat0) * 111)
+    # lots of track packed into a small area: a street grid, plantation roads or a maze, not a walk.
+    # (Real treks are often stored as many short pieces, so the piece count alone says nothing.)
+    if km > 3 and diag > 0 and km / diag > 4.5:
+        return False
+    if len(lines) > 40 and diag > 0 and km / diag > 3.2:
+        return False
+    return True
+
+
 def pick_featured(lst, n):
     out = []
     for pass_photo in (True, False):
@@ -675,7 +694,7 @@ def pick_featured(lst, n):
                 return out
             if x in out or (pass_photo and not x.get("photo")) or JUNK.search(x.get("name") or ""):
                 continue
-            if any(same_route(x, y) for y in out):
+            if any(same_route(x, y) for y in out) or not route_shape_ok(x):
                 continue
             out.append(x)
     return out
@@ -842,9 +861,34 @@ def state_guide(s, trials=False):
     nf = len(pages); after = 5 + nf
     pk = magpages.picker_page(R, name, feats, lst, 5)
     big = len(feats) >= 4  # small states get a slimmer issue: no charts with one dot in them
-    extra_pages = [pk if big else "", magpages.season_page(R, name, feats, lst) if big else "", magpages.kit_page(R, name), magpages.notes_page(R, name)]
-    extra_titles = ["Pick your trail", "When to go", "Before you go", "Field notes"]
-    extra = [(5 - 2, "In numbers"), (4, "The map")] + [(after + j, t) for j, (pg_, t) in enumerate(zip(extra_pages, extra_titles)) if pg_]
+    # photo essay: photos we haven't used yet, from featured and other trails
+    shots = []
+    for t2 in list(trails.values()) + more:
+        for ph in (t2 or {}).get("photos") or []:
+            if len(shots) >= 5:
+                break
+            if not ph or ph["thumb"] in used_thumbs or BAD_PHOTO.search((ph.get("title") or "") + ph["thumb"]):
+                continue
+            u = photo_uri(ph["thumb"], 1500 if not shots else 800, vignette=0.08)
+            if u:
+                used_thumbs.add(ph["thumb"]); cr.add(ph, "Photo essay · " + t2["card"]["name"])
+                shots.append((u, t2["card"]["name"], credit_line(ph)))
+    extra_spec = [
+        ("Pick your trail", pk if big else ""),
+        ("The records", magpages.records_page(R, name, lst, feats, trails) if big else ""),
+        ("A trail for every month", magpages.month_page(R, name, lst, feats, 5) if big else ""),
+        ("When to go", magpages.season_page(R, name, feats, lst) if big else ""),
+        ("Getting there and the weather", magpages.access_page(R, name, feats, trails, 5) if feats else ""),
+        ("Weekend trips", magpages.trips_page(R, name, lst, feats, api)),
+        ("Into the parks", magpages.parks_page(R, name, lst)),
+        ("Along the way", magpages.places_page(R, name, trails)),
+        ("Seen from the trail", magpages.essay_page(R, name, shots)),
+        ("Before you go", magpages.kit_page(R, name)),
+        ("Field notes", magpages.notes_page(R, name)),
+    ]
+    extra_pages = [h for _, h in extra_spec]
+    extra_titles = [t for t, _ in extra_spec]
+    extra = [(5 - 2, "In numbers"), (4, "The map")] + [(after + j, t) for j, t in enumerate([t for pg_, t in zip(extra_pages, extra_titles) if pg_])]
     if len(lst) > len(feats):
         extra += [(after + len([p for p in extra_pages if p]), "Every trail, to tick off")]
     contents = magpages.contents_page(R, name, feats, thumbs, 5, extra) if feats else ""
@@ -857,7 +901,7 @@ def state_guide(s, trials=False):
             f'<div class="bqr">{qr(url, 34)}<p>{esc(url.replace("https://", ""))}</p></div>'
             f'<div class="bfoot"><span>Bro Knows A Trail</span><span>{esc(EDITION)}</span>{barcode(s + "back", color=INK)}</div></section>')
     return to_pdf(page_doc(f"{name} · Trail guide", p1 + contents + p2 + p3 + "".join(pages) + "".join(p for p in extra_pages if p) + idx + back,
-                           covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS + magpages.CSS))
+                           covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS + magpages.CSS + magpages.CSS2))
 
 
 if __name__ == "__main__":
