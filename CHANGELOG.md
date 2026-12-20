@@ -2,6 +2,14 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Observed species photo gap backfilled to 99.75% (+7,351 WebPs, 0 dead URLs)
+- Added `db/wildlife_backfill_observed_photos.py` closing the observed species local WebP gap from **98.2150%** (`469,994 / 478,536`) to **99.7511%** (**`477,345 / 478,536`**, exact 1:1 DB-to-disk match, `0` download failures):
+  - **Pass 1 — iNaturalist `/v1/taxa`:** **+7,269** CC/PD WebPs saved (incl. high-observation icons like White-tailed Deer, Eastern Gray Squirrel, Red-tailed Hawk).
+  - **Pass 2A — Wikipedia `pageimages` → Wikimedia Commons:** **+50** CC/PD WebPs saved.
+  - **Pass 2B — Wikimedia Commons direct search:** **+32** CC/PD WebPs saved.
+  - **Pass 3 — Dead URL cleanup:** cleared **119** confirmed-dead `orig_photo_url`s (`0` broken URLs left; `1,191` rare taxa remain with no CC/PD photo, median `1` obs).
+- Verified **`0`** unlicensed photos (`NOT public.wl_free(photo_attr)`) and refreshed `public.wildlife_stats_mv` & `public.wildlife_spotlight_mv`.
+
 ## 2026-12-20 — Wildlife UI: CITES/venomous/audio/invasive filters, instant calls, multilingual names & Ramsar/UNESCO
 - Updated `db/web/wildlife/{index.html,wildlife.css,wildlife.js}` (`wildlife.css?v=23`, `wildlife.js?v=31`):
   - **Field Guide Filters & Cards:** Added `CITES`, `Venomous`, `Audio ♪`, and `Invasive` filter toggles; updated `#sp-q` placeholder for multi-language search (`e.g. shark, Felidae, बाघ`); added compact `CITES`, `Venomous`/`Danger`, `Invasive`, and `♪ Call` pills on species cards.
