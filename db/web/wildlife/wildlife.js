@@ -724,7 +724,7 @@ function shellFrom(sel,word){
 }
 let openTok=0;
 async function openPark(id){
-  destroyMiniMap();
+  destroyMiniMap();killRangeMap();
   S.selId=id;
   setRoute(`#p/${id}`);
   renderParkList();
@@ -740,30 +740,37 @@ async function openPark(id){
       S.map.getSource('sel')?.setData({type:'Feature',geometry:{type:'Polygon',coordinates:[[[x1,y1],[x2,y1],[x2,y2],[x1,y2],[x1,y1]]]}});
     }
     const spList=Array.isArray(p.species)?p.species:[];
-    const groups=['all',...GROUPS.slice(1).filter(g=>spList.some(s=>s.taxon_group===g))];
+    const hasMap=typeof maplibregl!=='undefined'&&Array.isArray(p.bbox)&&p.bbox.length===4;
+    const stars=(p.flagship||[]).map(name=>{
+      const parts=String(name).toLowerCase().split('/').map(t=>t.trim()).filter(Boolean),tail=parts[parts.length-1].split(/\s+/).slice(1).join(' ');
+      const keys=parts.map((t,i)=>(i<parts.length-1&&tail&&!/\s/.test(t)?`${t} ${tail}`:t).split(/\s+/));
+      const sp=spList.filter(s=>{const n=` ${(s.common_name||'').toLowerCase().replace(/[^a-z ]/g,' ')} `;return keys.some(k=>k.every(w=>n.includes(' '+w)))}).sort((a,b)=>b.obs_count-a.obs_count)[0];
+      return {name,sp};
+    });
     panel.innerHTML=`
       <button class="sh-close" data-close aria-label="Close">×</button>
-      <div class="sh-hero">
+      <div class="sh-hero${hasMap?' has-map pk-hero':''}">
+        ${hasMap?`<div id="pk-map" class="sp-range-map" role="img" aria-label="Satellite map of ${esc(p.name)} with its boundary outlined"></div><div class="pk-loc" id="pk-loc" aria-hidden="true"></div>`:''}
         ${p.photo_url?`<img src="${esc(p.photo_url)}" alt="${esc(p.name)}">`:''}
         <div class="sh-hbody">
           <span class="kbadge ${esc(p.kind)}">${esc(KIND_LABEL[p.kind]||p.kind)}</span>
           <h2 id="sh-title">${esc(p.name)}</h2>
           <p>${esc([p.collection,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '))}${p.area_km2?` · ${fmt(Math.round(p.area_km2))} km²`:''}</p>
+          <div class="pk-hstats">
+            <div><b>${p.species_count?fmt(p.species_count):'–'}</b><small>species logged</small></div>
+            <div><b>${fmt(p.threatened_count||0)}</b><small>threatened</small></div>
+            <div><b>${fmt(p.trails_count||0)}</b><small>trails inside</small></div>
+            <div><b>${esc(p.best_months||'Dry season')}</b><small>best time</small></div>
+          </div>
         </div>
+        ${hasMap?`<div class="pk-ctl" role="group" aria-label="Map view"><button type="button" data-pkv="sat" aria-pressed="true">Satellite</button><button type="button" data-pkv="topo" aria-pressed="false">Map</button><button type="button" data-pkreset>Whole reserve</button></div>`:''}
       </div>
-      <div class="sh-sec">
-        <div class="sh-facts">
-          <div><small>Best months</small><b>${esc(p.best_months||'Dry season')}</b></div>
-          <div><small>Species logged</small><b>${p.species_count?fmt(p.species_count):'Live below'}</b></div>
-          <div><small>Threatened</small><b>${fmt(p.threatened_count||0)}</b></div>
-          <div><small>Trails inside</small><b>${fmt(p.trails_count||0)}</b></div>
-        </div>
-        ${p.flagship&&p.flagship.length?`<div class="pk-flags" style="margin-top:.75rem">${p.flagship.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+      ${hasMap?`<p class="range-key pk-key"><span><i class="k-sel"></i>This reserve</span><span><i class="k-oth"></i>Neighbouring reserves, click one to open</span><span><i class="k-trl"></i>Mapped trails</span><span class="k-note">Imagery: Esri, Maxar, Earthstar Geographics. Terrain: Mapzen on AWS. Boundaries and trails: OpenStreetMap contributors.</span></p>`:''}
+      ${(stars.length||(Array.isArray(p.designations)&&p.designations.length))?`<div class="sh-sec">
+        <h3>${stars.length?'Star residents':'Listed site'}</h3>
+        ${stars.length?`<div class="pk-stars">${stars.map(s=>s.sp?`<a class="pk-star" href="#s/${s.sp.taxon_id}" data-tid="${s.sp.taxon_id}">${s.sp.photo_url?`<img src="${esc(s.sp.photo_url)}" alt="${esc(s.sp.common_name)}" loading="lazy" onerror="this.remove()">`:''}<span><b>${esc(s.name)}</b><small>${fmt(s.sp.obs_count)} sightings here</small></span></a>`:`<span class="pk-star none"><span><b>${esc(s.name)}</b><small>Known for it</small></span></span>`).join('')}</div>`:''}
         ${(Array.isArray(p.designations)&&p.designations.length)?`<div class="pk-des-row">${p.designations.map(d=>{const lbl=d.source==='unesco_wh'?'UNESCO World Heritage':d.source==='unesco_mab'?'UNESCO Biosphere':'Ramsar Wetland';return `<a class="des-badge ${esc(d.source)}" href="${esc(d.url||'#designations')}" ${d.url?'target="_blank" rel="noopener"':''}>${esc(lbl)}${d.designated_year?` (${d.designated_year})`:''}${d.name&&d.name!==p.name?` · ${esc(d.name)}`:''}</a>`}).join('')}</div>`:''}
-        <div class="sp-acts">
-          <button type="button" class="btn outline${LL.parks[String(p.id)]?' on-wl':''}" id="sh-pk-save">${LL.parks[String(p.id)]?'★ Saved in Life List':'☆ Save reserve'}</button>
-        </div>
-      </div>
+      </div>`:''}
       <div class="sh-sec">
         <h3>5-day weather at reserve</h3>
         <div id="sh-wx" class="wx-row"><span style="grid-column:1/-1;font-size:.8rem;color:var(--dim)">Loading forecast…</span></div>
@@ -784,7 +791,7 @@ async function openPark(id){
       </div>`})()}
       ${p.story?`<div class="sh-sec"><h3>About this reserve</h3><p class="sh-story">${esc(p.story)}</p>${p.wiki_url?`<p class="sh-cite">Source: <a href="${esc(p.wiki_url)}" target="_blank" rel="noopener">Wikipedia — ${esc(p.wiki_title||p.name)}</a> (CC BY-SA 4.0)</p>`:''}</div>`:''}
       <div class="sh-sec">
-        <h3>Verified species (animals, bats, birds, insects, reptiles, amphibians)</h3>
+        <h3>Species checklist</h3>
         <div id="sh-sp-tabs" class="gtabs" style="margin-bottom:.75rem"></div>
         <div id="sh-sp-grid" class="sh-sp-grid"></div>
         <div style="margin-top:.8rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
@@ -796,14 +803,16 @@ async function openPark(id){
       ${p.climate_monthly?`<div class="sh-sec"><h3>Monthly climate normals</h3><p style="margin:0 0 .5rem;font-size:.82rem;color:var(--dim)">${esc(p.best_time_note||'')}</p>${climateSVG(p.climate_monthly)}</div>`:''}
       ${p.trails&&p.trails.length?`<div class="sh-sec"><h3>Trails inside this reserve</h3><div class="sh-trails">${p.trails.map(t=>`<a href="../#t/${t.id}"><span><b>${esc(t.name)}</b><br><small style="color:var(--dim)">${t.km} km${t.gain?` · ${fmt(t.gain)} m`:''}${t.avg_grade_pct!=null?` · ${t.avg_grade_pct}% avg`:''}</small></span><span class="sh-tmeta">${t.difficulty?`<span class="dpill ${esc(t.difficulty)}">${esc(t.difficulty)}</span>`:''}${t.water_count?`<span class="tag-wat">${t.water_count} water</span>`:''}${t.permit_likely?`<span class="tag-perm">Permit</span>`:''}<span>→</span></span></a>`).join('')}</div></div>`:''}
     `;
-    pageify(panel,{kind:'Reserves',title:p.name,photo:p.photo_url,aside:parkAside(p)});bindParkAside(panel,p,spList);
+    parkExtras(panel,p,spList);
+    pageify(panel,{kind:'Reserves',title:p.name,photo:p.photo_url,aside:parkAside(p),actions:`<button type="button" class="pg-back${LL.parks[String(p.id)]?' on-wl':''}" id="sh-pk-save">${LL.parks[String(p.id)]?'★ Saved':'☆ Save'}</button>`});bindParkAside(panel,p,spList);
+    if(hasMap)drawParkMap(p);
     panel.focus();
     const pkSave=$('#sh-pk-save');
     if(pkSave)pkSave.onclick=()=>{
       toggleParkSave(p);
       const on=!!LL.parks[String(p.id)];
       pkSave.classList.toggle('on-wl',on);
-      pkSave.textContent=on?'★ Saved in Life List':'☆ Save reserve';
+      pkSave.textContent=on?'★ Saved':'☆ Save';
     };
 
     const drawParkSpecies=arr=>{
@@ -818,6 +827,7 @@ async function openPark(id){
           <div><b>${esc(s.common_name)}</b><small>${esc(s.taxon_group)} · ${fmt(s.obs_count)} obs ${s.iucn_status?`· ${esc(s.iucn_status)}`:''}</small></div>
         </a>`).join('');
         $$('a[data-tid]',grid).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
+        S.pkPaint=sel;
       };
       paint('all');
       $$('button',tabs).forEach(b=>b.onclick=()=>{$$('button',tabs).forEach(x=>x.setAttribute('aria-pressed',x===b));paint(b.dataset.pg)});
@@ -1348,7 +1358,103 @@ function bindParkAside(panel,p,spList){
   b.onclick=()=>dlCSV(`${slugify(p.name)}-species-checklist.csv`,[['reserve','taxon_id','common_name','scientific_name','group','iucn_status','verified_sightings'],...spList.map(s=>[p.name,s.taxon_id,s.common_name,s.sci_name||'',s.taxon_group,s.iucn_status||'',s.obs_count])]);
 }
 /* world map of where a species is recorded: shaded regions + full range outline */
-function killRangeMap(){if(S.spRangeMap){try{S.spRangeMap.remove()}catch{}S.spRangeMap=null}}
+function killRangeMap(){if(S.spRangeMap){try{S.spRangeMap.remove()}catch{}S.spRangeMap=null}for(const n of ['pkMap','pkLoc'])if(S[n]){try{S[n].remove()}catch{}S[n]=null}}
+/* reserve page: extra sections, then a satellite hero map with the boundary */
+function parkExtras(panel,p,spList){
+  const secs=()=>[...panel.children].filter(el=>el.classList.contains('sh-sec'));
+  const by=t=>secs().find(s=>{const h=s.querySelector('h3');return h&&h.textContent.trim().startsWith(t)});
+  const mk=html=>{const d=document.createElement('div');d.className='sh-sec';d.innerHTML=html;return d};
+  const card=(s,extra='')=>`<a class="sh-sp" href="#s/${s.taxon_id}" data-tid="${s.taxon_id}">${s.photo_url?`<img src="${esc(s.photo_url)}" alt="${esc(s.common_name)}" loading="lazy" onerror="this.remove()">`:`<div class="pk-noph">${esc(s.taxon_group)}</div>`}<div><b>${esc(s.common_name)}</b><small>${extra||`${esc(s.taxon_group)} · ${fmt(s.obs_count)} sightings`}</small></div></a>`;
+  // one tile per kind of life, showing its most recorded species
+  const gs=GROUPS.slice(1).map(g=>{const l=spList.filter(s=>s.taxon_group===g).sort((a,b)=>b.obs_count-a.obs_count);return l.length?{g,n:l.length,top:l.find(s=>s.photo_url)||l[0]}:null}).filter(Boolean);
+  const kinds=gs.length>=3?mk(`<h3>Browse by kind</h3><p class="pk-sub">Pick a kind to filter the checklist below. Each tile shows the most recorded species of that kind here.</p><div class="pk-kinds">${gs.map(k=>`<button type="button" class="pk-kind" data-g="${esc(k.g)}">${k.top.photo_url?`<img src="${esc(k.top.photo_url)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span><b>${esc(k.g)}</b><small>${esc(k.top.common_name)}</small></span></button>`).join('')}</div>`):null;
+  const ORD={CR:0,EN:1,VU:2};
+  const risk=spList.filter(s=>s.iucn_status in ORD).sort((a,b)=>ORD[a.iucn_status]-ORD[b.iucn_status]||b.obs_count-a.obs_count).slice(0,12);
+  const riskSec=risk.length?mk(`<h3>At risk here</h3><p class="pk-sub">${p.threatened_count?`${fmt(p.threatened_count)} threatened species are recorded in this reserve. `:''}These are the ones observers photograph most, most at risk first.</p><div class="sh-sp-grid">${risk.map(s=>card(s,`<i class="pk-st st-${esc(s.iucn_status)}">${esc(IUCN_FULL[s.iucn_status]||s.iucn_status)}</i> ${fmt(s.obs_count)} sightings`)).join('')}</div>`):null;
+  const places=Array.isArray(p.places)?p.places:[];
+  const placeSec=places.length?mk(`<h3>Landmarks inside</h3><div class="pk-places">${places.map(x=>`<span><b>${esc(x.name)}</b>${esc(String(x.kind||'').replace(/_/g,' '))}${x.ele?` · ${fmt(x.ele)} m`:''}</span>`).join('')}</div>`):null;
+  const nearSec=p.y!=null?mk(`<h3>Reserves nearby</h3><div class="rsv-grid" id="pk-near"><p class="pk-sub">Finding reserves within 150 km…</p></div>`):null;
+  [secs().find(s=>s.querySelector('.pk-stars,.pk-des-row')),by('About'),kinds,riskSec,by('Species checklist'),by('Monthly climate'),by('5-day'),by("Today's"),by('Trails inside'),placeSec,nearSec].filter(Boolean).forEach(s=>panel.appendChild(s));
+  $$('a[data-tid]',panel).forEach(a=>a.onclick=e=>{e.preventDefault();openSpecies(+a.dataset.tid)});
+  $$('.pk-kind',panel).forEach(b=>b.onclick=()=>{
+    const t=$$('#sh-sp-tabs button').find(x=>x.dataset.pg===b.dataset.g);if(t)t.click();
+    const sec=$('#sh-sp-tabs');if(sec)sec.closest('.sh-sec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  });
+  if(nearSec)api('wildlife_near',{lat:p.y,lon:p.x,km:150}).then(d=>{
+    const box=nearSec.querySelector('#pk-near');if(!box||!document.body.contains(box))return;
+    const list=(d.parks||[]).filter(x=>x.id!==p.id).slice(0,8);
+    if(!list.length){box.innerHTML='<p class="pk-sub">No other mapped reserve within 150 km.</p>';return}
+    box.innerHTML=list.map(x=>`<a class="rsv" href="#p/${x.id}" data-pid="${x.id}"><span class="kbadge ${esc(x.kind)}">${esc(KIND_LABEL[x.kind]||x.kind)}</span><b>${esc(x.name)}</b><small>${esc([x.collection,x.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '))}</small><span class="rsv-meta"><span>${x.species_count?`${fmt(x.species_count)} species`:'Checklist pending'}</span><b>${x.dist_km!=null?`${fmt(Math.round(x.dist_km))} km away`:''}</b></span></a>`).join('');
+    $$('a[data-pid]',box).forEach(a=>{
+      a.onclick=e=>{e.preventDefault();openPark(+a.dataset.pid)};
+      const on=()=>{try{S.pkMap&&S.pkMap.setFilter('oh',['==',['id'],+a.dataset.pid])}catch{}},off=()=>{try{S.pkMap&&S.pkMap.setFilter('oh',['==',['id'],-1])}catch{}};
+      a.addEventListener('mouseenter',on);a.addEventListener('focus',on);a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
+    });
+  }).catch(()=>{nearSec.remove()});
+}
+function drawParkMap(p){
+  const el=$('#pk-map');if(!el)return;
+  const base=location.origin+location.pathname.replace(/[^/]*$/,'')+'../';
+  const [x1,y1,x2,y2]=p.bbox.map(Number),wide=el.clientWidth>900,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const pad=wide?{left:Math.round(el.clientWidth*.42),right:90,top:60,bottom:50}:{left:24,right:24,top:70,bottom:Math.round(el.clientHeight*.52)};
+  const fit={padding:pad,maxZoom:13.5};
+  const esri=n=>`https://server.arcgisonline.com/ArcGIS/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`;
+  const me=['==',['id'],+p.id],others=['!=',['id'],+p.id];
+  try{
+    const m=new maplibregl.Map({
+      container:el,bounds:[[x1,Math.max(-84,y1)],[x2,Math.min(84,y2)]],fitBoundsOptions:fit,
+      attributionControl:false,scrollZoom:false,maxZoom:15,minZoom:1.5,maxPitch:70,cooperativeGestures:!wide,
+      style:{version:8,sources:{
+        sat:{type:'raster',tiles:[esri('World_Imagery')],tileSize:256,maxzoom:17,attribution:'Imagery: Esri, Maxar, Earthstar Geographics'},
+        topo:{type:'raster',tiles:[esri('World_Topo_Map')],tileSize:256,maxzoom:17,attribution:'Map: Esri'},
+        dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:12,attribution:'Terrain: Mapzen, AWS'},
+        parks:{type:'vector',tiles:[`${base}tiles/public.parks/{z}/{x}/{y}.pbf?properties=id,name,kind,area_km2`],minzoom:2,maxzoom:12,attribution:'Boundaries: OpenStreetMap'},
+        trails:{type:'vector',tiles:[`${base}tiles/public.trails_hi/{z}/{x}/{y}.pbf`],minzoom:9,maxzoom:14}},
+      layers:[
+        {id:'sat',type:'raster',source:'sat',paint:{'raster-saturation':-0.12,'raster-contrast':0.06}},
+        {id:'topo',type:'raster',source:'topo',layout:{visibility:'none'}},
+        {id:'of',type:'fill',source:'parks','source-layer':'public.parks',filter:others,paint:{'fill-color':'#FFFFFF','fill-opacity':0.05}},
+        {id:'ol',type:'line',source:'parks','source-layer':'public.parks',filter:others,paint:{'line-color':'#FFFFFF','line-width':0.9,'line-opacity':0.4,'line-dasharray':[3,2]}},
+        {id:'oh',type:'line',source:'parks','source-layer':'public.parks',filter:['==',['id'],-1],paint:{'line-color':'#FFFFFF','line-width':3.5}},
+        {id:'mf',type:'fill',source:'parks','source-layer':'public.parks',filter:me,paint:{'fill-color':'#5FD08F','fill-opacity':0.13}},
+        {id:'mg',type:'line',source:'parks','source-layer':'public.parks',filter:me,paint:{'line-color':'#5FD08F','line-width':12,'line-blur':10,'line-opacity':0.55}},
+        {id:'ml',type:'line',source:'parks','source-layer':'public.parks',filter:me,paint:{'line-color':'#D8FFE6','line-width':2.4}},
+        {id:'tc',type:'line',source:'trails','source-layer':'public.trails_hi',minzoom:9,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0A1710','line-width':3.4,'line-opacity':0.7}},
+        {id:'tl',type:'line',source:'trails','source-layer':'public.trails_hi',minzoom:9,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#F2E9CE','line-width':1.6}}]}
+    });
+    m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
+    const tilt=(p.area_km2||0)>8000?38:52,home={bearing:-14,pitch:tilt};
+    m.on('load',()=>{
+      try{m.setTerrain({source:'dem',exaggeration:1.35})}catch{}
+      if(calm)m.jumpTo(home);else m.easeTo({...home,duration:2600});
+    });
+    const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,className:'gpop',offset:8});
+    m.on('mousemove','of',e=>{const f=e.features&&e.features[0];if(!f)return;m.getCanvas().style.cursor='pointer';m.setFilter('oh',['==',['id'],f.id]);pop.setLngLat(e.lngLat).setHTML(`<b>${esc(f.properties.name||'Reserve')}</b><small>${esc(KIND_LABEL[f.properties.kind]||'Protected area')}${f.properties.area_km2?` · ${fmt(Math.round(f.properties.area_km2))} km²`:''}</small><em>Click to open</em>`).addTo(m)});
+    m.on('mouseleave','of',()=>{m.getCanvas().style.cursor='';m.setFilter('oh',['==',['id'],-1]);pop.remove()});
+    m.on('click','of',e=>{
+      if(m.queryRenderedFeatures(e.point,{layers:['mf']}).length)return;
+      const f=e.features&&e.features.slice().sort((a,b)=>(a.properties.area_km2||0)-(b.properties.area_km2||0))[0];if(f&&f.id!=null)openPark(+f.id);
+    });
+    const hero=el.closest('.sh-hero');
+    $$('[data-pkv]',hero).forEach(b=>b.onclick=()=>{
+      const v=b.dataset.pkv;
+      m.setLayoutProperty('sat','visibility',v==='sat'?'visible':'none');m.setLayoutProperty('topo','visibility',v==='topo'?'visible':'none');
+      $$('[data-pkv]',hero).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    });
+    const rs=hero.querySelector('[data-pkreset]');
+    if(rs)rs.onclick=()=>m.fitBounds([[x1,Math.max(-84,y1)],[x2,Math.min(84,y2)]],{...fit,...home,duration:calm?0:1200});
+    S.pkMap=m;
+    // small world locator, desktop only
+    const le=$('#pk-loc');
+    if(le&&wide&&p.x!=null){
+      const lm=new maplibregl.Map({container:le,center:[+p.x,Math.max(-60,Math.min(70,+p.y))],zoom:0.6,interactive:false,attributionControl:false,
+        style:{version:8,sources:{d:{type:'raster',tiles:[esri('Canvas/World_Dark_Gray_Base')],tileSize:256},pt:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[+p.x,+p.y]}}}},
+          layers:[{id:'d',type:'raster',source:'d',paint:{'raster-brightness-min':0.12}},{id:'h',type:'circle',source:'pt',paint:{'circle-radius':11,'circle-color':'#5FD08F','circle-opacity':0.28}},{id:'p',type:'circle',source:'pt',paint:{'circle-radius':4,'circle-color':'#D8FFE6','circle-stroke-color':'#0A1710','circle-stroke-width':1.2}}]}});
+      S.pkLoc=lm;
+    }else if(le)le.remove();
+  }catch(e){el.closest('.sh-hero').classList.remove('has-map','pk-hero');el.remove();const le=$('#pk-loc');if(le)le.remove()}
+}
+
 const rangeBox=s=>(s.lat_min!=null&&s.lon_min!=null)?[Math.max(-180,+s.lon_min),Math.max(-85,+s.lat_min),Math.min(180,+s.lon_max),Math.min(85,+s.lat_max)]:null;
 const IUCN_FULL={EX:'Extinct',EW:'Extinct in the wild',CR:'Critically endangered',EN:'Endangered',VU:'Vulnerable',NT:'Near threatened',LC:'Least concern',DD:'Data deficient'};
 function addRangeSec(panel,s,regs,parks=[]){
