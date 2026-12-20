@@ -62,7 +62,7 @@ if [ "$MODE" = "--db" ]; then
      --no-owner --exclude-table='public.osm_*' --exclude-table=public.trails_src \
      --exclude-table='public.euna_*' --exclude-table-data=public.trails_archive --exclude-table-data=public.trail_curation) > "$DUMP"
   ls -lh "$DUMP"
-  rsync -az --progress "$DUMP" "$HOST:$DEST/trails.dump"
+  rsync -a --progress "$DUMP" "$HOST:$DEST/trails.dump"
   rm -f "$DUMP"
   # restore beside the live database; the site keeps serving the current one
   remote "WANT=$WANT" <<'REMOTE'
