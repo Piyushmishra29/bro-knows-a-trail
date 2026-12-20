@@ -75,7 +75,7 @@ begin
   ||coalesce('<h2>Trails nearby</h2><ul class="list">'||near||'</ul>','')
   ||coalesce('<h2>Also near here</h2><p class="lede">From our other guides: trails, wildlife reserves and surf breaks close by.</p>'||api.xsite_near_html(st_x(st),st_y(st),'trail',t.id),'')
   ||'<p class="more"><a href="/region/'||api.slug(t.collection)||'">All treks and hikes in '||api.h(t.collection)||'</a></p></section>';
- return api.seo_shell(ttl,d,path,ph.thumb,ld,body);
+ return api.seo_shell(ttl,d,path,api.seo_base()||'/card/trail/'||t.id||'.jpg',ld,body);
 end $$;
 
 create or replace function api.seo_region(s text) returns "text/html" language plpgsql stable as $$

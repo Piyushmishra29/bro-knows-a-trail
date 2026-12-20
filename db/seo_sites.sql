@@ -159,7 +159,7 @@ begin
   ||coalesce('<h2>Reserves nearby</h2><ul class="list">'||near||'</ul>','')
   ||coalesce('<h2>Also near here</h2><p class="lede">From our other guides: trails, wildlife reserves and surf breaks close by.</p>'||api.xsite_near_html(st_x(c),st_y(c),'reserve',p.id),'')
   ||'<p class="more"><a href="/reserves/'||api.slug(p.country)||'">All parks and reserves in '||api.h(p.country)||'</a></p></section>';
- return api.seo_page('wildlife',ttl,d,path,p.photo_url,ld,body);
+ return api.seo_page('wildlife',ttl,d,path,api.seo_site_base('wildlife')||'/card/reserve/'||p.id||'.jpg',ld,body);
 end $$;
 
 create or replace function api.seo_reserves_hub() returns "text/html" language sql stable as $$
@@ -235,7 +235,7 @@ begin
   ||coalesce('<h2>Breaks nearby</h2><ul class="list">'||near||'</ul>','')
   ||coalesce('<h2>Also near here</h2><p class="lede">From our other guides: trails, wildlife reserves and surf breaks close by.</p>'||api.xsite_near_html(b.lon,b.lat,'break',b.id),'')
   ||'<p class="more"><a href="/region/'||api.h(b.region_slug)||'">All surf breaks in '||api.h(coalesce(r.name,b.country))||'</a></p></section>';
- return api.seo_page('surf',ttl,d,path,b.photo_url,ld,body);
+ return api.seo_page('surf',ttl,d,path,api.seo_site_base('surf')||'/card/break/'||b.slug||'.jpg',ld,body);
 end $$;
 
 create or replace function api.seo_surf_region(s text) returns "text/html" language plpgsql stable as $$

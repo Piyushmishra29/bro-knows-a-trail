@@ -41,6 +41,17 @@ services:
       db: {condition: service_healthy}
     networks: [inner]
     restart: unless-stopped
+  cards:
+    # Share-card images for link previews (#106); reads the API and the web root, caches JPEGs
+    build: ./cards
+    image: bkat-cards
+    environment: {API: "http://api:3000", WEB: /web}
+    volumes: ["./web:/web:ro", "card_cache:/cache"]
+    read_only: true
+    mem_limit: 512m
+    depends_on: [api]
+    networks: [inner]
+    restart: unless-stopped
   web:
     image: nginx:alpine
     container_name: site-trails
@@ -61,6 +72,7 @@ services:
     restart: unless-stopped
 volumes:
   trails_pg:
+  card_cache:
   tile_cache:
   stats_data:
 networks:

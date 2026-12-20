@@ -66,3 +66,30 @@ begin
  end if;
  return nullif(s,'');
 end $$;
+
+-- #106: data for share-card images (one row per page kind)
+create or replace function api.card_data(k text, ref text) returns json language plpgsql stable as $$
+declare t trails; p parks; b surf_spots; ph text; g json;
+begin
+ if k='trail' then
+  select * into t from trails where id=ref::int; if t.id is null then return null; end if;
+  select thumb into ph from photos where kind='t' and ref_id=t.id order by rank limit 1;
+  return json_build_object('site','trails','title',coalesce(t.name,'Trail '||t.id),
+   'sub',concat_ws(', ',nullif(t.collection,t.country),t.country),
+   'stats',json_build_array(round(t.length_km::numeric,1)||' km', case when t.gain_m is not null then to_char(t.gain_m,'FM99,999')||' m climb' end, t.difficulty),
+   'photo',ph,'geom',st_asgeojson(st_simplify(t.geom,0.0002),5)::json);
+ elsif k='reserve' then
+  select * into p from parks where id=ref::int; if p.id is null then return null; end if;
+  return json_build_object('site','wildlife','title',p.name,'sub',concat_ws(', ',initcap(replace(p.kind,'_',' ')),p.country),
+   'stats',json_build_array(case when p.species_count>0 then to_char(p.species_count,'FM99,999')||' species' end,
+     case when p.area_km2>0 then to_char(round(p.area_km2),'FM999,999')||' km²' end, case when p.best_months is not null then 'best '||p.best_months end),
+   'photo',nullif(p.photo_url,''),'geom',st_asgeojson(st_simplify(p.geom,0.002),4)::json);
+ elsif k='break' then
+  select * into b from surf_spots where slug=ref; if b.id is null then return null; end if;
+  return json_build_object('site','surf','title',b.name,'sub',concat_ws(', ',nullif(b.subregion,''),b.country),
+   'stats',json_build_array(initcap(b.break_type)||' break',initcap(b.level),case when b.best_tide is not null and b.best_tide<>'all' then b.best_tide||' tide' end),
+   'photo',nullif(b.photo_url,''),'geom',null);
+ end if;
+ return null;
+end $$;
+grant execute on function api.card_data(text,text) to web_anon;
