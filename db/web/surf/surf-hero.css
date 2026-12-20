@@ -23,3 +23,5 @@
   #lhero .hero-ctas .btn{min-height:2.75rem;padding:0 1.1rem;font-size:.9rem;border-radius:.65rem;display:inline-flex;align-items:center}
   #lhero .hero-ctas .btn.mint{background:var(--mint);border-color:var(--mint);color:var(--abyss)}
 }
+/* Ocean console tabs: same width as the console below (.ctabs.light was overriding the cap) */
+#explore #exp-ctabs{max-width:min(100%,110rem);margin-left:auto!important;margin-right:auto!important}
