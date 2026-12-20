@@ -463,8 +463,11 @@ def essay_page(R, name, shots):
         return ""
     big, rest = shots[0], shots[1:5]
     cells = "".join(f'<figure><img src="{u}"><figcaption><b>{esc(c)}</b> {cr}</figcaption></figure>' for u, c, cr in rest)
-    return (f'<section class="page mag essay"><figure class="big"><img src="{big[0]}"><figcaption><b>{esc(big[1])}</b> {big[2]}</figcaption></figure>'
-            f'<div class="egrid">{cells}</div><h2 class="mh light">{esc(name)}, seen from the trail</h2></section>')
+    head = f"{name}, seen from the trail"
+    return (f'<section class="page mag essay"><figure class="big"><img src="{big[0]}">'
+            f'<h2 class="mh light" style="font-size:{fit_pt(head, 186, 30, FONT.get("now", "anton"), lines=2):.1f}pt">{esc(head)}</h2>'
+            f'<figcaption><b>{esc(big[1])}</b> {big[2]}</figcaption></figure>'
+            f'<div class="egrid">{cells}</div></section>')
 
 
 CSS2 = r'''
@@ -520,7 +523,8 @@ ul.plist em{font:800 7pt Montserrat;font-style:normal}
 .egrid{display:flex;flex-wrap:wrap;gap:2mm;padding:2mm 3mm 0}
 .egrid figure{width:100.5mm}
 .egrid img{width:100.5mm;height:46mm;object-fit:cover;display:block}
-.mh.light{color:#F2A91E;position:absolute;left:12mm;top:132mm;font-size:30pt;margin:0}
+.mh.light{color:#F2A91E;position:absolute;left:12mm;right:12mm;bottom:12mm;margin:0;line-height:.95}
+.essay figcaption{max-height:9mm;overflow:hidden}
 '''
 
 
@@ -533,6 +537,31 @@ LAYOUT_ORDERS = [
     ["bleed", "column", "classic", "column"],
 ]
 ROBOT = __import__("re").compile(r"^(mapped osm|official openstreetmap|footpaths mapped|osm trail)", __import__("re").I)
+
+
+FONT = {}  # the issue's headline face, set by render.state_guide: anton | serif | wide
+# average glyph width in em for each face (caps for anton/wide; wide also has .14em tracking)
+GLYPH = {"anton": 0.47, "serif": 0.5, "wide": 0.86}
+
+
+def fit_pt(text, width_mm, base_pt, font="anton", lines=2):
+    """Largest size up to base_pt at which `text` fits in `lines` lines of width_mm (no word broken)."""
+    words = text.split()
+    k = GLYPH.get(font, 0.5) * 0.3528  # mm per pt per character
+    for pt in [base_pt - i for i in range(0, int(base_pt) - 9)]:
+        cap = width_mm / (k * pt)  # characters per line
+        if max(len(w) for w in words) > cap:
+            continue
+        n, cur = 1, 0
+        for w in words:
+            add = len(w) + (1 if cur else 0)
+            if cur + add > cap:
+                n, cur = n + 1, len(w)
+            else:
+                cur += add
+        if n <= lines:
+            return pt
+    return 10
 
 
 def plain_summary(R, c):
@@ -577,7 +606,10 @@ def feature_page(R, i, x, t, c, name, uri, ph, caption, layout, near, page_no):
             f'<p class="pg">{esc(name.lower())} — {page_no}</p></div>')
     prof = lambda w, h: f'<div class="profile">{maps.profile_svg(t.get("profile"), w, h, compact=True)}</div>'
     quote = f'<blockquote>{esc(pq)}</blockquote>' if pq else ""
-    title = f'<p class="kicker">{esc(where)}</p><h2>{esc(c["name"])}</h2>'
+    f_ = FONT.get("now", "anton")
+    width = {"column": 92, "bleed": 182, "maphero": 182}.get(layout, 182)
+    size = fit_pt(c["name"], width, {"column": 30, "bleed": 42}.get(layout, 38) * (0.62 if f_ == "wide" else 1), f_)
+    title = f'<p class="kicker">{esc(where)}</p><h2 style="font-size:{size:.1f}pt!important">{esc(c["name"])}</h2>'
     if layout == "bleed":
         m, _ = R.trail_map(t, 92, 70, px_per_mm=6, cid=f"f{i}")
         return (f'<section class="page paper feature lay-bleed">'
@@ -689,7 +721,7 @@ CSS3 = r'''
 .cimg{width:84mm;flex:none;position:relative}
 .cimg img{width:84mm;height:152mm;object-fit:cover;display:block}
 .cimg .num{position:absolute;left:0;top:0;background:#F2A91E;color:#241C1A;font:28pt Disp;padding:1.6mm 3.4mm 1mm}
-.ctext{flex:1;font-size:7.9pt;overflow:hidden;max-height:160mm}
+.ctext{flex:1;min-width:0;font-size:7.9pt;overflow:hidden;max-height:160mm}
 .ctext h2{font-size:30pt!important}
 .ctext .sline{flex-wrap:wrap}.ctext .sline div{width:33%;flex:none;margin-bottom:1.5mm}
 .ctext p{margin:0 0 2.6mm}

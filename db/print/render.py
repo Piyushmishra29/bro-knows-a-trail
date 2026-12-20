@@ -192,14 +192,24 @@ class Credits:
     def html(self):
         if not self.items:
             return ""
-        li = "".join(f'<li><b>{esc(w)}</b> · “{esc(tidy_title(p.get("title")))}” by {esc(p.get("author") or "unknown")}'
+        li = "".join(f'<li><b>{esc(w)}</b> · “{esc(tidy_title(p.get("title")))}” by {esc(tidy_author(p.get("author")))}'
                      f' · {esc(p.get("license") or "")} · {esc(p.get("source") or "")}'
                      f'{" · " + esc(p["page"]) if p.get("page") else ""}</li>' for w, p in self.items)
         return f'<h3>Photographs</h3><ol class="credits">{li}</ol>'
 
 
+def tidy_author(a):
+    """Commons 'author' fields are sometimes a sentence: 'This Photo was taken by X. Feel free to…' -> 'X'."""
+    a = re.sub(r"<[^>]+>", "", a or "").strip()
+    m = re.search(r"(?:taken|photographed|photo|uploaded|shot)\s+by\s+(.+?[a-z]{2})(?:\.\s|[,;(]|$)", a, re.I)
+    if m:
+        a = m.group(1)
+    a = re.split(r"(?<=[a-z]{3})\.\s|;|\s\(|\n", a)[0].strip(" .,-")
+    return (a[:38] + "…") if len(a) > 40 else (a or "unknown")
+
+
 def credit_line(ph):
-    return esc(f'Photo: {ph.get("author") or "unknown"} · {ph.get("license") or ""} · {ph.get("source") or ""}') if ph else ""
+    return esc(f'Photo: {tidy_author(ph.get("author"))} · {ph.get("license") or ""} · {ph.get("source") or ""}') if ph else ""
 
 
 # ---------- small parts ----------
@@ -987,7 +997,8 @@ def state_guide(s, trials=False):
           f'<div class="mapbox">{om}</div>{legend_html(set(), route_label="Named trail")}<ol class="flist">{flist}</ol></section>')
 
     pages = []; thumbs = []
-    import magpages
+    import magpages, storycover
+    magpages.FONT["now"] = storycover.story(name, lst, max((x.get("max_ele") or 0 for x in lst), default=0), r.get("km") or 0)["font"]
     photo_layouts = magpages.LAYOUT_ORDERS[edition_no % len(magpages.LAYOUT_ORDERS)]
     for i, x in enumerate(feats, 1):
         t = trails.get(x["id"])
@@ -1025,7 +1036,7 @@ def state_guide(s, trials=False):
                 break
             if not ph or ph["thumb"] in used_thumbs or BAD_PHOTO.search((ph.get("title") or "") + ph["thumb"]):
                 continue
-            u = photo_uri(ph["thumb"], 1500 if not shots else 800, vignette=0.08)
+            u = photo_uri(ph["thumb"], 1500 if not shots else 800, vignette=0.08, fade_bottom=.7 if not shots else 0)
             if u:
                 used_thumbs.add(ph["thumb"]); cr.add(ph, "Photo essay · " + t2["card"]["name"])
                 shots.append((u, t2["card"]["name"], credit_line(ph)))
