@@ -429,8 +429,8 @@ async function loadRegionSpecies(reset=true){
       nocturnal_only:S.regNoc?'true':'false',
       cz:S.regCz,
       iucn_f:S.regIucn,
-      peak_month:S.regPeak?NOW_M:-1,
-      sort:S.regSort,
+      peak_month:S.regPeak?NOW_M:'',
+      sort:S.regSort==='iucn'?'':S.regSort,
       q:S.regQ,
       lim:S.spLim,
       off:S.spOff
@@ -1467,7 +1467,7 @@ async function loadTaxonomyArchive(reset=true){
 
 /* ── global biodiversity spotlight ──────────────────────────────── */
 function renderSpotlight(sp){
-  if(!sp)return;
+  if(!sp){const x=$('#spotlight');if(x)x.hidden=true;return}
   const cb=$('#cont-bars');
   if(cb&&Array.isArray(sp.continents)&&sp.continents.length){
     const mx=Math.max(1,...sp.continents.map(c=>c.parks));
@@ -1721,7 +1721,7 @@ $$('#tx-gtabs button').forEach(b=>b.onclick=()=>{
   loadTaxonomyArchive(true);
 });
 loadNearby(S.nearLat,S.nearLon,S.nearLabel);
-Promise.all([api('wildlife_stats'),api('wildlife_regions'),api('wildlife_globe_index'),api('wildlife_spotlight')]).then(([st,regs,gidx,spot])=>{
+Promise.all([api('wildlife_stats'),api('wildlife_regions'),api('wildlife_globe_index'),api('wildlife_spotlight').catch(()=>null)]).then(([st,regs,gidx,spot])=>{
   S.stats=st;S.regions=regs||[];
   S.globeIdx=Array.isArray(gidx)?gidx:[];
   S.globeMap=new Map(S.globeIdx.map(p=>[p.id,p]));
@@ -1787,6 +1787,8 @@ setTimeout(routeHash,350);
       else if(++n>40)clearInterval(t);
     },400);
   }
+  // sections whose data is not in this database yet stay out of sight
+  api('wildlife_unobserved_species',{lim:1}).catch(()=>{const x=$('#taxonomy-archive');if(x)x.hidden=true});
   const hero=$('#lhero');
   if(hero&&'IntersectionObserver' in window)new IntersectionObserver(es=>document.body.classList.toggle('at-hero',es[0].isIntersecting),{rootMargin:'-30% 0px 0px 0px'}).observe(hero);
 })();
