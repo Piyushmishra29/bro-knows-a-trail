@@ -25,3 +25,4 @@
 }
 /* Ocean console tabs: same width as the console below (.ctabs.light was overriding the cap) */
 #explore #exp-ctabs{max-width:min(100%,110rem);margin-left:auto!important;margin-right:auto!important}
+#lhero .hero-ctas .btn.ghost-link{display:none}
