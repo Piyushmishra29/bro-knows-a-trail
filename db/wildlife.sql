@@ -212,6 +212,8 @@ create or replace function api.wildlife_stats() returns json language sql stable
   select data from public.wildlife_stats_mv limit 1;
 $$;
 
+-- reserve search matches species through the catalogue, then finds their reserves by this index
+create index if not exists park_species_taxon_idx on public.park_species (taxon_id);
 create or replace function api.wildlife_parks(
   c text default '',
   k text default '',
@@ -244,9 +246,9 @@ create or replace function api.wildlife_parks(
       and (
         sp = ''
         or sp = any(p.flagship)
-        or exists (
-          select 1 from park_species ps
-          where ps.park_id = p.id and (ps.common_name ilike '%'||sp||'%' or ps.sci_name ilike '%'||sp||'%')
+        or p.id in (
+          select ps.park_id from park_species ps
+          where ps.taxon_id in (select sc.taxon_id from species_catalog sc where sc.common_name ilike '%'||sp||'%' or sc.sci_name ilike '%'||sp||'%')
         )
       )
       and (
@@ -255,7 +257,7 @@ create or replace function api.wildlife_parks(
         or coalesce(p.collection,'') ilike '%'||q||'%'
         or coalesce(p.country,'') ilike '%'||q||'%'
         or exists (select 1 from unnest(p.flagship) fs where fs ilike '%'||q||'%')
-        or exists (select 1 from park_species ps where ps.park_id = p.id and (ps.common_name ilike '%'||q||'%' or ps.sci_name ilike '%'||q||'%'))
+        or p.id in (select ps.park_id from park_species ps where ps.taxon_id in (select sc.taxon_id from species_catalog sc where sc.common_name ilike '%'||q||'%' or sc.sci_name ilike '%'||q||'%'))
       )
   ),
   o as (
