@@ -25,7 +25,9 @@ create materialized view public.wildlife_stats_mv as
       count(*) as unique_species,
       count(*) filter (where coalesce(total_obs,0) > 0) as observed_species,
       count(*) filter (where local_photo is not null) as webp_photos,
-      count(*) filter (where coalesce(local_photo, orig_photo_url) is not null) as photos_total
+      count(*) filter (where coalesce(local_photo, orig_photo_url) is not null) as photos_total,
+      count(*) filter (where pop_estimate is not null) as species_with_population,
+      count(*) filter (where mass_g is not null or length_cm is not null or habitat is not null or diet is not null) as species_with_traits
     from species_catalog
   ),
   pk_totals as (
@@ -76,6 +78,8 @@ create materialized view public.wildlife_stats_mv as
     'observed_species', ct.observed_species,
     'webp_photos', ct.webp_photos,
     'photos_total', ct.photos_total,
+    'species_with_population', ct.species_with_population,
+    'species_with_traits', ct.species_with_traits,
     'catalog_by_group', json_build_object(
       'Animals', coalesce((select cnt from grp_cat where taxon_group='Animals'), 0),
       'Bats', coalesce((select cnt from grp_cat where taxon_group='Bats'), 0),
@@ -346,7 +350,8 @@ begin
                (iucn_status in ('CR','EN','VU','NT')) as is_threatened,
                coalesce(local_photo, orig_photo_url) as photo_url,
                photo_attr, inat_url, regions_count,
-               peak_months, climate_zone, family
+               peak_months, climate_zone, family,
+               pop_estimate, mass_g, length_cm, habitat, diet
         from species_catalog
         where (grp = '' or lower(grp) = 'all' or lower(taxon_group) = lower(grp))
           and (not threatened_only or coalesce(iucn_rank, 4) < 4)
@@ -363,7 +368,7 @@ begin
             )
           ))
           and (not endemic_only or coalesce(regions_count, 0) = 1)
-          and (not nocturnal_only or taxon_group = 'Bats' or common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
+          and (not nocturnal_only or taxon_group = 'Bats' or activity = 'Nocturnal' or common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
           and (q = '' or common_name ilike '%'||q||'%' or sci_name ilike '%'||q||'%' or family ilike '%'||q||'%' or taxon_order ilike '%'||q||'%')
       )
       select json_build_object(
@@ -375,11 +380,17 @@ begin
             'obs_count', obs_count, 'is_threatened', is_threatened,
             'photo_url', photo_url, 'photo_attr', photo_attr, 'inat_url', inat_url,
             'regions_count', regions_count, 'peak_months', peak_months,
-            'climate_zone', climate_zone, 'family', family
+            'climate_zone', climate_zone, 'family', family,
+            'pop_estimate', pop_estimate, 'mass_g', mass_g,
+            'length_cm', length_cm, 'habitat', habitat, 'diet', diet
           ))
           from (
             select * from f
             order by
+              case when sort='pop_asc' then (case when pop_estimate is not null and pop_estimate > 0 then 0 else 1 end) end,
+              case when sort='pop_asc' then pop_estimate end asc,
+              case when sort='pop_desc' then (case when pop_estimate is not null and pop_estimate > 0 then 0 else 1 end) end,
+              case when sort='pop_desc' then -pop_estimate end,
               case when sort='obs' then -obs_count end,
               case when sort='rare' then (case when obs_count > 0 then 0 else 1 end) end,
               case when sort='rare' then obs_count end,
@@ -401,7 +412,8 @@ begin
              coalesce(s.iucn_rank, 4) as iucn_rank,
              s.obs_count, s.is_threatened, s.photo_url, s.photo_attr, s.inat_url,
              coalesce(sc.regions_count, 1) as regions_count,
-             sc.peak_months, sc.climate_zone, sc.family
+             sc.peak_months, sc.climate_zone, sc.family,
+             sc.pop_estimate, sc.mass_g, sc.length_cm, sc.habitat, sc.diet
       from region_species s
       left join species_catalog sc on sc.taxon_id = s.taxon_id
       where s.region_slug = reg
@@ -420,7 +432,7 @@ begin
           )
         ))
         and (not endemic_only or coalesce(sc.regions_count, 0) = 1)
-        and (not nocturnal_only or s.taxon_group = 'Bats' or s.common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
+        and (not nocturnal_only or s.taxon_group = 'Bats' or sc.activity = 'Nocturnal' or s.common_name ~* '(owl|nightjar|loris|civet|moth|firefly|pangolin|frogmouth|gecko|krait|viper|toad|tree frog|flying squirrel|leopard cat|hyena|badger|porcupine|bat|scorpion|tarantula|huntsman|wolf spider|orbweaver|glowworm|bioluminescent)')
         and (q = '' or s.common_name ilike '%'||q||'%' or s.sci_name ilike '%'||q||'%' or sc.family ilike '%'||q||'%' or sc.taxon_order ilike '%'||q||'%')
     )
     select json_build_object(
@@ -432,11 +444,17 @@ begin
           'obs_count', obs_count, 'is_threatened', is_threatened,
           'photo_url', photo_url, 'photo_attr', photo_attr, 'inat_url', inat_url,
           'regions_count', regions_count, 'peak_months', peak_months,
-          'climate_zone', climate_zone, 'family', family
+          'climate_zone', climate_zone, 'family', family,
+          'pop_estimate', pop_estimate, 'mass_g', mass_g,
+          'length_cm', length_cm, 'habitat', habitat, 'diet', diet
         ))
         from (
           select * from f
           order by
+            case when sort='pop_asc' then (case when pop_estimate is not null and pop_estimate > 0 then 0 else 1 end) end,
+            case when sort='pop_asc' then pop_estimate end asc,
+            case when sort='pop_desc' then (case when pop_estimate is not null and pop_estimate > 0 then 0 else 1 end) end,
+            case when sort='pop_desc' then -pop_estimate end,
             case when sort='obs' then -obs_count end,
             case when sort='rare' then (case when obs_count > 0 then 0 else 1 end) end,
             case when sort='rare' then obs_count end,
@@ -478,6 +496,22 @@ create or replace function api.wildlife_species(tid int) returns json language s
     'lat_max', sc.lat_max,
     'lon_min', sc.lon_min,
     'lon_max', sc.lon_max,
+    'pop_estimate', sc.pop_estimate,
+    'pop_low', sc.pop_low,
+    'pop_high', sc.pop_high,
+    'pop_source', sc.pop_source,
+    'biomass_tonnes', sc.biomass_tonnes,
+    'mass_g', sc.mass_g,
+    'length_cm', sc.length_cm,
+    'lifespan_yr', sc.lifespan_yr,
+    'depth_min_m', sc.depth_min_m,
+    'depth_max_m', sc.depth_max_m,
+    'habitat', sc.habitat,
+    'diet', sc.diet,
+    'activity', sc.activity,
+    'migration', sc.migration,
+    'vulnerability', sc.vulnerability,
+    'resilience', sc.resilience,
     'relatives', case when sc.family is null then '[]'::json else coalesce((
       select json_agg(json_build_object(
         'taxon_id', r.taxon_id,
@@ -560,6 +594,22 @@ create materialized view public.wildlife_spotlight_mv as
     order by total_obs desc
     limit 12
   ),
+  rarest_pop as (
+    select taxon_id, common_name, sci_name, taxon_group, iucn_status, pop_estimate, pop_source, local_photo, habitat
+    from (
+      select sc.*,
+             row_number() over (partition by coalesce(sc.family, sc.sci_name) order by sc.pop_estimate asc) as frn
+      from species_catalog sc
+      where sc.pop_estimate is not null
+        and sc.pop_estimate > 0
+        and sc.local_photo is not null
+        and sc.common_name <> sc.sci_name
+        and sc.iucn_status in ('CR','EN','VU')
+    ) z
+    where frn = 1
+    order by pop_estimate asc
+    limit 12
+  ),
   cont as (
     select
       case
@@ -591,6 +641,12 @@ create materialized view public.wildlife_spotlight_mv as
       'taxon_group', taxon_group, 'total_obs', total_obs,
       'photo_url', local_photo, 'peak_months', peak_months, 'climate_zone', climate_zone
     ) order by total_obs desc) from cr_sp), '[]'::json),
+    'rarest_by_pop', coalesce((select json_agg(json_build_object(
+      'taxon_id', taxon_id, 'common_name', common_name, 'sci_name', sci_name,
+      'taxon_group', taxon_group, 'iucn_status', iucn_status,
+      'pop_estimate', pop_estimate, 'pop_source', pop_source,
+      'photo_url', local_photo, 'habitat', habitat
+    ) order by pop_estimate asc) from rarest_pop), '[]'::json),
     'continents', coalesce((select json_agg(json_build_object(
       'name', continent, 'parks', parks, 'parks_with_species', parks_with_species, 'km2', km2
     ) order by parks desc) from cont where continent <> 'Other'), '[]'::json)

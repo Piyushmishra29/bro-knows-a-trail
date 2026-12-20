@@ -2,6 +2,12 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife API: global population counts, biological traits & population sorting
+- Added `species_with_population` (`13,260`) and `species_with_traits` (`47,913`) to `public.wildlife_stats_mv` (**17.5 ms** warm).
+- Added `rarest_by_pop` (12 threatened, photographed species across distinct families with smallest known wild populations) to `public.wildlife_spotlight_mv` (**1.4 ms** warm).
+- Upgraded `api.wildlife_region_species()` with `pop_asc` / `pop_desc` sorting, `activity = 'Nocturnal'` support in `nocturnal_only`, and `pop_estimate`, `mass_g`, `length_cm`, `habitat`, `diet` fields on every result.
+- Upgraded `api.wildlife_species()` to return full global population (`pop_estimate`, `pop_low`, `pop_high`, `pop_source`, `biomass_tonnes`) and biological trait fields (`mass_g`, `length_cm`, `lifespan_yr`, `depth_min_m`, `depth_max_m`, `habitat`, `diet`, `activity`, `migration`, `vulnerability`, `resilience`).
+
 ## 2026-12-20 — Wildlife populations & traits: global birds, mammals & FishBase specs
 - Added `db/import_global_populations_traits.py` ingesting 5 peer-reviewed CC-BY 4.0 open datasets (~320 MB local archives, zero auth): **Callaghan et al. 2021 (PNAS)**, **Greenspoon et al. 2023 (PNAS)**, **AVONET (Tobias et al. 2022)**, **COMBINE (Soria et al. 2021)**, and **FishBase v24.07**.
 - Matched & enriched **48,297** species in `public.species_catalog`:
