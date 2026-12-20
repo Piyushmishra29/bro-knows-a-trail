@@ -1,0 +1,201 @@
+/* Print guides (#114): 1970s outdoor-magazine / field-guide look from the moodboard. Palette and grade: film.py */
+@font-face{font-family:Fraunces;src:url(file://APPDIR/fonts/Fraunces.ttf) format("truetype");font-weight:100 900}
+@font-face{font-family:Montserrat;src:url(file://BRAND/montserrat.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Archivo;src:url(file://BRAND/archivo.woff2) format("woff2");font-weight:100 900}
+@page{size:A4;margin:0}
+@page flow{size:A4;margin:16mm 14mm 18mm;background:url(PAPERURI) #EFE6D2;background-size:120mm;
+  @bottom-left{content:"Bro Knows A Trail";font:700 6pt Montserrat;letter-spacing:.24em;text-transform:uppercase;color:#7A6A58}
+  @bottom-right{content:counter(page);font:italic 400 9pt Fraunces;color:#7A6A58}}
+*{box-sizing:border-box}
+html{font-family:Archivo,sans-serif;font-size:8.8pt;line-height:1.45;color:#241C1A}
+body{margin:0}
+h1,h2,h3,h4{font-family:Fraunces;font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144,"wght" 800;margin:0;line-height:.98;letter-spacing:-.01em}
+em{font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144,"wght" 500}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always}
+.paper{background:url(PAPERURI) #EFE6D2;background-size:120mm}
+.flow{page:flow}
+.kicker{font:700 6.8pt Montserrat;letter-spacing:.26em;text-transform:uppercase;color:#B3242B;margin:0 0 1.6mm}
+.small{font-size:7.4pt;color:#4a3f37}
+.qr svg{width:100%;height:100%;display:block}
+
+/* ---------- covers ---------- */
+.cover{background:#241C1A}
+.cover .bg{position:absolute;left:0;top:0;width:210mm;height:297mm;object-fit:cover}
+.cover .bg.blank{background:#3E4129}
+.topfade{position:absolute;left:0;top:0;width:210mm;height:130mm;background:linear-gradient(rgba(36,28,26,.6),rgba(36,28,26,0))}
+.botfade{position:absolute;left:0;bottom:0;width:210mm;height:150mm;background:linear-gradient(rgba(36,28,26,0),rgba(36,28,26,.45) 45%,rgba(36,28,26,.82))}
+.bigstar{position:absolute;left:-34mm;top:-38mm;opacity:.16}
+.dateline{position:absolute;left:0;right:0;top:11mm;text-align:center;font:700 6.4pt Montserrat;letter-spacing:.3em;text-transform:uppercase;color:#F4ECD8;margin:0}
+.mast{position:absolute;left:8mm;right:8mm;top:17mm;text-align:center;color:#F4ECD8;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144,"wght" 850;line-height:.86;letter-spacing:-.025em}
+.tagline{text-align:center;margin:0;color:#F4ECD8;font:italic 11.5pt Fraunces;font-variation-settings:"SOFT" 100,"opsz" 30,"wght" 400}
+.cvcredit{position:absolute;right:12mm;bottom:21mm;margin:0;font-size:5.4pt;color:#DDD2B1;opacity:.85;text-align:right}
+.cvfoot{position:absolute;left:12mm;right:12mm;bottom:9mm;border-top:.25mm solid rgba(244,236,216,.75);padding-top:2.2mm;display:flex;align-items:flex-start;justify-content:space-between;font:600 6pt Montserrat;letter-spacing:.2em;text-transform:uppercase;color:#F4ECD8}
+.ovl{position:absolute;right:11mm;bottom:40mm;text-align:right}
+.ovl p{margin:1mm 0 0;font:italic 8pt Fraunces;color:#F4ECD8}
+.ovl.state{bottom:30mm;right:9mm}
+.clines{position:absolute;left:12mm;bottom:33mm;width:96mm;margin:0;padding:0;list-style:none}
+.clines li{margin-top:3.6mm;color:#F4ECD8}
+.clines i{display:inline-block;width:5.4mm;height:5.4mm;line-height:5.4mm;text-align:center;border-radius:50%;background:#F2A91E;color:#241C1A;font:normal 800 7pt Montserrat;margin-right:2mm}
+.clines b{font:italic 15pt Fraunces;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 72,"wght" 650;line-height:1.05}
+.clines span{display:block;margin:1mm 0 0 7.6mm;font:600 6.2pt Montserrat;letter-spacing:.2em;text-transform:uppercase;color:#DDD2B1}
+.cvstats{position:absolute;left:12mm;bottom:24mm;width:112mm;display:flex;gap:5mm;color:#F4ECD8}
+.cvstats b{display:block;font:16pt Fraunces;font-variation-settings:"SOFT" 100,"opsz" 72,"wght" 700;white-space:nowrap}
+.cvstats span{font:600 5.6pt Montserrat;letter-spacing:.2em;text-transform:uppercase;color:#DDD2B1}
+.fold-v{position:absolute;left:104.8mm;top:0;width:.6mm;height:297mm;background:linear-gradient(90deg,rgba(255,250,235,0),rgba(255,250,235,.12),rgba(20,14,10,.12),rgba(20,14,10,0))}
+.fold-h{position:absolute;top:148.2mm;left:0;height:.6mm;width:210mm;background:linear-gradient(rgba(255,250,235,0),rgba(255,250,235,.12),rgba(20,14,10,.12),rgba(20,14,10,0))}
+
+/* ---------- inner pages ---------- */
+.inner{padding:11mm 14mm 0}
+.runhead{display:flex;align-items:center;gap:2.6mm;border-bottom:.25mm solid #241C1A;padding-bottom:2mm;margin-bottom:4.5mm;font:700 6.4pt Montserrat;letter-spacing:.26em;text-transform:uppercase}
+.runhead .r{margin-left:auto;color:#B3242B;font:italic 9.5pt Fraunces;letter-spacing:0;text-transform:none;font-variation-settings:"SOFT" 100,"opsz" 30,"wght" 500}
+.mapbox svg{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:1.5mm 5mm;margin:2mm 0 0;font-size:6.8pt}
+.legend span{display:flex;align-items:center;gap:1.3mm}
+.sect{font-size:13pt;margin:5mm 0 1.8mm;padding-top:1.6mm;border-top:.25mm solid #241C1A}
+.note{font-size:7.4pt;color:#4a3f37;margin:2mm 0 0}
+.lede{font:11pt/1.45 Fraunces;font-variation-settings:"SOFT" 100,"opsz" 14,"wght" 380;margin:0 0 2mm;columns:2;column-gap:7mm}
+.cols{display:flex;gap:8mm}.col{flex:1}
+.facts{display:grid;grid-template-columns:23mm 1fr;gap:1mm 3mm;margin:0;font-size:7.8pt}
+.facts dt{font:700 5.6pt Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#7A6A58;padding-top:.5mm}
+.facts dd{margin:0}
+.along{list-style:none;padding:0;margin:0;font-size:7.8pt}
+.along li{padding:1mm 0;border-bottom:.15mm solid #CDBFA3}
+.along span{color:#7A6A58;font-size:7pt}
+.qrbox{display:flex;gap:4mm;align-items:center;margin-top:6mm;padding:4mm;background:#F2A91E}
+.qrbox p{margin:1mm 0 0;font-size:7.4pt}.qrbox .url{font:600 6.4pt Montserrat;word-break:break-all}
+.safety{margin:5mm 0 0;padding:3mm 4mm;border:.3mm solid #B3242B;font-size:7.4pt;color:#3a1a14}
+.credits-block{margin-top:5mm;font-size:6.2pt;color:#4a3f37}
+.credits-block h3{font-size:9pt;margin:2mm 0 1mm}
+.credits{margin:0;padding-left:4mm}.credits li{margin:0 0 .6mm;word-break:break-all}
+.flist{margin:4mm 0 0;padding:0;list-style:none;columns:3;column-gap:6mm;font-size:7.6pt}
+.flist li{break-inside:avoid;padding:.9mm 0;border-bottom:.15mm solid #CDBFA3;display:flex;gap:1.5mm}
+.flist li b{color:#B3242B;font:800 7pt Montserrat;width:4mm;flex:none}
+.flist li span{margin-left:auto;color:#7A6A58;font:italic 7.6pt Fraunces;white-space:nowrap}
+
+/* ---------- state in numbers ---------- */
+.numbers{padding:11mm 14mm 0}
+.ngrid{display:flex;gap:8mm}
+.nleft{width:84mm;flex:none}
+.framed{border:4.5mm solid #F2A91E;height:150mm;overflow:hidden;background:#F2A91E}
+.framed img{width:100%;height:100%;object-fit:cover;display:block}
+.fcredit{font-size:5.4pt;color:#7A6A58;margin:1.2mm 0 0;text-align:right}
+.nright{flex:1}
+.nright h2{font-size:27pt;margin:0 0 4mm}
+.nright h2 em{color:#B3242B}
+.bn{display:flex;align-items:baseline;gap:2.5mm;border-top:.2mm solid #241C1A;padding:1.6mm 0}
+.bn b{font:32pt Fraunces;font-variation-settings:"SOFT" 100,"opsz" 144,"wght" 750;letter-spacing:-.02em;line-height:1}
+.bn span{font:600 6.2pt Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#4a3f37}
+.nright h4{font:700 6.2pt Montserrat;letter-spacing:.24em;text-transform:uppercase;margin:5mm 0 1.6mm;color:#241C1A}
+.dbar{display:flex;height:8mm}
+.dbar div{display:flex;align-items:center;padding-left:1.6mm}
+.dbar span{font:800 7pt Montserrat;color:#F4ECD8}
+.dleg{display:flex;gap:4mm;margin-top:1.4mm;font:italic 8pt Fraunces}
+.dleg i{display:inline-block;width:2.6mm;height:2.6mm;margin-right:1.2mm}
+.dots{display:flex;justify-content:space-between}
+.mo{text-align:center;font:700 6pt Montserrat}
+.dcol{display:flex;flex-direction:column-reverse;gap:.8mm;margin-bottom:1mm;align-items:center}
+.dcol i{display:block;width:3mm;height:3mm;border-radius:50%;border:.25mm solid #241C1A}
+.dcol i.on{background:#B3242B;border-color:#B3242B}
+.numbers .intro{position:absolute;left:14mm;right:14mm;bottom:16mm;font:13pt/1.4 Fraunces;font-variation-settings:"SOFT" 100,"opsz" 30,"wght" 400;margin:0;border-top:.25mm solid #241C1A;padding-top:4mm}
+
+/* ---------- feature page ---------- */
+.feature{padding:12mm 14mm 0}
+.fphoto{position:relative;height:108mm;overflow:hidden;background:#3E4129}
+.fphoto img{width:182mm;height:108mm;object-fit:cover;display:block}
+.fphoto.blank{display:flex;align-items:center;justify-content:center}
+.fphoto .num{position:absolute;left:0;top:0;background:#F2A91E;color:#241C1A;font:24pt Fraunces;font-variation-settings:"SOFT" 100,"opsz" 144,"wght" 800;padding:2mm 3.4mm 1.4mm}
+.feature .fcredit{margin-bottom:3mm}
+.feature h2{font-size:28pt;margin:0 0 3mm}
+.sline{display:flex;border-top:.5mm solid #241C1A;border-bottom:.2mm solid #241C1A;padding:1.6mm 0}
+.sline div{flex:1;padding:0 2mm;border-left:.15mm solid #CDBFA3}
+.sline div:first-child{border-left:0;padding-left:0}
+.sline b{display:block;font:12pt Fraunces;font-variation-settings:"SOFT" 100,"opsz" 30,"wght" 650;white-space:nowrap}
+.sline span{font:600 5.4pt Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#7A6A58}
+.fcols{display:flex;gap:6mm;margin-top:4mm}
+.fmap{width:104mm;flex:none}
+.ftext{flex:1;font-size:7.8pt}.ftext p{margin:0 0 3mm}
+.profile{margin-top:3mm}
+.ffoot{display:flex;align-items:center;gap:3mm;margin-top:2mm;font-size:6.8pt}
+.ffoot p{margin:0}.ffoot .pg{margin-left:auto;font:italic 9pt Fraunces;color:#7A6A58}
+
+/* ---------- index ---------- */
+.idxh{font-size:30pt;margin:0 0 2mm}
+.idxh em{color:#B3242B}
+table.idx{width:100%;border-collapse:collapse;font-size:7.2pt;margin-top:3mm}
+.idx th{font:700 5.6pt Montserrat;letter-spacing:.16em;text-transform:uppercase;text-align:left;border-bottom:.45mm solid #241C1A;padding:1mm 1.5mm}
+.idx td{padding:1mm 1.5mm;border-bottom:.15mm solid #CDBFA3;vertical-align:top}
+.idx td span{color:#7A6A58;font-size:6.2pt}
+.idx .r{text-align:right;white-space:nowrap}.idx .n{color:#7A6A58;font-size:6.4pt;width:10mm}
+.idx tr{page-break-inside:avoid}
+.endcard{page-break-before:always}
+
+/* ---------- back cover ---------- */
+.back{background:#F2A91E;padding:30mm 16mm}
+.bstar{position:absolute;right:-40mm;bottom:-30mm;opacity:.12}
+.back h2{font-size:64pt;line-height:.9;color:#241C1A}
+.bsub{font:12pt/1.4 Fraunces;font-variation-settings:"SOFT" 100,"opsz" 30,"wght" 400;max-width:130mm;margin:8mm 0 0}
+.bqr{position:absolute;left:16mm;bottom:40mm;display:flex;align-items:flex-end;gap:4mm}
+.bqr .qr{background:#F4ECD8;padding:2.5mm;box-sizing:content-box}
+.bqr p{margin:0;font:700 7pt Montserrat;letter-spacing:.14em;text-transform:uppercase}
+.bfoot{position:absolute;left:16mm;right:16mm;bottom:12mm;display:flex;justify-content:space-between;align-items:flex-start;border-top:.3mm solid #241C1A;padding-top:2.4mm;font:700 6pt Montserrat;letter-spacing:.24em;text-transform:uppercase}
+
+/* ---------- poster ---------- */
+.poster{position:relative;overflow:hidden}
+.pmap,.ptitle,.pfoot{position:absolute}
+.ptitle h1{margin:.1em 0 .25em}
+.ptitle .kicker{font-size:.72em}
+.pstats{display:flex;border-top:.22em solid #241C1A;border-bottom:.07em solid #241C1A;padding:.5em 0}
+.pstats div{flex:1;border-left:.05em solid #CDBFA3;padding-left:.8em}.pstats div:first-child{border-left:0;padding-left:0}
+.pstats b{display:block;font:1.6em Fraunces;font-variation-settings:"SOFT" 100,"opsz" 72,"wght" 650}
+.pstats span{font:600 .56em Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#7A6A58}
+.pprof{margin-top:.6em}
+.pfoot{display:flex;align-items:center;gap:1em}
+.pfoot .wm{font:700 .62em Montserrat;letter-spacing:.28em;text-transform:uppercase}
+.pfoot .pcred{flex:1;color:#7A6A58;font-size:.56em;text-align:right}
+
+.bc{flex:none;line-height:0}
+.filmstrip{position:absolute;left:0;right:0;bottom:44mm;background:#1C1512;padding:1.6mm 0}
+.filmstrip .frames{display:flex;gap:2.4mm;padding:1.2mm 6mm}
+.filmstrip .frame{flex:1;height:34mm;overflow:hidden}
+.filmstrip .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.filmstrip .holes{display:flex;justify-content:space-between;padding:0 4mm}
+.filmstrip .holes i{display:block;width:3mm;height:1.8mm;border-radius:.4mm;background:#EFE6D2;opacity:.85}
+.bmap{position:absolute;right:16mm;top:108mm;opacity:.9}
+.fphoto.relief svg{display:block;width:182mm;height:108mm}
+.bg.relief{overflow:hidden}.bg.relief svg{display:block;width:210mm;height:297mm}.rshade{position:absolute;inset:0;background:rgba(36,28,26,.28)}
+
+/* ---------- v6: condensed caps display type + magazine pop-outs ---------- */
+h1,h2,h3,.mast h1,.idxh,.back h2,.nright h2{font-family:Archivo;font-weight:900;font-variation-settings:"wdth" 62,"wght" 900;text-transform:uppercase;letter-spacing:-.005em;line-height:.88}
+h2 em,h1 em{font-style:normal;font-variation-settings:"wdth" 62,"wght" 900}
+.mast{font-variation-settings:"wdth" 62,"wght" 900;letter-spacing:0}
+.mast h1{letter-spacing:-.01em}
+.feature h2{font-size:38pt;margin:0 0 2.4mm}
+.nright h2{font-size:38pt}
+.idxh{font-size:40pt}
+.back h2{font-size:92pt;line-height:.84}
+.sect{font-family:Archivo;font-variation-settings:"wdth" 62,"wght" 900;text-transform:uppercase;font-size:15pt}
+.bn b,.cvstats b,.sline b,.pstats b{font-family:Archivo;font-variation-settings:"wdth" 62,"wght" 900;letter-spacing:0}
+.bn b{font-size:40pt}
+.sline b{font-size:15pt;text-transform:uppercase}
+.cvstats b{font-size:20pt;text-transform:uppercase}
+.clines b{font:15pt Archivo;font-variation-settings:"wdth" 62,"wght" 900;text-transform:uppercase;letter-spacing:.01em}
+.fphoto .num{font-family:Archivo;font-variation-settings:"wdth" 62,"wght" 900;font-size:30pt;padding:1.6mm 3.6mm 1mm}
+/* stickers */
+.stk{position:absolute;width:24mm;height:24mm;border-radius:50%;color:#F4ECD8;text-align:center;display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 0 0 1.1mm #F4ECD8,0 0 0 1.5mm rgba(36,28,26,.25);top:6mm;right:8mm}
+.stk + .stk{top:30mm;right:26mm}
+.stk span{font:800 5.4pt Montserrat;letter-spacing:.18em}
+.stk b{font:13pt Archivo;font-variation-settings:"wdth" 62,"wght" 900;line-height:1;margin-top:.6mm}
+/* pull quote + tip box */
+.ftext blockquote{margin:0 0 2.6mm;padding:0 0 0 3mm;border-left:1.2mm solid #F2A91E;font:italic 11pt/1.25 Fraunces;font-variation-settings:"SOFT" 100,"opsz" 30,"wght" 500;color:#241C1A}
+.tip{background:#F2A91E;color:#241C1A;padding:2.6mm 3.2mm 2.2mm;margin:0 0 3mm;transform:rotate(-.8deg);box-shadow:1.2mm 1.2mm 0 #241C1A}
+.tip h5{margin:0 0 1mm;font:900 13pt Archivo;font-variation-settings:"wdth" 62,"wght" 900;text-transform:uppercase}
+.tip ul{margin:0;padding-left:3.4mm;font-size:7.4pt;line-height:1.35}.tip li{margin:.5mm 0}
+/* did you know */
+.dyk{position:absolute;left:14mm;right:14mm;top:190mm;display:flex;gap:4mm}
+.dbox{flex:1;border:.35mm solid #241C1A;padding:3mm 3mm 2.6mm;background:rgba(244,236,216,.55);position:relative}
+.dbox:nth-child(2){background:#241C1A;color:#F4ECD8}.dbox:nth-child(3){background:#F2A91E}
+.dbox h5{margin:0;font:800 5.6pt Montserrat;letter-spacing:.22em;text-transform:uppercase;color:#B3242B}
+.dbox:nth-child(2) h5{color:#F2A91E}.dbox:nth-child(3) h5{color:#241C1A}
+.dbox b{display:block;font:30pt Archivo;font-variation-settings:"wdth" 62,"wght" 900;line-height:1;margin:1.6mm 0 1.2mm;white-space:nowrap}
+.dbox p{margin:0;font-size:7pt;line-height:1.3}

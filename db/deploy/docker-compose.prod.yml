@@ -49,8 +49,23 @@ services:
       - ./nginx.prod.conf:/etc/nginx/conf.d/default.conf:ro
       - ./secrets/pulse.conf:/etc/nginx/secrets/pulse.conf:ro
       - tile_cache:/var/cache/nginx/tiles
-    depends_on: [api, tiles, stats]
+    depends_on: [api, tiles, stats, print]
     networks: [inner, web]
+    restart: unless-stopped
+  print:
+    # printable trail guides, state guides and posters (#114). No ports: nginx reaches it on the inner network.
+    build: ./print
+    image: trails-print
+    environment:
+      API_BASE: http://api:3000
+      RENDER_WORKERS: "2"
+      RENDER_QUEUE: "6"
+      PDF_CACHE_MB: "6000"
+    volumes: ["./web/brand:/brand:ro", "print_cache:/cache"]
+    depends_on: [api]
+    mem_limit: 3g
+    cpus: 2
+    networks: [inner]
     restart: unless-stopped
   stats:
     # GoatCounter: cookie-free visitor counts for the three sites, served at /stats/ on the trails domain
@@ -63,6 +78,7 @@ volumes:
   trails_pg:
   tile_cache:
   stats_data:
+  print_cache:
 networks:
   inner:
   web:

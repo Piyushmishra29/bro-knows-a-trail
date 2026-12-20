@@ -1,0 +1,836 @@
+"""Printable products (#114): state guide and trail guide (A4), map poster (A3/A2), rendered with WeasyPrint.
+
+Look: a 1970s outdoor-magazine / field-guide feel taken from the moodboard (see film.py for the measured grade):
+film-graded full-bleed photos, Fraunces lowercase titles, Montserrat tracked caps, cream paper with grain,
+mustard / tomato / forest accents. Cover photos: the best-ranked featured trail with a usable photo.
+"""
+import base64, hashlib, io, json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # run with python -I
+
+import segno
+from PIL import Image
+from weasyprint import HTML
+from weasyprint.text.fonts import FontConfiguration
+
+import film, maps
+import numpy as np
+from maps import View, esc, INK, ROUTE, GREEN, PAPER, MUSTARD
+
+API = os.environ.get("API_BASE", "http://api:3000")
+SITE = os.environ.get("SITE_BASE", "https://trails.broknowsaspot.online")
+BRAND = os.environ.get("BRAND_DIR", "/brand")
+CACHE = maps.CACHE
+HERE = os.path.dirname(os.path.abspath(__file__))
+VERSION = "5"  # bump to re-render every cached PDF after a layout change
+EDITION = "Winter 2026–27"
+CREAM, SAND, TOMATO, FOREST = "#F4ECD8", "#DDD2B1", "#B3242B", "#3E4129"
+SLATE = "#27708E"
+
+
+def _load(name):
+    try:
+        return json.load(open(os.path.join(HERE, "data", name)))
+    except Exception:
+        return {}
+
+
+COVERS = _load("covers.json")          # CLIP picks: {"states": {slug: [photo, ...]}, "scores": {thumb: score}}
+OUTLINES = _load("india_outlines.json")  # simplified state outlines (J&K and Ladakh left out on purpose)
+SCORES = COVERS.get("scores", {})
+
+
+class NotFound(Exception):
+    pass
+
+
+def api(fn, **q):
+    url = f"{API}/rpc/{fn}?" + urllib.parse.urlencode(q)
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/json"}), timeout=30) as r:
+        d = json.load(r)
+    return d[0] if isinstance(d, list) and d and fn == "trail" else d
+
+
+def api_post(fn, body):
+    req = urllib.request.Request(f"{API}/rpc/{fn}", data=json.dumps(body).encode(),
+                                 headers={"Accept": "application/json", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def keep_reviewed(*trails):
+    """Drop photos that did not pass the landscape review (the site's raw photo set has selfies, cars and huts)."""
+    pages = [p.get("page") for t in trails if t for p in (t.get("photos") or []) if p.get("page")]
+    good = set(api_post("print_good_photos", {"pages": pages}) or []) if pages else set()
+    for t in trails:
+        if t:
+            t["photos"] = [p for p in (t.get("photos") or []) if p.get("page") in good]
+
+
+# ---------- photos ----------
+def _fetch(url):
+    """Cached download. A 404 is remembered (empty file); rate limits and timeouts are retried and never cached."""
+    k = hashlib.sha1(url.encode()).hexdigest()
+    p = os.path.join(CACHE, "img", k[:2], k)
+    if os.path.exists(p):
+        return open(p, "rb").read() if os.path.getsize(p) else None
+    data, missing = None, False
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": maps.UA}), timeout=25) as r:
+                if r.headers.get_content_type().startswith("image/"):
+                    data = r.read(25_000_000)
+                else:
+                    missing = True
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504):
+                time.sleep(min(float(e.headers.get("Retry-After") or 0) or 2 ** attempt, 20)); continue
+            missing = e.code in (400, 403, 404, 410); break
+        except Exception:
+            time.sleep(1 + attempt)
+    if data or missing:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p + f".{os.getpid()}.tmp", "wb") as f:
+            f.write(data or b"")
+        os.replace(p + f".{os.getpid()}.tmp", p)
+    return data
+
+
+def photo_img(url, max_px=1800):
+    """The photo as a PIL image, trying a larger Wikimedia rendition first."""
+    if not url:
+        return None
+    if url.startswith("/"):
+        url = SITE + url
+    tries = [url]
+    m = re.search(r"/(\d+)px-", url)
+    if m and "wikimedia.org" in url:
+        tries = [url.replace(m.group(0), f"/{s}px-") for s in (1920, 1280) if int(m.group(1)) < s] + [url]
+    for u in tries:
+        data = _fetch(u)
+        if not data:
+            continue
+        try:
+            im = Image.open(io.BytesIO(data)); im.draft("RGB", (max_px, max_px)); im = im.convert("RGB")
+        except Exception:
+            continue
+        im.thumbnail((max_px, max_px), Image.Resampling.LANCZOS)
+        return im
+    return None
+
+
+def photo_uri(url, max_px=1800, grade=True, **kw):
+    im = photo_img(url, max_px)
+    if im is None:
+        return None
+    return film.to_uri(film.grade(im, **kw) if grade else im)
+
+
+BAD_PHOTO = re.compile(r"view of earth|\biss0|nasa|\bmap\b|logo|diagram|sign ?board|\bsign\b|board|plaque|inscription|notice|poster|satellite|selfie|portrait|driving|\bcar\b|bus stand", re.I)
+
+
+def best_photo(photos):
+    """CLIP's favourite among a trail's photos when we have scores, else the first sensible one."""
+    ok = [p for p in photos or [] if p and p.get("thumb") and not BAD_PHOTO.search((p.get("title") or "") + " " + p["thumb"])]
+    if not ok:
+        return None
+    scored = [p for p in ok if p["thumb"] in SCORES]
+    return max(scored, key=lambda p: SCORES[p["thumb"]]) if scored else ok[0]
+
+
+class Credits:
+    def __init__(self):
+        self.items, self.seen = [], set()
+
+    def add(self, ph, where):
+        if not ph or ph.get("thumb") in self.seen:
+            return
+        self.seen.add(ph.get("thumb")); self.items.append((where, ph))
+
+    def html(self):
+        if not self.items:
+            return ""
+        li = "".join(f'<li><b>{esc(w)}</b> · “{esc((p.get("title") or "Photo")[:90])}” by {esc(p.get("author") or "unknown")}'
+                     f' · {esc(p.get("license") or "")} · {esc(p.get("source") or "")}'
+                     f'{" · " + esc(p["page"]) if p.get("page") else ""}</li>' for w, p in self.items)
+        return f'<h3>Photographs</h3><ol class="credits">{li}</ol>'
+
+
+def credit_line(ph):
+    return esc(f'Photo: {ph.get("author") or "unknown"} · {ph.get("license") or ""} · {ph.get("source") or ""}') if ph else ""
+
+
+# ---------- small parts ----------
+def qr(url, mm, dark=INK):
+    s = segno.make(url, error="m").svg_inline(scale=1, border=0, dark=dark, omitsize=True)
+    return f'<div class="qr" style="width:{mm}mm;height:{mm}mm">{s}</div>'
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
+
+
+def trail_url(tid, name=None):
+    return f"{SITE}/trail/{tid}" + (f"-{slug(name)}" if name else "")
+
+
+def trim(text, n):
+    t = re.sub(r"\s+", " ", text or "").strip()
+    if len(t) <= n:
+        return t
+    cut = t[:n]
+    k = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    return cut[:k + 1] if k > n * 0.5 else cut.rsplit(" ", 1)[0] + "…"
+
+
+def fmt_km(v):
+    return "–" if v is None else f"{float(v):g} km"
+
+
+def fmt_m(v):
+    return "–" if v is None else f"{int(v):,} m"
+
+
+def fmt_h(v):
+    if not v:
+        return "–"
+    h = float(v); hh = int(h); mm = int(round((h - hh) * 60 / 5) * 5)
+    if mm == 60: hh, mm = hh + 1, 0
+    return f"{hh} h {mm:02d}" if hh else f"{mm} min"
+
+
+def star(mm, ink=True, cls=""):
+    return f'<img class="{cls}" style="width:{mm}mm;height:{mm}mm" src="file://{BRAND}/star-{"ink" if ink else "cream"}.svg" alt="">'
+
+
+def barcode(seed, w=24, h=9, color=CREAM):
+    return f'<div class="bc">{_barcode(seed, w, h, color)}</div>'
+
+
+def _barcode(seed, w, h, color):
+    """Decorative edition barcode (a print-object detail from the moodboard). Not a real code."""
+    hx = hashlib.sha1(seed.encode()).digest()
+    bars, x = [], 0.0
+    for b in hx * 2:
+        bw = 0.25 + (b % 4) * 0.22
+        if (b >> 3) & 1:
+            bars.append(f'<rect x="{x:.2f}" width="{bw:.2f}" height="{h - 2.6}"/>')
+        x += bw + 0.18
+        if x > w:
+            break
+    digits = "".join(str(b % 10) for b in hx[:11])
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}" fill="{color}">{"".join(bars)}'
+            f'<text x="0" y="{h - .2}" font-family="Montserrat" font-size="2" letter-spacing=".45">{digits[0]} {digits[1:6]} {digits[6:]}</text></svg>')
+
+
+def title_size(text, width_mm, max_pt, per_char=0.5):
+    """Point size that fits the longest line of a lowercase Fraunces title across width_mm."""
+    longest = max(len(l) for l in text.split("\n"))
+    return min(max_pt, width_mm * 2.835 / (per_char * max(longest, 1)))
+
+
+def split_title(name, max_chars=12):
+    words = name.split()
+    if len(name) <= max_chars or len(words) == 1:
+        return name
+    best = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
+    return " ".join(words[:best]) + "\n" + " ".join(words[best:])
+
+
+def stickers(t):
+    """Up to two round badges stuck on the photo, from facts we actually have."""
+    c = t["card"]; out = []
+    best = maps.best_set(c.get("best_months") or t.get("best_months"))
+    if t.get("permit_likely"): out.append(("PERMIT", "NEEDED", TOMATO))
+    if (c.get("max_ele") or 0) >= 1500: out.append(("SUMMIT", fmt_m(c.get("max_ele")), FOREST))
+    if best and not (best & {5, 6, 7}): out.append(("SKIP THE", "MONSOON", TOMATO))
+    if (t.get("viewpoint_count") or 0) >= 2: out.append(("BIG", "VIEWS", FOREST))
+    if (t.get("water_count") or 0) > 0: out.append(("WATER", "ON ROUTE", SLATE))
+    if (c.get("route_type") or "").lower().startswith(("loop", "circular")): out.append(("LOOP", "ROUTE", FOREST))
+    rot = (-9, 7)
+    return "".join(f'<div class="stk" style="background:{col};transform:rotate({rot[i]}deg)"><span>{a}</span><b>{b}</b></div>'
+                   for i, (a, b, col) in enumerate(out[:2]))
+
+
+def bro_tip(t):
+    c = t["card"]; h = c.get("hours") or 0; tips = []
+    if h >= 5: tips.append(f"About {fmt_h(h)} of walking. Start by 6 am.")
+    elif h >= 2.5: tips.append(f"About {fmt_h(h)} of walking. Start early, it gets hot by noon.")
+    else: tips.append(f"Short walk, about {fmt_h(h)}. Good at sunrise or sunset.")
+    if (t.get("water_count") or 0) == 0: tips.append("No water on the map. Carry 2 to 3 litres.")
+    else: tips.append("There's water on the way. Filter or treat it.")
+    if (t.get("descent_m") or 0) >= 600: tips.append(f"{fmt_m(t.get('descent_m'))} of descent. Take poles.")
+    elif t.get("nearest_town"): tips.append(f"Nearest village: {t['nearest_town']}. Buy food and water there.")
+    return '<div class="tip"><h5>Bro tip</h5><ul>' + "".join(f"<li>{esc(x)}</li>" for x in tips[:3]) + "</ul></div>"
+
+
+def pull_and_body(text, body_len=300):
+    text = (text or "").strip()
+    m = re.match(r"(.{30,150}?[.!?])\s+(.*)", text, re.S)
+    if not m:
+        return "", trim(text, body_len)
+    return m.group(1), trim(m.group(2), body_len)
+
+
+def did_you_know(lst):
+    def top(key):
+        xs = [x for x in lst if x.get(key)]
+        return max(xs, key=lambda x: x[key]) if xs else None
+    hi, lo, cl = top("max_ele"), top("km"), top("gain")
+    sc = season_counts(lst); bm = max(range(12), key=lambda i: sc[i])
+    months = "January February March April May June July August September October November December".split()
+    boxes = []
+    if hi: boxes.append(("Highest", fmt_m(hi["max_ele"]), hi["name"]))
+    if cl: boxes.append(("Biggest climb", "+" + fmt_m(cl["gain"]), cl["name"]))
+    if lo: boxes.append(("Longest", fmt_km(lo["km"]), lo["name"]))
+    if sc[bm]: boxes.append(("Best month", months[bm][:3].upper(), f"Good for {sc[bm]} routes"))
+    return '<div class="dyk">' + "".join(f'<div class="dbox"><h5>{esc(a)}</h5><b>{esc(b)}</b><p>{esc(c)}</p></div>' for a, b, c in boxes[:4]) + "</div>"
+
+
+def stats_line(c):
+    cells = [(fmt_km(c.get("km")), "distance"), ("+" + fmt_m(c.get("gain")) if c.get("gain") is not None else "–", "climb"),
+             (fmt_m(c.get("max_ele")), "high point"), (fmt_h(c.get("hours")), "walking"),
+             ((c.get("difficulty") or "–").lower(), "grade"), ((c.get("best_months") or "year-round").lower(), "best")]
+    return '<div class="sline">' + "".join(f'<div><b>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in cells) + "</div>"
+
+
+def runhead(left, right):
+    return f'<header class="runhead">{star(4)}<span>{esc(left)}</span><span class="r">{esc(right)}</span></header>'
+
+
+# ---------- map layers ----------
+def route_layer(view, geom, *, width=0.8, casing=1.8, color=ROUTE, dash=None, casing_color="#FFF8EA"):
+    lines = geom.get("coordinates") if isinstance(geom, dict) else geom
+    if isinstance(geom, dict) and geom.get("type") == "LineString":
+        lines = [lines]
+    if lines and lines[0] and isinstance(lines[0][0], (int, float)):  # bare list of points
+        lines = [lines]
+    ds = [maps.path_d(view, l) for l in lines or [] if len(l) > 1]
+    dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+    cas = "".join(f'<path d="{d}" stroke="{casing_color}" stroke-opacity=".95" stroke-width="{casing}"/>' for d in ds) if casing else ""
+    return (f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">' + cas
+            + "".join(f'<path d="{d}" stroke="{color}" stroke-width="{width}"{dash_attr}/>' for d in ds) + "</g>")
+
+
+def ends_layer(view, geom, loop=False):
+    lines = geom.get("coordinates") or []
+    if geom.get("type") == "LineString":
+        lines = [lines]
+    if not lines or not lines[0]:
+        return ""
+    sx, sy = view.pt(*lines[0][0][:2]); ex, ey = view.pt(*lines[-1][-1][:2])
+    out = '<g font-family="Montserrat" font-weight="800" font-size="2.1" text-anchor="middle">'
+    if not loop and math.hypot(ex - sx, ey - sy) > 3:
+        out += f'<circle cx="{ex:.2f}" cy="{ey:.2f}" r="2" fill="{ROUTE}" stroke="{CREAM}" stroke-width=".45"/><text x="{ex:.2f}" y="{ey + .75:.2f}" fill="{CREAM}">F</text>'
+    out += f'<circle cx="{sx:.2f}" cy="{sy:.2f}" r="2" fill="{FOREST}" stroke="{CREAM}" stroke-width=".45"/><text x="{sx:.2f}" y="{sy + .75:.2f}" fill="{CREAM}">S</text></g>'
+    return out
+
+
+FEAT = {"water": "water", "falls": "falls", "camp": "camp", "view": "view", "shelter": "shelter"}
+PLACE_KIND = {"peak": "peak", "peak / hike": "peak", "volcano": "peak", "waterfall": "falls", "viewpoint": "view", "wilderness_hut": "shelter", "alpine_hut": "shelter"}
+
+
+def symbols_layer(view, features, places, label_places=True):
+    out, labs, used = [], [], set()
+    for f in features or []:
+        k = FEAT.get(f.get("kind"))
+        if not k or f.get("x") is None or f.get("y") is None:
+            continue
+        x, y = view.pt(f["x"], f["y"])
+        if 0 < x < view.w and 0 < y < view.h:
+            out.append(maps.SYM[k](x, y)); used.add(k)
+    for p in places or []:
+        k = PLACE_KIND.get(p.get("kind"))
+        if not k or p.get("x") is None or p.get("y") is None:
+            continue
+        x, y = view.pt(p["x"], p["y"])
+        if not (3 < x < view.w - 3 and 3 < y < view.h - 3):
+            continue
+        out.append(maps.SYM[k](x, y)); used.add(k)
+        if label_places and p.get("name"):
+            lab = esc(p["name"]) + (f' <tspan font-weight="400">{int(p["ele"]):,}</tspan>' if p.get("ele") and k == "peak" else "")
+            right = x + 2 + len(p["name"]) * 1.15 < view.w - 2
+            labs.append(f'<text x="{x + 1.8 if right else x - 1.8:.2f}" y="{y + .8:.2f}" text-anchor="{"start" if right else "end"}">{lab}</text>')
+    lab = maps.halo(f'font-family="Montserrat" font-weight="700" font-size="2.1" fill="{INK}"', labs[:14], halo_color="#F6EEDC", width=.7)
+    return "".join(out) + lab, used
+
+
+def legend_html(used, route=True, route_label="Route"):
+    items = []
+    if route:
+        items.append(f'<span><svg width="7mm" height="3mm" viewBox="0 0 7 3"><path d="M0,1.5H7" stroke="#FFF8EA" stroke-width="1.8"/><path d="M0,1.5H7" stroke="{ROUTE}" stroke-width=".8"/></svg>{route_label}</span>')
+        items.append(f'<span><svg width="3.4mm" height="3.4mm" viewBox="-2.2 -2.2 4.4 4.4"><circle r="2" fill="{FOREST}"/></svg>Start</span>')
+    items.append(f'<span><svg width="7mm" height="3mm" viewBox="0 0 7 3"><rect width="7" height="3" fill="{FOREST}" fill-opacity=".2" stroke="{FOREST}" stroke-width=".25"/></svg>Protected area</span>')
+    for k, lab in maps.LEGEND:
+        if k in used:
+            items.append(f'<span><svg width="3.4mm" height="3.4mm" viewBox="-1.7 -1.7 3.4 3.4">{maps.SYM[k](0, 0)}</svg>{lab}</span>')
+    return '<div class="legend">' + "".join(items) + "</div>"
+
+
+def trail_map(t, w, h, *, px_per_mm=6, cid="tm", furniture=True, label_places=True):
+    c = t["card"]
+    view = View(c["bbox"], w, h, pad=0.12)
+    b = view.bounds()
+    parks = api("print_parks", x0=b[0], y0=b[1], x1=b[2], y1=b[3], tol=view.m_per_mm / 111000 * 0.4)
+    near = "".join(route_layer(view, n.get("line") or [], width=.35, casing=0, color="#6E4B33", dash=".9 .6") for n in (t.get("nearby") or [])[:8] if n.get("line"))
+    sym, used = symbols_layer(view, t.get("features"), t.get("places"), label_places)
+    loop = (c.get("route_type") or "").lower().startswith(("loop", "circular"))
+    layers = near + route_layer(view, t["geom"]) + sym + ends_layer(view, t["geom"], loop)
+    return maps.map_svg(view, px_per_mm=px_per_mm, parks=parks, layers=layers, furniture=furniture, cid=cid), used
+
+
+def overlay_svg(w, h, bbox, polys=None, routes=None, parks=None, dots=(), stroke=CREAM, cid="ov"):
+    """White-hairline map drawn over a photo (the redwoods reference): outline, parks in forest, a few dots."""
+    view = View(bbox, w, h, pad=0.03)
+    outline = ""
+    if polys:
+        g = polys
+        rings = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"] if g["type"] == "MultiPolygon" else []
+        d = "".join(maps.path_d(view, ring) + "Z" for poly in rings for ring in poly[:1])
+        outline = f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width=".45" stroke-linejoin="round"/>'
+        clip = f'<clipPath id="{cid}"><path d="{d}"/></clipPath>'
+    else:
+        clip = ""
+    pk = ""
+    for p in parks or []:
+        gg = p.get("geom") or {}
+        pr = [gg.get("coordinates")] if gg.get("type") == "Polygon" else gg.get("coordinates") or []
+        if gg.get("type") not in ("Polygon", "MultiPolygon"):
+            continue
+        dd = "".join(maps.path_d(view, ring) + "Z" for poly in pr for ring in poly)
+        pk += f'<path d="{dd}"/>'
+    pk = (f'<g fill="#7E8C4A" fill-opacity=".95" stroke="{stroke}" stroke-width=".3" fill-rule="evenodd">{pk}</g>') if pk else ""
+    rt = "".join(route_layer(view, r, width=.45, casing=0, color=stroke) for r in routes or [])
+    dt = ""
+    for lon, lat, label in dots:
+        x, y = view.pt(lon, lat)
+        dt += (f'<circle cx="{x:.2f}" cy="{y:.2f}" r="1.6" fill="{MUSTARD}" stroke="{stroke}" stroke-width=".35"/>'
+               f'<text x="{x:.2f}" y="{y + .7:.2f}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="1.9" fill="{INK}">{esc(label)}</text>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}"><defs>{clip}</defs>'
+            f'{pk}{outline}{rt}{dt}</svg>')
+
+
+# ---------- documents ----------
+def css():
+    out = (open(os.path.join(HERE, "print.css")).read().replace("BRAND", BRAND).replace("APPDIR", HERE)
+           .replace("PAPERURI", film.paper_uri(CACHE)))
+    # display face for every title, number and stat: Anton (chosen from the font trials); DISPLAY_FONT overrides it for trials
+    f = os.environ.get("DISPLAY_FONT", os.path.join(HERE, "fonts", "Anton.ttf"))
+    out += f'@font-face{{font-family:Shrikhand;src:url(file://{BRAND}/shrikhand.woff2) format("woff2")}}'
+    if f:
+        w = os.environ.get("DISPLAY_WEIGHT", "400")
+        sel = ("h1,h2,h3,.mast h1,.idxh,.back h2,.nright h2,h2 em,.sect,.bn b,.cvstats b,.sline b,.pstats b,.clines b,"
+               ".fphoto .num,.stk b,.tip h5,.dbox b")
+        out += (f'@font-face{{font-family:Disp;src:url(file://{f}) format("truetype");font-weight:100 900}}'
+                f'{sel}{{font-family:Disp!important;font-variation-settings:"wght" {w}!important;font-weight:{w}!important;font-style:normal}}')
+    return out
+
+
+def page_doc(title, body, extra_css=""):
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{esc(title)}</title><style>{css()}{extra_css}</style></head><body>{body}</body></html>'
+
+
+def to_pdf(html):
+    return HTML(string=html, base_url=HERE).write_pdf(font_config=FontConfiguration())
+
+
+def facts_html(t, compact=False):
+    c = t["card"]; acc = t.get("access") or {}
+    rows = []
+    if c.get("park"): rows.append(("Protected area", c["park"]))
+    if t.get("nearest_town"): rows.append(("Nearest town", f'{t["nearest_town"]}' + (f' · {t["nearest_town_km"]:g} km' if t.get("nearest_town_km") is not None else "")))
+    if c.get("route_type"): rows.append(("Route", c["route_type"]))
+    if t.get("surface"): rows.append(("Surface", str(t["surface"]).capitalize()))
+    if t.get("avg_grade_pct") is not None: rows.append(("Gradient", f'avg {t["avg_grade_pct"]}% · max {t.get("max_grade_pct") or "–"}%'))
+    rows.append(("On the way", f'{t.get("water_count") or 0} water · {t.get("camp_count") or 0} camp · {t.get("viewpoint_count") or 0} viewpoint'))
+    if acc.get("mode") or t.get("permit_likely"):
+        rows.append(("Permit", acc.get("mode") or "Likely needed: check with the forest or park office"))
+    if compact:
+        rows = rows[:6]
+    return '<dl class="facts">' + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows) + "</dl>"
+
+
+def fold():
+    return '<div class="fold-v"></div><div class="fold-h"></div>'
+
+
+def relief_view(t, w, h, cid, scale=1.6):
+    """For a trail with no reviewed photo: a dramatic relief view of its country, route in tomato."""
+    c = t["card"]; bb = c["bbox"]
+    cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
+    asp = w / h
+    span = max(bb[2] - bb[0], (bb[3] - bb[1]) * asp * 1.2, 0.05) * scale
+    view = View([cx - span / 2, cy - span / asp / 2, cx + span / 2, cy + span / asp / 2], w, h, pad=0)
+    lay = route_layer(view, t.get("geom") or {}, width=1.1, casing=2.2) + ends_layer(view, t.get("geom") or {})
+    return maps.map_svg(view, px_per_mm=7 if w < 200 else 5, exag=3.2, contours=False, parks=[], layers=lay,
+                        furniture=False, attribution=False, frame=False, cid=cid)
+
+
+def cover_base(photo_uri_, dateline, title, tagline, credit):
+    t = split_title(title.upper(), 14)
+    size = title_size(t, 186, 150, float(os.environ.get("DISPLAY_PER_CHAR", "0.48")))
+    bg = ('<div class="bg blank"></div>' if not photo_uri_ else f'<div class="bg relief">{photo_uri_}<div class="rshade"></div></div>'
+          if photo_uri_.startswith("<svg") else f'<img class="bg" src="{photo_uri_}">')
+    return (bg
+            + star(120, ink=False, cls="bigstar")
+            + f'<p class="dateline">{dateline}</p>'
+            + f'<div class="mast"><h1 style="font-size:{size:.0f}pt;color:inherit;line-height:.86">{esc(t).replace(chr(10), "<br>")}</h1>'
+            + f'<p class="tagline">{esc(tagline)}</p></div>'
+            + (f'<p class="cvcredit">{credit}</p>' if credit else ""))
+
+
+SAFETY = ('<div class="safety"><b>Before you go.</b> Routes come from open map data and can be out of date. Weather, landslides and closures '
+          'change trails fast. Many forests and parks need a booking or a guide. Check permits and conditions locally, carry water, '
+          'a map and a charged phone, tell someone your plan, and turn back if in doubt.</div>')
+DATA_CREDITS = ('<h3>Data</h3><p>Routes and places © OpenStreetMap contributors (ODbL). Terrain: Mapzen terrain tiles on AWS Open Data '
+                '(SRTM, GMTED, ETOPO1). Climate: NASA POWER 30-year normals. Protected areas: OpenStreetMap / WDPA. '
+                'Titles set in Fraunces (SIL Open Font License). Made by Bro Knows A Trail.</p>')
+
+
+# ----- trail guide (A4, 3 pages) -----
+def trail_guide(tid):
+    t = api("trail", tid=tid)
+    if not t or not t.get("card") or not t["card"].get("named"):
+        raise NotFound()
+    c = t["card"]; cr = Credits()
+    keep_reviewed(t)
+    cover = best_photo(t.get("photos"))
+    cover_uri = photo_uri(cover["thumb"], 2200, fade_top=.62, fade_bottom=.8) if cover else relief_view(t, 210, 297, "rc", scale=2.2)
+    if cover_uri: cr.add(cover, "Cover")
+    url = trail_url(tid, c["name"])
+    region = c.get("region") if c.get("region") and c["region"] != "Trail lines" else None
+    where = " · ".join(x for x in [c.get("collection"), c.get("country")] if x)
+    desc = trim(t.get("description") or t.get("story") or t.get("terrain_note"), 700)
+
+    ov = overlay_svg(70, 82, c["bbox"], routes=[t["geom"]], dots=[(c["start"][0], c["start"][1], "S")] if c.get("start") else [])
+    cells = "".join(f'<div><b>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in [
+        (fmt_km(c.get("km")), "distance"), ("+" + fmt_m(c.get("gain")) if c.get("gain") is not None else "–", "climb"),
+        (fmt_m(c.get("max_ele")), "high point"), (fmt_h(c.get("hours")), "walking"), ((c.get("difficulty") or "–").lower(), "grade")])
+    p1 = (f'<section class="page cover">'
+          + cover_base(cover_uri, f"Bro Knows A Trail · Trail guide · {esc(EDITION)}", c["name"], (region or where).lower(), credit_line(cover))
+          + f'<div class="ovl">{ov}<p>the route, from the start</p></div>'
+          + f'<div class="cvstats">{cells}</div>'
+          + f'<div class="cvfoot"><span>{esc(where)}</span><span>{esc(url.replace("https://", ""))}</span>{barcode(str(tid))}</div>'
+          + fold() + '</section>')
+
+    m, used = trail_map(t, 182, 190, px_per_mm=7, cid="t1")
+    p2 = (f'<section class="page paper inner">{runhead(c["name"], "the route")}'
+          f'<div class="mapbox">{m}</div>{legend_html(used)}'
+          f'<h3 class="sect">elevation profile</h3><div class="profile">{maps.profile_svg(t.get("profile"), 182, 38)}</div>'
+          f'<p class="note">{esc(trim(t.get("terrain_note"), 400))}</p></section>')
+
+    acc = t.get("access") or {}
+    access = ""
+    if acc.get("note") or acc.get("mode") or t.get("permit_likely"):
+        access = (f'<h3 class="sect">access &amp; permits</h3><p><b>{esc(acc.get("mode") or "A permit is likely needed.")}</b> '
+                  f'{esc(acc.get("note") or "This route runs through a protected area. Check entry rules with the local forest or park office before you go.")}</p>'
+                  + (f'<p class="small">Book or check: {esc(acc.get("url_label") or "")} · {esc(acc["url"])}</p>' if acc.get("url") else ""))
+    along = [p for p in (t.get("places") or []) if p.get("name") and (p.get("dist_km") or 0) < 3][:8]
+    along_html = ("<h3 class='sect'>along the way</h3><ul class='along'>" + "".join(
+        f'<li><b>{esc(p["name"])}</b> <span>{esc(p.get("kind"))}{" · " + format(int(p["ele"]), ",") + " m" if p.get("ele") else ""}</span></li>' for p in along) + "</ul>") if along else ""
+    nearby = (t.get("nearby") or [])[:5]
+    near_html = ("<h3 class='sect'>trails nearby</h3><ul class='along'>" + "".join(
+        f'<li><b>{esc(n["name"])}</b> <span>{fmt_km(n.get("km"))}{" · +" + fmt_m(n.get("gain")) if n.get("gain") else ""}{" · " + n["difficulty"] if n.get("difficulty") else ""} · /trail/{n["id"]}</span></li>' for n in nearby) + "</ul>") if nearby else ""
+    p3 = (f'<section class="page paper inner">{runhead(c["name"], "plan your trip")}'
+          f'<p class="lede">{esc(desc)}</p>'
+          f'<div class="cols"><div class="col">'
+          f'<h3 class="sect">when to go</h3><div class="climate">{maps.climate_svg(t.get("climate_monthly"), t.get("best_months"), 86, 34)}</div>'
+          f'<p class="small">Shaded months are the best season. Bars: daily high/low °C (red) and monthly rain (blue). {esc(t.get("best_time_note") or "")}</p>'
+          f'{access}<h3 class="sect">the facts</h3>{facts_html(t)}</div>'
+          f'<div class="col">{along_html}{near_html}'
+          f'<div class="qrbox">{qr(url, 26)}<div><b>Live map, GPX and updates</b><p>Scan to open this trail on your phone, download the GPX and check the latest notes.</p><p class="url">{esc(url)}</p></div></div>'
+          f'</div></div>{SAFETY}'
+          f'<footer class="credits-block">{cr.html()}{DATA_CREDITS}</footer></section>')
+    return to_pdf(page_doc(c["name"] + " · Trail guide", p1 + p2 + p3))
+
+
+# ----- map poster (A3 / A2) -----
+def poster(tid, size="a3"):
+    t = api("trail", tid=tid)
+    if not t or not t.get("card") or not t["card"].get("named"):
+        raise NotFound()
+    c = t["card"]
+    W, H = (297, 420) if size == "a3" else (420, 594)
+    k = W / 297
+    mw, mh = W - 2 * 16 * k, H - (16 + 122) * k
+    view = View(c["bbox"], mw, mh, pad=0.14)
+    b = view.bounds()
+    parks = api("print_parks", x0=b[0], y0=b[1], x1=b[2], y1=b[3], tol=view.m_per_mm / 111000 * 0.3)
+    sym, used = symbols_layer(view, t.get("features"), t.get("places"))
+    loop = (c.get("route_type") or "").lower().startswith(("loop", "circular"))
+    layers = route_layer(view, t["geom"], width=1.0, casing=2.3) + sym + ends_layer(view, t["geom"], loop)
+    m = maps.map_svg(view, px_per_mm=9 if size == "a3" else 7, parks=parks, layers=layers, contour_target=30, cid="pm")
+    url = trail_url(tid, c["name"])
+    where = " · ".join(x for x in [c.get("region") if c.get("region") != "Trail lines" else None, c.get("collection"), c.get("country")] if x)
+    cells = [(fmt_km(c.get("km")), "distance"), ("+" + fmt_m(c.get("gain")) if c.get("gain") else "–", "climb"),
+             (fmt_m(c.get("max_ele")), "high point"), (fmt_h(c.get("hours")), "walking"), ((c.get("difficulty") or "–").lower(), "grade"),
+             ((c.get("best_months") or "year-round").lower(), "best")]
+    st = "".join(f'<div><b>{esc(v)}</b><span>{esc(kk)}</span></div>' for v, kk in cells)
+    name = c["name"].lower()
+    tsize = title_size(name, mw * 0.95, 96 * k, 0.5)
+    body = (f'<section class="poster paper" style="width:{W}mm;height:{H}mm;font-size:{k * 10:.2f}pt">'
+            f'<div class="pmap" style="left:{16 * k}mm;top:{16 * k}mm">{m}</div>'
+            f'<div class="ptitle" style="left:{16 * k}mm;top:{16 * k + mh + 7 * k}mm;width:{mw}mm">'
+            f'<p class="kicker">{esc(where)}</p><h1 style="font-size:{tsize:.0f}pt">{esc(name)}</h1>'
+            f'<div class="pstats">{st}</div>'
+            f'<div class="pprof">{maps.profile_svg(t.get("profile"), mw, 24 * k)}</div></div>'
+            f'<div class="pfoot" style="left:{16 * k}mm;right:{16 * k}mm;bottom:{8 * k}mm">{star(6 * k)}<span class="wm">Bro Knows A Trail</span>'
+            f'<span class="pcred">Route © OpenStreetMap contributors · Terrain: Mapzen/AWS terrain tiles · {esc(url.replace("https://", ""))}</span>{qr(url, 13 * k)}</div></section>')
+    return to_pdf(page_doc(c["name"] + " · Poster", body, f"@page{{size:{W}mm {H}mm;margin:0}}"))
+
+
+# ----- state guide (A4) -----
+FEATURED = 12
+
+
+def relief_hero(t, i):
+    return relief_view(t, 182, 108, f"rh{i}")
+MON = "JFMAMJJASOND"
+
+
+def season_counts(lst):
+    n = [0] * 12
+    for x in lst:
+        for m in maps.best_set(x.get("best_months")):
+            n[m] += 1
+    return n
+
+
+def filmstrip(uris):
+    frames = "".join(f'<div class="frame"><img src="{u}"></div>' for u in uris)
+    holes = '<div class="holes">' + "<i></i>" * 26 + "</div>"
+    return f'<div class="filmstrip">{holes}<div class="frames">{frames}</div>{holes}</div>'
+
+
+def numbers_page(r, lst, name, photo_uri2, photo2, feats_n, strip=""):
+    diff = {"Easy": 0, "Moderate": 0, "Hard": 0}
+    for x in lst:
+        if x.get("difficulty") in diff:
+            diff[x["difficulty"]] += 1
+    tot = max(sum(diff.values()), 1)
+    bar = "".join(f'<div style="width:{100 * v / tot:.1f}%;background:{col}"><span>{v}</span></div>'
+                  for (k, v), col in zip(diff.items(), (FOREST, MUSTARD, TOMATO)) if v)
+    leg = "".join(f'<span><i style="background:{col}"></i>{k.lower()}</span>' for k, col in zip(diff, (FOREST, MUSTARD, TOMATO)))
+    sc = season_counts(lst); mx = max(max(sc), 1)
+    dots = "".join(f'<div class="mo"><div class="dcol">' + "".join(
+        f'<i class="{"on" if j < round(6 * v / mx) else ""}"></i>' for j in range(6)) + f'</div><span>{MON[i]}</span></div>' for i, v in enumerate(sc))
+    high = max((x.get("max_ele") or 0 for x in lst), default=0)
+    longest = max((x.get("km") or 0 for x in lst), default=0)
+    big = [(f'{r["named"]:,}', "named treks &amp; hikes"), (f'{r["km"]:,}', "km of mapped trail"),
+           (f'{high:,}', "m, the highest trail point"), (f'{r.get("parks") or 0:,}', "protected areas")]
+    nums = "".join(f'<div class="bn"><b>{v}</b><span>{k}</span></div>' for v, k in big)
+    framed = (f'<div class="framed"><img src="{photo_uri2}"></div><p class="fcredit">{credit_line(photo2)}</p>') if photo_uri2 else ""
+    return (f'<section class="page paper numbers">{runhead(name, "the state in numbers")}'
+            f'<div class="ngrid"><div class="nleft">{framed}</div>'
+            f'<div class="nright"><h2>{esc(name)},<br><em>in numbers.</em></h2>{nums}'
+            f'<h4>how hard</h4><div class="dbar">{bar}</div><div class="dleg">{leg}</div>'
+            f'<h4>best months to walk</h4><div class="dots">{dots}</div>'
+            f'<p class="small">Each column counts the routes whose best season includes that month. Longest single route: {longest:g} km.</p></div></div>'
+            f'{strip or did_you_know(lst)}<p class="intro">{esc(name)} has {r["named"]:,} named treks and hikes on our map. The {feats_n} we like best get a page each, '
+            f'with a map, an elevation profile and the facts you need. Every other named route is listed at the back.</p></section>')
+
+
+JUNK = re.compile(r"^(short ?cut|overpass|underpass|pedestrian path|walking path|walkway|footpath|foot path|path|steps|stairs|trail|track|bridge|road|"
+                  r"kacha rasta|kachcha rasta|dirt track|walking park|jogging track|ct|pt)\b|\b(path|walkway|overpass|walking park|footpath|jogging track)$|^.{0,3}$", re.I)
+
+
+def _km(a, b):
+    if not a or not b or None in a or None in b:
+        return 1e9
+    return math.hypot((a[0] - b[0]) * 111 * math.cos(math.radians(a[1])), (a[1] - b[1]) * 111)
+
+
+def same_route(a, b):
+    """Two listings of one climb: the same start, or the same summit reached from nearby."""
+    d = _km(a.get("start"), b.get("start"))
+    ea, eb = a.get("max_ele") or 0, b.get("max_ele") or 0
+    return d < 2.5 or (d < 15 and ea > 400 and abs(ea - eb) < 60)
+
+
+def pick_featured(lst, n):
+    out = []
+    for pass_photo in (True, False):
+        for x in lst:
+            if len(out) >= n:
+                return out
+            if x in out or (pass_photo and not x.get("photo")) or JUNK.search(x.get("name") or ""):
+                continue
+            if any(same_route(x, y) for y in out):
+                continue
+            out.append(x)
+    return out
+
+
+def state_guide(s, trials=False):
+    r = api("print_region", s=s)
+    if not r or r.get("country") != "India":
+        raise NotFound()
+    name = r["collection"]; cr = Credits(); lst = r.get("list") or []
+    url = f"{SITE}/region/{s}"
+    lst = [x for x in lst if not JUNK.search((x.get("name") or "").strip())]
+    feats = pick_featured(lst, FEATURED)
+    feats.sort(key=lambda x: lst.index(x))
+    trails = {x["id"]: api("trail", tid=x["id"]) for x in feats}
+    keep_reviewed(*trails.values())
+
+    picks = [p for p in (COVERS.get("states", {}).get(s) or []) if not BAD_PHOTO.search((p.get("title") or "") + p["thumb"])]
+    if not picks:
+        seen = set()
+        for x in feats:
+            p = best_photo((trails.get(x["id"]) or {}).get("photos"))
+            if p and p["thumb"] not in seen:
+                seen.add(p["thumb"]); picks.append(p)
+    # a cover photo has to be a place: no gates, banners or statues, and not a near-empty frame (night sky, haze)
+    def cover_ok(p):
+        if re.search(r"\b(banner|entrance|gate|statue|sculpture|idol|signage|board)\b", (p.get("title") or ""), re.I):
+            return False
+        im = photo_img(p["thumb"], 300)
+        if im is None:
+            return False
+        g = np.asarray(im.convert("L"), np.float32) / 255
+        return float(np.abs(np.diff(g, axis=1)).mean()) > 0.012
+    good = [p for p in picks if cover_ok(p)]
+    if good:
+        picks = good + [p for p in picks if p not in good]
+    cover = picks[0] if picks else None
+    photo2 = picks[1] if len(picks) > 1 else None
+    cover_uri = photo_uri(cover["thumb"], 2200, fade_top=.62, fade_bottom=.8) if cover else None
+    if cover_uri: cr.add(cover, "Cover")
+    p2_uri = photo_uri(photo2["thumb"], 1400, vignette=0.08) if photo2 else None
+    if p2_uri: cr.add(photo2, "In numbers")
+
+    # cover: CLIP-picked photo, lowercase masthead, white hairline outline with parks in forest, cover lines
+    outline = OUTLINES.get(name)
+    ob = r["bbox"]
+    if outline:
+        xs = [p[0] for poly in (outline["coordinates"] if outline["type"] == "MultiPolygon" else [outline["coordinates"]]) for p in poly[0]]
+        ys = [p[1] for poly in (outline["coordinates"] if outline["type"] == "MultiPolygon" else [outline["coordinates"]]) for p in poly[0]]
+        ob = [min(xs), min(ys), max(xs), max(ys)]
+    parks = api("print_parks", x0=ob[0], y0=ob[1], x1=ob[2], y1=ob[3], tol=0.01)
+    lines3 = feats[:3]
+    parks = [p for p in parks if p.get("collection") == name]
+    ov = overlay_svg(86, 104, ob, polys=outline, parks=parks if outline else [], routes=None if outline else [x.get("line") for x in lst],
+                     dots=[(x["start"][0], x["start"][1], str(i)) for i, x in enumerate(lines3, 1) if x.get("start") and None not in x["start"]])
+    cover_lines = "".join(f'<li><i>{i}</i><b>{esc(x["name"])}</b><span>{fmt_km(x.get("km"))}{" · +" + fmt_m(x.get("gain")) if x.get("gain") else ""} · p. {3 + i}</span></li>'
+                          for i, x in enumerate(lines3, 1))
+    edition_no = next((i for i, x in enumerate(api("print_states", cn="India") or [], 1) if x["slug"] == s), 0)
+    p1 = (f'<section class="page cover">'
+          + cover_base(cover_uri, f"Bro Knows A Trail · Trail guide · India · No. {edition_no:02d}", name,
+                       f"{r['named']:,} treks and hikes", credit_line(cover))
+          + f'<div class="ovl state">{ov}</div><ol class="clines">{cover_lines}</ol>'
+          + f'<div class="cvfoot"><span>{esc(EDITION)} · free edition</span><span>{esc(url.replace("https://", ""))}</span>{barcode(s)}</div>'
+          + fold() + '</section>')
+
+    # cover: one of the four chosen styles, rotated through the series (covers.PICK); all of them with trials=True
+    import covers
+    phs = [u for u in (photo_uri(p["thumb"], 1800, vignette=0.1) for p in picks[:5]) if u]
+    if cover_uri:
+        phs[0:1] = [cover_uri]
+    ctx = dict(name=name, s=s, r=r, feats=feats, outline=outline, ob=ob, parks=parks, edition_no=edition_no, url=url,
+               photos=phs, credit=credit_line(cover), poster=p1, cover_img=photo_img(cover["thumb"], 900) if (cover and cover_uri) else None, cover_thumb=cover["thumb"] if (cover and cover_uri) else None,
+               bbox_txt=f"{ob[1]:.1f}°N {ob[0]:.1f}°E — {ob[3]:.1f}°N {ob[2]:.1f}°E")
+    if trials:
+        ctx["dark"] = photo_uri(cover["thumb"], 2200, vignette=0.3, fade_top=.8, fade_bottom=.9) if cover else None
+        ctx["thumbs"] = [u for u in (photo_uri(p["thumb"], 500, vignette=0) for t in trails.values() for p in (t.get("photos") or [])[:1]) if u]
+    R = sys.modules[__name__]
+    if not trials:
+        p1 = covers.chosen(R, ctx)
+    else:
+        first = covers.all_covers(R, ctx)
+        more = covers.more_covers(R, ctx, only={"Torn layers", "Vertical +"})
+        keep = [first[0], first[6]] + [m for m in more if m[0] in ("Torn layers", "Vertical +")]  # the four picks
+        import storycover
+        body = storycover.story_cover(R, ctx)
+        return to_pdf(page_doc(f"{name} · cover", body, covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS))
+
+    used_thumbs = {p["thumb"] for p in (cover, photo2) if p}
+    strip_ph = []
+    # filmstrip: the lead photo of the next-best routes (not featured), so feature pages keep theirs
+    more = [api("trail", tid=x["id"]) for x in [y for y in lst if y not in feats and y.get("photo")][:10]]
+    keep_reviewed(*more)
+    for t2 in more:
+        if not t2 or not t2.get("photos"):
+            continue
+        x, ph = t2["card"], best_photo(t2["photos"][:1])
+        if ph and ph["thumb"] not in used_thumbs:
+            used_thumbs.add(ph["thumb"]); strip_ph.append((x, ph))
+        if len(strip_ph) == 4:
+            break
+    strip_uris = []
+    for x, ph in strip_ph:
+        u = photo_uri(ph["thumb"], 700, vignette=0.12)
+        if u:
+            strip_uris.append(u); cr.add(ph, "Filmstrip · " + x["name"])
+    p2 = numbers_page(r, lst, name, p2_uri, photo2, len(feats), filmstrip(strip_uris) if len(strip_uris) >= 3 else "")
+
+    # overview map: every named route, featured ones numbered
+    view = View(r["bbox"], 182, 214, pad=0.05)
+    b = view.bounds()
+    oparks = api("print_parks", x0=b[0], y0=b[1], x1=b[2], y1=b[3], tol=view.m_per_mm / 111000 * 0.6)
+    lines = "".join(route_layer(view, x.get("line") or [], width=.8, casing=1.6) for x in lst)
+    marks = []
+    for i, x in enumerate(feats, 1):
+        if not x.get("start") or None in x["start"]:
+            continue
+        px, py = view.pt(*x["start"])
+        marks.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="2.7" fill="{TOMATO}" stroke="{CREAM}" stroke-width=".6"/>'
+                     f'<text x="{px:.2f}" y="{py + .9:.2f}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="2.5" fill="{CREAM}">{i}</text>')
+    mask = ""
+    if outline:
+        polys = outline["coordinates"] if outline["type"] == "MultiPolygon" else [outline["coordinates"]]
+        ring = lambda rg: "M" + "L".join(f"{a:.2f},{b:.2f}" for a, b in (view.pt(*p) for p in rg)) + "Z"
+        inside = "".join(ring(poly[0]) for poly in polys)
+        mask = (f'<path d="M-50,-50H{view.w + 50}V{view.h + 50}H-50Z{inside}" fill="{PAPER}" fill-opacity=".62" fill-rule="evenodd"/>'
+                f'<path d="{inside}" fill="none" stroke="{CREAM}" stroke-width="1.6" stroke-linejoin="round"/>'
+                f'<path d="{inside}" fill="none" stroke="{INK}" stroke-width=".45" stroke-dasharray="2.2 .9" stroke-linejoin="round"/>')
+    om = maps.map_svg(view, px_per_mm=6, parks=oparks, layers=mask + lines + "".join(marks), contour_target=10, park_labels=True, cid="om")
+    flist = "".join(f'<li><b>{i}</b>{esc(x["name"])}<span>p. {3 + i}</span></li>' for i, x in enumerate(feats, 1))
+    p3 = (f'<section class="page paper inner">{runhead(name, "the lay of the land")}'
+          f'<div class="mapbox">{om}</div>{legend_html(set(), route_label="Named trail")}<ol class="flist">{flist}</ol></section>')
+
+    pages = []
+    for i, x in enumerate(feats, 1):
+        t = trails.get(x["id"])
+        if not t or not t.get("card"):
+            continue
+        c = t["card"]
+        ph = best_photo([p for p in (t.get("photos") or []) if p["thumb"] not in used_thumbs])
+        if ph:
+            used_thumbs.add(ph["thumb"])
+        uri = photo_uri(ph["thumb"], 1700, vignette=0.1) if ph else None
+        if uri: cr.add(ph, c["name"])
+        m, used = trail_map(t, 104, 86, px_per_mm=6, cid=f"f{i}")
+        where = c.get("region") if c.get("region") and c["region"] != "Trail lines" else name
+        u = trail_url(c["id"], c["name"])
+        pq, body = pull_and_body(t.get("description") or t.get("story") or t.get("terrain_note"), 260)
+        pages.append(
+            f'<section class="page paper feature">'
+            + (f'<div class="fphoto"><img src="{uri}"><span class="num">{i:02d}</span>{stickers(t)}</div><p class="fcredit">{credit_line(ph)}</p>'
+               if uri else f'<div class="fphoto relief">{relief_hero(t, i)}<span class="num">{i:02d}</span>{stickers(t)}</div><p class="fcredit">Shaded relief from Mapzen terrain tiles</p>')
+            + f'<p class="kicker">{esc(where)}</p><h2>{esc(c["name"])}</h2>{stats_line(c)}'
+            f'<div class="fcols"><div class="fmap">{m}</div><div class="ftext">'
+            + (f'<blockquote>{esc(pq)}</blockquote>' if pq else "")
+            + f'<p>{esc(body)}</p>{bro_tip(t)}{facts_html(t, compact=True)}</div></div>'
+            f'<div class="profile">{maps.profile_svg(t.get("profile"), 182, 24, compact=True)}</div>'
+            f'<div class="ffoot">{qr(u, 14)}<p><b>Full route, GPX and live map</b><br>{esc(u.replace("https://", ""))}</p><p class="pg">{esc(name.lower())} — {3 + i}</p></div></section>')
+
+    rows = "".join(f'<tr><td class="n">{x["id"]}</td><td><b>{esc(x["name"])}</b>{"<br><span>" + esc(x["region"]) + "</span>" if x.get("region") and x["region"] != "Trail lines" else ""}</td>'
+                   f'<td class="r">{fmt_km(x.get("km"))}</td><td class="r">{"+" + fmt_m(x.get("gain")) if x.get("gain") is not None else "–"}</td>'
+                   f'<td class="r">{fmt_m(x.get("max_ele"))}</td><td>{esc((x.get("difficulty") or "–").lower())}</td><td>{esc((x.get("best_months") or "–").lower())}</td></tr>' for x in lst)
+    idx = (f'<section class="flow"><h2 class="idxh">every named trail<br><em>in {esc(name)}.</em></h2>'
+           f'<p class="small">In our pick order. Open any of them at {esc(SITE.replace("https://", ""))}/trail/<i>number</i>.</p>'
+           f'<table class="idx"><thead><tr><th class="n">No.</th><th>Trail</th><th class="r">Distance</th><th class="r">Climb</th><th class="r">High</th><th>Grade</th><th>Best</th></tr></thead><tbody>{rows}</tbody></table>'
+           f'<div class="endcard">{SAFETY}<div class="credits-block">{cr.html()}{DATA_CREDITS}</div></div></section>')
+    bov = overlay_svg(96, 112, ob, polys=outline, routes=[x.get("line") for x in lst], stroke=INK, cid="bk")
+    back = (f'<section class="page back">{star(150, ink=True, cls="bstar")}<div class="bmap">{bov}</div><h2>the hills<br>are calling.</h2>'
+            f'<p class="bsub">All of {esc(name)} on the live map. Filter by length, climb and difficulty, see photos and download GPX for every route. Free, no sign-up.</p>'
+            f'<div class="bqr">{qr(url, 34)}<p>{esc(url.replace("https://", ""))}</p></div>'
+            f'<div class="bfoot"><span>Bro Knows A Trail</span><span>{esc(EDITION)}</span>{barcode(s + "back", color=INK)}</div></section>')
+    return to_pdf(page_doc(f"{name} · Trail guide", p1 + p2 + p3 + "".join(pages) + idx + back, covers.CSS + covers.CSS2 + covers.CSS4))
+
+
+if __name__ == "__main__":
+    kind, key = sys.argv[1], sys.argv[2]
+    out = {"trail": lambda: trail_guide(int(key)), "poster": lambda: poster(int(key), sys.argv[3] if len(sys.argv) > 3 else "a3"),
+           "state": lambda: state_guide(key), "covers": lambda: state_guide(key, trials=True)}[kind]()
+    sys.stdout.buffer.write(out)

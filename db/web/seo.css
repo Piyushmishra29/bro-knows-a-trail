@@ -27,3 +27,5 @@ summary{cursor:pointer;padding:.75rem 0;font-weight:700}details p{margin:0 0 .9r
 .top nav a{white-space:nowrap}
 @media(max-width:34rem){.top{padding:.7rem .9rem;gap:.6rem}.top .logo img{width:min(8.5rem,34vw)}.top nav{gap:.75rem;font-size:.82rem}}
 html,body{overflow-x:clip}
+
+.cta.print{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px #3FA56B}.btn.alt:hover{background:#3FA56B;color:#0E120F}

@@ -36,6 +36,16 @@ services:
     volumes: ["./web:/usr/share/nginx/html:ro", "./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
     depends_on: [api, tiles]
     restart: unless-stopped
+  print:
+    # printable trail guides, state guides and posters (#114); reachable only through the web container
+    build: ./print
+    image: trails-print
+    environment:
+      API_BASE: http://api:3000
+      RENDER_WORKERS: "4"
+    volumes: ["./web/brand:/brand:ro", "print_cache:/cache"]
+    depends_on: [api]
+    restart: unless-stopped
   dbview:
     image: sosedoff/pgweb:latest
     command: ["pgweb", "--bind=0.0.0.0", "--listen=8081", "--readonly", "--skip-open"]
@@ -47,3 +57,4 @@ services:
     restart: unless-stopped
 volumes:
   trails_pg:
+  print_cache:

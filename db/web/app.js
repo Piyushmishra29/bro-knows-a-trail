@@ -528,7 +528,9 @@ async function openTrail(id){let r;try{r=await api('trail',{tid:id})}catch(e){lo
   const B=el('div','dbody'),st=el('div','stats');st.append(stat(c.km+' km','Length'),stat(c.gain!=null?fmt(c.gain)+' m':'–','Elevation gain'),stat(c.max_ele!=null?fmt(c.max_ele)+' m':'–','Highest point'),stat(hrs(c.hours)||'–','Est. time'));B.append(st);
   const A=el('div','acts'),g=el('a','btn pri','Directions to start');g.href=`https://www.google.com/maps/dir/?api=1&destination=${r.start[1]},${r.start[0]}`;g.target='_blank';g.rel='noopener';
   const x=el('button','btn','Download GPX');x.onclick=()=>gpx(name,r.geom);const s=el('button','btn','Copy link');s.onclick=()=>{navigator.clipboard?.writeText(c.named&&c.name?location.origin+'/trail/'+c.id+'-'+((c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''))||'trail'):location.href);s.textContent='Link copied'};
-  const z=el('button','btn','Zoom to trail');z.onclick=()=>map.fitBounds([[c.bbox[0],c.bbox[1]],[c.bbox[2],c.bbox[3]]],{padding:pad(),maxZoom:15});A.append(g,x,z);
+  const z=el('button','btn','Zoom to trail');z.onclick=()=>map.fitBounds([[c.bbox[0],c.bbox[1]],[c.bbox[2],c.bbox[3]]],{padding:pad(),maxZoom:15});A.append(g,x);
+  if(c.named){const pg=el('a','btn','Trail guide (PDF)');pg.href='/print/trail/'+c.id+'.pdf';pg.target='_blank';pg.rel='noopener';const pp=el('a','btn','Map poster (A3)');pp.href='/print/poster/'+c.id+'-a3.pdf';pp.target='_blank';pp.rel='noopener';A.append(pg,pp)}
+  A.append(z);
   if(r.profile&&r.profile.length>3){const v=el('button','btn','See it in 3D'),f=el('button','btn','Fly the route');f.setAttribute('aria-pressed','false');v.onclick=()=>view3d(r.profile,c.bbox);f.onclick=()=>flyRoute(r.profile,c.bbox,f);A.append(v,f)}
   A.append(s);B.append(A);Trek.attach(A,r,c);
   const grade=c.gain>=50&&c.km>0?Math.round(c.gain/(c.km*10)):0;

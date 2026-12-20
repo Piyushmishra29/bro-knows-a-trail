@@ -16,7 +16,7 @@ select '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
  ||'<link rel="canonical" href="'||api.seo_base()||path||'">'
  ||'<meta property="og:type" content="website"><meta property="og:site_name" content="Bro Knows A Trail"><meta property="og:title" content="'||api.h(title)||'"><meta property="og:description" content="'||api.h(descr)||'"><meta property="og:url" content="'||api.seo_base()||path||'">'
  ||'<meta property="og:image" content="'||api.h(coalesce(img,api.seo_base()||'/photos/hero.jpg'))||'"><meta name="twitter:card" content="summary_large_image">'
- ||'<meta name="theme-color" content="#0E120F"><link rel="icon" href="/brand/favicon-cream-32.png" type="image/png"><link rel="stylesheet" href="/seo.css?v=1">'
+ ||'<meta name="theme-color" content="#0E120F"><link rel="icon" href="/brand/favicon-cream-32.png" type="image/png"><link rel="stylesheet" href="/seo.css?v=2">'
  ||coalesce('<script type="application/ld+json">'||replace(ld,'</','<\/')||'</script>','')
  ||'</head><body><header class="top"><a class="logo" href="/"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot" width="220" height="27"></a><nav><a href="/trails">All regions</a><a href="/">Trail map</a></nav></header><main>'
  ||body
@@ -63,6 +63,7 @@ begin
   ||coalesce('<figure class="ph"><img src="'||api.h(ph.thumb)||'" alt="'||api.h(n)||'" loading="eager"><figcaption>Photo: <a href="'||api.h(ph.page)||'" rel="noopener nofollow">'||api.h(ph.author)||', '||api.h(ph.license)||'</a></figcaption></figure>','')
   ||facts
   ||'<p class="cta"><a class="btn" href="/#t/'||t.id||'">Open the route on the map</a><span>Live map, 3D terrain, elevation profile and GPX download. Free, no sign-up.</span></p>'
+  ||'<p class="cta print"><a class="btn alt" href="/print/trail/'||t.id||'.pdf" target="_blank" rel="noopener">Download the trail guide (PDF)</a><a class="btn alt" href="/print/poster/'||t.id||'-a3.pdf" target="_blank" rel="noopener">Map poster (A3 PDF)</a><span>Free, printable: map, elevation profile, best months and permits.</span></p>'
   ||'<h2>About the route</h2><p>'||api.h(coalesce(nullif(t.description,''),'A '||round(t.length_km::numeric,1)||' km '||coalesce(lower(t.route_type)||' ','')||'route'||coalesce(' that climbs '||t.gain_m||' m','')||coalesce(', from about '||t.min_ele||' m to '||t.max_ele||' m','')||'.'))||coalesce(' '||api.h(t.terrain_note),'')||'</p>'
   ||coalesce('<p>'||api.h(t.story)||coalesce(' <a href="'||api.h(t.wiki_url)||'" rel="noopener nofollow">Wikipedia</a> (CC BY-SA).','')||'</p>','')
   ||'<ul class="along">'||coalesce('<li>Surface: '||api.h(t.surface)||'</li>','')||coalesce('<li>Total descent: '||t.descent_m||' m</li>','')
@@ -92,6 +93,7 @@ begin
  body := '<section class="wrap"><p class="crumbs"><a href="/trails">Trails</a></p><h1>Treks and hikes in '||api.h(c)||'</h1>'
   ||'<p class="lede">'||to_char(nt,'FM999,999')||' trails covering '||to_char(km,'FM9,999,999')||' km'||case when np>0 then ', and '||to_char(np,'FM999,999')||' peaks, waterfalls and forts' else '' end||'. Each one has its distance, climb and elevation profile worked out.</p>'
   ||'<p class="cta"><a class="btn" href="/#r/'||api.h(replace(c,' ','%20'))||'">Open '||api.h(c)||' on the map</a><span>Filter by length, climb and difficulty. Free, no sign-up.</span></p>'
+  ||case when cn='India' and nn>0 and c !~* '(area|scouted|trail lines)' then '<p class="cta print"><a class="btn alt" href="/print/state/'||s||'.pdf" target="_blank" rel="noopener">Download the '||api.h(c)||' trail guide (PDF)</a><span>Free, printable: the best routes with maps and profiles, and every named trail.</span></p>' else '' end
   ||coalesce('<h2>Where the trails are</h2><p>'||subs||'.</p>','')
   ||coalesce('<h2>Named treks and hikes in '||api.h(c)||'</h2><ul class="list">'||items||'</ul>','<p>No named routes here yet. The map still shows every mapped footpath.</p>')
   ||'</section>';
