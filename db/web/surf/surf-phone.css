@@ -9,7 +9,7 @@
   html #top .brand,html #top #pswitch{order:0}
   html #top #ph-q,html #top .sm-burger{order:2}
   html #top .brand{flex:none}
-  html #top .brand img{width:7rem}
+  html #top .brand img{width:min(172px,44vw)}
   html #top #pswitch{flex:none;min-width:0}
   html #top #pswitch>button{border-left:0!important;margin-left:0!important;padding:.6rem .5rem!important;font-size:.62rem!important;color:rgba(242,233,206,.72)!important}
   html #top .lineup-btn,html #top .th-btn{display:none}
@@ -62,7 +62,7 @@
   .sm-quick .shaka{font-size:1.15rem;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 }
 @media (max-width:370px){
-  html #top .brand img{width:6.1rem}
+  html #top .brand img{width:9rem}
   html #top #pswitch>button{font-size:.56rem!important;padding:.6rem .3rem!important}
   html #lhero .hero-ctas .btn{font-size:.84rem}
 }

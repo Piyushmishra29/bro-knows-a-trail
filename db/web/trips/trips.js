@@ -122,7 +122,7 @@
     else if(f.startsWith('leg:')){const n=Number(f.slice(4));act=n===3?[2,3]:[n];const cs=act.flatMap(k=>legs[k].c);ride(n===0?'bus':n===1?'scooter':'tuk',cs,n===0?5200:4300,1100);
       if(!wide())cardOff();else cardAt(n===0?'col':n===3?'hir':'wel',n===0?legCard('Day 1. The drive south','Colombo to Ahangama',[0]):n===1?legCard('Day 3. Scooter convoy','Ahangama to Weligama',[1]):n===2?legCard('Day 5. Tuk-tuks to the party','Weligama to Mirissa',[2]):legCard('Day 6. Tuk-tuks along the coast','Weligama to Hiriketiya',[2,3]))}
     else{on=f;ride(null);const city=f==='col';cardAt(f,city?cityCard():placeCard(f),city?'city':'')}
-    if(!hot)air(1);map.setPaintProperty('air','line-color',hot||f==='all'?'#7CF0AC':'#F2E9CE');map.setPaintProperty('air','line-width',hot?3.5:2);
+    if(!hot)air(1);map.setPaintProperty('air','line-color',hot||f==='all'?'#FFC65C':'#F2E9CE');map.setPaintProperty('air','line-width',hot?3.5:2);
     map.setFilter('rt-act',['in',['get','i'],['literal',act]]);map.setFilter('rt-glow',['in',['get','i'],['literal',act]]);
     Object.keys(pins).forEach(k=>pins[k].classList.toggle('on',k===on));
   }
@@ -169,8 +169,8 @@
       const lay={'line-cap':'round','line-join':'round'};
       map.addLayer({id:'rt-case',type:'line',source:'rt',layout:lay,paint:{'line-color':'#0E120F','line-width':6,'line-opacity':.7}});
       map.addLayer({id:'rt-all',type:'line',source:'rt',layout:lay,paint:{'line-color':'#F2E9CE','line-width':2,'line-opacity':.8}});
-      map.addLayer({id:'rt-glow',type:'line',source:'rt',layout:lay,filter:['in',['get','i'],['literal',[-1]]],paint:{'line-color':'#3FA56B','line-width':16,'line-blur':12,'line-opacity':.6}});
-      map.addLayer({id:'rt-act',type:'line',source:'rt',layout:lay,filter:['in',['get','i'],['literal',[-1]]],paint:{'line-color':'#7CF0AC','line-width':4.5}});
+      map.addLayer({id:'rt-glow',type:'line',source:'rt',layout:lay,filter:['in',['get','i'],['literal',[-1]]],paint:{'line-color':'#F0A21E','line-width':16,'line-blur':12,'line-opacity':.6}});
+      map.addLayer({id:'rt-act',type:'line',source:'rt',layout:lay,filter:['in',['get','i'],['literal',[-1]]],paint:{'line-color':'#FFC65C','line-width':4.5}});
       map.addSource('air',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:FL.slice(0,2)}}});
       map.addLayer({id:'air',type:'line',source:'air',layout:lay,paint:{'line-color':'#F2E9CE','line-width':2}});
       /* labels only, no dots: Bengaluru and Colombo always, the four towns once you are close, one label for the coast from far away */
@@ -235,4 +235,18 @@
     if(!name){err.hidden=false;el.name.focus();return}err.hidden=true;
     const msg=`Hey! Put me on the South Coast (Feb 2027) waitlist.\nName: ${name}${city?`\nCity: ${city}`:''}\nComing: ${n}`;
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')});
+})();
+
+/* #101: phone menu */
+(function(){
+  const top=document.getElementById('top'),nav=top&&top.querySelector('.tnav');if(!nav)return;
+  const b=document.createElement('button');b.type='button';b.className='tburger';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','tnav');nav.id='tnav';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  top.appendChild(b);
+  const set=on=>{nav.classList.toggle('open',on);document.body.classList.toggle('tnav-open',on);b.setAttribute('aria-expanded',on)};
+  b.addEventListener('click',()=>set(!nav.classList.contains('open')));
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);b.focus()}});
+  document.addEventListener('pointerdown',e=>{if(nav.classList.contains('open')&&!top.contains(e.target))set(false)});
+  addEventListener('resize',()=>{if(innerWidth>860)set(false)});
 })();
