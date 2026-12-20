@@ -66,6 +66,7 @@ const S={
   regSlug:'all', regGrp:'all', regThr:false, regEnd:false, regNoc:false, regPeak:false, regCites:false, regVen:false, regAudio:false, regInv:false, regCz:'', regIucn:'', regSort:'iucn', regQ:'', spOff:0, spLim:60, spTotal:0, spItems:[],
   txGrp:'all', txIucn:'', txQ:'', txOff:0, txLim:48, txTotal:0, txItems:[],
   desSrc:'all', desQ:'', desOff:0, desLim:24, desTotal:0, desItems:[],
+  rpQ:'', rpGrp:'all', rpOa:false, rpSort:'cited', rpOff:0, rpLim:18, rpTotal:0, rpItems:[],
   c:'all', k:'all', sp:'', q:'', sort:'featured', off:0, lim:40, total:0, items:[],
   selId:null, map:null, gmap:null, gspin:true, gRaf:0, m3d:false, sat:false, parkCache:new Map(),
   spCache:new Map(), wikiCache:new Map(), histCache:new Map(), spMiniMap:null,
@@ -801,6 +802,7 @@ async function openPark(id){
         <div id="live-obs" class="obs-list"></div>
       </div>
       ${p.climate_monthly?`<div class="sh-sec"><h3>Monthly climate normals</h3><p style="margin:0 0 .5rem;font-size:.82rem;color:var(--dim)">${esc(p.best_time_note||'')}</p>${climateSVG(p.climate_monthly)}</div>`:''}
+      ${(Array.isArray(p.papers)&&p.papers.length)?`<div class="sh-sec"><h3>Published field research (${fmt(p.papers_count||p.papers.length)})</h3><div class="rp-list">${renderPaperCards(p.papers)}</div></div>`:''}
       ${p.trails&&p.trails.length?`<div class="sh-sec"><h3>Trails inside this reserve</h3><div class="sh-trails">${p.trails.map(t=>`<a href="../#t/${t.id}"><span><b>${esc(t.name)}</b><br><small style="color:var(--dim)">${t.km} km${t.gain?` · ${fmt(t.gain)} m`:''}${t.avg_grade_pct!=null?` · ${t.avg_grade_pct}% avg`:''}</small></span><span class="sh-tmeta">${t.difficulty?`<span class="dpill ${esc(t.difficulty)}">${esc(t.difficulty)}</span>`:''}${t.water_count?`<span class="tag-wat">${t.water_count} water</span>`:''}${t.permit_likely?`<span class="tag-perm">Permit</span>`:''}<span>→</span></span></a>`).join('')}</div></div>`:''}
     `;
     parkExtras(panel,p,spList);
@@ -1010,6 +1012,10 @@ async function openSpecies(tid){
         <div id="sp-mini-map" class="sp-mini-map"></div>
         <div id="sp-obs" class="obs-list"><span style="font-size:.8rem;color:var(--dim)">Loading live sightings…</span></div>
       </div>
+      ${(Array.isArray(s.papers)&&s.papers.length)?`<div class="sh-sec">
+        <h3>Peer-reviewed research (${fmt(s.papers_count||s.papers.length)})</h3>
+        <div class="rp-list">${renderPaperCards(s.papers)}</div>
+      </div>`:''}
     `;
     addRangeSec(panel,s,regs,parks);pageify(panel,{kind:'Species',title:s.common_name,photo:s.photo_url,aside:speciesAside(s),actions:`<button type="button" class="pg-back${LL.spotted[String(s.taxon_id)]?' on-sp':''}" id="sp-btn-sp">${LL.spotted[String(s.taxon_id)]?'✓ Spotted':'+ Spotted'}</button><button type="button" class="pg-back${LL.wishlist[String(s.taxon_id)]?' on-wl':''}" id="sp-btn-wl">${LL.wishlist[String(s.taxon_id)]?'★ Wishlisted':'☆ Wishlist'}</button>`});bindSpeciesAside(panel,s,parks,regs);drawRangeMap(s,regs,parks);
     panel.focus();
@@ -2059,6 +2065,44 @@ $$('#des-tabs button').forEach(b=>b.onclick=()=>{
 const desQ=$('#des-q');let desQT=0;
 if(desQ)desQ.oninput=e=>{clearTimeout(desQT);desQT=setTimeout(()=>{S.desQ=e.target.value.trim();loadDesignations(true)},240)};
 loadDesignations(true);
+function renderPaperCards(arr){
+  return (arr||[]).map(rp=>{
+    const meta=[rp.authors,rp.journal,rp.year].filter(Boolean).join(' · ');
+    return `<article class="rp-card">
+      <div class="rp-top">
+        <span class="rp-pill">${esc(rp.source||'paper')}</span>
+        ${rp.cited_by>0?`<span class="rp-pill cite">${fmt(rp.cited_by)} citations</span>`:''}
+        ${rp.is_oa?`<span class="rp-pill oa">Open Access</span>`:''}
+      </div>
+      <a class="rp-title" href="${esc(rp.url)}" target="_blank" rel="noopener">${esc(rp.title)}</a>
+      ${meta?`<div class="rp-meta">${esc(meta)}</div>`:''}
+      ${rp.abstract?`<details class="rp-abs"><summary>Read abstract ▾</summary><p>${esc(rp.abstract)}</p></details>`:''}
+      <div class="rp-foot">
+        <a href="${esc(rp.url)}" target="_blank" rel="noopener">${rp.doi?`DOI: ${esc(rp.doi.slice(0,32))}${rp.doi.length>32?'…':''}`:'View paper →'}</a>
+        ${rp.is_oa&&rp.oa_url?`<a class="oa-btn" href="${esc(rp.oa_url)}" target="_blank" rel="noopener">Free PDF ↗</a>`:''}
+      </div>
+    </article>`;
+  }).join('');
+}
+async function loadPapers(reset=true){
+  const grid=$('#rp-grid'),cnt=$('#rp-count');if(!grid)return;
+  if(reset){S.rpOff=0;S.rpItems=[];grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">Searching research library…</p>'}
+  try{
+    const res=await api('wildlife_papers',{q:S.rpQ,grp:S.rpGrp,oa_only:S.rpOa?'true':'false',sort:S.rpSort,lim:S.rpLim,off:S.rpOff});
+    S.rpTotal=res.total||0;
+    S.rpItems=reset?(res.items||[]):[...S.rpItems,...(res.items||[])];
+    if(cnt)cnt.textContent=`${fmt(res.total||0)} papers (${fmt(res.oa_total||0)} Open Access)`;
+    if(!S.rpItems.length){grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">No matching papers. Try broadening your search or clearing filters.</p>';return}
+    grid.innerHTML=renderPaperCards(S.rpItems)+(S.rpItems.length<S.rpTotal?`<button type="button" class="more-btn" id="rp-more" style="grid-column:1/-1;padding:.8rem">Load more (${fmt(S.rpTotal-S.rpItems.length)} remaining)</button>`:'');
+    const mb=$('#rp-more');if(mb)mb.onclick=()=>{S.rpOff+=S.rpLim;loadPapers(false)};
+  }catch(e){grid.innerHTML='<p style="grid-column:1/-1;color:var(--dim)">Research library unavailable right now.</p>'}
+}
+const rpQ=$('#rp-q');let rpQT=0;
+if(rpQ)rpQ.oninput=e=>{clearTimeout(rpQT);rpQT=setTimeout(()=>{S.rpQ=e.target.value.trim();loadPapers(true)},260)};
+const rpGrp=$('#rp-grp');if(rpGrp)rpGrp.onchange=e=>{S.rpGrp=e.target.value;loadPapers(true)};
+const rpSort=$('#rp-sort');if(rpSort)rpSort.onchange=e=>{S.rpSort=e.target.value;loadPapers(true)};
+const rpOa=$('#rp-oa');if(rpOa)rpOa.onchange=e=>{S.rpOa=e.target.checked;loadPapers(true)};
+loadPapers(true);
 function routeHash(){
   const hp=location.hash.match(/^#p\/(\d+)/);if(hp){openPark(+hp[1]);return true}
   const hs=location.hash.match(/^#s\/(\d+)/);if(hs){openSpecies(+hs[1]);return true}

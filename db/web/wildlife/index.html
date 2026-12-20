@@ -8,7 +8,7 @@
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../api/rpc/wildlife_stats" as="fetch" crossorigin="anonymous"><link rel="preload" href="../api/rpc/wildlife_regions" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="wildlife.css?v=29">
+<link rel="stylesheet" href="wildlife.css?v=30">
 <script src="../vendor/maplibre-gl.js"></script>
 </head><body>
 <a class="skip" href="#species-guide">Skip to species field guide</a>
@@ -295,6 +295,42 @@
     </div>
   </section>
 
+  <!-- GLOBAL RESEARCH LIBRARY -->
+  <section class="band" id="research-library">
+    <div class="wrap">
+      <p class="eyebrow">Peer-reviewed science</p>
+      <h2>Global wildlife research library</h2>
+      <p class="sub" id="rp-sub">Search 295,000+ peer-reviewed studies &amp; open preprints across all 14 living-being groups, linked directly to species and protected areas worldwide.</p>
+      <div class="rp-controls">
+        <input id="rp-q" type="search" placeholder="Search papers, species or reserves (e.g. camera trap tiger, coral bleaching, Chytrid)…" aria-label="Search research papers">
+        <select id="rp-grp" aria-label="Filter research papers by group">
+          <option value="all">All groups</option>
+          <option value="Animals">Animals</option>
+          <option value="Bats">Bats</option>
+          <option value="Birds">Birds</option>
+          <option value="Insects">Insects</option>
+          <option value="Reptiles">Reptiles</option>
+          <option value="Amphibians">Amphibians</option>
+          <option value="Arachnids">Arachnids</option>
+          <option value="Fish">Fish</option>
+          <option value="Mollusks">Mollusks</option>
+          <option value="Crustaceans">Crustaceans</option>
+          <option value="Invertebrates">Invertebrates</option>
+          <option value="Fungi">Fungi</option>
+          <option value="Flora">Flora</option>
+          <option value="Microbes & Algae">Microbes &amp; Algae</option>
+        </select>
+        <select id="rp-sort" aria-label="Sort research papers">
+          <option value="cited">Sort: Most cited</option>
+          <option value="recent">Sort: Most recent</option>
+        </select>
+        <label class="thr-toggle aud"><input type="checkbox" id="rp-oa"> Open Access</label>
+        <span class="tx-count" id="rp-count">Loading library…</span>
+      </div>
+      <div class="rp-grid" id="rp-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- WILDLIFE NEAR ME / ANY TOWN -->
   <section class="band" id="near-me">
     <div class="wrap">
@@ -418,6 +454,11 @@
         <a href="https://xeno-canto.org" rel="noopener">Xeno-canto<small>33,580 CC wildlife calls</small></a>
         <a href="https://rsis.ramsar.org" rel="noopener">Ramsar Sites<small>2,537 wetlands of intl. imp.</small></a>
         <a href="https://data.unesco.org" rel="noopener">UNESCO WHC &amp; MAB<small>1,079 World Heritage / Biosphere</small></a>
+        <a href="https://openalex.org" rel="noopener">OpenAlex<small>Biodiversity literature · CC0</small></a>
+        <a href="https://www.crossref.org" rel="noopener">Crossref<small>36 taxonomy &amp; ecology journals</small></a>
+        <a href="https://europepmc.org" rel="noopener">Europe PMC<small>64,157 full-abstract papers</small></a>
+        <a href="https://www.gbif.org/literature-tracking" rel="noopener">GBIF Literature<small>59,365 papers · incl. IUCN</small></a>
+        <a href="https://www.biorxiv.org" rel="noopener">bioRxiv<small>14,842 OA preprints</small></a>
         <a href="https://maplibre.org" rel="noopener">MapLibre GL JS<small>BSD-3-Clause</small></a>
       </div></section>
     </div>
@@ -434,6 +475,6 @@
 </div>
 
 <script src="../surf/nav-switch.js?v=28"></script>
-<script src="wildlife.js?v=40"></script>
+<script src="wildlife.js?v=41"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

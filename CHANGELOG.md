@@ -2,6 +2,12 @@
 
 All notable changes to **Bro Knows A Spot (BKAS)** wildlife & global biodiversity are documented here, one entry per commit.
 
+## 2026-12-20 — Wildlife UI: Global Research Library & linked papers on species/reserves
+- Updated `db/web/wildlife/{index.html,wildlife.css,wildlife.js}` (`wildlife.css?v=30`, `wildlife.js?v=41`):
+  - Added **Global wildlife research library** (`#research-library`) powered by `api.wildlife_papers` — full-text search, 14-group filter, `Open Access` toggle, `Most cited` / `Most recent` sort, collapsible abstract previews, **Free PDF** buttons, and pagination.
+  - Added **Peer-reviewed research (`papers_count`)** section on species detail pages (`openSpecies`) and **Published field research (`papers_count`)** section on reserve detail pages (`openPark`).
+  - Added footer credits for **OpenAlex**, **Crossref**, **Europe PMC**, **GBIF Literature**, and **bioRxiv**.
+
 ## 2026-12-20 — Wildlife API: research papers RPC & species/park paper links
 - Granted `SELECT` on `public.research_papers`, `public.species_papers`, and `public.park_papers` to `web_anon`.
 - Extended `public.wildlife_stats_mv` (**26.2 ms**) with `research_papers` (**295,277**), `oa_papers` (**107,737**), `species_with_papers` (**71,107**), and `parks_with_papers` (**1,090**).
