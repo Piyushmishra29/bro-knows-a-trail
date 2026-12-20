@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The data: architecture, query plans and numbers behind the trail map | Bro Knows A Trail</title>
-<meta name="description" content="How Bro Knows A Trail stores and serves 170,000+ curated trails across 1,676,000+ km in 95 countries: PostGIS schema and indexes, real query plans, vector tiles decoded live in your browser, and the pipeline that turns open data into measured trails.">
+<title>The data: trails, wildlife and surf for the whole world, and how it is served | Bro Knows A Spot</title>
+<meta name="description" content="One open database behind Bro Knows A Spot: 170,000+ curated trails in 95 countries, a wildlife catalogue of 1.1 million species across 46,000 reserves, and a surf atlas of 5,700 breaks. Live counts, the PostGIS schema, real query plans and vector tiles decoded in your browser.">
 <link rel="canonical" href="https://trails.broknowsaspot.online/data/">
 <meta name="theme-color" content="#0E120F">
 <link rel="icon" href="/brand/favicon-cream-32.png" type="image/png">
@@ -46,11 +46,40 @@ code,pre,.mono{font-family:var(--mono);font-size:.86em}
 .tip span{display:block;font-size:.86rem;color:var(--cream)}
 .tip span+span{color:var(--dim)}
 .tip i{display:block;margin-top:.25rem;font:500 .74rem var(--mono);color:var(--dim);font-style:normal}
-.big{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
-.big div{padding:1.2rem 1.3rem 1.1rem;border:1px solid var(--line);border-radius:1rem;background:var(--card)}
-.big b{display:block;font:800 clamp(2.2rem,3.8vw,3.5rem)/1 Archivo,sans-serif;font-stretch:75%}
-.big span{display:block;margin-top:.4rem;font-weight:600}
-.big small{display:block;margin-top:.15rem;color:var(--dim);font-size:.86rem}
+.atlas{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+.ds{display:block;padding:1.3rem 1.4rem 1.2rem;border:1px solid var(--line);border-radius:1rem;background:var(--card);color:var(--cream);text-decoration:none;transition:border-color .15s}
+.ds:hover,.ds:focus-visible{border-color:var(--green)}
+.ds h2{margin:0 0 .9rem;font:800 1.15rem/1 Archivo,sans-serif;font-stretch:75%;color:var(--glow)}
+.ds>b{display:block;font:800 clamp(2.4rem,4.4vw,4rem)/1 Archivo,sans-serif;font-stretch:75%}
+.ds>span{display:block;margin-top:.4rem;font-weight:600}
+.ds>small{display:block;margin-top:.15rem;color:var(--dim);font-size:.86rem}
+.ds dl{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.2rem;margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid var(--line)}
+.ds dt{color:var(--dim);font-size:.8rem}
+.ds dd{margin:.1rem 0 0;font:800 1.3rem/1.1 Archivo,sans-serif;font-stretch:75%}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:1.6rem}
+.kpis div{padding:1rem 1.1rem;border:1px solid var(--line);border-radius:1rem;background:var(--card);min-width:0}
+.kpis b{display:block;font:800 clamp(1.5rem,2.2vw,2.1rem)/1.05 Archivo,sans-serif;font-stretch:75%}
+.kpis span{display:block;margin-top:.35rem;font-weight:600;font-size:.92rem;line-height:1.25}
+.kpis small{display:block;margin-top:.1rem;color:var(--dim);font-size:.8rem}
+.wmap{margin-top:1.6rem}
+.wm-box{position:relative;margin-top:1rem}
+.wm-box canvas{display:block;width:100%;touch-action:pan-y}
+.wm-key .ring::before{width:var(--d);height:var(--d);border-radius:50%;background:rgba(63,165,107,.5);border:1px solid var(--ink);vertical-align:middle}
+.grid2.even{grid-template-columns:1fr 1fr}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1rem}
+.ctl input{flex:1 1 14rem;min-height:2.75rem;padding:0 .9rem;border:1px solid var(--line);border-radius:.6rem;background:var(--deep);color:var(--cream);font:inherit}
+.ctl .seg{margin-top:0}
+.ctry{list-style:none;margin:1rem 0 0;padding:0;columns:3;column-gap:1.4rem}
+.ctry li{position:relative;display:grid;grid-template-columns:1.9rem minmax(0,1fr) auto;gap:0 .5rem;align-items:baseline;padding:.45rem .6rem;border-radius:.5rem;break-inside:avoid;isolation:isolate}
+.ctry li::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--w,0%);min-width:3px;border-radius:.5rem;background:var(--wash)}
+.ctry i{font-style:normal;color:var(--dim);font-size:.8rem}
+.ctry .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctry b{font:800 1rem Archivo,sans-serif;font-stretch:75%;white-space:nowrap}
+.ctry small{grid-column:2/4;color:var(--dim);font-size:.78rem}
+.ctry .none{display:block;color:var(--dim)}.ctry .none::before{display:none}
+.more{margin-top:1rem;min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);cursor:pointer;font-weight:700}
+.more:hover{border-color:var(--green)}
+.rows.two li::after{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--w2,0%);border-radius:.5rem;background:rgba(63,165,107,.42)}
 section{margin-top:clamp(3.5rem,7vw,6rem)}
 section>h2{margin:0;font:800 clamp(2rem,4.2vw,3.4rem)/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:-.01em}
 section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08rem}
@@ -58,7 +87,7 @@ section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08r
 .panel h3{margin:0;font:800 1.3rem/1.15 Archivo,sans-serif;font-stretch:75%}
 .panel>p{margin:.2rem 0 0;color:var(--dim);font-size:.9rem}
 .seg{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
-.seg button{min-height:2.75rem;padding:0 1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);cursor:pointer;font-weight:600}
+.seg button{min-height:3rem;padding:0 1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);cursor:pointer;font-weight:600}
 .seg button:hover{border-color:var(--green)}
 .seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#0E120F}
 /* request tracer */
@@ -183,19 +212,19 @@ section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08r
 .flinks{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-top:.8rem}.flinks a{min-height:2.75rem;display:inline-flex;align-items:center;color:var(--cream);font-weight:600;text-decoration:none}.flinks a:hover{color:var(--glow)}
 .foot{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--dim);font-size:.86rem}
 @media (max-width:1100px){.top a.l{display:none}}
-@media (max-width:1000px){.hero{display:block;min-height:0}.hero::after{background:linear-gradient(180deg,var(--deep) 0,var(--deep) 30%,rgba(10,13,11,0) 60%)}.hero-in{padding:1.6rem 0 0}.hero-sp{height:calc(100vw*3.35/3.8 + 1.4rem)}.hero .cap{left:1.2rem;right:auto;bottom:.4rem}.big{grid-template-columns:1fr 1fr}.grid2,.grid3,.tile,.plan,.store,.tr-out{grid-template-columns:1fr}
+@media (max-width:1000px){.atlas{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}.ctry{columns:2}.grid2.even{grid-template-columns:1fr}.hero{display:block;min-height:0}.hero::after{background:linear-gradient(180deg,var(--deep) 0,var(--deep) 30%,rgba(10,13,11,0) 60%)}.hero-in{padding:1.6rem 0 0}.hero-sp{height:calc(100vw*1.15/2 + 1.4rem)}.hero .cap{left:1.2rem;right:auto;bottom:.4rem}.grid2,.grid3,.tile,.plan,.store,.tr-out{grid-template-columns:1fr}
  .trace{grid-template-columns:1fr;gap:1.6rem;padding:1.1rem}.svc{grid-template-columns:repeat(3,1fr);gap:.5rem}.svc .hop span{display:none}.geo,.stack{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.big b{font-size:2.1rem}.colx span{font-size:.66rem}.wire-read{grid-template-columns:1fr 1fr;gap:.9rem 1.4rem}.wire-read dd{font-size:1.25rem}.hero .lb{font-size:.68rem}
+@media (max-width:560px){.kpis{grid-template-columns:1fr 1fr}.ctry{columns:1}.ds>b{font-size:2.6rem}.colx span{font-size:.66rem}.wire-read{grid-template-columns:1fr 1fr;gap:.9rem 1.4rem}.wire-read dd{font-size:1.25rem}.hero .lb{font-size:.68rem}
  .pipe{padding-left:2.7rem}.step::before{left:-2.7rem;width:2rem;height:2rem}.rail{left:.8rem}.zoom{margin-left:0}.svc .hop{padding:.6rem .5rem}.svc .hop b{font-size:.84rem}.pn{margin-left:calc(var(--d,0)*.55rem)}}
 @media (prefers-reduced-motion:no-preference){.rows li::before,.ix li::before,.pn::before{transition:width .5s ease}.bar i,.wf i{transition:flex-grow .5s ease}}
 </style></head>
 <body>
-<header class="top"><a href="/" aria-label="Trail map home"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot"></a><span class="sp"></span><a class="l" href="#path">Request path</a><a class="l" href="#tiles">Tiles</a><a class="l" href="#terrain">Terrain</a><a class="l" href="#plans">Query plans</a><a class="l" href="#storage">Storage</a><a class="l" href="#pipeline">Pipeline</a><a class="l" href="#numbers">Numbers</a><a class="go" href="/#explore">Open the map</a></header>
+<header class="top"><a href="/" aria-label="Trail map home"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot"></a><span class="sp"></span><a class="l" href="#path">Request path</a><a class="l" href="#tiles">Tiles</a><a class="l" href="#terrain">Terrain</a><a class="l" href="#plans">Query plans</a><a class="l" href="#storage">Storage</a><a class="l" href="#pipeline">Pipeline</a><a class="l" href="#trails-n">Trails</a><a class="l" href="#wild-n">Wildlife</a><a class="l" href="#surf-n">Surf</a><a class="go" href="/#explore">Open the map</a></header>
 <div class="hero" id="mapbox">
-  <canvas id="hc" role="img" aria-label="Every major trail in 90+ countries across Asia, Africa, Europe, the Americas and Oceania, drawn from vector tiles and coloured by difficulty"></canvas><canvas id="ho" aria-hidden="true"></canvas>
+  <canvas id="hc" role="img" aria-label="World map of every major trail, drawn from vector tiles and coloured by difficulty"></canvas><canvas id="ho" aria-hidden="true"></canvas>
   <div class="hero-in"><div class="hero-t">
     <h1>The data.</h1>
-    <p>The map behind this text is <b>not an image</b>. Your browser has just fetched raw vector tiles from our tile server, parsed the protobuf with about sixty lines of JavaScript, and stroked every line onto a canvas. Move over it.</p>
+    <p>Trails, wildlife and surf for the whole world, in one open database. The map behind this text is <b>not an image</b>: your browser has just fetched raw vector tiles from our tile server, parsed the protobuf with about sixty lines of JavaScript, and stroked every major trail on Earth onto a canvas. Move over it.</p>
     <dl class="wire-read" aria-live="polite">
       <div><dt>Tiles fetched</dt><dd class="num" id="h-t">0</dd></div>
       <div><dt>On the wire</dt><dd class="num" id="h-w">0 KB</dd></div>
@@ -204,17 +233,19 @@ section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08r
       <div><dt>Vertices</dt><dd class="num" id="h-p">0</dd></div>
       <div><dt>Drawn in</dt><dd class="num" id="h-d">…</dd></div>
     </dl>
-    <ul class="key hk"><li style="--k:#2C7A50">Easy <b id="h-ke"></b></li><li style="--k:#63C48C">Moderate <b id="h-km"></b></li><li style="--k:#F2E9CE">Hard <b id="h-kh"></b></li></ul>
+    <ul class="key hk"><li style="--k:#2C7A50">Easy <b id="h-ke"></b></li><li style="--k:#63C48C">Moderate <b id="h-km"></b></li><li style="--k:#B9DDB0">Hard <b id="h-kh"></b></li><li style="--k:#F2E9CE">Very hard <b id="h-kv"></b></li></ul>
   </div><div class="hero-sp"></div></div>
   <div class="tip" id="h-tip" role="status"></div>
-  <div class="cap" id="h-cap">GET /tiles/public.trails_major/5/{x}/{y}.pbf</div>
+  <div class="cap" id="h-cap">GET /tiles/public.trails_major/1/{x}/{y}.pbf</div>
 </div>
 <div class="wrap">
-  <div class="big">
-    <div><b class="num" id="b-km">–</b><span>kilometres of trail</span><small id="b-km-s"></small></div>
-    <div><b class="num" id="b-tr">–</b><span>trails</span><small id="b-tr-s"></small></div>
-    <div><b class="num" id="b-pl">–</b><span>places</span><small>peaks, waterfalls, forts, lakes</small></div>
-    <div><b class="num" id="b-pt">–</b><span>GPS points</span><small>that draw every route line</small></div>
+  <div class="atlas">
+    <a class="ds" href="#trails-n"><h2>Trails</h2><b class="num" id="b-km">–</b><span>kilometres of trail</span><small id="b-km-s">&nbsp;</small>
+      <dl><div><dt>Trails</dt><dd class="num" id="b-tr">–</dd></div><div><dt>Countries</dt><dd class="num" id="a-co">–</dd></div><div><dt>Places</dt><dd class="num" id="b-pl">–</dd></div><div><dt>GPS points</dt><dd class="num" id="b-pt">–</dd></div></dl></a>
+    <a class="ds" href="#wild-n"><h2>Wildlife</h2><b class="num" id="a-sp">–</b><span>species in the catalogue</span><small id="a-sp-s">&nbsp;</small>
+      <dl><div><dt>Seen in the wild</dt><dd class="num" id="a-ob">–</dd></div><div><dt>With a free photo</dt><dd class="num" id="a-ph">–</dd></div><div><dt>Reserves</dt><dd class="num" id="a-pk">–</dd></div><div><dt>Recorded calls</dt><dd class="num" id="a-au">–</dd></div></dl></a>
+    <a class="ds" href="#surf-n"><h2>Tide charts</h2><b class="num" id="a-br">–</b><span>surf breaks</span><small id="a-br-s">&nbsp;</small>
+      <dl><div><dt>Countries</dt><dd class="num" id="a-sc">–</dd></div><div><dt>Regions</dt><dd class="num" id="a-sr">–</dd></div><div><dt>Schools</dt><dd class="num" id="a-ss">–</dd></div><div><dt>Photos</dt><dd class="num" id="a-sph">–</dd></div></dl></a>
   </div>
 
   <section id="path">
@@ -343,28 +374,67 @@ st_simplify(geom, 0.0008)                      <span>-- trails_major, for low zo
     <p class="note">Trail photos are not copied: we keep the link and the credit and load them from Wikimedia. Wildlife photos are kept as small copies, and only when their licence allows it. Visits are counted without cookies. The code is public on <a href="https://github.com/Piyushmishra29/bro-knows-a-trail">GitHub</a>.</p>
   </section>
 
-  <section id="numbers">
-    <h2>What is in it.</h2>
-    <p class="lede">Counted straight from the database. <span id="asof"></span></p>
-    <div class="grid2">
-      <div class="panel"><h3>Biggest regions, by kilometres of trail</h3><p>Nepal leads because its trekking routes are the best mapped, not because the rest has less to walk.</p><ul class="rows" id="regions"></ul></div>
-      <div class="panel"><h3>By country</h3><p>Kilometres of trail, with trails and places.</p><ul class="rows" id="countries"></ul>
-        <h3 style="margin-top:1.8rem">How hard</h3><p>Rated from distance and climb.</p><ul class="rows" id="diff"></ul></div>
+  <section id="trails-n">
+    <h2>Trails, counted.</h2>
+    <p class="lede">Every figure below is read from the database when this page loads. <span id="asof"></span></p>
+    <div class="panel wmap">
+      <h3>Where the trails are</h3><p>One circle per country, sized by kilometres of trail. Point at a circle to read it; the same figures are in the country table below.</p>
+      <div class="wm-box" id="wm-box"><canvas id="wm" role="img" aria-label="World map with one circle per country, sized by kilometres of trail"></canvas><div class="tip" id="wm-tip" role="status"></div></div>
+      <ul class="key wm-key"><li class="ring" style="--d:.5rem">10,000 km</li><li class="ring" style="--d:1.58rem">100,000 km</li></ul>
+    </div>
+    <div class="grid2 even">
+      <div class="panel"><h3>By part of the world</h3><p>Kilometres of trail, with trails and countries.</p><ul class="rows" id="conts"></ul></div>
+      <div class="panel"><h3>How hard</h3><p>Rated from distance and climb, the same way everywhere.</p><ul class="rows" id="diff"></ul></div>
+    </div>
+    <div class="panel" style="margin-top:1rem">
+      <h3>Every country</h3><p id="c-sub">Kilometres of trail, trails and places.</p>
+      <div class="ctl"><input id="cq" type="search" placeholder="Find a country" aria-label="Find a country" autocomplete="off">
+        <div class="seg" id="csort" role="group" aria-label="Sort countries"><button type="button" data-s="km" aria-pressed="true">Kilometres</button><button type="button" data-s="trails" aria-pressed="false">Trails</button><button type="button" data-s="places" aria-pressed="false">Places</button><button type="button" data-s="name" aria-pressed="false">A to Z</button></div></div>
+      <ol class="ctry" id="countries"></ol>
+      <button type="button" class="more" id="cmore" hidden></button>
     </div>
     <div class="grid3">
       <div class="panel"><h3>How long the trails are</h3><p>Number of trails in each length band.</p><div class="cols" id="len"></div><div class="colx" id="lenx"></div></div>
       <div class="panel"><h3>How high they go</h3><p>Trails by their highest point.</p><ul class="rows" id="alt"></ul></div>
       <div class="panel"><h3>Along the way</h3><p>Things mapped close to a route.</p><ul class="rows" id="feat"></ul></div>
     </div>
-    <div class="grid3">
+    <div class="grid2 even" style="margin-top:1rem">
       <div class="panel"><h3>Depth</h3><p>How much we know about each trail.</p><ul class="rows" id="depth"></ul></div>
       <div class="panel"><h3>Places</h3><p>By kind.</p><ul class="rows" id="pk"></ul></div>
-      <div class="panel"><h3>Photo licences</h3><p id="ph-s"></p><ul class="rows" id="lic"></ul></div>
     </div>
-    <div class="grid2" id="wl" hidden>
-      <div class="panel"><h3>Wildlife, by group</h3><p id="wl-s"></p><ul class="rows" id="wl-g"></ul></div>
-      <div class="panel"><h3>Wildlife photos</h3><p id="wl-p"></p><ul class="rows" id="wl-d"></ul>
+  </section>
+  <section id="wild-n" hidden>
+    <h2>Wildlife, counted.</h2>
+    <p class="lede">A catalogue of life built from open taxonomy and research-grade sightings, tied to the reserves on the map.</p>
+    <div class="kpis" id="wl-big"></div>
+    <div class="grid2">
+      <div class="panel"><h3>Life, by group</h3><p>Species in the catalogue. The solid part of each bar is species with a verified sighting; the rest are named in the taxonomy and not yet recorded here.</p><ul class="rows two" id="wl-g"></ul></div>
+      <div class="panel"><h3>Beyond the name</h3><p>What else is attached to a species record.</p><ul class="rows" id="wl-k"></ul>
+        <h3 style="margin-top:1.8rem">Protected land</h3><p id="wl-ps"></p><ul class="rows" id="wl-pk"></ul></div>
+    </div>
+    <div class="grid2 even">
+      <div class="panel"><h3>Reserves, by country</h3><p>Outlined parks, sanctuaries and conservation areas.</p><ul class="rows" id="wl-c"></ul></div>
+      <div class="panel"><h3>Headline animals in the most reserves</h3><p>How many reserves list each one as a species it is known for.</p><ul class="rows" id="wl-f"></ul>
         <p style="margin-top:1.2rem"><a href="https://wildlife.broknowsaspot.online/">Open the wildlife guide</a></p></div>
+    </div>
+  </section>
+  <section id="surf-n" hidden>
+    <h2>Tide charts, counted.</h2>
+    <p class="lede">A surf atlas of the world's coasts: breaks, the regions they sit in, and the schools beside them.</p>
+    <div class="kpis" id="sf-big"></div>
+    <div class="grid3">
+      <div class="panel"><h3>Breaks, by part of the world</h3><p>With the number of countries.</p><ul class="rows" id="sf-c"></ul></div>
+      <div class="panel"><h3>Kind of wave</h3><p>What the wave breaks over.</p><ul class="rows" id="sf-t"></ul></div>
+      <div class="panel"><h3>Schools and shops</h3><p id="sf-ks"></p><ul class="rows" id="sf-k"></ul>
+        <p style="margin-top:1.2rem"><a href="https://surf.broknowsaspot.online/">Open tide charts</a></p></div>
+    </div>
+  </section>
+  <section id="credit-n">
+    <h2>Whose work this is.</h2>
+    <p class="lede">Every photo is stored only under a Creative Commons licence or in the public domain, and every photographer is named.</p>
+    <div class="grid2 even">
+      <div class="panel"><h3>Photos, by site</h3><p id="ph-s"></p><ul class="rows" id="ph-site"></ul><p style="margin-top:1.2rem"><a href="/#credits">See everyone credited</a></p></div>
+      <div class="panel"><h3>Trail and place photo licences</h3><p>From Wikimedia Commons.</p><ul class="rows" id="lic"></ul></div>
     </div>
   </section>
   <p class="foot">Map data © OpenStreetMap contributors (ODbL). Elevation from open terrain tiles. Stories from Wikipedia (CC BY-SA). Photos from Wikimedia Commons under their own licences. Wildlife records and photos from iNaturalist contributors, under Creative Commons licences or in the public domain. Climate from NASA POWER. </p>
@@ -375,36 +445,114 @@ const $=s=>document.querySelector(s),fmt=n=>Number(n||0).toLocaleString('en-IN')
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const size=b=>b>=1e9?(b/1073741824).toFixed(1)+' GB':b>=1048576?(b/1048576>=10?Math.round(b/1048576):(b/1048576).toFixed(1))+' MB':Math.max(1,Math.round(b/1024))+' KB';
 const short=n=>n>=1e7?(n/1e6).toFixed(1)+' million':fmt(n);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function rows(id,items){const ul=$(id);ul.textContent='';const mx=Math.max(...items.map(i=>i.v),1);
   for(const it of items){const li=document.createElement('li');li.style.setProperty('--w',(it.v/mx*100).toFixed(1)+'%');
     const n=document.createElement('span');n.className='n';n.textContent=it.n;const c=document.createElement('span');c.className='c num';c.textContent=it.c??fmt(it.v);
     if(it.u){const u=document.createElement('small');u.textContent=' '+it.u;c.append(u)}li.append(n,c);
     if(it.s){const s=document.createElement('span');s.className='s';s.textContent=it.s;li.append(s)}ul.append(li)}}
 
-fetch('/api/rpc/data_stats').then(r=>r.json()).then(d=>{const t=d.totals;
+const CONT={'Asia':['India','Nepal','Sri Lanka','Bhutan','Thailand','Vietnam','Laos','Cambodia','Mongolia','Pakistan','Malaysia','Philippines','Indonesia','Taiwan','Kazakhstan','Kyrgyzstan','Tajikistan','South Korea','Uzbekistan','Jordan','Armenia','Azerbaijan','Georgia','Turkey','China','Japan'],
+ 'Africa':['South Africa','Kenya','Tanzania','Uganda','Namibia','Ethiopia','Malawi','Morocco','Rwanda','Lesotho','Cape Verde','Mauritius','Seychelles','Madagascar','Canary Islands'],
+ 'Europe':['Austria','Romania','Greece','Scotland','Portugal','Croatia','Switzerland','Iceland','Slovenia','Slovakia','Bulgaria','Ireland','Serbia','Wales','Montenegro','Albania','Bosnia-Herzegovina','North Macedonia','Spain','Norway','Sweden','Finland','Czech Republic','Faroe Islands','England','Poland','Italy','Germany','France'],
+ 'North America':['United States','Canada','Mexico','Greenland'],
+ 'Central America and Caribbean':['Guatemala','Cuba','Costa Rica','Belize','Honduras','Nicaragua','Panama','El Salvador','Jamaica','Dominican Republic','Bahamas'],
+ 'South America':['Brazil','Argentina','Chile','Colombia','Peru','Venezuela','Ecuador','Bolivia','Paraguay','Uruguay','Suriname','Guyana'],
+ 'Oceania':['Australia','New Zealand','Papua New Guinea','French Polynesia','Fiji']};
+const contOf=n=>{for(const k in CONT)if(CONT[k].includes(n))return k;return 'Elsewhere'};
+/* where to draw a country that sprawls or sits across the date line */
+const AT={'United States':[-98,39],'Canada':[-106,57],'Greenland':[-42,70],'Mexico':[-102,23],'Brazil':[-52,-10],'Argentina':[-65,-36],'Chile':[-71,-33],'Ecuador':[-78.5,-1.5],'Australia':[134,-25],'New Zealand':[172,-42],'Indonesia':[117,-2],'Malaysia':[102,4],'Philippines':[122,12],'India':[79,22],'Kazakhstan':[67,48],'Norway':[10,62],'Spain':[-3.5,40],'Portugal':[-8,39.5],'Fiji':[178,-18],'French Polynesia':[-149,-17.5],'Papua New Guinea':[145,-6]};
+const kpis=(id,items)=>{const b=$(id);b.textContent='';for(const[v,l,s]of items){const d=document.createElement('div'),n=document.createElement('b');n.className='num';n.textContent=v;const a=document.createElement('span');a.textContent=l;d.append(n,a);if(s){const m=document.createElement('small');m.textContent=s;d.append(m)}b.append(d)}};
+const J=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+
+J('/api/rpc/data_stats').then(d=>{const t=d.totals;
   $('#asof').textContent='Counted on '+new Date(d.at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'.';
   $('#b-km').textContent=fmt(t.km);$('#b-km-s').textContent=(t.km/40075).toFixed(1)+' times round the Earth';
-  $('#b-tr').textContent=fmt(t.trails);$('#b-tr-s').textContent=fmt(t.countries)+' countries, '+fmt(t.regions)+' regions';
+  $('#b-tr').textContent=fmt(t.trails);$('#a-co').textContent=fmt(t.countries);
   $('#b-pl').textContent=fmt(t.places);$('#b-pt').textContent=short(t.points);
-  rows('#regions',d.regions.map(r=>({n:r.name,v:r.km,u:'km',s:fmt(r.trails)+' trails'})));
-  rows('#countries',d.countries.map(r=>({n:r.name,v:r.km,u:'km',s:fmt(r.trails)+' trails, '+fmt(r.places)+' places'})));
+  const by={};for(const c of d.countries){const k=contOf(c.name),o=by[k]||(by[k]={km:0,trails:0,n:0});o.km+=c.km;o.trails+=c.trails;o.n++}
+  rows('#conts',Object.entries(by).sort((a,b)=>b[1].km-a[1].km).map(([n,o])=>({n,v:o.km,u:'km',s:fmt(o.trails)+' trails in '+o.n+(o.n===1?' country':' countries')})));
+  countryTable(d.countries);worldMap(d.countries);
   rows('#diff',d.difficulty.map(r=>({n:cap(r.name),v:r.trails,u:'trails',s:fmt(r.km)+' km'})));
   const L=d.length,mx=Math.max(...L.map(x=>x.trails));for(const x of L){const c=document.createElement('div');c.style.height=Math.max(1,x.trails/mx*100)+'%';c.title=x.name+': '+fmt(x.trails)+' trails';const b=document.createElement('b');b.className='num';b.textContent=fmt(x.trails);c.append(b);$('#len').append(c);const s=document.createElement('span');s.textContent=x.name;$('#lenx').append(s)}
   rows('#alt',d.altitude.map(r=>({n:r.name,v:r.trails})));
   rows('#feat',d.feature_kinds.map(r=>({n:({ford:'River crossings',shrine:'Shrines and temples',water:'Water points',food:'Food',stay:'Places to stay',parking:'Parking',shelter:'Shelters',view:'Viewpoints'})[r.name]||cap(r.name),v:r.n})));
   rows('#depth',[{n:'Measured climb and elevation profile',v:t.with_elev},{n:'Monthly climate and best season',v:t.with_climate},{n:'Trails with a Wikipedia-backed story',v:t.with_story},{n:'Places with a story',v:t.place_stories},{n:'Named treks with their own page',v:t.named},{n:'Parks and reserves outlined',v:t.parks}]);
-  rows('#pk',d.place_kinds.filter(r=>r.n>10).map(r=>({n:({'peak / hike':'Peaks and hikes',water:'Waterfalls and lakes',fort:'Forts','scouted spot':'Spots we scouted'})[r.name]||cap(r.name),v:r.n})));
-  $('#ph-s').textContent=fmt(t.photos)+' photos on '+fmt(t.photo_subjects)+' trails and places.';
+  rows('#pk',d.place_kinds.filter(r=>r.n>10).map(r=>({n:({'peak / hike':'Peaks and hikes',water:'Waterfalls and lakes',fort:'Forts','scouted spot':'Spots we scouted'})[r.name]||cap(String(r.name).replace(/_/g,' ')),v:r.n})));
   rows('#lic',d.licenses.map(r=>({n:r.name,v:r.n})));
-  const w=d.wildlife;if(w&&w.species){$('#wl').hidden=false;
-    $('#wl-s').textContent=fmt(w.species)+' species recorded across '+fmt(w.regions)+' regions.';
-    rows('#wl-g',w.groups.map(r=>({n:r.name==='Animals'?'Mammals':r.name,v:r.n,u:'species',s:fmt(r.photo)+' with a photo'})));
-    $('#wl-p').textContent='A photo is stored only when its licence is Creative Commons or public domain. Every other species links to iNaturalist.';
-    rows('#wl-d',[{n:'Species with a freely licensed photo',v:w.with_photo},{n:'Species that link out instead',v:w.species-w.with_photo},{n:'Species and region pairs',v:w.sightings},{n:'People credited for photos, across the site',v:w.people}])}
+  PH.trails=t.photos;photoSites();
 }).catch(()=>{$('#asof').textContent='The numbers could not be loaded. Reload to try again.'});
 
+const PH={};
+function photoSites(){const it=[['Wildlife species',PH.wild],['Trails and places',PH.trails],['Surf breaks and regions',PH.surf]].filter(x=>x[1]>0);if(!it.length)return;
+  $('#ph-s').textContent=fmt(it.reduce((a,x)=>a+x[1],0))+' photos across the three sites.';rows('#ph-site',it.sort((a,b)=>b[1]-a[1]).map(x=>({n:x[0],v:x[1]})))}
+
+/* every country: sortable, searchable, collapsed to the top fifteen */
+function countryTable(list){const ol=$('#countries'),more=$('#cmore'),q=$('#cq');let sort='km',all=false;
+  const draw=()=>{const f=q.value.trim().toLowerCase(),mx=Math.max(...list.map(c=>c.km),1);
+    let L=list.slice().sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):b[sort]-a[sort]);const rank=new Map(L.map((c,i)=>[c.name,i+1]));
+    if(f)L=L.filter(c=>c.name.toLowerCase().includes(f)||contOf(c.name).toLowerCase().includes(f));
+    const show=f||all?L:L.slice(0,15);ol.textContent='';
+    for(const c of show){const li=document.createElement('li');li.style.setProperty('--w',(c.km/mx*100).toFixed(1)+'%');
+      li.append(el('i','num',String(rank.get(c.name))),el('span','n',c.name),el('b','num',fmt(c.km)+' km'),el('small',null,fmt(c.trails)+' trails, '+fmt(c.places)+' places'));ol.append(li)}
+    if(!show.length)ol.append(el('li','none','No country matches that.'));
+    more.hidden=!!f||list.length<=15;more.textContent=all?'Show the top 15 only':'Show all '+list.length+' countries'};
+  more.onclick=()=>{all=!all;draw();if(!all)$('#countries').scrollIntoView({block:'center'})};q.oninput=draw;
+  for(const b of document.querySelectorAll('#csort button'))b.onclick=()=>{sort=b.dataset.s;for(const x of document.querySelectorAll('#csort button'))x.setAttribute('aria-pressed',x===b);draw()};
+  draw()}
+
+/* where the trails are: one circle per country on a plain world outline */
+function worldMap(countries){const cv=$('#wm'),box=$('#wm-box'),tip=$('#wm-tip'),ctx=cv.getContext('2d');
+  const X0=-169,X1=191,Y0=-57,Y1=80;let W=0,H=0,dpr=1,land=null,pts=[],hot=null;
+  const wrap=x=>x<X0?x+360:x,px=x=>(wrap(x)-X0)/(X1-X0)*W,py=y=>(Y1-y)/(Y1-Y0)*H;
+  const mx=Math.max(...countries.map(c=>c.km),1);
+  const place=bb=>{pts=countries.map(c=>{const a=AT[c.name]||bb[c.name];return a?{c,x:a[0],y:a[1]}:null}).filter(Boolean).sort((a,b)=>b.c.km-a.c.km)};
+  const draw=()=>{dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=Math.round(W*(Y1-Y0)/(X1-X0)*1.12);cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    if(land){ctx.fillStyle='#1E2820';for(const ring of land){ctx.beginPath();let lx=null;for(const[x,y]of ring){const X=px(x),Y=py(y);if(lx!==null&&Math.abs(X-lx)>W*.5)ctx.moveTo(X,Y);else if(lx===null)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);lx=X}ctx.fill()}}
+    const R=Math.max(14,W*.052);
+    for(const p of pts){p.r=Math.max(2.2,Math.sqrt(p.c.km/mx)*R);p.X=px(p.x);p.Y=py(p.y);ctx.beginPath();ctx.arc(p.X,p.Y,p.r,0,7);ctx.fillStyle=p===hot?'rgba(99,196,140,.85)':'rgba(63,165,107,.5)';ctx.fill();ctx.lineWidth=p===hot?2:1;ctx.strokeStyle=p===hot?'#F2E9CE':'#0E120F';ctx.stroke()}
+    ctx.font='600 '+Math.max(10,Math.min(13,W*.011))+'px Archivo,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#F2E9CE';
+    const used=[];for(const p of pts.slice(0,W>700?9:4)){if(used.some(u=>Math.abs(u.X-p.X)<70&&Math.abs(u.Y-p.Y)<16))continue;used.push(p);ctx.fillText(p.c.name,p.X,p.Y)}};
+  const probe=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;
+    for(const p of pts){const d=Math.hypot(p.X-x,p.Y-y)-p.r;if(d<Math.max(8,14-p.r)&&d<bd){bd=d;best=p}}
+    if(best!==hot){hot=best;draw()}
+    if(!best){tip.style.opacity=0;return}
+    tip.textContent='';tip.append(el('b',null,best.c.name),el('span',null,fmt(best.c.km)+' km of trail'),el('span',null,fmt(best.c.trails)+' trails, '+fmt(best.c.places)+' places'),el('i',null,contOf(best.c.name)));
+    tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(4,Math.min(W-tw-4,best.X+best.r+10+tw>W?best.X-best.r-10-tw:best.X+best.r+10))+'px';tip.style.top=Math.max(4,Math.min(H-th-4,best.Y-th/2))+'px'};
+  cv.addEventListener('pointermove',probe);cv.addEventListener('pointerdown',probe);cv.addEventListener('pointerleave',()=>{hot=null;tip.style.opacity=0;draw()});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(box.clientWidth!==W)draw()},150)});
+  place({});draw();
+  J('/api/rpc/areas').then(a=>{const bb={},acc={};for(const r of a){const o=acc[r.country]||(acc[r.country]={x:0,y:0,w:0});const w=Math.max(1,r.trail_km||0);o.x+=(r.x1+r.x2)/2*w;o.y+=(r.y1+r.y2)/2*w;o.w+=w}
+    for(const k in acc)bb[k]=[acc[k].x/acc[k].w,acc[k].y/acc[k].w];place(bb);draw()}).catch(()=>{});
+  J('/surf/world-land.json').then(g=>{land=[];for(const f of g.features){const G=f.geometry;if(!G)continue;const P=G.type==='Polygon'?[G.coordinates]:G.coordinates;for(const poly of P)if(poly[0]&&poly[0].some(c=>c[1]>Y0-20))land.push(poly[0])}draw()}).catch(()=>{})}
+
+J('/api/rpc/wildlife_stats').then(w=>{if(!w||!w.unique_species)return;$('#wild-n').hidden=false;
+  $('#a-sp').textContent=fmt(w.unique_species);$('#a-sp-s').textContent='across '+fmt(w.regions)+' regions of the world';
+  $('#a-ob').textContent=fmt(w.observed_species);$('#a-ph').textContent=fmt(w.webp_photos);$('#a-pk').textContent=fmt(w.parks);$('#a-au').textContent=fmt(w.audio_recordings);
+  kpis('#wl-big',[[fmt(w.unique_species),'species in the catalogue'],[fmt(w.observed_species),'with a verified sighting'],[fmt(w.webp_photos),'freely licensed photos'],[fmt(w.multilang_names),'common names','in '+fmt(w.multilang_languages)+' languages'],[fmt(w.audio_recordings),'recorded calls','of '+fmt(w.species_with_audio)+' species'],[fmt(w.parks_with_species),'reserves with a checklist']]);
+  const cat=w.catalog_by_group||{},obs=w.observed_by_group||{},G=Object.keys(cat).sort((a,b)=>cat[b]-cat[a]),gm=Math.max(...G.map(g=>cat[g]),1),ul=$('#wl-g');ul.textContent='';
+  for(const g of G){const li=document.createElement('li');li.style.setProperty('--w',(cat[g]/gm*100).toFixed(1)+'%');li.style.setProperty('--w2',((obs[g]||0)/gm*100).toFixed(1)+'%');
+    const c=el('span','c num',fmt(cat[g]));c.append(el('small',null,' species'));li.append(el('span','n',g==='Animals'?'Mammals':g),c,el('span','s',fmt(obs[g]||0)+' seen in the wild ('+Math.round((obs[g]||0)/cat[g]*100)+'%)'));ul.append(li)}
+  rows('#wl-k',[{n:'Habitat, diet, size or lifespan',v:w.species_with_traits},{n:'Listed for trade control (CITES)',v:w.species_cites},{n:'Recorded call or song',v:w.species_with_audio},{n:'Wild population estimate',v:w.species_with_population},{n:'Invasive somewhere',v:w.species_invasive},{n:'Venomous or otherwise dangerous',v:w.species_danger}].filter(r=>r.v>0).sort((a,b)=>b.v-a.v).map(r=>({...r,u:'species'})));
+  $('#wl-ps').textContent=fmt(w.parks)+' outlined areas in '+fmt(w.countries)+' countries.';
+  rows('#wl-pk',[{n:'Conservation areas',v:w.conservation_areas},{n:'Reserve forests',v:w.reserve_forests},{n:'National parks',v:w.national_parks},{n:'Sanctuaries',v:w.sanctuaries},{n:'Ramsar wetlands',v:w.ramsar_sites},{n:'UNESCO biosphere reserves',v:w.unesco_mab_sites},{n:'UNESCO World Heritage sites',v:w.unesco_wh_sites},{n:'Tiger reserves',v:w.tiger_reserves}].filter(r=>r.v>0).sort((a,b)=>b.v-a.v));
+  rows('#wl-c',(w.by_country||[]).slice().sort((a,b)=>b.parks-a.parks).slice(0,8).map(r=>({n:r.country,v:r.parks,u:'reserves',s:fmt(r.national_parks)+' national parks'})));
+  rows('#wl-f',(w.flagships||[]).slice(0,8).map(r=>({n:r.name,v:r.parks,u:'reserves'})));
+  PH.wild=w.webp_photos;photoSites();
+}).catch(()=>{});
+
+J('/api/rpc/surf_stats').then(s=>{if(!s||!s.spots)return;$('#surf-n').hidden=false;
+  $('#a-br').textContent=fmt(s.spots);$('#a-br-s').textContent=fmt(s.stories)+' stories from the coasts';
+  $('#a-sc').textContent=fmt(s.countries);$('#a-sr').textContent=fmt(s.regions);$('#a-ss').textContent=fmt(s.schools);$('#a-sph').textContent=fmt(s.photos);
+  kpis('#sf-big',[[fmt(s.spots),'surf breaks'],[fmt(s.countries),'countries and territories'],[fmt(s.regions),'ocean regions','each with seasons and history'],[fmt(s.schools),'schools, camps and shops'],[fmt(s.stories),'stories'],[fmt(s.photos),'freely licensed photos','on '+fmt(s.spots_with_photo)+' breaks']]);
+  rows('#sf-c',(s.by_continent||[]).map(r=>({n:r.continent,v:r.spots,u:'breaks',s:r.countries+' countries'})));
+  rows('#sf-t',(s.by_type||[]).map(r=>({n:({beach:'Beach break',reef:'Reef break',point:'Point break',rivermouth:'River mouth'})[r.break_type]||cap(r.break_type),v:r.spots,u:'breaks'})));
+  $('#sf-ks').textContent=fmt(s.schools_with_contact)+' of '+fmt(s.schools)+' have a direct phone, site or email.';
+  rows('#sf-k',(s.schools_by_kind||[]).map(r=>({n:({school:'Surf schools',shop:'Surf shops',club:'Surf clubs',camp:'Surf camps',rental:'Board rentals'})[r.kind]||cap(r.kind),v:r.cnt})));
+  PH.surf=s.photos;photoSites();
+}).catch(()=>{});
+
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const ms=v=>v==null||isNaN(v)?'–':v<1?v.toFixed(2)+' ms':v<10?v.toFixed(1)+' ms':Math.round(v)+' ms';
 const ll2t=(lon,lat,z)=>{const n=2**z;return[(lon+180)/360*n,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n]};
 const abs=u=>new URL(u,location.href).href;
@@ -432,34 +580,34 @@ function mvt(buf){const out=[];new PB(new Uint8Array(buf)).each((n,t,r)=>{if(n!=
   L.feats=raw.map(f=>pfeat(f,L));out.push(L)});return out}
 const wireOf=(u,fallback)=>{const e=performance.getEntriesByName(abs(u)).pop();return e&&e.transferSize?e.transferSize:fallback};
 
-/* ---- hero: the whole region, straight from the tile server ---- */
-(function(){const cv=$('#hc'),ov=$('#ho'),box=$('#mapbox'),tip=$('#h-tip'),ctx=cv.getContext('2d'),octx=ov.getContext('2d'),Z=5,X0=22,Y0=12,N=4,WX=21.95,WY=12.3,WW=3.8,WH=3.35;
-  const COL=['#2C7A50','#63C48C','#F2E9CE'],DI={Easy:0,Moderate:1,Hard:2},all=[],grid=new Map(),ids=[new Set(),new Set(),new Set()],st={t:0,w:0,ms:0,f:0,p:0};
-  const LB=[['Himalaya',83.5,30.9],['Western Ghats',71.0,14.5],['Sri Lanka',84.3,7.6],['Thailand',99.5,16.5],['Laos',102.8,19.8],['Vietnam',106.6,21.5],['Cambodia',105,14.0],['Northeast',95.5,24.2],['Ladakh',77.6,36.3]].map(([n,lon,lat])=>{const l=el('span','lb',n);box.append(l);return[l,ll2t(lon,lat,Z)]});
+/* ---- hero: the whole world, straight from the tile server ---- */
+(function(){const cv=$('#hc'),ov=$('#ho'),box=$('#mapbox'),tip=$('#h-tip'),ctx=cv.getContext('2d'),octx=ov.getContext('2d'),Z=1,X0=0,Y0=0,NX=2,NY=2,TN=2**Z,WX=0,WY=.275,WW=2,WH=1.15;
+  const COL=['#2C7A50','#63C48C','#B9DDB0','#F2E9CE'],DI={Easy:0,Moderate:1,Hard:2,'Very hard':3},all=[],grid=new Map(),ids=[new Set(),new Set(),new Set(),new Set()],st={t:0,w:0,ms:0,f:0,p:0};
+  const LB=[['North America',-103,50],['South America',-58,-14],['Europe',16,54],['Africa',20,8],['Asia',92,44],['Oceania',136,-27]].map(([n,lon,lat])=>{const l=el('span','lb',n);box.append(l);return[l,ll2t(lon,lat,Z)]});
   let drawn=0,S=1,ox=0,oy=0,dpr=1,W=0,H=0,raf=0,t0=performance.now(),done=false,loaded=false;
   const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;for(const c of[cv,ov]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
-    if(W>1000){S=Math.min(H*.96/WH,W*.6/WW);ox=W-WW*S-Math.max(16,(W-1512)/2);oy=(H-WH*S)/2}else{S=W/WW;ox=0;oy=H-WH*S-8}
-    for(const[l,[x,y]]of LB){l.style.left=(ox+(x-WX)*S)+'px';l.style.top=(oy+(y-WY)*S)+'px'}drawn=0;ctx.lineJoin='round';ctx.lineWidth=Math.max(1,dpr*(W>1000?1.1:.9))};
-  const stroke=to=>{const a0=drawn,k0=S*dpr;for(let d=0;d<3;d++){ctx.beginPath();for(let i=a0;i<to;i++){const a=all[i];if(a.d!==d)continue;const k=k0/a.e,px=(ox+(a.x-WX)*S)*dpr,py=(oy+(a.y-WY)*S)*dpr;
+    if(W>1000){S=Math.min(H*.96/WH,W*.68/WW);ox=W-WW*S-Math.max(16,(W-1512)/2);oy=(H-WH*S)/2}else{S=W/WW;ox=0;oy=H-WH*S-8}
+    for(const[l,[x,y]]of LB){l.style.left=(ox+(x-WX)*S)+'px';l.style.top=(oy+(y-WY)*S)+'px'}drawn=0;ctx.lineJoin='round';ctx.lineWidth=Math.max(.7,dpr*(W>1000?.8:.75))};
+  const stroke=to=>{const a0=drawn,k0=S*dpr;for(let d=0;d<4;d++){ctx.beginPath();for(let i=a0;i<to;i++){const a=all[i];if(a.d!==d)continue;const k=k0/a.e,px=(ox+(a.x-WX)*S)*dpr,py=(oy+(a.y-WY)*S)*dpr;
       for(const l of a.l){ctx.moveTo(px+l[0]*k,py+l[1]*k);for(let j=2;j<l.length;j+=2)ctx.lineTo(px+l[j]*k,py+l[j+1]*k)}}ctx.strokeStyle=COL[d];ctx.globalAlpha=d?0.9:0.75;ctx.stroke()}drawn=to};
-  const read=()=>{$('#h-t').textContent=st.t+' of '+N*N;$('#h-w').textContent=size(st.w);$('#h-ms').textContent=ms(st.ms);$('#h-f').textContent=fmt(st.f);$('#h-p').textContent=fmt(st.p)};
+  const read=()=>{$('#h-t').textContent=st.t+' of '+NX*NY;$('#h-w').textContent=size(st.w);$('#h-ms').textContent=ms(st.ms);$('#h-f').textContent=fmt(st.f);$('#h-p').textContent=fmt(st.p)};
   const tick=()=>{raf=0;const step=RM?all.length:Math.max(60,Math.ceil(all.length/80));stroke(Math.min(all.length,drawn+step));
-    if(drawn<all.length)raf=requestAnimationFrame(tick);else if(loaded&&!done){done=true;$('#h-d').textContent=ms(performance.now()-t0);['e','m','h'].forEach((k,i)=>$('#h-k'+k).textContent=fmt(ids[i].size))}};
+    if(drawn<all.length)raf=requestAnimationFrame(tick);else if(loaded&&!done){done=true;$('#h-d').textContent=ms(performance.now()-t0);['e','m','h','v'].forEach((k,i)=>$('#h-k'+k).textContent=fmt(ids[i].size))}};
   const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
   fit();read();
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(box.clientWidth!==W||box.clientHeight!==H){fit();stroke(all.length)}},150)});
   /* hover: what is under the cursor, from a grid of line midpoints */
-  const G=.06,hide=()=>{tip.style.opacity=0;octx.clearRect(0,0,ov.width,ov.height)};
-  function probe(ev){const r=box.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top,tx=WX+(mx-ox)/S,ty=WY+(my-oy)/S,R=Math.max(22,W*.022),rt=R/S,seen=new Set(),by={},df=[0,0,0];
+  const G=.00375,hide=()=>{tip.style.opacity=0;octx.clearRect(0,0,ov.width,ov.height)};
+  function probe(ev){const r=box.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top,tx=WX+(mx-ox)/S,ty=WY+(my-oy)/S,R=Math.max(22,W*.022),rt=R/S,seen=new Set(),by={},df=[0,0,0,0];
     for(let gx=Math.floor((tx-rt)/G);gx<=Math.floor((tx+rt)/G);gx++)for(let gy=Math.floor((ty-rt)/G);gy<=Math.floor((ty+rt)/G);gy++){const c=grid.get(gx+','+gy);if(!c)continue;
       for(const a of c){if((a.mx-tx)**2+(a.my-ty)**2>rt*rt||seen.has(a.id))continue;seen.add(a.id);by[a.c]=(by[a.c]||0)+1;df[a.d]++}}
     octx.clearRect(0,0,ov.width,ov.height);if(!seen.size){tip.style.opacity=0;return}
     octx.beginPath();octx.arc(mx*dpr,my*dpr,R*dpr,0,7);octx.strokeStyle='#F2E9CE';octx.lineWidth=1.5*dpr;octx.setLineDash([2*dpr,5*dpr]);octx.stroke();
-    const lat=Math.atan(Math.sinh(Math.PI*(1-2*ty/32)))*180/Math.PI,lon=tx/32*360-180,km=Math.round(rt*40075/32*Math.cos(lat*Math.PI/180)),top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
-    tip.textContent='';tip.append(el('b',null,top[0]||'Unnamed region'),el('span',null,fmt(seen.size)+(seen.size===1?' major trail':' major trails')+' within '+km+' km'),el('span',null,fmt(df[0])+' easy, '+fmt(df[1])+' moderate, '+fmt(df[2])+' hard'),el('i',null,Math.abs(lat).toFixed(2)+'°'+(lat<0?'S':'N')+'  '+lon.toFixed(2)+'°E'));
+    const lat=Math.atan(Math.sinh(Math.PI*(1-2*ty/TN)))*180/Math.PI,lon=tx/TN*360-180,km=Math.round(rt*40075/TN*Math.cos(lat*Math.PI/180)),top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+    tip.textContent='';tip.append(el('b',null,top[0]||'Unnamed region'),el('span',null,fmt(seen.size)+(seen.size===1?' major trail':' major trails')+' within '+km+' km'),el('span',null,fmt(df[0])+' easy, '+fmt(df[1])+' moderate, '+fmt(df[2]+df[3])+' hard or very hard'),el('i',null,Math.abs(lat).toFixed(2)+'°'+(lat<0?'S':'N')+'  '+Math.abs(lon).toFixed(2)+'°'+(lon<0?'W':'E')));
     tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(W-tw-8,mx+R+10+tw>W?mx-R-10-tw:mx+R+10))+'px';tip.style.top=Math.max(8,Math.min(H-th-8,my-th/2))+'px'}
   let pr=0;box.addEventListener('pointermove',e=>{if(pr)return;pr=requestAnimationFrame(()=>{pr=0;probe(e)})});box.addEventListener('pointerdown',probe);box.addEventListener('pointerleave',hide);
-  const jobs=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u='/tiles/public.trails_major/'+Z+'/'+(X0+x)+'/'+(Y0+y)+'.pbf?properties=id,difficulty,collection';
+  const jobs=[];for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const u='/tiles/public.trails_major/'+Z+'/'+(X0+x)+'/'+(Y0+y)+'.pbf?properties=id,difficulty,collection';
     jobs.push(fetch(u).then(r=>r.ok?r.arrayBuffer():new ArrayBuffer(0)).then(buf=>{const a=performance.now(),L=mvt(buf);st.ms+=performance.now()-a;st.t++;st.w+=wireOf(u,buf.byteLength);
       for(const ly of L)for(const f of ly.feats){if(!f.lines.length)continue;const d=DI[f.props.difficulty]??0,l=f.lines[0],m=(l.length>>2)<<1,o={x:X0+x,y:Y0+y,e:ly.extent,l:f.lines,d,id:f.props.id??f.id,c:f.props.collection||'',mx:X0+x+l[m]/ly.extent,my:Y0+y+l[m+1]/ly.extent};
         all.push(o);ids[d].add(o.id);const k=Math.floor(o.mx/G)+','+Math.floor(o.my/G);(grid.get(k)||grid.set(k,[]).get(k)).push(o);st.f++;st.p+=f.n}read();kick()}).catch(()=>{}))}
