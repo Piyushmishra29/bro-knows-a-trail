@@ -472,6 +472,9 @@ def rivers(R, ctx):
 
 
 
+CAVES_FONT = "montserrat"
+
+
 def caves2(R, ctx):
     """Looking up from the floor of the Borra caves at the one hole of daylight; the title below, lit from above."""
     lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
@@ -486,8 +489,27 @@ def caves2(R, ctx):
         arr = np.asarray(page, np.float32); seg = np.asarray(ph, np.float32)
         h = min(ph.height, H - y0)
         arr[y0:y0 + h] = arr[y0:y0 + h] * (1 - m[:h, :, None]) + seg[:h] * m[:h, :, None]
-        t = word_img("Caves", ImageFont.truetype(DMSERIF, 600), 176)
-        ty = 178 * PX; tx = (W - t.width) // 2
+        v = ctx.get("font_variant", CAVES_FONT)
+        if v == "condensed":
+            t = word_img("CAVES", archivo(600, 62, 900), 150, track=.03)
+        elif v == "fraunces":
+            fz = ImageFont.truetype(FRAUNCES, 600); fz.set_variation_by_axes([144, 250, 0, 1])
+            t = word_img("Caves", fz, 172)
+        elif v in ("fr900", "frcaps", "frsoft", "frwonk"):
+            fz = ImageFont.truetype(FRAUNCES, 600)
+            ax = {"fr900": [144, 900, 0, 0], "frcaps": [144, 560, 0, 0], "frsoft": [144, 700, 100, 0], "frwonk": [144, 380, 50, 1]}[v]
+            fz.set_variation_by_axes(ax)
+            word = {"fr900": "CAVES", "frcaps": "CAVES", "frsoft": "Caves", "frwonk": "caves"}[v]
+            t = word_img(word, fz, {"fr900": 176, "frcaps": 172, "frsoft": 172, "frwonk": 160}[v], track={"frcaps": .18, "fr900": .02}.get(v, 0))
+        elif v == "dmitalic":
+            t = word_img("Caves", ImageFont.truetype(DMSERIF.replace("Display.ttf", "Display-Italic.ttf"), 600), 172)
+        elif v == "montserrat":
+            t = word_img("CAVES", ImageFont.truetype(brand_ttf("montserrat"), 600), 176, track=.12)
+        elif v == "wide":
+            t = word_img("CAVES", archivo(600, 125, 120), 184, track=.16)
+        else:
+            t = word_img("Caves", ImageFont.truetype(DMSERIF, 600), 176)
+        ty = 232 * PX - t.height; tx = (W - t.width) // 2
         g = (np.linspace(0, 1, t.height) ** 1.1)[:, None, None]
         lit, dim = np.array([246, 236, 214], np.float32), np.array([70, 52, 38], np.float32)
         col = lit * (1 - g) + dim * g
@@ -495,7 +517,7 @@ def caves2(R, ctx):
         arr[ty:ty + t.height, tx:tx + t.width] = arr[ty:ty + t.height, tx:tx + t.width] * (1 - al) + col * al
         uri = R.film.to_uri(Image.fromarray(arr.clip(0, 255).astype(np.uint8)), 88)
     return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
-            f'<div class="d"><p class="k">Special edition · Into the dark</p><i>Thirty-two caves, from Borra and Belum to the ice of Ladakh</i></div>'
+            f'<div class="d"><p class="k">Special edition · Bring a torch</p><i>Thirty-two places where the daylight runs out and the stories begin</i></div>'
             f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
 
 
