@@ -10,6 +10,8 @@ create table public.trail_curation as
 with base as (
   select t.id, t.country, t.collection, t.kind, t.length_km, coalesce(t.gain_m,0) gain, t.max_ele, t.min_ele,
          t.nearest_town_km, t.viewpoint_count, t.water_count, t.camp_count, t.name, t.geom,
+         -- corner-to-corner span; far more than the mapped length means only scraps of a long route exist (#150)
+         st_distance(st_point(st_xmin(t.geom), st_ymin(t.geom))::geography, st_point(st_xmax(t.geom), st_ymax(t.geom))::geography) / 1000 span_km,
          (t.name is null or t.name ~* '^(path|forest track|track|trail|footpath|unnamed|service|route|camino|sendero)( (near|to|in|from|a)\M.*)?$'
             or t.name ~* '^(unnamed|service|access|track|path|road)\M' or t.name ~* '^((\w+ ){0,3}(hiking|foot|walking) route|by ?pass)$' or t.name ~ '^[0-9 ./#~-]+( [Tt]rack)?$' or t.name ~* '^((wanderweg|av weg|weg)( nr\.?)? ?[0-9]+ ?[a-z]?|(national )?forest (development |service )?(road|route)\M.*|(fs|fr|nf|nfd|nfsr|fsr)[ -]?[0-9].*|(jeep|winter|quad|tractor|foot|nature|atv|snowmobile|ohv|horse|bike|hiking|ski) trail|trail #?[0-9]+ ?[a-z]?|indian route [0-9]+.*|rblp)$' or t.name ~* '^(untested|possible path|fixme.*|dig|>?adiexodo|camino sin salida|carrera [0-9a-z -]+|carreador .*)$' or t.name ~* '\(unnamed\)'
             or t.name ~* '^(forest trail|offbeat path|hiking path|foot ?path|mountain path|small hike|hike|trek|walk) near\M') generic,
@@ -48,6 +50,7 @@ q as (
   from f)
 select id, country, collection, generic, qual::real qual,
   case
+    when length_km > 0 and span_km > greatest(20, 3 * length_km) then 'fragment'
     -- coarse city outlines also cover hills on the edge of town, so a climb keeps a line out of the city bucket
     when urban_frac >= 0.5 and gain < 150 and (generic or urban_frac >= 0.8) then 'city'
     when notwalk then 'notwalk'
