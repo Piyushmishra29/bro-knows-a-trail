@@ -12,7 +12,10 @@
   const K=Object.fromEntries(KINDS.map(k=>[k.id,k]));
   const tag=f=>(f.tags||[])[0]||'';
   // seven shelves, matched in this order (a book sits on the first one it fits); keep in step with shelves() in db/glovebox_look.py
-  const HIMAL=f=>['High Altitude','Himalayan Valleys'].includes(tag(f))||['Nepal','Bhutan'].includes(f.country)||/himalaya/.test(f.id);
+  // Indian guides set in the mountains: the western Himalaya (Ladakh to Kumaon) or the eastern hills (Darjeeling,
+  // Sikkim, Arunachal), by the book's pin. State issues keep their own shelf, city weekend books stay with the weekends (#163)
+  const HILLS=f=>{const a=f.at||[0,0];return f.country==='India'&&!['State issue','Special edition'].includes(tag(f))&&!/^from-/.test(f.id)&&((a[1]>=29.3&&a[0]>73.3&&a[0]<81.5)||(a[1]>=27&&a[0]>=87.9))};
+  const HIMAL=f=>['High Altitude','Himalayan Valleys'].includes(tag(f))||['Nepal','Bhutan'].includes(f.country)||/himalaya/.test(f.id)||HILLS(f);
   const CASES=[
     {id:'himalaya',name:'Himalaya',hint:'Nepal, Bhutan, the high passes and the side valleys',m:f=>f.kind==='trail'&&HIMAL(f)},
     {id:'states',name:'India, state by state',hint:'One issue for every state and territory',m:f=>f.kind==='trail'&&tag(f)==='State issue',az:1},
@@ -140,36 +143,64 @@
     if(!gal){gal=document.createElement('dialog');gal.className='gal';gal.setAttribute('aria-label','Every guide');document.body.appendChild(gal)}
     const list=shuffle([...all]),cols=Math.ceil(Math.sqrt(list.length*1.3));
     gal.innerHTML=`<div class="gal-v"><div class="gal-f" style="--cols:${cols}">${list.map(f=>`<button type="button" class="gt" data-id="${esc(f.id)}" aria-label="${esc(f.title)}"><img src="${esc(f.thumb||f.mid||f.cover)}" alt="" loading="lazy" decoding="async" width="240" height="339"></button>`).join('')}</div></div>
-      <div class="gal-top"><p><b>${fmt(list.length)} guides</b><span>Drag or swipe to look around. Tap a cover.</span></p><button type="button" class="gal-x" aria-label="Close">×</button></div>
+      <div class="gal-top"><p><b>${fmt(list.length)} guides</b><span>Drag to look around, pinch to zoom, tap a cover.</span></p><div class="gal-z"><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="in" aria-label="Zoom in">+</button></div><button type="button" class="gal-x" aria-label="Close">×</button></div>
       <div class="gal-lock" hidden></div>`;
     gal.querySelector('.gal-x').onclick=()=>gal.close();
     gal.showModal();galPan();
   }
   function galPan(){
     const v=gal.querySelector('.gal-v'),fd=gal.querySelector('.gal-f'),lock=gal.querySelector('.gal-lock'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    let x=0,y=0,vx=0,vy=0,down=null,moved=0,raf=0,lastT=0,cur=null;
-    const set=(nx,ny)=>{x=Math.max(Math.min(0,v.clientWidth-fd.offsetWidth),Math.min(0,nx));y=Math.max(Math.min(0,v.clientHeight-fd.offsetHeight),Math.min(0,ny));fd.style.transform=`translate3d(${x}px,${y}px,0)`};
+    // x,y: where the field's top-left sits on screen; z: zoom. Pinch, Ctrl+wheel (trackpad pinch) and the +/- buttons change z (#163)
+    let x=0,y=0,z=1,vx=0,vy=0,moved=0,raf=0,lastT=0,cur=null,pinch=null;const pts=new Map(),ZMIN=.3,ZMAX=3;
+    const W=()=>fd.offsetWidth*z,Hh=()=>fd.offsetHeight*z;
+    // a field smaller than the screen sits in the middle; a larger one can't be dragged past its edges
+    const fit=(n,size,view)=>size<=view?(view-size)/2:Math.max(view-size,Math.min(0,n));
+    const set=(nx,ny)=>{x=fit(nx,W(),v.clientWidth);y=fit(ny,Hh(),v.clientHeight);fd.style.transform=`translate3d(${x}px,${y}px,0) scale(${z})`};
+    // zoom about a point on screen, keeping what is under it in place
+    const zoomAt=(nz,px,py)=>{nz=Math.max(ZMIN,Math.min(ZMAX,nz));const k=nz/z;z=nz;set(px-(px-x)*k,py-(py-y)*k);sharpen()};
     const ease=()=>{if(calm)return;fd.classList.add('ease');clearTimeout(ease.t);ease.t=setTimeout(()=>fd.classList.remove('ease'),550)};
     const glide=()=>{cancelAnimationFrame(raf);if(calm)return;const step=()=>{vx*=.94;vy*=.94;if(Math.hypot(vx,vy)<.3)return;const bx=x,by=y;set(x+vx,y+vy);if(x===bx&&y===by)return;raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+    // zoomed in, the 240 px covers go soft: swap in the 360 px ones for the covers on screen
+    const sharpen=()=>{clearTimeout(sharpen.t);sharpen.t=setTimeout(()=>{if(z<1.25)return;const r=v.getBoundingClientRect();
+      for(const b of fd.children){const im=b.firstElementChild;if(im.dataset.up)continue;const q=b.getBoundingClientRect();
+        if(q.right<r.left||q.left>r.right||q.bottom<r.top||q.top>r.bottom)continue;const f=byId[b.dataset.id];if(f&&f.mid){im.dataset.up=1;im.src=f.mid}}},180)};
+    const byId=Object.fromEntries(all.map(f=>[f.id,f]));
     const unlock=()=>{if(!cur)return;cur.classList.remove('lk');fd.classList.remove('has-lk');cur=null;lock.hidden=true};
     const lockOn=b=>{
       if(cur===b){open(b.dataset.id);return}
       if(cur)cur.classList.remove('lk');cur=b;b.classList.add('lk');fd.classList.add('has-lk');
-      const f=all.find(o=>o.id===b.dataset.id),im=b.querySelector('img');if(f&&f.mid&&!im.dataset.up){im.dataset.up=1;im.src=f.mid}
-      cancelAnimationFrame(raf);ease();set(v.clientWidth/2-(b.offsetLeft+b.offsetWidth/2),v.clientHeight/2-(b.offsetTop+b.offsetHeight/2));
+      const f=byId[b.dataset.id],im=b.querySelector('img');if(f&&f.mid&&!im.dataset.up){im.dataset.up=1;im.src=f.mid}
+      cancelAnimationFrame(raf);ease();set(v.clientWidth/2-(b.offsetLeft+b.offsetWidth/2)*z,v.clientHeight/2-(b.offsetTop+b.offsetHeight/2)*z);
       lock.innerHTML=`<div><h3>${esc(short(f.title))}</h3><small>${[f.pages?fmt(f.pages)+' pages':'',f.country||'',f.bytes?mb(f.bytes):''].filter(Boolean).join(' · ')}</small></div><div class="acts"><button type="button" class="btn solid" data-open="${esc(f.id)}">Open</button><a class="btn ghost" href="${esc(f.file)}" download>${DL}<span>PDF</span></a></div>`;
       lock.hidden=false};
-    v.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);down={x:e.clientX,y:e.clientY,id:e.pointerId};moved=0;vx=vy=0;lastT=e.timeStamp});
-    v.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;
-      const dx=e.clientX-down.x,dy=e.clientY-down.y;
+    const mid=()=>{const [a,b]=[...pts.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}};
+    v.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pts.size===1){moved=0;vx=vy=0;lastT=e.timeStamp}
+      if(pts.size===2){pinch={...mid(),z};moved=99;v.classList.add('drag')}});
+    v.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
+      if(pts.size>=2){p.x=e.clientX;p.y=e.clientY;if(!pinch)return;const m=mid();
+        // zoom about the fingers' midpoint and follow it as the fingers move
+        const nz=Math.max(ZMIN,Math.min(ZMAX,pinch.z*m.d/Math.max(1,pinch.d))),k=nz/z;z=nz;set(m.x-(pinch.x-x)*k,m.y-(pinch.y-y)*k);pinch.x=m.x;pinch.y=m.y;return}
+      const dx=e.clientX-p.x,dy=e.clientY-p.y;
       if(!moved&&Math.hypot(dx,dy)<6)return;
       if(!moved){try{v.setPointerCapture(e.pointerId)}catch(_){}v.classList.add('drag')}
-      const dt=Math.max(1,e.timeStamp-lastT);moved+=Math.hypot(dx,dy);vx=Math.max(-50,Math.min(50,dx*16/dt));vy=Math.max(-50,Math.min(50,dy*16/dt));lastT=e.timeStamp;set(x+dx,y+dy);down.x=e.clientX;down.y=e.clientY});
-    const up=e=>{if(!down||e.pointerId!==down.id)return;down=null;v.classList.remove('drag');if(moved)glide()};
+      const dt=Math.max(1,e.timeStamp-lastT);moved+=Math.hypot(dx,dy);vx=Math.max(-50,Math.min(50,dx*16/dt));vy=Math.max(-50,Math.min(50,dy*16/dt));lastT=e.timeStamp;set(x+dx,y+dy);p.x=e.clientX;p.y=e.clientY});
+    const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+      if(pinch){if(pts.size<2){pinch=null;vx=vy=0;sharpen()}
+        if(pts.size===1)lastT=e.timeStamp;  // the finger left behind carries on panning
+        if(!pts.size)v.classList.remove('drag');return}
+      if(!pts.size){v.classList.remove('drag');if(moved&&moved<99)glide();sharpen()}};
     v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
     v.addEventListener('click',e=>{if(moved>6){moved=0;return}const b=e.target.closest('.gt');b?lockOn(b):unlock()});
-    v.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(raf);set(x-e.deltaX,y-e.deltaY)},{passive:false});
-    gal.onkeydown=e=>{const k={ArrowLeft:[160,0],ArrowRight:[-160,0],ArrowUp:[0,160],ArrowDown:[0,-160]}[e.key];if(k){e.preventDefault();ease();set(x+k[0],y+k[1])}};
+    v.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(raf);
+      if(e.ctrlKey){zoomAt(z*Math.exp(-e.deltaY*.01),e.clientX,e.clientY);return}  // trackpad pinch arrives as Ctrl+wheel
+      set(x-e.deltaX,y-e.deltaY);sharpen()},{passive:false});
+    // Safari trackpad pinch
+    let gz=1;v.addEventListener('gesturestart',e=>{e.preventDefault();gz=z});v.addEventListener('gesturechange',e=>{e.preventDefault();zoomAt(gz*e.scale,e.clientX,e.clientY)});
+    const zb=d=>{ease();zoomAt(z*d,v.clientWidth/2,v.clientHeight/2)};
+    gal.querySelector('[data-z="in"]').onclick=()=>zb(1.4);gal.querySelector('[data-z="out"]').onclick=()=>zb(1/1.4);
+    gal.onkeydown=e=>{const k={ArrowLeft:[160,0],ArrowRight:[-160,0],ArrowUp:[0,160],ArrowDown:[0,-160]}[e.key];if(k){e.preventDefault();ease();set(x+k[0],y+k[1]);sharpen();return}
+      if(e.key==='+'||e.key==='='){e.preventDefault();zb(1.4)}else if(e.key==='-'){e.preventDefault();zb(1/1.4)}};
     // start in the middle of the field
     set((v.clientWidth-fd.offsetWidth)/2,(v.clientHeight-fd.offsetHeight)/2);
   }

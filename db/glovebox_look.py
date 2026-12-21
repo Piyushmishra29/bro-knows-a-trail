@@ -162,8 +162,12 @@ def shelves(files):
     """Seven shelves, first match wins; keep in step with CASES in web/glovebox/glovebox.js (#152)."""
     tag = lambda f: (f.get("tags") or [""])[0]
     trail = lambda f: f["kind"] == "trail" and tag(f) != "Special edition"
+    def hills(f):  # Indian guides pinned in the western or eastern Himalaya; same as HILLS in glovebox.js (#163)
+        lo, la = f.get("at") or (0, 0)
+        return (f.get("country") == "India" and tag(f) not in ("State issue", "Special edition") and not f["id"].startswith("from-")
+                and ((la >= 29.3 and 73.3 < lo < 81.5) or (la >= 27 and lo >= 87.9)))
     himal = lambda f: (tag(f) in ("High Altitude", "Himalayan Valleys") or f.get("country") in ("Nepal", "Bhutan")
-                       or "himalaya" in f["id"])
+                       or "himalaya" in f["id"] or hills(f))
     rules = [("himalaya", lambda f: f["kind"] == "trail" and himal(f)),
              ("states", lambda f: f["kind"] == "trail" and tag(f) == "State issue"),
              ("wildlife", lambda f: f["kind"] == "wildlife"),
