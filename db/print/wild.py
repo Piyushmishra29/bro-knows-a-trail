@@ -483,7 +483,12 @@ def park_book(pid, issue=1):
     import wildcover
     rx = wildcover.COVER_SP.get(pid)
     lead = sorted([x for x in sp_all if rx and re.search(rx, x["name"], re.I)], key=lambda x: -x["obs"])[:2]
-    for s0 in lead + [x for x, _, _ in stars[:3]]:
+    if pid in wildcover.PICKED:
+        cov_ph = dict(wildcover.PICKED[pid])
+        cov_u = R.photo_uri(cov_ph["thumb"], 2200, vignette=.1, fade_top=.62, fade_bottom=.8)
+        if not cov_u:
+            cov_ph = None
+    for s0 in ([] if cov_u else lead + [x for x, _, _ in stars[:3]]):
         c = (COVERS.get(str(pid)) or {}).get(str(s0["id"]))
         if c and c["photo_id"] not in wildcover.BANNED:
             ph0 = {"thumb": c["url"], "title": f"{s0['name']} in {PARK_SHORT[0]}, {when_text(c.get('observed_on'))}".rstrip(", "),

@@ -31,7 +31,7 @@ HEAD = {
     125: ("Below the", "BLUE HILLS", "serif"), 632: ("Golden langurs and", "TALL GRASS", "anton"),
     711: ("Rainforest at the", "EDGE OF INDIA", "serif"), 521: ("A sky full of", "WINGS", "serif"),
     395: ("Ghost of the", "MOUNTAINS", "wide"), 970: ("The forest that was", "SAVED", "serif"),
-    366: ("Above the", "TREELINE", "wide"), 1107: ("A valley in", "BLOOM", "serif"),
+    366: ("Where four rivers", "BEGIN", "serif"), 1107: ("A valley in", "BLOOM", "serif"),
     943: ("On foot in", "SATPURA", "anton"), 792: ("The tigers'", "RETURN", "anton"),
     301: ("Swamp deer of the", "TERAI", "serif"), 76: ("The monkey with a", "LION'S MANE", "serif"),
     684: ("Where three", "FORESTS MEET", "anton"), 281: ("Life in the", "DUNES", "wide"),
@@ -50,6 +50,26 @@ COVER_SP = {
     366: r"monal|tragopan|goral|bharal|tahr", 1107: r"monal|bharal|tahr", 711: r"hornbill|hoolock|gibbon",
     970: r"lion-tailed", 684: r"elephant", 125: r"elephant", 256: r"elephant|\btiger\b", 712: r"hornbill|elephant",
 }
+# covers picked by eye from Wikimedia Commons, where no in-park iNaturalist photo tells the story
+PICKED = {
+ 263: {
+  "title": "The Last Surviving Population of Hangul",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Last_Surviving_Population_of_Hangul.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/The_Last_Surviving_Population_of_Hangul.jpg/1920px-The_Last_Surviving_Population_of_Hangul.jpg",
+  "author": "Tahirshawl",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ 366: {
+  "title": "TirthanRiver",
+  "page": "https://commons.wikimedia.org/wiki/File:TirthanRiver.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/TirthanRiver.jpg/1920px-TirthanRiver.jpg",
+  "author": "Ankitwadhwa10",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ }
+}
+
 # cover photos seen and turned down (text in the picture, subject too small)
 BANNED = {440812042, 710216528, 617216632}
 FAMILIES = ["full", "band", "journal", "side", "duotone", "frame"]
