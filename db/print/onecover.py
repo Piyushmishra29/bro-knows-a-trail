@@ -143,6 +143,34 @@ def forts(R, ctx):
             f'<i>of India, shaped by monsoon, desert ridge and tide</i></div>{lines_html(ctx["lines"], "bottom")}{cr}{ft}')
 
 
+def glaciers(R, ctx):
+    """Refined NatGeo-inspired cover: natural OcSerif GLACIERS tucked lightly into the twilight Khumbu sky."""
+    import base64, io
+    lg, strap, cr, ft = common(R, ctx, logo_w=104, logo_top=14, centred=True)
+    bg_path = "/app/data/glaciers_cover_bg.jpg"
+    fg_path = "/app/data/glaciers_cover_fg.png"
+    bg_uri = fg_uri = ""
+    try:
+        raw_bg = fit(Image.open(bg_path).convert("RGB"), W, H, .5, .5)
+        graded = R.film.grade(raw_bg, vignette=.10, fade_top=.38, fade_bottom=.84)
+        bg_uri = R.film.to_uri(graded, 88)
+        alpha = Image.open(fg_path).convert("RGBA").split()[3].resize((W, H), Image.LANCZOS)
+        fg_im = graded.convert("RGBA")
+        fg_im.putalpha(alpha)
+        buf = io.BytesIO()
+        fg_im.save(buf, format="PNG", compress_level=6)
+        fg_uri = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+    except Exception as e:
+        import sys
+        sys.stderr.write(f"[WARN] glaciers cover fallback: {e}\n")
+    return (f'<img class="oc-bg" src="{bg_uri}">'
+            f'<div class="g-eyebrow">The Third Pole</div>'
+            f'<div class="g-title">GLACIERS</div>'
+            + (f'<img class="oc-fg" src="{fg_uri}">' if fg_uri else "")
+            + f'<div class="g-sub"><i></i><span>Of the Himalaya</span><i></i></div>'
+            f'{strap}{lg}{lines_html(ctx["lines"], "cols")}{cr}{ft}')
+
+
 def lakes(R, ctx):
     """Mirror-horizon minimalist cover: light Fraunces + italic gold serif over calm upper third."""
     lg, strap, cr, ft = common(R, ctx, logo_w=104, logo_top=14, centred=True)
@@ -911,6 +939,17 @@ CSS = r'''
 .oc-forts .oc-lines.bottom{left:12mm;right:12mm;bottom:22mm;display:flex;gap:8mm}
 .oc-forts .oc-lines.bottom li{flex:1;margin:0;border-top:.5mm solid #F2A91E;padding-top:1.6mm}
 
+/* glaciers: refined OcSerif with subtle Khumbu ridge overlap */
+.oc-glaciers .oc-bg{z-index:1}
+.oc-glaciers .g-eyebrow{position:absolute;left:0;right:0;top:84mm;text-align:center;font:normal 18pt OcSerifI;color:#F2A91E;letter-spacing:.03em;z-index:2}
+.oc-glaciers .g-title{position:absolute;left:0;right:0;top:95mm;text-align:center;font:normal 86pt/.9 OcSerif;letter-spacing:.05em;padding-left:.05em;color:#F4ECD8;z-index:2}
+.oc-glaciers .oc-fg{position:absolute;left:0;top:0;width:210mm;height:297mm;object-fit:cover;z-index:3;pointer-events:none}
+.oc-glaciers .g-sub{position:absolute;left:28mm;right:28mm;top:131mm;display:flex;align-items:center;gap:4.5mm;z-index:4}
+.oc-glaciers .g-sub i{flex:1;height:.22mm;background:rgba(244,236,216,.72);display:block}
+.oc-glaciers .g-sub span{font:700 7.6pt Montserrat;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#F4ECD8;white-space:nowrap}
+.oc-glaciers .oc-logo,.oc-glaciers .oc-strap,.oc-glaciers .oc-lines,.oc-glaciers .oc-cr,.oc-glaciers .oc-ft{z-index:4}
+.oc-glaciers .oc-lines.cols{left:12mm;right:12mm;bottom:23mm;display:flex;gap:6mm;border-top:.22mm solid rgba(244,236,216,.5);padding-top:2mm}
+.oc-glaciers .oc-lines.cols li{flex:1;text-align:center;margin:0}
 
 /* lakes: mirror-horizon minimalist */
 .oc-lakes .lk-head{position:absolute;left:16mm;right:16mm;top:46mm;text-align:center}
