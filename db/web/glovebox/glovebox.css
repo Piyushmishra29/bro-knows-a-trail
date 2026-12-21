@@ -87,7 +87,9 @@ main{padding-bottom:1rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.35rem;border-radius:.45rem;font:800 1rem/1 var(--body);text-decoration:none;border:0;cursor:pointer}
 .btn svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .btn.solid{background:#F6F3EA;color:#0E110F}.btn.solid:hover{background:#fff}
-.btn.ghost{background:rgba(246,243,234,.18);color:#F6F3EA}.btn.ghost:hover{background:rgba(246,243,234,.28)}
+.btn.ghost{background:rgba(246,243,234,.18);color:#F6F3EA}
+/* Details | View all: one button, split down the middle */
+.split{display:inline-flex;gap:1px}.split .btn{border-radius:0}.split .btn:first-child{border-radius:.45rem 0 0 .45rem}.split .btn:last-child{border-radius:0 .45rem .45rem 0}.split .btn:only-child{border-radius:.45rem}.btn.ghost:hover{background:rgba(246,243,234,.28)}
 .spot-stack{position:relative;justify-self:center;width:min(78%,17.5rem);aspect-ratio:3/4;margin:1rem 18% 1rem 0}
 .spot-pg{position:absolute;inset:0;padding:0;border:0;background:#EDE7D8;cursor:zoom-in;transform:translate(46%,-5%) rotate(6deg);box-shadow:0 30px 60px -18px rgba(0,0,0,.8);transition:transform .35s cubic-bezier(.2,.7,.3,1)}
 .spot-pg img{width:100%;height:100%;object-fit:cover;display:block}
@@ -266,3 +268,4 @@ main{padding-bottom:1rem}
 @media(hover:none){.cov .hov{display:none}}
 @media(max-width:600px){.zipl span{display:none}.vw-h .btn span{display:none}.vw-arr{display:none}.peek button{flex-basis:6rem}}
 @media(prefers-reduced-motion:reduce){.bk,.spot-pg,.cov::before,.spot-bg,.picks button,.burger span{transition:none}.viewer[open]{animation:none}.menu[open]{animation:none}}
+@media(max-width:600px){.acts .split{flex:1 1 100%}.split .btn{flex:1 1 0}}

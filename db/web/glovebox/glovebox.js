@@ -31,6 +31,7 @@
   const fmt=n=>Number(n).toLocaleString('en-IN');
   const mb=b=>b>=1048576?(b/1048576).toFixed(b>=10485760?0:1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
   const DL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>';
+  const GRID='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>';
   const INFO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
   const CH=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'m9 5 7 7-7 7':'m15 5-7 7 7 7'}"/></svg>`;
   const short=t=>t.replace(/ trail guide$/,'');
@@ -93,7 +94,7 @@
         <h1>${esc(short(f.title))}</h1>
         ${f.blurb?`<p class="blurb">${esc(f.blurb)}</p>`:''}
         <ul class="facts">${f.country?`<li>${esc(f.country)}</li>`:''}${f.pages?`<li>${fmt(f.pages)} pages</li>`:''}${f.paper?`<li>${esc(f.paper)}</li>`:''}${f.bytes?`<li>${mb(f.bytes)} PDF</li>`:''}<li>Free</li></ul>
-        <div class="acts"><a class="btn solid" href="${esc(f.file)}" download>${DL}Download</a>${f.look&&f.look.length?`<button type="button" class="btn ghost" data-look="${esc(f.id)}" data-n="0">${EYE}Look inside</button>`:''}<button type="button" class="btn ghost" data-open="${esc(f.id)}">${INFO}Details</button></div>
+        <div class="acts"><a class="btn solid" href="${esc(f.file)}" download>${DL}Download</a>${f.look&&f.look.length?`<button type="button" class="btn ghost" data-look="${esc(f.id)}" data-n="0">${EYE}Look inside</button>`:''}<span class="split"><button type="button" class="btn ghost" data-open="${esc(f.id)}">${INFO}Details</button>${f._case?`<button type="button" class="btn ghost" data-c="${esc(f._case.id)}">${GRID}View all ${fmt(f._case.items.length)}</button>`:''}</span></div>
         <div class="picks" role="group" aria-label="Spotlight picks">${picks.map((p,i)=>`<button type="button" data-spot="${i}" aria-current="${i===spot}" aria-label="Show ${esc(short(p.title))}"><img src="${esc(p.cover)}" alt="" width="120" height="160"></button>`).join('')}</div>
       </div>
       <div class="spot-stack">${pg?`<button type="button" class="spot-pg" data-look="${esc(f.id)}" data-n="${f.look.indexOf(pg)}" aria-label="Look inside ${esc(short(f.title))}"><img src="${esc(pg.src)}" alt="" width="900" height="1273"></button>`:''}<button type="button" class="spot-book" data-open="${esc(f.id)}" aria-label="${esc(f.title)}: details">${book(f,'',1.7,false)}</button></div></div>`;
