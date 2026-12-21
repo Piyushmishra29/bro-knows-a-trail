@@ -10,7 +10,6 @@
 <link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../brand/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin><link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
-<link rel="preload" href="vendor/maplibre-gl.js?v=5.24.2" as="script">
 <link rel="stylesheet" href="trips.css?v=19">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +24,7 @@
 
 <main id="main">
 <section class="hero" id="plan" aria-labelledby="hero-h">
-  <div class="tmap" id="tmap"><img class="poster" src="img/hero-m.jpg" alt="" width="1920" height="1439" fetchpriority="high"><div id="gl" aria-hidden="true"></div>
+  <div class="tmap" id="tmap"><img class="poster" src="img/hero-m.jpg" srcset="img/hero-s.jpg 820w, img/hero-m.jpg 1280w" sizes="100vw" alt="" width="1920" height="1439"><div id="gl" aria-hidden="true"></div>
     <div class="tload" id="tload" role="status"><div><p class="tl-k">Loading the route</p><p class="tl-row"><b>BLR</b><span class="tl-bar"><i id="tl-fill"></i><em id="tl-pl" aria-hidden="true"></em></span><b>CMB</b></p><p class="tl-s" id="tl-s">Getting ready</p></div></div></div>
   <div class="h-copy">
     <p class="status"><i aria-hidden="true"></i>Trip 001. February 2027, dates announced soon</p>
@@ -35,7 +34,7 @@
   </div>
   <div class="h-dock" aria-label="The plan, day by day">
     <article class="dcard" id="dcard" aria-live="polite">
-      <img id="dc-img" src="img/hero-m.jpg" alt="" width="1100" height="733">
+      <img id="dc-img" src="img/hero-s.jpg" alt="" width="1100" height="733" loading="lazy">
       <div><p class="dc-w" id="dc-w">The route</p><h2 id="dc-t">Colombo, then four towns on one coast road</h2><p id="dc-p">A short flight from Bengaluru to Colombo. We pick you up at the airport and drive south together. After that every move is a short scooter ride. Pick a day to fly there.</p>
         <p class="dc-nav"><button type="button" id="dc-prev" aria-label="Previous day">Back</button><button type="button" id="dc-next">Start with day 1</button><button type="button" id="dc-play" class="play" aria-pressed="false">Play the trip</button></p></div>
     </article>
@@ -171,6 +170,6 @@
 </footer>
 
 <script src="../surf/nav-switch.js?v=31"></script>
-<script src="trips.js?v=22"></script>
+<script src="trips.js?v=23"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body></html>

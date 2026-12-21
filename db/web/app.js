@@ -85,7 +85,11 @@ function setTheme(t,save){document.documentElement.dataset.theme=t;TH=t==='dark'
   if(save)try{localStorage.setItem('bkat.theme',t)}catch(e){}}
 const dcolOf=P=>['match',['get','difficulty'],'Moderate',P.Moderate,'Hard',P.Hard,P.Easy];
 setTheme(TH==='night'?'dark':'light');
-const map=new maplibregl.Map({container:'map',style,center:[79.5,22],zoom:4.2,maxZoom:18,maxPitch:75,pixelRatio:Math.min(window.devicePixelRatio||1,2),attributionControl:{compact:true}});
+// A browser without WebGL can't draw the map. Hand the rest of the page a stand-in that ignores every call, so the
+// lists, search and trail pages still work instead of the whole script stopping here (#166)
+const noMap=()=>{const f=new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?function*(){}:k===Symbol.toPrimitive?()=>0:k==='then'?undefined:f,apply:()=>f,construct:()=>f});return f};
+const map=(()=>{try{return new maplibregl.Map({container:'map',style,center:[79.5,22],zoom:4.2,maxZoom:18,maxPitch:75,pixelRatio:Math.min(window.devicePixelRatio||1,2),attributionControl:{compact:true}})}
+  catch(e){const m=$('#map');if(m){const p=document.createElement('p');p.className='map-off';p.textContent='This browser can\'t draw the map (WebGL is switched off). Trail lists and pages still work.';m.append(p)}return noMap()}})();
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');map.addControl(new maplibregl.GeolocateControl({}),'top-right');map.addControl(new maplibregl.ScaleControl(),'bottom-right');
 const TL=['tr-case','tr','tr-lab'],PL=['pl','pl-lab'];let hoverMk=null,selMk=[];
 map.on('load',()=>{
@@ -189,9 +193,10 @@ function savedCount(){$('#savedn').textContent=SAVED.size||''}savedCount();
 function ms(cls,cap,big,unit){const m=el('div','ms '+cls);m.append(el('i',null,cap),el('b',null,big),el('small',null,unit));return m}
 
 /* ---------- cards ---------- */
-function pic(src,alt){const i=el('img','ph');i.src=src.replace('/960px-','/500px-');i.alt='Photo near '+(alt||'this spot');i.loading='lazy';i.onerror=()=>i.remove();return i}
+// Wikimedia photos load without credentials, so its tracking cookies are neither sent nor stored (#166)
+function pic(src,alt){const i=el('img','ph');i.crossOrigin='anonymous';i.src=src.replace('/960px-','/500px-');i.alt='Photo near '+(alt||'this spot');i.loading='lazy';i.onerror=()=>i.remove();return i}
 function gallery(B,ph){if(!ph||!ph.length)return;B.append(el('h4',null,'Photos from around here'));const g=el('div','gal');
-  for(const p of ph){const f=el('figure'),a=el('a'),i=el('img');a.href=p.page;a.target='_blank';a.rel='noopener';i.src=p.thumb;i.alt=p.title;i.loading='lazy';a.append(i);
+  for(const p of ph){const f=el('figure'),a=el('a'),i=el('img');a.href=p.page;a.target='_blank';a.rel='noopener';i.crossOrigin='anonymous';i.src=p.thumb;i.alt=p.title;i.loading='lazy';a.append(i);
     f.append(a,el('figcaption',null,`${p.author}, ${p.license}`));g.append(f)}
   B.append(g,el('div','note','Photos are from Wikimedia Commons, taken near this spot by the people credited and shared under free licences. Click a photo for its source page. They may not show the trail itself.'))}
 /* ---------- trail plate: the route shape drawn in our own style, with a mini elevation profile ---------- */
@@ -443,7 +448,7 @@ function drawHome(){const L=$('#land');if(L.dataset.done||!S.areas.length)return
     h.append(el('b',null,c.name),el('span',null,`${c.collection}. ${c.km} km, ${fmt(c.gain)} m of climb, about ${hrs(c.hours)}`));S_.href='#t/'+c.id;
     const cnt={};fs.forEach(f=>cnt[f.kind]=(cnt[f.kind]||0)+1);const ch=el('div','wchips');for(const k of ['water','shelter','camp','stay','view'])if(cnt[k]){const s=el('span','chip');s.append(el('i'),`${cnt[k]} ${FKN[k][cnt[k]>1?1:0]}`);s.firstChild.style.background=FK[k][1];ch.append(s)}
     S_.append(h,chart(r.profile,DC[c.difficulty]||DC.Hard,fs),ch,el('span','more-link','Open this trail'));S_.hidden=false}).catch(()=>{})}
-const usedPh=new Set();let phQ=Promise.resolve();function pickPhoto(b,p){phQ=phQ.then(()=>api('box_photos',{x1:p.b[0],y1:p.b[1],x2:p.b[2],y2:p.b[3]})).then(a=>{const ph=a.find(x=>!usedPh.has(x.thumb));if(!ph)return;usedPh.add(ph.thumb);const i=el('img');i.src=ph.thumb.replace('/960px-','/500px-');i.alt='';i.title=`Photo: ${ph.author||'Wikimedia Commons'}, ${ph.license||''}`;i.onload=()=>b.querySelector('svg')?.remove();i.onerror=()=>i.remove();b.prepend(i)}).catch(()=>{})}
+const usedPh=new Set();let phQ=Promise.resolve();function pickPhoto(b,p){phQ=phQ.then(()=>api('box_photos',{x1:p.b[0],y1:p.b[1],x2:p.b[2],y2:p.b[3]})).then(a=>{const ph=a.find(x=>!usedPh.has(x.thumb));if(!ph)return;usedPh.add(ph.thumb);const i=el('img');i.crossOrigin='anonymous';i.src=ph.thumb.replace('/960px-','/500px-');i.alt='';i.title=`Photo: ${ph.author||'Wikimedia Commons'}, ${ph.license||''}`;i.onload=()=>b.querySelector('svg')?.remove();i.onerror=()=>i.remove();b.prepend(i)}).catch(()=>{})}
 function thumbAt(lon,lat,z){const W=320,H=240,svg=sv('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'xMidYMid slice'}),L=mx(lon,z)-W/2,T=my(lat,z)-H/2;
   for(let tx=Math.floor(L/256);tx<=Math.floor((L+W)/256);tx++)for(let ty=Math.floor(T/256);ty<=Math.floor((T+H)/256);ty++)svg.append(sv('image',{href:`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`,x:tx*256-L,y:ty*256-T,width:256.5,height:256.5}));return svg}
 let rmDone=false,RB=[],rbQ=0;function regionMarkers(){if(rmDone)return;rmDone=true;for(const a of [...S.areas].sort((x,y)=>y.trails-x.trails)){if(/area$|scouted/i.test(a.collection)||!a.trails)continue;const b=el('button','rb',fmt(a.trails));b.append(el('small',null,a.collection));b.title=`${a.collection}: ${fmt(a.trails)} trails, ${fmt(a.trail_km)} km`;
@@ -527,7 +532,7 @@ function sectionNav(B){const hs=[...B.querySelectorAll('h4')];if(hs.length<3)ret
   hs.forEach(h=>{const b=el('button',null,h.textContent.replace(/ from around here| at the start|On and near this trail/,m=>m==='On and near this trail'?'Places':''));b.onclick=()=>$('#panel').scrollTo({top:h.offsetTop-nav.offsetHeight-12,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});nav.append(b)});
   B.querySelector('.acts').after(nav)}
 function poi(p){const d=el('div','poi'),k=KI[p.kind]||KI.place,w=el('div');w.append(el('b',null,p.name||'Unnamed'),el('small',null,[k[1],p.ele!=null?fmt(p.ele)+' m':'',p.dist_km!=null?p.dist_km+' km away':''].filter(Boolean).join(', ')));d.append(el('div','ic',k[0]),w);d.onclick=()=>location.hash='p/'+p.id;return d}
-function hero(svg,title,crumb,stone,ph){const h=el('div','hero'+(ph?' hasph':'')),b=el('button','back','Back'),t=el('div','t'),w=el('div');b.prepend('‹ ');b.onclick=()=>location.hash='';if(ph){const i=el('img','hph');i.src=ph.thumb;i.alt='Photo near '+title;i.onerror=()=>{i.remove();h.classList.remove('hasph')};const c=el('a','cred',`Photo: ${ph.author||'Wikimedia Commons'}, ${ph.license||''}`);c.href=ph.page;c.target='_blank';c.rel='noopener';h.append(i,c);svg.classList.add('inset')}h.append(svg,b);if(stone){stone.classList.add('inline');t.append(stone)}
+function hero(svg,title,crumb,stone,ph){const h=el('div','hero'+(ph?' hasph':'')),b=el('button','back','Back'),t=el('div','t'),w=el('div');b.prepend('‹ ');b.onclick=()=>location.hash='';if(ph){const i=el('img','hph');i.crossOrigin='anonymous';i.src=ph.thumb;i.alt='Photo near '+title;i.onerror=()=>{i.remove();h.classList.remove('hasph')};const c=el('a','cred',`Photo: ${ph.author||'Wikimedia Commons'}, ${ph.license||''}`);c.href=ph.page;c.target='_blank';c.rel='noopener';h.append(i,c);svg.classList.add('inset')}h.append(svg,b);if(stone){stone.classList.add('inline');t.append(stone)}
   w.append(el('h1',null,title),el('div','crumb',crumb));t.append(w);h.append(t);return h}
 function show(node){setView('detail');const D=$('#detail');D.textContent='';D.append(node);$('#panel').scrollTop=0}
 const WX=c=>c===0?'Clear':c<4?'Some cloud':c<50?'Fog':c<58?'Drizzle':c<68?'Rain':c<78?'Snow':c<83?'Showers':c<87?'Snow showers':'Thunderstorm';

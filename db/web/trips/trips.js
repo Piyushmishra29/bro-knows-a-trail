@@ -53,7 +53,7 @@
   const CITY={ph:[['img/col/green.jpg','Galle Face Green and the city towers'],['img/col/mosque.jpg','The Red Mosque in Pettah'],['img/col/dusk.jpg','The old parliament building at dusk']],
     facts:['The biggest city in Sri Lanka and its commercial capital. The official capital, Sri Jayawardenepura Kotte, is the suburb next door.','The Lotus Tower is about 350 m tall, the tallest tower in South Asia.','Galle Face Green, the seafront lawn, fills with kites and food carts at sunset.'],
     food:['img/col/kottu.jpg','The dish to know: kottu roti','Flatbread chopped on a hot griddle with vegetables, egg and curry. You hear it before you see it.']};
-  const OVER={w:'The route',t:'Colombo, then four towns on one coast road',p:'A short flight from Bengaluru to Colombo, the drive south together, then scooters and tuk-tuks between four surf towns. Play the trip, or pick a day.',img:'img/hero-m.jpg'};
+  const OVER={w:'The route',t:'Colombo, then four towns on one coast road',p:'A short flight from Bengaluru to Colombo, the drive south together, then scooters and tuk-tuks between four surf towns. Play the trip, or pick a day.',img:'img/hero-s.jpg'};  /* the small card needs only the phone-size photo (#166) */
 
   /* ---------- day strip and card ---------- */
   const strip=$('#dstrip'),card=$('#dcard');let cur=-1;
@@ -132,7 +132,9 @@
   const air=n=>{if(map&&map.getSource('air'))map.getSource('air').setData({type:'Feature',geometry:{type:'LineString',coordinates:FL.slice(0,Math.max(2,Math.round(n*FL.length)))}})};
   /* the vehicle that makes each move: plane, bus, scooter or tuk-tuk. Loaded after the map; ride(null) puts it away */
   let relief=()=>{},veh=null,rideId=0;
-  const vehMod=calm?Promise.resolve(null):import('./veh.js?v=2').catch(()=>null);
+  // the vehicle models (570 KB) wait for the page to finish loading, so the headline and photo come first (#166)
+  const afterLoad=()=>new Promise(r=>document.readyState==='complete'?r():addEventListener('load',()=>r(),{once:true}));
+  const vehMod=calm?Promise.resolve(null):afterLoad().then(()=>import('./veh.js?v=2')).catch(()=>null);
   function ride(k,cs,dur,wait,tick){const id=++rideId;if(!k){if(veh)veh.hide();return}if(tick&&!veh)tick(1);vehReady.then(()=>{if(id!==rideId||!veh)return;veh.run(k,cs,dur,wait,tick)})}
   let vehOK,vehReady=new Promise(r=>vehOK=r);
   const TL=$('#tload'),step=(n,t)=>{if(!TL)return;$('#tl-fill').style.transform=`scaleX(${n})`;$('#tl-pl').style.left=n*100+'%';if(t)$('#tl-s').textContent=t;if(n>=1)TL.classList.add('done')};
@@ -216,7 +218,7 @@
   (function(){const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl'))){step(1);return}step(.15,'Fetching the map');
     const go=()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/maplibre-gl.css?v=5.24.2';document.head.append(l);
       const s=document.createElement('script');s.src='vendor/maplibre-gl.js?v=5.24.2';s.onload=boot;s.onerror=()=>step(1);document.head.append(s)};
-    go()})();
+    afterLoad().then(go)})();  /* #166: was go() straight away, alongside a preload in <head> */
 
   /* ---------- departures ---------- */
   const board=$('#board-rows');
