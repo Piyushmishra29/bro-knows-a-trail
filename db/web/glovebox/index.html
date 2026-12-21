@@ -11,13 +11,14 @@
 <link rel="icon" href="../brand/favicon-cream-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../brand/app-icon-180.png">
 <meta name="theme-color" content="#0E110F">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("bkat.theme")||"dark"}catch(e){}</script>
-<link rel="stylesheet" href="glovebox.css?v=17">
+<link rel="preload" href="../brand/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="glovebox.css?v=19">
+<script>window.GBF=fetch('files.json',{cache:'no-cache'});/* start the book list while the page loads (#165) */</script>
 </head>
 <body>
 <a class="skip" href="#shelves">Skip to the downloads</a>
 <header class="top" id="top">
   <a class="brand" href="./" aria-label="Glovebox by Bro Knows A Spot, home"><img src="../brand/logo-cream.svg" alt="Bro Knows A Spot" width="168" height="20"><span>Glovebox</span></a>
-  <label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">Search downloads</span><input id="q" type="search" placeholder="Search guides, places, countries" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
   <nav class="sites" aria-label="Our other sites">
     <a href="https://trails.broknowsaspot.online/">Trail maps</a>
     <a href="https://wildlife.broknowsaspot.online/">Wildlife</a>
@@ -45,7 +46,7 @@
 </dialog>
 
 <main>
-  <section class="spot" id="hero" aria-label="Spotlight"></section>
+  <section class="spot" id="hero" aria-label="Spotlight"><div class="spot-in pad"><div class="hero-t"><h1>Print it. Keep it in the glovebox.</h1><p class="sum">311 free guides from 41 countries</p><div class="acts"><button type="button" class="btn solid" data-rand><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r=".6"></circle><circle cx="15" cy="15" r=".6"></circle><circle cx="15" cy="9" r=".6"></circle><circle cx="9" cy="15" r=".6"></circle><circle cx="12" cy="12" r=".6"></circle></svg>Surprise me</button><button type="button" class="btn ghost" data-all><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"></rect></svg>View all 311</button><button type="button" class="btn ghost" data-map><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>Browse the map</button></div><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="vh">Search downloads</span><input id="q" type="search" placeholder="Search 311 guides and places" autocomplete="off"><kbd aria-hidden="true">/</kbd></label></div></div></section><!-- drawn before the script so the headline paints at once; the script redraws it with live counts (#165) -->
   <nav class="kinds pad" id="kinds" aria-label="Shelves"></nav>
   <div class="lib" id="shelves"></div>
   <section class="how pad" id="how" aria-labelledby="how-h">
@@ -88,7 +89,7 @@
     <a class="totop" href="#top">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></a>
   </div>
 </footer>
-<script src="glovebox.js?v=20"></script>
+<script src="glovebox.js?v=22"></script>
 <script src="../surf/nav-switch.js?v=31" defer></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://trails.broknowsaspot.online/stats/count" async src="https://trails.broknowsaspot.online/stats/count.js"></script>
 </body>

@@ -107,8 +107,13 @@
     const q=cases.map(c=>[...c.items]),wall=[];
     while(wall.length<all.length)for(const c of q)if(c.length)wall.push(c.shift());
     const lands=new Set(all.map(f=>f.country).filter(Boolean)).size;
-    $('#hero').innerHTML=`<div class="wall" aria-hidden="true"><div class="wall-in"><div class="wall-g">${wall.map((f,i)=>`<button type="button" class="wt" tabindex="-1" data-open="${esc(f.id)}" style="--i:${Math.min(i,60)}"><img src="${esc(f.thumb||f.cover)}" alt="" width="240" height="339" decoding="async"${i>59?' loading="lazy"':''}><span>${esc(short(f.title))}</span></button>`).join('')}</div></div></div>
-      <div class="spot-in pad"><div class="hero-t">
+    const W=`<div class="wall" aria-hidden="true"><div class="wall-in"><div class="wall-g">${wall.map((f,i)=>`<button type="button" class="wt" tabindex="-1" data-open="${esc(f.id)}" style="--i:${Math.min(i,60)}"><img src="${esc(f.thumb||f.cover)}" alt="" width="240" height="339" decoding="async"${i>59?' loading="lazy"':''}><span>${esc(short(f.title))}</span></button>`).join('')}</div></div></div>`;
+    // the headline is already in the page (#165): keep it, so it paints once, and only fill in the wall and live counts
+    const T=$('#hero .hero-t');
+    if(T){$('#hero .wall')?.remove();$('#hero').insertAdjacentHTML('afterbegin',W);
+      T.querySelector('.sum').textContent=`${fmt(all.length)} free guides from ${fmt(lands)} countries`;
+      const va=T.querySelector('[data-all]');va.lastChild.nodeValue=`View all ${fmt(all.length)}`;}
+    else $('#hero').innerHTML=W+`<div class="spot-in pad"><div class="hero-t">
         <h1>Print it. Keep it in the glovebox.</h1>
         <p class="sum">${fmt(all.length)} free guides from ${fmt(lands)} countries</p>
         <div class="acts"><button type="button" class="btn solid" data-rand>${DICE}Surprise me</button><button type="button" class="btn ghost" data-all>${GRID}View all ${fmt(all.length)}</button><button type="button" class="btn ghost" data-map>${PIN}Browse the map</button></div>
@@ -247,7 +252,7 @@
   function open(id){
     const f=all.find(x=>x.id===id),d=$('#sheet');if(!f){st.b='';writeHash();return}
     const more=(f._case?f._case.items:[]).filter(x=>x!==f);
-    d.innerHTML=`<div class="sh-top"><div class="spot-bg" style="background-image:url('${esc(f.cover)}')"></div><div class="sh-book" role="img" aria-label="Cover of ${esc(f.title)}">${book(f,'',1.2,false)}</div><div>
+    d.innerHTML=`<div class="sh-top"><div class="spot-bg" style="background-image:url('${esc(f.mid||f.cover)}')"></div><div class="sh-book" role="img" aria-label="Cover of ${esc(f.title)}">${book(f,'',1.2,false)}</div><div>
         <p class="of">${esc((K[f.kind]||{one:'Guide'}).one)}${f._case?` · ${esc(f._case.name)}`:''}</p>
         <h2 id="sheet-h">${esc(short(f.title))}</h2>
         <div class="acts"><a class="btn solid" href="${esc(f.file)}" download>${DL}Download free</a>${f.look&&f.look.length?`<button type="button" class="btn ghost" data-look="${esc(f.id)}" data-n="0">${EYE}Look inside</button>`:''}<a class="btn ghost" href="${esc(f.file)}" target="_blank" rel="noopener">Read online</a><button type="button" class="btn ghost" data-share="${esc(f.id)}">${SHARE}<span>Share</span></button>${f.url?`<a class="btn ghost" href="${esc(f.url)}">${MAPLAB[f.kind]||'Trail map'}</a>`:''}</div></div></div>
@@ -352,7 +357,7 @@
 
   readHash();$('#q').value=st.q;
   let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{st.q=e.target.value;draw();if(st.q)toFind()},140)};
-  Promise.all([fetch('files.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('zips.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([list,z])=>{ZIPS=z&&typeof z==='object'?z:{};
+  Promise.all([(window.GBF||fetch('files.json',{cache:'no-cache'})).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('zips.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([list,z])=>{ZIPS=z&&typeof z==='object'?z:{};
     all=(Array.isArray(list)?list:[]).filter(f=>f&&f.title&&f.file).map(f=>({...f,_h:[f.title,f.region,f.country,f.blurb,(f.tags||[]).join(' '),K[f.kind]?.one].join(' ').toLowerCase()}));
     shelve();hero();draw();footer();ld();
     if(st.b)open(st.b);
