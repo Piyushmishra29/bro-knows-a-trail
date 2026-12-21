@@ -1369,3 +1369,230 @@ PHOTOS.update({
 PHOTOS["weird-extreme-india"] = {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lonar_Crater_d8_1.JPG/1920px-Lonar_Crater_d8_1.JPG", "page": "https://commons.wikimedia.org/wiki/File:Lonar_Crater_d8_1.JPG", "title": "Lonar Crater d8 1", "author": "Dupisingh", "license": "CC BY-SA 3.0", "source": "Wikimedia Commons"}
 
 PHOTOS["bhutan-dragon-paths"]["author"] = "Christopher Michel"
+
+def vint2(word, font, colour, kicker, head, deck, layout="classic", width=186, grade="kodak", zoom=1.0, fx=.5, fy=.5, mask=None,
+          wy=None, align="center", text="#F7F1E4", kc="#F2A91E", ink=CREAM, track=0.0, head_pt=25, top=.4, fade=.8, vs_pos=None, vl_pos=None):
+    """The vintage family with its own layouts: classic (word at the head), foot (word at the foot, story up top),
+    mid (word across the middle), stack (word on several lines, flush left or right), corner (word bottom-left),
+    plate (the photograph set into a paper page like a printed plate), paperfoot (photo fading into paper, word printed
+    on the paper) and story (no big word: the headline leads)."""
+    PAPER = (236, 224, 198)
+    def design(R, ctx):
+        lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=76, centred=True, logo_top=10)
+        if layout == "paperfoot":
+            cr, ft = common(R, ctx, ink="#2E2118")[2:]
+        th_ = ctx.get("thumb") or ""
+        im = Image.open(th_).convert("RGB") if th_.startswith("/app/") else (R.photo_img(th_, 2400) if th_ else None)
+        uri = ""; ty_mm = 0; wh_mm = 0
+        if im is not None:
+            fo, ax = VFONTS[font]
+            if layout == "plate":
+                X0, Y0, PW, PH = 12 * PX, 28 * PX, 186 * PX, 158 * PX
+            else:
+                X0, Y0, PW, PH = 0, 0, W, H
+            sc = max(PW / im.width, PH / im.height) * zoom
+            ph = im.resize((int(im.width * sc) + 1, int(im.height * sc) + 1), Image.LANCZOS)
+            x = int(min(max(fx * ph.width - PW / 2, 0), ph.width - PW)); y = int(min(max(fy * ph.height - PH / 2, 0), ph.height - PH))
+            a = np.asarray(ph.crop((x, y, x + PW, y + PH)), np.float32)
+            f = ImageFont.truetype(brand_ttf("archivo") if fo == "archivo" else fo, 600)
+            if ax:
+                f.set_variation_by_axes(ax)
+            ws = [word_img(w_, f, width, track) for w_ in word.split("\n")] if layout != "story" else []
+            gap = int(1.6 * PX); tot = sum(t.height for t in ws) + gap * max(len(ws) - 1, 0); wh_mm = tot / PX
+            ty_mm = {"classic": 33, "stack": 33, "mid": wy or 120, "plate": 190, "foot": 266 - wh_mm, "corner": 266 - wh_mm,
+                     "paperfoot": 268 - wh_mm}.get(layout, wy or 33) if wy is None or layout in ("foot", "corner", "paperfoot", "plate") else wy
+            def paint(arr, x0=0, y0=0):
+                al = np.zeros(arr.shape[:2], np.float32); yy = int(ty_mm * PX) - y0
+                for t in ws:
+                    xx = {"left": 12 * PX, "right": W - 12 * PX - t.width}.get(align, (W - t.width) // 2) - x0
+                    tt = np.asarray(t, np.float32) / 255
+                    y1, y2 = max(yy, 0), min(yy + t.height, arr.shape[0]); x1, x2 = max(xx, 0), min(xx + t.width, arr.shape[1])
+                    if y2 > y1 and x2 > x1:
+                        al[y1:y2, x1:x2] = np.maximum(al[y1:y2, x1:x2], tt[y1 - yy:y2 - yy, x1 - xx:x2 - xx])
+                    yy += t.height + gap
+                if mask:
+                    al *= _sky_mask(arr, mask, int((ty_mm + wh_mm) * PX) - y0 + 2)
+                return arr * (1 - al[..., None]) + np.array(colour, np.float32) * al[..., None]
+            if layout == "plate":
+                a = np.asarray(_vintage(a, **GRADES[grade]), np.float32)
+                pg = np.empty((H, W, 3), np.float32); pg[:] = PAPER
+                pg[Y0 - 3:Y0 + PH + 3, X0 - 3:X0 + PW + 3] = (58, 42, 28); pg[Y0:Y0 + PH, X0:X0 + PW] = a
+                page = Image.fromarray(paint(pg).clip(0, 255).astype(np.uint8))
+            else:
+                if layout != "paperfoot":
+                    a = paint(a)
+                a = np.asarray(_vintage(a, **GRADES[grade]), np.float32)
+                if layout == "paperfoot":
+                    r_ = np.clip((np.arange(H, dtype=np.float32) / H - .58) / .16, 0, 1)[:, None, None]
+                    a = paint(a * (1 - r_) + np.array(PAPER, np.float32) * r_)
+                page = _fade(Image.fromarray(a.clip(0, 255).astype(np.uint8)), top=top, bottom=0 if layout == "paperfoot" else fade, frac=.3)
+            uri = R.film.to_uri(page, 88)
+        lines = "".join(f'<li><b>{esc(t)}</b><span>{esc(sub)}</span></li>' for t, sub in ctx["lines"][:3])
+        side = "right:12mm;left:auto;text-align:right" if align == "right" else "left:12mm"
+        vs = {"classic": "bottom:31mm", "mid": "bottom:31mm", "foot": "top:36mm", "corner": f"bottom:{297 - ty_mm + 4:.0f}mm",
+              "stack": f"top:{ty_mm + wh_mm + 5:.0f}mm;{side}", "plate": f"top:{ty_mm + wh_mm + 4:.0f}mm",
+              "paperfoot": f"bottom:{297 - ty_mm + 3:.0f}mm", "story": "top:40mm;width:150mm"}[layout]
+        vl = {"foot": "top:36mm;bottom:auto", "corner": "top:36mm;bottom:auto", "plate": f"top:{ty_mm + wh_mm + 4:.0f}mm;bottom:auto",
+              "paperfoot": f"bottom:{297 - ty_mm + 3:.0f}mm", "stack": ("left:12mm;right:auto;text-align:left;bottom:31mm" if align == "right" else "bottom:31mm")}.get(layout, "bottom:31mm")
+        vs = vs_pos or vs; vl = vl_pos or vl
+        sw = (f'<div style="position:absolute;left:12mm;top:33mm;font:800 8pt Archivo;letter-spacing:.5em;color:{kc}">{esc(word)}</div>'
+              if layout == "story" else "")
+        return (f'<img class="oc-bg" src="{uri}">{strap}{lg}{sw}'
+                f'<div class="vs" style="{vs};color:{text};border-color:{text}"><p class="k" style="color:{kc}">{esc(kicker)}</p>'
+                f'<div class="hd" style="font-size:{head_pt}pt">{esc(head)}</div><p>{esc(deck)}</p></div>'
+                f'<ul class="oc-lines vl" style="{vl};color:{text}">{lines}</ul>{cr}{ft}')
+    design.__name__ = "vint"
+    return design
+
+INK = "#2E2118"
+# polish pass: the weakest older covers, each in a layout of its own
+DESIGNS.update({
+    "from-goa": vint2("AMBOLI", "condensed", (246, 240, 222), "From the city · Monsoon weekends from Goa", "When the ghats turn green",
+        "Amboli, Chorla, the forests above Dudhsagar and the beaches between the storms", layout="story", head_pt=46, grade="faded", top=.7),
+    "assam": vint2("ASSAM", "condensed", (240, 214, 170), "India · Assam", "The great river",
+        "Majuli, the Brahmaputra's sandbars and the hills along the north bank", layout="foot", width=186, grade="kodak", top=.75),
+    "from-pune": vint2("PUNE", "anton", (166, 50, 28), "From the city · Sahyadri forts", "Forts within reach",
+        "Rajgad, Torna, Sinhagad and the Sahyadri weekends within 150 km of the city", width=140, grade="faded", mask=_BLUE),
+    "china-south": vint2("Huang\nshan", "italic", (250, 246, 236), "China · South and Hong Kong", "Ridges of south China",
+        "Huangshan's granite, the grass ridges of Wugong and the Hong Kong trails", layout="stack", align="left", width=110, grade="faded", vs_pos="bottom:31mm", vl_pos="top:36mm;bottom:auto"),
+    "indonesia-east": vint2("PAPUA", "anton", (52, 40, 28), "Indonesia · Maluku and Papua", "Into the highlands",
+        "The Baliem valley, its honai villages and the spice islands of Maluku", layout="paperfoot", width=150, grade="kodak", ink=CREAM, text=INK, kc="#8A3A1C"),
+    "malaysia-peninsula": vint2("TAMAN\nNEGARA", "condensed", (236, 168, 72), "Malaysia · The peninsula", "Rainforest of the Main Range",
+        "Taman Negara, the Cameron Highlands and the long walk up Gunung Tahan", layout="stack", align="right", width=96, grade="faded", vs_pos="bottom:31mm;left:12mm", vl_pos="bottom:31mm;right:12mm;left:auto;text-align:right"),
+    "philippines-south": vint2("APO", "anton", (250, 244, 228), "Philippines · Visayas and Mindanao", "Up the highest peak",
+        "Mount Apo, the Chocolate Hills and the volcanoes of the south", layout="mid", wy=178, width=112, grade="kodak", vs_pos="top:36mm", vl_pos="top:36mm;bottom:auto"),
+    "karnataka": vint2("KARNATAKA", "condensed", (34, 62, 38), "India · Karnataka", "Hikes in the Western Ghats",
+        "Kudremukh, Kodachadri and the grass hills of the Malnad", layout="paperfoot", width=186, grade="faded", text=INK, kc="#8A3A1C"),
+    "madhya-pradesh": vint2("CENTRAL\nINDIA", "condensed", (58, 42, 28), "India · Madhya Pradesh", "Walks in the heart of India",
+        "Pachmarhi's gorges, Bhimbetka's painted rocks and the Satpura hills", layout="stack", align="left", width=120, grade="faded"),
+    "meghalaya": vint2("Waterfalls", "italic", (246, 240, 224), "India · Meghalaya", "Hikes to the falls",
+        "Nohkalikai, the Seven Sisters and the gorges of the Khasi hills", layout="foot", width=186, grade="faded", top=.75),
+    "kerala-south": vint2("AGASTHYAMALA", "condensed", (30, 44, 62), "Regional · South Kerala", "Where the Ghats end",
+        "Agasthyarkoodam, Ponmudi and the hills of Gavi", grade="faded"),
+    "gujarat": vint2("GIRNAR", "wide", (250, 240, 220), "India · Gujarat", "Ten thousand steps",
+        "Girnar at dawn, Saputara, Pavagadh and the forest of the last lions", layout="mid", wy=128, width=170, grade="faded"),
+    "place-gokarna": vint2("GOKARNA", "condensed", (250, 244, 228), "Places · Uttara Kannada", "A temple town with beaches",
+        "Five beaches on one coastal walk, and the black rocks of Yana", layout="corner", align="left", width=150, grade="kodak", top=.7),
+    "place-weekends-chennai": vint2("CHENNAI", "condensed", (28, 44, 66), "Weekends · Tamil Nadu", "Weekends out of Chennai",
+        "Rock temples on the sea, a lagoon of flamingos, a French town and a holy mountain", width=150, grade="kodak", fx=.7),
+})
+
+PHOTOS.update({
+ "from-goa": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Amboli_ghat%2C_sun_rays.jpg/1920px-Amboli_ghat%2C_sun_rays.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amboli_ghat,_sun_rays.jpg",
+  "title": "Amboli ghat, sun rays",
+  "author": "Yashhegde",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "assam": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Boatman_at_Majuli.jpg/1920px-Boatman_at_Majuli.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Boatman_at_Majuli.jpg",
+  "title": "Boatman at Majuli",
+  "author": "Shikhers",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "from-pune": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/...._Rajgad_16.JPG/1920px-...._Rajgad_16.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:...._Rajgad_16.JPG",
+  "title": "...",
+  "author": "Abhijeet Safai",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "from-nashik": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Hariharfort.jpg/1920px-Hariharfort.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hariharfort.jpg",
+  "title": "Hariharfort",
+  "author": "Ccmarathe",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "china-south": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/20230903_Huangshan.jpg/1920px-20230903_Huangshan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20230903_Huangshan.jpg",
+  "title": "20230903 Huangshan",
+  "author": "Yumeto",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "indonesia-east": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/20170905_Papouasie_Baliem_valley_3.jpg/1920px-20170905_Papouasie_Baliem_valley_3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20170905_Papouasie_Baliem_valley_3.jpg",
+  "title": "20170905 Papouasie Baliem valley 3",
+  "author": "Lasthib",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "malaysia-peninsula": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Cameron_Highlands%2C_Malaysia%2C_Waterfall.jpg/1920px-Cameron_Highlands%2C_Malaysia%2C_Waterfall.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cameron_Highlands,_Malaysia,_Waterfall.jpg",
+  "title": "Cameron Highlands, Malaysia, Waterfall",
+  "author": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "philippines-south": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Philippines_Highest_Summit.jpg/1920px-Philippines_Highest_Summit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Philippines_Highest_Summit.jpg",
+  "title": "Philippines Highest Summit",
+  "author": "Margareth16",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "karnataka": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Kuduremukha-NationalPark_Grassland.jpg/1920px-Kuduremukha-NationalPark_Grassland.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuduremukha-NationalPark_Grassland.jpg",
+  "title": "Kuduremukha-NationalPark Grassland",
+  "author": "Manu gangadhar",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "madhya-pradesh": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/..._Handi_Khoh_%289933731704%29.jpg/1920px-..._Handi_Khoh_%289933731704%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:..._Handi_Khoh_(9933731704).jpg",
+  "title": "..",
+  "author": "Dinesh Valke from Thane, India",
+  "license": "CC BY-SA 2.0",
+  "source": "Wikimedia Commons"
+ },
+ "meghalaya": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Nohkalikai_falls_bikash.jpg/1920px-Nohkalikai_falls_bikash.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nohkalikai_falls_bikash.jpg",
+  "title": "Nohkalikai falls bikash",
+  "author": "Bikash9c",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "goa": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Cabo_da_Rama_Fort%2C_South_Goa.jpg/1920px-Cabo_da_Rama_Fort%2C_South_Goa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cabo_da_Rama_Fort,_South_Goa.jpg",
+  "title": "Cabo da Rama Fort, South Goa",
+  "author": "Rupeshsarkar",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "kerala-south": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Agasthyarkoodam_4.jpg/1920px-Agasthyarkoodam_4.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Agasthyarkoodam_4.jpg",
+  "title": "Agasthyarkoodam 4",
+  "author": "Sai Nath Jayan",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "gujarat": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Beautiful_moonrise_over_clouds_at_girnar_mountain.jpeg/1920px-Beautiful_moonrise_over_clouds_at_girnar_mountain.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Beautiful_moonrise_over_clouds_at_girnar_mountain.jpeg",
+  "title": "Beautiful moonrise over clouds at girnar mountain",
+  "author": "Jay jadeja",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ }
+})
+
+PHOTOS["from-pune"]["title"] = "Rajgad 16"
+PHOTOS["madhya-pradesh"]["title"] = "Handi Khoh"
+for _k in ("from-nashik", "goa"):  # kept their old covers
+    PHOTOS.pop(_k, None)
