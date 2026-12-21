@@ -75,7 +75,8 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS collection_stats_mv AS SELECT * FROM coll
 CREATE UNIQUE INDEX IF NOT EXISTS collection_stats_mv_key ON collection_stats_mv (country, collection);
 REFRESH MATERIALIZED VIEW collection_stats_mv;
 -- stored worldwide trail list (#125); exists once perf_125.sql has run
-DO $$ BEGIN PERFORM refresh_explore_world(); EXCEPTION WHEN undefined_function THEN NULL; END $$;
+-- and the region menu (#126): refresh_site_lists() rebuilds all of them once perf_126.sql has run
+DO $$ BEGIN PERFORM refresh_site_lists(); EXCEPTION WHEN undefined_function THEN PERFORM refresh_explore_world(); END $$;
 ANALYZE;
 """)
 sys.stderr.write(f"places {len(places)} trails {len(trails)}\n")
