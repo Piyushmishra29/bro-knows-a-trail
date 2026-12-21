@@ -19,6 +19,17 @@ from pathlib import Path
 GB = Path(os.environ.get("GLOVEBOX_DIR", Path(__file__).resolve().parent / "web" / "glovebox"))
 WANT = [("map", r"the lay of the land"), ("trail", None), ("trail2", None),
         ("numbers", r"\bin numbers\b"), ("photos", r"seen from the trail"), ("months", r"^\s*when to go")]
+# other editions name their sections differently; pages are taken in this order, first match each
+WANT_BY = {
+    "wild-": [("map", r"the lie of the land"), ("animal", r"^0?6 "), ("animal2", r"^0?7 "), ("numbers", r"\bin numbers\b"),
+              ("birds", r"birds to look for"), ("months", r"through the year")],
+    "surf-": [("breaks", r"every break"), ("map", r"°[0-9]+′e"), ("photo", r"^\d\d photo:"), ("photo2", r"^\d\d photo:"),
+              ("learn", r"learning to surf")],
+    "place-": [("map", r"the map, the season"), ("places", r"the places \d"), ("photo", r"^\d\d [a-z]"), ("walks", r"two walks"),
+               ("history", r"\bhistory\b"), ("festivals", r"festivals")],
+    "caves-": [("map", r"the underground atlas"), ("numbers", r"\bin numbers\b"), ("chapter", r"chapter 01"),
+               ("photo", r"^\d\d photo:"), ("photo2", r"^\d\d photo:"), ("life", r"life in the dark")],
+}
 WIDTH, QUALITY = 900, 74
 
 
@@ -31,8 +42,16 @@ def page_texts(pdf):
     return out
 
 
-def pick(texts):
+def pick(texts, fid=""):
     got, used = [], set()
+    rules = next((v for k, v in WANT_BY.items() if fid.startswith(k)), None)
+    if rules:
+        for key, rx in rules:
+            i = next((i for i, t in enumerate(texts) if i > 0 and i not in used and "inside this issue" not in t and re.search(rx, t)), None)
+            if i is not None:
+                used.add(i); got.append((key, i))
+        if len(got) >= 4:
+            return got
     # the contents page names every section, so it never counts as one
     first = lambda rx: next((i for i, t in enumerate(texts) if i > 0 and i not in used
                              and "inside this issue" not in t and re.search(rx, t)), None)
@@ -101,7 +120,7 @@ def look(args):
         for old in dest.glob("*.webp"):
             old.unlink()
         pages = []
-        for n, (key, i) in enumerate(pick(page_texts(str(pdf)))):
+        for n, (key, i) in enumerate(pick(page_texts(str(pdf)), f["id"])):
             with tempfile.TemporaryDirectory() as td:
                 subprocess.run(["pdftoppm", "-f", str(i + 1), "-l", str(i + 1), "-scale-to-x", str(WIDTH), "-scale-to-y", "-1",
                                 "-png", str(pdf), f"{td}/p"], check=True)
@@ -119,10 +138,13 @@ def shelves(files):
     tag = lambda f: (f.get("tags") or [""])[0]
     rules = [("states", lambda f: f["kind"] == "trail" and tag(f) == "State issue"),
              ("high", lambda f: f["kind"] == "trail" and tag(f) == "High Altitude"),
+             ("valleys", lambda f: f["kind"] == "trail" and tag(f) == "Himalayan Valleys"),
              ("nepal", lambda f: f["kind"] == "trail" and f.get("country") == "Nepal"),
              ("city", lambda f: f["kind"] == "trail" and tag(f) == "From the City"),
              ("asia", lambda f: f["kind"] == "trail" and f.get("country") not in (None, "", "India", "Nepal")),
              ("regional", lambda f: f["kind"] == "trail" and tag(f) == "Regional"),
+             ("places", lambda f: f["kind"] == "trail" and tag(f) == "Places"),
+             ("special", lambda f: tag(f) == "Special edition"),
              ("trail", lambda f: f["kind"] == "trail")]
     left, out = list(files), {}
     for sid, m in rules:
@@ -136,7 +158,8 @@ def shelves(files):
 
 
 SHELF_NAME = {"states": "India, state by state", "high": "High altitude", "nepal": "Nepal", "city": "Weekends from the city",
-              "asia": "Across Asia", "regional": "Regions of India", "trail": "Trail guides"}
+              "asia": "Across Asia", "regional": "Regions of India", "trail": "Trail guides",
+              "valleys": "Himalayan valleys", "places": "Places", "special": "Special editions", "wildlife": "Wild India", "surf": "Surf and beaches"}
 SITE = "https://glovebox.broknowsaspot.online"
 
 

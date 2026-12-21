@@ -3,22 +3,26 @@
 (function(){
   const KINDS=[
     {id:'trail',one:'Trail guide'},
-    {id:'wildlife',one:'Wildlife edition',name:'Wildlife editions'},
-    {id:'surf',one:'Surf edition',name:'Surf editions'},
+    {id:'wildlife',one:'Wildlife edition',name:'Wild India',hint:'Field guides to the national parks and tiger reserves'},
+    {id:'surf',one:'Surf edition',name:'Surf and beaches',hint:'Breaks, seasons and beaches, coast by coast'},
     {id:'offroad',one:'4x4 roadbook',name:'4x4 roadbooks'},
     {id:'camp',one:'Campsite guide',name:'Campsite guides'},
     {id:'poster',one:'Map poster',name:'Map posters'}];
+  const MAPLAB={wildlife:'Park page',surf:'Surf forecast'};
   const K=Object.fromEntries(KINDS.map(k=>[k.id,k]));
   const tag=f=>(f.tags||[])[0]||'';
   const CASES=[
     {id:'states',name:'India, state by state',hint:'One issue for every state and territory',m:f=>f.kind==='trail'&&tag(f)==='State issue',az:1},
     {id:'high',name:'High altitude',hint:'Passes, lakes and peaks above 4,000 m',m:f=>f.kind==='trail'&&tag(f)==='High Altitude'},
+    {id:'valleys',name:'Himalayan valleys',hint:'Side valleys of Himachal, Kashmir, Ladakh and Kumaon',m:f=>f.kind==='trail'&&tag(f)==='Himalayan Valleys'},
     {id:'nepal',name:'Nepal',hint:'Everest, Annapurna, Mustang and the far west',m:f=>f.kind==='trail'&&f.country==='Nepal'},
     {id:'city',name:'Weekends from the city',hint:'Delhi, Mumbai, Pune and Bengaluru',m:f=>f.kind==='trail'&&tag(f)==='From the City'},
     {id:'asia',name:'Across Asia',hint:'Sri Lanka to Kyrgyzstan, Japan to Indonesia',m:f=>f.kind==='trail'&&f.country&&f.country!=='India'&&f.country!=='Nepal'},
     {id:'regional',name:'Regions of India',hint:'The Ghats, the Deccan and the hill ranges',m:f=>f.kind==='trail'&&tag(f)==='Regional'},
+    {id:'places',name:'Places',hint:'One town, its sights, walks and beaches',m:f=>f.kind==='trail'&&tag(f)==='Places'},
+    {id:'special',name:'Special editions',hint:'One-off issues on a single theme',m:f=>tag(f)==='Special edition'},
     {id:'trail',name:'More trail guides',hint:'',m:f=>f.kind==='trail'},
-    ...KINDS.filter(k=>k.id!=='trail').map(k=>({id:k.id,name:k.name,hint:'',m:f=>f.kind===k.id}))];
+    ...KINDS.filter(k=>k.id!=='trail').map(k=>({id:k.id,name:k.name,hint:k.hint||'',m:f=>f.kind===k.id}))];
   // spotlight picks, in order; anything missing is skipped
   const PICKS=['high-ladakh','nepal-everest','jammu-and-kashmir','sri-lanka','japan-alps','nepal-mustang','karnataka','georgia-svaneti'];
   const SOON=[{k:'wildlife',t:'Wildlife editions'},{k:'surf',t:'Surf editions'},{k:'offroad',t:'4x4 roadbooks'},{k:'camp',t:'Campsite guides'},{k:'poster',t:'Map posters'}];
@@ -135,7 +139,7 @@
     d.innerHTML=`<div class="sh-top"><div class="spot-bg" style="background-image:url('${esc(f.cover)}')"></div><div class="sh-book" role="img" aria-label="Cover of ${esc(f.title)}">${book(f,'',1.2,false)}</div><div>
         <p class="of">${esc((K[f.kind]||{one:'Guide'}).one)}${f._case?` · ${esc(f._case.name)}`:''}</p>
         <h2 id="sheet-h">${esc(short(f.title))}</h2>
-        <div class="acts"><a class="btn solid" href="${esc(f.file)}" download>${DL}Download free</a>${f.look&&f.look.length?`<button type="button" class="btn ghost" data-look="${esc(f.id)}" data-n="0">${EYE}Look inside</button>`:''}<a class="btn ghost" href="${esc(f.file)}" target="_blank" rel="noopener">Read online</a><button type="button" class="btn ghost" data-share="${esc(f.id)}">${SHARE}<span>Share</span></button>${f.url?`<a class="btn ghost" href="${esc(f.url)}">Trail map</a>`:''}</div></div></div>
+        <div class="acts"><a class="btn solid" href="${esc(f.file)}" download>${DL}Download free</a>${f.look&&f.look.length?`<button type="button" class="btn ghost" data-look="${esc(f.id)}" data-n="0">${EYE}Look inside</button>`:''}<a class="btn ghost" href="${esc(f.file)}" target="_blank" rel="noopener">Read online</a><button type="button" class="btn ghost" data-share="${esc(f.id)}">${SHARE}<span>Share</span></button>${f.url?`<a class="btn ghost" href="${esc(f.url)}">${MAPLAB[f.kind]||'Trail map'}</a>`:''}</div></div></div>
       <div class="sh-body">${f.blurb?`<p class="blurb">${esc(f.blurb)}</p>`:''}
         ${f.look&&f.look.length?`<h3>Look inside</h3><div class="peek">${f.look.map((p,i)=>`<button type="button" data-look="${esc(f.id)}" data-n="${i}" aria-label="Page ${p.page}, larger"><img src="${esc(p.src)}" alt="" loading="lazy" width="900" height="1273"><span>p. ${p.page}</span></button>`).join('')}</div>`:''}
         <dl>${where(f)?`<div><dt>Where</dt><dd>${esc(where(f))}</dd></div>`:''}${f.pages?`<div><dt>Pages</dt><dd>${fmt(f.pages)}</dd></div>`:''}${f.paper?`<div><dt>Paper</dt><dd>${esc(f.paper)}, print at 100%</dd></div>`:''}${f.bytes?`<div><dt>File</dt><dd>${mb(f.bytes)} PDF</dd></div>`:''}</dl>
@@ -186,7 +190,7 @@
 
   // browse by map: one pin per guide, loaded only when the section comes into view
   const MAPSEC=`<section class="rowx mapx" id="map" aria-labelledby="rh-map"><div class="rowx-h pad"><h2 id="rh-map">On the map</h2><span>Every guide, pinned where its trails are</span></div><div class="pad"><div class="gbmap" id="gbmap"><p class="gbmap-wait">Loading the map…</p></div><ul class="legend" id="gblegend"></ul></div></section>`;
-  const HUE={states:'#6CCB93',high:'#ABAFEA',nepal:'#EDB25A',city:'#F0906A',asia:'#7FCBC9',regional:'#D8C084',trail:'#C9C4B5'};
+  const HUE={states:'#6CCB93',high:'#ABAFEA',valleys:'#B9DC6E',nepal:'#EDB25A',city:'#F0906A',asia:'#7FCBC9',regional:'#D8C084',places:'#F2D06B',special:'#E59AC0',wildlife:'#E0A03A',surf:'#5DB2E8',trail:'#C9C4B5'};
   let gmap=null,mio=null;
   function dropMap(){if(mio){mio.disconnect();mio=null}if(gmap){gmap.remove();gmap=null}}
   function watchMap(){const el=$('#gbmap');if(!el)return;
