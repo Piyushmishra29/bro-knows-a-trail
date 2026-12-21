@@ -220,7 +220,7 @@ PHOTOS = {
 FRAUNCES = "/app/fonts/Fraunces.ttf"
 
 
-def behind(im, scale, fx, at, word, font, axes, colour, wy, is_sky, sky_dark=.8, fade_bottom=0.0):
+def behind(im, scale, fx, at, word, font, axes, colour, wy, is_sky, sky_dark=.8, fade_bottom=0.0, blend=0):
     """Photo pinned to the foot of the page with its sky carried up to the top; a huge word set in the sky,
     so whatever stands up out of the sky (a summit, a shepherd's staff) passes in front of the letters."""
     sc = W * scale / im.width
@@ -247,6 +247,12 @@ def behind(im, scale, fx, at, word, font, axes, colour, wy, is_sky, sky_dark=.8,
     if y0 > 0:
         page.paste(Image.fromarray(np.clip(top[None] * ramp, 0, 255).astype(np.uint8)), (0, 0))
     page.paste(ph, (0, y0))
+    if y0 > 0 and blend:  # melt the photo's top edge into the carried-up sky
+        n = min(blend, ph.height); arr = np.asarray(page, np.float32)
+        sky_row = (top[None] * ramp[-1]).astype(np.float32)[0]
+        k = np.linspace(0, 1, n)[:, None, None] ** 1.5
+        arr[y0:y0 + n] = sky_row[None] * (1 - k) + arr[y0:y0 + n] * k
+        page = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
     if not word:
         return page, 0
     f = ImageFont.truetype(font, 600)
@@ -304,8 +310,11 @@ def rukum(R, ctx):
 # ---------------------------------------------------------------- special editions, second pass (Dec 2026)
 
 PHOTOS.update({
+    "caves-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Borra_caves_at_Araku_%2825%29.JPG/1920px-Borra_caves_at_Araku_%2825%29.JPG", "page": "https://commons.wikimedia.org/wiki/File:Borra_caves_at_Araku_(25).JPG", "title": "Skylight of the Borra Caves, Araku", "author": "Bhaskaranaidu", "license": "CC BY-SA 3.0", "source": "Wikimedia Commons"},
+    "rivers-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/VKdevpryag2.jpg/1920px-VKdevpryag2.jpg", "page": "https://commons.wikimedia.org/wiki/File:VKdevpryag2.jpg", "title": "Bhagirathi meets Alaknanda, Devprayag", "author": "ViGA", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
+    "lakes-backwaters-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Pangong_Lake_-_panoramio.jpg/1920px-Pangong_Lake_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:Pangong_Lake_-_panoramio.jpg", "title": "Pangong Lake", "author": "tushlalsan", "license": "CC BY 3.0", "source": "Wikimedia Commons"},
     "forts-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Kumbalgarh_fort_from_a_distance.JPG/1920px-Kumbalgarh_fort_from_a_distance.JPG", "page": "https://commons.wikimedia.org/wiki/File:Kumbalgarh_fort_from_a_distance.JPG", "title": "Kumbalgarh fort from a distance", "page": "https://commons.wikimedia.org/wiki/File:Kumbalgarh_fort_from_a_distance.jpg", "author": "Uncle Alf", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
-    "glaciers-himalaya": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Baltoro_Glacier%2C_Pakistan_2012.png/1920px-Baltoro_Glacier%2C_Pakistan_2012.png", "page": "https://commons.wikimedia.org/wiki/File:Baltoro_Glacier,_Pakistan_2012.png", "title": "Baltoro Glacier, Pakistan 2012", "author": "Buaidh", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
+    "glaciers-himalaya": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Iss069e060266.jpg/1920px-Iss069e060266.jpg", "page": "https://commons.wikimedia.org/wiki/File:Iss069e060266.jpg", "title": "Glaciers of the Karakoram from the International Space Station", "author": "NASA Johnson Space Center", "license": "Public domain", "source": "Wikimedia Commons"},
     "fungi-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Fungus_DSCN9792.jpg/1920px-Fungus_DSCN9792.jpg", "page": "https://commons.wikimedia.org/wiki/File:Fungus_DSCN9792.jpg", "title": "Bridal Veil Stinkhorn (Phallus indusiatus), Mazhapula, Kerala", "author": "Karthikeyan181189",
                     "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
 })
@@ -375,11 +384,147 @@ def fungi2(R, ctx):
             f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
 
 
-DESIGNS = {"caves-india": caves, "waterfalls-india": waterfalls, "wild-cats-india": wildcats, "snakes-india": snakes,
-           "fungi-india": fungi2, "forts-india": forts2, "volcanoes-asia": volcanoes, "glaciers-himalaya": glaciers2,
+
+# ---------------------------------------------------------------- water and stone, third pass (Dec 2026)
+
+def brand_ttf(name):
+    """The brand's woff2 fonts as TTF files PIL can draw with (converted once per container)."""
+    import os
+    out = f"/tmp/{name}.ttf"
+    if not os.path.exists(out):
+        from fontTools.ttLib import TTFont
+        f = TTFont(f"/brand/{name}.woff2"); f.flavor = None; f.save(out)
+    return out
+
+
+def archivo(size, wdth=100, wght=400):
+    f = ImageFont.truetype(brand_ttf("archivo"), size)
+    try:
+        axes = {a["name"].decode() if isinstance(a["name"], bytes) else a["name"]: a for a in f.get_variation_axes()}
+        f.set_variation_by_axes([wght if "eight" in n else wdth for n in axes])
+    except Exception:
+        pass
+    return f
+
+
+def word_img(word, font, width_mm, track=0.0):
+    """A word drawn white on black, cropped and scaled to width_mm; track spaces letters (fraction of the size)."""
+    big = Image.new("L", (6000, 1400), 0); d = ImageDraw.Draw(big); x = 40
+    for ch in word:
+        d.text((x, 60), ch, font=font, fill=255); x += font.getlength(ch) + track * font.size
+    big = big.crop(big.getbbox()); w = int(width_mm * PX)
+    return big.resize((w, int(big.height * w / big.width)), Image.LANCZOS)
+
+
+def lakes(R, ctx):
+    """Pangong in a dead calm: the title rests on the waterline and the lake gives it back, rippled."""
+    lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        page, _ = behind(im, 1.9, .6, .5, None, None, None, None, 0, lambda r, g, b: r > 9999, sky_dark=.55, blend=160)
+        sc = W * 1.9 / im.width; ph_h = int(im.height * sc); y0 = H - ph_h
+        wl = y0 + int(.673 * ph_h)  # the waterline
+        t = word_img("LAKES", archivo(500, 125, 160), 172, track=.14)
+        x0 = (W - t.width) // 2
+        a = np.zeros((H, W), np.float32)
+        a[wl - t.height - 4 * PX // 2: wl - 4 * PX // 2, x0:x0 + t.width] = np.asarray(t, np.float32) / 255
+        # the reflection: flipped, sheared row by row like a light swell, fading with depth
+        rf = np.asarray(t.transpose(Image.FLIP_TOP_BOTTOM), np.float32) / 255
+        for k in range(rf.shape[0]):
+            yy = wl + 2 * PX + k
+            if yy >= H: break
+            sh = int(round(np.sin(k / 9.0) * (1 + k / 40)))
+            row = np.roll(rf[k], sh) * .42 * (1 - k / rf.shape[0]) ** 1.3
+            a[yy, x0:x0 + t.width] = np.maximum(a[yy, x0:x0 + t.width], row)
+        base = np.asarray(page, np.float32); ink = np.array([246, 240, 226], np.float32)
+        out = base * (1 - a[..., None]) + ink * a[..., None]
+        uri = R.film.to_uri(_fade(Image.fromarray(out.clip(0, 255).astype(np.uint8)), top=.4, frac=.2), 88)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="d"><p class="k">Special edition · Still water</p><i>Mirror lakes of the high passes, crater lakes and the long backwaters of the coast</i></div>'
+            f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+
+
+
+def rivers(R, ctx):
+    """Devprayag, where the jade Bhagirathi meets the silt of the Alaknanda: the title crosses the seam and swaps colour with it."""
+    lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        ph = R.film.grade(fit(im.convert("RGB"), W, H, .3, .5), vignette=.03)
+        a = np.asarray(ph, np.float32)
+        from PIL import ImageFilter
+        d = np.clip((a[..., 1] - a[..., 0]) * 3 + 128, 0, 255).astype(np.uint8)  # green minus red: jade water high, silt low
+        d = np.asarray(Image.fromarray(d).filter(ImageFilter.GaussianBlur(28)), np.float32)
+        jade = 1 / (1 + np.exp(-(d - 210) / 6))  # a clean seam, halfway between silt (g-r ~ -4) and jade (~ +70)
+        t = word_img("RIVERS", archivo(600, 62, 800), 190, track=.02)
+        lay = np.zeros((H, W), np.float32); y = 172 * PX; x0 = (W - t.width) // 2
+        lay[y:y + t.height, x0:x0 + t.width] = np.asarray(t, np.float32) / 255
+        c_jade, c_silt = np.array([38, 170, 140], np.float32), np.array([236, 218, 174], np.float32)
+        ink = c_silt[None, None] + 0 * jade[..., None]  # the Alaknanda's silt written into the Bhagirathi's jade
+        out = a * (1 - lay[..., None]) + ink * lay[..., None]
+        page = _fade(Image.fromarray(out.clip(0, 255).astype(np.uint8)), top=.8, bottom=.8, frac=.26)
+        uri = R.film.to_uri(page, 88)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="d"><p class="k">Special edition · Where the Ganga begins</p><i>Two rivers become one at Devprayag: thirty-two waterways from glacier snout to delta</i></div>'
+            f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+
+
+
+def caves2(R, ctx):
+    """Looking up from the floor of the Borra caves at the one hole of daylight; the title below, lit from above."""
+    lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        sc = W * 1.12 / im.width; ph = im.convert("RGB").resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
+        x = (ph.width - W) // 2 - int(.04 * ph.width); ph = ph.crop((x, 0, x + W, ph.height))
+        page = Image.new("RGB", (W, H), (8, 7, 6)); y0 = 16 * PX
+        m = np.ones((ph.height, 1), np.float32); n = int(ph.height * .3)
+        m[-n:, 0] = np.linspace(1, 0, n) ** 1.4  # the floor of the photo sinks into the black page
+        arr = np.asarray(page, np.float32); seg = np.asarray(ph, np.float32)
+        h = min(ph.height, H - y0)
+        arr[y0:y0 + h] = arr[y0:y0 + h] * (1 - m[:h, :, None]) + seg[:h] * m[:h, :, None]
+        t = word_img("Caves", ImageFont.truetype(DMSERIF, 600), 176)
+        ty = 178 * PX; tx = (W - t.width) // 2
+        g = (np.linspace(0, 1, t.height) ** 1.1)[:, None, None]
+        lit, dim = np.array([246, 236, 214], np.float32), np.array([70, 52, 38], np.float32)
+        col = lit * (1 - g) + dim * g
+        al = np.asarray(t, np.float32)[..., None] / 255
+        arr[ty:ty + t.height, tx:tx + t.width] = arr[ty:ty + t.height, tx:tx + t.width] * (1 - al) + col * al
+        uri = R.film.to_uri(Image.fromarray(arr.clip(0, 255).astype(np.uint8)), 88)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="d"><p class="k">Special edition · Into the dark</p><i>Thirty-two caves, from Borra and Belum to the ice of Ladakh</i></div>'
+            f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+
+
+
+def glaciers3(R, ctx):
+    """The Karakoram's glaciers seen from the space station, turned upright so the ice runs down the page like roads."""
+    lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        ph = fit(im.convert("RGB").transpose(Image.ROTATE_270), W, H, .5, .5)
+        a = np.asarray(ph, np.float32); g = a.mean(2, keepdims=True)
+        a = g + (a - g) * .55; a = a * np.array([.94, .98, 1.06])  # cooler, quieter colour
+        page = _fade(Image.fromarray(a.clip(0, 255).astype(np.uint8)), top=.9, bottom=.85, frac=.36)
+        t = word_img("GLACIERS", archivo(500, 125, 140), 186, track=.08)
+        arr = np.asarray(page, np.float32); al = np.asarray(t, np.float32)[..., None] / 255
+        ty = 44 * PX; tx = (W - t.width) // 2
+        arr[ty:ty + t.height, tx:tx + t.width] = arr[ty:ty + t.height, tx:tx + t.width] * (1 - al) + np.array([246, 244, 238]) * al
+        uri = R.film.to_uri(Image.fromarray(arr.clip(0, 255).astype(np.uint8)), 88)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="d"><p class="k">Special edition · Seen from 420 km up</p><i>Not highways but rivers of ice, carving through the Karakoram</i></div>'
+            f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+
+
+DESIGNS = {"caves-india": caves2, "waterfalls-india": waterfalls, "wild-cats-india": wildcats, "snakes-india": snakes,
+           "fungi-india": fungi2, "forts-india": forts2, "volcanoes-asia": volcanoes, "glaciers-himalaya": glaciers3,
            "lakes-backwaters-india": lakes, "rivers-india": rivers,
            "place-weekends-mysuru": mysuru, "place-weekends-chennai": chennai, "place-weekends-kochi": kochi,
-           "china-west": kailash, "nepal-rukum": rukum}
+           "china-west": kailash, "nepal-rukum": rukum, "lakes-backwaters-india": lakes, "rivers-india": rivers}
 
 
 def has(key):
@@ -553,4 +698,33 @@ CSS = r'''
 .oc-fungi2 .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm}
 .oc-fungi2 .oc-lines.row li{flex:1;border-top:.25mm solid #9BE564;padding-top:2mm}
 .oc-fungi2 .oc-lines b{color:#9BE564}
+
+/* lakes: the title on the waterline */
+.oc-lakes .d{position:absolute;left:30mm;right:30mm;top:36mm;text-align:center}
+.oc-lakes .d .k{position:static;color:#9FD3E8;font-size:7pt;margin-bottom:2.5mm}
+.oc-lakes .d i{font:normal 16pt/1.25 OcSerifI;color:#F4ECD8}
+.oc-lakes .oc-lines.row{left:12mm;right:12mm;top:76mm;display:flex;gap:6mm}
+.oc-lakes .oc-lines.row li{flex:1;border-top:.25mm solid #9FD3E8;padding-top:2mm;text-align:center}
+
+/* rivers: the title crosses the confluence */
+.oc-rivers .d{position:absolute;left:30mm;right:30mm;top:34mm;text-align:center}
+.oc-rivers .d .k{position:static;color:#7FE0C4;font-size:7pt;margin-bottom:2.5mm}
+.oc-rivers .d i{font:normal 16pt/1.25 OcSerifI;color:#F4ECD8}
+.oc-rivers .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm}
+.oc-rivers .oc-lines.row li{flex:1;border-top:.25mm solid #7FE0C4;padding-top:2mm}
+
+/* caves2: one hole of daylight */
+.oc-caves2 .d{position:absolute;left:30mm;right:30mm;top:236mm;text-align:center}
+.oc-caves2 .d .k{position:static;color:#E0A040;font-size:7pt;margin-bottom:2mm}
+.oc-caves2 .d i{font:normal 13pt/1.25 OcSerifI;color:#D8CCB4}
+.oc-caves2 .oc-lines.row{left:12mm;right:12mm;bottom:22mm;display:flex;gap:6mm;text-align:center}
+.oc-caves2 .oc-lines.row li{flex:1;border-top:.25mm solid #6A5440;padding-top:2mm}
+.oc-caves2 .oc-lines b{font-size:9pt}
+
+/* glaciers3: rivers of ice from orbit */
+.oc-glaciers3 .d{position:absolute;left:30mm;right:30mm;top:70mm;text-align:center}
+.oc-glaciers3 .d .k{position:static;color:#A8D8EC;font-size:7pt;margin-bottom:2.5mm}
+.oc-glaciers3 .d i{font:normal 15pt/1.25 OcSerifI;color:#F4F2EC}
+.oc-glaciers3 .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm}
+.oc-glaciers3 .oc-lines.row li{flex:1;border-top:.25mm solid #A8D8EC;padding-top:2mm}
 '''
