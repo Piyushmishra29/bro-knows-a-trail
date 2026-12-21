@@ -74,6 +74,8 @@ CREATE OR REPLACE VIEW collection_stats AS
 CREATE MATERIALIZED VIEW IF NOT EXISTS collection_stats_mv AS SELECT * FROM collection_stats;
 CREATE UNIQUE INDEX IF NOT EXISTS collection_stats_mv_key ON collection_stats_mv (country, collection);
 REFRESH MATERIALIZED VIEW collection_stats_mv;
+-- stored worldwide trail list (#124); exists once perf_124.sql has run
+DO $$ BEGIN PERFORM refresh_explore_world(); EXCEPTION WHEN undefined_function THEN NULL; END $$;
 ANALYZE;
 """)
 sys.stderr.write(f"places {len(places)} trails {len(trails)}\n")
