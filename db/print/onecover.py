@@ -1371,7 +1371,7 @@ PHOTOS["weird-extreme-india"] = {"thumb": "https://upload.wikimedia.org/wikipedi
 PHOTOS["bhutan-dragon-paths"]["author"] = "Christopher Michel"
 
 def vint2(word, font, colour, kicker, head, deck, layout="classic", width=186, grade="kodak", zoom=1.0, fx=.5, fy=.5, mask=None,
-          wy=None, align="center", text="#F7F1E4", kc="#F2A91E", ink=CREAM, track=0.0, head_pt=25, top=.4, fade=.8, vs_pos=None, vl_pos=None):
+          wy=None, align="center", text="#F7F1E4", kc="#F2A91E", ink=CREAM, track=0.0, head_pt=25, top=.4, fade=.8, vs_pos=None, vl_pos=None, foot_ink=None):
     """The vintage family with its own layouts: classic (word at the head), foot (word at the foot, story up top),
     mid (word across the middle), stack (word on several lines, flush left or right), corner (word bottom-left),
     plate (the photograph set into a paper page like a printed plate), paperfoot (photo fading into paper, word printed
@@ -1381,6 +1381,8 @@ def vint2(word, font, colour, kicker, head, deck, layout="classic", width=186, g
         lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=76, centred=True, logo_top=10)
         if layout == "paperfoot":
             cr, ft = common(R, ctx, ink="#2E2118")[2:]
+        if foot_ink:
+            cr, ft = common(R, ctx, ink=foot_ink)[2:]
         th_ = ctx.get("thumb") or ""
         im = Image.open(th_).convert("RGB") if th_.startswith("/app/") else (R.photo_img(th_, 2400) if th_ else None)
         uri = ""; ty_mm = 0; wh_mm = 0
@@ -1599,4 +1601,191 @@ DESIGNS.update({  # the word-at-the-head versions Piyush picked
         "Salher, Harihar, Anjaneri and the climb to Saptashrungi", width=170, fx=.5, mask=_BLUE),
     "goa": vint("GOA", "serif", (176, 58, 38), 30, "India · Goa", "The coast and the forest",
         "Cabo de Rama, the southern coves and the forest trails behind them", width=120, grade="kodak"),
+})
+
+# the 18 launch-collection editions (obsessions.py): each its own word and layout
+DESIGNS.update({
+    "wild-water-western-ghats": vint2("PLUNGE", "anton", (250, 244, 228), "Wild Water · Vol. 01 · Western Ghats", "Pools below the falls",
+        "Jog, the Sharavathi gorges and the swimming holes of the Malnad", layout="foot", width=150, grade="kodak", top=.75),
+    "wild-water-konkan-coves": vint2("Coves", "italic", (252, 246, 232), "Wild Water · Vol. 02 · Konkan coast", "Secret bays of the Arabian Sea",
+        "Ratnagiri's beaches, the quiet arcs of south Goa and the capes of Gokarna", width=130, grade="kodak", top=.7, fade=.9),
+    "bikepacking-ladakh-spiti": vint2("ZANSKAR", "wide", (250, 244, 228), "Two Wheels · Vol. 01 · Trans-Himalaya", "Pedalling the high passes",
+        "Leh's loops, the Zanskar and Suru valleys and the Pin river road", width=180, grade="faded"),
+    "bikepacking-deccan-ghats": vint2("RED\nDIRT", "condensed", (250, 242, 222), "Two Wheels · Vol. 02 · South India backroads", "Gravel loops of the Deccan",
+        "Bengaluru's granite bunds, the Cauvery flats and the cols of Coorg and Chikmagalur", layout="stack", align="left", width=100, grade="kodak"),
+    "kayak-kerala-mangroves": vint2("KAYAK", "condensed", (246, 240, 222), "Kayak & Drift · Vol. 01 · Backwaters and estuaries", "Paddling into the mangroves",
+        "Kuttanad's canals, the Munroe islands and the estuary at Kavvayi", layout="story", head_pt=44, grade="kodak", top=.7),
+    "kayak-norway-fjords": vint2("FJORD", "anton", (250, 246, 236), "Kayak & Drift · Vol. 02 · Western Norway", "A paddle into the Nærøyfjord",
+        "Aurland, Geiranger, the orchards of Hardanger and the islands off Nordfjord", layout="foot", width=186, grade="cool", top=.75),
+    "thermal-himalaya-springs": vint2("HOT\nSPRINGS", "condensed", (242, 178, 70), "Cold Plunge & Hot Steam · Vol. 01 · Indian Himalaya", "Steam on the Parvati",
+        "Manikaran, Kheerganga, the hot pools of Ladakh and the cold tarns above them", layout="stack", align="right", width=104, grade="faded", vs_pos="bottom:31mm;left:12mm", vl_pos="bottom:31mm;right:12mm;left:auto;text-align:right"),
+    "thermal-iceland-geothermal": vint2("STEAM", "wide", (30, 44, 66), "Cold Plunge & Hot Steam · Vol. 02 · Iceland", "Where the ground boils",
+        "Strokkur, the hot river at Reykjadalur, Landmannalaugar and the pools of Mývatn", width=176, grade="cool"),
+    "underground-meghalaya-karst": vint2("KREM", "anton", (250, 244, 228), "Underground · Vol. 01 · Khasi and Jaintia hills", "Krem is Khasi for cave",
+        "Mawsmai, the long caves of the Jaintia hills and the river caves of Siju", layout="foot", width=150, grade="kodak", top=.75),
+    "underground-alpine-karst": vint2("Underworld", "italic", (40, 30, 24), "Underground · Vol. 02 · Classical karst", "Under the limestone",
+        "Škocjan's canyon, Postojna and Predjama and the ice caves of the Dachstein", width=176, grade="faded", top=0, fade=.95, ink=INK, foot_ink=CREAM),
+    "fishing-himalaya-rivers": vint2("MAHSEER", "condensed", (240, 186, 76), "Fish the Current · Vol. 01 · Himachal and Kumaon", "Golden fish of the hill rivers",
+        "Tirthan, Pabbar, the Ramganga pools and the side streams of the Beas", width=176, grade="kodak"),
+    "fishing-scotland-lochs": vint2("GLENS", "wide", (250, 244, 228), "Fish the Current · Vol. 02 · Scottish Highlands", "Peat water and snow",
+        "The burns of Glen Coe, the Spey, the sea lochs of Argyll and Skye", layout="mid", wy=120, width=170, grade="faded"),
+    "storms-arctic-aurora": vint2("Polar\nNight", "italic", (214, 240, 200), "Storm Chasers · Vol. 01 · Arctic Norway", "Chasing the aurora",
+        "Tromsø, the ice walls of the Lyngen Alps, Senja and the Finnmark plateau", layout="stack", align="left", width=118, grade="clean"),
+    "storms-monsoon-ghats": vint2("LANDFALL", "condensed", (246, 240, 222), "Storm Chasers · Vol. 02 · Sahyadri", "When the monsoon lands",
+        "Malshej, Naneghat, Amboli, Kaas and the storm swell on the Konkan", layout="story", head_pt=48, grade="faded", top=.75),
+    "sacred-groves-india": vint2("SACRED", "condensed", (244, 230, 186), "Sacred Forests · Vol. 01 · India", "The groves of the gods",
+        "Devarakadus of Kodagu, the devrais of the Sahyadri and the kavus of Kerala", layout="mid", wy=150, width=186, grade="kodak"),
+    "ancient-trees-redwoods": vint2("GIANTS", "condensed", (52, 34, 24), "Ancient Trees · Vol. 02 · California", "Under the redwoods",
+        "Prairie Creek, Big Sur, the Giant Forest and the Mariposa grove", layout="paperfoot", width=186, grade="kodak", text=INK, kc="#8A3A1C"),
+    "forage-himalaya-harvest": vint2("GUCCHI", "anton", (244, 232, 206), "Forage & Harvest · Vol. 01 · Kinnaur, Kullu and Spiti", "The spring morel hunt",
+        "Gucchi in the deodar, Kullu's orchards, Kinnaur apricots and Spiti's sea buckthorn", width=150, grade="faded", zoom=1.5, fy=.52, top=.6, fade=.95),
+    "forage-ghats-spice": vint2("PEPPER", "wide", (120, 36, 24), "Forage & Harvest · Vol. 02 · Idukki, Wayanad and Kodagu", "Black gold of the Ghats",
+        "Cardamom in Idukki, pepper forests in Wayanad and the wild greens of the monsoon", layout="plate", width=176, grade="clean", ink=INK, text=INK, kc="#8A3A1C"),
+})
+
+PHOTOS.update({
+ "bikepacking-deccan-ghats": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/KODACHADRI.jpg/1920px-KODACHADRI.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:KODACHADRI.jpg",
+  "title": "KODACHADRI",
+  "author": "Adityaprasad42",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "kayak-kerala-mangroves": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Evening_Sunset_kayaking_view.jpg/1920px-Evening_Sunset_kayaking_view.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Evening_Sunset_kayaking_view.jpg",
+  "title": "Evening Sunset kayaking view",
+  "author": "Prahallads",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "kayak-norway-fjords": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/DSC3671_-_panoramio.jpg/1920px-DSC3671_-_panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:DSC3671_-_panoramio.jpg",
+  "title": "Kayak on the Nærøyfjord",
+  "author": "Robert Dimov",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "thermal-iceland-geothermal": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Stroker_geyser%2C_Iceland_March_2013_%288586195167%29.jpg/1920px-Stroker_geyser%2C_Iceland_March_2013_%288586195167%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Stroker_geyser,_Iceland_March_2013_(8586195167).jpg",
+  "title": "Stroker geyser, Iceland March 2013 (8586195167)",
+  "author": "Winniepix",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons"
+ },
+ "storms-monsoon-ghats": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/%281%29_Agriculture_and_rural_farms_of_India.jpg/1920px-%281%29_Agriculture_and_rural_farms_of_India.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:(1)_Agriculture_and_rural_farms_of_India.jpg",
+  "title": "(1) Agriculture and rural farms of India",
+  "author": "Rajarshi MITRA",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons"
+ },
+ "forage-ghats-spice": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/031_R%C3%A9colte_de_poivre_Inde.jpg/1920px-031_R%C3%A9colte_de_poivre_Inde.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:031_R%C3%A9colte_de_poivre_Inde.jpg",
+  "title": "The pepper harvest at Quilon, Livre des merveilles (c. 1410)",
+  "author": "Boucicaut Master workshop",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ "fishing-scotland-lochs": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/39_Cascades_del_torrent_de_Lairig_Eilde%2C_amb_el_cim_nevat_de_l%27Stob_Coire_Raineach_al_fons.jpg/1920px-39_Cascades_del_torrent_de_Lairig_Eilde%2C_amb_el_cim_nevat_de_l%27Stob_Coire_Raineach_al_fons.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:39_Cascades_del_torrent_de_Lairig_Eilde,_amb_el_cim_nevat_de_l%27Stob_Coire_Raineach_al_fons.jpg",
+  "title": "Cascades of the Lairig Eilde burn, Glen Coe",
+  "author": "Enric",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "fishing-himalaya-rivers": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Nearly_2_kg_golden_mahseer_caught_and_released_in_Kolu_river._September_2012._Bivash_Pandav_DSC_0150.jpg/1920px-Nearly_2_kg_golden_mahseer_caught_and_released_in_Kolu_river._September_2012._Bivash_Pandav_DSC_0150.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nearly_2_kg_golden_mahseer_caught_and_released_in_Kolu_river._September_2012._Bivash_Pandav_DSC_0150.jpg",
+  "title": "Nearly 2 kg golden mahseer caught and released in Kolu river. September 2012. Bivash Pandav DSC 0150",
+  "author": "Ajtjohnsingh",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "underground-meghalaya-karst": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Light_after_Darkness.jpg/1920px-Light_after_Darkness.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Light_after_Darkness.jpg",
+  "title": "Light after Darkness",
+  "author": "Arkadeep Bhattacharya",
+  "license": "CC BY 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "forage-himalaya-harvest": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/22/Nouvel_atlas_de_poche_des_champignons_comestibles_et_v%C3%A9n%C3%A9neux_%28Pl._60%29_BHL3895032.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nouvel_atlas_de_poche_des_champignons_comestibles_et_v%C3%A9n%C3%A9neux_(Pl._60)_BHL3895032.jpg",
+  "title": "Morels, Nouvel atlas de poche des champignons (1905)",
+  "author": "Dumée, Paul.",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ "sacred-groves-india": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/%E0%B4%95%E0%B4%AE%E0%B5%8D%E0%B4%AE%E0%B4%BE%E0%B4%9F%E0%B4%82_%E0%B4%95%E0%B4%BE%E0%B4%B5%E0%B5%8D_Kammadam_Kaavu.jpg/1920px-%E0%B4%95%E0%B4%AE%E0%B5%8D%E0%B4%AE%E0%B4%BE%E0%B4%9F%E0%B4%82_%E0%B4%95%E0%B4%BE%E0%B4%B5%E0%B5%8D_Kammadam_Kaavu.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E0%B4%95%E0%B4%AE%E0%B5%8D%E0%B4%AE%E0%B4%BE%E0%B4%9F%E0%B4%82_%E0%B4%95%E0%B4%BE%E0%B4%B5%E0%B5%8D_Kammadam_Kaavu.jpg",
+  "title": "Kammadam Kavu sacred grove, Kasaragod",
+  "author": "Deepa Chandran2014",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "wild-water-western-ghats": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Gerosoppa_Falls_or_Jog_Falls.jpg/1920px-Gerosoppa_Falls_or_Jog_Falls.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gerosoppa_Falls_or_Jog_Falls.jpg",
+  "title": "Gerosoppa Falls or Jog Falls",
+  "author": "ShveataMishra",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "wild-water-konkan-coves": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Aare_Ware_Beach.jpg/1920px-Aare_Ware_Beach.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aare_Ware_Beach.jpg",
+  "title": "Aare Ware Beach",
+  "author": "Amankr3081",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "bikepacking-ladakh-spiti": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Bridge_connecting_Mud_village_in_Pin_Valley.jpg/1920px-Bridge_connecting_Mud_village_in_Pin_Valley.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bridge_connecting_Mud_village_in_Pin_Valley.jpg",
+  "title": "Bridge connecting Mud village in Pin Valley",
+  "author": "Sumita Roy Dutta",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "thermal-himalaya-springs": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Gurdwara_Manikaran.jpg/1920px-Gurdwara_Manikaran.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gurdwara_Manikaran.jpg",
+  "title": "Gurdwara Manikaran",
+  "author": "Shrayash29",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "underground-alpine-karst": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Below_Predjama_Castle_%2814014450130%29.jpg/1920px-Below_Predjama_Castle_%2814014450130%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Below_Predjama_Castle_(14014450130).jpg",
+  "title": "Below Predjama Castle (14014450130)",
+  "author": "Gord Webster from Victoria, Canada",
+  "license": "CC BY-SA 2.0",
+  "source": "Wikimedia Commons"
+ },
+ "storms-arctic-aurora": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Aurora_borealis_substorm_at_Brosmetinden_Kval%C3%B8ya_Troms%C3%B8_by_Alshemal_Norway_%28September_2025%29.jpg/1920px-Aurora_borealis_substorm_at_Brosmetinden_Kval%C3%B8ya_Troms%C3%B8_by_Alshemal_Norway_%28September_2025%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_substorm_at_Brosmetinden_Kval%C3%B8ya_Troms%C3%B8_by_Alshemal_Norway_(September_2025).jpg",
+  "title": "Aurora borealis substorm at Brosmetinden Kvaløya Tromsø by Alshemal Norway (September 2025)",
+  "author": "Alshemal Norway",
+  "license": "CC BY 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "ancient-trees-redwoods": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/In_the_Land_of_the_Giants_%287975508659%29.jpg/1920px-In_the_Land_of_the_Giants_%287975508659%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:In_the_Land_of_the_Giants_(7975508659).jpg",
+  "title": "In the Land of the Giants (7975508659)",
+  "author": "Justin Vidamo from Fremont, United Sta",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons"
+ }
 })
