@@ -1856,3 +1856,70 @@ PHOTOS.update({
   "source": "Wikimedia Commons"
  }
 })
+
+# wave 3 (wave3.py): 6 picked launch-edition covers
+DESIGNS.update({
+    "thermal-nordic-saunas": vint2("SAUNA", "wide", (250, 244, 228), "Cold Plunge & Hot Steam · Vol. 04 · Scandinavia", "Heat, then the fjord",
+        "Oslo's floating baths, the warm rocks of the Swedish coast and ice holes in Dalarna", width=176, grade="cool", top=.75),
+    "thermal-new-zealand-rotorua": vint2("SULPHUR", "wide", (44, 32, 24), "Cold Plunge & Hot Steam · Vol. 06 · Taupō volcanic zone", "Boiling water in the fern",
+        "Rotorua's bush streams, Waimangu, Wai-O-Tapu, Taupō and the Tongariro ridge", width=176, grade="kodak", top=0, fade=.9, ink=INK, foot_ink=CREAM),
+    "underground-lava-tubes": vint2("MOLTEN", "anton", (250, 236, 210), "Underground · Vol. 04 · Hawaiʻi Island", "Rivers of cooled basalt",
+        "Nāhuku, the Kaūmana conduits, the Kazumura system and the dark fields of Mauna Loa", layout="foot", width=160, grade="kodak", top=.6),
+    "canyons-india-gorges": vint2("PENNAR", "wide", (52, 28, 18), "Canyons & Gorges · Vol. 01 · Deccan and central India", "Red walls above the river",
+        "The Gandikota gorge, the marble rocks of Bhedaghat, Araku and the Chambal ravines", width=170, grade="kodak", top=0, fade=.9, ink=INK, foot_ink=CREAM),
+    "canyons-europe-limestone": vint2("Emerald", "italic", (250, 246, 236), "Canyons & Gorges · Vol. 03 · Haute-Provence", "Green water 700 metres down",
+        "The Sentier Blanc-Martel, Sainte-Croix, Moustiers and the Imbut", layout="corner", align="left", width=150, grade="kodak", top=.7),
+    "ruins-mediterranean-villages": vint2("ROCCA", "anton", (250, 240, 220), "Ruins & Forgotten Forts · Vol. 03 · Central Italy", "Stone hamlets above the clouds",
+        "Rocca Calascio, Civita di Bagnoregio, Santo Stefano and the abbeys of Umbria", width=140, grade="kodak", top=.5),
+})
+
+PHOTOS.update({
+ "thermal-nordic-saunas": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Sauna_at_%C3%98ye_and_summits_behind_Hj%C3%B8rundfjorden%2C_%C3%98rsta%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_May.jpg/1920px-Sauna_at_%C3%98ye_and_summits_behind_Hj%C3%B8rundfjorden%2C_%C3%98rsta%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_May.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sauna_at_%C3%98ye_and_summits_behind_Hj%C3%B8rundfjorden,_%C3%98rsta,_M%C3%B8re_og_Romsdal,_Norway,_2025_May.jpg",
+  "title": "Sauna at Øye under the summits of the Hjørundfjord",
+  "author": "Ximonic (Simo Räsänen)",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "thermal-new-zealand-rotorua": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Champagne_Pool_Wai-O-Tapu_2_%2831082101254%29.jpg/1920px-Champagne_Pool_Wai-O-Tapu_2_%2831082101254%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Champagne_Pool_Wai-O-Tapu_2_(31082101254).jpg",
+  "title": "Champagne Pool Wai-O-Tapu 2 (31082101254)",
+  "author": "Tony Hisgett from Birmingham, UK",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons"
+ },
+ "canyons-india-gorges": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/View_at_Gandikota.jpg/1920px-View_at_Gandikota.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_at_Gandikota.jpg",
+  "title": "Sunset over the Gandikota gorge",
+  "author": "Mithil Byri",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "ruins-mediterranean-villages": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Alba_al_Castello.jpg/1920px-Alba_al_Castello.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alba_al_Castello.jpg",
+  "title": "Dawn at Rocca Calascio",
+  "author": "NicolaCafaro.ph",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "underground-lava-tubes": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/1959_eruption_of_Kilauea_Volcano.jpg/1920px-1959_eruption_of_Kilauea_Volcano.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1959_eruption_of_Kilauea_Volcano.jpg",
+  "title": "1959 eruption of Kilauea Volcano",
+  "author": "Hawaii Volcano Observatory, USGS",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ "canyons-europe-limestone": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/101_D952%2C_04360_La_Palud-sur-Verdon%2C_France_-_panoramio.jpg/1920px-101_D952%2C_04360_La_Palud-sur-Verdon%2C_France_-_panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:101_D952,_04360_La_Palud-sur-Verdon,_France_-_panoramio.jpg",
+  "title": "101 D952, 04360 La Palud-sur-Verdon, France - panoramio",
+  "author": "michel3333FR",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ }
+})
