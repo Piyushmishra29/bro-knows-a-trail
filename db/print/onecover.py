@@ -179,9 +179,104 @@ def kochi(R, ctx):
             f'{lines_html(ctx["lines"], "cols")}{cr}{ft}')
 
 
+
+# ---------------------------------------------------------------- series books with no photo of their own
+
+# Commons photos chosen by eye for series books whose trails have no usable cover picture
+PHOTOS = {
+    "china-west": {"title": "Kailash-Tibet-27-Sept-2018", "page": "https://commons.wikimedia.org/wiki/File:Kailash-Tibet-27-Sept-2018.jpg",
+                   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Kailash-Tibet-27-Sept-2018.jpg/1920px-Kailash-Tibet-27-Sept-2018.jpg",
+                   "author": "Tibetissimo", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
+    "nepal-rukum": {"title": "Transhumance practice in Dhorpatan hunting reserve",
+                    "page": "https://commons.wikimedia.org/wiki/File:Transhumance_practice_in_Dhorpatan_hunting_reserve.jpg",
+                    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Transhumance_practice_in_Dhorpatan_hunting_reserve.jpg/1920px-Transhumance_practice_in_Dhorpatan_hunting_reserve.jpg",
+                    "author": "Nirojsedhai", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
+}
+FRAUNCES = "/app/fonts/Fraunces.ttf"
+
+
+def behind(im, scale, fx, at, word, font, axes, colour, wy, is_sky, sky_dark=.8, fade_bottom=0.0):
+    """Photo pinned to the foot of the page with its sky carried up to the top; a huge word set in the sky,
+    so whatever stands up out of the sky (a summit, a shepherd's staff) passes in front of the letters."""
+    sc = W * scale / im.width
+    ph = im.resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
+    x = int(min(max(fx * ph.width - W * at, 0), ph.width - W))
+    ph = ph.crop((x, 0, x + W, min(ph.height, H)))
+    a = np.asarray(ph).astype(np.int32)
+    sky = is_sky(a[..., 0], a[..., 1], a[..., 2])
+    # per column, sky runs from the top down to the first solid run of land
+    m = np.zeros(sky.shape, np.uint8)
+    for c in range(sky.shape[1]):
+        land = np.where(~sky[:, c])[0]
+        y = sky.shape[0]
+        for k in land:
+            if (~sky[k:k + 8, c]).mean() > .8:
+                y = k; break
+        m[:y, c] = 255
+    from PIL import ImageFilter
+    mask = Image.fromarray(m).filter(ImageFilter.GaussianBlur(1.2))
+    y0 = H - ph.height
+    page = Image.new("RGB", (W, H))
+    top = a[:10].mean(0)
+    ramp = (sky_dark + (1 - sky_dark) * (np.arange(max(y0, 1)) / max(y0, 1)))[:, None, None]
+    if y0 > 0:
+        page.paste(Image.fromarray(np.clip(top[None] * ramp, 0, 255).astype(np.uint8)), (0, 0))
+    page.paste(ph, (0, y0))
+    f = ImageFont.truetype(font, 600)
+    if axes:
+        f.set_variation_by_axes(axes)
+    t = Image.new("L", (5200, 1500), 0); ImageDraw.Draw(t).text((40, 40), word, font=f, fill=255)
+    t = t.crop(t.getbbox()); tw = 188 * PX; th = int(t.height * tw / t.width)
+    t = t.resize((tw, th), Image.LANCZOS)
+    sky_full = Image.new("L", (W, H), 255); sky_full.paste(mask, (0, y0))
+    lay = Image.new("L", (W, H), 0); lay.paste(t, ((W - tw) // 2, int(wy * PX)))
+    vis = Image.fromarray((np.asarray(lay, np.int32) * np.asarray(sky_full, np.int32) // 255).astype(np.uint8))
+    page.paste(Image.new("RGB", (W, H), colour), (0, 0), vis)
+    if fade_bottom:
+        g = np.zeros((H, 1), np.float32); n = int(H * .3)
+        g[-n:, 0] = np.linspace(0, fade_bottom, n) ** 1.6
+        arr = np.asarray(page, np.float32) * (1 - g[..., None])
+        page = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
+    return page, (y0 + int(wy * PX) + th) / PX
+
+
+def kailash(R, ctx):
+    """The north face stands in front of its own name."""
+    lg, strap, cr, ft = common(R, ctx, logo_w=92, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        page, _ = behind(im, 1.0, .5, .5, "KAILASH", FRAUNCES, [144, 500, 0, 0], (242, 178, 58), 164,
+                         lambda r, g, b: (b > 90) & (b > r + 45) & (b > g + 12), sky_dark=.62, fade_bottom=.78)
+        uri = R.film.to_uri(page, 88)
+    n = ctx.get("count")
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="d"><i>The holy mountain, Manasarovar and the far west of Tibet</i><p>{f"{n} trails · " if n else ""}walked clockwise</p></div>'
+            f'<div class="t"><p class="k">The kora round</p></div>{lines_html(ctx["lines"], "row")}{cr}{ft}')
+
+
+def rukum(R, ctx):
+    """A shepherd jumps his flock across a Dhorpatan pasture; his staff cuts through the title."""
+    lg, strap, cr, ft = common(R, ctx, ink="#26421D", logo_w=84, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        page, _ = behind(im, 1.9, .49, .62, "Rukum", FRAUNCES, [144, 900, 100, 0], (38, 66, 29), 132,
+                         lambda r, g, b: (b > r + 12) & (b > g) & ((r + g + b) > 380), sky_dark=.86, fade_bottom=.7)
+        uri = R.film.to_uri(page, 88)
+    n = ctx.get("count")
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="t"><p class="k">The quiet middle hills of</p></div>'
+            f'<div class="d"><i>Shepherds, high pasture and the long ridges west of Dhorpatan</i>'
+            f'<p>{f"{n} trails · " if n else ""}far western Nepal</p></div>{lines_html(ctx["lines"], "row")}'
+            f'<p class="oc-cr">{ctx.get("credit", "")}</p><div class="oc-ft"><span>{esc(ctx["url"].replace("https://", ""))}</span>'
+            f'<span>{esc(ctx.get("foot", "Free edition"))}</span></div>')
+
+
 DESIGNS = {"caves-india": caves, "waterfalls-india": waterfalls, "wild-cats-india": wildcats, "snakes-india": snakes,
            "fungi-india": fungi, "forts-india": forts, "volcanoes-asia": volcanoes,
-           "place-weekends-mysuru": mysuru, "place-weekends-chennai": chennai, "place-weekends-kochi": kochi}
+           "place-weekends-mysuru": mysuru, "place-weekends-chennai": chennai, "place-weekends-kochi": kochi,
+           "china-west": kailash, "nepal-rukum": rukum}
 
 
 def has(key):
@@ -260,6 +355,7 @@ CSS = r'''
 .oc-forts .oc-lines.bottom{left:12mm;right:12mm;bottom:22mm;display:flex;gap:8mm}
 .oc-forts .oc-lines.bottom li{flex:1;margin:0;border-top:.5mm solid #F2A91E;padding-top:1.6mm}
 
+
 /* volcanoes: wide word */
 .oc-volcanoes .t{position:absolute;left:12mm;right:12mm;bottom:58mm;text-align:center}
 .oc-volcanoes .t i{display:block;font:normal 22pt OcSerifI;color:#F2A91E}
@@ -292,4 +388,23 @@ CSS = r'''
 .oc-kochi .t p{font:400 9.6pt Archivo;margin-top:2mm}
 .oc-kochi .oc-lines.cols{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm;border-top:.2mm solid rgba(244,236,216,.6);padding-top:2mm}
 .oc-kochi .oc-lines.cols li{flex:1;text-align:center;margin:0}
+
+/* kailash: the summit in front of the word */
+.oc-kailash .t{position:absolute;left:12mm;right:12mm;top:154mm;text-align:center}
+.oc-kailash .d{position:absolute;left:26mm;right:26mm;top:62mm;text-align:center;color:#F4ECD8}
+.oc-kailash .d i{display:block;font:normal 17pt/1.2 OcSerifI}
+.oc-kailash .d p{font:700 6pt Montserrat;letter-spacing:.3em;text-transform:uppercase;margin-top:3mm;color:#F2B23A}
+.oc-kailash .t .k{position:static;color:#F4ECD8;font-size:8pt}
+.oc-kailash .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm}
+.oc-kailash .oc-lines.row li{flex:1;border-top:.25mm solid #F2A91E;padding-top:2mm}
+/* rukum: a shepherd's staff through the title */
+.oc-rukum .t{position:absolute;left:12mm;right:12mm;top:122mm;text-align:center}
+.oc-rukum .t .k{position:static;color:#9A3B22;font-size:8pt}
+.oc-rukum .d{position:absolute;left:24mm;right:24mm;top:54mm;text-align:center;color:#26421D}
+.oc-rukum .d i{display:block;font:normal 17pt/1.2 OcSerifI}
+.oc-rukum .d p{font:700 6pt Montserrat;letter-spacing:.3em;text-transform:uppercase;margin-top:3mm;color:#9A3B22}
+.oc-rukum .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm;color:#F4ECD8}
+.oc-rukum .oc-lines.row li{flex:1;border-top:.25mm solid #F4ECD8;padding-top:2mm}
+.oc-rukum .oc-cr{color:#F4ECD8}
+.oc-rukum .oc-ft{color:#F4ECD8;border-color:#F4ECD8}
 '''

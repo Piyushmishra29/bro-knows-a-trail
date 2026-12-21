@@ -1039,6 +1039,12 @@ def state_guide(s, trials=False):
     import storycover
     if not trials:
         p1 = storycover.story_cover(R, ctx)
+        import onecover
+        if onecover.has(s) and onecover.PHOTOS.get(s):  # a one-off cover with a photo chosen by eye
+            oph = onecover.PHOTOS[s]; cr.add(oph, "Cover")
+            p1 = onecover.cover(R, s, dict(thumb=oph["thumb"], credit=credit_line(oph), url=url, foot="Free edition", count=r["named"],
+                                           strap=f"{series_label(s)} · No. {edition_no:02d}", region=name,
+                                           lines=[(re.sub(r"[\s_]+", " ", x["name"]).strip(), f'{fmt_km(x.get("km"))} · p. {3 + i}') for i, x in enumerate(lines3, 1)]))
     else:
         first = covers.all_covers(R, ctx)
         more = covers.more_covers(R, ctx, only={"Torn layers", "Vertical +"})
@@ -1240,7 +1246,7 @@ def state_guide(s, trials=False):
     editor = magpages.editor_page(R, name, r, lst, feats, st_, ed_uri, ed_cr, st_["font"])
     theme = magpages.theme_css(edition_no, st_["font"])
     return to_pdf(page_doc(f"{name} · Trail guide", p1 + contents + editor + p2 + p3 + "".join(pages) + "".join(p for p in extra_pages if p) + idx + back,
-                           covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS + magpages.CSS + magpages.CSS2 + magpages.CSS3 + theme))
+                           covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS + magpages.CSS + magpages.CSS2 + magpages.CSS3 + theme + __import__('onecover').CSS))
 
 
 if __name__ == "__main__":

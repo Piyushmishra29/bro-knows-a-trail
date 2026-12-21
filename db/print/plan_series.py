@@ -126,7 +126,21 @@ ABROAD = [
 ]
 
 
+# more weekends from the city, planned Dec 2026 with --append-cities: only trails no earlier book uses
+CITIES.update({"Chandigarh": (76.78, 30.73), "Guwahati": (91.74, 26.14), "Goa": (73.83, 15.49), "Nashik": (73.79, 20.0)})
+NOTRAIL = __import__("re").compile(r"\bline\b|railway|footbridge|^odr-", __import__("re").I)
+def trail(f): return lambda x: f(x) and not NOTRAIL.search(x["name"] or "")
+CITY2 = [
+    ("from-chandigarh", "Weekends from Chandigarh", "From the City", "Up from the plains at", "CHANDIGARH", "temple hills of lower Himachal", "wide", trail(near("Chandigarh", 160))),
+    ("from-guwahati", "Weekends from Guwahati", "From the City", "Up from Guwahati to", "Shillong", "root bridges and canyons of Meghalaya", "serif", trail(near("Guwahati", 250))),
+    ("from-goa", "Weekends from Goa", "From the City", "Monsoon weekends from", "Goa", "beaches, Dudhsagar and Amboli", "serif", trail(near("Goa", 150))),
+    ("from-nashik", "Weekends from Nashik", "From the City", "Forts within reach of", "NASHIK", "Salher, Dhodap and Saptashrungi", "wide", trail(near("Nashik", 260))),
+]
+
+
 def main():
+    if "--append-cities" in sys.argv:
+        return append(CITY2)
     if "--append" in sys.argv:
         return append(VALLEYS)
     # 1. trails already featured in the 25 state issues

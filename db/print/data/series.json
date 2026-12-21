@@ -7542,6 +7542,130 @@
     77920,
     77925
    ]
+  },
+  {
+   "slug": "from-chandigarh",
+   "title": "Weekends from Chandigarh",
+   "series": "From the City",
+   "headline": [
+    "Up from the plains at",
+    "CHANDIGARH",
+    "temple hills of lower Himachal",
+    "wide"
+   ],
+   "country": "India",
+   "ids": [
+    2613,
+    2615,
+    2616,
+    2651,
+    3731,
+    25606,
+    64887,
+    65206,
+    66110,
+    66175,
+    73757,
+    73771,
+    73797,
+    75528,
+    75625,
+    76436,
+    76467,
+    76634,
+    76635,
+    76641,
+    76642,
+    76739
+   ]
+  },
+  {
+   "slug": "from-guwahati",
+   "title": "Weekends from Guwahati",
+   "series": "From the City",
+   "headline": [
+    "Up from Guwahati to",
+    "Shillong",
+    "root bridges and canyons of Meghalaya",
+    "serif"
+   ],
+   "country": "India",
+   "ids": [
+    6206,
+    6254,
+    6263,
+    6265,
+    6266,
+    6429,
+    6966,
+    26973,
+    30480,
+    78397,
+    78450,
+    78451,
+    78452,
+    78453,
+    78992,
+    102284
+   ]
+  },
+  {
+   "slug": "from-goa",
+   "title": "Weekends from Goa",
+   "series": "From the City",
+   "headline": [
+    "Monsoon weekends from",
+    "Goa",
+    "beaches, Dudhsagar and Amboli",
+    "serif"
+   ],
+   "country": "India",
+   "ids": [
+    2140,
+    2146,
+    6289,
+    6290,
+    10951,
+    25240,
+    25537,
+    26412,
+    66491,
+    66503,
+    66663,
+    84019,
+    90894,
+    97266,
+    98652,
+    99025,
+    99027
+   ]
+  },
+  {
+   "slug": "from-nashik",
+   "title": "Weekends from Nashik",
+   "series": "From the City",
+   "headline": [
+    "Forts within reach of",
+    "NASHIK",
+    "Salher, Dhodap and Saptashrungi",
+    "wide"
+   ],
+   "country": "India",
+   "ids": [
+    639,
+    64852,
+    65925,
+    82849,
+    83730,
+    83844,
+    83848,
+    83849,
+    83860,
+    83948,
+    84113,
+    84164,
+    95891
+   ]
   }
  ]
 }
