@@ -47,6 +47,7 @@
   const st={q:'',b:'',shelf:''};
   let ZIPS={};
   let all=[],cases=[];
+  const FIND=$('.find');
 
   // day/night: header button and the one in the menu
   const themeLabel=()=>{const l=$('#m-theme span');if(l)l.textContent=document.documentElement.dataset.theme==='dark'?'Switch to day mode':'Switch to night mode'};
@@ -58,10 +59,12 @@
   const hh=()=>root.style.setProperty('--hh',top.offsetHeight+'px');
   if(window.ResizeObserver)new ResizeObserver(hh).observe(top);hh();
   const stuck=()=>top.classList.toggle('stuck',scrollY>8);addEventListener('scroll',stuck,{passive:true});stuck();
+  // keep the search box near the top of the screen so the results under it are visible
+  const toFind=()=>{const r=FIND.getBoundingClientRect(),h=$('#top').offsetHeight;if(r.top>h+innerHeight*.25||r.top<h)scrollBy({top:r.top-h-12,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
   // "/" jumps to search
   // a shelf book's spine waits for its cover image (see book())
   document.addEventListener('load',e=>{const b=e.target.tagName==='IMG'&&e.target.closest('.bk');if(b)b.classList.add('on')},true);
-  addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('#q').focus()}});
+  addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('#q').focus();toFind()}});
 
   // menu
   const menu=$('#menu'),burger=$('#burger');
@@ -85,6 +88,7 @@
     const left=new Set(shuffle([...all]));
     cases=CASES.map(c=>{const items=[...left].filter(c.m);items.forEach(f=>left.delete(f));return {...c,items}}).filter(c=>c.items.length);
     cases.forEach(c=>c.items.forEach(f=>f._case=c));
+    shuffle(cases);  // and the shelves themselves come in a new order each visit (#162)
   }
 
   // hero: the whole library as a wall of covers, dealt in turn from every shelf so each visit shows the full range (#154)
@@ -98,8 +102,11 @@
       <div class="spot-in pad"><div class="hero-t">
         <h1>Print it. Keep it in the glovebox.</h1>
         <p class="sum">${fmt(all.length)} free guides from ${fmt(lands)} countries</p>
-        <div class="acts"><button type="button" class="btn solid" data-rand>${DICE}Surprise me</button><button type="button" class="btn ghost" data-map>${PIN}Browse the map</button></div>
+        <div class="acts"><button type="button" class="btn solid" data-rand>${DICE}Surprise me</button><button type="button" class="btn ghost" data-all>${GRID}View all ${fmt(all.length)}</button><button type="button" class="btn ghost" data-map>${PIN}Browse the map</button></div>
       </div></div>`;
+    // the search box lives at the foot of the hero, where the results appear right under it (#162)
+    FIND.querySelector('input').placeholder=`Search ${fmt(all.length)} guides and places`;
+    $('#hero .hero-t').appendChild(FIND);
     pan($('#hero .wall'));
   }
 
@@ -124,6 +131,47 @@
     wall.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();cancelAnimationFrame(raf);set(x-e.deltaX)}},{passive:false});
     // one hint on arrival: the wall slides in from the right, so it reads as something that moves
     if(!calm){x=-Math.min(span(),220);set(x);v=0;setTimeout(()=>{g.classList.add('ease');set(0);setTimeout(()=>g.classList.remove('ease'),900)},250)}
+  }
+
+  // View all: every cover on one field that pans in any direction; a tap glides a cover to the
+  // middle and locks on it, a second tap (or Open) opens the book (#162)
+  let gal=null;
+  function gallery(){
+    if(!gal){gal=document.createElement('dialog');gal.className='gal';gal.setAttribute('aria-label','Every guide');document.body.appendChild(gal)}
+    const list=shuffle([...all]),cols=Math.ceil(Math.sqrt(list.length*1.3));
+    gal.innerHTML=`<div class="gal-v"><div class="gal-f" style="--cols:${cols}">${list.map(f=>`<button type="button" class="gt" data-id="${esc(f.id)}" aria-label="${esc(f.title)}"><img src="${esc(f.thumb||f.mid||f.cover)}" alt="" loading="lazy" decoding="async" width="240" height="339"></button>`).join('')}</div></div>
+      <div class="gal-top"><p><b>${fmt(list.length)} guides</b><span>Drag or swipe to look around. Tap a cover.</span></p><button type="button" class="gal-x" aria-label="Close">×</button></div>
+      <div class="gal-lock" hidden></div>`;
+    gal.querySelector('.gal-x').onclick=()=>gal.close();
+    gal.showModal();galPan();
+  }
+  function galPan(){
+    const v=gal.querySelector('.gal-v'),fd=gal.querySelector('.gal-f'),lock=gal.querySelector('.gal-lock'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let x=0,y=0,vx=0,vy=0,down=null,moved=0,raf=0,lastT=0,cur=null;
+    const set=(nx,ny)=>{x=Math.max(Math.min(0,v.clientWidth-fd.offsetWidth),Math.min(0,nx));y=Math.max(Math.min(0,v.clientHeight-fd.offsetHeight),Math.min(0,ny));fd.style.transform=`translate3d(${x}px,${y}px,0)`};
+    const ease=()=>{if(calm)return;fd.classList.add('ease');clearTimeout(ease.t);ease.t=setTimeout(()=>fd.classList.remove('ease'),550)};
+    const glide=()=>{cancelAnimationFrame(raf);if(calm)return;const step=()=>{vx*=.94;vy*=.94;if(Math.hypot(vx,vy)<.3)return;const bx=x,by=y;set(x+vx,y+vy);if(x===bx&&y===by)return;raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+    const unlock=()=>{if(!cur)return;cur.classList.remove('lk');fd.classList.remove('has-lk');cur=null;lock.hidden=true};
+    const lockOn=b=>{
+      if(cur===b){open(b.dataset.id);return}
+      if(cur)cur.classList.remove('lk');cur=b;b.classList.add('lk');fd.classList.add('has-lk');
+      const f=all.find(o=>o.id===b.dataset.id),im=b.querySelector('img');if(f&&f.mid&&!im.dataset.up){im.dataset.up=1;im.src=f.mid}
+      cancelAnimationFrame(raf);ease();set(v.clientWidth/2-(b.offsetLeft+b.offsetWidth/2),v.clientHeight/2-(b.offsetTop+b.offsetHeight/2));
+      lock.innerHTML=`<div><h3>${esc(short(f.title))}</h3><small>${[f.pages?fmt(f.pages)+' pages':'',f.country||'',f.bytes?mb(f.bytes):''].filter(Boolean).join(' · ')}</small></div><div class="acts"><button type="button" class="btn solid" data-open="${esc(f.id)}">Open</button><a class="btn ghost" href="${esc(f.file)}" download>${DL}<span>PDF</span></a></div>`;
+      lock.hidden=false};
+    v.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);down={x:e.clientX,y:e.clientY,id:e.pointerId};moved=0;vx=vy=0;lastT=e.timeStamp});
+    v.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;
+      const dx=e.clientX-down.x,dy=e.clientY-down.y;
+      if(!moved&&Math.hypot(dx,dy)<6)return;
+      if(!moved){try{v.setPointerCapture(e.pointerId)}catch(_){}v.classList.add('drag')}
+      const dt=Math.max(1,e.timeStamp-lastT);moved+=Math.hypot(dx,dy);vx=Math.max(-50,Math.min(50,dx*16/dt));vy=Math.max(-50,Math.min(50,dy*16/dt));lastT=e.timeStamp;set(x+dx,y+dy);down.x=e.clientX;down.y=e.clientY});
+    const up=e=>{if(!down||e.pointerId!==down.id)return;down=null;v.classList.remove('drag');if(moved)glide()};
+    v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+    v.addEventListener('click',e=>{if(moved>6){moved=0;return}const b=e.target.closest('.gt');b?lockOn(b):unlock()});
+    v.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(raf);set(x-e.deltaX,y-e.deltaY)},{passive:false});
+    gal.onkeydown=e=>{const k={ArrowLeft:[160,0],ArrowRight:[-160,0],ArrowUp:[0,160],ArrowDown:[0,-160]}[e.key];if(k){e.preventDefault();ease();set(x+k[0],y+k[1])}};
+    // start in the middle of the field
+    set((v.clientWidth-fd.offsetWidth)/2,(v.clientHeight-fd.offsetHeight)/2);
   }
 
   function chips(){
@@ -191,6 +239,7 @@
     const o=e.target.closest('[data-open]');if(o){open(o.dataset.open);return}
     const lk=e.target.closest('[data-look]');if(lk){viewer(lk.dataset.look,+lk.dataset.n||0);return}
     if(e.target.closest('[data-rand]')){const f=all[Math.floor(Math.random()*all.length)];if(f)open(f.id);return}
+    if(e.target.closest('[data-all]')){gallery();return}
     if(e.target.closest('[data-map]')){if(st.shelf||st.q){st.shelf='';st.q='';$('#q').value='';draw()}const m=$('#map');if(m)m.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
     const c=e.target.closest('[data-c]');if(c){st.shelf=c.dataset.c;st.q='';$('#q').value='';draw();(st.shelf?$('#shelves'):$('#hero')).scrollIntoView({block:'start'});}
   });
@@ -265,7 +314,7 @@
   }
 
   readHash();$('#q').value=st.q;
-  let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{st.q=e.target.value;draw()},140)};
+  let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{st.q=e.target.value;draw();if(st.q)toFind()},140)};
   Promise.all([fetch('files.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('zips.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([list,z])=>{ZIPS=z&&typeof z==='object'?z:{};
     all=(Array.isArray(list)?list:[]).filter(f=>f&&f.title&&f.file).map(f=>({...f,_h:[f.title,f.region,f.country,f.blurb,(f.tags||[]).join(' '),K[f.kind]?.one].join(' ').toLowerCase()}));
     shelve();hero();draw();footer();ld();
