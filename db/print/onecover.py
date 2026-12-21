@@ -1789,3 +1789,70 @@ PHOTOS.update({
   "source": "Wikimedia Commons"
  }
 })
+
+# wave 2 (wave2.py): 20 more launch editions, each its own word and layout
+DESIGNS.update({
+    "wild-water-meghalaya-rivers": vint2("GLASS", "wide", (250, 246, 236), "Wild Water · Vol. 03 · Khasi and Jaintia hills", "A river clear as glass",
+        "The Umngot at Dawki and Shnongpdeng, Krang Suri and the gorges of the west Khasi hills", layout="foot", width=170, grade="kodak", top=.75, vs_pos="bottom:62mm", vl_pos="bottom:62mm"),
+    "bikepacking-rajasthan-forts": vint2("THAR", "anton", (242, 182, 84), "Two Wheels · Vol. 05 · Rajasthan", "Gravel to the forts",
+        "Udaipur's lake ridges, Kumbhalgarh's wall, Chittorgarh and the desert edge at Pushkar", width=150, grade="faded"),
+    "roads-atlas-caravans": vint2("KASBAH", "anton", (250, 238, 214), "Ancient Roads · Vol. 06 · High Atlas", "Salt roads to the Sahara",
+        "Imlil, the earthen villages of Azzaden, Telouet and the Ourika valley", width=176, grade="kodak", top=.85),
+    "capes-india-lighthouses": vint2("BEACONS", "wide", (120, 36, 24), "Edge of the Earth · Vol. 01 · Konkan and Goa", "Lamps above the Arabian Sea",
+        "Kennery, Korlai and Janjira, the bluffs at Jaigad, Sindhudurg and Aguada", layout="paperfoot", width=176, grade="sepia", ink=INK, text=INK, kc="#8A3A1C"),
+    "capes-scottish-hebrides": vint2("Outer\nIsles", "italic", (34, 44, 52), "Edge of the Earth · Vol. 02 · Skye, Harris and Lewis", "Storm lights of the west",
+        "Neist Point, the sands of Luskentyre, the Butt of Lewis and Barra", layout="stack", align="right", width=110, grade="faded", top=0, ink=INK, foot_ink=CREAM, vs_pos="bottom:31mm;left:12mm", vl_pos="bottom:31mm;right:12mm;left:auto;text-align:right"),
+    "capes-brittany-atlantic": vint2("FINISTÈRE", "wide", (250, 244, 228), "Edge of the Earth · Vol. 03 · Brittany", "Where the land ends",
+        "The Pointe du Raz, the pink granite coast, Crozon and Belle-Île", width=186, grade="kodak")
+})
+
+PHOTOS.update({
+ "wild-water-meghalaya-rivers": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Boating_in_Dawki.jpg/1920px-Boating_in_Dawki.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Boating_in_Dawki.jpg",
+  "title": "Boating in Dawki",
+  "author": "Jyotishkardey",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "bikepacking-rajasthan-forts": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Jaisalmer%2C_Rajasthan%2C_India_-_panoramio_%283%29.jpg/1920px-Jaisalmer%2C_Rajasthan%2C_India_-_panoramio_%283%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jaisalmer,_Rajasthan,_India_-_panoramio_(3).jpg",
+  "title": "A desert road near Jaisalmer",
+  "author": "Blue cab",
+  "license": "CC BY 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "roads-atlas-caravans": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%22Hervorragendes_Beispiel_marokkanischer_Lehmbauarchitektur%22._05.jpg/1920px-%22Hervorragendes_Beispiel_marokkanischer_Lehmbauarchitektur%22._05.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%22Hervorragendes_Beispiel_marokkanischer_Lehmbauarchitektur%22._05.jpg",
+  "title": "Aït Benhaddou, a ksar on the old caravan route",
+  "author": "Holger Uwe Schmitt",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "capes-brittany-atlantic": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/20150924_FishingAt_PointeDuRaz_DSC06958-2_PtrQs_PtrQs.jpg/1920px-20150924_FishingAt_PointeDuRaz_DSC06958-2_PtrQs_PtrQs.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20150924_FishingAt_PointeDuRaz_DSC06958-2_PtrQs_PtrQs.jpg",
+  "title": "Fishing at the Pointe du Raz",
+  "author": "PtrQs",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "capes-india-lighthouses": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Lighthouse_on_Kennery_Island.jpg/1920px-Lighthouse_on_Kennery_Island.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lighthouse_on_Kennery_Island.jpg",
+  "title": "Lighthouse on Kennery Island (19th-century engraving)",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ "capes-scottish-hebrides": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Cliffs_and_Neist_Point_Lighthouse_%282013%29.jpg/1920px-Cliffs_and_Neist_Point_Lighthouse_%282013%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cliffs_and_Neist_Point_Lighthouse_(2013).jpg",
+  "title": "Cliffs and Neist Point Lighthouse (2013)",
+  "author": "JoachimKohler-HB",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ }
+})
