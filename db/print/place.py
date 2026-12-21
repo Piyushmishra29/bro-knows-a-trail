@@ -16,19 +16,19 @@ import maps
 
 KIND = {"beach": "Beach", "temple": "Temple", "rocks": "Rock and cave shrine", "falls": "Waterfall", "fort": "Fort", "estuary": "River mouth"}
 NOT_HERE = re.compile(r"hotel|resort|restaurant|cafe|shop|bus\b|station|map\b|sign|board|selfie|portrait|wedding|logo|menu|room|interior|"
-                      r"car\b|bike|scooter|crowd|garbage|plastic|construction|kerala|goa\b|varkala|murudeshwar|udupi", re.I)
+                      r"car\b|bike|scooter|crowd|garbage|plastic|construction|kerala|goa\b|varkala|murudeshwar|udupi|farm|cottage|guest|homestay|stay\b|hut|shack|shop|store|lodge", re.I)
 
 CSS = """
-.pl2{display:flex;flex-direction:column;gap:7mm}
+.pl2{display:flex;flex-direction:column;gap:9mm}
 .plc{display:flex;gap:6mm;break-inside:avoid;border-top:.6mm solid #241C1A;padding-top:3mm}
 .plc .im{flex:none;width:92mm}
-.plc .im img{width:92mm;height:76mm;object-fit:cover;display:block}
+.plc .im img{width:92mm;height:108mm;object-fit:cover;display:block}
 .plc .im p{font-size:5.4pt;color:#7A6A58;margin:1mm 0 0}
 .plc .t{flex:1;min-width:0}
 .plc h3{font:400 22pt Anton;text-transform:uppercase;margin:0;line-height:1}
 .plc h3 i{font:normal 400 14pt Anton;color:#B3242B;margin-right:2mm;vertical-align:.25em}
 .plc .k{font:700 6pt Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#7A6A58;margin:1.2mm 0 2mm}
-.plc .t p{font-size:9.6pt;line-height:1.5;margin:0}
+.plc .t p{font-size:10.4pt;line-height:1.55;margin:0}
 .plc .w{margin-top:2.4mm;font-size:8pt;color:#3E4129;border-left:.8mm solid #F2A91E;padding-left:2mm}
 .pfacts{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm 7mm;margin-top:4mm}
 .pfacts div{border-top:.3mm solid #241C1A;padding-top:1.6mm;font-size:8.8pt;line-height:1.45}
@@ -169,7 +169,7 @@ def place_book(name, issue=1):
                 im = f'<img src="{u}"><p>{esc(R.tidy_title(ph["title"]))}. {R.credit_line(ph)}</p>'
             else:
                 near = [q for q in places if abs(q["lat"] - p["lat"]) < .05 and abs(q["lon"] - p["lon"]) < .05]
-                im = area_map(near, 92, 76, f"pc{i}", pad=.6, min_span=.03)
+                im = area_map(near, 92, 108, f"pc{i}", pad=.6, min_span=.03)
             cards += (f'<div class="plc"><div class="im">{im}</div><div class="t"><h3><i>{p["n"]}</i>{esc(p["name"])}</h3>'
                       f'<div class="k">{esc(KIND.get(p["kind"], p["kind"]))}</div><p>{esc(p["text"])}</p>'
                       + (f'<div class="w">{esc(p["walk"])}</div>' if p.get("walk") else "") + '</div></div>')

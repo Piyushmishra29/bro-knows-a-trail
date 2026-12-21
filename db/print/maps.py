@@ -12,7 +12,7 @@ import contourpy
 
 CACHE = os.environ.get("CACHE_DIR", "/cache")
 DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
-UA = "BroKnowsATrail-print/1.0"
+UA = "BroKnowsATrail-print/1.0 (+https://trails.broknowsaspot.online/)"
 EARTH = 40075016.686
 _lock = threading.Lock()
 
