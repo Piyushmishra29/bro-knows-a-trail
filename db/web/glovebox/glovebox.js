@@ -34,7 +34,32 @@
   const st={q:'',b:'',shelf:''};
   let all=[],cases=[],picks=[],spot=0;
 
-  $('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('bkat.theme',t)}catch(e){}};
+  // day/night: header button and the one in the menu
+  const themeLabel=()=>{const l=$('#m-theme span');if(l)l.textContent=document.documentElement.dataset.theme==='dark'?'Switch to day mode':'Switch to night mode'};
+  const flip=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('bkat.theme',t)}catch(e){}themeLabel()};
+  $('#theme').onclick=flip;$('#m-theme').onclick=flip;themeLabel();
+
+  // header: its real height drives the sticky shelf bar; a hairline once the page scrolls
+  const top=$('#top'),root=document.documentElement;
+  const hh=()=>root.style.setProperty('--hh',top.offsetHeight+'px');
+  if(window.ResizeObserver)new ResizeObserver(hh).observe(top);hh();
+  const stuck=()=>top.classList.toggle('stuck',scrollY>8);addEventListener('scroll',stuck,{passive:true});stuck();
+  // "/" jumps to search
+  addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('#q').focus()}});
+
+  // menu
+  const menu=$('#menu'),burger=$('#burger');
+  const shut=()=>{if(menu.open)menu.close()};
+  burger.onclick=()=>{menuList();menu.showModal();burger.setAttribute('aria-expanded','true')};
+  menu.addEventListener('close',()=>{burger.setAttribute('aria-expanded','false');burger.focus({preventScroll:true})});
+  $('#menu-x').onclick=shut;
+  menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('[data-close],[data-c]'))shut()});
+  function menuList(){$('#m-shelf-list').innerHTML=[{id:'',name:'Home',items:all}].concat(cases).map(c=>`<li><button type="button" data-c="${c.id}" aria-current="${st.shelf===c.id&&!st.q}">${esc(c.name)}<small>${fmt(c.items.length)}</small></button></li>`).join('')}
+  function footer(){
+    $('#f-shelf-list').innerHTML=cases.map(c=>`<li><button type="button" data-c="${c.id}">${esc(c.name)}<small>${fmt(c.items.length)}</small></button></li>`).join('');
+    const pages=all.reduce((n,f)=>n+(+f.pages||0),0),lands=new Set(all.map(f=>f.country).filter(Boolean)).size;
+    $('#fstats').innerHTML=[[fmt(all.length),'free guides'],[fmt(pages),'pages to print'],[fmt(lands),lands===1?'country':'countries']].map(([v,k])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  }
 
   function readHash(){const p=new URLSearchParams(location.hash.slice(1));st.q=p.get('q')||'';st.b=p.get('b')||'';st.shelf=p.get('shelf')||''}
   function writeHash(){const p=new URLSearchParams();if(st.shelf)p.set('shelf',st.shelf);if(st.q)p.set('q',st.q);if(st.b)p.set('b',st.b);const h=p.toString();history.replaceState(null,'',h?'#'+h:location.pathname)}
@@ -117,7 +142,7 @@
     if(e.target.closest('#sheet'))return;
     const o=e.target.closest('[data-open]');if(o){open(o.dataset.open);return}
     const s=e.target.closest('[data-spot]');if(s){spot=+s.dataset.spot;hero();return}
-    const c=e.target.closest('[data-c]');if(c){st.shelf=c.dataset.c;st.q='';$('#q').value='';draw();(st.shelf?$('#kinds'):$('#hero')).scrollIntoView({block:'start'});}
+    const c=e.target.closest('[data-c]');if(c){st.shelf=c.dataset.c;st.q='';$('#q').value='';draw();(st.shelf?$('#shelves'):$('#hero')).scrollIntoView({block:'start'});}
   });
 
   function ld(){
@@ -131,7 +156,7 @@
   let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{st.q=e.target.value;draw()},140)};
   fetch('files.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(list=>{
     all=(Array.isArray(list)?list:[]).filter(f=>f&&f.title&&f.file).map(f=>({...f,_h:[f.title,f.region,f.country,f.blurb,(f.tags||[]).join(' '),K[f.kind]?.one].join(' ').toLowerCase()}));
-    shelve();hero();draw();ld();
+    shelve();hero();draw();footer();ld();
     if(st.b)open(st.b);
   });
 })();

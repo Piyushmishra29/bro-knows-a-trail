@@ -28,8 +28,9 @@
   ];
   const cur=trips?items[0]:surf?items[2]:wildlife?items[3]:glovebox?items[4]:items[1];
   const css=`#pswitch{position:relative;flex:none}
-#pswitch>button{display:flex;align-items:center;gap:.45rem;margin-left:-.6rem;padding:.45rem .7rem .45rem .9rem;border:0;border-left:.18rem dotted rgba(242,233,206,.55);background:none;color:#F2E9CE;font:800 .78rem/1 Archivo,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-radius:0 .4rem .4rem 0;-webkit-tap-highlight-color:transparent}
-#pswitch>button:hover,#pswitch>button[aria-expanded=true]{background:rgba(242,233,206,.1)}
+#pswitch>button{display:flex;align-items:center;gap:.45rem;margin-left:-.6rem;padding:.45rem .7rem .45rem .9rem;position:relative;border:0;background:none;color:#F2E9CE;font:800 .78rem/1 Archivo,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-radius:0 .4rem .4rem 0;-webkit-tap-highlight-color:transparent}
+#pswitch>button::before{content:"";position:absolute;left:0;top:.1rem;bottom:.1rem;width:.17rem;background:radial-gradient(circle closest-side,rgba(242,233,206,.62) 90%,transparent) 0 50%/.17rem .5rem repeat-y}
+#pswitch>button:hover,#pswitch>button[aria-expanded=true]{background-color:rgba(242,233,206,.1)}
 #pswitch>button:focus-visible{outline:2px solid #63C48C;outline-offset:2px}
 #pswitch>button svg{width:.7rem;height:.7rem;transition:transform .2s}
 #pswitch>button[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -50,6 +51,7 @@
 #pswitch a small{display:block;color:rgba(242,233,206,.66);font-size:.8rem;line-height:1.25;margin-top:.12rem}
 #pswitch a em{font:700 .72rem/1 Archivo,system-ui,sans-serif;font-style:normal;color:#63C48C}
 #pswitch-bg{position:fixed;inset:0;z-index:79;background:rgba(6,10,8,.6);display:none}
+@media (max-width:720px){#pswitch>button.nodiv-m::before{display:none}}
 @media (max-width:700px){
 #pswitch>button{min-height:2.75rem;padding:.6rem .7rem .6rem .8rem}
 #pswitch ul,#pswitch ul.flip{position:fixed;left:.6rem;right:.6rem;top:var(--psw-top,3.5rem);width:auto;max-width:none;padding:.5rem}
@@ -63,6 +65,11 @@
   w.innerHTML=`<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pswitch-m">${cur.t}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <ul id="pswitch-m" hidden>${items.map(i=>`<li><a href="${i.href}" data-k="${i.k}"${i===cur?' aria-current="page"':''}><i><svg viewBox="0 0 24 24" aria-hidden="true">${i.ic}</svg></i><span><b>${i.t}</b><small>${i.d}</small></span>${i===cur?'<em>Here</em>':''}</a></li>`).join('')}</ul>`;
   brand.after(w);
+  if(surf)w.querySelector('button').classList.add('nodiv-m');
+  // keep the dotted divider clear of the logo, whatever gap the page's header uses
+  const room=()=>{w.style.marginLeft='';const im=brand.querySelector('img')||brand,a=im.getBoundingClientRect(),b=w.querySelector('button').getBoundingClientRect();
+    if(!a.width||b.top>=a.bottom||b.bottom<=a.top)return;const d=b.left-a.right;if(d<12)w.style.marginLeft=(12-d)+'px'};
+  room();addEventListener('resize',room,{passive:true});addEventListener('load',room);if(document.fonts)document.fonts.ready.then(room);
   const bg=document.createElement('div');bg.id='pswitch-bg';w.appendChild(bg);
   window.BKASites={items,cur};
   // keep the switcher glued to the logo if the page moves other header items around
