@@ -150,8 +150,6 @@ JUNK = __import__("re").compile(r"k[öo]shyesi|\bstre*e?t|strret|prospyekt|nabye
 def good(c, minkm=1.5): return lambda x: x["country"] == c and (x.get("km") or 0) >= minkm and not JUNK.search(x["name"] or "") and not NOTRAIL.search(x["name"] or "")
 def box(lo1, lo2, la1, la2): return lambda x: lo1 <= x["lon"] < lo2 and la1 <= x["lat"] < la2
 ABROAD2 = [
-    ("pakistan-karakoram", "Karakoram and Hindu Kush", "Pakistan", "Glaciers and passes of the", "KARAKORAM", "Hunza, Baltistan and the Hindu Kush", "anton", both(good("Pakistan"), lambda x: x["lat"] >= 35)),
-    ("pakistan-galiyat", "Margalla, Galiyat and Swat", "Pakistan", "Pine ridges of the", "Galiyat", "Margalla, Murree hills and Swat", "serif", both(good("Pakistan"), box(71, 74.5, 33.3, 35))),
     ("tajikistan-fann", "Fann mountains and Yaghnob", "Tajikistan", "Turquoise lakes of the", "FANN", "mountains, Yaghnob and the Zarafshon", "anton", both(good("Tajikistan"), lambda x: x["lon"] < 71)),
     ("tajikistan-pamir", "Pamir", "Tajikistan", "The roof of the world:", "PAMIR", "Bartang, Wakhan and the high passes", "wide", both(good("Tajikistan"), lambda x: x["lon"] >= 71)),
     ("kazakhstan-almaty", "Almaty and the Zailiysky Alatau", "Kazakhstan", "Lakes above", "ALMATY", "the Zailiysky Alatau and Kolsai", "anton", both(good("Kazakhstan"), box(75.5, 79, 42.8, 43.5))),
@@ -167,7 +165,7 @@ def main():
     if "--append-cities" in sys.argv:
         return append(CITY2)
     if "--append-abroad" in sys.argv:
-        return append(ABROAD2, cns=["Pakistan", "Tajikistan", "Kazakhstan", "Uzbekistan", "Mongolia", "Vietnam", "Laos"])
+        return append(ABROAD2, cns=["Tajikistan", "Kazakhstan", "Uzbekistan", "Mongolia", "Vietnam", "Laos"])
     if "--append" in sys.argv:
         return append(VALLEYS)
     # 1. trails already featured in the 25 state issues

@@ -178,7 +178,6 @@ EMERGENCY = {
     "Taiwan": [("110", "police"), ("119", "fire and ambulance")],
     "Kyrgyzstan": [("112", "all emergencies"), ("103", "ambulance")],
     "Thailand": [("191", "police"), ("1669", "ambulance")],
-    "Pakistan": [("1122", "rescue and ambulance"), ("15", "police")],
     "Tajikistan": [("112", "all emergencies"), ("103", "ambulance")],
     "Kazakhstan": [("112", "all emergencies"), ("103", "ambulance")],
     "Uzbekistan": [("112", "all emergencies"), ("103", "ambulance")],

@@ -821,7 +821,7 @@ def safety_kind(slug):
         return None
     if b["country"] == "Nepal":
         return "Nepal"
-    if b["series"] in ("High Altitude", "Himalayan Valleys") or b["slug"] in ("bhutan", "kyrgyzstan", "china-west", "china-east-tibet", "pakistan-karakoram", "tajikistan-fann", "tajikistan-pamir", "kazakhstan-almaty", "tian-shan-west"):
+    if b["series"] in ("High Altitude", "Himalayan Valleys") or b["slug"] in ("bhutan", "kyrgyzstan", "china-west", "china-east-tibet", "tajikistan-fann", "tajikistan-pamir", "kazakhstan-almaty", "tian-shan-west"):
         return "High Altitude"
     if any(k in slug for k in ("mumbai", "pune", "kerala", "malnad", "coorg", "deccan")):
         return "monsoon"
