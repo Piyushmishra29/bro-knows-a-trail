@@ -685,6 +685,71 @@ def plate(word, font, axes, colour, wy, kicker, deck, fx=.5, fy=.5, zoom=1.0, in
     return design
 
 
+GRADES = {"kodak": dict(warm=(1.07, 1.0, .86), fade=10, sat=1.08), "faded": dict(warm=(1.04, 1.0, .9), fade=26, sat=.7),
+          "cool": dict(warm=(.95, 1.0, 1.06), fade=14, sat=.85), "sepia": dict(warm=(1.08, 1.0, .8), fade=20, sat=.45),
+          "clean": dict(warm=(1.02, 1.0, .96), fade=6, sat=1.0)}
+VFONTS = {"anton": (ANTON, None), "condensed": ("archivo", [900, 62]), "wide": ("archivo", [800, 125]), "widethin": ("archivo", [260, 125]),
+          "serif": (DMSERIF, None), "italic": (DMSERIF_I, None), "soft": (FRAUNCES, [144, 900, 100, 0]), "light": (FRAUNCES, [144, 300, 0, 0])}
+
+
+def _sky_mask(a, is_sky, upto):
+    """Per column, 1 from the top of the page down to the first solid run of land (no lower than upto), else 0."""
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]; sky = is_sky(r, g, b); h = int(min(upto, a.shape[0]))
+    m = np.zeros(a.shape[:2], np.float32)
+    for c in range(a.shape[1]):
+        col = (~sky[:h, c]).astype(np.float32); y = h
+        if col.any():
+            run = np.convolve(col, np.ones(10) / 10, "valid")
+            k = np.nonzero(run > .8)[0]
+            if len(k):
+                y = int(k[0])
+        m[:y, c] = 1
+    ys = m.sum(0)
+    sm = np.array([np.percentile(ys[max(0, c - 30):c + 31], 40) for c in range(len(ys))])
+    m = (np.arange(a.shape[0])[:, None] < np.minimum(ys, sm)[None, :]).astype(np.float32)
+    from PIL import ImageFilter
+    return np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)), np.float32) / 255
+
+
+def vint(word, font, colour, wy, kicker, head, deck, width=186, grade="kodak", zoom=1.0, fx=.5, fy=.5, mask=None,
+         ink=CREAM, deck_at="bottom", lines_at="row", track=0.0):
+    """Vintage National Geographic family: one photograph on film stock, one word laid into it, a story in the corner."""
+    def design(R, ctx):
+        lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=84, centred=True, logo_top=14)
+        th_ = ctx.get("thumb") or ""
+        im = None
+        if th_.startswith("/app/"):
+            im = Image.open(th_).convert("RGB")
+        elif th_:
+            im = R.photo_img(th_.replace("/large.", "/original.") if "s3.amazonaws.com/photos" in th_ else th_, 2400) or R.photo_img(th_, 2400)
+        uri = ""
+        if im is not None:
+            fv = ctx.get("font_variant")
+            fo, ax = VFONTS[fv if fv in VFONTS else font]
+            sc = max(W / im.width, H / im.height) * zoom
+            ph = im.convert("RGB").resize((int(im.width * sc) + 1, int(im.height * sc) + 1), Image.LANCZOS)
+            x = int(min(max(fx * ph.width - W / 2, 0), ph.width - W)); y = int(min(max(fy * ph.height - H / 2, 0), ph.height - H))
+            a = np.asarray(ph.crop((x, y, x + W, y + H)), np.float32)
+            f = ImageFont.truetype(brand_ttf("archivo") if fo == "archivo" else fo, 600)
+            if ax:
+                f.set_variation_by_axes(ax)
+            t = word_img(word, f, width, track=track); al = np.zeros((H, W), np.float32)
+            ty = int(wy * PX); tx = (W - t.width) // 2; th = min(t.height, H - ty)
+            al[ty:ty + th, tx:tx + t.width] = (np.asarray(t, np.float32) / 255)[:th]
+            if mask:
+                al *= _sky_mask(a, mask, ty + t.height + 2)
+            a = a * (1 - al[..., None]) + np.array(colour, np.float32) * al[..., None]
+            a = _vintage(a, **GRADES[grade])
+            page = _fade(Image.fromarray(np.asarray(a).clip(0, 255).astype(np.uint8)), top=.4, bottom=.8, frac=.3)
+            uri = R.film.to_uri(page, 88)
+        lines = "".join(f'<li><b>{esc(t)}</b><span>{esc(sub)}</span></li>' for t, sub in ctx["lines"][:3])
+        return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+                f'<div class="vs {deck_at}"><p class="k">{esc(kicker)}</p><div class="hd">{esc(head)}</div><p>{esc(deck)}</p></div>'
+                f'<ul class="oc-lines vl {lines_at}">{lines}</ul>{cr}{ft}')
+    design.__name__ = "vint"
+    return design
+
+
 CAVES_FONT = "montserrat"
 
 
@@ -1013,4 +1078,75 @@ CSS = r'''
 .oc-peaks .pk .n{font:700 6pt Montserrat;letter-spacing:.3em;text-transform:uppercase;margin-top:2mm;opacity:.85}
 .oc-peaks .oc-lines.row{left:12mm;right:12mm;bottom:20mm;display:flex;gap:6mm}
 .oc-peaks .oc-lines.row li{flex:1;border-top:.25mm solid;padding-top:2mm}
+/* vint: vintage NatGeo family */
+.oc-vint .vs{position:absolute;left:12mm;width:118mm;color:#F7F1E4}
+.oc-vint .vs.bottom{bottom:31mm}
+.oc-vint .vs.top{top:34mm}
+.oc-vint .vs .k{position:static;margin-bottom:1.6mm}
+.oc-vint .vs .hd{font:normal 25pt/1.04 OcSerif;margin:0 0 1.8mm;text-transform:none;letter-spacing:0}
+.oc-vint .vs p{font:500 8.2pt/1.4 Montserrat;margin:0}
+.oc-vint .vl{right:12mm;bottom:31mm;width:46mm;text-align:right;color:#F7F1E4}
+.oc-vint .vl.top{top:34mm;bottom:auto}
+.oc-vint .vl li{border-top:.25mm solid rgba(247,241,228,.8);padding-top:1.6mm}
 '''
+
+
+# the World Surf and Hidden Sanctuaries books bring their own cover photographs
+_GREY = lambda r, g, b: (np.minimum(np.minimum(r, g), b) > 140) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 42)
+_BLUE = lambda r, g, b: ((b > r + 25) & (b > 110)) | ((np.minimum(np.minimum(r, g), b) > 185) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 34))
+_WHITE = lambda r, g, b: np.minimum(np.minimum(r, g), b) > 190
+
+DESIGNS.update({
+    "world-surf-bali-lombok": vint("Bali", "italic", (250, 242, 222), 26, "Reef breaks of the Bukit", "Inside the green room",
+        "Uluwatu, Padang Padang, Lombok and Sumbawa: the reefs that made Indonesia famous", width=120, fx=.55, fy=.6, zoom=1.15),
+    "world-surf-hawaii": vint("HAWAI'I", "condensed", (244, 120, 52), 30, "The Seven-Mile Miracle", "Where surfing was born",
+        "Oahu's North Shore, Maui, Kauai and the Big Island, and the waves that wrote the rules", fx=.42, zoom=1.15),
+    "world-surf-australia-east": vint("AUSTRALIA", "widethin", (250, 246, 236), 34, "Point-break highways", "Riding the Superbank",
+        "Noosa, the Gold Coast, Byron and the long sand points south to Sydney and Bells", grade="faded", fx=.38, zoom=1.1, mask=_GREY),
+    "world-surf-japan-korea": vint("JAPAN", "serif", (178, 36, 34), 30, "Typhoon swell", "Dawn patrol in Chiba",
+        "Chiba, Miyazaki, Okinawa and Korea's Jeju: waves that arrive with the storms", width=150, grade="cool", fx=.42, zoom=1.2, ink="#2A2422", track=.08),
+    "world-surf-maldives": vint("MALDIVES", "soft", (18, 46, 74), 30, "Atoll passes", "Ninety islands, one swell",
+        "North and South Male atolls, the channel waves and the outer reefs", grade="clean", fx=.4, mask=_BLUE),
+    "world-surf-mentawais-java": vint("MENTAWAI", "condensed", (34, 40, 44), 36, "Boat trips to the", "The perfect barrel",
+        "Charter boats through the Mentawai chain, Nias, and the jungle reef at G-Land", grade="cool", fx=.62, mask=_GREY, ink="#1F2629"),
+    "world-surf-morocco": vint("MOROCCO", "serif", (196, 86, 44), 40, "Desert right points", "Where the Sahara meets the swell",
+        "Taghazout, Imsouane and the points of the Atlantic coast, down to Dakar", fx=.55, mask=_BLUE),
+    "world-surf-portugal": vint("PORTUGAL", "anton", (34, 78, 150), 26, "Atlantic walls", "The giants of Nazaré",
+        "Nazaré's canyon, Ericeira's reef reserve, Peniche and the Algarve", grade="faded", fy=.3, ink="#22324A"),
+    "sanctuaries-sahyadri-konkan": vint("SAHYADRI", "wide", (250, 246, 232), 214, "Hidden sanctuaries · No. 01", "Small forests, big lives",
+        "Reserves of the Sahyadri and the Konkan coast, and what lives in them", width=166, grade="faded", fy=.4, deck_at="top", lines_at="top"),
+    "sanctuaries-malabar-southern-ghats": vint("Malabar", "italic", (112, 172, 236), 30, "Cloud and shola sanctuaries", "The blue of the high forest",
+        "The southern Western Ghats, from Wayanad to the Agasthyamalai", width=160, fy=.55),
+    "sanctuaries-goa-karavali": vint("KARAVALI", "soft", (232, 158, 72), 28, "Coastal wilds", "Night watch on the coast",
+        "Goa, Coorg and the Malnad: sanctuaries between the sea and the Ghats", fy=.55),
+    "sanctuaries-eastern-himalaya-ne": vint("EAST HIMALAYA", "condensed", (240, 228, 200), 28, "Cloud forests", "India's only ape",
+        "Sanctuaries of Sikkim, Arunachal and the hill states of the north-east", grade="faded", fx=.6),
+    "sanctuaries-western-himalaya": vint("WEST HIMALAYA", "condensed", (84, 58, 38), 34, "Alpine refuges", "On the edge of the sky",
+        "Garhwal, Himachal and Kashmir: high sanctuaries of ibex, bharal and snow leopard", width=176, grade="faded", fx=.5, ink="#3A2A1C"),
+    "sanctuaries-deccan-drylands": vint("DECCAN", "widethin", (246, 240, 222), 30, "Peninsular wilds", "Eyes in the scrub",
+        "Coasts, scrub and the dry forests of the Deccan plateau", fy=.48, zoom=1.08),
+    "bird-sanctuaries-india": vint("WETLANDS", "light", (250, 246, 238), 214, "Bird sanctuaries of India", "The great gathering",
+        "From Bharatpur to Vedanthangal: the wetlands where India's birds come to winter", grade="faded", fx=.45, deck_at="top", lines_at="top"),
+    "pocket-wild-india": vint("Pocket Wild", "italic", (246, 238, 214), 200, "India's smallest parks", "Wild, under ten square kilometres",
+        "Tiny sanctuaries that hold more than their size suggests", width=170, zoom=1.18, fy=.38, deck_at="top", lines_at="top"),
+})
+
+
+def _series_photos():
+    import glob, json, os
+    d0 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+    for f in glob.glob(os.path.join(d0, "world_surf_*.json")) + glob.glob(os.path.join(d0, "sanctuaries_*.json")):
+        try:
+            d = json.load(open(f)); c = dict(d["photos"]["cover"])
+        except Exception:
+            continue
+        if c.get("local_file"):
+            c["thumb"] = os.path.join(d0, c["local_file"])
+        PHOTOS.setdefault(d["slug"], c)
+
+
+_series_photos()
+
+PHOTOS["bird-sanctuaries-india"] = {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Dawn_at_Bharatpur.jpg/1920px-Dawn_at_Bharatpur.jpg", "page": "https://commons.wikimedia.org/wiki/File:Dawn_at_Bharatpur.jpg", "title": "Dawn at Bharatpur", "author": "Nagarjun", "license": "CC BY 2.0", "source": "Wikimedia Commons"}
+DESIGNS["bird-sanctuaries-india"] = vint("WETLANDS", "light", (236, 132, 82), 30, "Bird sanctuaries of India", "Dawn at Bharatpur",
+    "From Bharatpur to Vedanthangal: the wetlands where India's birds come to winter", grade="kodak", fx=.42)
