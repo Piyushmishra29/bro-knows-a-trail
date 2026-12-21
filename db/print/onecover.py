@@ -310,6 +310,11 @@ def rukum(R, ctx):
 # ---------------------------------------------------------------- special editions, second pass (Dec 2026)
 
 PHOTOS.update({
+    "vietnam": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Fansipan_cable_car_misty_mountain_valley_Sa_Pa_Vietnam.png/1920px-Fansipan_cable_car_misty_mountain_valley_Sa_Pa_Vietnam.png", "page": "https://commons.wikimedia.org/wiki/File:Fansipan_cable_car_misty_mountain_valley_Sa_Pa_Vietnam.png", "title": "Muong Hoa valley under Fansipan, Sa Pa", "author": "Vivu Vietnam", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
+    "tajikistan-fann": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Alaudin_Lake_in_Fann_Mountains_2.jpg/1920px-Alaudin_Lake_in_Fann_Mountains_2.jpg", "page": "https://commons.wikimedia.org/wiki/File:Alaudin_Lake_in_Fann_Mountains_2.jpg", "title": "Alaudin lakes from above, Fann mountains", "author": "Adam Harangoz\u00f3", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
+    "tajikistan-pamir": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Bulunkul_lake_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:Bulunkul_lake_-_panoramio.jpg", "title": "Bulunkul lake, Pamir", "author": "Raki_Man", "license": "CC BY 3.0", "source": "Wikimedia Commons"},
+    "laos": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nong_Khiaw_pano%282%29.jpg/1920px-Nong_Khiaw_pano%282%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Nong_Khiaw_pano(2).jpg", "title": "The Nam Ou at Nong Khiaw", "author": "Ekrem Canli", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
+    "mongolia": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Gobi_Desert%2C_Mongolia_%2835132070010%29.jpg/1920px-Gobi_Desert%2C_Mongolia_%2835132070010%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Gobi_Desert,_Mongolia_(35132070010).jpg", "title": "Camels in the Gobi", "author": "Christopher Michel from San Francisco, USA", "license": "CC BY 2.0", "source": "Wikimedia Commons"},
     "surf-india-west": {"thumb": "/app/data/surf-india-west-cover-own.jpg", "page": "", "title": "Dropping in, west coast", "author": "Bro Knows A Spot", "license": "All rights reserved", "source": "Bro Knows A Spot"},
     "surf-india-east": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ecstactic_moment.jpg/1920px-Ecstactic_moment.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ecstactic_moment.jpg", "title": "Fishing boat at dawn, Bay of Bengal", "author": "VinodJ", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
     "caves-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Borra_caves_at_Araku_%2825%29.JPG/1920px-Borra_caves_at_Araku_%2825%29.JPG", "page": "https://commons.wikimedia.org/wiki/File:Borra_caves_at_Araku_(25).JPG", "title": "Skylight of the Borra Caves, Araku", "author": "Bhaskaranaidu", "license": "CC BY-SA 3.0", "source": "Wikimedia Commons"},
@@ -626,6 +631,56 @@ def surfeast(R, ctx):
             f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
 
 
+
+def _sky(r, g, b):
+    mx = np.maximum(np.maximum(r, g), b); mn = np.minimum(np.minimum(r, g), b)
+    return ((b > r + 18) & (b > 100)) | ((mn > 170) & (mx - mn < 34))
+
+
+def peaks(word, font, axes, colour, wy, kicker, deck, scale=1.0, fx=.5, at=.5, fade=.75, sky=_sky, sky_dark=.7):
+    """A family of NatGeo covers: the country's name set in the sky, its own mountains, karst or dunes standing in front."""
+    def design(R, ctx):
+        lg, strap, cr, ft = common(R, ctx, logo_w=88, centred=True, logo_top=14)
+        im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+        uri = ""
+        if im is not None:
+            page, _ = behind(im.convert("RGB"), scale, fx, at, word, brand_ttf("archivo") if font == "archivo" else font, axes, colour, wy, sky, sky_dark=sky_dark, fade_bottom=fade, blend=120)
+            uri = R.film.to_uri(page, 88)
+        n = ctx.get("count")
+        return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+                f'<div class="pk"><p class="k">{esc(kicker)}</p><i>{esc(deck)}</i><p class="n">{f"{n} trails" if n else ""}</p></div>'
+                f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+    design.__name__ = "peaks"
+    return design
+
+
+
+def plate(word, font, axes, colour, wy, kicker, deck, fx=.5, fy=.5, zoom=1.0, ink=CREAM, fade=.7):
+    """A full-bleed photograph with the name laid straight on it, coloured from the picture itself."""
+    def design(R, ctx):
+        lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=88, centred=True, logo_top=14)
+        im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+        uri = ""
+        if im is not None:
+            sc = max(W / im.width, H / im.height) * zoom; ph = im.convert("RGB").resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
+            x = int(min(max(fx * ph.width - W / 2, 0), ph.width - W)); y = int(min(max(fy * ph.height - H / 2, 0), ph.height - H))
+            a = np.asarray(ph.crop((x, y, x + W, y + H)), np.float32)
+            f = ImageFont.truetype(brand_ttf("archivo") if font == "archivo" else font, 600)
+            if axes:
+                f.set_variation_by_axes(axes)
+            t = word_img(word, f, 188); al = np.asarray(t, np.float32)[..., None] / 255
+            ty = int(wy * PX); tx = (W - t.width) // 2
+            a[ty:ty + t.height, tx:tx + t.width] = a[ty:ty + t.height, tx:tx + t.width] * (1 - al) + np.array(colour) * al
+            page = _fade(Image.fromarray(a.clip(0, 255).astype(np.uint8)), top=.45, bottom=fade, frac=.3)
+            uri = R.film.to_uri(page, 88)
+        n = ctx.get("count")
+        return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+                f'<div class="pk"><p class="k">{esc(kicker)}</p><i>{esc(deck)}</i><p class="n">{f"{n} trails" if n else ""}</p></div>'
+                f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+    design.__name__ = "peaks"
+    return design
+
+
 CAVES_FONT = "montserrat"
 
 
@@ -701,6 +756,13 @@ DESIGNS = {"caves-india": caves2, "waterfalls-india": waterfalls, "wild-cats-ind
            "lakes-backwaters-india": lakes, "rivers-india": rivers,
            "place-weekends-mysuru": mysuru, "place-weekends-chennai": chennai, "place-weekends-kochi": kochi,
            "china-west": kailash, "nepal-rukum": rukum, "lakes-backwaters-india": lakes, "rivers-india": rivers, "surf-india-west": surfwest, "surf-india-east": surfeast}
+DESIGNS.update({
+    "vietnam": plate("Vietnam", DMSERIF_I, None, (240, 200, 96), 112, "Rice terraces and limestone", "Fansipan, Ta Xua and the hills of the north, down to the southern highlands", fx=.58, fy=.5, fade=.8),
+    "tajikistan-fann": plate("FANN", "archivo", [900, 125], (18, 150, 178), 40, "Turquoise lakes of the", "Seven lakes, the Yaghnob valley and passes over four thousand metres", fx=.55, fy=.55, zoom=1.15, fade=.88),
+    "tajikistan-pamir": peaks("PAMIR", FRAUNCES, [144, 900, 100, 0], (250, 246, 238), 104, "The roof of the world", "Bartang, Wakhan and the high passes of Tajikistan's far east"),
+    "laos": peaks("LAOS", DMSERIF, None, (24, 44, 34), 70, "Waterfalls and karst", "The Nam Ou at Nong Khiaw, Luang Namtha and the Bolaven plateau"),
+    "mongolia": peaks("MONGOLIA", "archivo", [900, 62], (92, 52, 30), 64, "Steppe, Gobi and Altai", "Singing dunes, ice canyons and the far horizons of Mongolia", scale=1.7, fx=.62, sky_dark=.92),
+})
 
 
 def has(key):
@@ -939,4 +1001,12 @@ CSS = r'''
 .oc-surfwest .ng p{font:500 8.4pt/1.35 Montserrat}
 .oc-surfwest .ngl{right:12mm;bottom:30mm;width:42mm;text-align:right;color:#F7F1E4}
 .oc-surfwest .ngl li{border-top:.25mm solid #F7F1E4;padding-top:1.6mm}
+
+/* peaks: country name behind its own mountains */
+.oc-peaks .pk{position:absolute;left:12mm;right:12mm;bottom:40mm;text-align:center}
+.oc-peaks .pk .k{position:static;margin-bottom:1.5mm}
+.oc-peaks .pk i{font:normal 15pt/1.25 OcSerifI}
+.oc-peaks .pk .n{font:700 6pt Montserrat;letter-spacing:.3em;text-transform:uppercase;margin-top:2mm;opacity:.85}
+.oc-peaks .oc-lines.row{left:12mm;right:12mm;bottom:20mm;display:flex;gap:6mm}
+.oc-peaks .oc-lines.row li{flex:1;border-top:.25mm solid;padding-top:2mm}
 '''

@@ -1041,7 +1041,9 @@ def state_guide(s, trials=False):
         p1 = storycover.story_cover(R, ctx)
         import onecover
         if onecover.has(s) and onecover.PHOTOS.get(s):  # a one-off cover with a photo chosen by eye
-            oph = onecover.PHOTOS[s]; cr.add(oph, "Cover")
+            oph = onecover.PHOTOS[s]
+            cr.items[:] = [it for it in cr.items if not str(it[0]).startswith("Cover")]  # the one-off cover replaces the picked one
+            cr.add(oph, "Cover"); cr.items.insert(0, cr.items.pop())
             p1 = onecover.cover(R, s, dict(thumb=oph["thumb"], credit=credit_line(oph), url=url, foot="Free edition", count=r["named"],
                                            strap=f"{series_label(s)} · No. {edition_no:02d}", region=name,
                                            lines=[(re.sub(r"[\s_]+", " ", x["name"]).strip(), f'{fmt_km(x.get("km"))} · p. {3 + i}') for i, x in enumerate(lines3, 1)]))
