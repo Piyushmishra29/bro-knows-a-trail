@@ -1594,5 +1594,9 @@ PHOTOS.update({
 
 PHOTOS["from-pune"]["title"] = "Rajgad 16"
 PHOTOS["madhya-pradesh"]["title"] = "Handi Khoh"
-for _k in ("from-nashik", "goa"):  # kept their old covers
-    PHOTOS.pop(_k, None)
+DESIGNS.update({  # the word-at-the-head versions Piyush picked
+    "from-nashik": vint("NASHIK", "wide", (150, 58, 34), 28, "From the city · Forts", "The flat-topped forts",
+        "Salher, Harihar, Anjaneri and the climb to Saptashrungi", width=170, fx=.5, mask=_BLUE),
+    "goa": vint("GOA", "serif", (176, 58, 38), 30, "India · Goa", "The coast and the forest",
+        "Cabo de Rama, the southern coves and the forest trails behind them", width=120, grade="kodak"),
+})
