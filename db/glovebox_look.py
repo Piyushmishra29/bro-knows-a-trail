@@ -6,7 +6,7 @@
   refresh: take corrected PDFs: copy them in, redraw covers, update pages and size, redo the pages
           python3 db/glovebox_look.py refresh --pdfs ~/bkat-print-samples/library
   share : a page per book at book/<id>/ with its own share card (link previews)
-  thumbs: small covers (thumbs/<id>.webp, 240 px) for the cover wall at the top of the page (#154)
+  thumbs: small covers (thumbs/<id>.webp, 240 px) for the cover wall (#154) and covers-m/<id>.webp (360 px) for the shelves (#160)
           python3 db/glovebox_look.py thumbs
   homecard: the home page's share card (card.jpg) from the covers, with the guide count (#157)
           python3 db/glovebox_look.py homecard
@@ -108,10 +108,10 @@ def refresh(args):
 
 
 def thumbs(args):
-    """240 px covers for the hero wall; about 15 KB each instead of 220 KB."""
+    """240 px covers for the hero wall and 360 px ones for the shelves; the 900 px cover is only for the book sheet."""
     from PIL import Image
     files = json.loads((GB / "files.json").read_text())
-    (GB / "thumbs").mkdir(exist_ok=True)
+    (GB / "thumbs").mkdir(exist_ok=True); (GB / "covers-m").mkdir(exist_ok=True)
     for f in files:
         src = GB / "covers" / f"{f['id']}.webp"
         if not src.exists():
@@ -119,6 +119,9 @@ def thumbs(args):
         im = Image.open(src).convert("RGB")
         im.resize((240, round(im.height * 240 / im.width)), Image.LANCZOS).save(GB / "thumbs" / f"{f['id']}.webp", "WEBP", quality=72, method=6)
         f["thumb"] = f"thumbs/{f['id']}.webp" + ver(f)
+        # shelf cards draw covers about 180 px wide; 360 px covers 2x screens at a sixth of the 900 px file (#160)
+        im.resize((360, round(im.height * 360 / im.width)), Image.LANCZOS).save(GB / "covers-m" / f"{f['id']}.webp", "WEBP", quality=76, method=6)
+        f["mid"] = f"covers-m/{f['id']}.webp" + ver(f)
     (GB / "files.json").write_text(json.dumps(files, ensure_ascii=False, indent=1) + "\n")
     print("thumbs:", len(files))
 

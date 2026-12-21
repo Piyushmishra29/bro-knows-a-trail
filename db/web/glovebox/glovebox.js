@@ -41,7 +41,9 @@
   const ZIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 7l2-3h12l2 3M12 10v6m-3-3 3 3 3-3"/></svg>';
   // a cover drawn as a book: spine cut from the cover's left edge, page block as thick as the page count
   const thick=(f,k=1)=>Math.round(k*Math.min(15,Math.max(6,3+(+f.pages||30)*.24)));
-  const book=(f,inner='',k=1,lazy=true)=>`<span class="bk" style="--t:${thick(f,k)}px;--cv:url('${esc(f.cover)}')"><span class="bk-f"><img src="${esc(f.cover)}" alt="" ${lazy?'loading="lazy" ':''}decoding="async" width="600" height="800">${inner}</span><i class="bk-s"></i><i class="bk-p"></i><i class="bk-b"></i></span>`;
+  // shelves get the 360 px cover and paint the spine only once that image is in, because CSS backgrounds
+  // ignore loading=lazy; the book sheet (lazy=false) gets the full cover straight away (#160)
+  const book=(f,inner='',k=1,lazy=true)=>`<span class="bk${lazy?'':' on'}" style="--t:${thick(f,k)}px;--cv:url('${esc(lazy?(f.thumb||f.mid||f.cover):f.cover)}')"><span class="bk-f"><img src="${esc(lazy?(f.mid||f.cover):f.cover)}" alt="" ${lazy?'loading="lazy" ':''}decoding="async" width="600" height="800">${inner}</span><i class="bk-s"></i><i class="bk-p"></i><i class="bk-b"></i></span>`;
   const st={q:'',b:'',shelf:''};
   let ZIPS={};
   let all=[],cases=[];
@@ -57,6 +59,8 @@
   if(window.ResizeObserver)new ResizeObserver(hh).observe(top);hh();
   const stuck=()=>top.classList.toggle('stuck',scrollY>8);addEventListener('scroll',stuck,{passive:true});stuck();
   // "/" jumps to search
+  // a shelf book's spine waits for its cover image (see book())
+  document.addEventListener('load',e=>{const b=e.target.tagName==='IMG'&&e.target.closest('.bk');if(b)b.classList.add('on')},true);
   addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('#q').focus()}});
 
   // menu
@@ -151,7 +155,8 @@
     document.querySelectorAll('#shelves .railw').forEach(w=>{const r=w.querySelector('.rail'),l=w.querySelector('.arr.l'),rt=w.querySelector('.arr.r');
       const upd=()=>{l.hidden=r.scrollLeft<8;rt.hidden=r.scrollLeft+r.clientWidth>=r.scrollWidth-8};
       l.onclick=()=>r.scrollBy({left:-r.clientWidth*.85,behavior:'smooth'});rt.onclick=()=>r.scrollBy({left:r.clientWidth*.85,behavior:'smooth'});
-      r.addEventListener('scroll',upd,{passive:true});upd();});
+      r.addEventListener('scroll',upd,{passive:true});upd();
+      w.closest('.rowx')?.addEventListener('contentvisibilityautostatechange',upd);});
   }
 
   function open(id){

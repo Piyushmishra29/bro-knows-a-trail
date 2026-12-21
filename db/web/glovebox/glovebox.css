@@ -114,7 +114,7 @@ main{padding-bottom:1rem}
 .kinds button[aria-pressed=true] small{color:inherit;opacity:.7}
 /* rows */
 .lib{margin:0;scroll-margin-top:calc(var(--hh) + 3.5rem)}
-.rowx{margin-top:2rem;scroll-margin-top:calc(var(--hh) + 4rem)}
+.rowx{margin-top:2rem;scroll-margin-top:calc(var(--hh) + 4rem)}.rowx:has(.rail){content-visibility:auto;contain-intrinsic-size:auto 24rem}
 .rowx-h{display:flex;align-items:baseline;gap:1rem;margin-bottom:.2rem}
 .rowx-h h2{font-size:clamp(1.3rem,2vw,1.65rem);font-stretch:80%}
 .rowx-h span{color:var(--dim);font-size:.86rem;flex:1}
@@ -132,7 +132,7 @@ main{padding-bottom:1rem}
 .bk-f{inset:0;transform:translateZ(calc(var(--t) / 2));border-radius:1px 3px 3px 1px;overflow:hidden;background:#2a2d28}
 .bk-f img{width:100%;height:100%;object-fit:cover;display:block}
 .bk-f::after{content:"";position:absolute;inset:0 auto 0 0;width:8%;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(255,255,255,.14) 35%,rgba(0,0,0,.12) 65%,transparent);pointer-events:none}
-.bk-s{top:0;left:0;width:var(--t);height:100%;transform:translateX(calc(var(--t) / -2)) rotateY(-90deg);background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.25) 45%,rgba(0,0,0,.5)),var(--cv) left center/auto 100% no-repeat #2a2d28}
+.bk-s{top:0;left:0;width:var(--t);height:100%;transform:translateX(calc(var(--t) / -2)) rotateY(-90deg);background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.25) 45%,rgba(0,0,0,.5)),var(--sp,none) left center/auto 100% no-repeat #2a2d28}.bk.on{--sp:var(--cv)}
 .bk-p{top:1.2%;right:0;width:var(--t);height:97.6%;transform:translateX(calc(var(--t) / 2)) rotateY(90deg);background:repeating-linear-gradient(90deg,#F2EDE0 0 1px,#CFC8B6 1px 2px)}
 .bk-b{inset:0;transform:translateZ(calc(var(--t) / -2)) rotateY(180deg);background:#1d201c;border-radius:3px 1px 1px 3px;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
 .cov::before{content:"";position:absolute;left:6%;right:-2%;bottom:-.55rem;height:1.1rem;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(3px);transition:transform .45s,opacity .45s}
