@@ -8,6 +8,8 @@
   share : a page per book at book/<id>/ with its own share card (link previews)
   thumbs: small covers (thumbs/<id>.webp, 240 px) for the cover wall at the top of the page (#154)
           python3 db/glovebox_look.py thumbs
+  homecard: the home page's share card (card.jpg) from the covers, with the guide count (#157)
+          python3 db/glovebox_look.py homecard
   zips  : build one ZIP per shelf next to files.json and write zips.json (run where the PDFs live)
           python3 db/glovebox_look.py zips
 
@@ -272,6 +274,60 @@ def share(args):
     print("share pages:", len(files))
 
 
+def homecard(args):
+    """1200x630 share card for the Glovebox home page: a tilted wall of covers and the guide count (#157)."""
+    import random
+    from PIL import Image, ImageDraw, ImageFont
+    here = Path(__file__).resolve().parent / "cards"
+    W, H, INK, CREAM, DIM, ACC = 1200, 630, (14, 17, 15), (242, 233, 206), (196, 200, 186), (99, 196, 140)
+
+    def font(size, weight=800, width=75):
+        ft = ImageFont.truetype(str(here / "fonts" / "archivo.ttf"), size)
+        try:
+            ft.set_variation_by_axes([weight, width])
+        except Exception:
+            pass
+        return ft
+
+    files = json.loads((GB / "files.json").read_text())
+    covers = [GB / "covers" / f"{f['id']}.webp" for f in files]
+    covers = [c for c in covers if c.exists()]
+    random.Random(157).shuffle(covers)  # same card on every run unless the library changes
+    # the wall: 6 rows of A4 covers with a small gap, rotated like the hero on the site
+    cw, ch, gap, cols, rows = 150, 212, 12, 9, 6
+    wall = Image.new("RGBA", (cols * (cw + gap), rows * (ch + gap)), (0, 0, 0, 0))
+    for i in range(cols * rows):
+        c = Image.open(covers[i % len(covers)]).convert("RGB").resize((cw, ch), Image.LANCZOS)
+        wall.paste(c, ((i // rows) * (cw + gap), (i % rows) * (ch + gap)))
+    wall = wall.rotate(13, resample=Image.BICUBIC)  # no expand: the middle stays full, corners fall off the card
+    img = Image.new("RGB", (W, H), INK)
+    img.paste(wall, (830 - wall.width // 2, H // 2 - wall.height // 2), wall)
+    # fade the wall into ink on the left so the text reads
+    ramp = [255 if x < 540 else max(0, int(255 * max(0.0, 1 - (x - 540) / 280) ** 1.5)) for x in range(W)]
+    fade = Image.new("L", (W, 1)); fade.putdata(ramp); fade = fade.resize((W, H))
+    img.paste(Image.new("RGB", (W, H), INK), (0, 0), fade)
+    d = ImageDraw.Draw(img)
+    logo = Image.open(here / "logo.png").convert("RGBA"); lw = 330
+    logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS); img.paste(logo, (60, 60), logo)
+    lab, lf = "Glovebox", font(26, 700, 100)
+    d.rounded_rectangle((60, 112, 60 + d.textlength(lab, font=lf) + 30, 152), 20, fill=CREAM)
+    d.text((75, 132), lab, font=lf, fill=INK, anchor="lm")
+    hf, y = font(84), 262
+    for ln in ("Print it.", "Keep it in", "the glovebox."):
+        d.text((56, y), ln, font=hf, fill=CREAM, anchor="ls"); y += 82
+    lands = len({f.get("country") for f in files if f.get("country")})
+    pages = sum(f.get("pages") or 0 for f in files)
+    x, stf = 60, font(34, 800, 85)
+    stats = [f"{len(files)} free guides", f"{lands} countries", f"{pages:,} pages"]
+    for i, s in enumerate(stats):
+        d.text((x, 545), s, font=stf, fill=CREAM, anchor="ls"); x += d.textlength(s, font=stf)
+        if i < len(stats) - 1:
+            d.ellipse((x + 16, 529, x + 26, 539), fill=ACC); x += 42
+    d.rectangle((0, H - 10, W, H), fill=ACC)
+    img.save(GB / "card.jpg", "JPEG", quality=86, optimize=True, progressive=True)
+    print("home card:", len(files), "guides,", lands, "countries,", pages, "pages")
+
+
 def zips(args):
     files = json.loads((GB / "files.json").read_text())
     (GB / "zips").mkdir(exist_ok=True)
@@ -297,5 +353,6 @@ if __name__ == "__main__":
     sp.add_parser("thumbs")
     sp.add_parser("zips")
     sp.add_parser("share")
+    sp.add_parser("homecard")
     args = ap.parse_args()
-    {"look": look, "refresh": refresh, "thumbs": thumbs, "zips": zips, "share": share}[args.cmd](args)
+    {"look": look, "refresh": refresh, "thumbs": thumbs, "zips": zips, "share": share, "homecard": homecard}[args.cmd](args)
