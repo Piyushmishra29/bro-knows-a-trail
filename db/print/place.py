@@ -152,6 +152,12 @@ def place_book(name, issue=1):
                                  "lines": [(a2, s2, None) for a2, s2 in b["cover_lines"]], "url": url, "tag": b.get("cover_tag", "free edition"),
                                  "series": series, "foot": "Free edition", "head": tuple(b["cover_head"]), "family": b.get("cover_family")})
 
+    import onecover
+    if onecover.has(slug) and cov_ph:  # a cover designed for this book alone
+        p1 = onecover.cover(R, slug, {"thumb": cov_ph["thumb"], "credit": R.credit_line(cov_ph), "lines": [tuple(x) for x in b["cover_lines"]],
+                                      "url": url, "strap": f"{series} · No. {issue:02d}", "region": b["state"], "foot": "Free edition",
+                                      "pos": b.get("cover_pos_xy", "50% 50%")})
+
     # editor
     ed_u, ed_ph = take(1, "From the editor", 1400, pick=P.get("editor"), vignette=.06)
     if not ed_u:
@@ -238,7 +244,7 @@ def place_book(name, issue=1):
 
     css = (W.CSS + CSS).replace("APPDIR", R.HERE).replace("PAPERURI", R.film.paper_uri(R.CACHE))
     return R.to_pdf(R.page_doc(f"{title} · Bro Knows A Trail", p1 + p2 + p3 + p4 + "".join(ppages) + "".join(fpages) + p_walk + p_safe + cred + back,
-                               magpages.CSS3 + css + (__import__("wildcover").CSS if b.get("cover_head") else "")))
+                               magpages.CSS3 + css + (__import__("wildcover").CSS if b.get("cover_head") else "") + __import__("onecover").CSS))
 
 
 if __name__ == "__main__":
