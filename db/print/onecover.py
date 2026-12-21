@@ -1367,3 +1367,5 @@ PHOTOS.update({
  }
 })
 PHOTOS["weird-extreme-india"] = {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lonar_Crater_d8_1.JPG/1920px-Lonar_Crater_d8_1.JPG", "page": "https://commons.wikimedia.org/wiki/File:Lonar_Crater_d8_1.JPG", "title": "Lonar Crater d8 1", "author": "Dupisingh", "license": "CC BY-SA 3.0", "source": "Wikimedia Commons"}
+
+PHOTOS["bhutan-dragon-paths"]["author"] = "Christopher Michel"
