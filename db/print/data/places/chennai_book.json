@@ -1,0 +1,352 @@
+{
+ "slug": "place-weekends-chennai",
+ "series": "Weekends",
+ "title": "Weekends from Chennai",
+ "kicker": "Pallava stone, Dutch and French towns, a lagoon of flamingos and a holy mountain, out along the coast and into the plains",
+ "state": "Tamil Nadu, with Puducherry and a corner of Andhra",
+ "cover_lines": [
+  [
+   "12 escapes",
+   "within five hours"
+  ],
+  [
+   "The ECR",
+   "temples by the sea"
+  ],
+  [
+   "Dec–Feb",
+   "the cool months"
+  ]
+ ],
+ "editor_title": "Out by the coast road",
+ "editor_caption": "Mamallapuram",
+ "walks_title": "Two weekends",
+ "back_line": "Trails near Chennai and across India on the trail map.",
+ "exclude": "bengaluru|bangalore|madurai|thanjavur|kerala|goa\\b|ooty|kodaikanal",
+ "intro": [
+  "Chennai rewards the people who leave it on a Friday night. Head south down the East Coast Road and within an hour you are among seventh-century rock temples on the sea. Head west and the plains fill with temple towers, granite hills and village tanks loud with nesting storks. Head north and the city gives way to salt pans and a lagoon so wide it crosses into another state.",
+  "This issue picks twelve weekend escapes, from a reptile park half an hour out to a mangrove forest five hours south. Each card gives the distance from the city, what you will see, and when to go. Two weekend plans at the back string them together, one along the coast and one inland.",
+  "The rule for all of them is the same. Leave before the traffic, carry more water than you think, and be back in the shade by noon from March to June. In the cool months, from December to February, this is some of the best travelling in the south."
+ ],
+ "history_title": "Kings, priests and traders",
+ "history": [
+  "From the sixth to the ninth centuries this coast belonged to the Pallavas, who ruled from Kanchipuram and traded from the port at Mamallapuram. Under Narasimhavarman I, called Mamalla, the great wrestler, and his successors, sculptors cut whole temples out of boulders by the sea and carved a cliff with the descent of the Ganges. In Kanchi, Rajasimha built the Kailasanathar in stone blocks, one of the first structural temples in the south.",
+  "The Cholas, Vijayanagara and the Nayaks followed, building ever larger gateway towers, and fortifying the hills at Gingee. Then came the traders. The Portuguese settled at San Thome, the Dutch at Pulicat in the early 1600s, the English at Fort St George in 1639, and the French at Pondicherry in 1674. For a century the European companies fought each other across these plains.",
+  "Madras grew around the English fort and became Chennai in 1996. Pondicherry stayed French until 1954 and still has French street names, a French consulate and French bread. The temples, meanwhile, never stopped: festivals at Kanchipuram and Tiruvannamalai draw bigger crowds now than ever."
+ ],
+ "season": {
+  "best": "December to February: dry, clear and as cool as Chennai gets, about 20–30°C.",
+  "monsoon": "The northeast monsoon, October to December, brings most of the year's rain in a few heavy weeks, and cyclones some years. Roads along the coast flood. The falls and lakes are full by December.",
+  "hot": "April to June is very hot, often above 38°C, and humid by the sea. Travel at dawn and dusk only.",
+  "crowds": "Long weekends jam the East Coast Road and fill Puducherry. Karthigai Deepam in Tiruvannamalai draws millions; book months ahead or avoid it."
+ },
+ "getting_there": [
+  [
+   "Train",
+   "Suburban trains run to Chengalpattu and Kanchipuram. Express trains reach Tiruvannamalai, Puducherry (via Villupuram), Chidambaram for Pichavaram and Jolarpettai for Yelagiri."
+  ],
+  [
+   "Air",
+   "Chennai airport is on the south-west side of the city, handy for the coast road and the Kanchipuram highway."
+  ],
+  [
+   "Road",
+   "The East Coast Road runs south past Mamallapuram to Puducherry. Government buses for the south leave from the Kilambakkam terminus; private buses and cabs are easy. For Pulicat, Vedanthangal and the Andhra hills a car is simplest."
+  ]
+ ],
+ "places": [
+  {
+   "name": "Mamallapuram",
+   "kind": "Pallava port and temples",
+   "lat": 12.6172,
+   "lon": 80.1927,
+   "text": "The Pallavas' port, and now a World Heritage site. See the Shore Temple at sunrise, before the coach parties, then the five rathas, each cut from a single rock, and Arjuna's Penance, a whole cliff carved with gods, hunters, elephants and the river coming down from heaven. The town is full of sculptors' workshops; you can hear the chisels from the street.",
+   "walk": "55 km · 1 h 30 min by road",
+   "q": [
+    "Shore Temple Mamallapuram",
+    "Pancha Rathas",
+    "Arjuna's Penance"
+   ],
+   "cats": [
+    "Shore Temple",
+    "Pancha Rathas",
+    "Group of Monuments at Mahabalipuram"
+   ]
+  },
+  {
+   "name": "Crocodile Bank",
+   "kind": "Reptile park",
+   "lat": 12.7437,
+   "lon": 80.2462,
+   "text": "A breeding centre and park on the coast road, started in 1976 to save India's three crocodile species. Mugger, gharial and saltwater crocodiles share the pools with turtles and crocodiles from around the world. It is a good stop on the way to Mamallapuram, and best in the morning when the animals are active. Come for the evening feeding on weekends.",
+   "walk": "40 km · 1 hour by road",
+   "q": [
+    "Madras Crocodile Bank",
+    "Crocodile Bank Trust"
+   ],
+   "cats": [
+    "Madras Crocodile Bank Trust"
+   ]
+  },
+  {
+   "name": "Kanchipuram",
+   "kind": "Temple city",
+   "lat": 12.8342,
+   "lon": 79.7036,
+   "text": "One of the seven holy cities of India, with more temples than anyone has counted. Start at the Kailasanathar, built around 700 in sandstone, small and quiet and covered in lions. Then the giant gopura of Ekambareswarar, the Kamakshi Amman temple, and Varadaraja Perumal, with its hall of carved pillars. Between them, the silk weavers of the old quarter still work handlooms in their front rooms.",
+   "walk": "75 km · 2 hours by road",
+   "q": [
+    "Kailasanathar Temple Kanchipuram",
+    "Ekambareswarar Temple",
+    "Kanchipuram"
+   ],
+   "cats": [
+    "Kailasanathar Temple, Kanchipuram",
+    "Ekambareswarar Temple",
+    "Varadharaja Perumal Temple",
+    "Kamakshi Amman Temple"
+   ]
+  },
+  {
+   "name": "Vedanthangal",
+   "kind": "Bird sanctuary",
+   "lat": 12.545,
+   "lon": 79.855,
+   "text": "A village tank with trees standing in the water, where herons, egrets, cormorants, storks and pelicans have nested for centuries. The villagers protected the birds long before any law did, because their droppings fertilise the fields. From November to February tens of thousands of birds pack the trees. Come at first light or the last hour of the day, and bring binoculars.",
+   "walk": "85 km · 2 hours by road",
+   "q": [
+    "Vedanthangal",
+    "Vedanthangal Bird Sanctuary"
+   ],
+   "cats": [
+    "Vedanthangal Bird Sanctuary"
+   ]
+  },
+  {
+   "name": "Pulicat",
+   "kind": "Lagoon and Dutch town",
+   "lat": 13.418,
+   "lon": 80.317,
+   "text": "Pulicat Lake is India's second-largest brackish lagoon, a vast shallow sheet of water behind a sand bar, shared with Andhra Pradesh. From October to March greater flamingos feed in the shallows. In the fishing town of Pazhaverkadu are the remains of a Dutch fort and a Dutch cemetery with carved tombstones from the 1600s. Hire a fishing boat at the jetty for the lake.",
+   "walk": "60 km · 1 h 30 min by road",
+   "q": [
+    "Pulicat Lake",
+    "Pulicat flamingo",
+    "Pulicat Dutch cemetery"
+   ],
+   "cats": [
+    "Pulicat Lake",
+    "Pulicat"
+   ]
+  },
+  {
+   "name": "Nagalapuram hills",
+   "kind": "Streams and pools",
+   "lat": 13.385,
+   "lon": 79.825,
+   "text": "Just across the border in Andhra, the scrub hills behind Nagalapuram hide a chain of rock pools and small falls, a favourite weekend trek from Chennai. The usual route starts near Arai village and follows the stream up for a few hours, wading and scrambling. Go with a group or a guide, in the cool months after the rains, and check with the forest department first: access changes.",
+   "walk": "80 km · 2 hours by road",
+   "q": [
+    "Nagalapuram",
+    "Nagalapuram falls",
+    "Arai falls"
+   ],
+   "cats": [
+    "Nagalapuram Falls",
+    "Nagalapuram"
+   ]
+  },
+  {
+   "name": "Gingee",
+   "kind": "Hill fort",
+   "lat": 12.2525,
+   "lon": 79.4053,
+   "text": "Three granite hills joined by walls, and one of the strongest forts in the south. The Marathas held it against the Mughals for eight years in the 1690s. Climb Rajagiri, the highest, for the citadel and the view; it takes about two hours up and down, over steps, bridges and rock. Krishnagiri, across the road, is shorter. Start by eight, the hills have no shade.",
+   "walk": "160 km · 3 h 30 min by road",
+   "q": [
+    "Gingee Fort",
+    "Rajagiri Gingee",
+    "Senji fort"
+   ],
+   "cats": [
+    "Gingee Fort"
+   ]
+  },
+  {
+   "name": "Tiruvannamalai",
+   "kind": "Holy mountain and temple",
+   "lat": 12.2253,
+   "lon": 79.0747,
+   "text": "A temple town at the foot of Arunachala, a hill worshipped as Shiva himself. The Arunachaleswarar temple covers about ten hectares, with four great gopura. Pilgrims walk the 14 km road around the hill barefoot, especially on full-moon nights. The sage Ramana Maharshi lived here, and his ashram draws visitors from around the world. Climb to Skandashramam in the morning for the view over the temple.",
+   "walk": "190 km · 4 hours by road",
+   "q": [
+    "Arunachaleswarar Temple",
+    "Arunachala",
+    "Tiruvannamalai"
+   ],
+   "cats": [
+    "Tiruvannamalai"
+   ]
+  },
+  {
+   "name": "Puducherry",
+   "kind": "French town by the sea",
+   "lat": 11.934,
+   "lon": 79.8306,
+   "text": "French until 1954, Puducherry still has a quarter of yellow and white houses, bougainvillea and street names in French, laid out on a grid by the sea. Walk the promenade at dawn, when the road is closed to traffic. The Tamil quarter beyond the old canal has its own fine houses with carved verandas. Rent a bicycle; the town is flat and small.",
+   "walk": "150 km · 3 h 30 min by road",
+   "q": [
+    "Pondicherry French quarter",
+    "Puducherry promenade",
+    "White Town Pondicherry"
+   ],
+   "cats": [
+    "Promenade Beach",
+    "Rock Beach, Pondicherry",
+    "Pondicherry"
+   ]
+  },
+  {
+   "name": "Auroville",
+   "kind": "Township",
+   "lat": 12.007,
+   "lon": 79.8106,
+   "text": "An experimental township founded in 1968 on a bare red plateau north of Puducherry, and planted since with a forest. Its centre is the Matrimandir, a golden sphere in a park, which you see from a viewing point; going inside needs booking ahead. Most of the township is homes and workshops, but the visitors' centre, cafes and forest paths are open to all.",
+   "walk": "140 km · 3 h 15 min by road",
+   "q": [
+    "Matrimandir",
+    "Auroville"
+   ],
+   "cats": [
+    "Matrimandir",
+    "Auroville"
+   ]
+  },
+  {
+   "name": "Yelagiri",
+   "kind": "Hill station",
+   "lat": 12.5786,
+   "lon": 78.6406,
+   "text": "A small plateau about 1,000 m up in the Eastern Ghats, reached by a road of fourteen hairpin bends. It is quieter and cooler than the plains rather than cold: orchards, a boating lake, village temples and easy walks. Climb Swamimalai, the highest hill, for a half-day trek through scrub forest. Nights in December and January can fall to about 12°C.",
+   "walk": "230 km · 4 h 30 min by road",
+   "q": [
+    "Yelagiri",
+    "Yelagiri hills",
+    "Punganur lake Yelagiri"
+   ],
+   "cats": [
+    "Yelagiri"
+   ]
+  },
+  {
+   "name": "Pichavaram",
+   "kind": "Mangrove forest",
+   "lat": 11.429,
+   "lon": 79.7915,
+   "text": "One of the largest mangrove forests in India, a maze of small islands and channels between two river mouths near Chidambaram. Rowing boats take you down tunnels of roots so narrow the oars touch both sides; motor boats keep to the wide channels and miss most of it. Go early, with a rower, and combine it with the Nataraja temple at Chidambaram, 15 km inland.",
+   "walk": "230 km · 5 hours by road",
+   "q": [
+    "Pichavaram",
+    "Pichavaram mangrove"
+   ],
+   "cats": [
+    "Pichavaram Mangrove Forest",
+    "Pichavaram"
+   ]
+  }
+ ],
+ "walks": [
+  {
+   "name": "The coast road",
+   "route": [
+    1,
+    0,
+    9,
+    8,
+    11
+   ],
+   "km": "about 420 km in all",
+   "time": "two full days",
+   "text": "Saturday: Crocodile Bank at opening time, then Mamallapuram for the rest of the morning and the Shore Temple again at sunset if you stay. On to Puducherry for the night by way of Auroville. Sunday: the promenade at dawn, breakfast in the French quarter, then south to Pichavaram for a rowing boat before noon. Return by the inland highway."
+  },
+  {
+   "name": "Temples and a fort",
+   "route": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "km": "about 450 km in all",
+   "time": "two long days",
+   "text": "Saturday: Kanchipuram from early morning, three temples and a silk street, then Vedanthangal for the evening flight of birds. Sleep at Tindivanam or Gingee. Sunday: Rajagiri at Gingee at eight, then an hour on to Tiruvannamalai for the temple and the walk around the hill as the light goes."
+  }
+ ],
+ "festivals": [
+  [
+   "Karthigai Deepam",
+   "November or December",
+   "A great flame is lit on the summit of Arunachala and burns for days. Millions come to Tiruvannamalai."
+  ],
+  [
+   "Pongal",
+   "mid-January",
+   "The harvest festival. Villages draw kolams, boil the new rice and dress their cattle."
+  ],
+  [
+   "Mamallapuram dance festival",
+   "December to January",
+   "Classical dance on an open-air stage with Arjuna's Penance behind it."
+  ],
+  [
+   "Garuda Sevai, Kanchipuram",
+   "May or June",
+   "Varadaraja Perumal rides out on Garuda in the temple's spring festival."
+  ]
+ ],
+ "safety": [
+  [
+   "The sea",
+   "The beaches along the coast road have strong rip currents and drownings every year. Paddle, don't swim, and stay out entirely in rough weather."
+  ],
+  [
+   "Cyclones",
+   "October to December is cyclone season. Watch the forecast and stay off the coast road when a storm is coming."
+  ],
+  [
+   "Heat",
+   "From March to June the forts and the hill walks are dangerous by midday. Start at dawn, carry two litres each, and rest in the shade."
+  ],
+  [
+   "Streams",
+   "The Nagalapuram pools rise fast after rain upstream. Don't jump into pools you haven't checked, and turn back if the water is brown."
+  ],
+  [
+   "Temples",
+   "Shoes off at the gate, shoulders and knees covered. The Girivalam around Arunachala is walked barefoot; the road gets hot."
+  ]
+ ],
+ "sources": "Tamil Nadu Tourism; Puducherry Tourism; Archaeological Survey of India; UNESCO World Heritage Centre (Group of Monuments at Mahabalipuram); Madras Crocodile Bank Trust; Tamil Nadu Forest Department; Wikipedia (Mamallapuram, Kanchipuram, Vedanthangal, Pulicat Lake, Gingee Fort, Tiruvannamalai, Auroville, Yelagiri, Pichavaram); Wikivoyage; The Hindu.",
+ "picks": {
+  "cover": "0:33",
+  "editor": "0:133",
+  "history": "6:38",
+  "back": "8:115",
+  "feat": [
+   "9:39",
+   "11:27"
+  ],
+  "card": {
+   "1": "1:2",
+   "2": "2:54",
+   "3": "3:39",
+   "4": "4:146",
+   "5": "5:1",
+   "6": "6:25",
+   "7": "7:15",
+   "8": "8:259",
+   "10": "10:6",
+   "0": "0:116"
+  }
+ }
+}

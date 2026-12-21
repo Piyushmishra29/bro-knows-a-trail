@@ -276,5 +276,7 @@
    "5": "5:0",
    "9": "9:4"
   }
- }
+ },
+ "exclude": "kerala|goa\\b|varkala|murudeshwar|udupi",
+ "editor_caption": "Om Beach"
 }

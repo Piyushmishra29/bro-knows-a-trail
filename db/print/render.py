@@ -200,7 +200,7 @@ BACK_BAD = re.compile(r"\b(horse|pony|mule|cow|cattle|buffalo|yak|dog|goat|sheep
                       r"tunnel|railway|caves?|devi\d*|mandir|tank|church|paul|mahal|motinagar|lizard|calotes|tempal|rampart|kangla|"
                       r"[a-z]+ (beach|morning) tour|mumbai morning|ramparts?|tanks?|bicycles?|bikes?|cycling|caf[eé]|tables?|granary|steps|stairs|"
                       r"structure|lamps?|street ?lights?|roadside|glide|paraglid\w*|unpacking|biratnagar|dams?|loggias?|apartments?|flats)\b", re.I)
-BAD_PHOTO = re.compile(r"swings?\b|playground|nature park|pakistan|islamabad|murree|rawalpindi|muzaffarabad|gilgit|skardu|abbottabad|view of earth|\biss0|nasa|\bmap\b|logo|diagram|sign ?board|\bsign\b|board|plaque|inscription|notice|poster|satellite|selfie|portrait|driving|\bcar\b|bus stand"
+BAD_PHOTO = re.compile(r"swings?\b|playground|nature park|pakistan|islamabad|murree|rawalpindi|muzaffarabad|gilgit|skardu|abbottabad|view of earth|\biss0|\bnasa\b|\bmap\b|logo|diagram|sign ?board|\bsign\b|board|plaque|inscription|notice|poster|satellite|selfie|portrait|driving|\bcar\b|bus stand"
                        r"|caf[eé]|restaurant|hotel|lobby|interior|inside|\bshop|market|\bmall\b|\broom\b|kitchen|\bfood|dish|thali|menu|office|school|hospital|museum|"
                        r"railway station|airport|wiki loves schools|\bward\b|toilet|parking|traffic|construction|excavator|digger|truck|bulldozer|crane|lorry|jcb|"
                        r"behind bars|\bcage|\bzoo\b|captive|at night|illuminated|\bextent\b|\barmy\b|soldier|personnel|\.png\b|\.svg\b|\.gif\b", re.I)

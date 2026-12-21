@@ -1,0 +1,345 @@
+{
+ "slug": "place-weekends-kochi",
+ "series": "Weekends",
+ "title": "Weekends from Kochi",
+ "kicker": "Backwaters, a lost Roman port, a roaring waterfall and cool hills, all within a few hours of the harbour",
+ "state": "Central Kerala",
+ "cover_lines": [
+  [
+   "12 escapes",
+   "within three hours"
+  ],
+  [
+   "The lake",
+   "houseboats and paddy"
+  ],
+  [
+   "Nov–Feb",
+   "after the rains"
+  ]
+ ],
+ "editor_title": "Every road leads to water",
+ "editor_caption": "Central Kerala",
+ "walks_title": "Two weekends",
+ "back_line": "Trails near Kochi and across India on the trail map.",
+ "exclude": "munnar|periyar|thekkady|varkala|kovalam|wayanad|goa\\b|karnataka|tamil",
+ "intro": [
+  "Kochi sits in the middle of Kerala's long coast, and that makes it the best base in the state for a short trip. Within an hour you can be on a quiet beach, on a ferry among green islands, or in the ruins of a port the Romans knew. Within three hours the land climbs out of the paddy to rubber estates, pine woods and rock summits in the clouds.",
+  "This issue picks twelve weekend escapes and leaves out the high ranges and the tiger forests, which have books of their own. It stays close to the water: Vembanad lake and its houseboats, the beaches north and south of the city, the Periyar and the Chalakudy rivers where they come down out of the hills.",
+  "Kerala is green because it is wet. Come between November and February for the clearest days, carry an umbrella in any month, and expect to slow down. A boat on the lake goes at walking pace, and that is the point."
+ ],
+ "history_title": "The port that moved",
+ "history": [
+  "For two thousand years this coast has sold pepper to the world. The great port of the early centuries was Muziris, on the Periyar near today's Kodungallur, where Roman ships came with the monsoon winds to load pepper, pearls and ivory. Excavations at Pattanam, a village nearby, have turned up Roman amphorae, glass and coins. Muziris faded in the Middle Ages, and local tradition says a great flood in 1341 silted its harbour and opened a new one further south, at Kochi.",
+  "The Portuguese arrived in 1500 and built a fort at Kochi three years later. Vasco da Gama died there in 1524. The Dutch took the town in 1663, the British in 1795. Through it all the Raja of Kochi ruled the hinterland from Thrissur and Tripunithura, and Jewish, Christian, Arab and Gujarati merchants built the mixed town that Fort Kochi still is.",
+  "In the 1920s the British engineer Robert Bristow dredged the harbour and built Willingdon Island from the spoil, making Kochi one of the main ports of India. The backwaters behind it were farmed below sea level, around Kuttanad, from the nineteenth century on. Much of the land you cross on these weekends was once lake."
+ ],
+ "season": {
+  "best": "November to February: clear days, calm seas and the lake at its fullest. December and January are the busiest months.",
+  "monsoon": "The southwest monsoon, June to September, brings heavy rain almost every day. Athirappilly is spectacular but you see it through spray. Sea swimming stops, and the hill roads see landslips.",
+  "hot": "March to May is hot and very humid, around 33–35°C. The hills are the place to be.",
+  "crowds": "Christmas and New Year fill every houseboat and beach. Onam (August or September) and the boat races bring crowds to the lake."
+ },
+ "getting_there": [
+  [
+   "Train",
+   "Ernakulam Junction and Town have trains along the whole coast. Thrissur, Chalakudy for Athirappilly, Alappuzha on the coastal line, and Kottayam for Kumarakom and Vagamon are all an hour or so away."
+  ],
+  [
+   "Air",
+   "Cochin International Airport is at Nedumbassery, about 30 km north of the city and closer than the city to Thrissur, Athirappilly and Thattekad."
+  ],
+  [
+   "Road and water",
+   "Government buses leave from the Vyttila hub for every town here. State ferries run between Alappuzha and Kottayam across the lake, a slow and lovely way to arrive. Kochi's water metro and ferries cover the islands in the harbour."
+  ]
+ ],
+ "places": [
+  {
+   "name": "Cherai",
+   "kind": "Beach",
+   "lat": 10.1415,
+   "lon": 76.178,
+   "text": "A long, straight beach at the north end of Vypin island, with the sea on one side and the backwaters a few hundred metres away on the other. The sand shelves gently and the water is calmer than most of the coast in season. Ride a bicycle along the backwater road, watch the Chinese fishing nets lift at dusk, and eat fried fish at the shacks.",
+   "walk": "30 km · 1 hour by road",
+   "q": [
+    "Cherai beach",
+    "Cherai"
+   ],
+   "cats": [
+    "Cherai Beach",
+    "Cherai"
+   ]
+  },
+  {
+   "name": "Muziris",
+   "kind": "Heritage towns",
+   "lat": 10.2253,
+   "lon": 76.1955,
+   "text": "The old port country around Kodungallur and Paravur, now tied together as one heritage trail. See the Paravur synagogue, the Cheraman mosque, said to be among the oldest in India, the Portuguese fort ruin at Kottappuram, and the Kodungallur Bhagavathy temple. Small museums tell the story of Pattanam's Roman finds. Heritage boats run between the sites.",
+   "walk": "35 km · 1 hour by road",
+   "q": [
+    "Paravur Synagogue",
+    "Cheraman Juma Masjid",
+    "Kottappuram fort",
+    "Kodungallur Bhagavathy"
+   ],
+   "cats": [
+    "Paravur Synagogue",
+    "Cheraman Juma Masjid",
+    "Kottappuram Fort",
+    "Kodungallur Bhagavathy Temple",
+    "Muziris"
+   ]
+  },
+  {
+   "name": "Kadamakkudy",
+   "kind": "Backwater islands",
+   "lat": 10.065,
+   "lon": 76.256,
+   "text": "A cluster of low islands in the backwaters just north of the city, reached by bridges and small ferries. Here the fields are pokkali, a salt-tolerant rice grown in the wet season and farmed for prawns in the dry. Come at sunrise for the light on the water and the herons, and ride the narrow roads between the fish ponds. It feels a long way from the city in twenty minutes.",
+   "walk": "15 km · 30 min by road",
+   "q": [
+    "Kadamakkudy",
+    "Kadamakudy"
+   ]
+  },
+  {
+   "name": "Athirappilly",
+   "kind": "Waterfall",
+   "lat": 10.2852,
+   "lon": 76.5698,
+   "text": "The Chalakudy river drops about 25 m over a wide rock step into a gorge of forest, and in the monsoon the fall is nearly 100 m across. A paved path leads to the top; a steeper one goes to the foot. Vazhachal, a series of cascades, is 5 km upstream. The road beyond climbs through forest where elephants cross. Gates close in the evening and in heavy rain.",
+   "walk": "70 km · 2 hours by road",
+   "q": [
+    "Athirappilly Falls",
+    "Athirappilly",
+    "Vazhachal Falls"
+   ],
+   "cats": [
+    "Athirappilly Falls",
+    "Vazhachal Falls",
+    "Athirappilly"
+   ]
+  },
+  {
+   "name": "Thattekad",
+   "kind": "Bird sanctuary",
+   "lat": 10.1253,
+   "lon": 76.6936,
+   "text": "Kerala's first bird sanctuary, on the Periyar, named for Salim Ali, who called it the richest bird habitat in peninsular India. In evergreen forest and old teak, guides find the Sri Lanka frogmouth on its day roost, Malabar trogons, grey hornbills and the Malabar whistling thrush. Book a local guide the day before and be at the gate at six.",
+   "walk": "60 km · 1 h 45 min by road",
+   "q": [
+    "Thattekad",
+    "Salim Ali Bird Sanctuary Thattekad"
+   ],
+   "cats": [
+    "Thattekkad Bird Sanctuary",
+    "Salim Ali Bird Sanctuary"
+   ]
+  },
+  {
+   "name": "Bhoothathankettu",
+   "kind": "River and forest",
+   "lat": 10.1386,
+   "lon": 76.663,
+   "text": "A barrage on the Periyar a few kilometres from Thattekad, and an older natural dam of rock in the forest beside it. Legend says demons, bhoothams, piled the rocks to flood a temple, and were caught by dawn before they finished. A forest path leads to them. Boats go out on the reservoir. Combine it with Thattekad in one morning.",
+   "walk": "55 km · 1 h 30 min by road",
+   "q": [
+    "Bhoothathankettu",
+    "Bhoothathankettu dam"
+   ],
+   "cats": [
+    "Bhoothathankettu"
+   ]
+  },
+  {
+   "name": "Vagamon",
+   "kind": "Hills and meadows",
+   "lat": 9.6862,
+   "lon": 76.9052,
+   "text": "Rolling grass hills about 1,100 m up, with tea estates, a pine forest and cliffs dropping to the plains. It is cool and often misty, with paragliding in season and easy walks in every direction. Kurisumala, a hill topped by a cross, and the monastery below it are a morning's walk. The meadows are fragile; keep vehicles on the road.",
+   "walk": "100 km · 3 hours by road",
+   "q": [
+    "Vagamon",
+    "Vagamon meadows",
+    "Vagamon pine forest"
+   ],
+   "cats": [
+    "Vagamon"
+   ]
+  },
+  {
+   "name": "Illikkal Kallu",
+   "kind": "Rock summit",
+   "lat": 9.7787,
+   "lon": 76.8361,
+   "text": "A three-headed rock rising from the hills above Erattupetta, at about 1,200 m. From the road end it is a short, steep walk to the base of the main rock. One of the three heads is joined to it by Narakapalam, the 'bridge to hell', a narrow ledge between two drops that is better looked at than crossed. Wind and fog come in fast; turn back early.",
+   "walk": "90 km · 2 h 30 min by road",
+   "q": [
+    "Illikkal Kallu",
+    "Illikkal"
+   ]
+  },
+  {
+   "name": "Kumarakom",
+   "kind": "Lake village",
+   "lat": 9.6176,
+   "lon": 76.43,
+   "text": "A village of canals and coconut groves on the eastern shore of Vembanad, Kerala's largest lake. The bird sanctuary on the lakeshore is busiest in the morning, with herons, cormorants and darters. Hire a country canoe for the small canals, where houseboats can't go, and watch the toddy tappers climb at dawn. The ferry to Alappuzha crosses the lake from here.",
+   "walk": "60 km · 1 h 45 min by road",
+   "q": [
+    "Kumarakom",
+    "Kumarakom backwaters",
+    "Vembanad lake"
+   ],
+   "cats": [
+    "Kumarakom",
+    "Kumarakom Bird Sanctuary",
+    "Vembanad Lake"
+   ]
+  },
+  {
+   "name": "Alappuzha",
+   "kind": "Backwater town",
+   "lat": 9.4981,
+   "lon": 76.3388,
+   "text": "The houseboat capital of Kerala, a town of canals at the edge of Kuttanad, where paddy is farmed below sea level behind dykes. A night on a houseboat is the classic trip; a day on a shikara or the public ferry sees more of village life for less. The beach and its old pier are a short walk from the centre. In August, the Nehru Trophy snake boats race on Punnamada lake.",
+   "walk": "55 km · 1 h 30 min by road",
+   "q": [
+    "Alappuzha backwaters",
+    "Alleppey houseboat",
+    "Kuttanad"
+   ],
+   "cats": [
+    "Alappuzha backwaters",
+    "Alappuzha",
+    "Kuttanad"
+   ]
+  },
+  {
+   "name": "Marari",
+   "kind": "Beach",
+   "lat": 9.6,
+   "lon": 76.299,
+   "text": "A fishing village with a wide beach and almost no buildings in sight, between Alappuzha and Kochi. Boats go out before dawn and come back mid-morning with the catch. The beach is clean and quiet, good for walking for miles. The sea is rough outside the dry months and the currents strong; swim only in calm water, close to shore.",
+   "walk": "45 km · 1 h 15 min by road",
+   "q": [
+    "Marari beach",
+    "Mararikulam"
+   ],
+   "cats": [
+    "Marari Beach",
+    "Mararikulam"
+   ]
+  },
+  {
+   "name": "Thrissur",
+   "kind": "Temple city",
+   "lat": 10.5276,
+   "lon": 76.2144,
+   "text": "Kerala's cultural capital, built around a round hill with the Vadakkunnathan temple at its top, in a large ground of old trees. The temple's wooden halls and murals are among the finest in Kerala; the inner temple is open to Hindus only. Thrissur is also a town of churches, the soaring Our Lady of Dolours among them, and of gold shops.",
+   "walk": "80 km · 2 hours by road",
+   "q": [
+    "Vadakkunnathan Temple",
+    "Thrissur",
+    "Puthanpally church Thrissur"
+   ],
+   "cats": [
+    "Vadakkunnathan Temple",
+    "Thrissur"
+   ]
+  }
+ ],
+ "walks": [
+  {
+   "name": "The lake weekend",
+   "route": [
+    10,
+    9,
+    8
+   ],
+   "km": "about 160 km in all",
+   "time": "two slow days",
+   "text": "Saturday: drive south to Marari for breakfast and the morning on the beach, then into Alappuzha for a houseboat by noon. Sleep on the lake. Sunday: off the boat after breakfast, then take the public ferry across Vembanad to Kumarakom, about two and a half hours, and a canoe through the canals in the afternoon. Home by road from Kumarakom."
+  },
+  {
+   "name": "Birds and falls",
+   "route": [
+    4,
+    5,
+    3
+   ],
+   "km": "about 220 km in all",
+   "time": "two days",
+   "text": "Saturday: Thattekad with a guide from six, Bhoothathankettu before lunch, and a quiet afternoon by the Periyar. Sunday: across the plain to Athirappilly for the falls at opening time, then the cascades at Vazhachal. Return by Chalakudy, an hour and a half from the city."
+  }
+ ],
+ "festivals": [
+  [
+   "Thrissur Pooram",
+   "April or May",
+   "Caparisoned elephants, parasols and drummers by the hundred in the temple grounds, then fireworks all night."
+  ],
+  [
+   "Nehru Trophy Boat Race",
+   "August",
+   "Snake boats with a hundred oarsmen race on Punnamada lake at Alappuzha."
+  ],
+  [
+   "Onam",
+   "August or September",
+   "Kerala's harvest festival: flower carpets, the great vegetarian feast, and boat races on the rivers."
+  ],
+  [
+   "Kodungallur Bharani",
+   "March or April",
+   "Pilgrims in red flood the Bhagavathy temple at Kodungallur for one of Kerala's wildest festivals."
+  ]
+ ],
+ "safety": [
+  [
+   "The water",
+   "Rivers, lake and sea all drown people here every year. Wear the life jacket on any boat, never swim from a houseboat, and stay out of the sea in the monsoon."
+  ],
+  [
+   "Houseboats",
+   "Book only licensed boats through a known operator, and check the life jackets and the fire extinguisher before you go aboard."
+  ],
+  [
+   "Falls",
+   "At Athirappilly don't climb past the barriers or swim above the fall. Water rises without warning when the dams upstream open."
+  ],
+  [
+   "Hill edges",
+   "At Illikkal Kallu and the Vagamon cliffs, wind and fog arrive fast. Stay back from the edge and don't cross Narakapalam."
+  ],
+  [
+   "Forest roads",
+   "Elephants use the roads beyond Athirappilly and around Thattekad. Don't stop, don't get out, and don't drive at night."
+  ]
+ ],
+ "sources": "Kerala Tourism; Muziris Heritage Project; Kerala Council for Historical Research (Pattanam); Kerala Forest Department; Archaeological Survey of India; Wikipedia (Cherai, Muziris, Athirappilly Falls, Thattekad, Bhoothathankettu, Vagamon, Illikkal Kallu, Kumarakom, Alappuzha, Mararikulam, Thrissur); Wikivoyage; The Hindu; Mathrubhumi.",
+ "picks": {
+  "cover": "9:165",
+  "editor": "2:2",
+  "history": "1:152",
+  "back": "0:76",
+  "feat": [
+   "7:0",
+   "6:53"
+  ],
+  "card": {
+   "0": "0:57",
+   "1": "1:76",
+   "2": "2:5",
+   "3": "3:43",
+   "4": "4:0",
+   "5": "5:42",
+   "8": "8:59",
+   "9": "9:142",
+   "10": "10:0",
+   "11": "11:17"
+  }
+ }
+}

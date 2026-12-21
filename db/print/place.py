@@ -16,7 +16,7 @@ import maps
 
 KIND = {"beach": "Beach", "temple": "Temple", "rocks": "Rock and cave shrine", "falls": "Waterfall", "fort": "Fort", "estuary": "River mouth"}
 NOT_HERE = re.compile(r"hotel|resort|restaurant|cafe|shop|bus\b|station|map\b|sign|board|selfie|portrait|wedding|logo|menu|room|interior|"
-                      r"car\b|bike|scooter|crowd|garbage|plastic|construction|kerala|goa\b|varkala|murudeshwar|udupi|farm|cottage|guest|homestay|stay\b|hut|shack|shop|store|lodge", re.I)
+                      r"car\b|bike|scooter|crowd|garbage|plastic|construction|farm|cottage|guest|homestay|stay\b|hut|shack|shop|store|lodge", re.I)
 
 CSS = """
 .pl2{display:flex;flex-direction:column;gap:9mm}
@@ -78,6 +78,8 @@ def place_book(name, issue=1):
     pf = os.path.join(R.HERE, "data", "places", f"{name}_book.photos.json")
     cands = json.load(open(pf)) if os.path.exists(pf) else {}
     slug = b["slug"]; title = b["title"]
+    away = re.compile(b["exclude"], re.I) if b.get("exclude") else None  # other places' names, so a search hit from next door is not printed
+    series = b.get("series", "Places")
     R.SKIP_NOW[:] = R.COVER_SKIP.get(slug, [])
     R.CLAIMED.clear(); R.CLAIMED.update(re.sub(r"[-_\s]", "", fn) for fn, o in R.OWNERS.items() if o != slug)
     W.PARK_SHORT[0] = title
@@ -88,7 +90,7 @@ def place_book(name, issue=1):
 
     def ok(ph):
         t = ph.get("title") or ""
-        return (ph["thumb"] not in used and not R.BAD_PHOTO.search(t + ph["thumb"]) and not NOT_HERE.search(t) and not R.claimed(ph))
+        return (ph["thumb"] not in used and not R.BAD_PHOTO.search(t + ph["thumb"]) and not NOT_HERE.search(t) and not (away and away.search(t)) and not R.claimed(ph))
 
     P = b.get("picks") or {}
 
@@ -130,14 +132,14 @@ def place_book(name, issue=1):
     pg_walk = pg_feat + len(feats)
     pg_safe = pg_walk + 1
     toc = [(pg_hist, b["history_title"]), (pg_map, "The map, the season, getting there"), (pg_places, "The places")] + \
-          [(pg_feat + k, places[i]["name"]) for k, (i, _, _) in enumerate(feats)] + [(pg_walk, "Two walks"), (pg_safe, "Festivals and staying safe")]
+          [(pg_feat + k, places[i]["name"]) for k, (i, _, _) in enumerate(feats)] + [(pg_walk, b.get("walks_title", "Two walks")), (pg_safe, "Festivals and staying safe")]
 
     # cover
     lines = "".join(f"<li><b>{esc(a)}</b><span>{esc(s)}</span></li>" for a, s in b["cover_lines"])
     url = R.SITE + "/"
     p1 = (f'<section class="page wcover">' + (f'<img class="bg" src="{cov_u}">' if cov_u else "")
           + f'<img class="logo" src="file://{R.BRAND}/logo-cream.svg">'
-          f'<div class="dl">Places · No. {issue:02d}<br>{esc(b["state"])}</div>'
+          f'<div class="dl">{esc(series)} · No. {issue:02d}<br>{esc(b["state"])}</div>'
           f'<div class="mast"><small>The guide to</small><b style="font-size:{magpages.fit_pt(title.upper(), 186, 84, "anton", lines=2):.0f}pt">{esc(title)}</b></div>'
           f'<p class="tag">{esc(b["kicker"])}.</p><ol>{lines}</ol>'
           + (f'<p class="cr">{R.credit_line(cov_ph)}</p>' if cov_ph else "")
@@ -148,14 +150,14 @@ def place_book(name, issue=1):
     if not ed_u:
         ed_u, ed_ph = take(0, "From the editor", 1400, vignette=.06)
     body = "".join(f"<p>{magpages.dropcap(x) if k == 0 else esc(x)}</p>" for k, x in enumerate(b["intro"]))
-    edimg = (f'<figure class="wedimg2"><img src="{ed_u}"><figcaption>{esc(cap(ed_ph, "Om Beach"))}. {R.credit_line(ed_ph)}</figcaption></figure>' if ed_u else "")
+    edimg = (f'<figure class="wedimg2"><img src="{ed_u}"><figcaption>{esc(cap(ed_ph, b.get("editor_caption", title)))}. {R.credit_line(ed_ph)}</figcaption></figure>' if ed_u else "")
     tocli = "".join(f"<li><b>{n}</b><span>{esc(t)}</span></li>" for n, t in toc)
-    p2 = (f'<section class="page wpage">{W.runhead(title, "From the editor")}<p class="wkick">Places · {esc(title)}</p>'
+    p2 = (f'<section class="page wpage">{W.runhead(title, "From the editor")}<p class="wkick">{esc(series)} · {esc(title)}</p>'
           f'<h2 class="wh">{esc(b["editor_title"])}</h2><div class="wed"><div class="l">{body}{edimg}</div>'
           f'<div class="r"><p class="wkick">Inside this issue</p><ol class="wtoc">{tocli}</ol></div></div>{foot(title, 2)}</section>')
 
     # history
-    h_u, h_ph = take(5, "The cow's ear", 1600, landscape=None if P else True, pick=P.get("history"), vignette=.06)
+    h_u, h_ph = take(5, b["history_title"], 1600, landscape=None if P else True, pick=P.get("history"), vignette=.06)
     hbody = "".join(f"<p>{esc(x)}</p>" for x in b["history"])
     p3 = (f'<section class="page wpage">{W.runhead(title, "History")}<h2 class="wh">{esc(b["history_title"])}</h2>'
           + (f'<figure class="wfig" style="margin:0 0 5mm"><img src="{h_u}" style="width:100%;height:110mm;object-fit:cover;display:block">'
@@ -203,7 +205,7 @@ def place_book(name, issue=1):
         wl += (f'<div class="pwalk"><h3>{esc(wk["name"])}</h3><div class="k">{esc(wk["km"])} · {esc(wk["time"])}</div>'
                f'<div style="display:flex;gap:6mm"><div style="flex:none">{area_map(rp, 86, 70, f"wk{k}", route=rp if k == 0 else None, pad=.35, min_span=.03)}</div>'
                f'<p>{esc(wk["text"])}</p></div></div>')
-    p_walk = f'<section class="page wpage">{W.runhead(title, "Two walks")}<h2 class="wh">Two walks</h2>{wl}{foot(title, pg_walk)}</section>'
+    p_walk = f'<section class="page wpage">{W.runhead(title, b.get("walks_title", "Two walks"))}<h2 class="wh">{esc(b.get("walks_title", "Two walks"))}</h2>{wl}{foot(title, pg_walk)}</section>'
 
     # festivals and safety
     fe = "".join(f"<div><b>{esc(n)}</b><i>{esc(w)}</i>{esc(t)}</div>" for n, w, t in b["festivals"])
@@ -222,10 +224,10 @@ def place_book(name, issue=1):
         if back_u:
             break
     back = (f'<section class="page wback">' + (f'<img class="bg" src="{back_u}">' if back_u else "") + '<div class="wash"></div>'
-            f'<h2>Every trail,<br>mapped.</h2><p class="s">Walks around {esc(title)} and across India on the trail map. Free, no sign-up.</p>'
+            f'<h2>Every trail,<br>mapped.</h2><p class="s">{esc(b.get("back_line") or f"Walks around {title} and across India on the trail map.")} Free, no sign-up.</p>'
             f'<div class="q">{R.qr(url, 30)}{esc(url.replace("https://", ""))}</div>'
             + (f'<p class="cr">{R.credit_line(back_ph)}</p>' if back_ph else "")
-            + f'<div class="ft"><span>Bro Knows A Trail · Places</span><span>{esc(R.EDITION)}</span></div></section>')
+            + f'<div class="ft"><span>Bro Knows A Trail · {esc(series)}</span><span>{esc(R.EDITION)}</span></div></section>')
 
     css = (W.CSS + CSS).replace("APPDIR", R.HERE).replace("PAPERURI", R.film.paper_uri(R.CACHE))
     return R.to_pdf(R.page_doc(f"{title} · Bro Knows A Trail", p1 + p2 + p3 + p4 + "".join(ppages) + "".join(fpages) + p_walk + p_safe + cred + back,

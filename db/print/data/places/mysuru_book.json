@@ -1,0 +1,347 @@
+{
+ "slug": "place-weekends-mysuru",
+ "series": "Weekends",
+ "title": "Weekends from Mysuru",
+ "kicker": "River towns, Hoysala stone, a waterfall and two hill shrines, all within a morning's drive of the palace city",
+ "state": "Old Mysore country, Karnataka",
+ "cover_lines": [
+  [
+   "12 escapes",
+   "within four hours"
+  ],
+  [
+   "The Kaveri",
+   "islands, falls and sand"
+  ],
+  [
+   "Oct–Feb",
+   "the cool months"
+  ]
+ ],
+ "editor_title": "Leave the palace early",
+ "editor_caption": "Srirangapatna",
+ "walks_title": "Two weekends",
+ "back_line": "Trails near Mysuru and across India on the trail map.",
+ "exclude": "ooty|udhagamandalam|coorg|kodagu|madikeri|bengaluru|bangalore|wayanad|hampi",
+ "intro": [
+  "Most people see Mysuru in a day: the palace, the zoo, Chamundi Hill, a plate of Mysore pak. Stay for the weekend and the city turns into the best base in the south of Karnataka. Within an hour you can be on an island in the Kaveri, in a temple shaped like a star, or in a town half buried in sand. Within three you can stand under a sixty-foot stone saint or on a hilltop wrapped in cloud.",
+  "This issue picks twelve of those escapes and leaves out the famous ones that have books of their own, Kodagu, the Nilgiris and the tiger forests of Bandipur and Nagarhole. What is left is old Mysore country: sugarcane and coconut, granite hills, the Kaveri running east through rice fields, and temples built by dynasties whose names most visitors never learn.",
+  "Two weekend plans at the back tie the places together. Start early, the light and the roads are both better before nine, and carry cash: the small towns run on it."
+ ],
+ "history_title": "Gangas, Hoysalas, Wodeyars",
+ "history": [
+  "The first kingdom here to leave much behind was that of the Western Gangas, who ruled from Talakadu on the Kaveri for about six centuries. One of their ministers, Chavundaraya, had the giant Gommateshwara carved at Shravanabelagola around 981. The Hoysalas followed in the 1100s. From Belur and Halebidu they filled the region with temples in soft green-grey soapstone, cut so finely that the stone looks like carved wood. Somanathapura, built in 1258, is one of the last and the most complete.",
+  "After the Vijayanagara empire fell, the Wodeyars of Mysore took Srirangapatna in 1610 and made the island their capital. In the eighteenth century real power passed to the soldier Hyder Ali and then to his son Tipu Sultan, who fought the British four times. Tipu died at the breach in Srirangapatna's walls in May 1799. The British gave the throne back to a five-year-old Wodeyar prince and moved the capital to Mysuru.",
+  "The Wodeyars ruled on as a princely state until 1947, and the last of them left the most useful legacy: the hydroelectric station at Shivanasamudra in 1902, one of the first in Asia, and the Krishna Raja Sagara dam above Srirangapatna, finished in the 1930s. Most of what you see on these weekends lies within a day's ride of a palace that ran the region for three hundred years."
+ ],
+ "season": {
+  "best": "October to February: dry, clear and cool, with nights around 16°C. December and January are the most pleasant.",
+  "monsoon": "June to September brings steady rain. Shivanasamudra is at its fullest from August to October. The Kaveri runs high and fast and is closed to bathing at many ghats.",
+  "hot": "March to May is hot and dry, often near 35°C. Climb Shravanabelagola and Kunthi Betta at dawn.",
+  "crowds": "Dasara (September or October) fills Mysuru and its hotels. Srirangapatna and Ranganathittu are busy on every weekend and public holiday."
+ },
+ "getting_there": [
+  [
+   "Train",
+   "Mysuru Junction has frequent trains from Bengaluru, about two to three hours, and a direct line to Hassan for Shravanabelagola and Belur. Srirangapatna and Pandavapura have stations on the Bengaluru line."
+  ],
+  [
+   "Air",
+   "Mysuru's small airport has a handful of flights. Most visitors fly into Bengaluru, about 170 km away by the expressway."
+  ],
+  [
+   "Road",
+   "Government buses run from Mysuru to Srirangapatna, Nanjangud, Melukote, Talakadu and Shravanabelagola. For Somanathapura, Shivanasamudra and the hill shrines a car or a hired driver saves hours. Fuel up in the towns; the back roads have few pumps."
+  ]
+ ],
+ "places": [
+  {
+   "name": "Srirangapatna",
+   "kind": "River island town",
+   "lat": 12.4216,
+   "lon": 76.693,
+   "text": "A town on an island in the Kaveri and the capital of Hyder Ali and Tipu Sultan. Walk the ramparts to the gate where Tipu's body was found, then see Daria Daulat Bagh, his teak summer palace, painted inside with the battle of Pollilur. The Gumbaz, the domed tomb of Hyder and Tipu, stands in a garden at the island's east end. The Ranganathaswamy temple, older than all of it, gives the town its name.",
+   "walk": "16 km · 30 min by road",
+   "q": [
+    "Srirangapatna",
+    "Daria Daulat Bagh",
+    "Gumbaz Srirangapatna"
+   ],
+   "cats": [
+    "Srirangapatna",
+    "Daria Daulat Bagh"
+   ]
+  },
+  {
+   "name": "Ranganathittu",
+   "kind": "Bird sanctuary",
+   "lat": 12.4244,
+   "lon": 76.6567,
+   "text": "A string of small wooded islands in the Kaveri where painted storks, spoonbills, spot-billed pelicans and night herons nest by the thousand. It was protected in 1940 at the urging of the ornithologist Salim Ali. Take one of the rowing boats in the morning: the boatmen know where the mugger crocodiles bask, and you will drift past nests at arm's length. Nesting peaks from December to March.",
+   "walk": "19 km · 40 min by road",
+   "q": [
+    "Ranganathittu",
+    "Ranganathittu Bird Sanctuary"
+   ],
+   "cats": [
+    "Ranganathittu Bird Sanctuary"
+   ]
+  },
+  {
+   "name": "Somanathapura",
+   "kind": "Hoysala temple",
+   "lat": 12.2758,
+   "lon": 76.8813,
+   "text": "The Keshava temple here, built in 1258 by Somanatha, a general of the Hoysala king, is small enough to take in whole and finished enough to look new. Three shrines rise from a star-shaped platform, and the walls carry rows of elephants, horsemen, scrolls and gods, every band different. It sits in a quiet lawn in a farming village. Come before ten, when the stone is still cool and the light is low.",
+   "walk": "35 km · 1 hour by road",
+   "q": [
+    "Somanathapura",
+    "Chennakesava Temple Somanathapura"
+   ],
+   "cats": [
+    "Chennakesava Temple, Somanathapura"
+   ]
+  },
+  {
+   "name": "Talakadu",
+   "kind": "Temple town in the sand",
+   "lat": 12.1863,
+   "lon": 77.0277,
+   "text": "Once the capital of the Gangas, now a village of sand dunes on a bend of the Kaveri, with the tops of buried temples poking through. The Vaidyeshwara temple has been dug out and stands clear. Local legend blames a widow's curse for the sand; historians point to an old weir upstream and centuries of wind. The river beach is wide and shady, but the water hides deep holes.",
+   "walk": "50 km · 1 h 15 min by road",
+   "q": [
+    "Talakadu",
+    "Talakad temple"
+   ],
+   "cats": [
+    "Talakadu",
+    "Vaidyeshwara Temple, Talakadu"
+   ]
+  },
+  {
+   "name": "Shivanasamudra",
+   "kind": "Waterfall",
+   "lat": 12.2934,
+   "lon": 77.17,
+   "text": "Here the Kaveri splits around an island and drops off the plateau in two falls, Gaganachukki on the west and Bharachukki on the east. In a good monsoon both become curtains of brown water a few hundred metres wide. The power station just below was finished in 1902 and lit the Kolar gold mines. View Gaganachukki from the dargah side and walk down the steps at Bharachukki to the pool.",
+   "walk": "80 km · 2 hours by road",
+   "q": [
+    "Gaganachukki",
+    "Bharachukki",
+    "Shivanasamudra falls"
+   ],
+   "cats": [
+    "Gaganachukki Falls",
+    "Bharachukki Falls",
+    "Shivanasamudra Falls"
+   ]
+  },
+  {
+   "name": "Melukote",
+   "kind": "Hill temple town",
+   "lat": 12.662,
+   "lon": 76.648,
+   "text": "A Vaishnava town on a rocky hill, where the saint Ramanuja lived for about twelve years in the 1100s. The Cheluvanarayana temple sits in the town; the Yoga Narasimha shrine crowns the hill above, up a long flight of steps. Between them are stepped tanks, Sanskrit schools and pillared halls. Eat the tamarind rice and sweet pongal from the temple kitchens, and stay for the sunset over the plains.",
+   "walk": "50 km · 1 h 15 min by road",
+   "q": [
+    "Melukote",
+    "Yoga Narasimha Melukote",
+    "Melkote"
+   ],
+   "cats": [
+    "Yoga Narasimha Temple, Melukote",
+    "Cheluvanarayana Swamy Temple",
+    "Melukote"
+   ]
+  },
+  {
+   "name": "Shravanabelagola",
+   "kind": "Jain pilgrimage town",
+   "lat": 12.8543,
+   "lon": 76.4846,
+   "text": "A town between two granite hills with a tank in the middle. On the larger hill, Vindhyagiri, stands Gommateshwara, a single standing figure about 17 m tall, carved from the living rock around 981. Over six hundred steps cut into the slope lead up to him; you climb barefoot, so go at dawn before the rock heats up. On the smaller hill, Chandragiri, are older shrines and inscriptions.",
+   "walk": "85 km · 2 hours by road",
+   "q": [
+    "Shravanabelagola",
+    "Gommateshwara statue",
+    "Vindhyagiri"
+   ],
+   "cats": [
+    "Shravanabelagola"
+   ]
+  },
+  {
+   "name": "Biligiri Rangana Hills",
+   "kind": "Hill shrine and forest",
+   "lat": 11.9947,
+   "lon": 77.1418,
+   "text": "A ridge of forested hills rising to about 1,800 m between the Eastern and Western Ghats, with the white-walled Biligiri Ranganatha temple on a cliff near the top. The Soliga people have lived here for centuries; the forest is a tiger reserve. Stay at the forest camp, walk only with a guide, and watch for gaur and elephant on the road up. Mornings are often in cloud.",
+   "walk": "90 km · 2 h 30 min by road",
+   "q": [
+    "Biligirirangana Hills",
+    "BR Hills",
+    "Biligiri Ranganatha temple"
+   ],
+   "cats": [
+    "Biligiriranga Hills"
+   ]
+  },
+  {
+   "name": "Himavad Gopalaswamy Betta",
+   "kind": "Hilltop temple",
+   "lat": 11.721,
+   "lon": 76.6013,
+   "text": "The highest point of the Bandipur forest, about 1,450 m, with a small Krishna temple on the summit and the Nilgiris on the skyline. Himavad means 'covered in mist', and it often is. Private cars stop at the foot of the hill; forest department buses take you up through grassland and shola. There is nowhere to stay on top, and the hill closes in the afternoon.",
+   "walk": "75 km · 2 hours by road",
+   "q": [
+    "Himavad Gopalaswamy Betta",
+    "Gopalaswamy Betta"
+   ],
+   "cats": [
+    "Himavad Gopalaswamy Betta"
+   ]
+  },
+  {
+   "name": "Kunthi Betta",
+   "kind": "Rock hill",
+   "lat": 12.515,
+   "lon": 76.688,
+   "text": "Two bare granite domes above the sugarcane near Pandavapura, named for Kunti of the Mahabharata; the Pandavas are said to have stayed here in exile. The climb is short and steep, about an hour, partly on bare rock, with a small temple and a pond near the top. People climb it in the dark to watch the sun rise over the plain and the Tonnur lake. Wear shoes with grip.",
+   "walk": "35 km · 50 min by road",
+   "q": [
+    "Kunti Betta",
+    "Kunthi Betta",
+    "Pandavapura hill"
+   ],
+   "cats": [
+    "Pandavapura"
+   ]
+  },
+  {
+   "name": "Belur and Halebidu",
+   "kind": "Hoysala temples",
+   "lat": 13.1626,
+   "lon": 75.8603,
+   "text": "The two great Hoysala temples, 16 km apart and now on the World Heritage list. The Chennakeshava at Belur, begun in 1117, is still in worship; look for the bracket figures of dancers under its eaves. Halebidu was the Hoysala capital, sacked in the 1300s; its twin Hoysaleswara temple carries some of the densest carving in India. Hire a guide at each, it doubles what you see.",
+   "walk": "150 km · 3 h 30 min by road",
+   "q": [
+    "Chennakeshava Temple Belur",
+    "Hoysaleswara temple Halebidu"
+   ],
+   "cats": [
+    "Chennakesava Temple, Belur",
+    "Hoysaleswara Temple",
+    "Halebidu"
+   ]
+  },
+  {
+   "name": "Nanjangud",
+   "kind": "Temple town",
+   "lat": 12.1196,
+   "lon": 76.6827,
+   "text": "A temple town on the Kabini, sometimes called the Kashi of the south. The Srikanteshwara temple is one of the largest in Karnataka, with a tall gopura over a riverside street, long corridors and rows of bronze images. Pilgrims bathe at the ghat below. Look in the market for the small, sweet Nanjangud banana, grown only in the fields around the town.",
+   "walk": "25 km · 40 min by road",
+   "q": [
+    "Nanjangud",
+    "Srikanteshwara Temple Nanjangud"
+   ],
+   "cats": [
+    "Srikanteshwara Temple, Nanjangud",
+    "Nanjangud"
+   ]
+  }
+ ],
+ "walks": [
+  {
+   "name": "The Kaveri weekend",
+   "route": [
+    1,
+    0,
+    2,
+    3,
+    4
+   ],
+   "km": "about 200 km in all",
+   "time": "two easy days",
+   "text": "Saturday: Ranganathittu at opening time, Srirangapatna's island for the rest of the morning, back to Mysuru for lunch and a rest. Sunday: leave at seven for Somanathapura, then Talakadu for a late breakfast on the river sand, and Shivanasamudra by early afternoon, when the light falls on Bharachukki. Home on the Kollegal road by dark."
+  },
+  {
+   "name": "Hills and Hoysalas",
+   "route": [
+    5,
+    6,
+    10
+   ],
+   "km": "about 400 km in all",
+   "time": "two long days",
+   "text": "Saturday: Melukote for the morning and lunch at a temple kitchen, then on to Shravanabelagola for the evening and the night. Sunday: up Vindhyagiri at first light, then Halebidu and Belur, an hour and a half away, with a guide at each. It is three and a half hours back to Mysuru from Belur, so leave by four."
+  }
+ ],
+ "festivals": [
+  [
+   "Mysuru Dasara",
+   "September or October",
+   "Ten days of lights on the palace and a procession of elephants through the city on the last day."
+  ],
+  [
+   "Vairamudi, Melukote",
+   "March or April",
+   "The deity is crowned with a diamond-studded crown and taken out at night. Tens of thousands come."
+  ],
+  [
+   "Mahamastakabhisheka",
+   "every twelve years",
+   "Gommateshwara is bathed in milk, saffron and flowers from a scaffold. The last was in 2018."
+  ],
+  [
+   "Nanjangud chariot festival",
+   "March or April",
+   "The great temple cars are pulled through the streets by the crowd."
+  ]
+ ],
+ "safety": [
+  [
+   "The river",
+   "The Kaveri drowns people every year at Srirangapatna, Talakadu and Shivanasamudra, usually where the water looks calm. Bathe only at a ghat with steps and other people, and never above a fall or in the monsoon."
+  ],
+  [
+   "The falls",
+   "The rocks at Shivanasamudra are polished and wet. Stay behind the railings and on the marked steps."
+  ],
+  [
+   "Forest roads",
+   "BR Hills and Gopalaswamy Betta are tiger reserves. Don't stop or step out for elephants, don't feed monkeys, and keep to the opening hours. Roads through Bandipur close to traffic at night."
+  ],
+  [
+   "Bare rock",
+   "Shravanabelagola is climbed barefoot and Kunthi Betta partly on smooth rock. Go early, carry water, and come down before the rock gets hot."
+  ],
+  [
+   "Temples",
+   "Shoes off at the gate, shoulders and knees covered. Some temples ask men to remove shirts. Photography is often not allowed inside."
+  ]
+ ],
+ "sources": "Karnataka Tourism; Archaeological Survey of India; UNESCO World Heritage Centre (Sacred Ensembles of the Hoysalas); Karnataka Forest Department; Wikipedia (Srirangapatna, Ranganathittu, Somanathapura, Talakad, Shivanasamudra, Melukote, Shravanabelagola, Biligiriranga Hills, Himavad Gopalaswamy Betta, Belur, Halebidu, Nanjangud); Wikivoyage; The Hindu; Deccan Herald.",
+ "picks": {
+  "cover": "5:31",
+  "editor": "0:2",
+  "history": "0:123",
+  "back": "1:5",
+  "feat": [
+   "6:73",
+   "4:39"
+  ],
+  "card": {
+   "0": "0:22",
+   "1": "1:11",
+   "2": "2:17",
+   "3": "3:61",
+   "5": "5:0",
+   "7": "7:83",
+   "8": "8:43",
+   "9": "9:7",
+   "10": "10:81",
+   "11": "11:86"
+  }
+ }
+}
