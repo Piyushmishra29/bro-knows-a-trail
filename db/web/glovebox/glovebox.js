@@ -65,6 +65,12 @@
   // keep the search box near the top of the screen so the results under it are visible
   const toFind=()=>{const r=FIND.getBoundingClientRect(),h=$('#top').offsetHeight;if(r.top>h+innerHeight*.25||r.top<h)scrollBy({top:r.top-h-12,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
   // "/" jumps to search
+  // count PDF and ZIP downloads as events, so Pulse can list the most downloaded guides (#164); cookie-free, like page views
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[download]');if(!a||!window.goatcounter||!goatcounter.count)return;
+    const file=(a.getAttribute('href')||'').split('?')[0].split('/').pop();if(!file)return;
+    const f=all.find(x=>(x.file||'').split('?')[0].endsWith('/'+file));
+    const z=f?null:Object.keys(ZIPS).find(k=>(ZIPS[k].file||'').endsWith(file)),c=z&&cases.find(x=>x.id===z);
+    goatcounter.count({path:location.host+'/download/'+file,title:f?f.title:'Whole shelf: '+(c?c.name:file),event:true})},true);
   // a shelf book's spine waits for its cover image (see book())
   document.addEventListener('load',e=>{const b=e.target.tagName==='IMG'&&e.target.closest('.bk');if(b)b.classList.add('on')},true);
   addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('#q').focus();toFind()}});

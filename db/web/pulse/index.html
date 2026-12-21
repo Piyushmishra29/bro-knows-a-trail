@@ -95,7 +95,7 @@ button,input{font:inherit;color:inherit}
   <div class="shot"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot"><p>Kudremukh, Karnataka. Photo: Ramesh Desai, CC BY-SA 4.0</p></div>
   <form id="login" autocomplete="on">
     <h1>Sign the register.</h1>
-    <p class="sub">Visitor numbers for the trail map, tide charts and trips. Crew only.</p>
+    <p class="sub">Visitor numbers for the trail map, wildlife, tide charts, the Glovebox and trips. Crew only.</p>
     <input type="text" name="username" value="crew" autocomplete="username" hidden>
     <label for="key">Passphrase</label>
     <input id="key" name="password" type="password" autocomplete="current-password" required autofocus>
@@ -111,7 +111,7 @@ button,input{font:inherit;color:inherit}
     <div class="head">
       <div><h1>The register.</h1><p id="range"></p></div>
       <div class="ctl">
-        <div class="seg" id="site" role="group" aria-label="Site"><button data-s="" aria-pressed="true">All sites</button><button data-s="trails">Trails</button><button data-s="surf">Tides</button><button data-s="trips">Trips</button></div>
+        <div class="seg" id="site" role="group" aria-label="Site"><button data-s="" aria-pressed="true">All sites</button><button data-s="trails">Trails</button><button data-s="wildlife">Wildlife</button><button data-s="surf">Tides</button><button data-s="glovebox">Glovebox</button><button data-s="trips">Trips</button></div>
         <div class="seg" id="days" role="group" aria-label="Period"><button data-d="7" aria-pressed="true">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button><button data-d="365">Year</button></div>
       </div>
     </div>
@@ -130,6 +130,10 @@ button,input{font:inherit;color:inherit}
       <div class="panel"><h2>Most walked pages</h2><p>Where people actually went.</p><ul class="rows" id="pages"></ul></div>
       <div class="panel"><h2>How they found us</h2><p>The site that sent them. All sites.</p><ul class="rows" id="refs"></ul></div>
     </div>
+    <div class="cols">
+      <div class="panel"><h2>Most downloaded guides</h2><p id="dl-s">Glovebox PDFs and shelf ZIPs.</p><ul class="rows" id="dls"></ul></div>
+      <div class="panel"><h2>Visits by site</h2><p>Page views, this period.</p><ul class="rows" id="bysite"></ul></div>
+    </div>
     <div class="cols3">
       <div class="panel"><h2>Where they are</h2><p>By country. All sites.</p><ul class="rows" id="locs"></ul></div>
       <div class="panel"><h2>Screens</h2><p>All sites.</p><ul class="rows" id="sizes"></ul></div>
@@ -141,7 +145,9 @@ button,input{font:inherit;color:inherit}
 
 <script>
 const $=s=>document.querySelector(s),fmt=n=>Number(n||0).toLocaleString('en-IN');
-const SITES={trails:'trails.broknowsaspot.online',surf:'surf.broknowsaspot.online',trips:'broknowsaspot.online'},LABEL={trails:'Trails',surf:'Tides',trips:'Trips'};
+const SITES={trails:'trails.broknowsaspot.online',wildlife:'wildlife.broknowsaspot.online',surf:'surf.broknowsaspot.online',glovebox:'glovebox.broknowsaspot.online',trips:'broknowsaspot.online'},LABEL={trails:'Trails',wildlife:'Wildlife',surf:'Tides',glovebox:'Glovebox',trips:'Trips'};
+// Glovebox PDF and ZIP downloads arrive as events at glovebox.../download/<file> (#164)
+const isDl=p=>/^\/?glovebox\.broknowsaspot\.online\/download\//.test(p);
 const SIZE={phone:'Phones',tablet:'Tablets',desktop:'Laptops',desktophd:'Large screens',unknown:'Unknown'};
 const S={days:7,site:''};
 const iso=d=>d.toISOString().slice(0,10);
@@ -180,17 +186,21 @@ async function load(){const end=new Date(),start=new Date(Date.now()-(S.days-1)*
   try{tot=await get('total?'+q);hits=await get('hits?'+q+'&daily=true&limit=100');await wait(250);locs=await get('locations?'+q);refs=await get('toprefs?'+q);await wait(250);sizes=await get('sizes?'+q);brs=await get('browsers?'+q)}
   catch(e){if(e.message==='auth'){show(false);return}$('#range').textContent='Could not load the numbers. Reload to try again.';show(true);return}
   if(my!==load.n)return;show(true);
-  const H=(hits.hits||[]).filter(h=>!S.site||siteOf(h.path)===S.site);
+  const H=(hits.hits||[]).filter(h=>!isDl(h.path)&&(!S.site||siteOf(h.path)===S.site));
+  const DL=(hits.hits||[]).filter(h=>isDl(h.path));
   let days;if(S.site){const m=new Map();for(const h of H)for(const s of h.stats||[])m.set(s.day,(m.get(s.day)||0)+s.daily);days=(tot.stats||[]).map(s=>({day:s.day,v:m.get(s.day)||0}))}else days=(tot.stats||[]).map(s=>({day:s.day,v:s.daily}));
   const total=S.site?days.reduce((a,d)=>a+d.v,0):tot.total||0,pk=days.reduce((b,d)=>d.v>b.v?d:b,{v:0});
-  const bySite={};for(const h of hits.hits||[]){const k=siteOf(h.path);if(k)bySite[k]=(bySite[k]||0)+h.count}
-  $('#range').textContent=`${S.site?LABEL[S.site]:'All three sites'}, last ${S.days===365?'year':S.days+' days'}.`;
+  const bySite={};for(const h of hits.hits||[]){if(isDl(h.path))continue;const k=siteOf(h.path);if(k)bySite[k]=(bySite[k]||0)+h.count}
+  $('#range').textContent=`${S.site?LABEL[S.site]:'All five sites'}, last ${S.days===365?'year':S.days+' days'}.`;
   $('#t-vis').textContent=fmt(total);$('#t-vis-s').textContent=S.site?'':Object.keys(LABEL).map(k=>`${LABEL[k]} ${fmt(bySite[k]||0)}`).join('  ·  ');
   $('#t-avg').textContent=days.length?(total/days.length<10?(total/days.length).toFixed(1):fmt(Math.round(total/days.length))):'–';
   $('#t-peak').textContent=pk.v?fmt(pk.v):'–';$('#t-peak-s').textContent=pk.v?new Date(pk.day+'T00:00Z').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}):'no visits yet';
   const sz=(sizes.stats||[]),szt=sz.reduce((a,s)=>a+s.count,0),ph=(sz.find(s=>s.id==='phone')||{}).count||0;$('#t-ph').textContent=szt?Math.round(ph/szt*100)+'%':'–';
   chart(days.length?days:[{day:iso(end),v:0}]);
   rows($('#pages'),H.slice(0,12).map(h=>{const k=siteOf(h.path);return{n:h.title?h.title.replace(/\s*\|\s*Bro Knows A (Trail|Spot)\s*$/,''):nice(h.path),s:nice(h.path),c:h.count,chip:S.site?'':LABEL[k]||'',href:k?'https://'+h.path.replace(/^\//,''):null}}),'No visits in this period yet.');
+  const dlt=DL.reduce((t,h)=>t+h.count,0);$('#dl-s').textContent=dlt?fmt(dlt)+' downloads of Glovebox PDFs and shelf ZIPs.':'Glovebox PDFs and shelf ZIPs.';
+  rows($('#dls'),DL.slice(0,10).map(h=>({n:h.title||nice(h.path).replace('/download/',''),s:nice(h.path).replace('/download/',''),c:h.count})),'No downloads counted yet. Counting started on 21 Dec 2026.');
+  rows($('#bysite'),Object.keys(LABEL).map(k=>({n:LABEL[k],c:bySite[k]||0})).filter(r=>r.c).sort((a,b)=>b.c-a.c),'No visits in this period yet.');
   rows($('#refs'),(refs.stats||[]).filter(r=>r.count).slice(0,8).map(r=>({n:r.name||'Typed the address or opened a saved link',c:r.count})),'Nobody has arrived from another site yet.');
   rows($('#locs'),(locs.stats||[]).filter(r=>r.count).slice(0,8).map(r=>({n:r.name||'Unknown',c:r.count})),'No visits yet.');
   rows($('#sizes'),sz.filter(r=>r.count).map(r=>({n:SIZE[r.id]||r.id,c:r.count})),'No visits yet.');

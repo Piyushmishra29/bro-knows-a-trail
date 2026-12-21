@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The data: trails, wildlife and surf for the whole world, and how it is served | Bro Knows A Spot</title>
-<meta name="description" content="One open database behind Bro Knows A Spot: 310,000+ curated trails in 103 countries, a wildlife catalogue of 1.1 million species across 63,000 reserves, and a surf atlas of 5,700 breaks. Live counts, the PostGIS schema, real query plans and vector tiles decoded in your browser.">
+<meta name="description" content="One open database behind Bro Knows A Spot: 310,000+ curated trails in 103 countries, a wildlife catalogue of 1.1 million species across 63,000 reserves, a surf atlas of 5,700 breaks, and 300+ free printable guides. Live counts, the PostGIS schema, real query plans and vector tiles decoded in your browser.">
 <link rel="canonical" href="https://trails.broknowsaspot.online/data/">
 <meta name="theme-color" content="#0E120F">
 <link rel="icon" href="/brand/favicon-cream-32.png" type="image/png">
@@ -46,7 +46,8 @@ code,pre,.mono{font-family:var(--mono);font-size:.86em}
 .tip span{display:block;font-size:.86rem;color:var(--cream)}
 .tip span+span{color:var(--dim)}
 .tip i{display:block;margin-top:.25rem;font:500 .74rem var(--mono);color:var(--dim);font-style:normal}
-.atlas{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+.atlas{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
+@media (min-width:1001px) and (max-width:1400px){.atlas{grid-template-columns:repeat(2,1fr)}}
 .ds{display:block;padding:1.3rem 1.4rem 1.2rem;border:1px solid var(--line);border-radius:1rem;background:var(--card);color:var(--cream);text-decoration:none;transition:border-color .15s}
 .ds:hover,.ds:focus-visible{border-color:var(--green)}
 .ds h2{margin:0 0 .9rem;font:800 1.15rem/1 Archivo,sans-serif;font-stretch:75%;color:var(--glow)}
@@ -219,7 +220,7 @@ section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08r
 @media (prefers-reduced-motion:no-preference){.rows li::before,.ix li::before,.pn::before{transition:width .5s ease}.bar i,.wf i{transition:flex-grow .5s ease}}
 </style></head>
 <body>
-<header class="top"><a href="/" aria-label="Trail map home"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot"></a><span class="sp"></span><a class="l" href="#path">Request path</a><a class="l" href="#tiles">Tiles</a><a class="l" href="#terrain">Terrain</a><a class="l" href="#plans">Query plans</a><a class="l" href="#storage">Storage</a><a class="l" href="#pipeline">Pipeline</a><a class="l" href="#trails-n">Trails</a><a class="l" href="#wild-n">Wildlife</a><a class="l" href="#surf-n">Surf</a><a class="go" href="/#explore">Open the map</a></header>
+<header class="top"><a href="/" aria-label="Trail map home"><img src="/brand/logo-cream.svg" alt="Bro Knows A Spot"></a><span class="sp"></span><a class="l" href="#path">Request path</a><a class="l" href="#tiles">Tiles</a><a class="l" href="#terrain">Terrain</a><a class="l" href="#plans">Query plans</a><a class="l" href="#storage">Storage</a><a class="l" href="#pipeline">Pipeline</a><a class="l" href="#trails-n">Trails</a><a class="l" href="#wild-n">Wildlife</a><a class="l" href="#surf-n">Surf</a><a class="l" href="#guides-n">Guides</a><a class="go" href="/#explore">Open the map</a></header>
 <div class="hero" id="mapbox">
   <canvas id="hc" role="img" aria-label="World map of every major trail, drawn from vector tiles and coloured by difficulty"></canvas><canvas id="ho" aria-hidden="true"></canvas>
   <div class="hero-in"><div class="hero-t">
@@ -246,6 +247,8 @@ section>p.lede{max-width:48rem;margin:.8rem 0 0;color:var(--dim);font-size:1.08r
       <dl><div><dt>Seen in the wild</dt><dd class="num" id="a-ob">–</dd></div><div><dt>With a free photo</dt><dd class="num" id="a-ph">–</dd></div><div><dt>Reserves</dt><dd class="num" id="a-pk">–</dd></div><div><dt>Recorded calls</dt><dd class="num" id="a-au">–</dd></div></dl></a>
     <a class="ds" href="#surf-n"><h2>Tide charts</h2><b class="num" id="a-br">–</b><span>surf breaks</span><small id="a-br-s">&nbsp;</small>
       <dl><div><dt>Countries</dt><dd class="num" id="a-sc">–</dd></div><div><dt>Regions</dt><dd class="num" id="a-sr">–</dd></div><div><dt>Schools</dt><dd class="num" id="a-ss">–</dd></div><div><dt>Photos</dt><dd class="num" id="a-sph">–</dd></div></dl></a>
+    <a class="ds" href="#guides-n"><h2>Printable guides</h2><b class="num" id="g-n">–</b><span>free guides to print</span><small id="g-n-s">&nbsp;</small>
+      <dl><div><dt>Pages</dt><dd class="num" id="g-pg">–</dd></div><div><dt>Countries</dt><dd class="num" id="g-co">–</dd></div><div><dt>Series</dt><dd class="num" id="g-se">–</dd></div><div><dt>All PDFs</dt><dd class="num" id="g-gb">–</dd></div></dl></a>
   </div>
 
   <section id="path">
@@ -429,6 +432,17 @@ st_simplify(geom, 0.0008)                      <span>-- trails_major, for low zo
         <p style="margin-top:1.2rem"><a href="https://surf.broknowsaspot.online/">Open tide charts</a></p></div>
     </div>
   </section>
+  <section id="guides-n" hidden>
+    <h2>Printable guides, counted.</h2>
+    <p class="lede">The Glovebox: free A4 guides built from the same database, to print and carry where there is no signal.</p>
+    <div class="kpis" id="gb-big"></div>
+    <div class="grid3">
+      <div class="panel"><h3>Guides, by country</h3><p id="gb-cs"></p><ul class="rows" id="gb-c"></ul></div>
+      <div class="panel"><h3>Largest series</h3><p>Books that share a theme.</p><ul class="rows" id="gb-s"></ul></div>
+      <div class="panel"><h3>What they cover</h3><p id="gb-ks"></p><ul class="rows" id="gb-k"></ul>
+        <p style="margin-top:1.2rem"><a href="https://glovebox.broknowsaspot.online/">Open the Glovebox</a></p></div>
+    </div>
+  </section>
   <section id="credit-n">
     <h2>Whose work this is.</h2>
     <p class="lede">Every photo is stored only under a Creative Commons licence or in the public domain, and every photographer is named.</p>
@@ -541,6 +555,22 @@ J('/api/rpc/wildlife_stats').then(w=>{if(!w||!w.unique_species)return;$('#wild-n
   PH.wild=w.webp_photos;photoSites();
 }).catch(()=>{});
 
+// the Glovebox's own list of guides: the same file its page reads (#164)
+J('/glovebox/files.json').then(a=>{if(!Array.isArray(a)||!a.length)return;$('#guides-n').hidden=false;
+  const by=(k)=>{const m=new Map();for(const f of a){const v=k(f);if(v)m.set(v,(m.get(v)||0)+1)}return [...m].sort((x,y)=>y[1]-x[1])};
+  const pages=a.reduce((t,f)=>t+(+f.pages||0),0),bytes=a.reduce((t,f)=>t+(+f.bytes||0),0),cs=by(f=>f.country),
+    tag=f=>(f.tags||[])[0],series=by(f=>{const t=tag(f);return t&&!['India','State issue','Special edition','Places','Regional'].includes(t)?t:''}),
+    gb=(bytes/1e9).toFixed(1)+' GB',newest=a.reduce((m,f)=>f.added>m?f.added:m,'');
+  $('#g-n').textContent=fmt(a.length);$('#g-n-s').textContent=fmt(pages)+' pages in all';
+  $('#g-pg').textContent=fmt(pages);$('#g-co').textContent=fmt(cs.length);$('#g-se').textContent=fmt(series.length);$('#g-gb').textContent=gb;
+  kpis('#gb-big',[[fmt(a.length),'free guides'],[fmt(pages),'pages','about '+Math.round(pages/a.length)+' a guide'],[fmt(cs.length),'countries'],[fmt(series.length),'series'],[gb,'of PDFs','the whole library'],[newest?new Date(newest).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'–','last added']]);
+  $('#gb-cs').textContent=fmt(cs.filter(c=>c[0]==='India').reduce((t,c)=>t+c[1],0))+' of them in India.';
+  rows('#gb-c',cs.slice(0,8).map(([n,v])=>({n,v,u:'guides'})));
+  rows('#gb-s',series.slice(0,8).map(([n,v])=>({n,v,u:'guides'})));
+  const kinds=by(f=>({trail:'Trail guides',wildlife:'Wildlife parks',surf:'Surf coasts'})[f.kind]||'Other');
+  $('#gb-ks').textContent='Every guide is A4, made to print at 100%.';
+  rows('#gb-k',kinds.map(([n,v])=>({n,v,u:'guides'})));
+}).catch(()=>{});
 J('/api/rpc/surf_stats').then(s=>{if(!s||!s.spots)return;$('#surf-n').hidden=false;
   $('#a-br').textContent=fmt(s.spots);$('#a-br-s').textContent=fmt(s.stories)+' stories from the coasts';
   $('#a-sc').textContent=fmt(s.countries);$('#a-sr').textContent=fmt(s.regions);$('#a-ss').textContent=fmt(s.schools);$('#a-sph').textContent=fmt(s.photos);
