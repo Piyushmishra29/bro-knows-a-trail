@@ -41,7 +41,7 @@ Every database release is a full rebuild with checks before and after ([decision
 
 ## Finish
 
-Test the change locally, in the browser for anything visible. In the issue or PR, say what you ran, what passed and what you did not test. A merged commit is not a deployed one: say which it is.
+Test the change locally, in the browser for anything visible. If you touched any Markdown, run `python3 .github/check_docs.py`. In the issue or PR, say what you ran, what passed and what you did not test. A merged commit is not a deployed one: say which it is.
 
 More detail: [architecture](docs/architecture.md), [data](docs/data.md), [deployment](docs/deployment.md).
 

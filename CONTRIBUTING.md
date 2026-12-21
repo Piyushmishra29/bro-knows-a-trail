@@ -123,3 +123,17 @@ When contributing map data, surf spots, or media:
 If you hand off unfinished work, leave a comment on the issue with the branch, last commit, files changed, checks run and the next step.
 
 Coding assistants follow the same rules; see [AGENTS.md](AGENTS.md).
+
+---
+
+## Keeping Documentation Current
+
+When you change a route, SQL entry point, build order, service or deploy option, update the matching guide in the same PR.
+
+Before review, run the documentation check. It is the same check GitHub runs on every PR that touches Markdown or skills:
+
+```bash
+python3 .github/check_docs.py
+```
+
+It reports each problem with its file and line: relative links and `#section` anchors that don't resolve (letter case counts), repository paths in backticks that don't exist, and skills whose name doesn't match their folder or that lack a description. It never fetches web links or runs anything from the Markdown. Preview Mermaid diagrams by hand.
