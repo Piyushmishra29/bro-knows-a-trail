@@ -310,6 +310,8 @@ def rukum(R, ctx):
 # ---------------------------------------------------------------- special editions, second pass (Dec 2026)
 
 PHOTOS.update({
+    "surf-india-west": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Sunset_%284432849307%29.jpg/1920px-Sunset_%284432849307%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Sunset_(4432849307).jpg", "title": "Sunset over Varkala", "author": "Thejas Panarkandy", "license": "CC BY 2.0", "source": "Wikimedia Commons"},
+    "surf-india-east": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ecstactic_moment.jpg/1920px-Ecstactic_moment.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ecstactic_moment.jpg", "title": "Fishing boat at dawn, Bay of Bengal", "author": "VinodJ", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
     "caves-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Borra_caves_at_Araku_%2825%29.JPG/1920px-Borra_caves_at_Araku_%2825%29.JPG", "page": "https://commons.wikimedia.org/wiki/File:Borra_caves_at_Araku_(25).JPG", "title": "Skylight of the Borra Caves, Araku", "author": "Bhaskaranaidu", "license": "CC BY-SA 3.0", "source": "Wikimedia Commons"},
     "rivers-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/VKdevpryag2.jpg/1920px-VKdevpryag2.jpg", "page": "https://commons.wikimedia.org/wiki/File:VKdevpryag2.jpg", "title": "Bhagirathi meets Alaknanda, Devprayag", "author": "ViGA", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
     "lakes-backwaters-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Pangong_Lake_-_panoramio.jpg/1920px-Pangong_Lake_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:Pangong_Lake_-_panoramio.jpg", "title": "Pangong Lake", "author": "tushlalsan", "license": "CC BY 3.0", "source": "Wikimedia Commons"},
@@ -472,6 +474,59 @@ def rivers(R, ctx):
 
 
 
+
+def _fill_h(im, fx):
+    """Scale a landscape photo to the page height and crop round fx (0-1 across the photo)."""
+    sc = H / im.height; ph = im.convert("RGB").resize((int(im.width * sc), H), Image.LANCZOS)
+    x = int(min(max(fx * ph.width - W / 2, 0), ph.width - W)); return ph.crop((x, 0, x + W, H))
+
+
+def _vintage(a, warm=(1.06, 1.0, .86), fade=26, sat=.62, seed=3):
+    """Faded film: softer colour, lifted blacks, a warm cast and fine grain."""
+    g = a.mean(2, keepdims=True); a = g + (a - g) * sat
+    a = a * np.array(warm) * (1 - fade / 255) + fade
+    a = a + np.random.default_rng(seed).normal(0, 5.5, a.shape[:2])[..., None]
+    return a
+
+
+def surfwest(R, ctx):
+    """Varkala at sunset on faded film: a quiet serif title over the sea, the partner of the dawn on the east coast."""
+    lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        a = _vintage(np.asarray(_fill_h(im, .238), np.float32))
+        t = word_img("West", ImageFont.truetype(DMSERIF_I, 600), 168)
+        al = np.asarray(t, np.float32) / 255; x0 = (W - t.width) // 2; y0 = int(124 * PX)
+        a[y0:y0 + t.height, x0:x0 + t.width] = a[y0:y0 + t.height, x0:x0 + t.width] * (1 - al[..., None] * .94) + np.array([250, 240, 220]) * al[..., None] * .94
+        page = _fade(Image.fromarray(a.clip(0, 255).astype(np.uint8)), top=.35, bottom=0, frac=.32)
+        uri = R.film.to_uri(page, 88)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="d"><p class="k">Surf and beaches · Arabian Sea</p><b>COAST</b>'
+            f'<i>Last light on the water, from Alibaug<br>down to Varkala and Poovar</i></div>'
+            f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+
+
+def surfeast(R, ctx):
+    """Dawn on the Bay of Bengal, one boat going out: a quiet serif title in the haze."""
+    ink = "#3A2A1C"
+    lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=84, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        ph = _fill_h(im, .44); a = _vintage(np.asarray(ph, np.float32), warm=(1.0, 1.0, .97), fade=8, sat=.9)
+        t = word_img("East", ImageFont.truetype(DMSERIF_I, 600), 176)
+        al = np.asarray(t, np.float32) / 255; x0 = (W - t.width) // 2; y0 = int(44 * PX)
+        a[y0:y0 + t.height, x0:x0 + t.width] = a[y0:y0 + t.height, x0:x0 + t.width] * (1 - al[..., None] * .9) + np.array([58, 42, 28]) * al[..., None] * .9
+        n = int(H * .22); g = np.zeros((H, 1, 1), np.float32); g[-n:, 0, 0] = np.linspace(0, .55, n) ** 1.3
+        a = a * (1 - g) + np.array([240, 228, 204]) * g
+        uri = R.film.to_uri(Image.fromarray(a.clip(0, 255).astype(np.uint8)), 88)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="d"><p class="k">Surf and beaches · Bay of Bengal</p><b>COAST</b>'
+            f'<i>First light on the water, from Puri<br>down to Covelong and Manapad</i></div>'
+            f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+
+
 CAVES_FONT = "montserrat"
 
 
@@ -546,7 +601,7 @@ DESIGNS = {"caves-india": caves2, "waterfalls-india": waterfalls, "wild-cats-ind
            "fungi-india": fungi2, "forts-india": forts2, "volcanoes-asia": volcanoes, "glaciers-himalaya": glaciers3,
            "lakes-backwaters-india": lakes, "rivers-india": rivers,
            "place-weekends-mysuru": mysuru, "place-weekends-chennai": chennai, "place-weekends-kochi": kochi,
-           "china-west": kailash, "nepal-rukum": rukum, "lakes-backwaters-india": lakes, "rivers-india": rivers}
+           "china-west": kailash, "nepal-rukum": rukum, "lakes-backwaters-india": lakes, "rivers-india": rivers, "surf-india-west": surfwest, "surf-india-east": surfeast}
 
 
 def has(key):
@@ -749,4 +804,20 @@ CSS = r'''
 .oc-glaciers3 .d i{font:normal 15pt/1.25 OcSerifI;color:#F4F2EC}
 .oc-glaciers3 .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm}
 .oc-glaciers3 .oc-lines.row li{flex:1;border-top:.25mm solid #A8D8EC;padding-top:2mm}
+
+/* surf west: sinking into the Arabian Sea */
+.oc-surfwest .d{position:absolute;left:46mm;right:8mm;top:214mm;text-align:center;color:#3A2A1C}
+.oc-surfwest .d .k{position:static;color:#7A3E16;font-size:6.6pt;margin-bottom:1mm}
+.oc-surfwest .d b{display:block;font:500 15pt Montserrat;letter-spacing:1.1em;margin-right:-1.1em;color:#3A2A1C;margin:1mm 0 2mm}
+.oc-surfwest .d i{font:normal 14pt/1.25 OcSerifI;color:#3A2A1C}
+.oc-surfwest .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm}
+.oc-surfwest .oc-lines.row li{flex:1;border-top:.25mm solid #FFD37A;padding-top:2mm}
+/* surf east: first light */
+.oc-surfeast{color:#3A2A1C}
+.oc-surfeast .d{position:absolute;left:24mm;right:24mm;top:118mm;text-align:center;color:#3A2A1C}
+.oc-surfeast .d .k{position:static;color:#8A4B1C;font-size:6.6pt;margin-bottom:1mm}
+.oc-surfeast .d b{display:block;font:500 15pt Montserrat;letter-spacing:1.1em;margin-right:-1.1em;margin:1mm 0 2mm}
+.oc-surfeast .d i{font:normal 14pt/1.25 OcSerifI}
+.oc-surfeast .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm;color:#3A2A1C}
+.oc-surfeast .oc-lines.row li{flex:1;border-top:.25mm solid #3A2A1C;padding-top:2mm}
 '''

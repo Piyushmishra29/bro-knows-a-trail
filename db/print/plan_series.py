@@ -141,9 +141,33 @@ CITY2 = [
 ]
 
 
+
+# Central Asia, Pakistan and Indochina, planned Dec 2026 with --append-abroad: only trails no earlier book uses
+JUNK = __import__("re").compile(r"k[öo]shyesi|\bstre*e?t|strret|prospyekt|nabyeryejnaya|allyeya|caminho|canal side|stadium|golf|power pole|"
+                                r"needs verification|difficult to follow|^way down$|^go up$|^free (trail|way)|^line \d|^cesta$|piste|sadak|jyugiuj|"
+                                r"\bvmm|^cc trail|^route 66|bus #|^ford$|^(cbc|ogdcl|ali wah|zain|pashtun nullah|kamar|dhok)|^footprints$|^jhambra$|^grunt$|^herber|^red-white$|^di ao ech|"
+                                r"^chastnaya|^brevna$|myeliorator|vodoprovodchik|goluboi|fistashkovyi|^gornyakov|lyoshkin|^smagh|^jağaj|^sport ", __import__("re").I)
+def good(c, minkm=1.5): return lambda x: x["country"] == c and (x.get("km") or 0) >= minkm and not JUNK.search(x["name"] or "") and not NOTRAIL.search(x["name"] or "")
+def box(lo1, lo2, la1, la2): return lambda x: lo1 <= x["lon"] < lo2 and la1 <= x["lat"] < la2
+ABROAD2 = [
+    ("pakistan-karakoram", "Karakoram and Hindu Kush", "Pakistan", "Glaciers and passes of the", "KARAKORAM", "Hunza, Baltistan and the Hindu Kush", "anton", both(good("Pakistan"), lambda x: x["lat"] >= 35)),
+    ("pakistan-galiyat", "Margalla, Galiyat and Swat", "Pakistan", "Pine ridges of the", "Galiyat", "Margalla, Murree hills and Swat", "serif", both(good("Pakistan"), box(71, 74.5, 33.3, 35))),
+    ("tajikistan-fann", "Fann mountains and Yaghnob", "Tajikistan", "Turquoise lakes of the", "FANN", "mountains, Yaghnob and the Zarafshon", "anton", both(good("Tajikistan"), lambda x: x["lon"] < 71)),
+    ("tajikistan-pamir", "Pamir", "Tajikistan", "The roof of the world:", "PAMIR", "Bartang, Wakhan and the high passes", "wide", both(good("Tajikistan"), lambda x: x["lon"] >= 71)),
+    ("kazakhstan-almaty", "Almaty and the Zailiysky Alatau", "Kazakhstan", "Lakes above", "ALMATY", "the Zailiysky Alatau and Kolsai", "anton", both(good("Kazakhstan"), box(75.5, 79, 42.8, 43.5))),
+    ("tian-shan-west", "Chimgan, Ugam and Aksu-Zhabagly", "Uzbekistan", "Horse trails of the western", "TIAN SHAN", "Chimgan, Ugam and Aksu-Zhabagly", "wide",
+     lambda x: (good("Uzbekistan")(x) or good("Kazakhstan", 0.5)(x)) and box(69.5, 71, 41, 42.3)(x)),
+    ("mongolia", "Mongolia", "Mongolia", "Steppe, Gobi and", "ALTAI", "the far horizons of Mongolia", "anton", good("Mongolia", 1)),
+    ("vietnam", "Vietnam", "Vietnam", "Rice terraces and limestone of", "Vietnam", "Fansipan, Ta Xua and the southern hills", "serif", good("Vietnam")),
+    ("laos", "Laos", "Laos", "Waterfalls and karst of", "LAOS", "Nong Khiaw, Luang Namtha and the Bolaven", "wide", good("Laos")),
+]
+
+
 def main():
     if "--append-cities" in sys.argv:
         return append(CITY2)
+    if "--append-abroad" in sys.argv:
+        return append(ABROAD2, cns=["Pakistan", "Tajikistan", "Kazakhstan", "Uzbekistan", "Mongolia", "Vietnam", "Laos"])
     if "--append" in sys.argv:
         return append(VALLEYS)
     # 1. trails already featured in the 25 state issues
@@ -208,7 +232,7 @@ def main():
         print(f'{o["slug"]:22} {len(o["ids"]):4}  {o["title"]}', file=sys.stderr)
 
 
-def append(books):
+def append(books, cns=("India",)):
     """Add new books to the frozen plan without touching it: every trail already in a book or featured in a state issue stays taken."""
     plan = json.load(open("/app/data/series.json"))
     taken = {i for b in plan["books"] for i in b["ids"]}
@@ -218,7 +242,7 @@ def append(books):
         if len(lst) >= R.MIN_STATE_TRAILS:
             taken |= {x["id"] for x in R.pick_featured(lst, R.FEATURED)}
     have = {b["slug"] for b in plan["books"]}
-    idx = R.clean_list(R.api("print_index", cns='{"India"}'))
+    idx = R.clean_list(R.api("print_index", cns="{" + ",".join(f'"{c}"' for c in cns) + "}"))
     for slug, title, series, sm, big, tail, font, f in books:
         if slug in have:
             print(f"keep {slug}", file=sys.stderr); continue
@@ -226,7 +250,8 @@ def append(books):
         if len(members) < MIN:
             print(f"skip {slug}: only {len(members)}", file=sys.stderr); continue
         taken |= {x["id"] for x in members}
-        plan["books"].append(dict(slug=slug, title=title, series=series, headline=[sm, big, tail, font], country="India", ids=sorted(x["id"] for x in members)))
+        ctry = __import__("collections").Counter(x["country"] for x in members).most_common(1)[0][0]
+        plan["books"].append(dict(slug=slug, title=title, series=series, headline=[sm, big, tail, font], country=ctry, ids=sorted(x["id"] for x in members)))
         print(f"{slug}: {len(members)} trails", file=sys.stderr)
     print(json.dumps(plan, indent=1, ensure_ascii=False))
 
