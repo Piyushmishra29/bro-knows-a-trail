@@ -310,7 +310,7 @@ def rukum(R, ctx):
 # ---------------------------------------------------------------- special editions, second pass (Dec 2026)
 
 PHOTOS.update({
-    "surf-india-west": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Sunset_%284432849307%29.jpg/1920px-Sunset_%284432849307%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Sunset_(4432849307).jpg", "title": "Sunset over Varkala", "author": "Thejas Panarkandy", "license": "CC BY 2.0", "source": "Wikimedia Commons"},
+    "surf-india-west": {"thumb": "/app/data/surf-india-west-cover-own.jpg", "page": "", "title": "Dropping in, west coast", "author": "Bro Knows A Spot", "license": "All rights reserved", "source": "Bro Knows A Spot"},
     "surf-india-east": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ecstactic_moment.jpg/1920px-Ecstactic_moment.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ecstactic_moment.jpg", "title": "Fishing boat at dawn, Bay of Bengal", "author": "VinodJ", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
     "caves-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Borra_caves_at_Araku_%2825%29.JPG/1920px-Borra_caves_at_Araku_%2825%29.JPG", "page": "https://commons.wikimedia.org/wiki/File:Borra_caves_at_Araku_(25).JPG", "title": "Skylight of the Borra Caves, Araku", "author": "Bhaskaranaidu", "license": "CC BY-SA 3.0", "source": "Wikimedia Commons"},
     "rivers-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/VKdevpryag2.jpg/1920px-VKdevpryag2.jpg", "page": "https://commons.wikimedia.org/wiki/File:VKdevpryag2.jpg", "title": "Bhagirathi meets Alaknanda, Devprayag", "author": "ViGA", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
@@ -489,21 +489,120 @@ def _vintage(a, warm=(1.06, 1.0, .86), fade=26, sat=.62, seed=3):
     return a
 
 
-def surfwest(R, ctx):
-    """Varkala at sunset on faded film: a quiet serif title over the sea, the partner of the dawn on the east coast."""
+def _own_or_web(R, ctx):
+    th_ = ctx.get("thumb") or ""
+    return Image.open(th_).convert("RGB") if th_.startswith("/app/") else (R.photo_img(th_, 2000) if th_ else None)
+
+
+def surfwest_film(R, ctx):
+    """The ride as one frame on a strip of 35 mm film, the title under it like a caption."""
     lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
-    uri = ""
+    im = _own_or_web(R, ctx); uri = ""
     if im is not None:
-        a = _vintage(np.asarray(_fill_h(im, .238), np.float32))
-        t = word_img("West", ImageFont.truetype(DMSERIF_I, 600), 168)
-        al = np.asarray(t, np.float32) / 255; x0 = (W - t.width) // 2; y0 = int(124 * PX)
-        a[y0:y0 + t.height, x0:x0 + t.width] = a[y0:y0 + t.height, x0:x0 + t.width] * (1 - al[..., None] * .94) + np.array([250, 240, 220]) * al[..., None] * .94
-        page = _fade(Image.fromarray(a.clip(0, 255).astype(np.uint8)), top=.35, bottom=0, frac=.32)
+        page = Image.new("RGB", (W, H), (16, 14, 12)); d = ImageDraw.Draw(page)
+        sy, sh = int(52 * PX), int(150 * PX)                  # the strip
+        d.rectangle((0, sy, W, sy + sh), fill=(34, 24, 16))
+        fh = sh - int(34 * PX); fw = int(fh * 1.5)            # 3:2 frame
+        fx = (W - fw) // 2 + int(26 * PX); fy = sy + int(17 * PX)
+        fr = im.resize((int(im.width * fh / im.height), fh), Image.LANCZOS)
+        cx = int(.40 * fr.width - fw / 2); fr = fr.crop((cx, 0, cx + fw, fh))
+        a = _vintage(np.asarray(fr, np.float32), warm=(1.05, 1.0, .88), fade=16, sat=.85)
+        page.paste(Image.fromarray(a.clip(0, 255).astype(np.uint8)), (fx, fy))
+        # the next frame peeking in on the left
+        page.paste(Image.fromarray((a[:, -int(40 * PX):] * .55).clip(0, 255).astype(np.uint8)), (fx - int(44 * PX), fy))
+        for yy in (sy + int(5 * PX), sy + sh - int(12 * PX)):  # sprocket holes
+            for xx in range(int(3 * PX), W, int(9.5 * PX)):
+                d.rounded_rectangle((xx, yy, xx + int(5 * PX), yy + int(7 * PX)), radius=int(1.2 * PX), fill=(16, 14, 12))
+        f = ImageFont.truetype(brand_ttf("montserrat"), int(3.4 * PX))
+        for i, xx in enumerate(range(int(10 * PX), W, int(48 * PX))):
+            d.text((xx, sy + int(13 * PX)), f"{12 + i}", font=f, fill=(232, 140, 48))
+            d.text((xx + int(20 * PX), sy + sh - int(16.5 * PX)), "BKAS 400  " + f"{12 + i}A", font=f, fill=(232, 140, 48))
+        page = Image.fromarray(_vintage(np.asarray(page, np.float32), warm=(1, 1, 1), fade=0, sat=1).clip(0, 255).astype(np.uint8))
+        uri = R.film.to_uri(page, 90)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="t"><i>West</i><b>COAST</b></div>'
+            f'<div class="d"><p class="k">Surf and beaches · Arabian Sea</p><i>Thirty-two breaks from Alibaug to Poovar,<br>and the monsoon swell that feeds them</i></div>'
+            f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+
+
+def surfwest_mag(R, ctx):
+    """A seventies surf magazine: cream paper, the photo as a print with a white edge, a big soft serif title."""
+    ink = "#1E2A2A"
+    lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=84, centred=True, logo_top=14)
+    im = _own_or_web(R, ctx); uri = ""
+    if im is not None:
+        page = np.zeros((H, W, 3), np.float32) + np.array([238, 228, 206])
+        pw, ph_ = int(180 * PX), int(150 * PX); px_, py_ = (W - pw) // 2, int(34 * PX)
+        fr = im.resize((int(im.width * ph_ / im.height), ph_), Image.LANCZOS)
+        cx = int(min(max(.40 * fr.width - pw / 2, 0), fr.width - pw)); fr = fr.crop((cx, 0, cx + pw, ph_))
+        page[py_ - 8:py_ + ph_ + 8, px_ - 8:px_ + pw + 8] = (250, 246, 236)
+        page[py_:py_ + ph_, px_:px_ + pw] = np.asarray(fr, np.float32)
+        page = _vintage(page, warm=(1.04, 1.0, .9), fade=12, sat=.85)
+        uri = R.film.to_uri(Image.fromarray(page.clip(0, 255).astype(np.uint8)), 90)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="t"><b>West Coast</b></div>'
+            f'<div class="d"><p class="k">Surf and beaches · Arabian Sea · No. 02</p><i>Thirty-two breaks from Alibaug to Poovar</i></div>'
+            f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+
+
+def surfwest(R, ctx):
+    v = ctx.get("font_variant") or SURFWEST
+    if v == "film":
+        return surfwest_film(R, ctx)
+    if v == "mag":
+        return surfwest_mag(R, ctx)
+    if v == "ng1":
+        return surfwest_wave(R, ctx, zoom=1.3, word="WEST", style="archivo", layout="ng")
+    if v == "ng2":
+        return surfwest_wave(R, ctx, zoom=1.3, word="West", style="fraunces", layout="ng")
+    return surfwest_wave(R, ctx)
+
+
+SURFWEST = "ng1"
+
+
+def surfwest_wave(R, ctx, zoom=1.0, word="WEST", style="fraunces", layout="centre"):
+    """A surfer drops into a west-coast wave: the title stands in the sea behind it, so the lip, the spray and the rider pass in front."""
+    lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
+    im = _own_or_web(R, ctx); uri = ""
+    if im is not None:
+        sc = H * zoom / im.height; ph = im.resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
+        x = int(min(max(.40 * ph.width - W / 2, 0), ph.width - W))
+        y = int(min(max(.52 * ph.height - .50 * H, 0), ph.height - H)); ph = ph.crop((x, y, x + W, y + H))
+        a = np.asarray(ph, np.float32); L = a.mean(2)
+        y_lo = int(H * .30); m = np.zeros((H, W), np.float32); ys = np.zeros(W, int)
+        for c in range(W):
+            col = L[y_lo:, c]; yy = len(col)
+            for k in range(len(col) - 16):
+                if col[k] > 172 or (col[k:k + 16] < 88).all():
+                    yy = k; break
+            ys[c] = yy
+        med = np.array([np.percentile(ys[max(0, c - 40):c + 41], 35) for c in range(W)])
+        for c in range(W):  # a column that runs on far below its neighbours is a gap in the foam, not open sea
+            m[: y_lo + int(min(ys[c], med[c])), c] = 1
+        from PIL import ImageFilter
+        m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
+        if style == "archivo":
+            t = word_img(word, archivo(600, 70, 820), 192, track=.0)
+        else:
+            fz = ImageFont.truetype(FRAUNCES, 600); fz.set_variation_by_axes([144, 860, 100, 0]); t = word_img(word, fz, 190, track=.01)
+        wave = y_lo + int(np.percentile(ys, 30))
+        ty = max(int(34 * PX), wave - int(t.height * .80)); tx = (W - t.width) // 2
+        al = np.zeros((H, W), np.float32); al[ty:ty + t.height, tx:tx + t.width] = np.asarray(t, np.float32)[: H - ty] / 255
+        al *= m
+        a = a * (1 - al[..., None]) + np.array([246, 238, 220]) * al[..., None]
+        a = _vintage(a, warm=(1.04, 1.0, .9), fade=14, sat=.85)
+        page = _fade(Image.fromarray(a.clip(0, 255).astype(np.uint8)), top=.35, bottom=.7, frac=.34)
         uri = R.film.to_uri(page, 88)
+    if layout == "ng":  # one headline line and a deck low on the left, a stack of cover lines, nothing else
+        lines = "".join(f'<li><b>{esc(t)}</b><span>{esc(sub)}</span></li>' for t, sub in ctx["lines"])
+        return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+                f'<div class="ng"><p class="k">Surf and beaches · Arabian Sea</p><h2>Chasing the monsoon swell</h2>'
+                f'<p>Thirty-two breaks on India\'s west coast, from Alibaug to Poovar</p></div>'
+                f'<ul class="oc-lines ngl">{lines}</ul>{cr}{ft}')
     return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
             f'<div class="d"><p class="k">Surf and beaches · Arabian Sea</p><b>COAST</b>'
-            f'<i>Last light on the water, from Alibaug<br>down to Varkala and Poovar</i></div>'
+            f'<i>Thirty-two breaks from Alibaug to Poovar,<br>and the monsoon swell that feeds them</i></div>'
             f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
 
 
@@ -609,7 +708,8 @@ def has(key):
 
 
 def cover(R, key, ctx):
-    return f'<section class="page oc oc-{DESIGNS[key].__name__}">{DESIGNS[key](R, ctx)}</section>'
+    v = ctx.get("font_variant") or (SURFWEST if key == "surf-india-west" else "")
+    return f'<section class="page oc oc-{DESIGNS[key].__name__} {v}">{DESIGNS[key](R, ctx)}</section>'
 
 
 CSS = r'''
@@ -805,13 +905,13 @@ CSS = r'''
 .oc-glaciers3 .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm}
 .oc-glaciers3 .oc-lines.row li{flex:1;border-top:.25mm solid #A8D8EC;padding-top:2mm}
 
-/* surf west: sinking into the Arabian Sea */
-.oc-surfwest .d{position:absolute;left:46mm;right:8mm;top:214mm;text-align:center;color:#3A2A1C}
-.oc-surfwest .d .k{position:static;color:#7A3E16;font-size:6.6pt;margin-bottom:1mm}
-.oc-surfwest .d b{display:block;font:500 15pt Montserrat;letter-spacing:1.1em;margin-right:-1.1em;color:#3A2A1C;margin:1mm 0 2mm}
-.oc-surfwest .d i{font:normal 14pt/1.25 OcSerifI;color:#3A2A1C}
-.oc-surfwest .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm}
-.oc-surfwest .oc-lines.row li{flex:1;border-top:.25mm solid #FFD37A;padding-top:2mm}
+/* surf west: the title behind the wave */
+.oc-surfwest .d{position:absolute;left:20mm;right:20mm;top:212mm;text-align:center;color:#2E2A24}
+.oc-surfwest .d .k{position:static;color:#0F3B40;font-size:6.6pt;margin-bottom:1mm}
+.oc-surfwest .d b{display:block;font:500 15pt Montserrat;letter-spacing:1.1em;margin-right:-1.1em;margin:1mm 0 2mm}
+.oc-surfwest .d i{font:normal 14pt/1.25 OcSerifI}
+.oc-surfwest .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm;color:#F7F1E4}
+.oc-surfwest .oc-lines.row li{flex:1;border-top:.25mm solid #F7F1E4;padding-top:2mm}
 /* surf east: first light */
 .oc-surfeast{color:#3A2A1C}
 .oc-surfeast .d{position:absolute;left:24mm;right:24mm;top:118mm;text-align:center;color:#3A2A1C}
@@ -820,4 +920,23 @@ CSS = r'''
 .oc-surfeast .d i{font:normal 14pt/1.25 OcSerifI}
 .oc-surfeast .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm;color:#3A2A1C}
 .oc-surfeast .oc-lines.row li{flex:1;border-top:.25mm solid #3A2A1C;padding-top:2mm}
+
+/* surf west variants */
+.oc-surfwest .t{position:absolute;left:0;right:0;top:206mm;text-align:center;color:#F4ECD8}
+.oc-surfwest .t i{display:block;font:normal 74pt/.9 OcSerifI}
+.oc-surfwest .t b{display:block;font:500 13pt Montserrat;letter-spacing:1.1em;margin:2mm -1.1em 0 0}
+.oc-surfwest.mag .t{top:190mm;color:#1E2A2A}
+.oc-surfwest.mag .t b{font:normal 60pt/1 OcSerif;letter-spacing:-.01em;margin:0}
+.oc-surfwest.film .d{top:238mm;color:#F4ECD8}
+.oc-surfwest.film .d .k{color:#E88C30}
+.oc-surfwest.film .t{top:203mm}
+.oc-surfwest.mag .d{top:214mm}
+.oc-surfwest.mag .oc-lines.row{color:#1E2A2A}
+.oc-surfwest.mag .oc-lines.row li{border-color:#1E2A2A}
+.oc-surfwest .ng{position:absolute;left:12mm;right:60mm;bottom:30mm;color:#F7F1E4}
+.oc-surfwest .ng .k{position:static;color:#F2C36B;margin-bottom:1.5mm}
+.oc-surfwest .ng h2{font:normal 30pt/1.02 OcSerif;margin-bottom:2mm}
+.oc-surfwest .ng p{font:500 8.4pt/1.35 Montserrat}
+.oc-surfwest .ngl{right:12mm;bottom:30mm;width:42mm;text-align:right;color:#F7F1E4}
+.oc-surfwest .ngl li{border-top:.25mm solid #F7F1E4;padding-top:1.6mm}
 '''
