@@ -3,7 +3,20 @@
  "title": "Gokarna and Yana",
  "kicker": "The temple town, five beaches and the black rocks of Yana",
  "state": "Uttara Kannada, Karnataka",
- "cover_lines": [["Five beaches", "one coastal walk"], ["Yana", "the black rocks"], ["Oct–Mar", "the dry season"]],
+ "cover_lines": [
+  [
+   "Five beaches",
+   "one coastal walk"
+  ],
+  [
+   "Yana",
+   "the black rocks"
+  ],
+  [
+   "Oct–Mar",
+   "the dry season"
+  ]
+ ],
  "editor_title": "A temple town with beaches",
  "intro": [
   "Gokarna is a temple town first. Pilgrims have come for centuries to the Mahabaleshwar shrine, to bathe in the sea and in the town's sacred tank, and that rhythm of rites, chariots and Car Street still sets the pace. The beaches most visitors come for lie just beyond, over low laterite headlands to the south.",
@@ -22,66 +35,246 @@
   "crowds": "Maha Shivaratri (February or March) fills Gokarna and Yana with pilgrims."
  },
  "getting_there": [
-  ["Train", "Gokarna Road (GOK) on the Konkan Railway is about 10 km from town, but few trains stop there. Ankola (about 20 km) and Kumta (about 33 km) have more. Kumta is also the nearest station for Yana."],
-  ["Air", "Goa's Dabolim airport is about 150 km away, three to four hours by taxi. Mopa (Goa) is about 175 km and Hubballi about 140 km."],
-  ["Road", "Gokarna is 9 km off National Highway 66. Overnight buses run from Bengaluru (about 485 km), Goa and Mangaluru. Yana is about 52 km east of Gokarna; buses are rare, so hire a car and combine it with Vibhuti Falls."]
+  [
+   "Train",
+   "Gokarna Road (GOK) on the Konkan Railway is about 10 km from town, but few trains stop there. Ankola (about 20 km) and Kumta (about 33 km) have more. Kumta is also the nearest station for Yana."
+  ],
+  [
+   "Air",
+   "Goa's Dabolim airport is about 150 km away, three to four hours by taxi. Mopa (Goa) is about 175 km and Hubballi about 140 km."
+  ],
+  [
+   "Road",
+   "Gokarna is 9 km off National Highway 66. Overnight buses run from Bengaluru (about 485 km), Goa and Mangaluru. Yana is about 52 km east of Gokarna; buses are rare, so hire a car and combine it with Vibhuti Falls."
+  ]
  ],
  "places": [
-  {"name": "Gokarna Main Beach", "kind": "beach", "lat": 14.5519, "lon": 74.3109,
+  {
+   "name": "Gokarna Main Beach",
+   "kind": "beach",
+   "lat": 14.5519,
+   "lon": 74.3109,
    "text": "The town beach, a kilometre from the temple, where pilgrims take a holy dip before darshan. It is long and open, with a road and market behind it and lifeguards on duty. The north end, near the mouth of the Gangavalli, is quieter. Come for sunset rather than a swim: the currents here are strong.",
-   "walk": "20 min over the hill to Kudle", "q": ["Gokarna beach", "Gokarna main beach"]},
-  {"name": "Kudle Beach", "kind": "beach", "lat": 14.5284, "lon": 74.3159,
+   "walk": "20 min over the hill to Kudle",
+   "q": [
+    "Gokarna beach",
+    "Gokarna main beach"
+   ]
+  },
+  {
+   "name": "Kudle Beach",
+   "kind": "beach",
+   "lat": 14.5284,
+   "lon": 74.3159,
    "text": "A long crescent of sand under a rocky hill, backed by palms, and the largest of the beaches near town. It was one of the first places foreign travellers stayed. Swim only close to shore, in daylight, and never at dusk. The cliff at the south end is the place to watch the sun go down.",
-   "walk": "20–25 min over the headland to Om", "q": ["Kudle beach", "Kudle Gokarna"]},
-  {"name": "Om Beach", "kind": "beach", "lat": 14.5191, "lon": 74.3254,
+   "walk": "20–25 min over the headland to Om",
+   "q": [
+    "Kudle beach",
+    "Kudle Gokarna"
+   ]
+  },
+  {
+   "name": "Om Beach",
+   "kind": "beach",
+   "lat": 14.5191,
+   "lon": 74.3254,
    "text": "Two curved bays joined by a rocky middle, said to trace the Om symbol. It is the easiest of the southern beaches to reach, about 6.5 km from town by road, with parking and boats. The water near shore is usually calm in season, but stay where the lifeguards can see you. Boats go out early for dolphins.",
-   "walk": "20–40 min on a cliff path to Half Moon", "q": ["Om beach Gokarna", "Om beach"]},
-  {"name": "Half Moon Beach", "kind": "beach", "lat": 14.5180, "lon": 74.3309,
+   "walk": "20–40 min on a cliff path to Half Moon",
+   "q": [
+    "Om beach Gokarna",
+    "Om beach"
+   ]
+  },
+  {
+   "name": "Half Moon Beach",
+   "kind": "beach",
+   "lat": 14.518,
+   "lon": 74.3309,
    "text": "A small crescent of sand between Om and Paradise, reached on foot or by boat. There are a few huts and almost no electricity, which makes for a dark night sky. The path from Om crosses cliffs and loose rock; watch your footing, and don't try it in the rain.",
-   "walk": "20–30 min on to Paradise", "q": ["Half Moon beach Gokarna"]},
-  {"name": "Paradise Beach", "kind": "beach", "lat": 14.5181, "lon": 74.3376,
+   "walk": "20–30 min on to Paradise",
+   "q": [
+    "Half Moon beach Gokarna"
+   ]
+  },
+  {
+   "name": "Paradise Beach",
+   "kind": "beach",
+   "lat": 14.5181,
+   "lon": 74.3376,
    "text": "The last and wildest of the five, also called Full Moon. It is more rock than sand, with no shops and no toilets, so bring what you need and take your rubbish back. Strong currents and sharp rocks make it a poor place to swim. On dark nights after the monsoon the surf sometimes glows with plankton.",
-   "walk": null, "q": ["Paradise beach Gokarna"]},
-  {"name": "Mahabaleshwar Temple", "kind": "temple", "lat": 14.5433, "lon": 74.3164,
+   "walk": null,
+   "q": [
+    "Paradise beach Gokarna"
+   ]
+  },
+  {
+   "name": "Mahabaleshwar Temple",
+   "kind": "temple",
+   "lat": 14.5433,
+   "lon": 74.3164,
    "text": "The granite temple that holds the Atmalinga. Its dress code is strict: men in a dhoti, bare-chested; women in a saree or salwar; no jeans or shorts. Non-Hindus may not enter the inner sanctum. Pilgrims visit the Maha Ganapati temple first. Shoes off, voices low, and ask before taking any photograph.",
-   "walk": "A few minutes from Koti Teertha", "q": ["Mahabaleshwar temple Gokarna", "Gokarna temple"]},
-  {"name": "Koti Teertha", "kind": "temple", "lat": 14.5420, "lon": 74.3202,
+   "walk": "A few minutes from Koti Teertha",
+   "q": [
+    "Mahabaleshwar temple Gokarna",
+    "Gokarna temple"
+   ]
+  },
+  {
+   "name": "Koti Teertha",
+   "kind": "temple",
+   "lat": 14.542,
+   "lon": 74.3202,
    "text": "The sacred tank in the middle of town, ringed by old houses and small shrines. Bathing here before darshan is believed to wash away sin, and families perform rites for their dead on its steps every day. Come to watch quietly, and leave the camera down while people are at prayer.",
-   "walk": null, "q": ["Koti Teertha Gokarna", "Kotitheertha"]},
-  {"name": "Yana", "kind": "rocks", "lat": 14.5896, "lon": 74.5670,
+   "walk": null,
+   "q": [
+    "Koti Teertha Gokarna",
+    "Kotitheertha"
+   ]
+  },
+  {
+   "name": "Yana",
+   "kind": "rocks",
+   "lat": 14.5896,
+   "lon": 74.567,
    "text": "Two pinnacles of black crystalline limestone rise out of the forest: Bhairaveshwara, about 120 m, and Mohini, about 90 m. Beneath Bhairaveshwara is a cave shrine where spring water drips onto a Shiva lingam. Legend says the rocks were blackened when the demon Bhasmasura burned to ash. It is a national geoheritage site, open 8 am to 6 pm, with a small forest fee. Shoes come off at the base, and the rock bees are best left alone.",
-   "walk": "15–20 min on a paved path from the road, then about 260 steps", "q": ["Yana rocks", "Yana Karnataka", "Bhairaveshwara shikhara"]},
-  {"name": "Vibhuti Falls", "kind": "falls", "lat": 14.5984, "lon": 74.5514,
+   "walk": "15–20 min on a paved path from the road, then about 260 steps",
+   "q": [
+    "Yana rocks",
+    "Yana Karnataka",
+    "Bhairaveshwara shikhara"
+   ]
+  },
+  {
+   "name": "Vibhuti Falls",
+   "kind": "falls",
+   "lat": 14.5984,
+   "lon": 74.5514,
    "text": "A waterfall in the forest near Yana, named for the limestone it runs over. A path drops about 1.5 km to the pool below the falls; the walk back is all uphill. It is best from October to January, when there is still water but the paths have dried. Expect leeches whenever it is wet.",
-   "walk": "About 30 min down, longer back", "q": ["Vibhuti falls", "Vibhooti falls"]},
-  {"name": "Mirjan Fort", "kind": "fort", "lat": 14.4891, "lon": 74.4175,
+   "walk": "About 30 min down, longer back",
+   "q": [
+    "Vibhuti falls",
+    "Vibhooti falls"
+   ]
+  },
+  {
+   "name": "Mirjan Fort",
+   "kind": "fort",
+   "lat": 14.4891,
+   "lon": 74.4175,
    "text": "A laterite fort on a bend of the Aghanashini creek, half a kilometre off NH 66 and about 21 km from Gokarna. Double walls, tall bastions, four gates and a dry moat surround ruined wells and courtyards. It is usually linked to Chennabhairadevi, the 'Pepper Queen' of Gersoppa, and was built or rebuilt in the early 1600s. Entry is free.",
-   "walk": null, "q": ["Mirjan fort"]},
-  {"name": "Aghanashini estuary", "kind": "estuary", "lat": 14.5206, "lon": 74.3671,
+   "walk": null,
+   "q": [
+    "Mirjan fort"
+   ]
+  },
+  {
+   "name": "Aghanashini estuary",
+   "kind": "estuary",
+   "lat": 14.5206,
+   "lon": 74.3671,
    "text": "The Aghanashini runs 117 km from the hills near Sirsi and meets the sea just east of the southern beaches. It is one of the most productive estuaries on this coast: more than 50 kinds of fish, and clam beds worked by villagers from both banks. See it from Mirjan or the road to Kumta, and ask before photographing people at work.",
-   "walk": null, "q": ["Aghanashini river", "Aghanashini estuary"]},
-  {"name": "Kumta Beach", "kind": "beach", "lat": 14.4186, "lon": 74.3917,
+   "walk": null,
+   "q": [
+    "Aghanashini river",
+    "Aghanashini estuary"
+   ]
+  },
+  {
+   "name": "Kumta Beach",
+   "kind": "beach",
+   "lat": 14.4186,
+   "lon": 74.3917,
    "text": "A quiet town beach at Kumta, the railhead for Yana and the nearest town to Mirjan. It is a good place to watch the sunset on the way back from the hills. There are no lifeguards, so treat it as open sea.",
-   "walk": null, "q": ["Kumta beach"]}
+   "walk": null,
+   "q": [
+    "Kumta beach"
+   ]
+  }
  ],
  "walks": [
-  {"name": "The beach walk", "route": [0, 1, 2, 3, 4], "km": "about 10 km one way", "time": "4–6 hours with stops",
-   "text": "From the town beach over the hill to Kudle (20 min), over the next headland to Om (20–25 min), along the cliffs to Half Moon (20–40 min, the roughest part) and on to Paradise (20–30 min). Start by 6:30, carry two litres of water each, and take a boat back from Paradise or Om in season. Stay on the marked path and be off it before dark. Beyond Om, don't walk it in the rain."},
-  {"name": "Yana and Vibhuti Falls", "route": [7, 8], "km": "about 1 km and 1.5 km", "time": "a half day for both",
-   "text": "At Yana a paved path leads from the road to the foot of the rocks, then about 260 steps climb to the shrine and round Bhairaveshwara. At Vibhuti a forest path drops to the falls; allow an hour for the round trip. Combine both in one day by car from Gokarna or Kumta, wear full shoes, and carry salt for leeches."}
+  {
+   "name": "The beach walk",
+   "route": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "km": "about 10 km one way",
+   "time": "4–6 hours with stops",
+   "text": "From the town beach over the hill to Kudle (20 min), over the next headland to Om (20–25 min), along the cliffs to Half Moon (20–40 min, the roughest part) and on to Paradise (20–30 min). Start by 6:30, carry two litres of water each, and take a boat back from Paradise or Om in season. Stay on the marked path and be off it before dark. Beyond Om, don't walk it in the rain."
+  },
+  {
+   "name": "Yana and Vibhuti Falls",
+   "route": [
+    7,
+    8
+   ],
+   "km": "about 1 km and 1.5 km",
+   "time": "a half day for both",
+   "text": "At Yana a paved path leads from the road to the foot of the rocks, then about 260 steps climb to the shrine and round Bhairaveshwara. At Vibhuti a forest path drops to the falls; allow an hour for the round trip. Combine both in one day by car from Gokarna or Kumta, wear full shoes, and carry salt for leeches."
+  }
  ],
  "safety": [
-  ["The sea", "Drownings happen at Gokarna's beaches most years, often at dusk or when people swim alone. Swim only where lifeguards are on duty, stay close to shore, and get out when they call you in."],
-  ["The cliff path", "Between Om and Half Moon the path crosses cliffs and loose rock. Wear shoes with grip, start early, and don't walk it in rain or after dark."],
-  ["The monsoon", "From June to September the sea is closed to swimming and boats, and the district suspends water sports. Check local notices before you go in."],
-  ["Leeches and wet rock", "Yana and Vibhuti are leech country after rain. Full shoes, long trousers, a pinch of salt. Cave floors are wet; go slowly and don't shine torches at bats."],
-  ["The temple", "Dress code is strictly enforced and non-Hindus may not enter the sanctum. Ask before any photograph in temples or at the tank."],
-  ["Water and heat", "There is no water on the path beyond Om and little at Yana. Carry it, and walk in the cool of the morning."]
+  [
+   "The sea",
+   "Drownings happen at Gokarna's beaches most years, often at dusk or when people swim alone. Swim only where lifeguards are on duty, stay close to shore, and get out when they call you in."
+  ],
+  [
+   "The cliff path",
+   "Between Om and Half Moon the path crosses cliffs and loose rock. Wear shoes with grip, start early, and don't walk it in rain or after dark."
+  ],
+  [
+   "The monsoon",
+   "From June to September the sea is closed to swimming and boats, and the district suspends water sports. Check local notices before you go in."
+  ],
+  [
+   "Leeches and wet rock",
+   "Yana and Vibhuti are leech country after rain. Full shoes, long trousers, a pinch of salt. Cave floors are wet; go slowly and don't shine torches at bats."
+  ],
+  [
+   "The temple",
+   "Dress code is strictly enforced and non-Hindus may not enter the sanctum. Ask before any photograph in temples or at the tank."
+  ],
+  [
+   "Water and heat",
+   "There is no water on the path beyond Om and little at Yana. Carry it, and walk in the cool of the morning."
+  ]
  ],
  "festivals": [
-  ["Maha Shivaratri, Gokarna", "February or March", "The town's great festival. Chariots carrying the deities are pulled down Car Street, and tens of thousands of pilgrims come."],
-  ["Maha Shivaratri, Yana", "February or March", "Ten days of festivities at the cave shrine, with thousands of pilgrims climbing to the rocks."],
-  ["Kartika Purnima", "November, full moon", "A major night at the Mahabaleshwar temple."]
+  [
+   "Maha Shivaratri, Gokarna",
+   "February or March",
+   "The town's great festival. Chariots carrying the deities are pulled down Car Street, and tens of thousands of pilgrims come."
+  ],
+  [
+   "Maha Shivaratri, Yana",
+   "February or March",
+   "Ten days of festivities at the cave shrine, with thousands of pilgrims climbing to the rocks."
+  ],
+  [
+   "Kartika Purnima",
+   "November, full moon",
+   "A major night at the Mahabaleshwar temple."
+  ]
  ],
- "sources": "Karnataka Tourism; Wikipedia (Gokarna, Mahabaleshwar Temple, Yana, Vibhooti Falls, Mirjan Fort, Aghanashini); Wikivoyage; Indian Institute of Science, Energy and Wetlands Research Group; Open magazine; Deccan Herald; Outlook Traveller."
+ "sources": "Karnataka Tourism; Wikipedia (Gokarna, Mahabaleshwar Temple, Yana, Vibhooti Falls, Mirjan Fort, Aghanashini); Wikivoyage; Indian Institute of Science, Energy and Wetlands Research Group; Open magazine; Deccan Herald; Outlook Traveller.",
+ "picks": {
+  "cover": "2:0",
+  "editor": "2:7",
+  "history": "1:8",
+  "back": "1:10",
+  "feat": [
+   "7:2",
+   "4:5"
+  ],
+  "card": {
+   "0": "0:3",
+   "1": "1:7",
+   "2": "2:9",
+   "5": "5:0",
+   "9": "9:4"
+  }
+ }
 }

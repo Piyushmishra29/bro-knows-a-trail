@@ -64,6 +64,11 @@ def area_map(places, w, h, cid, route=None, pad=0.18, min_span=0.05):
     return maps.map_svg(view, px_per_mm=5, exag=2.0, contours=False, parks=[], layers=lay, cid=cid, max_z=14)
 
 
+def cap(ph, fallback):
+    t = R.tidy_title(ph.get("title") or "")
+    return fallback if not t or re.search(r"\b(IMG|PXL|DSC|DCIM|KW\d|MP)\b|\d{6,}", t) else t
+
+
 def foot(title, n):
     return f'<div class="wfoot"><span>Bro Knows A Trail · {esc(title)}</span><span>{n}</span></div>'
 
@@ -85,8 +90,14 @@ def place_book(name, issue=1):
         t = ph.get("title") or ""
         return (ph["thumb"] not in used and not R.BAD_PHOTO.search(t + ph["thumb"]) and not NOT_HERE.search(t) and not R.claimed(ph))
 
-    def take(i, where, px=1500, landscape=None, **kw):
-        for ph in cands.get(str(i), []):
+    P = b.get("picks") or {}
+
+    def take(i, where, px=1500, landscape=None, pick=None, **kw):
+        """A photo for a page. With picks (chosen by eye, "place:candidate"), only that photo; else the first that passes the filters."""
+        if P and pick is None:
+            return None, None
+        pool = [cands[pick.split(":")[0]][int(pick.split(":")[1])]] if pick else cands.get(str(i), [])
+        for ph in pool:
             if not ok(ph) or (landscape is True and ph["w"] < ph["h"] * 1.15):
                 continue
             u = R.photo_uri(ph["thumb"], px, **kw)
@@ -97,13 +108,13 @@ def place_book(name, issue=1):
 
     # the big pictures first: cover, then two full-page features, so the small cards can't use them up
     cov_u, cov_ph = None, None
-    for i in (2, 0, 1, 4):
-        cov_u, cov_ph = take(i, "Cover", 2200, vignette=.1, fade_top=.62, fade_bottom=.8)
+    for i in ([None] if P else (2, 0, 1, 4)):
+        cov_u, cov_ph = take(i, "Cover", 2200, pick=P.get("cover"), vignette=.1, fade_top=.62, fade_bottom=.8)
         if cov_u:
             break
     feats = []
-    for i in (7, 4, 9):
-        u, ph = take(i, places[i]["name"], 2000, vignette=.08, fade_top=.25, fade_bottom=.93)
+    for i, pk in ([(int(x.split(":")[0]), x) for x in P["feat"]] if P else [(7, None), (4, None), (9, None)]):
+        u, ph = take(i, places[i]["name"], 2000, pick=pk, vignette=.08, fade_top=.25, fade_bottom=.93)
         if u:
             feats.append((i, u, ph))
         if len(feats) == 2:
@@ -133,22 +144,22 @@ def place_book(name, issue=1):
           + f'<div class="ft"><span>{esc(R.EDITION)} · free edition</span><span>{esc(url.replace("https://", ""))}</span></div></section>')
 
     # editor
-    ed_u, ed_ph = take(1, "From the editor", 1400, vignette=.06)
+    ed_u, ed_ph = take(1, "From the editor", 1400, pick=P.get("editor"), vignette=.06)
     if not ed_u:
         ed_u, ed_ph = take(0, "From the editor", 1400, vignette=.06)
     body = "".join(f"<p>{magpages.dropcap(x) if k == 0 else esc(x)}</p>" for k, x in enumerate(b["intro"]))
-    edimg = (f'<figure class="wedimg2"><img src="{ed_u}"><figcaption>{esc(R.tidy_title(ed_ph["title"]))}. {R.credit_line(ed_ph)}</figcaption></figure>' if ed_u else "")
+    edimg = (f'<figure class="wedimg2"><img src="{ed_u}"><figcaption>{esc(cap(ed_ph, "Om Beach"))}. {R.credit_line(ed_ph)}</figcaption></figure>' if ed_u else "")
     tocli = "".join(f"<li><b>{n}</b><span>{esc(t)}</span></li>" for n, t in toc)
     p2 = (f'<section class="page wpage">{W.runhead(title, "From the editor")}<p class="wkick">Places · {esc(title)}</p>'
           f'<h2 class="wh">{esc(b["editor_title"])}</h2><div class="wed"><div class="l">{body}{edimg}</div>'
           f'<div class="r"><p class="wkick">Inside this issue</p><ol class="wtoc">{tocli}</ol></div></div>{foot(title, 2)}</section>')
 
     # history
-    h_u, h_ph = take(5, "The cow's ear", 1600, landscape=True, vignette=.06)
+    h_u, h_ph = take(5, "The cow's ear", 1600, landscape=None if P else True, pick=P.get("history"), vignette=.06)
     hbody = "".join(f"<p>{esc(x)}</p>" for x in b["history"])
     p3 = (f'<section class="page wpage">{W.runhead(title, "History")}<h2 class="wh">{esc(b["history_title"])}</h2>'
           + (f'<figure class="wfig" style="margin:0 0 5mm"><img src="{h_u}" style="width:100%;height:110mm;object-fit:cover;display:block">'
-             f'<figcaption style="font-size:5.6pt;color:#7A6A58">{esc(R.tidy_title(h_ph["title"]))}. {R.credit_line(h_ph)}</figcaption></figure>' if h_u else "")
+             f'<figcaption style="font-size:5.6pt;color:#7A6A58">{esc(cap(h_ph, title))}. {R.credit_line(h_ph)}</figcaption></figure>' if h_u else "")
           + f'<div style="columns:2;column-gap:8mm;font-size:10pt;line-height:1.55">{hbody}</div>{foot(title, pg_hist)}</section>')
 
     # map, season, getting there
@@ -164,9 +175,9 @@ def place_book(name, issue=1):
         cards = ""
         for i in pair:
             p = places[i]
-            u, ph = take(i, p["name"], 1300, vignette=.06)
+            u, ph = take(i, p["name"], 1300, pick=(P.get("card") or {}).get(str(i)), vignette=.06)
             if u:
-                im = f'<img src="{u}"><p>{esc(R.tidy_title(ph["title"]))}. {R.credit_line(ph)}</p>'
+                im = f'<img src="{u}"><p>{esc(cap(ph, p["name"]))}. {R.credit_line(ph)}</p>'
             else:
                 near = [q for q in places if abs(q["lat"] - p["lat"]) < .05 and abs(q["lon"] - p["lon"]) < .05]
                 im = area_map(near, 92, 108, f"pc{i}", pad=.6, min_span=.03)
@@ -206,8 +217,8 @@ def place_book(name, issue=1):
             f'Check temple hours, fees and monsoon notices locally.</p>'
             f'<h3>Maps</h3><p>© OpenStreetMap contributors (ODbL). Terrain: Mapzen terrain tiles on AWS Open Data.</p></section>')
     back_u, back_ph = None, None
-    for i in (3, 4, 2, 1, 0):
-        back_u, back_ph = take(i, "Back cover", 1800, vignette=.1)
+    for i in ([None] if P else (3, 4, 2, 1, 0)):
+        back_u, back_ph = take(i, "Back cover", 1800, pick=P.get("back"), vignette=.1)
         if back_u:
             break
     back = (f'<section class="page wback">' + (f'<img class="bg" src="{back_u}">' if back_u else "") + '<div class="wash"></div>'
