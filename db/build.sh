@@ -13,4 +13,5 @@ docker compose exec -T db psql -q -U trails -d trails < perf_123.sql   # speed-u
 docker compose exec -T db psql -q -U trails -d trails < perf_125.sql   # stored worldwide trail list (#125); rebuilt here after the data changes
 docker compose exec -T db psql -q -U trails -d trails < perf_126.sql   # stored region menu (#126); then refresh_site_lists() covers every stored list
 docker compose exec -T db psql -q -U trails -d trails < perf_127.sql   # stored wildlife globe list (#127)
+docker compose exec -T db psql -q -U trails -d trails < perf_128.sql   # slim stored parks list (#128)
 docker compose restart tiles api web
