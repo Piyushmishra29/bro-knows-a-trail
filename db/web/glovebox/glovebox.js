@@ -36,13 +36,15 @@
   const where=f=>[f.region,f.country].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', ');
   const SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 13v6h14v-6"/></svg>';
   const EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const DICE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".6"/><circle cx="15" cy="15" r=".6"/><circle cx="15" cy="9" r=".6"/><circle cx="9" cy="15" r=".6"/><circle cx="12" cy="12" r=".6"/></svg>';
+  const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
   const ZIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 7l2-3h12l2 3M12 10v6m-3-3 3 3 3-3"/></svg>';
   // a cover drawn as a book: spine cut from the cover's left edge, page block as thick as the page count
   const thick=(f,k=1)=>Math.round(k*Math.min(15,Math.max(6,3+(+f.pages||30)*.24)));
   const book=(f,inner='',k=1,lazy=true)=>`<span class="bk" style="--t:${thick(f,k)}px;--cv:url('${esc(f.cover)}')"><span class="bk-f"><img src="${esc(f.cover)}" alt="" ${lazy?'loading="lazy" ':''}decoding="async" width="600" height="800">${inner}</span><i class="bk-s"></i><i class="bk-p"></i><i class="bk-b"></i></span>`;
   const st={q:'',b:'',shelf:''};
   let ZIPS={};
-  let all=[],cases=[],picks=[],spot=0;
+  let all=[],cases=[];
 
   // day/night: header button and the one in the menu
   const themeLabel=()=>{const l=$('#m-theme span');if(l)l.textContent=document.documentElement.dataset.theme==='dark'?'Switch to day mode':'Switch to night mode'};
@@ -75,32 +77,49 @@
   function writeHash(){const p=new URLSearchParams();if(st.shelf)p.set('shelf',st.shelf);if(st.q)p.set('q',st.q);if(st.b)p.set('b',st.b);const h=p.toString();history.replaceState(null,'',st.b&&!st.shelf&&!st.q?'/book/'+encodeURIComponent(st.b)+'/':'/'+(h?'#'+h:''))}
 
   function shelve(){
-    // a different order on every visit: each shelf is shuffled, and the spotlight is eight random books with inside pages
+    // a different order on every visit: each shelf is shuffled, so the rows and the cover wall change
     const left=new Set(shuffle([...all]));
     cases=CASES.map(c=>{const items=[...left].filter(c.m);items.forEach(f=>left.delete(f));return {...c,items}}).filter(c=>c.items.length);
     cases.forEach(c=>c.items.forEach(f=>f._case=c));
-    const seen=new Set();
-    picks=cases.map(c=>c.items.find(f=>(f.look||[]).some(p=>p.what==='map'))).filter(Boolean);
-    picks.forEach(f=>seen.add(f));
-    picks=picks.concat(shuffle(all.filter(f=>!seen.has(f)&&(f.look||[]).length))).slice(0,8);
-    if(!picks.length)picks=all.slice(0,8);
-    shuffle(picks);
   }
 
+  // hero: the whole library as a wall of covers, dealt in turn from every shelf so each visit shows the full range (#154)
   function hero(){
-    const f=picks[spot];
-    if(!f){$('#hero').innerHTML=`<div class="spot-bg" style="background-image:url('../photos/hero.jpg')"></div><div class="spot-in pad"><div><h1>Free guides to print and take with you.</h1><p class="blurb">The first ones are being laid out now.</p></div></div>`;return}
-    const map=(f.look||[]).find(p=>p.what==='map'),pg=(f.look||[]).find(p=>p.what==='trail2')||(f.look||[])[1];
-    $('#hero').innerHTML=`<div class="spot-bg${map?' map':''}" style="background-image:url('${esc(map?map.src:f.cover)}')"></div>
-      <div class="spot-in pad"><div>
-        <p class="of">${esc(f._case?f._case.name:(K[f.kind]||{}).one||'Guide')}</p>
-        <h1>${esc(short(f.title))}</h1>
-        ${f.blurb?`<p class="blurb">${esc(f.blurb)}</p>`:''}
-        <ul class="facts">${f.country?`<li>${esc(f.country)}</li>`:''}${f.pages?`<li>${fmt(f.pages)} pages</li>`:''}${f.paper?`<li>${esc(f.paper)}</li>`:''}${f.bytes?`<li>${mb(f.bytes)} PDF</li>`:''}<li>Free</li></ul>
-        <div class="acts"><a class="btn solid" href="${esc(f.file)}" download>${DL}Download</a>${f.look&&f.look.length?`<button type="button" class="btn ghost" data-look="${esc(f.id)}" data-n="0">${EYE}Look inside</button>`:''}<span class="split"><button type="button" class="btn ghost" data-open="${esc(f.id)}">${INFO}Details</button>${f._case?`<button type="button" class="btn ghost" data-c="${esc(f._case.id)}">${GRID}View all ${fmt(f._case.items.length)}</button>`:''}</span></div>
-        <div class="picks" role="group" aria-label="Spotlight picks">${picks.map((p,i)=>`<button type="button" data-spot="${i}" aria-current="${i===spot}" aria-label="Show ${esc(short(p.title))}"><img src="${esc(p.cover)}" alt="" width="120" height="160"></button>`).join('')}</div>
-      </div>
-      <div class="spot-stack">${pg?`<button type="button" class="spot-pg" data-look="${esc(f.id)}" data-n="${f.look.indexOf(pg)}" aria-label="Look inside ${esc(short(f.title))}"><img src="${esc(pg.src)}" alt="" width="900" height="1273"></button>`:''}<button type="button" class="spot-book" data-open="${esc(f.id)}" aria-label="${esc(f.title)}: details">${book(f,'',1.7,false)}</button></div></div>`;
+    if(!all.length){$('#hero').innerHTML=`<div class="spot-in pad"><div><h1>Free guides to print and take with you.</h1><p class="blurb">The first ones are being laid out now.</p></div></div>`;return}
+    // every book, dealt in turn from each shelf so neighbours differ; columns run sideways and the wall is dragged or swiped through
+    const q=cases.map(c=>[...c.items]),wall=[];
+    while(wall.length<all.length)for(const c of q)if(c.length)wall.push(c.shift());
+    const lands=new Set(all.map(f=>f.country).filter(Boolean)).size;
+    $('#hero').innerHTML=`<div class="wall" aria-hidden="true"><div class="wall-in"><div class="wall-g">${wall.map((f,i)=>`<button type="button" class="wt" tabindex="-1" data-open="${esc(f.id)}" style="--i:${Math.min(i,60)}"><img src="${esc(f.thumb||f.cover)}" alt="" width="240" height="339" decoding="async"${i>59?' loading="lazy"':''}><span>${esc(short(f.title))}</span></button>`).join('')}</div></div></div>
+      <div class="spot-in pad"><div class="hero-t">
+        <h1>Print it. Keep it in the glovebox.</h1>
+        <p class="sum">${fmt(all.length)} free guides from ${fmt(lands)} countries</p>
+        <div class="acts"><button type="button" class="btn solid" data-rand>${DICE}Surprise me</button><button type="button" class="btn ghost" data-map>${PIN}Browse the map</button></div>
+      </div></div>`;
+    pan($('#hero .wall'));
+  }
+
+  // drag, swipe or sideways-scroll the cover wall; a short tap still opens the book
+  function pan(wall){
+    const g=wall.querySelector('.wall-g'),A=-13*Math.PI/180,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let x=0,v=0,down=null,moved=0,raf=0,lastT=0;
+    const span=()=>Math.max(0,g.scrollWidth-wall.querySelector('.wall-in').clientWidth*.55);
+    const set=n=>{x=Math.max(-span(),Math.min(0,n));g.style.transform=`translate3d(${x}px,0,0)`};
+    const glide=()=>{cancelAnimationFrame(raf);if(calm)return;const step=()=>{v*=.94;if(Math.abs(v)<.2)return;const before=x;set(x+v);if(x===before)return;raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+    // along the tilted rows: sideways movement on screen, plus a little of the vertical for mouse drags
+    const along=(dx,dy)=>dx*Math.cos(A)-dy*Math.sin(A);
+    wall.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);down={x:e.clientX,y:e.clientY,id:e.pointerId,touch:e.pointerType!=='mouse'};moved=0;v=0;lastT=e.timeStamp});
+    wall.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;
+      const dx=e.clientX-down.x,dy=down.touch?0:e.clientY-down.y;
+      if(!moved&&Math.hypot(dx,down.touch?0:dy)<6)return;
+      if(!moved){wall.setPointerCapture(e.pointerId);wall.classList.add('drag')}
+      const d=along(dx,dy),dt=Math.max(1,e.timeStamp-lastT);moved+=Math.abs(d);v=Math.max(-45,Math.min(45,d*16/dt));lastT=e.timeStamp;set(x+d);down.x=e.clientX;down.y=e.clientY});
+    const up=e=>{if(!down||e.pointerId!==down.id)return;down=null;wall.classList.remove('drag');if(moved)glide()};
+    wall.addEventListener('pointerup',up);wall.addEventListener('pointercancel',e=>{if(down&&e.pointerId===down.id&&!moved)down=null;else up(e)});
+    wall.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault();moved=0}},true);
+    wall.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();cancelAnimationFrame(raf);set(x-e.deltaX)}},{passive:false});
+    // one hint on arrival: the wall slides in from the right, so it reads as something that moves
+    if(!calm){x=-Math.min(span(),220);set(x);v=0;setTimeout(()=>{g.classList.add('ease');set(0);setTimeout(()=>g.classList.remove('ease'),900)},250)}
   }
 
   function chips(){
@@ -166,7 +185,8 @@
     if(e.target.closest('#sheet,#viewer'))return;
     const o=e.target.closest('[data-open]');if(o){open(o.dataset.open);return}
     const lk=e.target.closest('[data-look]');if(lk){viewer(lk.dataset.look,+lk.dataset.n||0);return}
-    const s=e.target.closest('[data-spot]');if(s){spot=+s.dataset.spot;hero();return}
+    if(e.target.closest('[data-rand]')){const f=all[Math.floor(Math.random()*all.length)];if(f)open(f.id);return}
+    if(e.target.closest('[data-map]')){if(st.shelf||st.q){st.shelf='';st.q='';$('#q').value='';draw()}const m=$('#map');if(m)m.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
     const c=e.target.closest('[data-c]');if(c){st.shelf=c.dataset.c;st.q='';$('#q').value='';draw();(st.shelf?$('#shelves'):$('#hero')).scrollIntoView({block:'start'});}
   });
 

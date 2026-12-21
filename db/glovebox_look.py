@@ -6,6 +6,8 @@
   refresh: take corrected PDFs: copy them in, redraw covers, update pages and size, redo the pages
           python3 db/glovebox_look.py refresh --pdfs ~/bkat-print-samples/library
   share : a page per book at book/<id>/ with its own share card (link previews)
+  thumbs: small covers (thumbs/<id>.webp, 240 px) for the cover wall at the top of the page (#154)
+          python3 db/glovebox_look.py thumbs
   zips  : build one ZIP per shelf next to files.json and write zips.json (run where the PDFs live)
           python3 db/glovebox_look.py zips
 
@@ -100,6 +102,23 @@ def refresh(args):
     (GB / "files.json").write_text(json.dumps(files, ensure_ascii=False, indent=1) + "\n")
     args.only = None; args.force = True; args.coords = None
     look(args)
+    thumbs(args)
+
+
+def thumbs(args):
+    """240 px covers for the hero wall; about 15 KB each instead of 220 KB."""
+    from PIL import Image
+    files = json.loads((GB / "files.json").read_text())
+    (GB / "thumbs").mkdir(exist_ok=True)
+    for f in files:
+        src = GB / "covers" / f"{f['id']}.webp"
+        if not src.exists():
+            print("no cover", f["id"], file=sys.stderr); continue
+        im = Image.open(src).convert("RGB")
+        im.resize((240, round(im.height * 240 / im.width)), Image.LANCZOS).save(GB / "thumbs" / f"{f['id']}.webp", "WEBP", quality=72, method=6)
+        f["thumb"] = f"thumbs/{f['id']}.webp" + ver(f)
+    (GB / "files.json").write_text(json.dumps(files, ensure_ascii=False, indent=1) + "\n")
+    print("thumbs:", len(files))
 
 
 def look(args):
@@ -275,7 +294,8 @@ if __name__ == "__main__":
     sp = ap.add_subparsers(dest="cmd", required=True)
     a = sp.add_parser("look"); a.add_argument("--pdfs", required=True); a.add_argument("--coords"); a.add_argument("--force", action="store_true"); a.add_argument("--only", help="comma-separated ids to redo")
     r = sp.add_parser("refresh"); r.add_argument("--pdfs", required=True)
+    sp.add_parser("thumbs")
     sp.add_parser("zips")
     sp.add_parser("share")
     args = ap.parse_args()
-    {"look": look, "refresh": refresh, "zips": zips, "share": share}[args.cmd](args)
+    {"look": look, "refresh": refresh, "thumbs": thumbs, "zips": zips, "share": share}[args.cmd](args)
