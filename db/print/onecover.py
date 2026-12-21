@@ -665,10 +665,14 @@ def plate(word, font, axes, colour, wy, kicker, deck, fx=.5, fy=.5, zoom=1.0, in
             sc = max(W / im.width, H / im.height) * zoom; ph = im.convert("RGB").resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
             x = int(min(max(fx * ph.width - W / 2, 0), ph.width - W)); y = int(min(max(fy * ph.height - H / 2, 0), ph.height - H))
             a = np.asarray(ph.crop((x, y, x + W, y + H)), np.float32)
-            f = ImageFont.truetype(brand_ttf("archivo") if font == "archivo" else font, 600)
-            if axes:
-                f.set_variation_by_axes(axes)
-            t = word_img(word, f, 188); al = np.asarray(t, np.float32)[..., None] / 255
+            fv = ctx.get("font_variant")
+            fo, ax, wd = {"anton": (ANTON, None, word.upper()), "fr900": (FRAUNCES, [144, 900, 100, 0], word.upper()),
+                          "wide": ("archivo", [800, 125], word.upper()), "serif": (DMSERIF, None, word),
+                          "frlight": (FRAUNCES, [144, 300, 0, 0], word)}.get(fv, (font, axes, word))
+            f = ImageFont.truetype(brand_ttf("archivo") if fo == "archivo" else fo, 600)
+            if ax:
+                f.set_variation_by_axes(ax)
+            t = word_img(wd, f, 188); al = np.asarray(t, np.float32)[..., None] / 255
             ty = int(wy * PX); tx = (W - t.width) // 2
             a[ty:ty + t.height, tx:tx + t.width] = a[ty:ty + t.height, tx:tx + t.width] * (1 - al) + np.array(colour) * al
             page = _fade(Image.fromarray(a.clip(0, 255).astype(np.uint8)), top=.45, bottom=fade, frac=.3)
@@ -757,7 +761,7 @@ DESIGNS = {"caves-india": caves2, "waterfalls-india": waterfalls, "wild-cats-ind
            "place-weekends-mysuru": mysuru, "place-weekends-chennai": chennai, "place-weekends-kochi": kochi,
            "china-west": kailash, "nepal-rukum": rukum, "lakes-backwaters-india": lakes, "rivers-india": rivers, "surf-india-west": surfwest, "surf-india-east": surfeast}
 DESIGNS.update({
-    "vietnam": plate("Vietnam", DMSERIF_I, None, (240, 200, 96), 112, "Rice terraces and limestone", "Fansipan, Ta Xua and the hills of the north, down to the southern highlands", fx=.58, fy=.5, fade=.8),
+    "vietnam": plate("VIETNAM", "archivo", [800, 125], (240, 200, 96), 112, "Rice terraces and limestone", "Fansipan, Ta Xua and the hills of the north, down to the southern highlands", fx=.58, fy=.5, fade=.8),
     "tajikistan-fann": plate("FANN", "archivo", [900, 125], (18, 150, 178), 40, "Turquoise lakes of the", "Seven lakes, the Yaghnob valley and passes over four thousand metres", fx=.55, fy=.55, zoom=1.15, fade=.88),
     "tajikistan-pamir": peaks("PAMIR", FRAUNCES, [144, 900, 100, 0], (250, 246, 238), 104, "The roof of the world", "Bartang, Wakhan and the high passes of Tajikistan's far east"),
     "laos": peaks("LAOS", DMSERIF, None, (24, 44, 34), 70, "Waterfalls and karst", "The Nam Ou at Nong Khiaw, Luang Namtha and the Bolaven plateau"),
