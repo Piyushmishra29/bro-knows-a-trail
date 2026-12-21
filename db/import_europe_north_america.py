@@ -192,11 +192,8 @@ EUNA_TEMP_TABLES = (
 
 LATIN_OK_RE = re.compile(r"^[\x20-\x7e\u00c0-\u024f\u1e00-\u1eff]+$")
 NAME_KEYS = (
-    "name:en", "int_name", "alt_name:en",
-    "name:el-Latn", "name:ka-Latn", "name:sr-Latn",
-    "name:de", "name:fr", "name:it", "name:es", "name:pt",
-    "name:ro", "name:hr", "name:sl", "name:is", "name:gd",
-    "name",
+    "name:en", "int_name", "alt_name:en", "name",
+    "name:el-Latn", "name:ka-Latn", "name:sr-Latn", "name:de", "name:fr", "name:it", "name:es", "name:pt", "name:ro", "name:hr", "name:sl", "name:is", "name:gd",
 )
 BAD_SURFACE = {
     "asphalt", "paved", "concrete", "cobblestone", "paving_stones", "interlock", "sett", "metal", "tartan"

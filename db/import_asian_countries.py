@@ -158,8 +158,8 @@ CYR_MAP = {
 CYR_RE = re.compile(r"[\u0400-\u04ff]")
 LATIN_OK_RE = re.compile(r"^[\x20-\x7e\u00c0-\u024f]+$")
 NAME_KEYS = (
-    "name:en", "int_name", "name:zh-Latn-pinyin", "name:zh-Latn", "name:zh_pinyin",
-    "name:en-US", "alt_name:en", "name:ky-Latn", "name:tg-Latn", "name:fr", "name:de", "name",
+    "name:en", "int_name", "name:en-US", "alt_name:en", "name",
+    "name:zh-Latn-pinyin", "name:zh-Latn", "name:zh_pinyin", "name:ky-Latn", "name:tg-Latn", "name:fr", "name:de",
 )
 
 BAD_SURFACE = {

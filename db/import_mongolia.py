@@ -64,7 +64,7 @@ def translit(s):
 
 
 def clean_mn_name(props, cap=140):
-    for key in ("name:en", "int_name", "name:mn-Latn", "name:fr", "name:de", "name"):
+    for key in ("name:en", "int_name", "name:mn-Latn", "name", "name:fr", "name:de"):
         val = (props.get(key) or "").strip()
         if not val:
             continue

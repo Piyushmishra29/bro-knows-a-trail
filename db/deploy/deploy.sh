@@ -54,7 +54,9 @@ if [ "$MODE" = "--db" ]; then
   [ "$RAW" = 0 ] || { echo "PRE-FLIGHT FAILED: $RAW trails have not been through the clean-up (run curate.sql and curate_apply.sh). Nothing was pushed."; exit 1; }
   BAD="$(lq "select count(*) from species_catalog where local_photo is not null and not public.wl_free(photo_attr)")"
   [ "$BAD" = 0 ] || { echo "PRE-FLIGHT FAILED: $BAD stored wildlife photos fail the licence rule (run wildlife_licence.sql). Nothing was pushed."; exit 1; }
-  echo "pre-flight passed: every listed trail is curated, every stored wildlife photo is freely licensed"
+  FAST="$(lq "select to_regprocedure('public.refresh_site_lists()') is not null")"
+  [ "$FAST" = t ] || { echo "PRE-FLIGHT FAILED: the local database is missing the stored lists (perf_*.sql). Run them in build.sh order first, or the live site loses its speed-ups. Nothing was pushed."; exit 1; }
+  echo "pre-flight passed: every listed trail is curated, every stored wildlife photo is freely licensed, stored lists present"
   WANTC="$(lq 'select count(distinct country) from trails')"
   DUMP="$(mktemp -d)/trails.dump"
   WANT="$(cd "$DB" && docker compose exec -T db psql -U trails -d trails -Atc 'select count(*) from trails')"
@@ -77,7 +79,8 @@ docker compose exec -T db rm -f /tmp/trails.dump </dev/null; rm -f trails.dump
 p -d trails_new -c "analyze" -c "do \$\$begin
   if to_regclass('public.photo_credits_mv') is not null then refresh materialized view public.photo_credits_mv; end if;
   if to_regclass('public.site_stats') is not null then refresh materialized view public.site_stats; end if;
-  if to_regprocedure('public.refresh_site_tech()') is not null then perform public.refresh_site_tech(); end if; end\$\$"
+  if to_regprocedure('public.refresh_site_tech()') is not null then perform public.refresh_site_tech(); end if;
+  if to_regprocedure('public.refresh_site_lists()') is not null then perform public.refresh_site_lists(); end if; end\$\$"
 GOT="$(p -d trails_new -c 'select count(*) from trails')"
 if [ "$GOT" != "$WANT" ]; then echo "RESTORE CHECK FAILED: expected $WANT trails, got $GOT. Live site left untouched; trails_new kept for inspection."; exit 1; fi
 echo "restored $GOT trails into trails_new"

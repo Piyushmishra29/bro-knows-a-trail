@@ -204,8 +204,8 @@ DEFAULT_ORDER = (
 
 LATIN_OK_RE = re.compile(r"^[\x20-\x7e\u00c0-\u024f]+$")
 NAME_KEYS = (
-    "name:en", "int_name", "name:en-US", "alt_name:en",
-    "name:fr", "name:pt", "name:de", "name:es", "name:sw", "name",
+    "name:en", "int_name", "name:en-US", "alt_name:en", "name",
+    "name:fr", "name:pt", "name:de", "name:es", "name:sw",
 )
 
 BAD_SURFACE = {

@@ -382,14 +382,8 @@ W6_TEMP_TABLES = (
 
 LATIN_OK_RE = re.compile(r"^[\x20-\x7e\u00c0-\u024f\u1e00-\u1eff]+$")
 NAME_KEYS = (
-    "name:en", "int_name", "alt_name:en",
-    "name:ja-Latn", "name:ja_rm", "name:ko-Latn", "name:ko_rm",
-    "name:zh-Latn", "name:zh_pinyin", "name:hy-Latn", "name:ar-Latn",
-    "name:sr-Latn", "name:mk-Latn", "name:bg-Latn",
-    "name:de", "name:fr", "name:it", "name:es", "name:tr",
-    "name:no", "name:sv", "name:fi", "name:pl", "name:cs", "name:sk",
-    "name:bs", "name:sq", "name:cy", "name:ga", "name:fo", "name:id", "name:mg",
-    "name",
+    "name:en", "int_name", "alt_name:en", "name",
+    "name:ja-Latn", "name:ja_rm", "name:ko-Latn", "name:ko_rm", "name:zh-Latn", "name:zh_pinyin", "name:hy-Latn", "name:ar-Latn", "name:sr-Latn", "name:mk-Latn", "name:bg-Latn", "name:de", "name:fr", "name:it", "name:es", "name:tr", "name:no", "name:sv", "name:fi", "name:pl", "name:cs", "name:sk", "name:bs", "name:sq", "name:cy", "name:ga", "name:fo", "name:id", "name:mg",
 )
 BAD_SURFACE = {
     "asphalt", "paved", "concrete", "cobblestone", "paving_stones", "interlock", "sett", "metal", "tartan"
