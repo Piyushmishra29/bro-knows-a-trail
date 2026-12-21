@@ -464,7 +464,7 @@ def park_book(pid, issue=1):
     for s in big_pool:
         if len(stars) == 6:
             break
-        u, ph = sp_uri(s, 1800, "original", fade_bottom=.35)
+        u, ph = sp_uri(s, 1800, "original", fade_bottom=.75)
         if u:
             stars.append((s, u, ph)); used.add(s["id"])
 
@@ -608,7 +608,7 @@ def park_book(pid, issue=1):
             ("Most recorded", months_phrase(s.get("peak"))), ("Records here", f'{s["obs"]:,} on iNaturalist'),
             ("This photo", f'Taken in {p["short"]}, {ph["when"]}' if ph.get("here") else "Taken elsewhere")) if v)
         nd = " nd" if ph.get("nd") else ""
-        bigs.append(f'<section class="page wbig"><img class="hero{nd}" src="{u}"><div class="fade"></div><div class="num">{6 + i:02d}</div>'
+        bigs.append(f'<section class="page wbig"><img class="hero{nd}" src="{u}"><div class="num">{6 + i:02d}</div>'
                     f'<p class="cap">{R.credit_line(ph)}</p><div class="txt"><h2>{esc(s["name"])}</h2><p class="sci">{esc(s["sci"])}</p>'
                     f'<div class="cols"><p>{esc(species_blurb(s, p["short"], rank, gl(s["group"])))}</p><dl>{dl}</dl></div></div>'
                     f'<div class="ft"><span>Bro Knows A Trail · Wild India · {esc(p["short"])}</span><span>{6 + i}</span></div></section>')

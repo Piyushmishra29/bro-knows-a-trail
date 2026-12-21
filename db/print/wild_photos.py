@@ -13,7 +13,8 @@ import json, os, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, "/app")
 import render as R
 
-OUT = os.path.join(R.HERE, "data", "wild_photos.json")
+MAIN = os.path.join(R.HERE, "data", "wild_photos.json")
+OUT = os.environ.get("WILD_OUT") or MAIN   # parallel runs each write their own shard; merge with --merge
 UA = {"User-Agent": "bkat-print/1.0 (printed field guides; free)", "Accept": "application/json"}
 LIC = "cc-by,cc-by-sa,cc0,cc-by-nc,cc-by-nc-sa"
 BIG = ("Animals", "Birds", "Reptiles", "Amphibians", "Bats")
@@ -46,7 +47,8 @@ def get(url):
 
 def main(pids):
     store = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    taken = {v["photo_id"] for park in store.values() for v in park.values()}
+    main_ = json.load(open(MAIN)) if os.path.exists(MAIN) and OUT != MAIN else {}
+    taken = {v["photo_id"] for d in (store, main_) for park in d.values() for v in park.values()}
     for pid in pids:
         if str(pid) in store:
             print(f"{pid}: kept ({len(store[str(pid)])} photos)", file=sys.stderr)
@@ -88,5 +90,25 @@ def main(pids):
         print(f"{pid} {p['name']}: {len(got)} of {len(want)} species photographed inside the park", file=sys.stderr)
 
 
+def merge(shards):
+    """Fold shard files into the main file; a photo two shards both took stays with the first park only."""
+    store = json.load(open(MAIN)) if os.path.exists(MAIN) else {}
+    taken = {v["photo_id"] for park in store.values() for v in park.values()}
+    for f in shards:
+        for pid, park in json.load(open(f)).items():
+            if pid in store:
+                continue
+            keep = {}
+            for tid, v in park.items():
+                if v["photo_id"] not in taken:
+                    keep[tid] = v; taken.add(v["photo_id"])
+            store[pid] = keep
+    json.dump(store, open(MAIN, "w"), indent=0, ensure_ascii=False)
+    print(f"merged: {len(store)} parks", file=sys.stderr)
+
+
 if __name__ == "__main__":
-    main([int(a) for a in sys.argv[1:]])
+    if sys.argv[1] == "--merge":
+        merge(sys.argv[2:])
+    else:
+        main([int(a) for a in sys.argv[1:]])

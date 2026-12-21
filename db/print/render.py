@@ -238,6 +238,18 @@ class Credits:
         return f'<h3>Photographs</h3><ol class="credits">{li}</ol>'
 
 
+CYR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",
+               ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "yu", "ya",
+                "A", "B", "V", "G", "D", "E", "E", "Zh", "Z", "I", "Y", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U", "F", "Kh", "Ts", "Ch", "Sh", "Shch", "", "Y", "", "E", "Yu", "Ya"]))
+
+
+def latin_name(a):
+    """The print fonts have Latin letters only: transliterate Cyrillic, drop other scripts, and say so if nothing is left."""
+    a = "".join(CYR.get(ch, ch) for ch in a or "")
+    out = "".join(ch for ch in a if ord(ch) < 0x250).strip(" .,-_()")
+    return re.sub(r"\(\s*\)|\s{2,}", " ", out).strip() if re.search(r"[A-Za-z]{2}", out) else "a Wikimedia Commons user"
+
+
 def tidy_author(a):
     """Commons 'author' fields are sometimes a sentence: 'This Photo was taken by X. Feel free to…' -> 'X'."""
     a = re.sub(r"<[^>]+>", "", a or "").strip()
@@ -245,6 +257,7 @@ def tidy_author(a):
     if m:
         a = m.group(1)
     a = re.split(r"(?<=[a-z]{3})\.\s|;|\s\(|\n", a)[0].strip(" .,-")
+    a = latin_name(a) if a else a
     return (a[:38] + "…") if len(a) > 40 else (a or "unknown")
 
 
