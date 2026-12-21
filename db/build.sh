@@ -9,4 +9,5 @@ python3 elev.py && python3 photos.py   # photos.py takes hours the first time (p
 #          # needs: pip packages numpy, pillow, psycopg2
 docker compose exec -T db psql -q -U trails -d trails -v ON_ERROR_STOP=1 < api.sql
 docker compose exec -T db psql -q -U trails -d trails -v ON_ERROR_STOP=1 < api_sparks.sql
+docker compose exec -T db psql -q -U trails -d trails < perf_123.sql   # speed-ups (#123); after api.sql, which would undo them
 docker compose restart tiles api web

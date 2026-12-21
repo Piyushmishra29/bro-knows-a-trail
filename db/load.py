@@ -70,6 +70,10 @@ CREATE OR REPLACE VIEW collection_stats AS
         (SELECT count(*) FROM trails t WHERE t.collection=c.collection) AS trails,
         (SELECT coalesce(round(sum(length_km)::numeric),0) FROM trails t WHERE t.collection=c.collection) AS trail_km
  FROM (SELECT DISTINCT country, collection FROM places UNION SELECT DISTINCT country, collection FROM trails) c ORDER BY 1,2;
+-- stored copy for search (#123); refresh after every import
+CREATE MATERIALIZED VIEW IF NOT EXISTS collection_stats_mv AS SELECT * FROM collection_stats;
+CREATE UNIQUE INDEX IF NOT EXISTS collection_stats_mv_key ON collection_stats_mv (country, collection);
+REFRESH MATERIALIZED VIEW collection_stats_mv;
 ANALYZE;
 """)
 sys.stderr.write(f"places {len(places)} trails {len(trails)}\n")

@@ -97,6 +97,7 @@ create or replace function api.place(pid int) returns json language sql stable a
      from places o where o.id<>p.id and st_dwithin(o.geom,p.geom,0.08) order by st_distance(o.geom,p.geom) limit 10) s),'[]'::json))
  from places p where p.id=pid $$;
 
+-- api.suggest, api.card and api.explore are replaced by faster versions in perf_123.sql (#123); build.sh applies it after this file
 create or replace function api.suggest(q text) returns json language sql stable as $$
  select coalesce(json_agg(r),'[]'::json) from (
   (select 'trail' t, id, name, collection, round(length_km::numeric,1)::text||' km' meta from trails where named and name ilike '%'||q||'%' order by (name ilike q||'%') desc, length_km desc limit 7)
