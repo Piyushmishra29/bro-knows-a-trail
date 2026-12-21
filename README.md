@@ -767,6 +767,8 @@ bro-knows-a-trail/
 
 ## Contributing
 
+**Contributor handbook:** [setup and checks](CONTRIBUTING.md) · [rules for people and coding assistants](AGENTS.md) · [architecture](docs/architecture.md) · [data and imports](docs/data.md) · [release and recovery](docs/deployment.md)
+
 Contributions of surf spots, trail fixes, elevation/ocean refinements, SQL/MVT improvements, and UI accessibility work are warmly welcome!
 
 Read [**CONTRIBUTING.md**](CONTRIBUTING.md) for the complete local development setup, coding conventions (`?v=N` cache busting, `prefers-reduced-motion`, mobile `390×844` rules), data licensing requirements, and pre-PR verification checklist.

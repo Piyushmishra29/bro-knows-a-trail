@@ -109,3 +109,17 @@ When contributing map data, surf spots, or media:
 - **Code** in this repository is licensed under the **MIT License**.
 - **Trail geometry & POIs** derive from OpenStreetMap (c) OpenStreetMap contributors (**ODbL 1.0**) and curated regional KML files. Any imported trail data must be ODbL-compatible or explicitly redistributable.
 - **Photography & thumbnails** link to Wikimedia Commons (CC BY / CC BY-SA / CC0) with author attribution preserved, or original project-owned photography. Never submit copyrighted photos without a compatible open license.
+
+---
+
+## From Issue to Handoff
+
+1. **Start from an issue.** Search for an existing one first. Describe the page, dataset or service affected and what should happen. For a large change, agree the scope in the issue before writing code.
+2. **Branch from current `main`.** One topic per branch. Stage only the files you changed.
+3. **Link the work.** Use `Closes #N` only for the issue the change fully resolves. Use `Refs #N` for related issues and trackers.
+4. **Say what you checked.** List what you ran, what passed, and anything you did not test.
+5. **Merged is not deployed.** A merged change reaches the live sites only when the maintainer releases it (see [docs/deployment.md](docs/deployment.md)). Keep an issue open until its checks pass on the live site, if that is what it asks for.
+
+If you hand off unfinished work, leave a comment on the issue with the branch, last commit, files changed, checks run and the next step.
+
+Coding assistants follow the same rules; see [AGENTS.md](AGENTS.md).
