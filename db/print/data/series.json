@@ -7666,6 +7666,89 @@
     84164,
     95891
    ]
+  },
+  {
+   "slug": "from-srinagar",
+   "title": "Weekends from Srinagar",
+   "series": "From the City",
+   "headline": [
+    "Meadows above",
+    "SRINAGAR",
+    "Gulmarg, Sonamarg and the Sindh valley",
+    "anton"
+   ],
+   "country": "India",
+   "ids": [
+    3793,
+    3794,
+    5905,
+    5921,
+    5934,
+    6031,
+    6167,
+    11812,
+    26818,
+    64608,
+    65263,
+    65617,
+    66061,
+    73664,
+    74016,
+    74029,
+    74074,
+    74085,
+    74109,
+    74185,
+    74220,
+    74221,
+    74237,
+    74240,
+    74255,
+    74518,
+    74519,
+    74540,
+    74541,
+    74687,
+    74688,
+    74765,
+    74811,
+    74828,
+    74911,
+    74924,
+    74982,
+    74983,
+    74988,
+    75022,
+    153080
+   ]
+  },
+  {
+   "slug": "from-madurai",
+   "title": "Weekends from Madurai",
+   "series": "From the City",
+   "headline": [
+    "Up from the temple town to",
+    "Kodaikanal",
+    "the Palani hills and the far south of the Ghats",
+    "serif"
+   ],
+   "country": "India",
+   "ids": [
+    2178,
+    2190,
+    2192,
+    26370,
+    26426,
+    26776,
+    31388,
+    66446,
+    68292,
+    68405,
+    68879,
+    69460,
+    72148,
+    102922
+   ]
   }
  ]
 }

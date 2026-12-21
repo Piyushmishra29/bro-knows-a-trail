@@ -143,6 +143,31 @@ def forts(R, ctx):
             f'<i>of India, shaped by monsoon, desert ridge and tide</i></div>{lines_html(ctx["lines"], "bottom")}{cr}{ft}')
 
 
+def lakes(R, ctx):
+    """Mirror-horizon minimalist cover: light Fraunces + italic gold serif over calm upper third."""
+    lg, strap, cr, ft = common(R, ctx, logo_w=104, logo_top=14, centred=True)
+    return (f'{bg(R, ctx, vignette=.10, fade_top=.52, fade_bottom=.78)}{strap}{lg}'
+            f'<div class="lk-head">'
+            f'<div class="lk-big">Lakes</div>'
+            f'<div class="lk-amp">&amp; Backwaters</div>'
+            f'<div class="lk-sub"><i></i><span>Of India</span><i></i></div>'
+            f'</div>'
+            f'{lines_html(ctx["lines"], "cols")}{cr}{ft}')
+
+
+def rivers(R, ctx):
+    """Meridian left-anchored editorial cover: unobstructed gorge above, gold-ruled serif lockup bottom-left."""
+    lg, strap, cr, ft = common(R, ctx, logo_w=92, logo_top=13)
+    return (f'{bg(R, ctx, vignette=.12, fade_top=.44, fade_bottom=.88)}{strap}{lg}'
+            f'<div class="rv-lock">'
+            f'<span class="rv-k">Special edition · No. 10</span>'
+            f'<div class="rv-big">RIVERS</div>'
+            f'<div class="rv-it">of India</div>'
+            f'<p>Thirty-two sacred confluences, Himalayan gorges and monsoon lifelines.</p>'
+            f'</div>'
+            f'{lines_html(ctx["lines"], "right")}{cr}{ft}')
+
+
 def volcanoes(R, ctx):
     """One very wide word across the lower third, a hairline rule and three columns under it."""
     lg, strap, cr, ft = common(R, ctx, logo_w=90)
@@ -222,6 +247,8 @@ def behind(im, scale, fx, at, word, font, axes, colour, wy, is_sky, sky_dark=.8,
     if y0 > 0:
         page.paste(Image.fromarray(np.clip(top[None] * ramp, 0, 255).astype(np.uint8)), (0, 0))
     page.paste(ph, (0, y0))
+    if not word:
+        return page, 0
     f = ImageFont.truetype(font, 600)
     if axes:
         f.set_variation_by_axes(axes)
@@ -273,8 +300,84 @@ def rukum(R, ctx):
             f'<span>{esc(ctx.get("foot", "Free edition"))}</span></div>')
 
 
+
+# ---------------------------------------------------------------- special editions, second pass (Dec 2026)
+
+PHOTOS.update({
+    "forts-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Kumbalgarh_fort_from_a_distance.JPG/1920px-Kumbalgarh_fort_from_a_distance.JPG", "page": "https://commons.wikimedia.org/wiki/File:Kumbalgarh_fort_from_a_distance.JPG", "title": "Kumbalgarh fort from a distance", "page": "https://commons.wikimedia.org/wiki/File:Kumbalgarh_fort_from_a_distance.jpg", "author": "Uncle Alf", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
+    "glaciers-himalaya": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Baltoro_Glacier%2C_Pakistan_2012.png/1920px-Baltoro_Glacier%2C_Pakistan_2012.png", "page": "https://commons.wikimedia.org/wiki/File:Baltoro_Glacier,_Pakistan_2012.png", "title": "Baltoro Glacier, Pakistan 2012", "author": "Buaidh", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
+    "fungi-india": {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Fungus_DSCN9792.jpg/1920px-Fungus_DSCN9792.jpg", "page": "https://commons.wikimedia.org/wiki/File:Fungus_DSCN9792.jpg", "title": "Bridal Veil Stinkhorn (Phallus indusiatus), Mazhapula, Kerala", "author": "Karthikeyan181189",
+                    "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"},
+})
+DMSERIF, DMSERIF_I = "/app/fonts/DMSerifDisplay.ttf", "/app/fonts/DMSerifDisplay-Italic.ttf"
+
+
+def _fade(page, top=0.0, bottom=0.0, frac=.3):
+    a = np.asarray(page, np.float32); n = int(H * frac); g = np.zeros((H, 1), np.float32)
+    if bottom: g[-n:, 0] = np.linspace(0, bottom, n) ** 1.6
+    if top: g[:n, 0] = np.maximum(g[:n, 0], np.linspace(top, 0, n) ** 1.6)
+    return Image.fromarray((a * (1 - g[..., None])).clip(0, 255).astype(np.uint8))
+
+
+def forts2(R, ctx):
+    """Kumbhalgarh's palace and ramparts stand up into the title."""
+    lg, strap, cr, ft = common(R, ctx, ink="#2A1A14", logo_w=84, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        page, _ = behind(im, 1.4, .44, .62, "Forts", DMSERIF, None, (158, 42, 30), 117,
+                         lambda r, g, b: (b > 120) & (b > r + 40) & (b > g + 8), sky_dark=.9, fade_bottom=.82)
+        uri = R.film.to_uri(page, 88)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="d"><i>Thirty-two citadels of stone, desert ridge and tide</i><p>Special edition · Kumbhalgarh, Rajasthan</p></div>'
+            f'<div class="t"><p class="k">The walls of India</p></div>{lines_html(ctx["lines"], "row")}'
+            f'<p class="oc-cr" style="color:#F4ECD8">{ctx.get("credit", "")}</p><div class="oc-ft" style="color:#F4ECD8;border-color:#F4ECD8">'
+            f'<span>{esc(ctx["url"].replace("https://", ""))}</span><span>{esc(ctx.get("foot", ""))}</span></div>')
+
+
+def glaciers2(R, ctx):
+    """Baltoro from the air, its moraines running at the reader; one word in the white sky above."""
+    lg, strap, cr, ft = common(R, ctx, ink="#10293A", logo_w=84, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        page, _ = behind(im, 1.0, .5, .5, None, None, None, None, 0, lambda r, g, b: r > 9999, sky_dark=1.0)
+        page = _fade(page, bottom=.9, frac=.34)
+        uri = R.film.to_uri(page, 88)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="t"><p class="k">Rivers of</p><div class="h">ICE</div>'
+            f'<i>The great glaciers of the Himalaya and the Karakoram</i></div>{lines_html(ctx["lines"], "row")}'
+            f'<p class="oc-cr" style="color:#F4ECD8">{ctx.get("credit", "")}</p><div class="oc-ft" style="color:#F4ECD8;border-color:#F4ECD8">'
+            f'<span>{esc(ctx["url"].replace("https://", ""))}</span><span>{esc(ctx.get("foot", ""))}</span></div>')
+
+
+def fungi2(R, ctx):
+    """A bridal-veil stinkhorn from Kerala; the title glows behind its lace and shows through the holes."""
+    lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
+    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    uri = ""
+    if im is not None:
+        ph = fit(im.convert("RGB"), W, H, .5, .55)
+        lum = np.asarray(ph.convert("L"), np.float32)
+        dark = np.clip((150 - lum) / 50, 0, 1)  # 1 where dark (holes, forest floor), 0 on the white lace
+        f = ImageFont.truetype(DMSERIF_I, 600)
+        t = Image.new("L", (3600, 1200), 0); ImageDraw.Draw(t).text((40, 40), "Fungi", font=f, fill=255)
+        t = t.crop(t.getbbox()); tw = 196 * PX; th = int(t.height * tw / t.width); t = t.resize((tw, th), Image.LANCZOS)
+        lay = np.zeros((H, W), np.float32); y = 112 * PX
+        lay[y:y + th, (W - tw) // 2:(W - tw) // 2 + tw] = np.asarray(t, np.float32) / 255
+        a = lay * dark
+        base = np.asarray(_fade(ph, top=.75, bottom=.85, frac=.28), np.float32)
+        glow = np.array([155, 229, 100], np.float32)
+        out = base * (1 - a[..., None] * .96) + glow * a[..., None] * .96
+        uri = R.film.to_uri(Image.fromarray(out.clip(0, 255).astype(np.uint8)), 88)
+    return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
+            f'<div class="d"><p class="k">The hidden kingdom</p><i>Glowing mushrooms, veiled stinkhorns and the threads that hold a forest together</i></div>'
+            f'{lines_html(ctx["lines"], "row")}{cr}{ft}')
+
+
 DESIGNS = {"caves-india": caves, "waterfalls-india": waterfalls, "wild-cats-india": wildcats, "snakes-india": snakes,
-           "fungi-india": fungi, "forts-india": forts, "volcanoes-asia": volcanoes,
+           "fungi-india": fungi2, "forts-india": forts2, "volcanoes-asia": volcanoes, "glaciers-himalaya": glaciers2,
+           "lakes-backwaters-india": lakes, "rivers-india": rivers,
            "place-weekends-mysuru": mysuru, "place-weekends-chennai": chennai, "place-weekends-kochi": kochi,
            "china-west": kailash, "nepal-rukum": rukum}
 
@@ -356,6 +459,24 @@ CSS = r'''
 .oc-forts .oc-lines.bottom li{flex:1;margin:0;border-top:.5mm solid #F2A91E;padding-top:1.6mm}
 
 
+/* lakes: mirror-horizon minimalist */
+.oc-lakes .lk-head{position:absolute;left:16mm;right:16mm;top:46mm;text-align:center}
+.oc-lakes .lk-big{font-family:Fraunces;font-variation-settings:"opsz" 144,"wght" 320,"SOFT" 0;font-weight:320;font-size:84pt;line-height:.88;letter-spacing:-.02em;color:#F4ECD8;text-shadow:0 .8mm 6mm rgba(12,18,22,.45)}
+.oc-lakes .lk-amp{font:normal 30pt/1.05 OcSerifI;color:#F2A91E;margin-top:.5mm;text-shadow:0 .6mm 5mm rgba(12,18,22,.82)}
+.oc-lakes .lk-sub{display:flex;align-items:center;gap:4mm;margin:4mm 26mm 0}
+.oc-lakes .lk-sub i{flex:1;height:.22mm;background:rgba(244,236,216,.78);display:block}
+.oc-lakes .lk-sub span{font:700 7.6pt Montserrat;letter-spacing:.44em;padding-left:.44em;text-transform:uppercase;color:#F4ECD8;white-space:nowrap;text-shadow:0 .5mm 4mm rgba(12,18,22,.72)}
+.oc-lakes .oc-lines.cols{left:12mm;right:12mm;bottom:23mm;display:flex;gap:6mm;border-top:.22mm solid rgba(244,236,216,.52);padding-top:2mm}
+.oc-lakes .oc-lines.cols li{flex:1;text-align:center;margin:0}
+
+/* rivers: meridian left-anchored editorial */
+.oc-rivers .rv-lock{position:absolute;left:12mm;bottom:26mm;width:106mm;border-left:.9mm solid #F2A91E;padding-left:4.5mm}
+.oc-rivers .rv-k{display:block;font:700 5.8pt Montserrat;letter-spacing:.28em;text-transform:uppercase;color:#F2A91E;margin-bottom:2mm}
+.oc-rivers .rv-big{font:normal 74pt/.86 OcSerif;letter-spacing:.02em;color:#F4ECD8}
+.oc-rivers .rv-it{font:normal 28pt/1.02 OcSerifI;color:#F2A91E;margin-top:.5mm}
+.oc-rivers .rv-lock p{font:400 8.6pt/1.42 Archivo;color:#E6DCC2;margin-top:2.8mm;max-width:86mm}
+.oc-rivers .oc-lines.right{right:12mm;bottom:26mm;width:64mm;text-align:right}
+
 /* volcanoes: wide word */
 .oc-volcanoes .t{position:absolute;left:12mm;right:12mm;bottom:58mm;text-align:center}
 .oc-volcanoes .t i{display:block;font:normal 22pt OcSerifI;color:#F2A91E}
@@ -407,4 +528,29 @@ CSS = r'''
 .oc-rukum .oc-lines.row li{flex:1;border-top:.25mm solid #F4ECD8;padding-top:2mm}
 .oc-rukum .oc-cr{color:#F4ECD8}
 .oc-rukum .oc-ft{color:#F4ECD8;border-color:#F4ECD8}
+
+/* forts2: Kumbhalgarh into the title */
+.oc-forts2 .t{position:absolute;left:12mm;right:12mm;top:106mm;text-align:center}
+.oc-forts2 .t .k{position:static;color:#9E2A1E;font-size:8pt}
+.oc-forts2 .d{position:absolute;left:26mm;right:26mm;top:50mm;text-align:center;color:#2A1A14}
+.oc-forts2 .d i{display:block;font:normal 17pt/1.2 OcSerifI}
+.oc-forts2 .d p{font:700 6pt Montserrat;letter-spacing:.3em;text-transform:uppercase;margin-top:3mm;color:#9E2A1E}
+.oc-forts2 .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm}
+.oc-forts2 .oc-lines.row li{flex:1;border-top:.25mm solid #E0A040;padding-top:2mm}
+/* glaciers2: one word in the white sky */
+.oc-glaciers2 .t{position:absolute;left:10mm;right:10mm;top:27mm;text-align:center;color:#10293A}
+.oc-glaciers2 .t .k{position:static;color:#2E6E8E;font-size:8pt;letter-spacing:.5em}
+.oc-glaciers2 .t .h{font-family:Archivo;font-variation-settings:"wdth" 125,"wght" 900;font-weight:900;font-size:200pt;line-height:.82;letter-spacing:.04em;margin-top:2mm}
+.oc-glaciers2 .t i{display:block;font:normal 14pt/1.25 OcSerifI;margin:3mm 22mm 0}
+.oc-glaciers2 .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm;color:#F4ECD8}
+.oc-glaciers2 .oc-lines.row li{flex:1;border-top:.25mm solid #9FD3E8;padding-top:2mm}
+/* fungi2: the title behind the lace */
+.oc-fungi2 .t{position:absolute;left:12mm;right:12mm;top:104mm;text-align:center}
+.oc-fungi2 .t .k{position:static;color:#9BE564;font-size:8pt}
+.oc-fungi2 .d{position:absolute;left:30mm;right:30mm;top:30mm;text-align:center}
+.oc-fungi2 .d .k{position:static;color:#9BE564;font-size:7pt;margin-bottom:2mm}
+.oc-fungi2 .d i{font:normal 15pt/1.25 OcSerifI;color:#F4ECD8}
+.oc-fungi2 .oc-lines.row{left:12mm;right:12mm;bottom:24mm;display:flex;gap:6mm}
+.oc-fungi2 .oc-lines.row li{flex:1;border-top:.25mm solid #9BE564;padding-top:2mm}
+.oc-fungi2 .oc-lines b{color:#9BE564}
 '''

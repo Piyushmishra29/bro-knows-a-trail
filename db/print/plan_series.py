@@ -127,7 +127,8 @@ ABROAD = [
 
 
 # more weekends from the city, planned Dec 2026 with --append-cities: only trails no earlier book uses
-CITIES.update({"Chandigarh": (76.78, 30.73), "Guwahati": (91.74, 26.14), "Goa": (73.83, 15.49), "Nashik": (73.79, 20.0)})
+CITIES.update({"Chandigarh": (76.78, 30.73), "Guwahati": (91.74, 26.14), "Goa": (73.83, 15.49), "Nashik": (73.79, 20.0),
+               "Srinagar": (74.8, 34.08), "Madurai": (78.12, 9.93), "Thiruvananthapuram": (76.94, 8.52)})
 NOTRAIL = __import__("re").compile(r"\bline\b|railway|footbridge|^odr-", __import__("re").I)
 def trail(f): return lambda x: f(x) and not NOTRAIL.search(x["name"] or "")
 CITY2 = [
@@ -135,6 +136,8 @@ CITY2 = [
     ("from-guwahati", "Weekends from Guwahati", "From the City", "Up from Guwahati to", "Shillong", "root bridges and canyons of Meghalaya", "serif", trail(near("Guwahati", 250))),
     ("from-goa", "Weekends from Goa", "From the City", "Monsoon weekends from", "Goa", "beaches, Dudhsagar and Amboli", "serif", trail(near("Goa", 150))),
     ("from-nashik", "Weekends from Nashik", "From the City", "Forts within reach of", "NASHIK", "Salher, Dhodap and Saptashrungi", "wide", trail(near("Nashik", 260))),
+    ("from-srinagar", "Weekends from Srinagar", "From the City", "Meadows above", "SRINAGAR", "Gulmarg, Sonamarg and the Sindh valley", "anton", trail(near("Srinagar", 90))),
+    ("from-madurai", "Weekends from Madurai", "From the City", "Up from the temple town to", "Kodaikanal", "the Palani hills and the far south of the Ghats", "serif", trail(near("Madurai", 250))),
 ]
 
 
