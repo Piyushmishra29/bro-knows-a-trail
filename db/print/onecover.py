@@ -2050,3 +2050,70 @@ PHOTOS.update({
   "source": "Wikimedia Commons"
  }
 })
+
+# india54 batch 1 (india54.py): 6 picked covers
+DESIGNS.update({
+    "grasslands-uttarakhand-bugyals": vint2("Bugyals", "italic", (250, 244, 228), "Bugyals & Sholas · Vol. 01 · Garhwal & Kumaon", "Velvet meadows under Nanda Devi",
+        "Dayara, Bedni, Ali and Panwali alpine pastures of Garhwal", layout="foot", width=150, grade="kodak", top=.7),
+    "grasslands-kudremukh-sholas": vint2("KUDREMUKH", "condensed", (250, 244, 228), "Bugyals & Sholas · Vol. 05 · Chikmagalur & Hassan", "Rolling green folds of Malnad",
+        "Kudremukh, Netravathi, Tadiandamol and Pushpagiri crests", layout="foot", width=186, grade="kodak", top=.7),
+    "grasslands-northeast-meadows": vint2("Dz\u00fckou", "italic", (250, 246, 236), "Bugyals & Sholas · Vol. 06 · Nagaland, Manipur & Sikkim", "Bamboo valleys above the clouds",
+        "Dzukou lilies, Shirui Kashong and Singalila ridge walks", layout="mid", wy=110, width=150, grade="faded"),
+    "parikrama-nallamala-shrines": vint2("SRISAILAM", "wide", (70, 34, 20), "India's Sacred Mountain Parikramas · Vol. 03 · Andhra & Telangana", "Forest canyons and stone stairs",
+        "Ahobilam, Srisailam, Srivari Mettu and Tirumala hill paths", width=180, grade="kodak", top=0, fade=.9, ink=INK, foot_ink=CREAM),
+    "northeast-assam-rainforests": vint2("MAJULI", "condensed", (250, 244, 228), "The Unmapped Northeast · Vol. 05 · Brahmaputra & Upper Assam", "River islands and rain canopy",
+        "Majuli satras, Dehing Patkai, Haflong and Jatinga hills", layout="mid", wy=105, width=170, grade="kodak"),
+    "rail-overnight-express-weekends": vint2("OVERNIGHT", "condensed", (250, 236, 180), "India by Rail & Trail · Vol. 06 · BLR, BOM & DEL Hubs", "Board Friday night, hike at dawn",
+        "Hampi, Gokarna, Kotdwara, Abu Road and classic hub hops", width=186, grade="kodak"),
+})
+
+PHOTOS.update({
+ "grasslands-uttarakhand-bugyals": {
+  "thumb": "/app/data/india54_photos/grasslands-uttarakhand-bugyals/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:En_route_to_Dayara_Bugyal_at_Gui_camp_01.jpg",
+  "title": "En route to Dayara Bugyal at Gui camp 01",
+  "author": "Satdeep Gill",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "grasslands-kudremukh-sholas": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Kudremukha_National_Park.jpg/1920px-Kudremukha_National_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kudremukha_National_Park.jpg",
+  "title": "Kudremukh ridges",
+  "author": "Shahid Nawaz Landge",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "grasslands-northeast-meadows": {
+  "thumb": "/app/data/india54_photos/grasslands-northeast-meadows/ch3_b.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2024-03-10_Kumbhakarna,_Kangchenjunga_and_Pandim_mountains_seen_from_Sandakphu_1.jpg",
+  "title": "2024-03-10 Kumbhakarna, Kangchenjunga and Pandim mountains seen from Sandakphu 1",
+  "author": "Alexkom000",
+  "license": "CC BY 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "parikrama-nallamala-shrines": {
+  "thumb": "/app/data/india54_photos/parikrama-nallamala-shrines/back.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nallamala_Hills_near_Srisailam_01.jpg",
+  "title": "Nallamala Hills near Srisailam 01",
+  "author": "Rajib Ghosh",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons"
+ },
+ "northeast-assam-rainforests": {
+  "thumb": "/app/data/india54_photos/northeast-assam-rainforests/ch4_b.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_bamboo_bridge_on_Luhit_river,_Majuli,_Assam1.jpg",
+  "title": "A bamboo bridge on Luhit river, Majuli, Assam1",
+  "author": "Joli Rumi",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "rail-overnight-express-weekends": {
+  "thumb": "/app/data/india54_photos/rail-overnight-express-weekends/ch1_a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_train_in_Barog_station_in_India.jpg",
+  "title": "A train in Barog station in India",
+  "author": "oatsy40",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons"
+ }
+})
