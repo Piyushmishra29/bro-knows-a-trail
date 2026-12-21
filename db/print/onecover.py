@@ -1923,3 +1923,130 @@ PHOTOS.update({
   "source": "Wikimedia Commons"
  }
 })
+
+# india54 batch 2 (india54.py): 12 picked covers
+DESIGNS.update({
+    "ghats-karnataka-rainforest": vint2("BISLE", "wide", (250, 244, 228), "Old Ghat Roads & Hairpin Passes · Vol. 03 · Hassan, Kodagu & DK", "Old ghat roads through the rain",
+        " across Hassan, Kodagu & DK.", width=150, grade="cool"),
+    "ghats-nilgiri-wayanad": vint2("HORNBILL", "condensed", (244, 196, 110), "Old Ghat Roads & Hairpin Passes · Vol. 04 · TN & Kerala Hairpins", "Forty hairpins through lion-tail forest",
+        "Valparai 40 bends, Sigur 36 hairpins and Wayanad ghats", width=186, grade="kodak"),
+    "ghats-vindhya-aravalli": vint2("MEWAR", "condensed", (70, 34, 20), "Old Ghat Roads & Hairpin Passes · Vol. 06 · Rajasthan & Madhya Pradesh", "Ochre passes and stone palaces",
+        "Goram Ghat, Haldighati turmeric earth and Mandu escarpment", width=150, grade="kodak", top=0, fade=.9, ink=INK, foot_ink=CREAM),
+    "coast-kutch-saurashtra": vint2("Kathiawar", "italic", (120, 36, 24), "India's Forgotten Coast · Vol. 01 · Gujarat Coast", "White dunes and carved sea caves",
+        "Diu limestone cliffs, Mandvi dhows and Dwarka edges", layout="paperfoot", width=170, grade="sepia", ink=INK, text=INK, kc="#8A3A1C"),
+    "coast-karavali-karnataka": vint2("ESTUARY", "anton", (250, 206, 130), "India's Forgotten Coast · Vol. 02 · Uttara & Dakshina Kannada", "Hexagonal basalt and calm estuaries",
+        "Karwar, Honnavar, Maravanthe and St. Mary’s Islands", layout="foot", width=170, grade="kodak", top=.7),
+    "craft-bababudangiri-coffee": vint2("Arabica", "italic", (250, 240, 216), "India's Living Crafts, Estates & Villages · Vol. 01 · Chikmagalur & Coorg", "Shade-grown beans beneath mist",
+        "Chikmagalur heritage plots, Coorg estates and estate walks", layout="mid", wy=110, width=160, grade="kodak"),
+    "craft-darjeeling-assam-tea": vint2("FIRST FLUSH", "condensed", (40, 50, 30), "India's Living Crafts, Estates & Villages · Vol. 02 · Bengal, Assam & Kangra", "Two leaves and a tender bud",
+        "Darjeeling slopes, Jorhat gardens and Kangra family plots", width=186, grade="kodak", top=0, fade=.9, ink=INK, foot_ink=CREAM),
+    "craft-kutch-shekhawati": vint2("INDIGO", "wide", (36, 44, 100), "India's Living Crafts, Estates & Villages · Vol. 03 · Gujarat & Rajasthan", "Indigo stamps and painted havelis",
+        "Bhujodi looms, Ajrakhpur dye vats and Shekhawati murals", width=170, grade="kodak"),
+    "craft-chettinad-malabar-spice": vint2("SPICE", "anton", (250, 244, 228), "India's Living Crafts, Estates & Villages · Vol. 05 · Tamil Nadu & Kerala", "Lime plaster, teak and pepper ports",
+        "Athangudi tile kilns, Karaikudi mansions and Kochi warehouses", layout="foot", width=140, grade="kodak", top=.7),
+    "seasons-firefly-forests": vint2("SPARKS", "wide", (40, 46, 30), "India's Micro-Seasons · Vol. 01 · Sahyadri Foothills", "Ten thousand sparks before the rain",
+        "Purushwadi, Bhandardara, Rajmachi and Prabalmachi in May–June", width=170, grade="kodak", top=0, fade=.9, ink=INK, foot_ink=CREAM),
+    "seasons-monsoon-blooms": vint2("BLOOM", "anton", (34, 44, 40), "India's Micro-Seasons · Vol. 02 · Chamoli & Western Ghats", "Six hundred colours after snowmelt",
+        "Valley of Flowers, Hemkund, Kaas and rare Neelakurinji cycles", width=150, grade="kodak", top=0, fade=.9, ink=INK, foot_ink=CREAM),
+    "seasons-spring-rhododendrons": vint2("Burans", "italic", (150, 30, 40), "India's Micro-Seasons · Vol. 06 · Garhwal, Sikkim & Bengal", "Scarlet canopies below fresh snow",
+        "Chopta–Deoriatal, Barsey, Singalila and March mountain fire", width=150, grade="faded", top=0, fade=.9, ink=INK, foot_ink=CREAM),
+})
+
+PHOTOS.update({
+ "ghats-karnataka-rainforest": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Bisle_Ghat_%286586797333%29.jpg/1920px-Bisle_Ghat_%286586797333%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bisle_Ghat_(6586797333).jpg",
+  "title": "Bisle Ghat",
+  "author": "Ashwin Kumar from Bangalore, India",
+  "license": "CC BY-SA 2.0",
+  "source": "Wikimedia Commons"
+ },
+ "ghats-nilgiri-wayanad": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Great_Hornbill_%28Buceros_bicornis%29_Valparai_Ficus_microcarpa_DSCN3999%2C_Western_Ghats%2C_Tamil_Nadu%2C_India_05.jpg/1920px-Great_Hornbill_%28Buceros_bicornis%29_Valparai_Ficus_microcarpa_DSCN3999%2C_Western_Ghats%2C_Tamil_Nadu%2C_India_05.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Hornbill_(Buceros_bicornis)_Valparai_Ficus_microcarpa_DSCN3999,_Western_Ghats,_Tamil_Nadu,_India_05.jpg",
+  "title": "Great hornbill near Valparai",
+  "author": "Rohitjahnavi",
+  "license": "CC BY 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "ghats-vindhya-aravalli": {
+  "thumb": "/app/data/india54_photos/ghats-vindhya-aravalli/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gate_in_Mandu_01.jpg",
+  "title": "Gate in Mandu 01",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "coast-kutch-saurashtra": {
+  "thumb": "/app/data/india54_photos/coast-kutch-saurashtra/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%22The_Temple_Fort_of_Dwarka,_at_the_entrance_of_the_Gulf_of_Kutch,%22_from_the_Illustrated_London_News,_1860.jpg",
+  "title": "\"The Temple Fort of Dwarka, at the entrance of the Gulf of Kutch,\" from the Illustrated London News, 1860",
+  "author": "Unknown artist Unknown artist , ILN St",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ "coast-karavali-karnataka": {
+  "thumb": "/app/data/india54_photos/coast-karavali-karnataka/ch4_b.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Maravanthe_Beach.jpg",
+  "title": "Maravanthe Beach",
+  "author": "Bharath Badakere",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "craft-bababudangiri-coffee": {
+  "thumb": "/app/data/india54_photos/craft-bababudangiri-coffee/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Coffee_shots.jpg",
+  "title": "Coffee shots",
+  "author": "Rishita Bhattacharya",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "craft-darjeeling-assam-tea": {
+  "thumb": "/app/data/india54_photos/craft-darjeeling-assam-tea/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_tea_estate_in_Dibrugarh_district,_Assam.jpg",
+  "title": "A tea estate in Dibrugarh district, Assam",
+  "author": "Joli",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "craft-kutch-shekhawati": {
+  "thumb": "/app/data/india54_photos/craft-kutch-shekhawati/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1100_Khidkiyon_Ki_Haveli.jpg",
+  "title": "1100 Khidkiyon Ki Haveli",
+  "author": "Sharvarism",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "craft-chettinad-malabar-spice": {
+  "thumb": "/app/data/india54_photos/craft-chettinad-malabar-spice/editor.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cheenavala_Fort_Kochi.jpg",
+  "title": "Cheenavala Fort Kochi",
+  "author": "Tamanpreet Kaur",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "seasons-firefly-forests": {
+  "thumb": "/app/data/india54_photos/seasons-firefly-forests/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bhandardara_mountain_way,nashik.jpg",
+  "title": "Bhandardara mountain way,nashik",
+  "author": "Mahi29",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "seasons-monsoon-blooms": {
+  "thumb": "/app/data/india54_photos/seasons-monsoon-blooms/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%22Flowers_Blossom_At_valley_of_flowers_Chamoli,_India%22_15.jpg",
+  "title": "\"Flowers Blossom At valley of flowers Chamoli, India\" 15",
+  "author": "Naresh Chandra",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "seasons-spring-rhododendrons": {
+  "thumb": "/app/data/india54_photos/seasons-spring-rhododendrons/hero_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gurans_Ghorepaani_10.jpg",
+  "title": "Gurans Ghorepaani 10",
+  "author": "Pratap Baniya",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ }
+})
