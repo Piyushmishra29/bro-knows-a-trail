@@ -1,0 +1,391 @@
+{
+ "note": "Hand-checked visitor facts for the Wild India park books. Only facts that hold year to year: no fees or safari timings (they change every season). Each park lists its sources.",
+ "515": {
+  "season": "November to April. The park closes in the monsoon, roughly May to October, when the Brahmaputra floods it; ranges reopen in stages from October.",
+  "ranges": "Four safari ranges: Kohora (central), Bagori (western), Agaratoli (eastern) and Burapahar. Jeep safaris run in all four; elephant rides only in Kohora and Bagori.",
+  "history": "Reserve forest 1905, national park 1974, UNESCO World Heritage Site 1985, tiger reserve 2006.",
+  "getting_there": "Nearest airport Jorhat, about 95 km; Guwahati about 220 km. Nearest railway station Furkating, about 75 km. The park entrance villages sit on NH 715.",
+  "sources": [
+   "Wikipedia: Kaziranga National Park",
+   "Assam Tourism: assamtourism.gov.in/Kaziranga.php",
+   "Outlook Traveller guide"
+  ],
+  "title": "Kaziranga"
+ },
+ "486": {
+  "title": "Kanha",
+  "season": "Core zones close for the monsoon, from about 1 July to 30 September. Exact dates vary by year.",
+  "ranges": "Jeep safaris run in four zones: Kanha, Kisli, Sarhi and Mukki. Khatia and Mukki are the two main entry gates.",
+  "getting_there": "The nearest airport and main railway station are both at Jabalpur, about 140 to 160 km by road. Mandla is the nearest town.",
+  "history": "National park 1955, tiger reserve in 1973.",
+  "sources": [
+   "en.wikipedia.org/wiki/Kanha_Tiger_Reserve",
+   "en.wikivoyage.org/wiki/Kanha_National_Park",
+   "incredibleindia.gov.in Kanha"
+  ]
+ },
+ "123": {
+  "title": "Bandhavgarh",
+  "season": "Closed for the monsoon, 1 July to 30 September. The park also closes for some festivals.",
+  "ranges": "Jeep safaris run in three zones: Tala, Magdhi and Khitauli. Tala is the main gate.",
+  "getting_there": "The nearest railway station is Umaria, about 35 km from the park. The nearest airport is Jabalpur, about 160 to 200 km by road. Umaria is the usual base town.",
+  "history": "National park 1968, tiger reserve in 1993.",
+  "sources": [
+   "en.wikipedia.org/wiki/Bandhavgarh_National_Park",
+   "en.wikivoyage.org/wiki/Bandhavgarh_National_Park",
+   "forest.mponline.gov.in eBrochure"
+  ]
+ },
+ "813": {
+  "title": "Pench",
+  "season": "Core zones generally close for the monsoon, from about July to the end of September. Dates vary by year and by state side, so check before booking.",
+  "ranges": "The Madhya Pradesh side has three gates: Turia, Karmajhiri and Jamtara. The Maharashtra side has its own gates, including Sillari, Khursapar and Kolitmara. Safaris are by jeep.",
+  "getting_there": "The nearest airport is Nagpur, about 85 to 90 km from Turia gate. There is no major railway station at the gates; the nearest junctions are Nagpur and Jabalpur. Seoni is the nearest town on the Madhya Pradesh side.",
+  "history": "National park 1983. Part of Pench Tiger Reserve since 1992.",
+  "sources": [
+   "en.wikipedia.org/wiki/Pench_National_Park",
+   "en.wikivoyage.org/wiki/Pench_National_Park",
+   "The Hitavada monsoon closure report 2025"
+  ]
+ },
+ "1032": {
+  "title": "Tadoba",
+  "season": "Core zones close for the monsoon, from about 30 June or 1 July to 30 September. Some years the closure runs into early October. Buffer-zone gates have stayed open in the monsoon.",
+  "ranges": "Moharli is the oldest and most visited core gate. Buffer-zone safaris run from gates such as Agarzari, Devada, Junona, Kolara and Navegaon.",
+  "getting_there": "The nearest airport is Nagpur, about 140 km by road. The nearest railway station is Chandrapur, about 30 to 45 km away. Chandrapur is the nearest city.",
+  "history": "Tadoba national park 1955, Andhari Wildlife Sanctuary 1986. The two were merged in 1993 and notified as a tiger reserve in 1995.",
+  "sources": [
+   "en.wikipedia.org/wiki/Tadoba_Andhari_Tiger_Reserve",
+   "maharashtratourism.gov.in Tadoba",
+   "ThePrint closure report"
+  ]
+ },
+ "884": {
+  "title": "Ranthambhore",
+  "season": "Closed to visitors during the monsoon, from July to September.",
+  "ranges": "Jeep and canter safaris run in ten zones. Zones 1 to 5 are usually the best for tigers.",
+  "getting_there": "The nearest railway station is Sawai Madhopur, about 10 to 14 km from the park. The nearest major airport is Jaipur, about 150 to 180 km by road. Sawai Madhopur is the base town.",
+  "history": "Sawai Madhopur Game Sanctuary 1955, national park 1980.",
+  "sources": [
+   "en.wikipedia.org/wiki/Ranthambore_National_Park",
+   "en.wikivoyage.org/wiki/Ranthambore_National_Park"
+  ]
+ },
+ "256": {
+  "title": "Corbett",
+  "season": "The main safari zones close for the monsoon, from about mid-June to mid-November. Jhirna and Sitabani are described as open all year.",
+  "ranges": "Visitors use the zones of Dhikala, Bijrani, Jhirna, Durga Devi, Dhela and Sitabani. Dhela is the newest, opened in 2014. Sitabani is a buffer zone.",
+  "getting_there": "The park is usually reached from Ramnagar, which is also the nearest railway station. The nearest airport is Pantnagar, about 50 to 85 km by road. Delhi is about 240 to 290 km away.",
+  "history": "Hailey National Park 1936, described as Asia's first national park. It was renamed Ramganga National Park in the mid-1950s, then Corbett National Park. It was one of the first reserves under Project Tiger.",
+  "sources": [
+   "en.wikipedia.org/wiki/Jim_Corbett_National_Park",
+   "en.wikivoyage.org/wiki/Jim_Corbett_National_Park",
+   "uttarakhandtourism.gov.in Corbett"
+  ]
+ },
+ "355": {
+  "title": "Gir",
+  "season": "Closed from 16 June to 15 October each year for the monsoon.",
+  "ranges": "Jeep safaris start from Sasan Gir. Devalia Safari Park is a separate zone near Sasan.",
+  "getting_there": "Sasan Gir has its own railway station, with direct trains from Junagadh and Veraval. The nearest airports are Keshod and Diu, roughly 60 to 100 km by road. Sasan is the base town.",
+  "history": "Wildlife sanctuary 1965, on the former private hunting ground of the Nawab of Junagadh. The Asiatic lion was already protected in the early 1900s.",
+  "sources": [
+   "en.wikipedia.org/wiki/Gir_National_Park",
+   "girlion.gujarat.gov.in",
+   "gujarattourism.com Gir"
+  ]
+ },
+ "817": {
+  "title": "Periyar",
+  "season": null,
+  "ranges": "Most visitors see the park by boat on Periyar Lake. Bamboo rafting, guided treks and camping are also offered.",
+  "getting_there": "The nearest airport is Madurai, about 135 to 145 km by road. The nearest main railway station is Kottayam, about 110 km away. The base towns are Kumily and Thekkady, about 4 km from the park.",
+  "history": "Wildlife sanctuary 1950, tiger reserve under Project Tiger 1978, core area notified as a national park in 1982.",
+  "sources": [
+   "en.wikipedia.org/wiki/Periyar_Tiger_Reserve",
+   "Outlook Traveller Thekkady guide"
+  ]
+ },
+ "695": {
+  "title": "Nagarhole",
+  "season": null,
+  "ranges": null,
+  "getting_there": null,
+  "history": "Wildlife sanctuary 1955, national park 1983, tiger reserve 2003. Earlier a hunting reserve of the Wodeyar rulers of Mysore.",
+  "sources": [
+   "en.wikipedia.org/wiki/Nagarhole_National_Park"
+  ]
+ },
+ "125": {
+  "title": "Bandipur",
+  "season": null,
+  "ranges": "Safaris start from the safari reception near Melukamanahalli on the Mysuru to Ooty highway.",
+  "getting_there": "Mysuru is the nearest major city and railway junction, about 70 to 80 km away.",
+  "history": "Venugopala Wildlife Park 1931. Tiger reserve under Project Tiger in 1973. Part of the Nilgiri Biosphere Reserve since 1986.",
+  "sources": [
+   "en.wikipedia.org/wiki/Bandipur_National_Park",
+   "karnatakatourism.org Bandipur"
+  ]
+ },
+ "632": {
+  "title": "Manas",
+  "season": "Visitors usually go from about October to April. The official monsoon closure dates are unconfirmed.",
+  "ranges": "The park has three ranges: Panbari in the west, Bansbari in the centre near Barpeta Road, and Bhuyanpara in the east near Pathsala. Bansbari is the main entry point. Permission is obtained at the Field Director's office at Barpeta Road.",
+  "getting_there": "The nearest railway station is Barpeta Road, about 20 km from the park. The nearest major airport is Guwahati, about 140 to 180 km by road. Barpeta Road is the base town.",
+  "history": "Sanctuary 1928, UNESCO World Heritage Site 1985, national park 1990. Listed as World Heritage in Danger in 1992 and removed from that list in 2011.",
+  "sources": [
+   "en.wikipedia.org/wiki/Manas_National_Park",
+   "assamtourism.gov.in Manas",
+   "barpeta.assam.gov.in"
+  ]
+ },
+ "711": {
+  "title": "Namdapha",
+  "season": "Most sources recommend October to April. The rainy season, June to September, makes trekking harder.",
+  "ranges": "Namdapha is remote forest, visited on foot. Miao is the gateway town, and Deban forest rest house is about 26 km from Miao. A multi-day trek runs from Miao to Vijoynagar through the park.",
+  "getting_there": "The nearest airport is Dibrugarh (Mohanbari) in Assam. The nearest main railway station is Tinsukia. Miao is the base town. Road distances differ widely between sources, so none is given.",
+  "history": "Wildlife sanctuary 1972, national park and tiger reserve under Project Tiger in 1983.",
+  "sources": [
+   "en.wikipedia.org/wiki/Namdapha_National_Park",
+   "changlang.nic.in",
+   "incredibleindia.gov.in Namdapha"
+  ]
+ },
+ "521": {
+  "title": "Keoladeo",
+  "season": null,
+  "ranges": "Keoladeo is a flat wetland park of causeways and bunds just outside Bharatpur. Visitors usually go round by bicycle, cycle rickshaw or on foot.",
+  "getting_there": "The nearest railway station is Bharatpur Junction, about 5 km away. Agra is the usual airport, about 55 km away. The base town is Bharatpur.",
+  "history": "Protected sanctuary 1971, Ramsar site 1981, national park 1982, UNESCO World Heritage Site 1985.",
+  "sources": [
+   "en.wikipedia.org/wiki/Keoladeo_National_Park",
+   "Outlook Traveller Keoladeo guide"
+  ]
+ },
+ "395": {
+  "title": "Hemis",
+  "season": "Hemis is trekking country. Trekking routes run from about mid-June to mid-October. Snow leopards are best looked for in late winter, when they come down the valleys.",
+  "ranges": "Visitors walk inside the park. Main routes are the Markha valley trek and the Spituk to Stok trek over Ganda La. Rumbak is the usual snow leopard base, with camps and village homestays.",
+  "getting_there": "Fly to Leh, the base town for the park. Sources disagree on how far the park is from Leh, so no distance is given.",
+  "history": "Founded in 1981 and enlarged in 1988 and 1990, to about 4,400 sq km.",
+  "sources": [
+   "en.wikipedia.org/wiki/Hemis_National_Park",
+   "Outlook Traveller Hemis guide"
+  ]
+ },
+ "970": {
+  "title": "Silent Valley",
+  "season": null,
+  "ranges": "Entry is at the Mukkali centre. Visitors travel by forest-department jeep along a route of about 24 km to the Sairandhri visitor centre, and return the same day. Most of the park is closed to visitors.",
+  "getting_there": "The base town is Mannarkkad, in Palakkad district. Mukkali is about 20 km from Mannarkkad. Airport and railway distances could not be confirmed.",
+  "history": "National park established in 1984 and inaugurated in 1985. Core area of the Nilgiri Biosphere Reserve in 1986.",
+  "sources": [
+   "en.wikipedia.org/wiki/Silent_Valley_National_Park",
+   "Kerala Tourism Silent Valley pages"
+  ]
+ },
+ "366": {
+  "title": "Great Himalayan",
+  "season": "Open for most of the year, but high areas are cut off by snow in winter. Autumn, September to November, is a good time for wildlife.",
+  "ranges": "Access is by valley: Tirthan (Gushaini), Sainj (Neuli), Jiwa Nal (Siund) and Parvati (Barshaini or Pulga). Visitors walk. Trek permits come from the park office at Sai Ropa; routes run from a day or two to about ten days.",
+  "getting_there": "The nearest airport is Bhuntar (Kullu-Manali), about 50 km away. The usual access town is Aut on the Chandigarh–Manali highway, and Banjar is the base on the Tirthan side.",
+  "history": "National park 1999. UNESCO World Heritage Site 2014.",
+  "sources": [
+   "en.wikipedia.org/wiki/Great_Himalayan_National_Park",
+   "greathimalayannationalpark.org"
+  ]
+ },
+ "1107": {
+  "title": "Valley of Flowers",
+  "season": "Open roughly June to October only. Snow closes the valley for the rest of the year. Flowers are best from July to early September.",
+  "ranges": "There is no road or safari. Visitors trek from Govindghat to Ghangaria, about 13 km, on the route shared with pilgrims to Hemkund Sahib. The valley is a further few km from Ghangaria. A Forest Department permit is needed.",
+  "getting_there": "Govindghat is the roadhead, about 19 km from Joshimath. The railhead is Rishikesh, about 260 to 270 km by road. Joshimath is the nearest town of size.",
+  "history": "UNESCO World Heritage Site in 1988 as part of Nanda Devi National Park. Extended in 2005 to include the Valley of Flowers.",
+  "sources": [
+   "en.wikipedia.org/wiki/Valley_of_Flowers_National_Park",
+   "Outlook Traveller trek guide"
+  ]
+ },
+ "943": {
+  "title": "Satpura",
+  "season": "Core zones (Madhai and Churna) close for the monsoon, from 16 June to 30 September per the reserve FAQ. Pachmarhi stays open all year.",
+  "ranges": "Jeep safaris run from Madhai and Churna, and in the buffer zones of Jamanidev and Parsapani. Boat and canoe trips run on the Denwa backwaters, and walks are offered.",
+  "getting_there": "Bhopal is the nearest major airport, about 140 km from Madhai gate. The nearest railway stations are Itarsi and Pipariya. The base is Madhai or Pachmarhi.",
+  "history": "National park 1981. The Pachmarhi Biosphere Reserve was declared in 1999.",
+  "sources": [
+   "forest.mponline.gov.in Satpura eBrochure",
+   "en.wikipedia.org/wiki/Satpura_National_Park",
+   "incredibleindia.gov.in Satpura"
+  ]
+ },
+ "792": {
+  "title": "Panna",
+  "season": "Open from mid-October to mid-June. The core zone closes in the monsoon, July to September.",
+  "ranges": "Jeep safaris enter through the Madla and Hinauta gates. Madla is closer to Khajuraho and is the usual choice.",
+  "getting_there": "The nearest airport and railway station are both at Khajuraho, a short drive from Madla gate. Khajuraho is the base town.",
+  "history": "National park 1981. Tiger reserve 1994. UNESCO biosphere reserve 2020.",
+  "sources": [
+   "en.wikipedia.org/wiki/Panna_National_Park",
+   "incredibleindia.gov.in Panna"
+  ]
+ },
+ "301": {
+  "title": "Dudhwa",
+  "season": "Open from 15 November to 15 June and closed for the monsoon.",
+  "ranges": "Dudhwa National Park is part of Dudhwa Tiger Reserve, with Kishanpur and Katarniaghat sanctuaries. Visitors travel by jeep safari.",
+  "getting_there": "The nearest airport is Lucknow, about 240 km by road. Dudhwa railway station is about 4 km from the park. The base town is Palia.",
+  "history": "Wildlife sanctuary 1958, national park 1977, part of Dudhwa Tiger Reserve with Kishanpur and Katarniaghat in 1987.",
+  "sources": [
+   "en.wikipedia.org/wiki/Dudhwa_National_Park",
+   "mapsofindia.com Dudhwa"
+  ]
+ },
+ "76": {
+  "title": "Anamalai",
+  "season": null,
+  "ranges": "The main visitor base is Top Slip, entered through the Sethumadai check post. Valparai is another entry.",
+  "getting_there": "The base town is Pollachi, and Coimbatore is the nearest airport. Road distances conflict between sources, so none is given.",
+  "history": "Anaimalai Wildlife Sanctuary 1974, part notified as a national park in 1989, tiger reserve in 2007.",
+  "sources": [
+   "en.wikipedia.org/wiki/Anamalai_Tiger_Reserve",
+   "Tamil Nadu Tourism"
+  ]
+ },
+ "684": {
+  "title": "Mudumalai",
+  "season": null,
+  "ranges": "Visitors enter at the Theppakadu reception range, where the elephant camp is. Jeep safaris run from there. Masinagudi is the other tourist base.",
+  "getting_there": "The nearest airports are Coimbatore and Mysuru. Mysuru railway station is about 95 km away. Base towns are Masinagudi and Gudalur.",
+  "history": "Wildlife sanctuary 1940, enlarged in 1977. Part of the Nilgiri Biosphere Reserve in 1986. Tiger reserve in 2007.",
+  "sources": [
+   "en.wikipedia.org/wiki/Mudumalai_National_Park",
+   "incredibleindia.gov.in Mudumalai",
+   "nilgiris.nic.in"
+  ]
+ },
+ "281": {
+  "title": "Desert",
+  "season": "Winter is the best time, from about October or November to February or March. Summers are very hot.",
+  "ranges": "The park lies about 40 km from Jaisalmer. The best-known area is Sudasri, with a forest post and a short guided circuit for the Great Indian Bustard. A permit is needed from the forest office in Jaisalmer. Sam Sand Dunes are nearby but not part of the park.",
+  "getting_there": "Jaisalmer is the base town, with the nearest railway station and an airport. Jodhpur is the larger airport, about 300 km away.",
+  "history": "Gazetted in 1980 and established in 1981.",
+  "sources": [
+   "en.wikipedia.org/wiki/Desert_National_Park",
+   "incredibleindia.gov.in Desert National Park"
+  ]
+ },
+ "1137": {
+  "title": "Little Rann",
+  "season": "Open roughly 16 October to 15 June. It is treated as closed in the monsoon, when the Rann floods. November to February is the usual time to go.",
+  "ranges": "Visitors see the sanctuary by jeep safari across the salt flats, entering from the Dhrangadhra and Bajana sides.",
+  "getting_there": "The nearest airport is Ahmedabad, about 110 km by road. The nearest railway station is Patadi, about 25 km away. Dhrangadhra and Bajana are the usual bases.",
+  "history": "Wildlife sanctuary 1972, to protect the Indian wild ass (khur). It covers about 4,950 sq km of the Little Rann of Kutch.",
+  "sources": [
+   "gujarattourism.com wild ass sanctuary",
+   "en.wikipedia.org/wiki/Wild_Ass_Sanctuary"
+  ]
+ },
+ "935": {
+  "title": "Sariska",
+  "season": "Open most of the year and closed in the monsoon, roughly July to September. Check with the reserve before you travel.",
+  "ranges": "Safaris run by jeep or canter. Most visitors enter by the Sariska gate, with Tehla as a second gate.",
+  "getting_there": "The nearest airport is Jaipur, about 110 km by road. The nearest railway station is Alwar, about 35 km away. Alwar is the usual base town.",
+  "history": "Wildlife sanctuary 1958, tiger reserve under Project Tiger 1978. Tigers were lost by about 2005 and reintroduced from Ranthambhore from 2008.",
+  "sources": [
+   "en.wikipedia.org/wiki/Sariska_Tiger_Reserve",
+   "trawell.in Sariska"
+  ]
+ },
+ "862": {
+  "title": "Rajaji",
+  "season": "Open for day visits from 15 November to 15 June, and closed from 16 June to 14 November.",
+  "ranges": "Jeep safaris run from six gates: Chilla, Chillawali, Chaurasi Kutiya, Haridwar, Motichur and Ramgarh.",
+  "getting_there": "The nearest airport is Jolly Grant, Dehradun, about 40 km from Chilla. The nearest railway stations are Haridwar, Rishikesh and Dehradun. The usual bases are Haridwar and Rishikesh.",
+  "history": "Rajaji, Motichur and Chilla sanctuaries were merged into Rajaji National Park in 1983. Tiger reserve in 2015.",
+  "sources": [
+   "rajajitigerreserve.uk.gov.in",
+   "en.wikipedia.org/wiki/Rajaji_National_Park"
+  ]
+ },
+ "712": {
+  "title": "Nameri",
+  "season": "Best visited from November to April. An official closure period could not be confirmed.",
+  "ranges": "Nameri is explored on foot with a guide, and by rafting on the Jia Bhoroli river. Visitors cross the river by boat to enter, usually from Potasali.",
+  "getting_there": "The nearest airport and railway station are both at Tezpur, about 35 to 45 km away. Tezpur is the usual base town.",
+  "history": "Sanctuary 1985, national park 1998, tiger reserve about 1999 to 2000 (sources differ).",
+  "sources": [
+   "mee-tr.wii.gov.in Nameri",
+   "assamtourism.gov.in Nameri",
+   "en.wikipedia.org/wiki/Nameri_National_Park"
+  ]
+ },
+ "313": {
+  "title": "Eravikulam",
+  "season": "Open most of the year. It shuts for a few weeks in the early-year calving season of the Nilgiri tahr, usually February to March, and reopens around 1 April. Dates change each year.",
+  "ranges": "Visitors enter at Rajamalai, about 13 km from Munnar.",
+  "getting_there": "The nearest airport is Kochi, about 150 km away. The nearest railway station is Aluva, about 110 to 120 km away. Munnar is the base town.",
+  "history": "Eravikulam-Rajamala Wildlife Sanctuary 1975, national park 1978.",
+  "sources": [
+   "keralatourism.org Eravikulam",
+   "en.wikipedia.org/wiki/Eravikulam_National_Park"
+  ]
+ },
+ "168": {
+  "title": "Bhitarkanika",
+  "season": "Open for most of the year. The park has usually been closed from 1 May to 31 July for the crocodile breeding season. Check the notice for the current year.",
+  "ranges": "Visitors see the mangrove park by boat. Common entry points are Gupti, Khola and Dangmal, and boats run from Chandbali.",
+  "getting_there": "The nearest airport is Bhubaneswar, about 160 km by road. The nearest railway station is Bhadrak. Chandbali and Rajnagar are the usual bases.",
+  "history": "Wildlife sanctuary 22 April 1975, national park 16 September 1998, Ramsar site 19 August 2002.",
+  "sources": [
+   "en.wikipedia.org/wiki/Bhitarkanika_National_Park",
+   "blogs.pib.gov.in",
+   "Outlook Traveller Bhitarkanika"
+  ]
+ },
+ "973": {
+  "title": "Similipal",
+  "season": "Generally open from 1 November to 15 June. The Field Director sets exact dates, and the park shuts for the monsoon.",
+  "ranges": "Visitors drive in by taxi or jeep through entry gates at Jashipur (Kaliani) and Pithabata (Baripada).",
+  "getting_there": "The nearest airport is Bhubaneswar and the nearest main railway station is Balasore. Baripada is the usual base town. Sources disagree on distances, so none are given.",
+  "history": "Tiger reserve under Project Tiger 1973, wildlife sanctuary 1979, biosphere reserve 1994, UNESCO biosphere network 2009.",
+  "sources": [
+   "similipal.org",
+   "en.wikipedia.org/wiki/Simlipal_National_Park",
+   "OdishaTV reopening report"
+  ]
+ },
+ "263": {
+  "title": "Dachigam",
+  "season": "Open all year, with April to August recommended. Winter snow limits access to the upper park. A permit from the Wildlife Department is needed.",
+  "ranges": "Visitors enter at Lower Dachigam via Harwan village. The park is home to the hangul (Kashmir stag).",
+  "getting_there": "The nearest airport is Srinagar, about 40 km by road. The nearest railway station is Srinagar (Nowgam), about 30 km away. The park is about 22 km from Srinagar city.",
+  "history": "Protected area since 1910. National park 1981.",
+  "sources": [
+   "srinagar.nic.in Dachigam",
+   "en.wikipedia.org/wiki/Dachigam_National_Park"
+  ]
+ },
+ "577": {
+  "title": "Kuno",
+  "season": "Open except in the monsoon. The park gives the closure as 1 July to 15 October, and reopening has sometimes slipped later.",
+  "ranges": "Kuno has three gates: Tiktoli, Ahera and Peepal Bawadi. Tiktoli has been kept closed to visitors to protect the cheetahs. Kuno has the reintroduced cheetahs, first brought from Namibia in September 2022.",
+  "getting_there": "The nearest airport is Gwalior, about 160 to 175 km by road. The nearest railway stations are Shivpuri (about 60 to 70 km) and Sheopur.",
+  "history": "Wildlife sanctuary 1981, national park December 2018. Eight cheetahs arrived from Namibia on 17 September 2022.",
+  "sources": [
+   "en.wikipedia.org/wiki/Kuno_National_Park",
+   "kunonationalpark.org (via search)"
+  ]
+ },
+ "713": {
+  "title": "Nanda Devi",
+  "season": "The core zone is closed to visitors and has been since 1983. The wider region is visited from about May to October.",
+  "ranges": "Visitors cannot enter the core. A community-run trek from Lata village in the buffer zone skirts the park boundary, with permission from the park office at Joshimath.",
+  "getting_there": "The nearest airport is Jolly Grant, Dehradun. Rishikesh is the nearest main railway station, about 230 km from Joshimath. Joshimath is the base town, and Lata is about 30 km from it.",
+  "history": "Game sanctuary 1939, national park 1982, UNESCO World Heritage Site 1988. Extended in 2005 and renamed Nanda Devi and Valley of Flowers National Parks.",
+  "sources": [
+   "en.wikipedia.org/wiki/Nanda_Devi_National_Park",
+   "incredibleindia.gov.in Nanda Devi",
+   "whc.unesco.org"
+  ]
+ }
+}
