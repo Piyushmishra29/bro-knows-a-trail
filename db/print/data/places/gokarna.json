@@ -1,0 +1,241 @@
+{
+  "title": "Gokarna and Yana",
+  "intro": [
+    "Gokarna is a temple town first. Pilgrims have come here for centuries to see the Mahabaleshwar shrine and to bathe in the sea and in the town's sacred tank, and that routine of rites, processions and Car Street still sets the pace of the place. The beaches that draw so many visitors today lie just beyond it, over low laterite headlands to the south.",
+    "This booklet covers two very different halves of one trip. On the coast, five beaches are strung along a walkable shoreline, from the town beach through Kudle, Om and Half Moon to Paradise. Inland, about 50 km away in the Western Ghats, the village of Yana sits beneath two black limestone pinnacles, with a cave shrine at the foot of the taller one.",
+    "Between the two are a river estuary where villagers gather clams, a waterfall reached by a forest walk, and an old laterite fort beside the Aghanashini. Go between October and March, take water and sturdy shoes, treat the sea with respect, and dress and behave in town as you would in any place of worship."
+  ],
+  "history": [
+    "Local tradition says the demon king Ravana won the Atmalinga, a lingam of Shiva, on condition that it must never be set on the ground. Ganesha, disguised as a cowherd boy, tricked him into putting it down at this spot, and when Ravana tried to wrench it free it was left in the shape of a cow's ear, go-karna, which is how the town is said to have got its name. The temple that holds it is called Mahabaleshwar. Wikipedia credits the Kadamba dynasty (about 345 to 525 CE) with developing the temple complex and records later land grants from the Vijayanagara rulers and protection by the Nayakas of Sonda; the English traveller Fryer is recorded as having attended the Shivaratri festival here in 1676.",
+    "Until the twentieth century Gokarna was a pilgrim town and little else. Local people interviewed by Open magazine say foreign travellers began to arrive in the early 1970s, when a few families rented out palm huts near Kudle; travel writers describe later waves of backpackers coming south to escape crowded Goa. None of the sources we read gives a firm date for the 1990s or 2000s growth of beach tourism, so this booklet does not either. What is clear is that the two worlds now sit side by side: pilgrims in the town, travellers on the beaches, and local fishing communities along the whole coast."
+  ],
+  "season": {
+    "best": "Oct–Mar (Nov–Feb is the peak; Karnataka Tourism gives 20–30°C, calm seas and clear skies Oct–Feb)",
+    "monsoon": "Jun–Sep brings heavy rain and rough seas. Karnataka Tourism says swimming and water sports are unsafe and the beach trails get slippery; Wikivoyage advises against walking to the beaches beyond Om in the monsoon because the route is treacherous. For 2026 the Uttara Kannada district administration reportedly banned all water sports and sea-based adventure tourism from 1 Jun to 31 Aug. At Yana and Vibhuti Falls the trails are slippery and leeches increase; one travel site says monsoon visits to the falls face restrictions. Waterfalls, Yana and Mirjan are at their greenest then.",
+    "note": "Mar–May is hot and humid (Karnataka Tourism: up to 35–38°C) and the sea gets rougher toward May; walk early in the morning. Maha Shivaratri (Feb/Mar) brings large crowds to Gokarna and Yana. Some beach shacks operate only in season. Sources differ slightly on the exact season: Karnataka Tourism lists both Oct–Feb and Oct–Mar."
+  },
+  "getting_there": [
+    {
+      "mode": "train",
+      "text": "Gokarna Road (code GOK) on the Konkan Railway is the nearest station, about 10 km from the town according to Wikipedia and Karnataka Tourism (Wikivoyage says 8–9 km). Fewer trains stop here than at the larger stations; Wikipedia names the Matsyagandha Express and Poorna Express among those that halt. Ankola (about 20 km) and Kumta (about 31–35 km depending on the source) are better connected. For Yana and Vibhuti Falls, Kumta is the nearest railhead (about 25–30 km to Yana). Onward to town by taxi, auto or bus."
+    },
+    {
+      "mode": "air",
+      "text": "Dabolim (Goa International) is the usual airport, about 149 km from Gokarna by road, a 3–4 hour taxi ride (Karnataka Tourism); Manohar International at Mopa, Goa, is about 175 km. Hubballi airport (domestic flights only) is roughly 140 km by road. Mangaluru (Bajpe) airport is much farther: Gokarna is about 238 km north of Mangaluru. Yana is about 135 km from Hubballi and about 140 km from Dabolim (Karnataka Tourism)."
+    },
+    {
+      "mode": "road",
+      "text": "Gokarna lies off National Highway 66, about 9 km from the highway turn-off. By road it is about 59 km from Karwar (Wikipedia), about 145 km from Goa, about 238 km from Mangaluru and about 483–485 km from Bengaluru; overnight buses run from Bengaluru, Goa and Mangaluru. Yana is about 52–55 km east of Gokarna, 25–30 km from Kumta and 40–55 km from Sirsi; Karnataka Tourism says public buses from Gokarna are infrequent and a hired vehicle is best. Vibhuti Falls is about 42 km from Gokarna by road."
+    }
+  ],
+  "places": [
+    {
+      "name": "Gokarna Main Beach",
+      "kind": "beach",
+      "lat": 14.5519,
+      "lon": 74.3109,
+      "text": "The town beach, about 1 km from the temple, is where pilgrims traditionally take a holy dip before going for darshan. It is a long, open stretch with a road behind it, public toilets, lifeguards and a busy local market nearby; the northern end is quieter, near the mouth of the Gangavalli river. Karnataka Tourism describes it as the official starting point of the beach trek. It is better for a sunset walk than for swimming: Karnataka Tourism warns that strong currents make swimming here unsafe, and lifeguards have had to rescue swimmers more than once.",
+      "walk": "About 20 min on foot to Kudle (Wikivoyage), by the road or a hill path",
+      "commons_query": "Gokarna beach Karnataka sunset"
+    },
+    {
+      "name": "Kudle Beach",
+      "kind": "beach",
+      "lat": 14.5284,
+      "lon": 74.3159,
+      "text": "A long crescent of sand below a rocky hill, backed by coconut palms. Karnataka Tourism calls it the largest of the town-side beaches. It is reached either by road or by a short walk downhill over the headland from Gokarna Main Beach. Local accounts say it was one of the first places where foreign travellers stayed. Swimming is considered safe in daylight near the shore, but news reports describe drownings near Kudle, including medical students at sunset. The southern cliff is a recommended sunset spot.",
+      "walk": "About 20 min over the hill from Gokarna Main Beach; about 20–25 min on to Om",
+      "commons_query": "Kudle Beach Gokarna"
+    },
+    {
+      "name": "Om Beach",
+      "kind": "beach",
+      "lat": 14.5191,
+      "lon": 74.3254,
+      "text": "Two curved bays that meet at a rocky middle are said to resemble the Om symbol, which gives the beach its name. It is the most easily reached of the southern beaches, about 6.5 km from town by road (Karnataka Tourism), and has parking, boats and water-sports operators. Karnataka Tourism says the waves near shore are usually calm enough for daytime swimming; this booklet still advises staying within sight of the lifeguards. Dolphin-spotting boat trips run in season, with the best chance of a sighting early in the morning.",
+      "walk": "About 20–25 min from Kudle over the headland; about 20–40 min on to Half Moon",
+      "commons_query": "Om Beach Gokarna aerial"
+    },
+    {
+      "name": "Half Moon Beach",
+      "kind": "beach",
+      "lat": 14.5180,
+      "lon": 74.3309,
+      "text": "A small crescent of sand between Om and Paradise, named for its shape. It has few facilities, basic huts and very little electricity, which makes the night sky unusually clear. Karnataka Tourism lists access as a jungle trail of about 30 minutes from Om, or by boat. The trail crosses cliffs and rocky ground where footing needs care. Travel guides say monsoon conditions can close this beach; in season it is calm and quiet.",
+      "walk": "About 20–40 min from Om Beach on a rocky cliff path (sources differ); a further 20–30 min to Paradise",
+      "commons_query": "Half Moon Beach Gokarna"
+    },
+    {
+      "name": "Paradise Beach",
+      "kind": "beach",
+      "lat": 14.5181,
+      "lon": 74.3376,
+      "text": "The most remote of the five, also called Full Moon Beach. Karnataka Tourism says it is roughly 70 per cent rock and 30 per cent sand, with no shops or toilets and only a freshwater well, so carry what you need. It is reached by trail or boat from Half Moon or Om. The same source advises against swimming because of strong currents and sharp rocks, and drownings have been reported here. Bioluminescent plankton has been seen after the monsoon on dark nights.",
+      "walk": "About 20–30 min from Half Moon Beach; sources give 45 min from Om",
+      "commons_query": "Paradise Beach Gokarna"
+    },
+    {
+      "name": "Mahabaleshwar Temple",
+      "kind": "temple",
+      "lat": 14.5433,
+      "lon": 74.3164,
+      "text": "The granite Dravidian-style temple that holds the Atmalinga of the legend. Wikipedia records that the lingam sits on a square pedestal with a small central opening through which devotees see its top. Karnataka Tourism gives the hours as about 6:00–12:30 and 17:00–20:00, with free entry and a strictly enforced dress code. Non-Hindus are restricted from the inner sanctum. Wikivoyage advises visiting the Maha Ganapati temple first, and treating the town as a pilgrimage town: remove footwear, keep quiet and ask before photographing.",
+      "walk": "In town; a few minutes' walk from Koti Teertha",
+      "commons_query": "Mahabaleshwar Temple Gokarna"
+    },
+    {
+      "name": "Koti Teertha",
+      "kind": "temple",
+      "lat": 14.5420,
+      "lon": 74.3202,
+      "text": "A rectangular sacred tank in the middle of the town, surrounded by old houses and small shrines, a few steps from the Mahabaleshwar temple. Hindus believe that bathing here before darshan cleanses sin, and families perform rites for departed ancestors on its banks. An IISc study found about 200–250 families performed such rituals daily, adding organic matter to the water; Open magazine reports locals say the tank was cleaner in the past. Visit to watch rather than to photograph people at their rites.",
+      "walk": "A few min on foot from the temple; coordinates approximate, taken from geotagged photos on Wikimedia Commons",
+      "commons_query": "Koti Teerth Gokarna"
+    },
+    {
+      "name": "Yana (Bhairaveshwara and Mohini Shikharas)",
+      "kind": "cave",
+      "lat": 14.5896,
+      "lon": 74.5670,
+      "text": "Two black crystalline limestone pinnacles rise from the Western Ghats forest: Bhairaveshwara Shikhara, about 120 m, and Mohini Shikhara, about 90 m (Wikipedia; Karnataka Tourism). Wikipedia counts about 61 karst formations within a 3 km radius. Under Bhairaveshwara is a cave shrine with a self-manifested Shiva lingam, kept wet by dripping spring water, and a bronze image of Chandika. Legend says the rocks were blackened when the demon Bhasmasura was reduced to ash. Karnataka Tourism lists Yana as a Geological Survey of India geoheritage site (April 2026), open 8:00–18:00, with a forest-department fee, a plastic deposit and footwear off at the base. Rock bees live on the formations and should not be disturbed.",
+      "walk": "Road head to the foot of the rocks about 0.5–1 km on a paved path (15–20 min), about 260 steps to the shikharas; Sirsi side 2.5–3 km on a forest trail",
+      "commons_query": "Yana Caves Karnataka Bhairaveshwara Shikhara"
+    },
+    {
+      "name": "Vibhuti Falls",
+      "kind": "falls",
+      "lat": 14.5984,
+      "lon": 74.5514,
+      "text": "A waterfall in the Western Ghats forest, in Achave panchayat, Ankola taluk; Wikipedia says the name refers to the limestone the water flows past, near Yana. A walk of about 1.5 km downhill from the entrance leads to the falls (other sources give 1–2 km). A lifeguard is reported at the falls, and one source puts entry at ₹20 including parking, but check locally. October to January is the best period. It is highly prone to leeches: wear covered shoes and carry salt. Access is by road from Sirsi or Gokarna, about 42 km from Gokarna.",
+      "walk": "About 1–2 km from the entrance (sources differ), about 30 min each way; the return is uphill",
+      "commons_query": "Vibhuti Falls Yana Karnataka"
+    },
+    {
+      "name": "Mirjan Fort",
+      "kind": "fort",
+      "lat": 14.4891,
+      "lon": 74.4175,
+      "text": "A laterite fort on a bend of the Aghanashini (Tadri) creek, about 0.5 km from NH 66 and about 21 km from Gokarna. It covers about 4.1 hectares, with double walls, high bastions and four entrances; interlinked wells and a circular moat once surrounded it. Wikipedia says its builder is disputed: Rani Chennabhairadevi of Gersoppa, the 'Pepper Queen', is credited in the 16th century; Archaeological Survey of India dates the building work to 1608–1640; other accounts say it is older. Mostly in ruins, with restoration under way. Entry is free (Karnataka Tourism).",
+      "walk": "About 0.5 km from NH 66; wide steps at each entrance",
+      "commons_query": "Mirjan Fort Kumta Karnataka"
+    },
+    {
+      "name": "Aghanashini estuary and river",
+      "kind": "estuary",
+      "lat": 14.5206,
+      "lon": 74.3671,
+      "text": "The 117 km Aghanashini river rises near Sirsi and meets the Arabian Sea near the village of Aghanashini, east of Gokarna's southern beaches. Researchers record more than 50 fish species in the estuary and a large annual catch of fish, clams, oysters and mussels. Clam gatherers from 19 estuary villages work the mudflats; a Deccan Herald feature describes a collapse and recovery of the clam fishery. A 2012 IISc report proposed the mudflats as a Biological Heritage Site. Visit by road from Kumta or Tadadi, or view it from Mirjan Fort; ask before photographing people at work.",
+      "walk": null,
+      "commons_query": "Aghanashini river estuary Kumta"
+    },
+    {
+      "name": "Kumta Beach",
+      "kind": "beach",
+      "lat": 14.4186,
+      "lon": 74.3917,
+      "text": "A quieter town beach on the Arabian Sea at Kumta, about 4 km from the town according to one travel guide, and listed on Wikivoyage as a place to see sunset. Kumta is the usual railhead for Yana and a base for Mirjan Fort. Little is reliably documented about facilities or swimming conditions here, so treat it as an unsupervised open beach and swim only where you can see lifeguards.",
+      "walk": null,
+      "commons_query": "Kumta beach Karnataka"
+    }
+  ],
+  "walks": [
+    {
+      "name": "Gokarna beach trek",
+      "from": "Gokarna Main Beach (or Belekan, to finish in town)",
+      "to": "Paradise Beach",
+      "km": "about 10–13 for the whole six-beach route including Belekan (Outlook Traveller 10–13, Karnataka Tourism 10–14 two-way; one blog 8.5)",
+      "time": "4–6 hours for the whole route; segments of about 20–40 min between beaches",
+      "text": "Main Beach to Kudle over the hill (about 20 min), Kudle to Om (20–25 min), Om to Half Moon (about 20–40 min, the roughest part), Half Moon to Paradise (20–30 min). Start early, about 6:00–6:30, and carry about 2 litres of water each. Boats run between beaches in season as an alternative.",
+      "notes": "Segment times are from several travel sources and differ; total distance is uncertain. Sections beyond Om are not advisable in the monsoon. Stay on marked trails, avoid the forest after dark and tell someone your route."
+    },
+    {
+      "name": "Yana walk from the road head",
+      "from": "Road head near the base of the rocks",
+      "to": "Bhairaveshwara cave shrine",
+      "km": "about 0.5–1 from the Vibhuti/Kumta side; 2.5–3 from the Sirsi side",
+      "time": "15–20 min on the short approach; about 2–3 hours for the full visit including steps and cave",
+      "text": "A paved path leads to the foot of the monoliths, with about 260 steps to the formations and more steps inside Bhairaveshwara Shikhara. Remove footwear at the base counter before the pradakshina path, carry plastic waste back out, and stay silent in the shrine.",
+      "notes": "Older sources describe a long mud road and a hard trek (Wikipedia: a 17 km mud road from Kathagala); Karnataka Tourism now describes a short approach, so confirm locally before travel. Not recommended for people who need help on steep sections."
+    },
+    {
+      "name": "Vibhuti Falls",
+      "from": "Entrance and parking",
+      "to": "The falls",
+      "km": "about 1–2 (sources differ; about 1.5 most commonly)",
+      "time": "about 30 min each way",
+      "text": "A forest path goes downhill, with benches on the way, to the pool below the falls. The return climb is tiring. Most visitors spend half a day including Yana.",
+      "notes": "Leeches are common; slippery rock after rain; monsoon restrictions reported."
+    }
+  ],
+  "safety": [
+    {
+      "title": "Strong currents and drownings",
+      "text": "Drownings at Gokarna's beaches are recorded repeatedly. In November 2026 three Bengaluru employees died after strong waves and sudden currents swept five people off Dubbanashasi (Gokarna) beach, as reported by News Karnataka; Wikipedia notes lifeguards rescued seven people, including two foreigners, in earlier incidents; Open magazine quotes a police officer on more than a dozen drownings over a couple of years. Karnataka Tourism warns of strong currents at the main beach and Paradise. Follow lifeguards, avoid swimming at dusk or alone, never swim at unmanned beaches."
+    },
+    {
+      "title": "Cliffs and rocks on the beach trek",
+      "text": "The trail between Om and Half Moon crosses cliffs and rocky ground. Wear shoes with grip, start early, carry water, avoid the forest after dark and do not walk it in the rain."
+    },
+    {
+      "title": "Half Moon and Paradise access",
+      "text": "Both are reached only on foot or by boat, with few facilities. Travel guides say monsoon conditions can close Half Moon. We found no sourced tide data for these beaches, so ask boatmen locally before relying on a shoreline route."
+    },
+    {
+      "title": "Monsoon closures",
+      "text": "Water sports and boating along the Uttara Kannada coast are suspended in the monsoon; in 2026 the district order ran 1 Jun–31 Aug. Karnataka Tourism says swimming is unsafe in the monsoon. Check current local notices."
+    },
+    {
+      "title": "Leeches, slippery rock and bees at Yana and Vibhuti",
+      "text": "Leeches are a feature of both, especially after rain; wear full shoes and long clothes and carry salt. Cave floors are wet and uneven; use torches carefully so as not to disturb bats. Bees on the Yana rocks should not be disturbed. Carry water as only small kiosks sell supplies."
+    },
+    {
+      "title": "Temple dress and behaviour",
+      "text": "Karnataka Tourism says the Mahabaleshwar temple strictly enforces a dress code: men in dhoti or pancha, bare-chested; women in saree or salwar suit; no jeans or shorts. A 2018 order reported by news agencies set similar rules. Non-Hindus are restricted from the inner sanctum. We found no sourced photography rule; ask before photographing inside."
+    },
+    {
+      "title": "Emergencies",
+      "text": "Dial 112 for police, fire and ambulance anywhere in India, or 108 for an ambulance."
+    }
+  ],
+  "festivals": [
+    {
+      "name": "Maha Shivaratri at Gokarna",
+      "when": "Feb/Mar, the 14th day of the dark fortnight of Magha",
+      "text": "Gokarna's biggest festival. Images of the deities are placed in a large wooden chariot and pulled through Car Street from the Maha Ganapati temple. Wikivoyage describes a four-day festival with two giant chariots and up to 20,000 pilgrims; Fryer attended in 1676 (Wikipedia). Expect crowds."
+    },
+    {
+      "name": "Maha Shivaratri at Yana",
+      "when": "Feb/Mar",
+      "text": "Wikipedia says festivities run for 10 days at Yana during Shivaratri; the site draws thousands of pilgrims and is described as linked to the Gokarna celebrations."
+    },
+    {
+      "name": "Kartika Purnima",
+      "when": "Nov (full moon of Kartika)",
+      "text": "Karnataka Tourism lists it as a major event at the Mahabaleshwar temple. We found no further sourced detail."
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Gokarna,_Karnataka",
+    "https://en.wikipedia.org/wiki/Mahabaleshwar_Temple,_Gokarna",
+    "https://en.wikipedia.org/wiki/Yana_Caves",
+    "https://en.wikipedia.org/wiki/Mirjan_Fort",
+    "https://en.wikipedia.org/wiki/Aghanashini_River",
+    "https://en.wikipedia.org/wiki/Vibhuthi_Falls",
+    "https://en.wikipedia.org/wiki/Gokarna_Road_railway_station",
+    "https://en.wikivoyage.org/wiki/Gokarna",
+    "https://en.wikivoyage.org/wiki/Kumta",
+    "https://karnatakatourism.org/destinations/gokarna",
+    "https://karnatakatourism.org/en/blogs/gokarna-beaches",
+    "https://karnatakatourism.org/en/attractions/yana-caves",
+    "https://www.thenewsminute.com/karnataka/rock-formations-and-caves-karnataka-s-yana-must-visit-nature-lovers-157747",
+    "https://lbb.in/delhi/vibhooti-falls-gokarna",
+    "https://openthemagazine.com/special/a-portrait-of-gokarna/",
+    "https://outlooktraveller.com/destinations/india/your-complete-guide-to-the-gokarna-beach-trek",
+    "https://newskarnataka.com/mangaluru/three-bengaluru-tourists-die-in-gokarna-beach-tragedy/03112026/",
+    "https://newsable.asianetnews.com/karnataka-news/uttara-kannada-bans-water-sports-adventure-activities-monsoon-season-articleshow-2zxiurg",
+    "https://www.incredibleindia.gov.in/en/karnataka/gokarna/koti-teertha-holy-pond",
+    "https://www.deccanherald.com/science-and-environment/the-last-clams-of-aghanashini-1061324.html",
+    "https://nominatim.openstreetmap.org (coordinates)",
+    "https://commons.wikimedia.org (Koti Teertha geotagged photos)"
+  ]
+}

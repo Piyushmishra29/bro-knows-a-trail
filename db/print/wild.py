@@ -436,6 +436,24 @@ def kind_label(k):
             "conservation_area": "Conservation area", "protected_area": "Protected area"}.get(k, "Protected area")
 
 
+COVERS = json.load(open(os.path.join(R.HERE, "data", "wild_covers.json"))) if os.path.exists(os.path.join(R.HERE, "data", "wild_covers.json")) else {}
+
+
+def star_order(p, sp_all):
+    """The big ones: flagship animals first, then the threatened mammals, birds and reptiles people come to see."""
+    flag = [f.lower() for f in p.get("flagship") or []]
+    stem = lambda w: re.sub(r"(es|s)$", "", w)[:5]
+    fwords = {stem(f.split()[-1]) for f in flag if f.split()}
+
+    def is_flag(s):
+        n = s["name"].lower()
+        return bool(n.split()) and (stem(n.split()[-1]) in fwords or any(f in n or n in f for f in flag))
+    pool = [s for s in sp_all if s["group"] in ("Animals", "Birds", "Reptiles", "Bats", "Amphibians")]
+    pool.sort(key=lambda s: (not is_flag(s), not (s.get("iucn") in THREAT), not CHARISMA.search(s["name"]),
+                             str(s["id"]) not in HERE_PH, s["group"] != "Animals", -s["obs"]))
+    return pool
+
+
 def park_book(pid, issue=1):
     p = R.api("print_park", pid=pid)
     if not p:
@@ -447,19 +465,7 @@ def park_book(pid, issue=1):
     cr = R.Credits()
     used = set()
     url = f"{WILD_SITE}#p/{pid}"
-    flag = [f.lower() for f in p.get("flagship") or []]
-
-    stem = lambda w: re.sub(r"(es|s)$", "", w)[:5]
-    fwords = {stem(f.split()[-1]) for f in flag if f.split()}
-
-    def is_flag(s):
-        n = s["name"].lower()
-        return bool(n.split()) and (stem(n.split()[-1]) in fwords or any(f in n or n in f for f in flag))
-
-    # the big ones: flagship animals first, then the threatened mammals, birds and reptiles people come to see
-    big_pool = [s for s in sp_all if s["group"] in ("Animals", "Birds", "Reptiles", "Bats", "Amphibians")]
-    big_pool.sort(key=lambda s: (not is_flag(s), not (s.get("iucn") in THREAT), not CHARISMA.search(s["name"]),
-                                 str(s["id"]) not in HERE_PH, s["group"] != "Animals", -s["obs"]))
+    big_pool = star_order(p, sp_all)
     stars = []
     for s in big_pool:
         if len(stars) == 6:
@@ -472,9 +478,28 @@ def park_book(pid, issue=1):
     cx, cy = p["centre"]
     cov_u = cov_ph = None
     key = p["short"].split()[0].lower()
-    for q in R.api("print_near_photos", lon=cx, lat=cy, km=25, n=30) or []:
+    # a wildlife magazine leads with its star animal: a second in-park photo of a star (wild_covers.json), so the cover
+    # never repeats a page inside; failing that the first star's own photo
+    import wildcover
+    rx = wildcover.COVER_SP.get(pid)
+    lead = sorted([x for x in sp_all if rx and re.search(rx, x["name"], re.I)], key=lambda x: -x["obs"])[:2]
+    for s0 in lead + [x for x, _, _ in stars[:3]]:
+        c = (COVERS.get(str(pid)) or {}).get(str(s0["id"]))
+        if c and c["photo_id"] not in wildcover.BANNED:
+            ph0 = {"thumb": c["url"], "title": f"{s0['name']} in {PARK_SHORT[0]}, {when_text(c.get('observed_on'))}".rstrip(", "),
+                   "author": who_from(c.get("attr")), "license": c["license"].replace("CC-", "CC "), "source": "iNaturalist", "page": c.get("obs") or ""}
+            if not stamped(ph0["thumb"]):
+                cov_u = R.photo_uri(ph0["thumb"], 2200, vignette=.1, fade_top=.62, fade_bottom=.8)
+                if cov_u:
+                    cov_ph = ph0; break
+    if not cov_u and stars:
+        s0, _, ph0 = stars[0]
+        cov_u, _ = sp_uri(s0, 2200, "original", vignette=.1, fade_top=.62, fade_bottom=.8)
+        if cov_u:
+            cov_ph = ph0
+    for q in ([] if cov_u else (R.api("print_near_photos", lon=cx, lat=cy, km=25, n=30) or [])):
         t = (q.get("title") or "")
-        if key in t.lower() and (q.get("reviewed") or R.unscored_ok(q)) and not R.BAD_PHOTO.search(t + q["thumb"]) \
+        if key in t.lower() and not R.claimed(q) and (q.get("reviewed") or R.unscored_ok(q)) and not R.BAD_PHOTO.search(t + q["thumb"]) \
                 and not re.search(r"gate|entrance|sign|board|office|resort|hotel|lodge|map|museum|jeep|gypsy|tourists?", t, re.I):
             u = R.photo_uri(q["thumb"], 2200, fade_top=.5, fade_bottom=.7)
             if u:
@@ -496,13 +521,11 @@ def park_book(pid, issue=1):
     lines = "".join(f'<li><b>{esc(s["name"])}</b><span>{esc(iucn_name(s.get("iucn")) or "")} · p. {6 + i}</span></li>' for i, (s, _, _) in enumerate(stars[:3]))
     tag = (f'{p.get("species_count") or len(sp_all):,} species recorded, {p.get("threatened_count") or 0} of them threatened. '
            f'A field guide to {esc(p["short"])}.')
-    p1 = (f'<section class="page wcover">' + (f'<img class="bg" src="{cov_u}">' if cov_u else "") +
-          f'<img class="logo" src="file://{R.BRAND}/logo-cream.svg">'
-          f'<div class="dl">Wild India · No. {issue:02d}<br>{esc(kind_label(p["kind"]))} · {esc(p.get("collection") or "")}</div>'
-          f'<div class="mast"><small>The wild side of</small><b style="font-size:{magpages.fit_pt(p["short"].upper(), 186, 92, "anton", lines=2):.0f}pt">{esc(p["short"])}</b></div>'
-          f'<p class="tag">{tag}</p><ol>{lines}</ol>'
-          f'<p class="cr">{R.credit_line(cov_ph)}</p>'
-          f'<div class="ft"><span>{esc(R.EDITION)} · free edition</span><span>{esc(url.replace("https://", ""))}</span></div></section>')
+    import wildcover
+    p1 = wildcover.cover(R, {"pid": pid, "issue": issue, "short": p["short"], "kind": kind_label(p["kind"]), "state": p.get("collection") or "",
+                             "thumb": (cov_ph or {}).get("thumb"), "credit": R.credit_line(cov_ph) if cov_ph else "",
+                             "lines": [(s["name"], iucn_name(s.get("iucn")) or "", 6 + i) for i, (s, _, _) in enumerate(stars[:3])],
+                             "url": url, "tag": f'{p.get("species_count") or len(sp_all):,} species'})
 
     # ---- editor's note + contents
     story = p.get("story") or p.get("description") or ""
@@ -686,7 +709,7 @@ def park_book(pid, issue=1):
 
     css = CSS.replace("APPDIR", R.HERE).replace("PAPERURI", R.film.paper_uri(R.CACHE))
     html = R.page_doc(f"{p['short']} · Wild India", p1 + p2 + p3 + p4 + p5 + "".join(bigs) + "".join(gpages) + p_thr + p_mo + ck + p_res + cred + back,
-                      magpages.CSS3 + css)
+                      magpages.CSS3 + css + __import__("wildcover").CSS)
     return R.to_pdf(html)
 
 

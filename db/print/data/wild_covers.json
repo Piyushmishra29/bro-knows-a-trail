@@ -1,0 +1,1102 @@
+{
+"515": {
+"43345": {
+"photo_id": 42452663,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42452663/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Robert Gowan, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/27295129",
+"observed_on": "2017-02-17",
+"name": "Indian Rhinoceros"
+},
+"41967": {
+"photo_id": 363076795,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/363076795/original.jpeg",
+"w": 1730,
+"h": 1298,
+"attr": "(c) Benoît Segerer, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/205343342",
+"observed_on": "2024-04-04",
+"name": "Tiger"
+},
+"43697": {
+"photo_id": 364206883,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/364206883/original.jpeg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Tristan Jobin, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/205948691",
+"observed_on": "2024-03-14",
+"name": "Asian Elephant"
+}
+},
+"486": {
+"75046": {
+"photo_id": 769653204,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/769653204/original.jpg",
+"w": 2048,
+"h": 1366,
+"attr": "(c) wildlifereizen, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/417802640",
+"observed_on": "2026-11-25",
+"name": "Barasingha"
+},
+"41967": {
+"photo_id": 598186185,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/598186185/original.jpg",
+"w": 1462,
+"h": 2048,
+"attr": "(c) Ravi Naidu, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/329942220",
+"observed_on": "2025-12-07",
+"name": "Tiger"
+},
+"42101": {
+"photo_id": 480557010,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/480557010/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) stevewhitemk81, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/267411351",
+"observed_on": "2008-10-25",
+"name": "Dhole"
+},
+"74111": {
+"photo_id": 98861413,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/98861413/original.jpg",
+"w": 2048,
+"h": 1557,
+"attr": "no rights reserved",
+"license": "CC0",
+"obs": "https://www.inaturalist.org/observations/61758020",
+"observed_on": "2013-10-26",
+"name": "Gaur"
+}
+},
+"123": {
+"41967": {
+"photo_id": 561223669,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/561223669/original.jpg",
+"w": 1419,
+"h": 2048,
+"attr": "(c) Michael Kelly, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/310928972",
+"observed_on": "2025-03-16",
+"name": "Tiger"
+},
+"74111": {
+"photo_id": 405455257,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/405455257/original.jpg",
+"w": 1366,
+"h": 2048,
+"attr": "(c) billyschofield, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/228488256",
+"observed_on": "2024-06-16",
+"name": "Gaur"
+},
+"43697": {
+"photo_id": 634782806,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/634782806/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Dr Babaji Ghewade, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/348090118",
+"observed_on": "2026-04-05",
+"name": "Asian Elephant"
+}
+},
+"813": {
+"41967": {
+"photo_id": 630392164,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/630392164/original.jpg",
+"w": 2048,
+"h": 1704,
+"attr": "(c) Darren Obbard, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/345873091",
+"observed_on": "2026-03-01",
+"name": "Tiger"
+},
+"74111": {
+"photo_id": 746443690,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/746443690/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Anirban Ganguly, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/406295121",
+"observed_on": "2026-06-08",
+"name": "Gaur"
+},
+"41963": {
+"photo_id": 630392342,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/630392342/original.jpg",
+"w": 2048,
+"h": 1788,
+"attr": "(c) Darren Obbard, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/345873104",
+"observed_on": "2026-03-01",
+"name": "Leopard"
+}
+},
+"1032": {
+"41967": {
+"photo_id": 222514166,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/222514166/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Morten Ross, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/130812240",
+"observed_on": "2018-05-07",
+"name": "Tiger"
+},
+"42101": {
+"photo_id": 487071767,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/487071767/original.jpg",
+"w": 1365,
+"h": 2048,
+"attr": "(c) Luciano Massa, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/270812651",
+"observed_on": "2025-04-07",
+"name": "Dhole"
+},
+"74111": {
+"photo_id": 110500770,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/110500770/original.jpg",
+"w": 2048,
+"h": 1382,
+"attr": "(c) Morten Ross, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/68270316",
+"observed_on": "2018-05-05",
+"name": "Gaur"
+}
+},
+"884": {
+"41967": {
+"photo_id": 453221515,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/453221515/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) orijit, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/253145220",
+"observed_on": "2024-03-29",
+"name": "Tiger"
+},
+"41963": {
+"photo_id": 352964268,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/352964268/original.jpeg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Bill Crins, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/200094043",
+"observed_on": "2009-02-08",
+"name": "Leopard"
+},
+"41651": {
+"photo_id": 596001734,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/596001734/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) SONU KUMAR, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/328859443",
+"observed_on": "2025-03-02",
+"name": "Sloth Bear"
+}
+},
+"256": {
+"43697": {
+"photo_id": 219306805,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/219306805/original.jpg",
+"w": 2048,
+"h": 1363,
+"attr": "(c) Morten Ross, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/129075674",
+"observed_on": "2018-04-23",
+"name": "Asian Elephant"
+},
+"41967": {
+"photo_id": 559201810,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/559201810/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) johnharshman, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/309865761",
+"observed_on": "2025-02-07",
+"name": "Tiger"
+}
+},
+"355": {
+"41964": {
+"photo_id": 453205598,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/453205598/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) orijit, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/253138691",
+"observed_on": "2024-10-25",
+"name": "Lion"
+},
+"42386": {
+"photo_id": 429343946,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/429343946/original.jpg",
+"w": 2048,
+"h": 1368,
+"attr": "(c) Royle Safaris, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/240953082",
+"observed_on": "2024-02-18",
+"name": "Four-horned Antelope"
+},
+"41963": {
+"photo_id": 543759567,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/543759567/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) Krisha Patel, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/301743821",
+"observed_on": "2023-07-13",
+"name": "Leopard"
+}
+},
+"817": {
+"74111": {
+"photo_id": 254632187,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254632187/original.jpeg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) renjus box, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/147924328",
+"observed_on": "2023-01-29",
+"name": "Gaur"
+},
+"43697": {
+"photo_id": 755730363,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/755730363/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) Ashwin Viswanathan, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/410864156",
+"observed_on": "2026-10-25",
+"name": "Asian Elephant"
+},
+"43448": {
+"photo_id": 58862487,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/58862487/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) katushya, some rights reserved (CC BY-NC-SA)",
+"license": "CC-BY-NC-SA",
+"obs": "https://www.inaturalist.org/observations/37159783",
+"observed_on": "2019-12-17",
+"name": "Bonnet Macaque"
+},
+"43446": {
+"photo_id": 463689588,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463689588/original.jpeg",
+"w": 2048,
+"h": 1356,
+"attr": "(c) Townscapes, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/258442847",
+"observed_on": "2025-01-07",
+"name": "Lion-tailed Macaque"
+}
+},
+"695": {
+"42101": {
+"photo_id": 44996998,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44996998/original.jpeg",
+"w": 2048,
+"h": 1364,
+"attr": "(c) Rohit Girotra, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/28848759",
+"observed_on": "2010-10-14",
+"name": "Dhole"
+},
+"41967": {
+"photo_id": 503168244,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/503168244/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) sameer_kote, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/280167222",
+"observed_on": "2025-03-27",
+"name": "Tiger"
+},
+"74111": {
+"photo_id": 452011528,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/452011528/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Sebastian Ow, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/252495687",
+"observed_on": "2024-11-11",
+"name": "Gaur"
+},
+"43697": {
+"photo_id": 517036934,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/517036934/original.jpg",
+"w": 2048,
+"h": 1364,
+"attr": "(c) Aditya Rao, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/287546281",
+"observed_on": "2025-05-23",
+"name": "Asian Elephant"
+}
+},
+"125": {
+"43697": {
+"photo_id": 396426284,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/396426284/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) Sandhya Sharma, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/223711817",
+"observed_on": "2024-06-19",
+"name": "Asian Elephant"
+},
+"41963": {
+"photo_id": 299451060,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/299451060/original.jpg",
+"w": 2048,
+"h": 1367,
+"attr": "(c) Royle Safaris, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/172493146",
+"observed_on": "2017-05-04",
+"name": "Leopard"
+},
+"41967": {
+"photo_id": 64098184,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64098184/original.jpg",
+"w": 1632,
+"h": 1360,
+"attr": "(c) bshwartz, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/40354733",
+"observed_on": "2018-04-02",
+"name": "Tiger"
+},
+"74111": {
+"photo_id": 387487877,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/387487877/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Cyrus Li, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/218948602",
+"observed_on": "2024-05-27",
+"name": "Gaur"
+}
+},
+"632": {
+"43345": {
+"photo_id": 21497876,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/21497876/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Jiro Iguchi, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/14444448",
+"observed_on": "2018-06-23",
+"name": "Indian Rhinoceros"
+},
+"74111": {
+"photo_id": 120751510,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/120751510/original.jpg",
+"w": 2048,
+"h": 1750,
+"attr": "(c) Rejoice Gassah, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/73920948",
+"observed_on": "2021-04-01",
+"name": "Gaur"
+},
+"43697": {
+"photo_id": 149614299,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149614299/original.jpeg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Jaydev mandal, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/90517601",
+"observed_on": "2019-10-03",
+"name": "Asian Elephant"
+},
+"43495": {
+"photo_id": 529606790,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/529606790/original.jpg",
+"w": 2048,
+"h": 1462,
+"attr": "(c) Sohail Madan, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/294256823",
+"observed_on": "2024-12-15",
+"name": "Gee's Golden Langur"
+}
+},
+"711": {
+"74439": {
+"photo_id": 348836751,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/348836751/original.jpeg",
+"w": 2048,
+"h": 1371,
+"attr": "(c) kalyanvarma, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/197980500",
+"observed_on": "2007-11-22",
+"name": "Western Hoolock Gibbon"
+},
+"514339": {
+"photo_id": 760323775,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/760323775/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Raju Kasambe, some rights reserved (CC BY-NC-SA)",
+"license": "CC-BY-NC-SA",
+"obs": "https://www.inaturalist.org/observations/413138599",
+"observed_on": "2026-11-02",
+"name": "Wreathed Hornbill"
+}
+},
+"521": {
+"4743": {
+"photo_id": 182962489,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/182962489/original.jpeg",
+"w": 2048,
+"h": 1416,
+"attr": "(c) Surabhi Srivastava, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/108645036",
+"observed_on": "2022-03-12",
+"name": "Painted Stork"
+},
+"4954": {
+"photo_id": 479920872,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/479920872/original.jpeg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Ingmar Rondeel, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/267080420",
+"observed_on": "2025-02-23",
+"name": "Grey Heron"
+},
+"73882": {
+"photo_id": 159011579,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/159011579/original.jpeg",
+"w": 2048,
+"h": 1364,
+"attr": "(c) shivaprakash, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/95760601",
+"observed_on": "2014-11-07",
+"name": "Indian Roofed Turtle"
+},
+"5083": {
+"photo_id": 611838275,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/611838275/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Vivek Patel, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/336663362",
+"observed_on": "2026-01-24",
+"name": "Steppe Eagle"
+}
+},
+"395": {
+"74831": {
+"photo_id": 308436381,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/308436381/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Royle Safaris, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/177349225",
+"observed_on": "2014-03-16",
+"name": "Snow Leopard"
+},
+"1067775": {
+"photo_id": 644032113,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/644032113/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) bretthartl, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/352932476",
+"observed_on": "2018-03-06",
+"name": "Urial"
+}
+},
+"970": {
+"41967": {
+"photo_id": 470255970,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/470255970/original.jpeg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) Siya ul haque, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/261721723",
+"observed_on": "2025-01-26",
+"name": "Tiger"
+},
+"74111": {
+"photo_id": 584438156,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/584438156/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) Pranav Chandra Bose, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/323025278",
+"observed_on": "2025-10-11",
+"name": "Gaur"
+}
+},
+"366": {
+"1070741": {
+"photo_id": 44578290,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44578290/original.jpeg",
+"w": 2048,
+"h": 1537,
+"attr": "(c) Mahathi Narayanaswamy, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/28590291",
+"observed_on": "2017-06-02",
+"name": "Himalayan Langur"
+},
+"42317": {
+"photo_id": 757565490,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/757565490/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Sidharth Srinivasan, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/411774806",
+"observed_on": "2026-06-08",
+"name": "Grey Himalayan Goral"
+}
+},
+"1107": {},
+"943": {
+"41967": {
+"photo_id": 525975119,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/525975119/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Ramesh Shenai, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/292286050",
+"observed_on": "2025-06-16",
+"name": "Tiger"
+},
+"74111": {
+"photo_id": 748243674,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/748243674/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) wildNish, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/407192429",
+"observed_on": "2026-09-12",
+"name": "Gaur"
+},
+"41651": {
+"photo_id": 429342623,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/429342623/original.jpg",
+"w": 2048,
+"h": 1347,
+"attr": "(c) Royle Safaris, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/240952684",
+"observed_on": "2024-02-11",
+"name": "Sloth Bear"
+}
+},
+"792": {
+"41967": {
+"photo_id": 617677500,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/617677500/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Ramesh Shenai, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/339531533",
+"observed_on": "2026-02-13",
+"name": "Tiger"
+},
+"41651": {
+"photo_id": 755016872,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/755016872/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) keiranwilliams, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/410516359",
+"observed_on": "2020-02-08",
+"name": "Sloth Bear"
+},
+"41963": {
+"photo_id": 625383920,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/625383920/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Suhas Saya, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/343329411",
+"observed_on": "2026-03-06",
+"name": "Leopard"
+},
+"26063": {
+"photo_id": 755014157,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/755014157/original.jpg",
+"w": 1975,
+"h": 1482,
+"attr": "(c) keiranwilliams, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/410514665",
+"observed_on": "2020-02-08",
+"name": "Mugger Crocodile"
+}
+},
+"301": {
+"41967": {
+"photo_id": 605151523,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605151523/original.jpg",
+"w": 2048,
+"h": 1394,
+"attr": "(c) Samarth Jain, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/333316562",
+"observed_on": "2026-01-03",
+"name": "Tiger"
+},
+"43697": {
+"photo_id": 609978933,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609978933/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Samarth Jain, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/335739076",
+"observed_on": "2026-01-22",
+"name": "Asian Elephant"
+},
+"75046": {
+"photo_id": 600995768,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/600995768/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Vivek.N.Rathod, some rights reserved (CC BY-NC-SA)",
+"license": "CC-BY-NC-SA",
+"obs": "https://www.inaturalist.org/observations/331309039",
+"observed_on": "2025-12-13",
+"name": "Barasingha"
+},
+"43345": {
+"photo_id": 273861088,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/273861088/original.jpeg",
+"w": 1269,
+"h": 1269,
+"attr": "(c) Karthik Thrikkadeeri, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/158461877",
+"observed_on": "2023-04-07",
+"name": "Indian Rhinoceros"
+}
+},
+"76": {
+"74111": {
+"photo_id": 746368823,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/746368823/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Rohit Naniwadekar, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/406257438",
+"observed_on": "2026-10-06",
+"name": "Gaur"
+},
+"43446": {
+"photo_id": 670755183,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/670755183/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) rajesh rocky, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/367300752",
+"observed_on": "2026-05-11",
+"name": "Lion-tailed Macaque"
+},
+"43448": {
+"photo_id": 206994531,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/206994531/original.jpeg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) T R Shankar Raman, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/122267553",
+"observed_on": "2006-08-22",
+"name": "Bonnet Macaque"
+},
+"43697": {
+"photo_id": 348820472,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/348820472/original.jpeg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Rohit Naniwadekar, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/197971156",
+"observed_on": "2024-01-30",
+"name": "Asian Elephant"
+}
+},
+"684": {
+"42101": {
+"photo_id": 541649184,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/541649184/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Adit Jeyan, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/300607449",
+"observed_on": "2025-07-22",
+"name": "Dhole"
+},
+"74111": {
+"photo_id": 681927029,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/681927029/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) Kesava Garimella, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/373150841",
+"observed_on": "2026-06-18",
+"name": "Gaur"
+},
+"43697": {
+"photo_id": 598195969,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/598195969/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) siva kumar, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/329947758",
+"observed_on": "2017-05-19",
+"name": "Asian Elephant"
+},
+"41967": {
+"photo_id": 343423501,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/343423501/original.jpeg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Aaditya S Rajesh, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/195258773",
+"observed_on": "2023-09-23",
+"name": "Tiger"
+}
+},
+"281": {
+"42253": {
+"photo_id": 380870864,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/380870864/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Brian Long, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/215427770",
+"observed_on": "2023-12-27",
+"name": "Indian Gazelle"
+},
+"5079": {
+"photo_id": 338794716,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/338794716/original.jpg",
+"w": 1454,
+"h": 2048,
+"attr": "(c) Sourav Halder, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/192926233",
+"observed_on": "2018-11-08",
+"name": "Tawny Eagle"
+},
+"114": {
+"photo_id": 725689015,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/725689015/original.jpg",
+"w": 2048,
+"h": 1360,
+"attr": "(c) Devendra Bhardwaj, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/395756607",
+"observed_on": "2013-11-15",
+"name": "Indian Bustard"
+},
+"5083": {
+"photo_id": 554656901,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/554656901/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) metalquip, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/307502091",
+"observed_on": "2016-12-30",
+"name": "Steppe Eagle"
+}
+},
+"1137": {
+"43333": {
+"photo_id": 460704647,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460704647/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Soumendra Mukhopadhyay, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/256894740",
+"observed_on": "2024-12-21",
+"name": "Asian Wild Ass"
+},
+"42048": {
+"photo_id": 616010880,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/616010880/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Arpit_nature, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/338706957",
+"observed_on": "2026-02-10",
+"name": "Gray Wolf"
+},
+"5071": {
+"photo_id": 431443326,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/431443326/original.jpg",
+"w": 2048,
+"h": 1687,
+"attr": "(c) Rejoice Gassah, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/242033194",
+"observed_on": "2022-12-20",
+"name": "Imperial Eagle"
+},
+"5083": {
+"photo_id": 429344691,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/429344691/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Royle Safaris, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/240953495",
+"observed_on": "2024-02-11",
+"name": "Steppe Eagle"
+}
+},
+"935": {
+"41963": {
+"photo_id": 746971005,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/746971005/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Mr. Harshit B. Vaghela, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/406559105",
+"observed_on": "2026-07-11",
+"name": "Leopard"
+},
+"41967": {
+"photo_id": 752726642,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/752726642/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) Anohit Singh, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/408702301",
+"observed_on": "2026-10-15",
+"name": "Tiger"
+}
+},
+"862": {
+"43697": {
+"photo_id": 690079889,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/690079889/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) anydex, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/377369763",
+"observed_on": "2026-04-30",
+"name": "Asian Elephant"
+},
+"41963": {
+"photo_id": 654914551,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/654914551/original.jpg",
+"w": 2048,
+"h": 1536,
+"attr": "(c) Kaushani Banerjee, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/358978807",
+"observed_on": "2026-04-25",
+"name": "Leopard"
+}
+},
+"712": {
+"514339": {
+"photo_id": 94307990,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/94307990/original.jpeg",
+"w": 2048,
+"h": 1281,
+"attr": "(c) Christoph Moning, some rights reserved (CC BY)",
+"license": "CC-BY",
+"obs": "https://www.inaturalist.org/observations/59042110",
+"observed_on": "2013-04-25",
+"name": "Wreathed Hornbill"
+},
+"5536": {
+"photo_id": 438239182,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/438239182/original.jpeg",
+"w": 1965,
+"h": 1965,
+"attr": "(c) Vandan Jhaveri, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/245571736",
+"observed_on": "2018-03-14",
+"name": "Great Hornbill"
+},
+"41963": {
+"photo_id": 347502080,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/347502080/original.jpeg",
+"w": 1842,
+"h": 1842,
+"attr": "(c) Subhayan Biswas, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/197318693",
+"observed_on": "2024-01-18",
+"name": "Leopard"
+}
+},
+"313": {
+"74772": {
+"photo_id": 612089535,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/612089535/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) mschneider, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/336785915",
+"observed_on": "2026-01-30",
+"name": "Nilgiri Tahr"
+}
+},
+"168": {
+"26068": {
+"photo_id": 769752363,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/769752363/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) ashimmr, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/417879474",
+"observed_on": "2022-04-04",
+"name": "Saltwater Crocodile"
+},
+"2353": {
+"photo_id": 626262848,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/626262848/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) priyanka soni, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/343761019",
+"observed_on": "2026-02-25",
+"name": "Black-capped Kingfisher"
+}
+},
+"973": {
+"43460": {
+"photo_id": 609483142,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609483142/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Catalina Tong, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/335494371",
+"observed_on": "2026-01-11",
+"name": "Rhesus Macaque"
+},
+"75053": {
+"photo_id": 567238596,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/567238596/original.jpg",
+"w": 1365,
+"h": 2048,
+"attr": "(c) RAKESH KUMAR MOHALIK, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/314073008",
+"observed_on": "2022-09-28",
+"name": "Sambar"
+}
+},
+"263": {
+"41647": {
+"photo_id": 687849414,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/687849414/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) Zade Pacetti, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/376216908",
+"observed_on": "2026-06-28",
+"name": "Asiatic Black Bear"
+},
+"566590": {
+"photo_id": 688575211,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/688575211/original.jpg",
+"w": 1536,
+"h": 2048,
+"attr": "(c) Zade Pacetti, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/376594080",
+"observed_on": "2026-06-29",
+"name": "Tarim Red Deer"
+}
+},
+"577": {
+"5369": {
+"photo_id": 693824498,
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/693824498/original.jpg",
+"w": 2048,
+"h": 1365,
+"attr": "(c) Vivek Patel, some rights reserved (CC BY-NC)",
+"license": "CC-BY-NC",
+"obs": "https://www.inaturalist.org/observations/379309077",
+"observed_on": "2026-02-21",
+"name": "Indian Vulture"
+}
+},
+"713": {}
+}

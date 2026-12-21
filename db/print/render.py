@@ -147,7 +147,10 @@ def _fetch(url):
             break
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504):
-                time.sleep(min(float(e.headers.get("Retry-After") or 0) or 2 ** attempt, 20)); continue
+                ra = float(e.headers.get("Retry-After") or 0)
+                if ra > 60:  # a long block: stop asking (asking again only extends it); not cached, so a later run retries
+                    break
+                time.sleep(min(ra or 2 ** attempt, 20)); continue
             missing = e.code in (400, 403, 404, 410); break
         except Exception:
             time.sleep(1 + attempt)
