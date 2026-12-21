@@ -715,7 +715,7 @@ def vint(word, font, colour, wy, kicker, head, deck, width=186, grade="kodak", z
          ink=CREAM, deck_at="bottom", lines_at="row", track=0.0, fade=.8, text=None):
     """Vintage National Geographic family: one photograph on film stock, one word laid into it, a story in the corner."""
     def design(R, ctx):
-        lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=84, centred=True, logo_top=14)
+        lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=76, centred=True, logo_top=10)
         th_ = ctx.get("thumb") or ""
         im = None
         if th_.startswith("/app/"):
@@ -734,7 +734,7 @@ def vint(word, font, colour, wy, kicker, head, deck, width=186, grade="kodak", z
             if ax:
                 f.set_variation_by_axes(ax)
             t = word_img(word, f, width, track=track); al = np.zeros((H, W), np.float32)
-            ty = int(wy * PX); tx = (W - t.width) // 2; th = min(t.height, H - ty)
+            ty = int(max(wy, 33) * PX) if wy < 100 else int(wy * PX); tx = (W - t.width) // 2; th = min(t.height, H - ty)
             al[ty:ty + th, tx:tx + t.width] = (np.asarray(t, np.float32) / 255)[:th]
             if mask:
                 al *= _sky_mask(a, mask, ty + t.height + 2)
@@ -1163,3 +1163,207 @@ DESIGNS["hampi-hikes-ruins"] = vint("HAMPI", "soft", (236, 168, 72), 34, "Hikes,
     "Matanga at dawn, Anjanadri's steps, Sanapur lake and the boulders of the Tungabhadra", width=176, grade="kodak", fx=.5, fy=.4, mask=_BLUE)
 DESIGNS["ramanagara-boulders-hikes"] = vint("RAMANAGARA", "condensed", (70, 44, 28), 30, "Boulders and hikes", "The great rocks of the south",
     "Savandurga in a 1790s engraving, and the granite hills an hour from Bengaluru", grade="sepia", fx=.5, fy=.5, zoom=1.1, ink="#3A2A1C", fade=0, text="#2E2118")
+
+# the World Crossings and India special editions (editions.py)
+DESIGNS.update({
+    "annapurna-circuit": vint("ANNAPURNA", "condensed", (52, 44, 36), 28, "Great crossing · Nepal", "Round the massif on foot",
+        "Manang, the Thorong La at 5,416 metres and down the Kali Gandaki", grade="faded"),
+    "badami-sandstone-cliffs": vint("BADAMI", "soft", (250, 240, 222), 26, "Special edition · Karnataka", "The sandstone kingdom",
+        "Red cliffs, cave temples and the Chalukya towns of Pattadakal and Aihole", width=170, fx=.55),
+    "bhutan-dragon-paths": vint("BHUTAN", "condensed", (250, 244, 228), 33, "Sacred paths · Himalaya", "Up to the Tiger's Nest",
+        "Druk Path, Jomolhari and the cliff monasteries of the thunder dragon", fx=.45, grade="faded"),
+    "coorg-chikmagalur-coffee": vint("COORG", "wide", (248, 244, 230), 40, "Special edition · Coffee country", "Where the coffee grows",
+        "Abbey Falls, Mullayanagiri and the estate trails of Coorg and Chikmagalur", width=160, grade="faded", fx=.45),
+    "dark-sky-deserts-india": vint("DARK SKIES", "widethin", (240, 236, 226), 28, "Special edition · After dark", "Under the Milky Way",
+        "Hanle's telescopes, the white Rann and the darkest skies in India", grade="cool", fx=.5),
+    "dolomites-alta-via": vint("DOLOMITES", "anton", (196, 84, 44), 26, "Great crossing · Italy", "The pale mountains",
+        "Alta Via 1, hut to hut beneath the limestone towers", width=176, grade="faded", fx=.5),
+    "himalayan-passes-india": vint("HIGH PASSES", "condensed", (26, 44, 76), 24, "Special edition · Himalaya", "Over the top of India",
+        "Khardung La, Chang La, Kunzum and Rohtang: the roads that cross the range", fx=.5, mask=_BLUE, ink="#1A2C4C"),
+    "japan-sacred-trails": vint("JAPAN", "serif", (178, 36, 34), 24, "Sacred paths · Japan", "Pilgrims' roads",
+        "The Kumano Kodo, the Nakasendo and the climb to Fuji's summit", width=150, grade="kodak", fx=.42, mask=_BLUE, track=.08),
+    "lofoten-arctic-fjords": vint("LOFOTEN", "wide", (166, 40, 34), 26, "Great crossing · Norway", "Above the Arctic Circle",
+        "Reine, Kvalvika and the sea peaks of the Lofoten islands", width=170, grade="cool", fx=.4),
+    "meghalaya-root-bridges": vint("Meghalaya", "italic", (246, 238, 214), 28, "Special edition · North-east", "Bridges that grow",
+        "Nongriat's double-decker, the Umngot's clear water and the caves of the Khasi hills", width=170, grade="faded"),
+    "monsoon-western-ghats": vint("MONSOON", "wide", (34, 60, 46), 26, "Special edition · June to September", "When the Ghats turn white",
+        "Dudhsagar, Malshej, Amboli and the waterfalls that only run in the rains", grade="faded", fx=.5),
+    "munnar-nilgiris-tea": vint("MUNNAR", "soft", (30, 78, 46), 30, "Special edition · Tea country", "The high tea hills",
+        "Munnar, Wayanad and the Nilgiris, from Anamudi's rock to the shola", width=176, fx=.5, mask=_BLUE),
+    "nandi-skandagiri-hills": vint("Nandi Hills", "light", (250, 248, 244), 24, "Special edition · Bengaluru", "Above the clouds",
+        "Sunrise on Nandi, Skandagiri by night and the granite hills north of the city", width=176, grade="cool", fx=.55),
+    "peru-inca-andes": vint("ANDES", "anton", (238, 176, 84), 26, "Sacred paths · Peru", "Roads of the Inca",
+        "The Inca Trail to Machu Picchu, Salkantay and the Ausangate circuit", width=150, grade="faded", fx=.5),
+    "tour-du-mont-blanc": vint("MONT BLANC", "condensed", (250, 248, 242), 26, "Great crossing · Three countries", "Round the white mountain",
+        "France, Italy and Switzerland in 170 kilometres and eleven cols", fx=.5, mask=_BLUE),
+    "weird-extreme-india": vint("WEIRD", "anton", (214, 70, 44), 33, "Special edition · Strange India", "A meteor made this lake",
+        "Lonar's crater, floating lakes, basalt columns and the canyons nobody expects", width=150, grade="kodak", fx=.5, fy=.55, zoom=1.0),
+})
+
+PHOTOS.update({
+ "annapurna-circuit": {
+  "file_title": "File:Along the wire of Annapurna Circuit.JPG",
+  "thumb": "/app/data/ed_photos/annapurna-circuit/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Along_the_wire_of_Annapurna_Circuit.JPG",
+  "width": 4608,
+  "height": 3456,
+  "author": "Pratapsagar",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "title": "Along the wire of Annapurna Circuit",
+  "local_file": "ed_photos/annapurna-circuit/cover.jpg",
+  "dl_w": 1920,
+  "dl_h": 1440
+ },
+ "himalayan-passes-india": {
+  "file_title": "File:3 Peak(leh-khardungla).jpg",
+  "thumb": "/app/data/ed_photos/himalayan-passes-india/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:3_Peak(leh-khardungla).jpg",
+  "width": 6000,
+  "height": 4000,
+  "author": "Addy6697",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "title": "3 Peak(leh-khardungla)",
+  "local_file": "ed_photos/himalayan-passes-india/cover.jpg",
+  "dl_w": 1920,
+  "dl_h": 1280
+ },
+ "lofoten-arctic-fjords": {
+  "file_title": "File:Lofoten - Fischerdorf Reine.jpg",
+  "thumb": "/app/data/ed_photos/lofoten-arctic-fjords/ch3_b.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lofoten_-_Fischerdorf_Reine.jpg",
+  "width": 5114,
+  "height": 3836,
+  "author": "Ralf Hüsges",
+  "license": "CC BY 4.0",
+  "source": "Wikimedia Commons",
+  "title": "Lofoten - Fischerdorf Reine",
+  "local_file": "ed_photos/lofoten-arctic-fjords/ch3_b.jpg",
+  "dl_w": 1920,
+  "dl_h": 1440
+ },
+ "nandi-skandagiri-hills": {
+  "file_title": "File:Nandhi hills, Bangalore.jpg",
+  "thumb": "/app/data/ed_photos/nandi-skandagiri-hills/ch3_b.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nandhi_hills,_Bangalore.jpg",
+  "width": 2048,
+  "height": 1366,
+  "author": "Deensonu",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "title": "Nandhi hills, Bangalore",
+  "local_file": "ed_photos/nandi-skandagiri-hills/ch3_b.jpg",
+  "dl_w": 1920,
+  "dl_h": 1281
+ },
+ "peru-inca-andes": {
+  "file_title": "File:Machu Picchu station, Aguas Calientes, Peru (Unsplash).jpg",
+  "thumb": "/app/data/ed_photos/peru-inca-andes/ch1_a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_station,_Aguas_Calientes,_Peru_(Unsplash).jpg",
+  "width": 3072,
+  "height": 2048,
+  "author": "Ashim D’Silva randomlies",
+  "license": "CC0",
+  "source": "Wikimedia Commons",
+  "title": "Machu Picchu station, Aguas Calientes, Peru (Unsplash)",
+  "local_file": "ed_photos/peru-inca-andes/ch1_a.jpg",
+  "dl_w": 1920,
+  "dl_h": 1280
+ },
+ "tour-du-mont-blanc": {
+  "file_title": "File:Aiguille d'Estelette Col du Mont Fortin.jpg",
+  "thumb": "/app/data/ed_photos/tour-du-mont-blanc/cover.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aiguille_d%27Estelette_Col_du_Mont_Fortin.jpg",
+  "width": 4608,
+  "height": 3456,
+  "author": "Rémih",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "title": "Aiguille d'Estelette Col du Mont Fortin",
+  "local_file": "ed_photos/tour-du-mont-blanc/cover.jpg",
+  "dl_w": 1920,
+  "dl_h": 1440
+ },
+ "bhutan-dragon-paths": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Bhutan_%288026023699%29.jpg/1920px-Bhutan_%288026023699%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bhutan_%288026023699%29.jpg",
+  "title": "Bhutan (8026023699)",
+  "author": "hristopher Michel",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons"
+ },
+ "dolomites-alta-via": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Torre_dei_Scarperi_in_the_Dolomites.jpg/1920px-Torre_dei_Scarperi_in_the_Dolomites.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Torre_dei_Scarperi_in_the_Dolomites.jpg",
+  "title": "Torre dei Scarperi in the Dolomites",
+  "author": "Robert J Heath",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons"
+ },
+ "japan-sacred-trails": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/273_Mt._Fuji_und_Heiwa_no_Torii_vom_Motohakone_Port.jpg/1920px-273_Mt._Fuji_und_Heiwa_no_Torii_vom_Motohakone_Port.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:273_Mt._Fuji_und_Heiwa_no_Torii_vom_Motohakone_Port.jpg",
+  "title": "273 Mt. Fuji und Heiwa no Torii vom Motohakone Port",
+  "author": "Ekki3",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "coorg-chikmagalur-coffee": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/A_waterfall_at_Coorg.jpg/1920px-A_waterfall_at_Coorg.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_waterfall_at_Coorg.jpg",
+  "title": "A waterfall at Coorg",
+  "author": "Srichakra Pranav",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "monsoon-western-ghats": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Dudhsagar_Fall.jpg/1920px-Dudhsagar_Fall.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dudhsagar_Fall.jpg",
+  "title": "Dudhsagar Fall",
+  "author": "Ameya Clicks",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "dark-sky-deserts-india": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/IAO-Hanle-high_energy_gamma-ray_telescope-AtNight.jpg/1920px-IAO-Hanle-high_energy_gamma-ray_telescope-AtNight.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:IAO-Hanle-high_energy_gamma-ray_telescope-AtNight.jpg",
+  "title": "IAO-Hanle-high energy gamma-ray telescope-AtNight",
+  "author": "Indiajoe",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "weird-extreme-india": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Lonar.jpg/1920px-Lonar.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lonar.jpg",
+  "title": "Lonar",
+  "author": "Pranabk",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "munnar-nilgiris-tea": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Eravikulam_National_Park-Anamudi-WUS07191.jpg/1920px-Eravikulam_National_Park-Anamudi-WUS07191.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Eravikulam_National_Park-Anamudi-WUS07191.jpg",
+  "title": "Eravikulam National Park-Anamudi-WUS07191",
+  "author": "Rainer Halama",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "meghalaya-root-bridges": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Living_root_bridge%2C_Maghalaya%2C_India1.jpg/1920px-Living_root_bridge%2C_Maghalaya%2C_India1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Living_root_bridge,_Maghalaya,_India1.jpg",
+  "title": "Living root bridge, Maghalaya, India1",
+  "author": "Joydeep Chakraborty",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "badami-sandstone-cliffs": {
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/6th_-_7th_century_Badami_cave_temples_layout_exterior.jpg/1920px-6th_-_7th_century_Badami_cave_temples_layout_exterior.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:6th_-_7th_century_Badami_cave_temples_layout_exterior.jpg",
+  "title": "6th - 7th century Badami cave temples layout exterior",
+  "author": "Ms Sarah Welch",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ }
+})
+PHOTOS["weird-extreme-india"] = {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lonar_Crater_d8_1.JPG/1920px-Lonar_Crater_d8_1.JPG", "page": "https://commons.wikimedia.org/wiki/File:Lonar_Crater_d8_1.JPG", "title": "Lonar Crater d8 1", "author": "Dupisingh", "license": "CC BY-SA 3.0", "source": "Wikimedia Commons"}
