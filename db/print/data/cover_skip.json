@@ -1,6 +1,84 @@
-{"note": "Editor's rejects: photos the automatic checks pass but that don't belong on a cover (a match on the file title is enough).",
- "deccan": ["Sunset Point at the beginning of Gaganbawda"],
- "nepal-everest": ["loggias at the Deurali"],
- "high-ladakh": ["Manfred Uhde Trek from Tangyar"],
- "china-north": ["Mountain of One Thousand Buddhas"],
- "arunachal-pradesh": ["Bumla pass - its long story"]}
+{
+ "note": "Editor's rejects: photos the automatic checks pass but that don't belong on a cover (a match on the file title is enough).",
+ "deccan": [
+  "Sunset Point at the beginning of Gaganbawda"
+ ],
+ "nepal-everest": [
+  "loggias at the Deurali",
+  "second pass 4407m",
+  "Sibuje"
+ ],
+ "high-ladakh": [
+  "Manfred Uhde Trek from Tangyar"
+ ],
+ "china-north": [
+  "Mountain of One Thousand Buddhas"
+ ],
+ "arunachal-pradesh": [
+  "Bumla pass - its long story"
+ ],
+ "china-west": [
+  "Parvati Kund",
+  "Panchchuli",
+  "munsiyari",
+  "Om Parvat",
+  "Adi Kailash"
+ ],
+ "nepal-far-west": [
+  "Adhkailash",
+  "Adi Kailash",
+  "Om Parvat",
+  "Panchchuli",
+  "Dharchula"
+ ],
+ "china-south": [
+  "San Uk Tsai",
+  "Pottinger Peak",
+  "芬園"
+ ],
+ "kyrgyzstan": [
+  "26 - panoramio",
+  "36 - panoramio"
+ ],
+ "ladakh": [
+  "Khardung La Pass - panoramio"
+ ],
+ "bihar": [
+  "biratnagar"
+ ],
+ "andhra-pradesh": [
+  "Granary"
+ ],
+ "malaysia-peninsula": [
+  "Gunung-Lambak-Johor"
+ ],
+ "china-east-tibet": [
+  "ཀླུ་རི"
+ ],
+ "maharashtra": [
+  "roadside views",
+  "vrvbsatara"
+ ],
+ "sikkim": [
+  "structure near"
+ ],
+ "tamil-nadu": [
+  "Kodaikonal falls"
+ ],
+ "high-kashmir": [
+  "Pahalgam views 36",
+  "Srinagar - Pahalgam views"
+ ],
+ "nepal-annapurna": [
+  "unpacking glide"
+ ],
+ "from-mumbai": [
+  "Dhavada",
+  "Trimbak, Maharashtra"
+ ],
+ "goa": [
+  "Casinos",
+  "Dudh sagar 03",
+  "Arambol 2022-01-04-3"
+ ]
+}

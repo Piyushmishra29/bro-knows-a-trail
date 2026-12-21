@@ -2,7 +2,7 @@
 kit and safety, field notes and a tick-off list of every trail. Everything is drawn from the trail data;
 copy is plain and short.
 """
-import html, math
+import html, math, re
 import maps
 
 esc = html.escape
@@ -231,7 +231,7 @@ def checklist(R, name, lst, site):
     return (f'<section class="flow"><h2 class="idxh">Every trail in {esc(name)}</h2>'
             f'<p class="small">Tick them off as you go. Look any of them up at {esc(site.replace("https://", ""))}/trail/<i>number</i>.</p>'
             f'<table class="idx chk"><thead><tr><th class="cb"></th><th>Trail</th><th class="r">Distance</th><th class="r">Climb</th>'
-            f'<th class="r">High</th><th>Grade</th><th class="n">No.</th></tr></thead><tbody>{rows}</tbody></table></section>')
+            f'<th class="r">High</th><th>Grade</th><th class="n">Site no.</th></tr></thead><tbody>{rows}</tbody></table></section>')
 
 
 CSS = r'''
@@ -280,6 +280,7 @@ ol.lnt b{display:block;font:400 11pt/1.1 Disp;text-transform:uppercase}
 .nl{height:7.6mm;border-bottom:.2mm solid #b9aa88}
 .nsketch{margin-top:6mm;height:40mm;border:.3mm dashed #6a5b4a;display:flex;align-items:center;justify-content:center;font:italic 10pt DMSerif;color:#6a5b4a}
 table.chk td.cb{width:6mm}
+table.chk td.n,table.chk th.n{width:13mm;white-space:nowrap;text-align:right}
 table.chk td span{color:#6a5b4a;font-size:.85em}
 '''
 
@@ -435,6 +436,20 @@ def parks_page(R, name, lst):
             f'<ul class="plist">{rows}</ul></section>')
 
 
+def plural(kind):
+    k = kind.strip()
+    low = k.lower()
+    if low.endswith("s") and not low.endswith("pass"):
+        return k  # ruins, hot springs
+    if low.endswith(("pass", "ch", "sh", "x")):
+        return k + "es"
+    if low.endswith("o"):
+        return k + "es"  # volcanoes
+    if low.endswith("y") and low[-2:-1] not in "aeiou":
+        return k[:-1] + "ies"
+    return k + "s"
+
+
 def places_page(R, name, trails):
     seen, by = set(), {}
     for t in trails.values():
@@ -447,11 +462,15 @@ def places_page(R, name, trails):
             by.setdefault(kind, []).append(p)
     if sum(len(v) for v in by.values()) < 4:
         return ""
-    blocks = ""
+    blocks, lines = "", 0
     for kind, ps in sorted(by.items(), key=lambda kv: -len(kv[1])):
-        items = "".join(f'<li><b>{esc(p["name"])}</b>{"<span>" + R.fmt_m(p["ele"]) + "</span>" if p.get("ele") else ""}</li>'
-                        for p in sorted(ps, key=lambda p: -(p.get("ele") or 0))[:14])
-        blocks += f'<div class="pk"><h3 class="mh3">{esc(kind)}s</h3><ul>{items}</ul></div>'
+        take = min(len(ps), 12, 56 - lines - 3)  # one page: two columns of about 28 lines
+        if take < 2:
+            break
+        lines += take + 3
+        items = "".join(f'<li><b>{esc(R.poi_name(p["name"]))}</b>{"<span>" + R.fmt_m(p["ele"]) + "</span>" if p.get("ele") else ""}</li>'
+                        for p in sorted(ps, key=lambda p: -(p.get("ele") or 0))[:take])
+        blocks += f'<div class="pk"><h3 class="mh3">{esc(plural(kind))}</h3><ul>{items}</ul></div>'
     return (f'<section class="page paper mag places">{R.runhead(name, "along the way")}'
             f'<h2 class="mh">Along the way</h2><p class="lead">Peaks, waterfalls, forts and other places you pass on the featured trails.</p>'
             f'<div class="pcols">{blocks}</div></section>')
@@ -463,7 +482,7 @@ def essay_page(R, name, shots):
         return ""
     big, rest = shots[0], shots[1:5]
     cells = "".join(f'<figure><img src="{u}"><figcaption><b>{esc(c)}</b> {cr}</figcaption></figure>' for u, c, cr in rest)
-    head = f"{name}, seen from the trail"
+    head = f"{name}, seen from the\u00a0trail"
     return (f'<section class="page mag essay"><figure class="big"><img src="{big[0]}">'
             f'<h2 class="mh light" style="font-size:{fit_pt(head, 186, 30, FONT.get("now", "anton"), lines=2):.1f}pt">{esc(head)}</h2>'
             f'<figcaption><b>{esc(big[1])}</b> {big[2]}</figcaption></figure>'
@@ -517,12 +536,13 @@ ul.plist em{font:800 7pt Montserrat;font-style:normal}
 .essay{background:#241C1A;color:#F4ECD8;padding:0}
 .essay figure{margin:0;position:relative}
 .essay figure.big img{width:210mm;height:150mm;object-fit:cover;display:block}
-.essay figcaption{font:500 6.4pt/1.3 Archivo;color:#cdbf9f;padding:1.5mm 3mm}
+.essay figcaption{font:500 6.4pt/1.3 Archivo;color:#cdbf9f;padding:1.5mm 12mm}
 .essay figcaption b{color:#F4ECD8;font:400 8.5pt Disp;text-transform:uppercase;letter-spacing:.02em}
 .essay figcaption a{color:#cdbf9f}
-.egrid{display:flex;flex-wrap:wrap;gap:2mm;padding:2mm 3mm 0}
-.egrid figure{width:100.5mm}
-.egrid img{width:100.5mm;height:46mm;object-fit:cover;display:block}
+.egrid{display:flex;flex-wrap:wrap;gap:3mm;padding:2mm 12mm 0}
+.egrid figure{width:90mm}
+.egrid img{width:90mm;height:44mm;object-fit:cover;display:block}
+.egrid figcaption{padding:1.5mm 0}
 .mh.light{color:#F2A91E;position:absolute;left:12mm;right:12mm;bottom:12mm;margin:0;line-height:.95}
 .essay figcaption{max-height:9mm;overflow:hidden}
 '''
@@ -536,12 +556,13 @@ LAYOUT_ORDERS = [
     ["classic", "column", "bleed"],
     ["bleed", "column", "classic", "column"],
 ]
-ROBOT = __import__("re").compile(r"^(mapped osm|official openstreetmap|footpaths mapped|osm trail)", __import__("re").I)
+ROBOT = __import__("re").compile(r"^(mapped osm|official openstreetmap|footpaths mapped|osm trail|trail character:)|trail network \(|steepest pitch|"
+                                 r"mapped along the way|marked openstreetmap", __import__("re").I)
 
 
 FONT = {}  # the issue's headline face, set by render.state_guide: anton | serif | wide
 # average glyph width in em for each face (caps for anton/wide; wide also has .14em tracking)
-GLYPH = {"anton": 0.47, "serif": 0.5, "wide": 0.86}
+GLYPH = {"anton": 0.5, "serif": 0.52, "wide": 0.95}
 
 
 def fit_pt(text, width_mm, base_pt, font="anton", lines=2):
@@ -564,6 +585,19 @@ def fit_pt(text, width_mm, base_pt, font="anton", lines=2):
     return 10
 
 
+def commas(text):
+    """'up to 3852 m with 37630 m climb' -> 'up to 3,852 m with 37,630 m climb', like the stats row."""
+    return re.sub(r"(?<![\d.,])(\d{4,})(?=\s?(?:m|km)\b)", lambda m: f"{int(m.group(1)):,}", text)
+
+
+def dropcap(text, raw=False):
+    """A real floated first letter. WeasyPrint draws ::first-letter floats over the line below."""
+    t = text if raw else esc(text)
+    if not t or not t[0].isalpha():
+        return t
+    return f'<span class="dc">{t[0]}</span>{t[1:]}'
+
+
 def plain_summary(R, c):
     bits = [f'A {R.fmt_km(c.get("km"))} {(c.get("route_type") or "route").lower()}']
     if c.get("gain"):
@@ -582,17 +616,20 @@ def story_bits(R, t, c, near):
     desc = t.get("description") or ""
     if ROBOT.search(desc.strip()):
         desc = ""
-    pq, body = R.pull_and_body(desc or t.get("terrain_note") or "", 200)
+    note = t.get("terrain_note") or ""
+    if ROBOT.search(note):
+        note = ""
+    pq, body = R.pull_and_body(commas(desc or note), 200)
     if not (pq or body):
         body = plain_summary(R, c)
     box = ""
     st = t.get("story")
     if st:
-        box = (f'<div class="story"><h5>The story</h5><p>{esc(R.trim(st, 230))}</p>'
+        box = (f'<div class="story"><h5>The story</h5><p>{esc(commas(R.trim(st, 230)))}</p>'
                f'<span>From Wikipedia{" · " + esc(t["wiki_title"]) if t.get("wiki_title") else ""} (CC BY-SA)</span></div>')
     elif near:
         n = near[0]
-        box = (f'<div class="story"><h5>Nearby: {esc(n["name"])}</h5><p>{esc(R.trim(n["story"], 220))}</p>'
+        box = (f'<div class="story"><h5>Nearby: {esc(n["name"])}</h5><p>{esc(commas(R.trim(n["story"], 220)))}</p>'
                f'<span>From Wikipedia (CC BY-SA)</span></div>')
     return pq, body, box
 
@@ -621,7 +658,7 @@ def feature_page(R, i, x, t, c, name, uri, ph, caption, layout, near, page_no):
         m, _ = R.trail_map(t, 182, 54, px_per_mm=6, cid=f"f{i}")
         return (f'<section class="page paper feature lay-column"><div class="ctop">'
                 f'<div class="cimg"><img src="{uri}"><span class="num">{i:02d}</span><p class="fcredit">{credit}</p></div>'
-                f'<div class="ctext">{title}{R.stats_line(c)}{quote}<p class="dropcap">{esc(body)}</p>{R.bro_tip(t)}{story}</div></div>'
+                f'<div class="ctext">{title}{R.stats_line(c)}{quote}<p class="dropcap">{dropcap(body) if len(body) >= 160 else esc(body)}</p>{R.bro_tip(t)}{story}</div></div>'
                 f'<div class="fmapw">{m}</div>{prof(182, 18)}{foot}</section>')
     if layout == "maphero":
         m, _ = R.trail_map(t, 182, 116, px_per_mm=6, cid=f"f{i}")
@@ -642,6 +679,11 @@ PALETTES = [("#B3242B", "#F2A91E"), ("#27708E", "#E9C46A"), ("#3E4129", "#E0A43A
             ("#1F6F6A", "#F2C14E"), ("#6B3A5B", "#EBC57A"), ("#C8572B", "#F0D27A")]
 
 
+def rgba(hexcol, a):
+    h = hexcol.lstrip("#")
+    return f"rgba({int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)},{a})"
+
+
 def theme_css(edition_no, font):
     a, b = PALETTES[(edition_no * 3) % len(PALETTES)]
     head = {"serif": "font-family:DMSerif!important;letter-spacing:-.01em;text-transform:none",
@@ -656,6 +698,7 @@ def theme_css(edition_no, font):
 table.cal.bars .bar{{background:{b}!important}}
 .sos{{background:{a}!important}}
 .back{{background:{b}!important}}
+.back .bwash{{background:linear-gradient(to bottom,{b} 0%,{b} 30%,{rgba(b,.55)} 50%,{rgba(b,.12)} 66%,{rgba(b,.12)} 74%,{b} 90%,{b} 100%)}}
 .story{{border-top-color:{a}!important}}
 '''
     if head:
@@ -670,7 +713,7 @@ table.cal.bars .bar{{background:{b}!important}}
 def editor_page(R, name, r, lst, feats, story, photo_uri, photo, theme_font):
     subs = sorted(r.get("subregions") or [], key=lambda s: -(s.get("n") or 0))
     subs = [s for s in subs if s.get("region") and s["region"] != "Trail lines" and s["region"] not in (r.get("country"), name)
-            and not s["region"].lower().startswith((r.get("country") or "~").lower())]
+            and not s["region"].lower().startswith((r.get("country") or "~").lower()) and not s["region"].lower().startswith("all of")]
     hi = max((x for x in lst if x.get("max_ele")), key=lambda x: x["max_ele"], default=None)
     cl = max((x for x in lst if x.get("gain")), key=lambda x: x["gain"], default=None)
     sc = [0] * 12
@@ -693,10 +736,15 @@ def editor_page(R, name, r, lst, feats, story, photo_uri, photo, theme_font):
                      "Check each trail's page for its own months.")
     paras.append(f'We picked {len(feats)} trails for their own pages: well-known ones, ones with good photos, and a spread across the state. '
                  f'The rest are listed at the back with a box to tick. If something on a trail has changed, tell us on the website so the next issue is right.')
-    img = (f'<figure class="edimg"><img src="{photo_uri}"><figcaption>{photo}</figcaption></figure>') if photo_uri else ""
+    if photo_uri:
+        img = f'<figure class="edimg"><img src="{photo_uri}"><figcaption>{photo}</figcaption></figure>'
+    else:
+        rows = "".join(f'<li><i>{6 + i}</i><b>{esc(x["name"])}</b><span>{R.fmt_km(x.get("km"))}'
+                       f'{" · " + R.fmt_m(x["max_ele"]) + " high" if x.get("max_ele") else ""}</span></li>' for i, x in enumerate(feats[:12]))
+        img = f'<div class="edlist"><h5>In this issue</h5><ol>{rows}</ol></div>' if rows else ""
     return (f'<section class="page paper mag editor">{R.runhead(name, "from the editor")}'
-            f'<p class="edkick">{esc(story["small"])}</p><h2 class="mh edh">{esc(story["big"])}</h2>'
-            f'<div class="edcols"><div class="edtext">{"".join(f"<p>{p}</p>" for p in paras)}<p class="sig">— Bro Knows A Trail</p></div>{img}</div></section>')
+            f'<p class="edkick">{esc(story["small"])}</p><h2 class="mh edh" style="font-size:{fit_pt(story["big"], 178, 64 * (0.72 if theme_font == "wide" else 1), theme_font, lines=2):.1f}pt!important">{esc(story["big"])}</h2>'
+            f'<div class="edcols"><div class="edtext">{"".join(f"<p>{dropcap(p, raw=True) if i == 0 else p}</p>" for i, p in enumerate(paras))}<p class="sig">— Bro Knows A Trail</p></div>{img}</div></section>')
 
 
 CSS3 = r'''
@@ -725,7 +773,7 @@ CSS3 = r'''
 .ctext h2{font-size:30pt!important}
 .ctext .sline{flex-wrap:wrap}.ctext .sline div{width:33%;flex:none;margin-bottom:1.5mm}
 .ctext p{margin:0 0 2.6mm}
-p.dropcap::first-letter{float:left;font:400 34pt/.8 Disp;padding:1mm 1.6mm 0 0;color:#241C1A}
+.dc{float:left;font:400 30pt/1 Disp;height:9.4mm;margin:.4mm 1.8mm 0 0;color:#241C1A}
 .fmapw{margin-top:3mm}
 .lay-map .mhero{position:relative}
 .lay-map .mhero .num{position:absolute;left:0;top:0;background:#F2A91E;color:#241C1A;font:28pt Disp;padding:1.6mm 3.4mm 1mm}
@@ -738,10 +786,24 @@ p.dropcap::first-letter{float:left;font:400 34pt/.8 Disp;padding:1mm 1.6mm 0 0;c
 .editor .edkick{font:italic 18pt DMSerif;margin:4mm 0 0}
 .editor .edh{font-size:64pt!important;line-height:.9;margin:0 0 6mm}
 .edcols{display:flex;gap:8mm}
-.edtext{flex:1;font:400 10.5pt/1.5 Archivo;columns:1}
-.edtext p:first-child::first-letter{float:left;font:400 44pt/.8 Disp;padding:1.4mm 2mm 0 0}
+.edtext{flex:1;font:400 11.5pt/1.6 Archivo;columns:1}
+.edtext .dc{font-size:42pt;height:13.6mm;margin:.6mm 2.4mm 0 0}
 .edtext .sig{font:italic 13pt DMSerif;margin-top:6mm}
 .edimg{width:78mm;flex:none;margin:0}
-.edimg img{width:78mm;height:120mm;object-fit:cover;display:block}
+.back .bphoto{position:absolute;left:0;top:0;width:210mm;height:297mm;object-fit:cover}
+.back .bwash{position:absolute;left:0;top:0;width:210mm;height:297mm}
+.back h2,.back .bsub,.back .bqr,.back .bfoot,.back .bmap{position:relative;z-index:2}
+.back .bmap,.back .bqr,.back .bfoot{position:absolute}
+.back.withphoto .bstar{opacity:.18;z-index:1}
+.edimg img{width:82mm;height:178mm;object-fit:cover;display:block}
+.edimg{width:82mm!important}
+.edlist{width:82mm;flex:none;border-top:.8mm solid #241C1A;padding-top:3mm}
+.edlist h5{margin:0 0 3mm;font:800 6.5pt Montserrat;letter-spacing:.26em;text-transform:uppercase}
+.edlist ol{list-style:none;margin:0;padding:0}
+.edlist li{display:flex;align-items:baseline;gap:3mm;border-bottom:.25mm solid rgba(36,28,26,.25);padding:2.2mm 0}
+.edlist li i{font:400 16pt/1 Disp;font-style:normal;width:9mm;flex:none}
+.edlist li b{font:400 12pt/1.05 Disp;text-transform:uppercase;flex:1}
+.edlist li span{font:600 6.5pt Archivo;color:#6a5b4a;white-space:nowrap}
+.sline b.sm{font-size:.84em!important}
 .edimg figcaption{font-size:5.4pt;color:#7A6A58;margin-top:1mm}
 '''

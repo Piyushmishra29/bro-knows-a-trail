@@ -315,7 +315,7 @@ def map_svg(view, *, px_per_mm=6, exag=None, contours=True, contour_target=22, p
         parts.append(north(W - 8, 12))
         parts.append(graticule(view))
         if step:
-            parts.append(f'<text x="{W - 20}" y="{H - 5.6}" font-family="Montserrat" font-size="1.9" fill="{BROWN}">Contours {step:g} m</text>')
+            parts.append(f'<text x="{W - 20}" y="{H - 5.6}" font-family="Montserrat" font-size="1.9" fill="{BROWN}">Contours {step:,g} m</text>')
     if attribution:
         parts.append(f'<text x="{W - 2}" y="{H - 1.2}" text-anchor="end" font-family="Montserrat" font-size="1.6" fill="{INK}" opacity=".7">'
                      f'Trails © OpenStreetMap contributors · Terrain: Mapzen/AWS terrain tiles (SRTM, GMTED)</text>')

@@ -45,8 +45,15 @@ class NotFound(Exception):
 
 def api(fn, **q):
     url = f"{API}/rpc/{fn}?" + urllib.parse.urlencode(q)
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/json"}), timeout=30) as r:
-        d = json.load(r)
+    for attempt in range(3):  # a busy database under a parallel render: wait and try again
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/json"}), timeout=60) as r:
+                d = json.load(r)
+            break
+        except (TimeoutError, urllib.error.URLError):
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
     return d[0] if isinstance(d, list) and d and fn == "trail" else d
 
 
@@ -59,7 +66,7 @@ def api_post(fn, body):
 
 # the site's landscape test (photo_score.sql), for photos it never reviewed: read from the file title instead of categories
 LANDSCAPE = re.compile(r"mountain|\bhills?\b|\bpeaks?\b|trek|trail|waterfall|\bfalls\b|landscape|\bviews?\b|valley|\blakes?\b|\bforts?\b|forest|"
-                       r"national park|\brivers?\b|sunrise|sunset|\bpass\b|glacier|ridge|summit|panoram|meadow|cliff|gorge|canyon|\brange\b|caves?|"
+                       r"national park|\brivers?\b|sunrise|sunset|\bpass\b|glacier|ridge|summit|panoram(?!io)|meadow|cliff|gorge|canyon|\brange\b|caves?|"
                        r"\bmt\.?\s|\bmount\b|gunung|\bdake\b|-dake|\byama\b|-san\b|\bshan\b|\bsan\b|\bbong\b|\bdoi\b|\bphu\b|crater|volcano|caldera|"
                        r"\bkora\b|plateau|alpine|snow|\bcamp\b|hiking|scenery|vista", re.I)
 
@@ -158,6 +165,14 @@ def photo_uri(url, max_px=1800, grade=True, **kw):
     return film.to_uri(film.grade(im, **kw) if grade else im)
 
 
+ESSAY_BAD = re.compile(r"\b(casinos?|by night|night|crowds?|bottles?|plastic|garbage|litter|traffic|\d{6})\b|tunnel", re.I)
+BACK_BAD = re.compile(r"\b(horse|pony|mule|cow|cattle|buffalo|yak|dog|goat|sheep|monkey|macaque|langur|bird|butterfly|insect|spider|"
+                      r"flower|orchid|close-?up|macro|night|lights|tent|camp ?site|homestay|lodge|guest ?house|people|group|team|temple|church|mosque|shrine|"
+                      r"stupa|chorten|gate|gateway|arch|statue|elephant|building|house|street|road|highway|bridge|town|city|village|market|"
+                      r"station|tower|ruins?|wall|interior|inside|festival|ceremony|museum|babbler|hornbill|deer|tarsier|camp|pillar|palace|diwan|"
+                      r"tunnel|railway|caves?|devi\d*|mandir|tank|church|paul|mahal|motinagar|lizard|calotes|tempal|rampart|kangla|"
+                      r"[a-z]+ (beach|morning) tour|mumbai morning|ramparts?|tanks?|bicycles?|bikes?|cycling|caf[eé]|tables?|granary|steps|stairs|"
+                      r"structure|lamps?|street ?lights?|roadside|glide|paraglid\w*|unpacking|biratnagar|dams?|loggias?|apartments?|flats)\b", re.I)
 BAD_PHOTO = re.compile(r"view of earth|\biss0|nasa|\bmap\b|logo|diagram|sign ?board|\bsign\b|board|plaque|inscription|notice|poster|satellite|selfie|portrait|driving|\bcar\b|bus stand"
                        r"|caf[eé]|restaurant|hotel|lobby|interior|inside|\bshop|market|\bmall\b|\broom\b|kitchen|\bfood|dish|thali|menu|office|school|hospital|museum|"
                        r"railway station|airport|wiki loves schools|\bward\b|toilet|parking|traffic|construction|excavator|digger|truck|bulldozer|crane|lorry|jcb|"
@@ -177,6 +192,7 @@ def tidy_title(t):
     """Commons file titles for the credits: no leading '...', Flickr ids or '- panoramio' tails."""
     t = re.sub(r"^[.…\s_-]+", "", t or "Photo")
     t = re.sub(r"\s*-\s*panoramio(\s*\(\d+\))?$|\s*\(\d{6,}\)$", "", t, flags=re.I).strip()
+    t = re.sub(r"(?<![\d.,])(\d{4,})(?=\s?(?:m|km)\b)", lambda m: f"{int(m.group(1)):,}", t)
     return (t[:88] + "…") if len(t) > 90 else (t or "Photo")
 
 
@@ -308,7 +324,8 @@ def bro_tip(t):
     c = t["card"]; h = c.get("hours") or 0; tips = []
     if h >= 5: tips.append(f"About {fmt_h(h)} of walking. Start by 6 am.")
     elif h >= 2.5: tips.append(f"About {fmt_h(h)} of walking. Start early, it gets hot by noon.")
-    else: tips.append(f"Short walk, about {fmt_h(h)}. Good at sunrise or sunset.")
+    elif h: tips.append(f"Short walk, about {fmt_h(h)}. Good at sunrise or sunset.")
+    elif (c.get("km") or 0) > 40: tips.append(f"A multi-day route of {fmt_km(c['km'])}. Plan it in stages of 12 to 18 km a day.")
     if (t.get("water_count") or 0) == 0: tips.append("No water on the map. Carry 2 to 3 litres.")
     else: tips.append("There's water on the way. Filter or treat it.")
     if (t.get("descent_m") or 0) >= 600: tips.append(f"{fmt_m(t.get('descent_m'))} of descent. Take poles.")
@@ -362,7 +379,7 @@ def stats_line(c):
     cells = [(fmt_km(c.get("km")), "distance"), ("+" + fmt_m(c.get("gain")) if c.get("gain") is not None else "–", "climb"),
              (fmt_m(c.get("max_ele")), "high point"), (fmt_h(c.get("hours")), "walking"),
              ((c.get("difficulty") or "–").lower(), "grade"), (fmt_months(c.get("best_months")), "best")]
-    return '<div class="sline">' + "".join(f'<div><b>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in cells) + "</div>"
+    return '<div class="sline">' + "".join(f'<div><b{" class=sm" if len(v) > 8 else ""}>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in cells) + "</div>"
 
 
 def runhead(left, right):
@@ -419,8 +436,14 @@ def symbols_layer(view, features, places, label_places=True):
             continue
         out.append(maps.SYM[k](x, y)); used.add(k)
         if label_places and p.get("name"):
-            lab = esc(p["name"]) + (f' <tspan font-weight="400">{int(p["ele"]):,}</tspan>' if p.get("ele") and k == "peak" else "")
-            right = x + 2 + len(p["name"]) * 1.15 < view.w - 2
+            lab = esc(poi_name(p["name"])) + (f' <tspan font-weight="400">{int(p["ele"]):,}</tspan>' if p.get("ele") and k == "peak" else "")
+            chars = len(poi_name(p["name"])) + (6 if p.get("ele") and k == "peak" else 0)
+            width = chars * 1.3
+            right = x + 2 + width < view.w - 2
+            if not right and x - 2 - width < 2:
+                continue  # fits neither side: keep the symbol, drop the label
+            if y < view.h * 0.38 and (x + 2 + width if right else x) > view.w * 0.72:
+                continue  # the round stickers sit in the top-right corner
             labs.append(f'<text x="{x + 1.8 if right else x - 1.8:.2f}" y="{y + .8:.2f}" text-anchor="{"start" if right else "end"}">{lab}</text>')
     lab = maps.halo(f'font-family="Montserrat" font-weight="700" font-size="2.1" fill="{INK}"', labs[:14], halo_color="#F6EEDC", width=.7)
     return "".join(out) + lab, used
@@ -598,7 +621,7 @@ def trail_guide(tid):
                   + (f'<p class="small">Book or check: {esc(acc.get("url_label") or "")} · {esc(acc["url"])}</p>' if acc.get("url") else ""))
     along = [p for p in (t.get("places") or []) if p.get("name") and (p.get("dist_km") or 0) < 3][:8]
     along_html = ("<h3 class='sect'>along the way</h3><ul class='along'>" + "".join(
-        f'<li><b>{esc(p["name"])}</b> <span>{esc(p.get("kind"))}{" · " + format(int(p["ele"]), ",") + " m" if p.get("ele") else ""}</span></li>' for p in along) + "</ul>") if along else ""
+        f'<li><b>{esc(poi_name(p["name"]))}</b> <span>{esc(p.get("kind"))}{" · " + format(int(p["ele"]), ",") + " m" if p.get("ele") else ""}</span></li>' for p in along) + "</ul>") if along else ""
     nearby = (t.get("nearby") or [])[:5]
     near_html = ("<h3 class='sect'>trails nearby</h3><ul class='along'>" + "".join(
         f'<li><b>{esc(n["name"])}</b> <span>{fmt_km(n.get("km"))}{" · +" + fmt_m(n.get("gain")) if n.get("gain") else ""}{" · " + n["difficulty"] if n.get("difficulty") else ""} · /trail/{n["id"]}</span></li>' for n in nearby) + "</ul>") if nearby else ""
@@ -691,7 +714,7 @@ SMALL = {"to", "of", "and", "the", "via", "from", "in", "on", "at", "ka", "ki", 
 # names that are not walks someone would choose: bits of town, farm and station, and placeholders
 NAME_BAD = re.compile(r"\b(basti|colony|campus|platform|walkaway|rice mill|cattle|foot?h?path|sarani|exclusively|private|college|school|"
                       r"hospital|apartment|layout|society|sector|phase|block|plot|gate no|ward|restricted|closed|nonaktif|descent|marshrut|hiking route$|"
-                      r"main bund|mawatha|unverified|unnamed|unknown|untitled|no name)\b|\d+\s?km\b|^(trek|trail|hike|walk|loop|ghat|bandha|"
+                      r"main bund|mawatha|office|gaunpalika|municipality|^view (north|south|east|west)|unverified|unnamed|unknown|untitled|no name)\b|\d+\s?km\b|^(trek|trail|hike|walk|loop|ghat|bandha|"
                       r"trek route|trail route|hiking route|route|summit trail|nature trail)$|\w\(", re.I)
 
 
@@ -707,6 +730,32 @@ def clean_name(n):
     return n
 
 
+def poi_name(n):
+    """OSM names like 'Unnamed peak 2610 m': the height is printed beside the label anyway."""
+    n = re.sub(r"\s*\([^)]*above sea level[^)]*\)", "", n or "", flags=re.I)
+    n = re.sub(r"\s*\(?\d{3,4}\s?m\.?\)?$", "", n).strip()
+    return re.sub(r"^unnamed\s+", "", n, flags=re.I).capitalize() if re.match(r"unnamed\b", n, re.I) else n
+
+
+def noisy_climb(x):
+    """Long routes whose summed climb is GPS/DEM noise: real multi-day treks average under 50 m per km.
+    (Meditation Caves Trek: 293 km with +37,630 m, on a profile that never goes above 4,000 m.)"""
+    km, g = x.get("km") or 0, x.get("gain") or 0
+    return (km > 40 and g > 50 * km) or (km > 8 and g > 180 * km)
+
+
+def drop_noisy(x, t=None):
+    if noisy_climb(x):
+        for k in ("gain", "loss", "descent_m", "hours"):
+            x[k] = None
+        if t is not None:
+            t["descent_m"] = None
+            for k in ("description", "terrain_note"):
+                if re.search(r"\bclimb", t.get(k) or "") or re.search(r"\bclimb", (t.get("card") or {}).get(k) or ""):
+                    t[k] = ""
+                    if t.get("card"): t["card"][k] = ""
+
+
 def clean_list(lst):
     """The trails a book may use: tidy names, no junk, no summit expeditions (a trail guide stops at 6,500 m).
     plan_series.py uses this too, so the planner and the books agree on what is featured."""
@@ -716,12 +765,14 @@ def clean_list(lst):
         if x.get("region"):
             x["region"] = re.sub(r"\s+,", ",", x["region"])
         if name_ok(x["name"]) and (x.get("max_ele") or 0) <= 6500:
+            drop_noisy(x)
             out.append(x)
     return out
 
 
 def name_ok(n):
-    return bool(n) and not NAME_BAD.search(n) and not JUNK.search(n)
+    # the print fonts are Latin only: a name in Telugu, Devanagari, Chinese… would print blank
+    return bool(n) and bool(re.search(r"[A-Za-z]{2}", n)) and not NAME_BAD.search(n) and not JUNK.search(n)
 
 
 def safety_kind(slug):
@@ -868,9 +919,12 @@ def state_guide(s, trials=False):
     feats = pick_featured(lst, FEATURED)
     feats.sort(key=lambda x: lst.index(x))
     trails = {x["id"]: api("trail", tid=x["id"]) for x in feats}
-    for t_ in trails.values():
+    for tid_, t_ in trails.items():
         if t_ and t_.get("card"):
             t_["card"]["name"] = clean_name(t_["card"].get("name"))
+            if not re.search(r"[A-Za-z]{2}", t_["card"]["name"] or ""):  # same name as the list, in letters the fonts have
+                t_["card"]["name"] = next(x["name"] for x in feats if x["id"] == tid_)
+            drop_noisy(t_["card"], t_)
             if t_["card"].get("region"):
                 t_["card"]["region"] = re.sub(r"\s+,", ",", t_["card"]["region"])
     keep_reviewed(*trails.values())
@@ -955,6 +1009,9 @@ def state_guide(s, trials=False):
     strip_ph = []
     # filmstrip: the lead photo of the next-best routes (not featured), so feature pages keep theirs
     more = [api("trail", tid=x["id"]) for x in [y for y in lst if y not in feats and y.get("photo")][:10]]
+    for t_ in more:
+        if t_ and t_.get("card"):
+            t_["card"]["name"] = clean_name(t_["card"].get("name"))
     keep_reviewed(*more)
     for t2 in more:
         if not t2 or not t2.get("photos"):
@@ -1011,7 +1068,7 @@ def state_guide(s, trials=False):
             # no photo of the trail itself: a reviewed photo of a place on or near it, with its own credit
             for q in api("print_near_photos", lon=c["start"][0], lat=c["start"][1], km=8, n=6) or []:
                 if q["thumb"] not in used_thumbs and not BAD_PHOTO.search((q.get("title") or "") + q["thumb"]) and (q.get("reviewed") or unscored_ok(q)):
-                    ph, caption = q, f"Near the trail: {q['name']}"
+                    ph, caption = q, f"Near the trail: {poi_name(q['name'])}"
                     break
         if ph:
             used_thumbs.add(ph["thumb"])
@@ -1028,14 +1085,78 @@ def state_guide(s, trials=False):
     nf = len(pages); after = 6 + nf
     pk = magpages.picker_page(R, name, feats, lst, 6)
     big = len(feats) >= 4  # small states get a slimmer issue: no charts with one dot in them
+    # back cover: one more unused photo, held to the cover's standard, so every book has its own
+    def back_ok(p):
+        if not p or p["thumb"] in used_thumbs or BAD_PHOTO.search((p.get("title") or "") + p["thumb"]):
+            return False
+        if BACK_BAD.search(p.get("title") or "") or any(k.lower() in (p.get("title") or "").lower() for k in skip):
+            return False
+        if not p.get("reviewed", True) and not unscored_ok(p):
+            return False
+        return cover_ok(p)
+    pool = list(picks)
+    for t2 in list(trails.values()) + more:
+        pool += [p for p in (t2 or {}).get("photos") or [] if p]
+    for t2 in list(trails.values()):
+        st0 = ((t2 or {}).get("card") or {}).get("start")
+        if st0:
+            pool += [q for q in (api("print_near_photos", lon=st0[0], lat=st0[1], km=20, n=15) or []) if q.get("reviewed") or unscored_ok(q)]
+    seen = set(); pool = [p for p in pool if not (p["thumb"] in seen or seen.add(p["thumb"]))]
+    pool_all = list(pool)
+    # only scenery: a landscape word in the title, or a photo the site's review scored well
+    pool = [p for p in pool if LANDSCAPE.search(p.get("title") or "") or SCORES.get(p["thumb"], 0) > 0
+            or (not re.search(r"[A-Za-z]{4}", p.get("title") or "") and unscored_ok(p))]
+    pool.sort(key=lambda p: (not LANDSCAPE.search(p.get("title") or ""), -SCORES.get(p["thumb"], 0)))
+    back_uri = None
+    for ph in pool:
+        if back_ok(ph):
+            print(f"BACK {s}: {ph.get('title')}", file=sys.stderr)
+            back_uri = photo_uri(ph["thumb"], 1800, vignette=0.1)
+            if back_uri:
+                used_thumbs.add(ph["thumb"]); cr.add(ph, "Back cover")
+                break
+    if not back_uri:  # fallback: no scenic title, but the picture itself reads as a landscape
+        for ph in pool_all:
+            if back_ok(ph) and unscored_ok(ph):
+                back_uri = photo_uri(ph["thumb"], 1800, vignette=0.1)
+                if back_uri:
+                    print(f"BACK {s}: (visual) {ph.get('title')}", file=sys.stderr)
+                    used_thumbs.add(ph["thumb"]); cr.add(ph, "Back cover"); pool = [ph] + pool
+                    break
+    if not back_uri:
+        print(f"BACK {s}: none of {len(pool_all)}", file=sys.stderr)
+    # the editor's page gets the next-best scenic photo, so no note sits on a blank half page
+    ed_pick = None
+    for ph in pool + [q for q in pool_all if q not in pool and unscored_ok(q)]:
+        if back_ok(ph):
+            u = photo_uri(ph["thumb"], 1100, vignette=0.08)
+            if u:
+                used_thumbs.add(ph["thumb"]); cr.add(ph, "From the editor")
+                ed_pick = (u, ph.get("title"), credit_line(ph))
+                print(f"EDITOR {s}: {ph.get('title')}", file=sys.stderr)
+                break
     # photo essay: photos we haven't used yet, from featured and other trails
     shots = []
+    # the big lead photo is held to the back-cover standard when one exists
+    for t2 in list(trails.values()) + more:
+        for ph in (t2 or {}).get("photos") or []:
+            if shots or not ph or ESSAY_BAD.search(ph.get("title") or ""):
+                continue
+            if back_ok(ph) and (LANDSCAPE.search(ph.get("title") or "") or SCORES.get(ph["thumb"], 0) > 0):
+                u = photo_uri(ph["thumb"], 1500, vignette=0.08, fade_bottom=.7)
+                if u:
+                    used_thumbs.add(ph["thumb"]); cr.add(ph, "Photo essay · " + t2["card"]["name"])
+                    shots.append((u, t2["card"]["name"], credit_line(ph)))
     for t2 in list(trails.values()) + more:
         for ph in (t2 or {}).get("photos") or []:
             if len(shots) >= 6:
                 break
             if not ph or ph["thumb"] in used_thumbs or BAD_PHOTO.search((ph.get("title") or "") + ph["thumb"]):
                 continue
+            if ESSAY_BAD.search(ph.get("title") or "") or any(k.lower() in (ph.get("title") or "").lower() for k in skip):
+                continue
+            if not (LANDSCAPE.search(ph.get("title") or "") or SCORES.get(ph["thumb"], 0) > 0 or unscored_ok(ph)):
+                continue  # no scenery in the title and the picture doesn't read as a landscape: people, events, rooms
             u = photo_uri(ph["thumb"], 1500 if not shots else 800, vignette=0.08, fade_bottom=.7 if not shots else 0)
             if u:
                 used_thumbs.add(ph["thumb"]); cr.add(ph, "Photo essay · " + t2["card"]["name"])
@@ -1063,13 +1184,16 @@ def state_guide(s, trials=False):
         pass
     idx = (magpages.checklist(R, name, lst, SITE) if len(lst) > len(feats) else "") + (f'<section class="flow"><div class="endcard">{SAFETY}<div class="credits-block">{cr.html()}{DATA_CREDITS}</div></div></section>')
     bov = overlay_svg(96, 112, ob, polys=outline, routes=[x.get("line") for x in lst], stroke=INK, cid="bk")
-    back = (f'<section class="page back">{star(150, ink=True, cls="bstar")}<div class="bmap">{bov}</div><h2>see it all<br>on the map.</h2>'
+    bimg = f'<img class="bphoto" src="{back_uri}"><div class="bwash"></div>' if back_uri else ""
+    back = (f'<section class="page back{" withphoto" if back_uri else ""}">{bimg}{star(150, ink=True, cls="bstar")}<div class="bmap">{bov}</div><h2>see it all<br>on the map.</h2>'
             f'<p class="bsub">Every trail in {esc(name)} on the live map, with photos and GPX downloads. Free, no sign-up.</p>'
             f'<div class="bqr">{qr(url, 34)}<p>{esc(url.replace("https://", ""))}</p></div>'
             f'<div class="bfoot"><span>Bro Knows A Trail</span><span>{esc(EDITION)}</span>{barcode(s + "back", color=INK)}</div></section>')
     st_ = storycover.story(name, lst, max((x.get("max_ele") or 0 for x in lst), default=0), r.get("km") or 0)
     ed_uri = ed_cr = None
-    if len(shots) >= 6:  # the essay uses five; a sixth goes with the editor's note
+    if ed_pick:
+        ed_uri, _, ed_cr = ed_pick
+    elif len(shots) >= 6:  # the essay uses five; a sixth goes with the editor's note
         ed_uri, _, ed_cr = shots.pop()
     editor = magpages.editor_page(R, name, r, lst, feats, st_, ed_uri, ed_cr, st_["font"])
     theme = magpages.theme_css(edition_no, st_["font"])
