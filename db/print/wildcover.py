@@ -132,18 +132,10 @@ PICKED = {
   "license": "CC0",
   "source": "Wikimedia Commons"
  },
- 711: {
-  "title": "Wreathed Hornbill IMG 5504 01",
-  "page": "https://commons.wikimedia.org/wiki/File:Wreathed_Hornbill_IMG_5504_01.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Wreathed_Hornbill_IMG_5504_01.jpg/1920px-Wreathed_Hornbill_IMG_5504_01.jpg",
-  "author": "Rohit Naniwadekar",
-  "license": "CC BY-SA 4.0",
-  "source": "Wikimedia Commons"
- }
 }
 
 # where to centre the crop of a picked photo (CSS object-position)
-FOCUS = {711: "78% 40%", 970: "50% 50%"}
+FOCUS = {970: "50% 50%"}
 
 # cover photos seen and turned down (text in the picture, subject too small)
 BANNED = {440812042, 710216528, 617216632}
