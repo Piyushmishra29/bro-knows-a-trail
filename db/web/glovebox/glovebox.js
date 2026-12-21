@@ -11,21 +11,19 @@
   const MAPLAB={wildlife:'Park page',surf:'Surf forecast'};
   const K=Object.fromEntries(KINDS.map(k=>[k.id,k]));
   const tag=f=>(f.tags||[])[0]||'';
+  // seven shelves, matched in this order (a book sits on the first one it fits); keep in step with shelves() in db/glovebox_look.py
+  const HIMAL=f=>['High Altitude','Himalayan Valleys'].includes(tag(f))||['Nepal','Bhutan'].includes(f.country)||/himalaya/.test(f.id);
   const CASES=[
+    {id:'himalaya',name:'Himalaya',hint:'Nepal, Bhutan, the high passes and the side valleys',m:f=>f.kind==='trail'&&HIMAL(f)},
     {id:'states',name:'India, state by state',hint:'One issue for every state and territory',m:f=>f.kind==='trail'&&tag(f)==='State issue',az:1},
-    {id:'high',name:'High altitude',hint:'Passes, lakes and peaks above 4,000 m',m:f=>f.kind==='trail'&&tag(f)==='High Altitude'},
-    {id:'valleys',name:'Himalayan valleys',hint:'Side valleys of Himachal, Kashmir, Ladakh and Kumaon',m:f=>f.kind==='trail'&&tag(f)==='Himalayan Valleys'},
-    {id:'nepal',name:'Nepal',hint:'Everest, Annapurna, Mustang and the far west',m:f=>f.kind==='trail'&&f.country==='Nepal'},
-    {id:'city',name:'Weekends from the city',hint:'Delhi, Mumbai, Pune and Bengaluru',m:f=>f.kind==='trail'&&tag(f)==='From the City'},
-    {id:'asia',name:'Across Asia',hint:'Sri Lanka to Kyrgyzstan, Japan to Indonesia',m:f=>f.kind==='trail'&&f.country&&f.country!=='India'&&f.country!=='Nepal'},
-    {id:'regional',name:'Regions of India',hint:'The Ghats, the Deccan and the hill ranges',m:f=>f.kind==='trail'&&tag(f)==='Regional'},
-    {id:'places',name:'Places',hint:'One town, its sights, walks and beaches',m:f=>f.kind==='trail'&&tag(f)==='Places'},
-    {id:'special',name:'Special editions',hint:'One-off issues on a single theme',m:f=>tag(f)==='Special edition'},
-    {id:'trail',name:'More trail guides',hint:'',m:f=>f.kind==='trail'},
-    ...KINDS.filter(k=>k.id!=='trail').map(k=>({id:k.id,name:k.name,hint:k.hint||'',m:f=>f.kind===k.id}))];
-  // spotlight picks, in order; anything missing is skipped
-  const PICKS=['high-ladakh','nepal-everest','jammu-and-kashmir','sri-lanka','japan-alps','nepal-mustang','karnataka','georgia-svaneti'];
-  const SOON=[{k:'wildlife',t:'Wildlife editions'},{k:'surf',t:'Surf editions'},{k:'offroad',t:'4x4 roadbooks'},{k:'camp',t:'Campsite guides'},{k:'poster',t:'Map posters'}];
+    {id:'wildlife',name:'Wild India',hint:'Field guides to the national parks and sanctuaries',m:f=>f.kind==='wildlife'},
+    {id:'india',name:'Weekends and regions',hint:'Trips from the cities, the hill ranges and single towns',m:f=>f.kind==='trail'&&tag(f)!=='Special edition'&&(!f.country||f.country==='India')},
+    {id:'world',name:'Across the world',hint:'Trail guides from Sri Lanka to Japan and beyond',m:f=>f.kind==='trail'&&tag(f)!=='Special edition'},
+    {id:'surf',name:'Surf and beaches',hint:'Breaks, seasons and beaches, coast by coast',m:f=>f.kind==='surf'},
+    {id:'special',name:'Special editions',hint:'One theme each: caves, forts, rivers and more',m:()=>true}];
+  // shelf ids from before #152, so old links still open the shelf those books moved to
+  const OLD={high:'himalaya',valleys:'himalaya',nepal:'himalaya',city:'india',regional:'india',places:'india',asia:'world',trail:'india'};
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const $=s=>document.querySelector(s);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=n=>Number(n).toLocaleString('en-IN');
@@ -73,15 +71,20 @@
     $('#fstats').innerHTML=[[fmt(all.length),'free guides'],[fmt(pages),'pages to print'],[fmt(lands),lands===1?'country':'countries']].map(([v,k])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   }
 
-  function readHash(){const p=new URLSearchParams(location.hash.slice(1));st.q=p.get('q')||'';st.b=p.get('b')||'';st.shelf=p.get('shelf')||''}
+  function readHash(){const p=new URLSearchParams(location.hash.slice(1));st.q=p.get('q')||'';st.b=p.get('b')||'';st.shelf=p.get('shelf')||'';st.shelf=OLD[st.shelf]||st.shelf}
   function writeHash(){const p=new URLSearchParams();if(st.shelf)p.set('shelf',st.shelf);if(st.q)p.set('q',st.q);if(st.b)p.set('b',st.b);const h=p.toString();history.replaceState(null,'',st.b&&!st.shelf&&!st.q?'/book/'+encodeURIComponent(st.b)+'/':'/'+(h?'#'+h:''))}
 
   function shelve(){
-    const left=new Set(all);
-    cases=CASES.map(c=>{const items=[...left].filter(c.m);items.forEach(f=>left.delete(f));if(c.az)items.sort((a,b)=>a.title.localeCompare(b.title));return {...c,items}}).filter(c=>c.items.length);
+    // a different order on every visit: each shelf is shuffled, and the spotlight is eight random books with inside pages
+    const left=new Set(shuffle([...all]));
+    cases=CASES.map(c=>{const items=[...left].filter(c.m);items.forEach(f=>left.delete(f));return {...c,items}}).filter(c=>c.items.length);
     cases.forEach(c=>c.items.forEach(f=>f._case=c));
-    picks=PICKS.map(id=>all.find(f=>f.id===id)).filter(Boolean);
-    if(!picks.length)picks=all.slice(0,6);
+    const seen=new Set();
+    picks=cases.map(c=>c.items.find(f=>(f.look||[]).some(p=>p.what==='map'))).filter(Boolean);
+    picks.forEach(f=>seen.add(f));
+    picks=picks.concat(shuffle(all.filter(f=>!seen.has(f)&&(f.look||[]).length))).slice(0,8);
+    if(!picks.length)picks=all.slice(0,8);
+    shuffle(picks);
   }
 
   function hero(){
@@ -104,13 +107,11 @@
     $('#kinds').innerHTML=[{id:'',name:'Home',items:all}].concat(cases).map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${st.shelf===c.id}">${esc(c.name)}${c.id?`<small>${fmt(c.items.length)}</small>`:''}</button>`).join('');
   }
 
-  const card=f=>`<div class="card"><button type="button" class="cov" data-open="${esc(f.id)}" aria-label="${esc(f.title)}: details and download">${book(f,`<span class="hov"><b>${esc(short(f.title))}</b>${[f.pages?fmt(f.pages)+' pages':'',f.bytes?mb(f.bytes):''].filter(Boolean).join(' · ')}</span>`)}</button><p class="cap">${esc(short(f.title))}<small>${f.pages?fmt(f.pages)+' pages':''}${f.pages&&f.country&&f.country!=='India'&&!(f._case&&f._case.id==='nepal')?' · '+esc(f.country):''}</small></p></div>`;
+  const card=f=>`<div class="card"><button type="button" class="cov" data-open="${esc(f.id)}" aria-label="${esc(f.title)}: details and download">${book(f,`<span class="hov"><b>${esc(short(f.title))}</b>${[f.pages?fmt(f.pages)+' pages':'',f.bytes?mb(f.bytes):''].filter(Boolean).join(' · ')}</span>`)}</button><p class="cap">${esc(short(f.title))}<small>${f.pages?fmt(f.pages)+' pages':''}${f.pages&&f.country&&f.country!=='India'&&!(f._case&&f._case.id==='himalaya'&&f.country==='Nepal')?' · '+esc(f.country):''}</small></p></div>`;
   const rail=(items,cls='')=>`<div class="railw"><button type="button" class="arr l" aria-label="Scroll back" hidden>${CH(0)}</button><div class="rail pad ${cls}">${items}</div><button type="button" class="arr r" aria-label="Scroll on" hidden>${CH(1)}</button></div>`;
 
   function home(){
     let h=cases.map((c,i)=>`<section class="rowx" id="row-${c.id}" aria-labelledby="rh-${c.id}"><div class="rowx-h pad"><h2 id="rh-${c.id}">${esc(c.name)}</h2><span>${esc(c.hint)}</span>${ZIPS[c.id]?`<a class="more zipl" href="${esc(ZIPS[c.id].file)}" download title="All ${fmt(c.items.length)} as one ZIP, ${mb(ZIPS[c.id].bytes)}">${ZIP}<span>Download all</span></a>`:''}<button type="button" class="more" data-c="${c.id}">See all ${fmt(c.items.length)}</button></div>${rail(c.items.map(card).join(''))}</section>`+(i===1?MAPSEC:'')).join('');
-    const soon=SOON.filter(s=>!all.some(f=>f.kind===s.k));
-    if(soon.length)h+=`<section class="rowx soon" aria-labelledby="rh-soon"><div class="rowx-h pad"><h2 id="rh-soon">Coming soon</h2><span>Being laid out now, free like everything here</span></div>${rail(soon.map(s=>`<div class="card" style="--k:var(--${s.k})"><div class="cov"><em>SOON</em><b>${esc(s.t)}</b></div></div>`).join(''))}</section>`;
     if(cases.length<2)h+=MAPSEC;
     dropMap();$('#shelves').innerHTML=h;wire();watchMap();
   }
@@ -118,7 +119,7 @@
   function grid(){
     const c=cases.find(x=>x.id===st.shelf);
     const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const v=(c?c.items:all).filter(f=>q.every(w=>f._h.includes(w)));
+    const v=(c?c.items:all).filter(f=>q.every(w=>f._h.includes(w)));if(c&&c.az)v.sort((a,b)=>a.title.localeCompare(b.title));
     const title=q.length?`Results for “${esc(st.q)}”`:esc(c?c.name:'Everything');
     dropMap();$('#shelves').innerHTML=`<section class="gridv pad"><button type="button" class="back" data-c="">${CH(0).replace('<svg','<svg style="width:.9rem;height:.9rem;vertical-align:-.1rem;fill:none;stroke:currentColor;stroke-width:2.6"')} All shelves</button>
       <div class="gv-h"><div><h2>${title}</h2><p class="sub">${fmt(v.length)} ${v.length===1?'guide':'guides'}${c&&c.hint&&!q.length?` · ${esc(c.hint)}`:''}</p></div>${c&&!q.length&&ZIPS[c.id]?`<a class="btn solid zipb" href="${esc(ZIPS[c.id].file)}" download>${ZIP}Download all ${fmt(ZIPS[c.id].count)}<small>${mb(ZIPS[c.id].bytes)} ZIP</small></a>`:''}</div>
@@ -191,7 +192,7 @@
 
   // browse by map: one pin per guide, loaded only when the section comes into view
   const MAPSEC=`<section class="rowx mapx" id="map" aria-labelledby="rh-map"><div class="rowx-h pad"><h2 id="rh-map">On the map</h2><span>Every guide, pinned where its trails are</span></div><div class="pad"><div class="gbmap" id="gbmap"><p class="gbmap-wait">Loading the map…</p></div><ul class="legend" id="gblegend"></ul></div></section>`;
-  const HUE={states:'#6CCB93',high:'#ABAFEA',valleys:'#B9DC6E',nepal:'#EDB25A',city:'#F0906A',asia:'#7FCBC9',regional:'#D8C084',places:'#F2D06B',special:'#E59AC0',wildlife:'#E0A03A',surf:'#5DB2E8',trail:'#C9C4B5'};
+  const HUE={himalaya:'#ABAFEA',states:'#6CCB93',wildlife:'#E0A03A',india:'#F0906A',world:'#7FCBC9',surf:'#5DB2E8',special:'#E59AC0',trail:'#C9C4B5'};
   let gmap=null,mio=null;
   function dropMap(){if(mio){mio.disconnect();mio=null}if(gmap){gmap.remove();gmap=null}}
   function watchMap(){const el=$('#gbmap');if(!el)return;

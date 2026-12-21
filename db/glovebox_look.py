@@ -135,31 +135,30 @@ def look(args):
 
 # keep in step with CASES in glovebox.js: a guide sits on the first shelf that takes it
 def shelves(files):
+    """Seven shelves, first match wins; keep in step with CASES in web/glovebox/glovebox.js (#152)."""
     tag = lambda f: (f.get("tags") or [""])[0]
-    rules = [("states", lambda f: f["kind"] == "trail" and tag(f) == "State issue"),
-             ("high", lambda f: f["kind"] == "trail" and tag(f) == "High Altitude"),
-             ("valleys", lambda f: f["kind"] == "trail" and tag(f) == "Himalayan Valleys"),
-             ("nepal", lambda f: f["kind"] == "trail" and f.get("country") == "Nepal"),
-             ("city", lambda f: f["kind"] == "trail" and tag(f) == "From the City"),
-             ("asia", lambda f: f["kind"] == "trail" and f.get("country") not in (None, "", "India", "Nepal")),
-             ("regional", lambda f: f["kind"] == "trail" and tag(f) == "Regional"),
-             ("places", lambda f: f["kind"] == "trail" and tag(f) == "Places"),
-             ("special", lambda f: tag(f) == "Special edition"),
-             ("trail", lambda f: f["kind"] == "trail")]
+    trail = lambda f: f["kind"] == "trail" and tag(f) != "Special edition"
+    himal = lambda f: (tag(f) in ("High Altitude", "Himalayan Valleys") or f.get("country") in ("Nepal", "Bhutan")
+                       or "himalaya" in f["id"])
+    rules = [("himalaya", lambda f: f["kind"] == "trail" and himal(f)),
+             ("states", lambda f: f["kind"] == "trail" and tag(f) == "State issue"),
+             ("wildlife", lambda f: f["kind"] == "wildlife"),
+             ("india", lambda f: trail(f) and f.get("country") in (None, "", "India")),
+             ("world", trail),
+             ("surf", lambda f: f["kind"] == "surf"),
+             ("special", lambda f: True)]
     left, out = list(files), {}
     for sid, m in rules:
         items = [f for f in left if m(f)]
         left = [f for f in left if f not in items]
         if items:
             out[sid] = items
-    for f in left:
-        out.setdefault(f["kind"], []).append(f)
     return out
 
 
-SHELF_NAME = {"states": "India, state by state", "high": "High altitude", "nepal": "Nepal", "city": "Weekends from the city",
-              "asia": "Across Asia", "regional": "Regions of India", "trail": "Trail guides",
-              "valleys": "Himalayan valleys", "places": "Places", "special": "Special editions", "wildlife": "Wild India", "surf": "Surf and beaches"}
+SHELF_NAME = {"himalaya": "Himalaya", "states": "India, state by state", "wildlife": "Wild India",
+              "india": "Weekends and regions", "world": "Across the world", "surf": "Surf and beaches",
+              "special": "Special editions"}
 SITE = "https://glovebox.broknowsaspot.online"
 
 
