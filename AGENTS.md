@@ -44,3 +44,13 @@ Every database release is a full rebuild with checks before and after ([decision
 Test the change locally, in the browser for anything visible. In the issue or PR, say what you ran, what passed and what you did not test. A merged commit is not a deployed one: say which it is.
 
 More detail: [architecture](docs/architecture.md), [data](docs/data.md), [deployment](docs/deployment.md).
+
+## Repository skills
+
+Claude Code loads these from `.claude/skills/`. Other assistants and people can follow the same steps by reading them.
+
+| Skill | Use it | You get |
+|---|---|---|
+| [trail-import-review](.claude/skills/trail-import-review/SKILL.md) | After an import or enrichment, before releasing data | A table of checks, missing credits or licences, and unknowns |
+| [trail-map-qa](.claude/skills/trail-map-qa/SKILL.md) | After changing anything in `db/web/` | Pass or fail per page and screen size, with screenshots |
+| [trail-release-review](.claude/skills/trail-release-review/SKILL.md) | Before asking for a deploy | Ready or not, blockers, and the command to run |
