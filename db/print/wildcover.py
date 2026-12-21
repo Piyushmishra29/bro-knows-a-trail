@@ -33,13 +33,13 @@ HEAD = {
     395: ("Ghost of the", "MOUNTAINS", "wide"), 970: ("The forest that was", "SAVED", "serif"),
     366: ("Where four rivers", "BEGIN", "serif"), 1107: ("A valley in", "BLOOM", "serif"),
     943: ("On foot in", "SATPURA", "anton"), 792: ("The tigers'", "RETURN", "anton"),
-    301: ("Swamp deer of the", "TERAI", "serif"), 76: ("The monkey with a", "LION'S MANE", "serif"),
+    301: ("Mist over the", "TERAI", "serif"), 76: ("The monkey with a", "LION'S MANE", "serif"),
     684: ("Where three", "FORESTS MEET", "anton"), 281: ("Life in the", "DUNES", "wide"),
     1137: ("Home of the", "WILD ASS", "anton"), 935: ("A second chance for", "TIGERS", "anton"),
     862: ("Elephants of the", "GANGA", "serif"), 712: ("Where the river leaves", "THE HILLS", "serif"),
     313: ("Home of the", "NILGIRI TAHR", "wide"), 168: ("Kingdom of the", "CROCODILE", "anton"),
     973: ("The great", "SAL FOREST", "serif"), 263: ("Kashmir's", "RED DEER", "wide"),
-    577: ("Wings over", "KUNO", "anton"), 713: ("Beneath the", "GODDESS", "serif"),
+    577: ("After seventy years,", "CHEETAHS", "anton"), 713: ("Beneath the", "GODDESS", "serif"),
 }
 # the animal the headline is about, when it isn't simply the park's top star
 COVER_SP = {
@@ -61,14 +61,89 @@ PICKED = {
   "source": "Wikimedia Commons"
  },
  366: {
-  "title": "TirthanRiver",
-  "page": "https://commons.wikimedia.org/wiki/File:TirthanRiver.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/TirthanRiver.jpg/1920px-TirthanRiver.jpg",
-  "author": "Ankitwadhwa10",
+  "title": "The old lady cottage",
+  "page": "https://commons.wikimedia.org/wiki/File:The_old_lady_cottage.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/The_old_lady_cottage.jpg/1920px-The_old_lady_cottage.jpg",
+  "author": "Er.ashu.88",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ 817: {
+  "title": "Periyar National Park-WUS07573-Verbessert-RR",
+  "page": "https://commons.wikimedia.org/wiki/File:Periyar_National_Park-WUS07573-Verbessert-RR.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Periyar_National_Park-WUS07573-Verbessert-RR.jpg/1920px-Periyar_National_Park-WUS07573-Verbessert-RR.jpg",
+  "author": "Rainer Halama",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ 1107: {
+  "title": "\"Flowers Blossom At valley of flowers Chamoli, India\" 32",
+  "page": "https://commons.wikimedia.org/wiki/File:%22Flowers_Blossom_At_valley_of_flowers_Chamoli,_India%22_32.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/%22Flowers_Blossom_At_valley_of_flowers_Chamoli%2C_India%22_32.jpg/1920px-%22Flowers_Blossom_At_valley_of_flowers_Chamoli%2C_India%22_32.jpg",
+  "author": "Naresh Chandra",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ 577: {
+  "title": "Chetah (i.e. cheetah) used for hunting, India LCCN2014680378",
+  "page": "https://commons.wikimedia.org/wiki/File:Chetah_(i.e._cheetah)_used_for_hunting,_India_LCCN2014680378.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Chetah_%28i.e._cheetah%29_used_for_hunting%2C_India_LCCN2014680378.jpg/1920px-Chetah_%28i.e._cheetah%29_used_for_hunting%2C_India_LCCN2014680378.jpg",
+  "author": "Bain News Service, publisher",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ 632: {
+  "title": "Golden Langur @ Assam",
+  "page": "https://commons.wikimedia.org/wiki/File:Golden_Langur_@_Assam.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Golden_Langur_%40_Assam.jpg/1920px-Golden_Langur_%40_Assam.jpg",
+  "author": "M.Swarnali",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ 943: {
+  "title": "Sloth bear in Bandhavgarh National Park May 2026 by Tisha Mukherjee 03",
+  "page": "https://commons.wikimedia.org/wiki/File:Sloth_bear_in_Bandhavgarh_National_Park_May_2026_by_Tisha_Mukherjee_03.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Sloth_bear_in_Bandhavgarh_National_Park_May_2026_by_Tisha_Mukherjee_03.jpg/1920px-Sloth_bear_in_Bandhavgarh_National_Park_May_2026_by_Tisha_Mukherjee_03.jpg",
+  "author": "Tisha Mukherjee",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ 970: {
+  "title": "Malabar pit viper silent valley",
+  "page": "https://commons.wikimedia.org/wiki/File:Malabar_pit_viper_silent_valley.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/49/Malabar_pit_viper_silent_valley.jpg",
+  "author": "Chinmayisk",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ },
+ 301: {
+  "title": "Swamps of Dudhwa National Park",
+  "page": "https://commons.wikimedia.org/wiki/File:Swamps_of_Dudhwa_National_Park.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Swamps_of_Dudhwa_National_Park.jpg/1920px-Swamps_of_Dudhwa_National_Park.jpg",
+  "author": "Sanjal",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ 684: {
+  "title": "Milky Way at Masinagudi (Unsplash)",
+  "page": "https://commons.wikimedia.org/wiki/File:Milky_Way_at_Masinagudi_(Unsplash).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Milky_Way_at_Masinagudi_%28Unsplash%29.jpg/1920px-Milky_Way_at_Masinagudi_%28Unsplash%29.jpg",
+  "author": "Shashank Acharya sheshenk",
+  "license": "CC0",
+  "source": "Wikimedia Commons"
+ },
+ 711: {
+  "title": "Wreathed Hornbill IMG 5504 01",
+  "page": "https://commons.wikimedia.org/wiki/File:Wreathed_Hornbill_IMG_5504_01.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Wreathed_Hornbill_IMG_5504_01.jpg/1920px-Wreathed_Hornbill_IMG_5504_01.jpg",
+  "author": "Rohit Naniwadekar",
   "license": "CC BY-SA 4.0",
   "source": "Wikimedia Commons"
  }
 }
+
+# where to centre the crop of a picked photo (CSS object-position)
+FOCUS = {711: "78% 40%", 970: "50% 50%"}
 
 # cover photos seen and turned down (text in the picture, subject too small)
 BANNED = {440812042, 710216528, 617216632}
@@ -110,6 +185,7 @@ def hexrgb(h):
 def cover(R, ctx):
     """ctx: pid, issue, short, kind, state, thumb, credit, lines [(name, note, page or None)], url, tag;
     optional series (strap label), head (small, BIG, font) and family, for books outside Wild India (the special editions)"""
+    fpos_ = f' style="object-position:{FOCUS[ctx.get("pid")]}"' if ctx.get("pid") in FOCUS else ""
     pid, issue, short = ctx["pid"], ctx["issue"], ctx["short"]
     small, big, font = ctx.get("head") or HEAD.get(pid, ("The wild side of", short.upper(), "anton"))
     im = R.photo_img(ctx["thumb"], 1400) if ctx.get("thumb") else None
@@ -143,7 +219,7 @@ def cover(R, ctx):
             logo_html = f'<img class="wc-logo" src="{logo}">'
         frame = '<div class="wc-frame"></div>' if fam == "frame" else ""
         ul = f'<ul class="wc-lines {"bottom" if top else "upper"} {"right" if side == "left" else "left"}">{lines}</ul>'
-        body = (f'<img class="wc-bg" src="{bg}">{frame}{strap}{logo_html}'
+        body = (f'<img class="wc-bg" src="{bg}"{fpos_}>{frame}{strap}{logo_html}'
                 f'<div class="wc-hw" style="{pos}">{headline(hl, 180, "left" if side == "left" else "right")}</div>{ul}{credit}{foot}')
         return f'<section class="page wc wcf-{fam}">{body}</section>'
 
@@ -154,7 +230,7 @@ def cover(R, ctx):
             band = "#%02X%02X%02X" % tuple(int(v * .55) for v in br)
         bg = R.photo_uri(ctx["thumb"], 2200, vignette=.1, fade_top=.6)
         hl = SC.pick_colour([MUSTARD, CREAM], hexrgb(band), 4.5)
-        body = (f'<img class="wc-bg band" src="{bg}">{strap}<img class="wc-logo" src="{SC.logo_uri(CREAM)}">'
+        body = (f'<img class="wc-bg band" src="{bg}"{fpos_}>{strap}<img class="wc-logo" src="{SC.logo_uri(CREAM)}">'
                 f'<div class="wc-band" style="background:{band}">{headline(hl, 120, cap=110)}<ul class="wc-lines in">{lines}</ul></div>'
                 f'{credit.replace("wc-cr", "wc-cr band")}{foot}')
         return f'<section class="page wc wcf-band">{body}</section>'
@@ -173,7 +249,7 @@ def cover(R, ctx):
         hl = SC.pick_colour([accent if vivid else None, MUSTARD, CREAM], [40, 32, 28], 5.0)
         fs = max(big_size(big, font, 250, 130), 50)
         cls = {"serif": "serif", "wide": "wide"}.get(font, "anton")
-        body = (f'<img class="wc-bg" src="{bg}"><div class="wc-sidebar"></div>{strap}<img class="wc-logo side" src="{SC.logo_uri(CREAM)}">'
+        body = (f'<img class="wc-bg" src="{bg}"{fpos_}><div class="wc-sidebar"></div>{strap}<img class="wc-logo side" src="{SC.logo_uri(CREAM)}">'
                 f'<div class="wc-vert"><span class="sm">{esc(small)}</span><span class="b {cls}" style="color:{hl};font-size:{fs:.0f}pt">{esc(big)}</span></div>'
                 f'<div class="wc-sidetag"><p class="tl">{esc(short)} · {esc(ctx["tag"])}</p><ul class="wc-lines">{lines}</ul></div>{credit}{foot}')
         return f'<section class="page wc wcf-side">{body}</section>'
@@ -183,7 +259,7 @@ def cover(R, ctx):
     dark = (28, 22, 20)
     du = duotone(R.photo_img(ctx["thumb"], 2000), dark, light) if im is not None else None
     bg = R.film.to_uri(R.film.grade(du, vignette=.12, fade_top=.5, fade_bottom=.7)) if du is not None else ""
-    body = (f'<img class="wc-bg" src="{bg}">{strap}<img class="wc-logo" src="{SC.logo_uri(CREAM)}">'
+    body = (f'<img class="wc-bg" src="{bg}"{fpos_}>{strap}<img class="wc-logo" src="{SC.logo_uri(CREAM)}">'
             f'<div class="wc-hw" style="bottom:34mm">{headline(CREAM, 186)}</div>'
             f'<ul class="wc-lines upper right">{lines}</ul>{credit}{foot}')
     return f'<section class="page wc wcf-duotone">{body}</section>'
