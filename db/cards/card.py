@@ -1,6 +1,6 @@
 """Share-card images (#106): 1200x630 JPEGs for trail, reserve and surf break links.
 
-GET /card/trail/<id>.jpg   /card/reserve/<id>.jpg   /card/break/<slug>.jpg
+GET /card/trail/<id>.jpg   /card/reserve/<id>.jpg   /card/break/<slug>.jpg   /card/species/<taxon id>.jpg
 Data comes from the API (api.card_data); images are cached on disk.
 """
 import io, json, math, os, re, threading, urllib.request, urllib.parse
@@ -18,7 +18,7 @@ LABEL = {'trails': 'Trail', 'wildlife': 'Wildlife reserve', 'surf': 'Surf break'
 SITE_DIR = {'trails': '', 'wildlife': 'wildlife', 'surf': 'surf'}
 REMOTE_OK = ('thumb.wikimedia.org', 'upload.wikimedia.org')
 UA = 'BroKnowsASpot-cards/1.0'
-ROUTE = re.compile(r'^/card/(trail|reserve|break)/([a-z0-9-]{1,120})\.jpg$')
+ROUTE = re.compile(r'^/card/(trail|reserve|break|species)/([a-z0-9-]{1,120})\.jpg$')
 LOGO = Image.open(os.path.join(HERE, 'logo.png')).convert('RGBA')
 _locks, _lk = {}, threading.Lock()
 
@@ -166,7 +166,7 @@ def render(data):
     lw = 330
     logo = LOGO.resize((lw, round(LOGO.height * lw / LOGO.width)), Image.LANCZOS)
     img.paste(logo, (60, 60), logo)
-    lab = LABEL.get(site, '')
+    lab = data.get('label') or LABEL.get(site, '')
     d.rounded_rectangle((60, 112, 60 + d.textlength(lab, font=font(24, 700, 100)) + 28, 150), 19, fill=acc)
     d.text((74, 131), lab, font=font(24, 700, 100), fill=INK, anchor='lm')
     title = data.get('title') or ''

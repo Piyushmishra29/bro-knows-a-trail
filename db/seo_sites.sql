@@ -96,7 +96,7 @@ begin
   ||coalesce('<h2>Questions about the '||api.h(n)||'</h2>'||faq,'')
   ||coalesce('<h2>Related species</h2><ul class="list">'||rel||'</ul>','')
   ||'<p class="more"><a href="/species">Browse all species groups</a></p></section>';
- return api.seo_page('wildlife',ttl,d,path,s.local_photo,ld,body);
+ return api.seo_page('wildlife',ttl,d,path,'/card/species/'||s.taxon_id||'.jpg',ld,body);
 end $$;
 
 create or replace function api.seo_species_hub() returns "text/html" language sql stable as $$

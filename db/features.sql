@@ -69,7 +69,7 @@ end $$;
 
 -- #106: data for share-card images (one row per page kind)
 create or replace function api.card_data(k text, ref text) returns json language plpgsql stable as $$
-declare t trails; p parks; b surf_spots; ph text; g json;
+declare t trails; p parks; b surf_spots; sc species_catalog; ph text; g json;
 begin
  if k='trail' then
   select * into t from trails where id=ref::int; if t.id is null then return null; end if;
@@ -89,6 +89,15 @@ begin
   return json_build_object('site','surf','title',b.name,'sub',concat_ws(', ',nullif(b.subregion,''),b.country),
    'stats',json_build_array(initcap(b.break_type)||' break',initcap(b.level),case when b.best_tide is not null and b.best_tide<>'all' then b.best_tide||' tide' end),
    'photo',nullif(b.photo_url,''),'geom',null);
+ elsif k='species' then  -- #130
+  select * into sc from species_catalog where taxon_id=ref::int; if sc.taxon_id is null then return null; end if;
+  return json_build_object('site','wildlife','label','Species',
+   'title',coalesce(nullif(sc.common_name,''),sc.sci_name),
+   'sub',concat_ws(' · ',case when sc.common_name is not null and lower(sc.common_name)<>lower(sc.sci_name) then sc.sci_name end,sc.taxon_group),
+   'stats',json_build_array(api.seo_iucn(sc.iucn_status),
+     case when sc.total_obs>0 then to_char(sc.total_obs,'FM999,999,999')||' sightings' end,
+     case when sc.peak_months is not null then 'best '||sc.peak_months end),
+   'photo',nullif(sc.local_photo,''),'geom',null);
  end if;
  return null;
 end $$;

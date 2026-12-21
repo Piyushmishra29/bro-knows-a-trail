@@ -5,6 +5,7 @@
           python3 db/glovebox_look.py look --pdfs ~/bkat-print-samples/library --coords pins.json
   refresh: take corrected PDFs: copy them in, redraw covers, update pages and size, redo the pages
           python3 db/glovebox_look.py refresh --pdfs ~/bkat-print-samples/library
+  share : a page per book at book/<id>/ with its own share card (link previews)
   zips  : build one ZIP per shelf next to files.json and write zips.json (run where the PDFs live)
           python3 db/glovebox_look.py zips
 
@@ -134,6 +135,102 @@ def shelves(files):
     return out
 
 
+SHELF_NAME = {"states": "India, state by state", "high": "High altitude", "nepal": "Nepal", "city": "Weekends from the city",
+              "asia": "Across Asia", "regional": "Regions of India", "trail": "Trail guides"}
+SITE = "https://glovebox.broknowsaspot.online"
+
+
+def card_jpg(f, shelf):
+    """1200x630 share card: the cover as a book on the right, title and facts on the left (#130)."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    here = Path(__file__).resolve().parent / "cards"
+    W, H, INK, CREAM, DIM, ACC = 1200, 630, (14, 17, 15), (242, 233, 206), (196, 200, 186), (99, 196, 140)
+
+    def font(size, weight=800, width=75):
+        ft = ImageFont.truetype(str(here / "fonts" / "archivo.ttf"), size)
+        try:
+            ft.set_variation_by_axes([weight, width])
+        except Exception:
+            pass
+        return ft
+
+    cov = Image.open(GB / "covers" / f"{f['id']}.webp").convert("RGB")
+    # background: the cover, blurred and darkened, heavier on the left where the text sits
+    s = max(W / cov.width, H / cov.height)
+    bg = cov.resize((round(cov.width * s), round(cov.height * s))).crop((0, 0, W, H)).filter(ImageFilter.GaussianBlur(28))
+    mask = Image.linear_gradient("L").rotate(90, expand=True).resize((W, H))  # 255 at left -> 0 at right
+    img = Image.composite(Image.new("RGB", (W, H), INK), bg, mask.point(lambda v: int(150 + v * 0.40)))
+    # the book: cover with a spine, page edges and a soft shadow
+    bh = 520; bw = round(cov.width * bh / cov.height); bx, by = W - bw - 70, (H - bh) // 2
+    sh = Image.new("L", (W, H), 0); ImageDraw.Draw(sh).rectangle((bx + 18, by + 22, bx + bw + 22, by + bh + 26), fill=190)
+    img.paste(Image.new("RGB", (W, H), (0, 0, 0)), (0, 0), sh.filter(ImageFilter.GaussianBlur(18)))
+    d = ImageDraw.Draw(img)
+    for i in range(7, 0, -1):  # page block peeking out on the right
+        d.rectangle((bx + i * 1.6, by + 4 + i * 0.4, bx + bw + i * 1.6, by + bh - 4 - i * 0.4), fill=(232 - i * 6, 226 - i * 6, 210 - i * 6))
+    book = cov.resize((bw, bh), Image.LANCZOS)
+    sp = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); spd = ImageDraw.Draw(sp)
+    for x in range(26):  # spine shading
+        spd.line([(x, 0), (x, bh)], fill=(0, 0, 0, int(120 * (1 - x / 26) ** 1.6)))
+    spd.line([(27, 0), (27, bh)], fill=(255, 255, 255, 40))
+    book.paste(sp, (0, 0), sp)
+    img.paste(book, (bx, by))
+    # text
+    logo = Image.open(here / "logo.png").convert("RGBA"); lw = 330
+    logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS); img.paste(logo, (60, 60), logo)
+    lab, lf = "Glovebox · free printable guide", font(24, 700, 100)
+    d.rounded_rectangle((60, 112, 60 + d.textlength(lab, font=lf) + 28, 150), 19, fill=CREAM)
+    d.text((74, 131), lab, font=lf, fill=INK, anchor="lm")
+    title, textw = re.sub(r"\s+trail guide$", "", f["title"], flags=re.I), bx - 60 - 50
+    for size in (96, 84, 74, 64, 56):
+        tf = font(size); lines = []; cur = ""
+        for w in title.split():
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=tf) <= textw: cur = t
+            else: lines.append(cur); cur = w
+        lines.append(cur)
+        if len(lines) <= 2 and all(d.textlength(l, font=tf) <= textw for l in lines): break
+    y = 395 - (len(lines) - 1) * size * 0.98
+    for ln in lines:
+        d.text((58, y), ln, font=tf, fill=CREAM, anchor="ls"); y += size * 0.98
+    sub = " · ".join(dict.fromkeys(x for x in (SHELF_NAME.get(shelf), f.get("country")) if x and x != title))
+    d.text((60, y + 4), sub, font=font(28, 500, 100), fill=DIM, anchor="lt")
+    x, stf = 60, font(34, 800, 85)
+    stats = [f"{f['pages']} pages", f.get("paper") or "A4", "Free PDF"]
+    for i, s in enumerate(stats):
+        d.text((x, 545), s, font=stf, fill=CREAM, anchor="ls"); x += d.textlength(s, font=stf)
+        if i < len(stats) - 1:
+            d.ellipse((x + 16, 529, x + 26, 539), fill=ACC); x += 42
+    d.rectangle((0, H - 10, W, H), fill=ACC)
+    return img
+
+
+def share(args):
+    import html
+    files = json.loads((GB / "files.json").read_text())
+    shelf_of = {f["id"]: sid for sid, items in shelves(files).items() for f in items}
+    for f in files:
+        out = GB / "book" / f["id"]; out.mkdir(parents=True, exist_ok=True)
+        card_jpg(f, shelf_of.get(f["id"])).save(out / "card.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+        e = lambda s: html.escape(str(s), quote=True)
+        url, img = f"{SITE}/book/{f['id']}/", f"{SITE}/book/{f['id']}/card.jpg{ver(f)}"
+        title = f"{f['title']} | Glovebox"
+        desc = f"{f.get('blurb') or f['title']} Free printable PDF, {f['pages']} pages, {f.get('paper') or 'A4'}."
+        (out / "index.html").write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(url)}">
+<meta property="og:type" content="book"><meta property="og:site_name" content="Bro Knows A Spot Glovebox">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}">
+<meta property="og:image" content="{e(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(f['title'])}, a free printable guide"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{e(img)}">
+<meta name="theme-color" content="#0E110F"><link rel="icon" href="/brand/favicon-cream-32.png" type="image/png">
+<script>location.replace('/#b='+encodeURIComponent({json.dumps(f['id'])}))</script>
+<style>body{{margin:0;background:#0E110F;color:#F1EFE6;font:16px/1.5 system-ui,sans-serif}}main{{max-width:40rem;margin:0 auto;padding:2rem 1.25rem}}img{{width:12rem;height:auto;border-radius:3px}}a{{color:#F1EFE6}}</style>
+</head><body><main><p><a href="/">Glovebox library</a></p><img src="/{e(f['cover'])}" alt="Cover of {e(f['title'])}" width="300" height="424">
+<h1>{e(f['title'])}</h1><p>{e(desc)}</p><p><a href="/{e(f['file'])}" download>Download the PDF</a> · <a href="/#b={e(f['id'])}">Open in Glovebox</a></p></main></body></html>
+''')
+    print("share pages:", len(files))
+
+
 def zips(args):
     files = json.loads((GB / "files.json").read_text())
     (GB / "zips").mkdir(exist_ok=True)
@@ -157,5 +254,6 @@ if __name__ == "__main__":
     a = sp.add_parser("look"); a.add_argument("--pdfs", required=True); a.add_argument("--coords"); a.add_argument("--force", action="store_true"); a.add_argument("--only", help="comma-separated ids to redo")
     r = sp.add_parser("refresh"); r.add_argument("--pdfs", required=True)
     sp.add_parser("zips")
+    sp.add_parser("share")
     args = ap.parse_args()
-    {"look": look, "refresh": refresh, "zips": zips}[args.cmd](args)
+    {"look": look, "refresh": refresh, "zips": zips, "share": share}[args.cmd](args)

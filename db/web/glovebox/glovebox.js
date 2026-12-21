@@ -31,6 +31,7 @@
   const CH=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'m9 5 7 7-7 7':'m15 5-7 7 7 7'}"/></svg>`;
   const short=t=>t.replace(/ trail guide$/,'');
   const where=f=>[f.region,f.country].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', ');
+  const SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 13v6h14v-6"/></svg>';
   const EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   const ZIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 7l2-3h12l2 3M12 10v6m-3-3 3 3 3-3"/></svg>';
   // a cover drawn as a book: spine cut from the cover's left edge, page block as thick as the page count
@@ -68,7 +69,7 @@
   }
 
   function readHash(){const p=new URLSearchParams(location.hash.slice(1));st.q=p.get('q')||'';st.b=p.get('b')||'';st.shelf=p.get('shelf')||''}
-  function writeHash(){const p=new URLSearchParams();if(st.shelf)p.set('shelf',st.shelf);if(st.q)p.set('q',st.q);if(st.b)p.set('b',st.b);const h=p.toString();history.replaceState(null,'',h?'#'+h:location.pathname)}
+  function writeHash(){const p=new URLSearchParams();if(st.shelf)p.set('shelf',st.shelf);if(st.q)p.set('q',st.q);if(st.b)p.set('b',st.b);const h=p.toString();history.replaceState(null,'',st.b&&!st.shelf&&!st.q?'/book/'+encodeURIComponent(st.b)+'/':'/'+(h?'#'+h:''))}
 
   function shelve(){
     const left=new Set(all);
@@ -134,7 +135,7 @@
     d.innerHTML=`<div class="sh-top"><div class="spot-bg" style="background-image:url('${esc(f.cover)}')"></div><div class="sh-book" role="img" aria-label="Cover of ${esc(f.title)}">${book(f,'',1.2,false)}</div><div>
         <p class="of">${esc((K[f.kind]||{one:'Guide'}).one)}${f._case?` · ${esc(f._case.name)}`:''}</p>
         <h2 id="sheet-h">${esc(short(f.title))}</h2>
-        <div class="acts"><a class="btn solid" href="${esc(f.file)}" download>${DL}Download free</a>${f.look&&f.look.length?`<button type="button" class="btn ghost" data-look="${esc(f.id)}" data-n="0">${EYE}Look inside</button>`:''}<a class="btn ghost" href="${esc(f.file)}" target="_blank" rel="noopener">Read online</a>${f.url?`<a class="btn ghost" href="${esc(f.url)}">Trail map</a>`:''}</div></div></div>
+        <div class="acts"><a class="btn solid" href="${esc(f.file)}" download>${DL}Download free</a>${f.look&&f.look.length?`<button type="button" class="btn ghost" data-look="${esc(f.id)}" data-n="0">${EYE}Look inside</button>`:''}<a class="btn ghost" href="${esc(f.file)}" target="_blank" rel="noopener">Read online</a><button type="button" class="btn ghost" data-share="${esc(f.id)}">${SHARE}<span>Share</span></button>${f.url?`<a class="btn ghost" href="${esc(f.url)}">Trail map</a>`:''}</div></div></div>
       <div class="sh-body">${f.blurb?`<p class="blurb">${esc(f.blurb)}</p>`:''}
         ${f.look&&f.look.length?`<h3>Look inside</h3><div class="peek">${f.look.map((p,i)=>`<button type="button" data-look="${esc(f.id)}" data-n="${i}" aria-label="Page ${p.page}, larger"><img src="${esc(p.src)}" alt="" loading="lazy" width="900" height="1273"><span>p. ${p.page}</span></button>`).join('')}</div>`:''}
         <dl>${where(f)?`<div><dt>Where</dt><dd>${esc(where(f))}</dd></div>`:''}${f.pages?`<div><dt>Pages</dt><dd>${fmt(f.pages)}</dd></div>`:''}${f.paper?`<div><dt>Paper</dt><dd>${esc(f.paper)}, print at 100%</dd></div>`:''}${f.bytes?`<div><dt>File</dt><dd>${mb(f.bytes)} PDF</dd></div>`:''}</dl>
@@ -145,8 +146,16 @@
     d.scrollTop=0;st.b=id;writeHash();
   }
 
+  // the share page (book/<id>/) carries the book's own link-preview card
+  async function shareBook(btn){
+    const f=all.find(x=>x.id===btn.dataset.share);if(!f)return;
+    const url=location.origin+'/book/'+encodeURIComponent(f.id)+'/',lab=btn.querySelector('span');
+    if(navigator.share){try{await navigator.share({title:f.title,text:f.title+': free printable guide',url});return}catch(e){if(e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(url);lab.textContent='Link copied'}catch(e){prompt('Copy this link',url);return}
+    setTimeout(()=>{lab.textContent='Share'},2000);
+  }
   $('#sheet').addEventListener('close',()=>{st.b='';writeHash()});
-  $('#sheet').addEventListener('click',e=>{if(e.target===e.currentTarget)return e.currentTarget.close();const lk=e.target.closest('[data-look]');if(lk){viewer(lk.dataset.look,+lk.dataset.n||0);return}const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
+  $('#sheet').addEventListener('click',e=>{if(e.target===e.currentTarget)return e.currentTarget.close();const sb=e.target.closest('[data-share]');if(sb){shareBook(sb);return}const lk=e.target.closest('[data-look]');if(lk){viewer(lk.dataset.look,+lk.dataset.n||0);return}const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
   document.addEventListener('click',e=>{
     if(e.target.closest('#sheet,#viewer'))return;
     const o=e.target.closest('[data-open]');if(o){open(o.dataset.open);return}
