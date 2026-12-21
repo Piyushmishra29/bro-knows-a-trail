@@ -10,5 +10,5 @@ python3 elev.py && python3 photos.py   # photos.py takes hours the first time (p
 docker compose exec -T db psql -q -U trails -d trails -v ON_ERROR_STOP=1 < api.sql
 docker compose exec -T db psql -q -U trails -d trails -v ON_ERROR_STOP=1 < api_sparks.sql
 docker compose exec -T db psql -q -U trails -d trails < perf_123.sql   # speed-ups (#123); after api.sql, which would undo them
-docker compose exec -T db psql -q -U trails -d trails < perf_124.sql   # stored worldwide trail list (#124); rebuilt here after the data changes
+docker compose exec -T db psql -q -U trails -d trails < perf_125.sql   # stored worldwide trail list (#125); rebuilt here after the data changes
 docker compose restart tiles api web

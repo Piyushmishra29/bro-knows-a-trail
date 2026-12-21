@@ -1,4 +1,4 @@
--- #124: the zoomed-out, unfiltered trail list counted, summed and ranked all 311k trails per request (~1.8 s).
+-- #125: the zoomed-out, unfiltered trail list counted, summed and ranked all 311k trails per request (~1.8 s).
 -- Store the worldwide totals and the first 1,000 of each sort order; api.explore serves from them when the map
 -- covers every trail and no filter is set. A change counter on trails is stored with them: after any import the
 -- list falls back to the live query until refresh_explore_world() runs (load.py and build.sh call it).
@@ -45,7 +45,7 @@ CREATE OR REPLACE FUNCTION api.explore(x1 double precision DEFAULT '-180'::integ
 AS $function$
 declare r json;
 begin
- -- zoomed out with no filters: serve the stored worldwide list (#124) if no import has touched trails since it was built
+ -- zoomed out with no filters: serve the stored worldwide list (#125) if no import has touched trails since it was built
  if ids = '' and q = '' and diff = '' and minkm <= 0 and maxkm >= 1e9 and mingain <= 0 and coll = '' and off >= 0 and off + least(lim,100) <= 1000 then
   select json_build_object('total', w.total, 'km', w.km, 'items', coalesce((
            select json_agg(api.card(t) order by k.rk) from explore_world k join trails t on t.id = k.id
