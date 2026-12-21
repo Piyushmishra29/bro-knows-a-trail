@@ -79,6 +79,24 @@ BOOKS = [
 ]
 
 
+# Himalayan valleys, planned Dec 2026 with --append: only trails no earlier book uses, claimed in this order
+def around(lon, lat, r): return lambda x: x["country"] == "India" and km(pt(x), (lon, lat)) <= r
+VALLEYS = [
+    ("valley-parvati", "Parvati valley and Kasol", "Himalayan Valleys", "Above the river at", "Kasol", "the Parvati valley to Malana", "serif", around(77.35, 32.02, 18)),
+    ("valley-manali", "Manali and the side valleys", "Himalayan Valleys", "The walks round", "MANALI", "Hampta, Solang, Jagatsukh and Rumsu", "anton", around(77.17, 32.28, 20)),
+    ("valley-lahaul", "Lahaul", "Himalayan Valleys", "Past the tunnel:", "LAHAUL", "lakes and high dhars", "wide", around(77.0, 32.62, 40)),
+    ("valley-dhauladhar", "The Dhauladhar", "Himalayan Valleys", "Snow above McLeodganj:", "DHAULADHAR", "Triund, Kareri and Indrahar", "anton", around(76.35, 32.27, 22)),
+    ("valley-bir", "Bir Billing and Bara Bhangal", "Himalayan Valleys", "Shepherd passes behind", "BIR", "Bara Bhangal, Jalsu and Sari", "wide", around(76.75, 32.05, 25)),
+    ("valley-tirthan", "Tirthan, Jalori and Seraj", "Himalayan Valleys", "Quiet villages of", "Tirthan", "Jalori, Seraj and the park edge", "serif", around(77.4, 31.6, 30)),
+    ("valley-chamba", "Chamba and Pangi", "Himalayan Valleys", "The far side of Himachal:", "CHAMBA", "Pangi and the Pir Panjal", "anton", around(76.2, 32.7, 45)),
+    ("valley-kullu", "Kullu and Malana", "Himalayan Valleys", "Temple treks of", "KULLU", "Prashar, Bijli Mahadev and Malana", "anton", around(77.15, 31.95, 25)),
+    ("valley-kashmir", "Kashmir valley day hikes", "Himalayan Valleys", "Green", "Kashmir", "Kolahoi, Tosamaidan and Yousmarg", "serif", around(74.95, 34.1, 50)),
+    ("valley-kishtwar", "Kishtwar and Doda", "Himalayan Valleys", "The untouched corner:", "KISHTWAR", "Doda and Bhaderwah", "wide", around(75.75, 33.3, 45)),
+    ("valley-leh", "Leh and the Indus", "Himalayan Valleys", "Day hikes from", "LEH", "Stok, Matho and the Indus valley", "anton", around(77.6, 34.1, 45)),
+    ("valley-munsiyari", "Munsiyari and Darma", "Himalayan Valleys", "Kumaon's far east:", "MUNSIYARI", "Darma and the Panchachuli", "wide", around(80.3, 30.1, 45)),
+]
+
+
 # (country, number of books, [(sort key, slug, title, small, BIG, tail, font) in that sort order: south->north by "lat", west->east by "lon"])
 ABROAD = [
     ("Sri Lanka", 1, [("lat", "sri-lanka", "Sri Lanka", "Tea trails of", "Sri Lanka", "the hill country and the Knuckles", "serif")]),
@@ -109,6 +127,8 @@ ABROAD = [
 
 
 def main():
+    if "--append" in sys.argv:
+        return append(VALLEYS)
     # 1. trails already featured in the 25 state issues
     taken = set()
     for s in R.EDITIONS["India"]:
@@ -169,6 +189,29 @@ def main():
                           state_featured=state_feats, books=out), indent=1))
     for o in out:
         print(f'{o["slug"]:22} {len(o["ids"]):4}  {o["title"]}', file=sys.stderr)
+
+
+def append(books):
+    """Add new books to the frozen plan without touching it: every trail already in a book or featured in a state issue stays taken."""
+    plan = json.load(open("/app/data/series.json"))
+    taken = {i for b in plan["books"] for i in b["ids"]}
+    for s in R.EDITIONS["India"]:
+        r = R.api("print_region", s=s)
+        lst = R.clean_list(r["list"])
+        if len(lst) >= R.MIN_STATE_TRAILS:
+            taken |= {x["id"] for x in R.pick_featured(lst, R.FEATURED)}
+    have = {b["slug"] for b in plan["books"]}
+    idx = R.clean_list(R.api("print_index", cns='{"India"}'))
+    for slug, title, series, sm, big, tail, font, f in books:
+        if slug in have:
+            print(f"keep {slug}", file=sys.stderr); continue
+        members = [x for x in idx if x["id"] not in taken and f(x)]
+        if len(members) < MIN:
+            print(f"skip {slug}: only {len(members)}", file=sys.stderr); continue
+        taken |= {x["id"] for x in members}
+        plan["books"].append(dict(slug=slug, title=title, series=series, headline=[sm, big, tail, font], country="India", ids=sorted(x["id"] for x in members)))
+        print(f"{slug}: {len(members)} trails", file=sys.stderr)
+    print(json.dumps(plan, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":

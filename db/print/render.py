@@ -90,6 +90,30 @@ def unscored_ok(p):
     return ok
 
 
+CLAIMS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "photo_claims.json")
+OWNERS = (json.load(open(CLAIMS_FILE)) if os.path.exists(CLAIMS_FILE) else {}).get("owners", {})
+CLAIMED = set()  # file names this book must not use: another book printed them first (set per book in state_guide)
+
+
+def photo_fn(p):
+    """The Wikimedia file name of a photo, lower case: the same photo has the same name in every book."""
+    page = urllib.parse.unquote(p.get("page") or "")
+    if "File:" in page:
+        return page.split("File:", 1)[1].replace(" ", "_").lower()
+    t = urllib.parse.unquote(p.get("thumb") or "")
+    m = re.search(r"/thumb/[0-9a-f]/[0-9a-f]{2}/([^/]+)/", t) or re.search(r"/[0-9a-f]/[0-9a-f]{2}/([^/]+)$", t)
+    return (m.group(1) if m else t.rsplit("/", 1)[-1]).replace(" ", "_").lower()
+
+
+SKIP_NOW = []  # this book's rejects from cover_skip.json: a title match keeps the photo off every page of the book
+
+
+def claimed(p):
+    if SKIP_NOW and any(k.lower() in (p.get("title") or "").lower() for k in SKIP_NOW):
+        return True
+    return bool(CLAIMED) and re.sub(r"[-_\s]", "", photo_fn(p)) in CLAIMED
+
+
 def keep_reviewed(*trails):
     """Drop photos that did not pass the landscape review (the site's raw photo set has selfies, cars and huts).
     Photos the review never saw (no categories, mostly abroad) get the print-side check instead."""
@@ -102,7 +126,7 @@ def keep_reviewed(*trails):
                 good.add(p["page"])
     for t in trails:
         if t:
-            t["photos"] = [p for p in (t.get("photos") or []) if p.get("page") in good]
+            t["photos"] = [p for p in (t.get("photos") or []) if p.get("page") in good and not claimed(p)]
 
 
 # ---------- photos ----------
@@ -173,7 +197,7 @@ BACK_BAD = re.compile(r"\b(horse|pony|mule|cow|cattle|buffalo|yak|dog|goat|sheep
                       r"tunnel|railway|caves?|devi\d*|mandir|tank|church|paul|mahal|motinagar|lizard|calotes|tempal|rampart|kangla|"
                       r"[a-z]+ (beach|morning) tour|mumbai morning|ramparts?|tanks?|bicycles?|bikes?|cycling|caf[eé]|tables?|granary|steps|stairs|"
                       r"structure|lamps?|street ?lights?|roadside|glide|paraglid\w*|unpacking|biratnagar|dams?|loggias?|apartments?|flats)\b", re.I)
-BAD_PHOTO = re.compile(r"view of earth|\biss0|nasa|\bmap\b|logo|diagram|sign ?board|\bsign\b|board|plaque|inscription|notice|poster|satellite|selfie|portrait|driving|\bcar\b|bus stand"
+BAD_PHOTO = re.compile(r"swings?\b|playground|nature park|pakistan|islamabad|murree|rawalpindi|muzaffarabad|gilgit|skardu|abbottabad|view of earth|\biss0|nasa|\bmap\b|logo|diagram|sign ?board|\bsign\b|board|plaque|inscription|notice|poster|satellite|selfie|portrait|driving|\bcar\b|bus stand"
                        r"|caf[eé]|restaurant|hotel|lobby|interior|inside|\bshop|market|\bmall\b|\broom\b|kitchen|\bfood|dish|thali|menu|office|school|hospital|museum|"
                        r"railway station|airport|wiki loves schools|\bward\b|toilet|parking|traffic|construction|excavator|digger|truck|bulldozer|crane|lorry|jcb|"
                        r"behind bars|\bcage|\bzoo\b|captive|at night|illuminated|\bextent\b|\barmy\b|soldier|personnel|\.png\b|\.svg\b|\.gif\b", re.I)
@@ -781,7 +805,7 @@ def safety_kind(slug):
         return None
     if b["country"] == "Nepal":
         return "Nepal"
-    if b["series"] == "High Altitude" or b["slug"] in ("bhutan", "kyrgyzstan", "china-west", "china-east-tibet"):
+    if b["series"] in ("High Altitude", "Himalayan Valleys") or b["slug"] in ("bhutan", "kyrgyzstan", "china-west", "china-east-tibet"):
         return "High Altitude"
     if any(k in slug for k in ("mumbai", "pune", "kerala", "malnad", "coorg", "deccan")):
         return "monsoon"
@@ -900,6 +924,8 @@ def pick_featured(lst, n):
 
 
 def state_guide(s, trials=False):
+    SKIP_NOW[:] = COVER_SKIP.get(s, [])
+    CLAIMED.clear(); CLAIMED.update(re.sub(r"[-_\s]", "", fn) for fn, o in OWNERS.items() if o != s)
     book = SERIES.get(s)
     if book:
         import storycover
@@ -929,7 +955,7 @@ def state_guide(s, trials=False):
                 t_["card"]["region"] = re.sub(r"\s+,", ",", t_["card"]["region"])
     keep_reviewed(*trails.values())
 
-    picks = [p for p in (COVERS.get("states", {}).get(s) or []) if not BAD_PHOTO.search((p.get("title") or "") + p["thumb"])]
+    picks = [p for p in (COVERS.get("states", {}).get(s) or []) if not BAD_PHOTO.search((p.get("title") or "") + p["thumb"]) and not claimed(p)]
     if not picks:
         # series books: the best-scored landscape among all the featured trails' photos, not just the first trail's
         seen = set(); pool = []
@@ -1067,7 +1093,7 @@ def state_guide(s, trials=False):
         if not ph and c.get("start"):
             # no photo of the trail itself: a reviewed photo of a place on or near it, with its own credit
             for q in api("print_near_photos", lon=c["start"][0], lat=c["start"][1], km=8, n=6) or []:
-                if q["thumb"] not in used_thumbs and not BAD_PHOTO.search((q.get("title") or "") + q["thumb"]) and (q.get("reviewed") or unscored_ok(q)):
+                if q["thumb"] not in used_thumbs and not claimed(q) and not BAD_PHOTO.search((q.get("title") or "") + q["thumb"]) and (q.get("reviewed") or unscored_ok(q)):
                     ph, caption = q, f"Near the trail: {poi_name(q['name'])}"
                     break
         if ph:
@@ -1100,7 +1126,7 @@ def state_guide(s, trials=False):
     for t2 in list(trails.values()):
         st0 = ((t2 or {}).get("card") or {}).get("start")
         if st0:
-            pool += [q for q in (api("print_near_photos", lon=st0[0], lat=st0[1], km=20, n=15) or []) if q.get("reviewed") or unscored_ok(q)]
+            pool += [q for q in (api("print_near_photos", lon=st0[0], lat=st0[1], km=20, n=15) or []) if not claimed(q) and (q.get("reviewed") or unscored_ok(q))]
     seen = set(); pool = [p for p in pool if not (p["thumb"] in seen or seen.add(p["thumb"]))]
     pool_all = list(pool)
     # only scenery: a landscape word in the title, or a photo the site's review scored well
