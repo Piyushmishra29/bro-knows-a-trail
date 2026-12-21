@@ -143,34 +143,6 @@ def forts(R, ctx):
             f'<i>of India, shaped by monsoon, desert ridge and tide</i></div>{lines_html(ctx["lines"], "bottom")}{cr}{ft}')
 
 
-def glaciers(R, ctx):
-    """Refined NatGeo-inspired cover: natural OcSerif GLACIERS tucked lightly into the twilight Khumbu sky."""
-    import base64, io
-    lg, strap, cr, ft = common(R, ctx, logo_w=104, logo_top=14, centred=True)
-    bg_path = "/app/data/glaciers_cover_bg.jpg"
-    fg_path = "/app/data/glaciers_cover_fg.png"
-    bg_uri = fg_uri = ""
-    try:
-        raw_bg = fit(Image.open(bg_path).convert("RGB"), W, H, .5, .5)
-        graded = R.film.grade(raw_bg, vignette=.10, fade_top=.38, fade_bottom=.84)
-        bg_uri = R.film.to_uri(graded, 88)
-        alpha = Image.open(fg_path).convert("RGBA").split()[3].resize((W, H), Image.LANCZOS)
-        fg_im = graded.convert("RGBA")
-        fg_im.putalpha(alpha)
-        buf = io.BytesIO()
-        fg_im.save(buf, format="PNG", compress_level=6)
-        fg_uri = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
-    except Exception as e:
-        import sys
-        sys.stderr.write(f"[WARN] glaciers cover fallback: {e}\n")
-    return (f'<img class="oc-bg" src="{bg_uri}">'
-            f'<div class="g-eyebrow">The Third Pole</div>'
-            f'<div class="g-title">GLACIERS</div>'
-            + (f'<img class="oc-fg" src="{fg_uri}">' if fg_uri else "")
-            + f'<div class="g-sub"><i></i><span>Of the Himalaya</span><i></i></div>'
-            f'{strap}{lg}{lines_html(ctx["lines"], "cols")}{cr}{ft}')
-
-
 def lakes(R, ctx):
     """Mirror-horizon minimalist cover: light Fraunces + italic gold serif over calm upper third."""
     lg, strap, cr, ft = common(R, ctx, logo_w=104, logo_top=14, centred=True)
@@ -740,7 +712,7 @@ def _sky_mask(a, is_sky, upto):
 
 
 def vint(word, font, colour, wy, kicker, head, deck, width=186, grade="kodak", zoom=1.0, fx=.5, fy=.5, mask=None,
-         ink=CREAM, deck_at="bottom", lines_at="row", track=0.0):
+         ink=CREAM, deck_at="bottom", lines_at="row", track=0.0, fade=.8, text=None):
     """Vintage National Geographic family: one photograph on film stock, one word laid into it, a story in the corner."""
     def design(R, ctx):
         lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=84, centred=True, logo_top=14)
@@ -768,12 +740,16 @@ def vint(word, font, colour, wy, kicker, head, deck, width=186, grade="kodak", z
                 al *= _sky_mask(a, mask, ty + t.height + 2)
             a = a * (1 - al[..., None]) + np.array(colour, np.float32) * al[..., None]
             a = _vintage(a, **GRADES[grade])
-            page = _fade(Image.fromarray(np.asarray(a).clip(0, 255).astype(np.uint8)), top=.4, bottom=.8, frac=.3)
+            if text:  # a dark-text cover: the foot of the page fades into the paper instead of into shadow
+                r_ = np.clip((np.arange(H, dtype=np.float32) / H - .66) / .2, 0, 1)[:, None, None] * .86
+                a = np.asarray(a, np.float32) * (1 - r_) + np.array([236, 224, 198], np.float32) * r_
+            page = _fade(Image.fromarray(np.asarray(a).clip(0, 255).astype(np.uint8)), top=.4, bottom=fade, frac=.3)
             uri = R.film.to_uri(page, 88)
         lines = "".join(f'<li><b>{esc(t)}</b><span>{esc(sub)}</span></li>' for t, sub in ctx["lines"][:3])
+        tx_ = f' style="color:{text};border-color:{text}"' if text else ""; kc_ = ' style="color:#8A3A1C"' if text else ""
         return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
-                f'<div class="vs {deck_at}"><p class="k">{esc(kicker)}</p><div class="hd">{esc(head)}</div><p>{esc(deck)}</p></div>'
-                f'<ul class="oc-lines vl {lines_at}">{lines}</ul>{cr}{ft}')
+                f'<div class="vs {deck_at}"{tx_}><p class="k"{kc_}>{esc(kicker)}</p><div class="hd">{esc(head)}</div><p>{esc(deck)}</p></div>'
+                f'<ul class="oc-lines vl {lines_at}"{tx_}>{lines}</ul>{cr}{ft}')
     design.__name__ = "vint"
     return design
 
@@ -939,17 +915,6 @@ CSS = r'''
 .oc-forts .oc-lines.bottom{left:12mm;right:12mm;bottom:22mm;display:flex;gap:8mm}
 .oc-forts .oc-lines.bottom li{flex:1;margin:0;border-top:.5mm solid #F2A91E;padding-top:1.6mm}
 
-/* glaciers: refined OcSerif with subtle Khumbu ridge overlap */
-.oc-glaciers .oc-bg{z-index:1}
-.oc-glaciers .g-eyebrow{position:absolute;left:0;right:0;top:84mm;text-align:center;font:normal 18pt OcSerifI;color:#F2A91E;letter-spacing:.03em;z-index:2}
-.oc-glaciers .g-title{position:absolute;left:0;right:0;top:95mm;text-align:center;font:normal 86pt/.9 OcSerif;letter-spacing:.05em;padding-left:.05em;color:#F4ECD8;z-index:2}
-.oc-glaciers .oc-fg{position:absolute;left:0;top:0;width:210mm;height:297mm;object-fit:cover;z-index:3;pointer-events:none}
-.oc-glaciers .g-sub{position:absolute;left:28mm;right:28mm;top:131mm;display:flex;align-items:center;gap:4.5mm;z-index:4}
-.oc-glaciers .g-sub i{flex:1;height:.22mm;background:rgba(244,236,216,.72);display:block}
-.oc-glaciers .g-sub span{font:700 7.6pt Montserrat;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#F4ECD8;white-space:nowrap}
-.oc-glaciers .oc-logo,.oc-glaciers .oc-strap,.oc-glaciers .oc-lines,.oc-glaciers .oc-cr,.oc-glaciers .oc-ft{z-index:4}
-.oc-glaciers .oc-lines.cols{left:12mm;right:12mm;bottom:23mm;display:flex;gap:6mm;border-top:.22mm solid rgba(244,236,216,.5);padding-top:2mm}
-.oc-glaciers .oc-lines.cols li{flex:1;text-align:center;margin:0}
 
 /* lakes: mirror-horizon minimalist */
 .oc-lakes .lk-head{position:absolute;left:16mm;right:16mm;top:46mm;text-align:center}
@@ -1126,7 +1091,7 @@ CSS = r'''
 .oc-vint .vs p{font:500 8.2pt/1.4 Montserrat;margin:0}
 .oc-vint .vl{right:12mm;bottom:31mm;width:46mm;text-align:right;color:#F7F1E4}
 .oc-vint .vl.top{top:34mm;bottom:auto}
-.oc-vint .vl li{border-top:.25mm solid rgba(247,241,228,.8);padding-top:1.6mm}
+.oc-vint .vl li{border-top:.25mm solid currentColor;padding-top:1.6mm}
 '''
 
 
@@ -1189,3 +1154,12 @@ _series_photos()
 PHOTOS["bird-sanctuaries-india"] = {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Dawn_at_Bharatpur.jpg/1920px-Dawn_at_Bharatpur.jpg", "page": "https://commons.wikimedia.org/wiki/File:Dawn_at_Bharatpur.jpg", "title": "Dawn at Bharatpur", "author": "Nagarjun", "license": "CC BY 2.0", "source": "Wikimedia Commons"}
 DESIGNS["bird-sanctuaries-india"] = vint("WETLANDS", "light", (236, 132, 82), 30, "Bird sanctuaries of India", "Dawn at Bharatpur",
     "From Bharatpur to Vedanthangal: the wetlands where India's birds come to winter", grade="kodak", fx=.42)
+
+# boulder editions: Hampi and Ramanagara
+PHOTOS["hampi-hikes-ruins"] = {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Hampi%2C_Karnataka%2C_India_1.jpg/1920px-Hampi%2C_Karnataka%2C_India_1.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hampi,_Karnataka,_India_1.jpg", "title": "Virupaksha gopuram over the Manmatha tank, Hampi", "author": "Naveen R Gowda", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"}
+PHOTOS["_ramanagara_photo_unused"] = {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Ramadevara_Betta_Hill_%281%29%2C_Karnataka.png/1920px-Ramadevara_Betta_Hill_%281%29%2C_Karnataka.png", "page": "https://commons.wikimedia.org/wiki/File:Ramadevara_Betta_Hill_(1),_Karnataka.png", "title": "Ramadevara Betta, Ramanagara", "author": "Srishti Sethi", "license": "CC BY-SA 4.0", "source": "Wikimedia Commons"}
+PHOTOS["ramanagara-boulders-hikes"] = PHOTOS["raman-daniell"] = {"thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/South_view_of_Sewandroog_%28South_view_of_Sewan-Droog%29_%28cropped%29.jpg/1920px-South_view_of_Sewandroog_%28South_view_of_Sewan-Droog%29_%28cropped%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:South_view_of_Sewandroog_(South_view_of_Sewan-Droog)_(cropped).jpg", "title": "South view of Sewandroog (South view of Sewan-Droog) (cropped)", "author": "John William Edy / After Robert Hyde Colebrooke", "license": "Public domain", "source": "Wikimedia Commons"}
+DESIGNS["hampi-hikes-ruins"] = vint("HAMPI", "soft", (236, 168, 72), 34, "Hikes, lakes and ruins", "The city of victory",
+    "Matanga at dawn, Anjanadri's steps, Sanapur lake and the boulders of the Tungabhadra", width=176, grade="kodak", fx=.5, fy=.4, mask=_BLUE)
+DESIGNS["ramanagara-boulders-hikes"] = vint("RAMANAGARA", "condensed", (70, 44, 28), 30, "Boulders and hikes", "The great rocks of the south",
+    "Savandurga in a 1790s engraving, and the granite hills an hour from Bengaluru", grade="sepia", fx=.5, fy=.5, zoom=1.1, ink="#3A2A1C", fade=0, text="#2E2118")

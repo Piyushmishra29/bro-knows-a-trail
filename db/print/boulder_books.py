@@ -448,6 +448,15 @@ def build(mode):
     # Page 1: bespoke cover per book!
     cov_u, cov_pm = load_local("cover", f"Cover · {short}", max_px=2000, vignette=.06)
     p1 = render_hampi_cover(cov_u, cov_pm) if mode == "hampi" else render_ramanagara_cover(cov_u, cov_pm)
+    import onecover
+    oslug = "hampi-hikes-ruins" if mode == "hampi" else "ramanagara-boulders-hikes"
+    if onecover.has(oslug) and onecover.PHOTOS.get(oslug):  # vintage one-off cover
+        oph = onecover.PHOTOS[oslug]
+        cr.items[:] = [it for it in cr.items if not str(it[0]).startswith("Cover")]
+        cr.add(oph, f"Cover · {short}"); cr.items.insert(0, cr.items.pop())
+        p1 = onecover.cover(R, oslug, dict(thumb=oph["thumb"], credit=R.credit_line(oph), url=f"{R.SITE}/", foot="Free edition",
+                                           strap="Special edition · Boulder country", region="Karnataka",
+                                           lines=[(re.sub(r"[\s_]+", " ", x["name"]).strip(), f'{x["length_km"]:.1f} km · {x.get("difficulty") or "trail"}' if x.get("length_km") else (x.get("difficulty") or "Trail")) for x in trails[:3]]))
 
     # Dynamic TOC (19 pages)
     toc = [
@@ -687,7 +696,7 @@ def build(mode):
         f'</section>'
     )
 
-    css = (storycover.CSS + W.CSS + CSS).replace("APPDIR", R.HERE).replace("PAPERURI", R.film.paper_uri(R.CACHE))
+    css = (storycover.CSS + W.CSS + CSS + __import__('onecover').CSS).replace("APPDIR", R.HERE).replace("PAPERURI", R.film.paper_uri(R.CACHE))
     html = R.page_doc(cfg["book_title"], p1 + p2 + p3 + p4 + "".join(ch_pages) + "".join(h_pages) + p14 + p15 + p16 + p17 + p18 + back, magpages.CSS3 + css)
     return R.to_pdf(html)
 
