@@ -3,7 +3,7 @@
  "series": "Weekends",
  "title": "Weekends from Chennai",
  "kicker": "Pallava stone, Dutch and French towns, a lagoon of flamingos and a holy mountain, out along the coast and into the plains",
- "state": "Tamil Nadu, with Puducherry and a corner of Andhra",
+ "state": "Tamil Nadu and Puducherry",
  "cover_lines": [
   [
    "12 escapes",
@@ -348,5 +348,14 @@
    "10": "10:6",
    "0": "0:116"
   }
- }
+ },
+ "cover_head": [
+  "Out of the city:",
+  "CHENNAI",
+  "anton"
+ ],
+ "cover_family": "frame",
+ "cover_short": "12 escapes",
+ "cover_tag": "two weekend plans",
+ "cover_kind": "Weekend escapes"
 }

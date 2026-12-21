@@ -108,20 +108,21 @@ def hexrgb(h):
 
 
 def cover(R, ctx):
-    """ctx: pid, issue, short, kind, state, thumb, credit, lines [(name, note, page)], url, tag"""
+    """ctx: pid, issue, short, kind, state, thumb, credit, lines [(name, note, page or None)], url, tag;
+    optional series (strap label), head (small, BIG, font) and family, for books outside Wild India (the special editions)"""
     pid, issue, short = ctx["pid"], ctx["issue"], ctx["short"]
-    small, big, font = HEAD.get(pid, ("The wild side of", short.upper(), "anton"))
+    small, big, font = ctx.get("head") or HEAD.get(pid, ("The wild side of", short.upper(), "anton"))
     im = R.photo_img(ctx["thumb"], 1400) if ctx.get("thumb") else None
     zones, accent = SC.analyse(im) if im is not None else ({(r, c): (0.1, .4, np.array([60, 50, 40])) for r in ("top", "mid", "bottom")
                                                             for c in ("left", "centre", "right")}, None)
-    fam = family(issue, zones)
+    fam = ctx.get("family") or family(issue, zones)
     where, side, _ = SC.placement(zones)
     vivid = accent and (max(hexrgb(accent)) - min(hexrgb(accent))) > 110
-    strap = (f'<div class="wc-strap"><span>Wild India · No. {issue:02d}</span><span>{esc(ctx["kind"])} · {esc(ctx["state"])}</span>'
+    strap = (f'<div class="wc-strap"><span>{esc(ctx.get("series", "Wild India"))} · No. {issue:02d}</span><span>{esc(ctx["kind"])} · {esc(ctx["state"])}</span>'
              f'<span>{esc(R.EDITION)}</span></div>')
-    lines = "".join(f'<li><b>{esc(n)}</b><span>{esc(note)}{" · " if note else ""}p.&nbsp;{p}</span></li>' for n, note, p in ctx["lines"])
+    lines = "".join(f'<li><b>{esc(n)}</b><span>{esc(note)}{" · " if note and p else ""}{f"p.&nbsp;{p}" if p else ""}</span></li>' for n, note, p in ctx["lines"])
     credit = f'<p class="wc-cr">{ctx["credit"]}</p>' if ctx.get("credit") else ""
-    foot = f'<div class="wc-ft"><span>{esc(ctx["url"].replace("https://", ""))}</span><span>Free field guide</span></div>'
+    foot = f'<div class="wc-ft"><span>{esc(ctx["url"].replace("https://", ""))}</span><span>{esc(ctx.get("foot", "Free field guide"))}</span></div>'
 
     def headline(colour, avail, align="left", cap=150, tail=True):
         fs = max(big_size(big, font, avail, cap), {"serif": 60, "wide": 34}.get(font, 50))

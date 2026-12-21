@@ -145,6 +145,13 @@ def place_book(name, issue=1):
           + (f'<p class="cr">{R.credit_line(cov_ph)}</p>' if cov_ph else "")
           + f'<div class="ft"><span>{esc(R.EDITION)} · free edition</span><span>{esc(url.replace("https://", ""))}</span></div></section>')
 
+    if b.get("cover_head") and cov_ph:  # a cover of its own, from the same family as the Wild India covers
+        import wildcover
+        p1 = wildcover.cover(R, {"pid": None, "issue": issue, "short": b.get("cover_short", title), "kind": b.get("cover_kind", series),
+                                 "state": b["state"], "thumb": cov_ph["thumb"], "credit": R.credit_line(cov_ph),
+                                 "lines": [(a2, s2, None) for a2, s2 in b["cover_lines"]], "url": url, "tag": b.get("cover_tag", "free edition"),
+                                 "series": series, "foot": "Free edition", "head": tuple(b["cover_head"]), "family": b.get("cover_family")})
+
     # editor
     ed_u, ed_ph = take(1, "From the editor", 1400, pick=P.get("editor"), vignette=.06)
     if not ed_u:
@@ -231,7 +238,7 @@ def place_book(name, issue=1):
 
     css = (W.CSS + CSS).replace("APPDIR", R.HERE).replace("PAPERURI", R.film.paper_uri(R.CACHE))
     return R.to_pdf(R.page_doc(f"{title} · Bro Knows A Trail", p1 + p2 + p3 + p4 + "".join(ppages) + "".join(fpages) + p_walk + p_safe + cred + back,
-                               magpages.CSS3 + css))
+                               magpages.CSS3 + css + (__import__("wildcover").CSS if b.get("cover_head") else "")))
 
 
 if __name__ == "__main__":
