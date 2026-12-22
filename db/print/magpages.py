@@ -675,6 +675,7 @@ def story_bits(R, t, c, near):
         body = plain_summary(R, c)
     box = ""
     st = R.re.sub(r"^landmark along/near this route\s*[—–-]\s*", "", t.get("story") or "", flags=R.re.I)
+    if t.get("wiki_title") == "Jeju Olle Trail" and "Korea" not in str(c.get("country")): st = ""  # its sister trail in Korea, not this one
     dull = R.re.compile(r"\bpopulation\b|\bcensus\b", R.re.I)  # a district's headcount is no story
     if dull.search(st): st = ""
     near = [n for n in near if not dull.search(n.get("story") or "")]

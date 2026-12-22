@@ -401,8 +401,13 @@ def bro_tip(t):
     return '<div class="tip"><h5>Bro tip</h5><ul>' + "".join(f"<li>{esc(x)}</li>" for x in tips[:3]) + "</ul></div>"
 
 
+CLICHE = re.compile(r"\bnestled\b|breathtaking|hidden gem|must[- ](?:visit|see)|paradise for|stunning natural beauty", re.I)
+
+
 def pull_and_body(text, body_len=300):
     text = (text or "").strip()
+    if CLICHE.search(text):  # brochure sentences go; the page falls back to the plain facts when nothing is left
+        text = " ".join(x for x in re.split(r"(?<=[.!?])\s+", text) if not CLICHE.search(x))
     m = re.match(r"(.{30,150}?[.!?])\s+(.*)", text, re.S)
     if not m:
         return "", trim(text, body_len)
@@ -635,7 +640,8 @@ def facts_html(t, compact=False):
     on = [f"{n} {w}{'s' if n > 1 else ''}" for n, w in ((t.get("water_count") or 0, "water point"), (t.get("camp_count") or 0, "camp"), (t.get("viewpoint_count") or 0, "viewpoint")) if n]
     if on: rows.append(("On the way", " · ".join(on)))
     if acc.get("mode") or t.get("permit_likely"):
-        rows.append(("Permit", acc.get("mode") or "Likely. Ask the park office first"))
+        mode = acc.get("mode") or "Likely. Ask the park office first"
+        rows.append(("Permit", mode.split(", or ")[0] if compact else mode))
     if compact:
         rows = rows[:6]
     return '<dl class="facts">' + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows) + "</dl>"
