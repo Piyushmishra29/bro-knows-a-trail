@@ -1,0 +1,1106 @@
+{
+  "thermal-japan-onsen": {
+    "series": "Cold Plunge & Hot Steam", "vol": "03", "no": "03",
+    "title": "Cold Plunge & Hot Steam: Japan Mountain Onsen",
+    "short": "Japan Onsen",
+    "cover_mode": "vint",
+    "vint": {"word": "ONSEN", "font": "serif", "colour": [176, 58, 38], "wy": 30, "kicker": "Cold Plunge & Hot Steam · Vol. 03", "head": "Volcanic steam beneath cedar snow", "deck": "Kamikochi, Hakone, Kusatsu and Nagano’s alpine bath valleys", "width": 168, "grade": "kodak"},
+    "kicker": "Cold Plunge & Hot Steam · Vol. 03 · Japanese Alps",
+    "deck": "Cedar-rimmed outdoor rotenburo baths steaming against winter snow walls along Nagano, Gifu and Hakone volcano trails.",
+    "ed_h": "Trade muddy boots for steaming hinoki wood before sunset",
+    "ed_p1": "Japan elevates trail recovery into quiet poetry. Descend a steep volcanic ridge in Nagano or Hakone as cedar smoke drifts upward, step into a mineral-rich outdoor rotenburo overlooking autumn maples and let mountain tension dissolve.",
+    "ed_p2": "This 19-page bathing atlas plots real Postgres trails across central Honshu’s volcanic spine, pairing onsen etiquette, alpine huts, mineral chemistry and seasonal hiking windows.",
+    "kpis": [["458", "Honshu mountain tracks"], ["38–42 °C", "rotenburo bath temp"], ["Oct–Apr", "prime steam season"], ["3,000+", "Japanese onsen towns"], ["4", "thermal valleys"], ["100%", "soak-clean etiquette"]],
+    "seasons": [2,2,2,1,1,0,0,0,1,2,2,2],
+    "champ_h": "Rinse thoroughly before entering and keep towels out of water",
+    "champ_p": "Every Japanese onsen treats mineral bathwater as shared sanctuary. Scrub cleanly at low wooden stools before stepping into the pool, fold your small modesty towel cleanly on your head and speak in gentle whispers.",
+    "chapters": [
+      ["Kusatsu & Joshinetsu", "Chapter 01 · Acidic sulphur terraces"],
+      ["Kamikochi & Okuhida", "Chapter 02 · Snow-walled alpine baths"],
+      ["Hakone & Mount Fuji", "Chapter 03 · Caldera steam trails"],
+      ["Shibu & Jigokudani", "Chapter 04 · Snow-monkey valleys"]
+    ],
+    "heroes": [
+      ["Kusatsu Yubatake", "Gunma · Steaming wooden mineral troughs"],
+      ["Okuhida Rotenburo", "Gifu · Open-air pools in winter pines"],
+      ["Hakone Owakudani", "Kanagawa · Active caldera fumaroles"],
+      ["Jigokudani Gorge", "Nagano · Macaques bathing in steam"]
+    ],
+    "culture": [
+      ["Pre-soak washing ritual", "Always sit neatly on the stool beside shower stalls, lather thoroughly and rinse every trace of soap before approaching mineral pools."],
+      ["Tattoo awareness", "Check each ryokan’s tattoo policy ahead; many rural outdoor valley pools welcome visitors warmly or sell small cover patches."],
+      ["Cotton yukata evenings", "Stroll cobblestone bath-town lanes post-soak in crisp cotton yukata and wooden geta while sulphur mist curls overhead."],
+      ["Hydrate between rounds", "High mineral heat accelerates dehydration swiftly — sip cool green tea or barley tea between gentle ten-minute dips."]
+    ],
+    "itins": [
+      ["Classic · 3 Days", "Nagano & Snow Monkeys", "Shibu Onsen nine-bath stroll → cedar-trail walk to Jigokudani → quiet mountain ryokan soak.", "Winter magic"],
+      ["Alpine · 3 Days", "Kamikochi to Okuhida", "Clear Azusa river valley hike → tunnel over to open-air Hirayu and Shin-Hotaka steam pools.", "Oct maple gold"],
+      ["Weekend · 2 Days", "Hakone Caldera Loop", "Old Tokaido cedar road → Owakudani steam vents → lakeside sunset shrine → warm soak.", "Easy from Tokyo"],
+      ["Town Walk", "Kusatsu Steam Circuit", "Stroll emerald sulphur streams through Sainokawara Park to vast open-air riverside baths.", "Carry spare socks"]
+    ],
+    "wl_box_h": "Japanese macaques & alpine serow",
+    "wl_box_p": "Snowy thermal canyons host famous bathing snow monkeys, shaggy Japanese serow stepping carefully across steep cedar slopes and bright green-backed tits in autumn foliage.",
+    "rules": [["Zero swimsuits in communal baths", "Traditional onsen run nude and gender-separated unless explicitly signed mixed or swimsuit."], ["Tie long hair cleanly up", "Keep hair dry and clear of shared mineral bathwater."], ["No phones or cameras inside", "Respect absolute privacy across every indoor and outdoor bathing enclosure."], ["Test sulphur heat gently", "Kusatsu’s natural springs run extremely hot; ease in slowly up to knees first."], ["Watch icy winter boardwalks", "Freezing steam glazes stone approaches fast around dusk."], ["Stay off active fumarole zones", "Follow Hakone gas-alert signs strictly when volcanic plumes rise."]],
+    "sos": [["119", "Ambulance & fire"], ["110", "Japan police"], ["JMA", "Volcanic advisories"]],
+    "back_h": "Cedar mist.<br>Volcanic quiet.", "back_s": "Outdoor rotenburo trails, caldera steam and alpine bath towns across Japan.",
+    "url_path": "/trails/"
+  },
+  "thermal-nordic-saunas": {
+    "series": "Cold Plunge & Hot Steam", "vol": "04", "no": "04",
+    "title": "Cold Plunge & Hot Steam: Nordic Fjord Saunas & Ice Swims",
+    "short": "Nordic Saunas",
+    "cover_mode": "story_airy",
+    "story": ["Heat and fjord ice", "NORDIC", "Sweden & Norway · Cold & Hot Vol. 04", "wide"],
+    "kicker": "Cold Plunge & Hot Steam · Vol. 04 · Scandinavia",
+    "deck": "Floating cedar sauna rafts, icy wooden lake ladders and crackling birch stoves woven along Scandinavia’s quiet lakes and fjords.",
+    "ed_h": "Step straight out of eighty-five degrees into mirror-black ice",
+    "ed_p1": "Across Norway and Sweden, cold-water bathing is never an endurance stunt — it is a joyful weekly gathering. Heat up inside a timber sauna overlooking misty pine islands, descend a frosty wooden ladder into 3 °C water and climb back laughing into cedar warmth.",
+    "ed_p2": "This 19-page contrast-therapy atlas plots real Postgres lake and fjord trails across southern Scandinavia, uniting sauna etiquette, safe winter dipping and floating bathhouse lore.",
+    "kpis": [["2,147", "lakes & forest trails"], ["80–90 °C", "cedar sauna heat"], ["2–8 °C", "icy fjord plunge"], ["Oct–Apr", "crisp contrast peak"], ["4", "Nordic corridors"], ["100%", "ladder-safe ethic"]],
+    "seasons": [2,2,2,1,1,1,1,1,2,2,2,2],
+    "champ_h": "Three calm rounds beat one heroic freeze",
+    "champ_p": "Alternate 10–12 minutes of gentle steam with 30–60 seconds of calm immersion focusing purely on slow exhales. Rewarm naturally between rounds with warm wool socks and lingonberry tea.",
+    "chapters": [
+      ["Oslo Fjord Floating Baths", "Chapter 01 · Harbour cedar rafts"],
+      ["Swedish West Coast Rocks", "Chapter 02 · Granite kallbadhus piers"],
+      ["Värmland & Pine Lakes", "Chapter 03 · Wood-fired forest cabins"],
+      ["Dalarna & Winter Ice Holes", "Chapter 04 · Silent frozen bays"]
+    ],
+    "heroes": [
+      ["Oslo Fjord Sauna Raft", "Bjørvika · Steam facing crisp fjord dusk"],
+      ["Granite Bathhouse Pier", "Bohuslän · Timber steps over dark sea"],
+      ["Forest Lake Jetty", "Värmland · Wood-fired pine shore"],
+      ["Frozen Bay Dip", "Dalarna · Cleared hole in mirror ice"]
+    ],
+    "culture": [
+      ["Sit on your towel", "Always spread a clean cotton towel beneath yourself and your feet on hot wooden sauna benches."],
+      ["Book floating slots ahead", "Harbour and village saunas release timed communal bookings online — arrive ten minutes early to warm calmly."],
+      ["Wool hat & slip-on shoes", "Frost-covered jetties numb bare soles instantaneously; bring wool beanies and rubber slides for winter ladders."],
+      ["Gentle steam water", "Pour ladles of clean freshwater slowly over stones — never throw sea salt water onto stove elements."]
+    ],
+    "itins": [
+      ["City · 2 Days", "Oslo Fjord & Nordmarka", "Morning pine forest loop → afternoon floating harbour sauna → crisp dusk fjord dip.", "Year-round joy"],
+      ["Coast · 3 Days", "West Sweden Kallbadhus", "Granite island walks linking historic wooden pier bathhouses along Bohuslän.", "Check wind swell"],
+      ["Cabin · 3 Days", "Värmland Wood-Stove", "Chop dry birch, fire lakeside sauna by hand and listen to quiet loon calls over twilight water.", "Pure stillness"],
+      ["Winter · 2 Days", "Dalarna Frozen Lakes", "Cross-country ski or snowshoe loop ending beside a freshly cut ice-dip ladder.", "Never dip alone"]
+    ],
+    "wl_box_h": "Quiet forest lakes & coastal gulls",
+    "wl_box_p": "Look across misty morning lakes for black-throated divers calling cleanly, moose stepping quietly between birch trunks and grey seals resting on outer granite skerries.",
+    "rules": [["Never cold-plunge alone", "Always keep a calm buddy standing directly at the ladder edge during icy winter dips."], ["Skip diving headfirst", "Cold shock triggers sudden gasping and dangerous disorientation in near-freezing water."], ["Leave ladders ice-free", "Verify non-slip steps and clear exit handles before descending into deep fjord water."], ["Rewarm slowly post-dip", "Swap immediately into dry wool layers before stepping outdoors into brisk Nordic wind."], ["Respect quiet hours", "Communal morning saunas prize serene silence over loud chatter."], ["Check thin ice flags", "Stay strictly inside cleared swimming holes marked by local sauna hosts."]],
+    "sos": [["112", "Nordic emergency"], ["113", "Norway medical"], ["1177", "Sweden health line"]],
+    "back_h": "Birch steam.<br>Dark mirror ice.", "back_s": "Floating fjord saunas, granite piers and quiet forest lakes across Scandinavia.",
+    "url_path": "/trails/"
+  },
+  "thermal-alpine-tarns": {
+    "series": "Cold Plunge & Hot Steam", "vol": "05", "no": "05",
+    "title": "Cold Plunge & Hot Steam: Swiss & Austrian Thermal Alps",
+    "short": "Alpine Thermal",
+    "cover_mode": "vint",
+    "vint": {"word": "ENGADIN", "font": "wide", "colour": [168, 56, 38], "wy": 29, "kicker": "Cold Plunge & Hot Steam · Vol. 05", "head": "Mineral stone and ice mirrors", "deck": "Vals, Engadin lakes, Leukerbad and icy high alpine tarns", "width": 168, "grade": "clean"},
+    "kicker": "Cold Plunge & Hot Steam · Vol. 05 · Switzerland & Austria",
+    "deck": "Architectural quartzite thermal baths paired with brisk high-altitude dips inside turquoise glacial lakes across the Alps.",
+    "ed_h": "High-altitude silence poured into grey Valser quartzite",
+    "ed_p1": "Nowhere pairs severe alpine peaks with restorative warmth quite like Switzerland and Tyrol. Spend morning hiking above 2,200 m beside electric-blue glacial lakes, then drop down to soak beneath soaring stone arches fed straight by 30 °C mineral springs.",
+    "ed_p2": "This 19-page alpine guide maps real Postgres trails across Engadin, Graubünden and Tyrol, uniting cold-tarn swims, iconic thermal architecture and serene mountain recovery.",
+    "kpis": [["10,833", "mapped alpine paths"], ["30–36 °C", "mineral spring baths"], ["6–14 °C", "high-tarn water temp"], ["Jun–Oct", "tarn-swim window"], ["4", "thermal valleys"], ["100%", "alpine serenity"]],
+    "seasons": [1,1,1,1,1,2,2,2,2,2,1,1],
+    "champ_h": "Pair brisk summer lake hikes with rainy-day thermal baths",
+    "champ_p": "Alpine weather turns abruptly cloudy in afternoon; save architectural indoor-outdoor mineral baths like Vals or Leukerbad for mist-filled evenings when peaks vanish behind steam.",
+    "chapters": [
+      ["Vals & Graubünden Stone", "Chapter 01 · Quartzite springs & cols"],
+      ["Upper Engadin Lakes", "Chapter 02 · Sils, Silvaplana & larch"],
+      ["Leukerbad & Valais", "Chapter 03 · Cliff-walled hot springs"],
+      ["Tyrol & Aqua Dome", "Chapter 04 · Ötztal high bowls"]
+    ],
+    "heroes": [
+      ["Valser Valley Mist", "1,252 m · Quartzite cliffs & quiet steam"],
+      ["Engadin Tarn Mirror", "1,800 m · Turquoise glacial lake shore"],
+      ["Leukerbad Wall", "Valais · Towering limestone cirque"],
+      ["Ötztal Alpine Bowls", "Tyrol · Suspended warm sky pools"]
+    ],
+    "culture": [
+      ["Silent bath architecture", "Iconic Swiss mineral baths restrict phone photography and loud voices — soak fully immersed in water acoustics and stone light."],
+      ["Larch-gold October magic", "Mid-October lights Engadin hillsides blaze-gold against fresh white summit snow — magical timing for crisp dips and warm baths."],
+      ["Book thermal slots early", "Small architectural baths cap guest numbers daily; reserve twilight sessions ahead during peak ski and summer months."],
+      ["Rösti & herbal infusions", "Pair brisk glacial dips with warming alpine herb teas (Alpenkräuter) and crisp buckwheat cakes."]
+    ],
+    "itins": [
+      ["Design · 2 Days", "Vals Valley & Quartzite", "Morning alpine meadow walk above Vals → twilight outdoor thermal soak under drifting mist.", "Reserve ahead"],
+      ["Lakes · 3 Days", "Engadin High Mirrors", "Link Lake Sils, Silvaplana and Staz forest moorland swimming holes in sunny autumn.", "Crisp water"],
+      ["Wall · 2 Days", "Leukerbad Thermal Gorge", "Climb Gemmi Pass footpath overlooking limestone cliffs → warm mineral spring recovery.", "Cable-car bailout"],
+      ["Tyrol · 3 Days", "Ötztal Peaks & Basins", "Full high-alpine glacier view hike followed by evening soaking under starlit Dolomite skies.", "Year-round"]
+    ],
+    "wl_box_h": "Alpine chamois & larch-woods dwellers",
+    "wl_box_p": "Quiet morning lake trails reveal whistling marmots, grazing chamois high on scree bands, spotted nutcrackers hiding pine seeds and soaring lammergeiers.",
+    "rules": [["Respect zero-phone bath rules", "Lock phones neatly in changing rooms to preserve absolute calm for all bathers."], ["Check glacier tarn depth", "Snow-fed turquoise lakes drop off rapidly right beside slick polished moraine rock."], ["Pack wool post-swim", "High altitude cools wet skin sharply once alpine wind sweeps down the valley."], ["Stay hydrated at elevation", "Mineral heat plus 2,000 m dry air doubles fluid loss effortlessly."], ["Book Swiss rail ahead", "PostBus and Rhaetian Railway reach every single thermal valley cleanly without cars."], ["Respect trailhead signs", "Give working mountain cattle herds calm, unhurried room across summer pastures."]],
+    "sos": [["112", "European emergency"], ["1414", "Swiss Rega air rescue"], ["140", "Austria alpine rescue"]],
+    "back_h": "Grey stone.<br>Blue glacier glass.", "back_s": "Mineral springs, quartzite baths and icy high tarns of Switzerland & Austria.",
+    "url_path": "/trails/"
+  },
+  "thermal-new-zealand-rotorua": {
+    "series": "Cold Plunge & Hot Steam", "vol": "06", "no": "06",
+    "title": "Cold Plunge & Hot Steam: New Zealand Geothermal Backcountry",
+    "short": "Rotorua Thermal",
+    "cover_mode": "vint",
+    "vint": {"word": "ROTORUA", "font": "serif", "colour": [182, 62, 36], "wy": 30, "kicker": "Cold Plunge & Hot Steam · Vol. 06", "head": "Boiling rivers in green fern bush", "deck": "Kerosene Creek, Taupō, Waimangu and North Island steam fields", "width": 168, "grade": "kodak"},
+    "kicker": "Cold Plunge & Hot Steam · Vol. 06 · Taupō Volcanic Zone",
+    "deck": "Wild geothermal streams steaming right through native tree ferns, cobalt sinter terraces and warm crater lakes of New Zealand.",
+    "ed_h": "Dip into a 39 °C bush river while fantails dart through ferns",
+    "ed_p1": "Across the North Island’s Taupō Volcanic Zone, Earth’s crust breathes openly through silver fern forests. Walk five minutes down damp pumice soil to Kerosene Creek or Otumuheke Stream and hot mineral water merges seamlessly into clear cool river pools.",
+    "ed_p2": "This 19-page geothermal atlas plots real Postgres bush tracks around Rotorua, Taupō and Tongariro, uniting safe wild-soaking craft, silica ethics and Māori cultural respect.",
+    "kpis": [["270", "volcanic zone tracks"], ["36–41 °C", "wild stream pools"], ["Year-round", "steam soaking window"], ["100%", "head-above-water rule"], ["4", "thermal sectors"], ["40+", "geothermal sites"]],
+    "seasons": [2,2,2,2,2,1,1,1,2,2,2,2],
+    "champ_h": "Keep your head cleanly above wild untreated thermal water",
+    "champ_p": "Natural warm freshwater pools across Rotorua can harbour rare amoebae. Never dunk your head or splash water into your nose — simply relax chest-deep and breathe easy steam.",
+    "chapters": [
+      ["Rotorua Wild Bush Streams", "Chapter 01 · Kerosene Creek & falls"],
+      ["Waimangu & Wai-O-Tapu", "Chapter 02 · Painted silica valleys"],
+      ["Taupō & Waikato Hot Edges", "Chapter 03 · Otumuheke river blend"],
+      ["Tongariro Volcanic Ridge", "Chapter 04 · Emerald craters & steam"]
+    ],
+    "heroes": [
+      ["Wai-O-Tapu Terraces", "Rotorua · Electric sulphur & opal pools"],
+      ["Kerosene Creek", "Waikato · Forest-shaded warm cascade"],
+      ["Waimangu Steam Valley", "Rift · Youngest geothermal system"],
+      ["Otumuheke Confluence", "Taupō · Hot stream meeting cold river"]
+    ],
+    "culture": [
+      ["Head above water always", "Enjoy wild thermal pools comfortably up to your shoulders — standard North Island health guidance keeps soaking safe."],
+      ["Respect Māori taonga", "Geothermal vents hold deep spiritual value to Te Arawa and Ngāti Tūwharetoa guardians; follow all carved boundary signage."],
+      ["Tarnish-proof valuables", "Hydrogen sulphide turns silver rings jet black instantly — tuck jewellery safely inside zipped dry bags."],
+      ["Pack out every scrap", "Kerosene Creek survives purely through community goodwill; carry litter out thoroughly."]
+    ],
+    "itins": [
+      ["Easy · 2 Days", "Rotorua Steam Classics", "Dawn soak at Kerosene Creek → Wai-O-Tapu sulphur craters → redwood twilight canopy walk.", "Head above water"],
+      ["Taupō · 2 Days", "Otumuheke & Huka", "Walk Waikato river trail past thunderous blue Huka Falls → relax in warm confluence stream.", "Free access"],
+      ["Hike · 1 Day", "Waimangu Rift Valley", "Gentle downhill volcanic trail past steaming cobalt lakes and neon silica flats.", "Shuttle return"],
+      ["Alpine · 1 Day", "Tongariro Crossing", "World-class volcanic ridge hike past emerald mineral lakes steaming into crisp alpine air.", "Book shuttle early"]
+    ],
+    "wl_box_h": "Fantails, tūī & red-billed gulls",
+    "wl_box_p": "Silver fern edges around steaming rivers buzz with acrobatic pīwakawaka fantails, bell-throated tūī sipping nectar and black swans cruising warm volcanic lake edges.",
+    "rules": [["Never dunk your head", "Strict golden rule for all natural untreated hot pools across New Zealand."], ["Stay strictly on boardwalks", "Thin silica crusts hide 90 °C boiling mud and acidic vents underneath."], ["Watch sudden thermal surges", "Heavy rain shifts stream temperatures and softens pumice banks unpredictably."], ["Leave silver jewellery home", "Sulphur gases corrode metal watches, rings and phone ports swiftly."], ["Leave silica crusts untouched", "Fragile coloured mineral shelves break permanently underfoot."], ["Respect daylight gates", "Park reserves lock gates promptly around dusk; check closing boards ahead."]],
+    "sos": [["111", "NZ emergency & SAR"], ["DOC", "doc.govt.nz alerts"], ["GeoNet", "Volcanic updates"]],
+    "back_h": "Silver ferns.<br>Warm earth below.", "back_s": "Wild geothermal streams, cobalt craters and steam valleys of New Zealand.",
+    "url_path": "/trails/"
+  },
+  "underground-vietnam-sarawak": {
+    "series": "Underground", "vol": "03", "no": "03",
+    "title": "Underground: Vietnam & Tonkin Megacaverns",
+    "short": "Phong Nha",
+    "cover_mode": "vint",
+    "vint": {"word": "PHONG NHA", "font": "condensed", "colour": [244, 236, 216], "wy": 29, "kicker": "Underground · Vol. 03", "head": "Jungle roofs inside limestone", "deck": "Phong Nha, Paradise Cave, Hang En and northern karst towers", "width": 174, "grade": "faded"},
+    "kicker": "Underground · Vol. 03 · Central & North Vietnam",
+    "deck": "Cathedral-scale jungle caverns large enough to fit skyscrapers, subterranean emerald rivers and towering misty karst pinnacles.",
+    "ed_h": "Entire rain forests growing under collapsed cave skylights",
+    "ed_p1": "Quảng Bình’s Phong Nha–Kẻ Bàng National Park holds the grandest subterranean architecture on Earth. Drift quietly by wooden boat out of bright rice paddies straight into pitch-black limestone tunnels, emerging beside ancient stalagmites soaring forty metres overhead.",
+    "ed_p2": "This 19-page subterranean dossier plots real Postgres karst trails across central and northern Vietnam, uniting boat-cave access, multi-day expedition craft and river-flood safety.",
+    "kpis": [["77", "karst & jungle tracks"], ["31 km", "Paradise Cave length"], ["18–22 °C", "cave air temp"], ["Feb–Aug", "driest caving window"], ["400M y", "limestone age"], ["4", "karst corridors"]],
+    "seasons": [1,2,2,2,2,2,2,2,0,0,0,1],
+    "champ_h": "Never underestimate central Vietnam’s autumn flood season",
+    "champ_p": "Between September and November, typhoon deluges submerge entire river-cave portals metres deep. Book guided jungle cavern treks cleanly inside the dry February–August window.",
+    "chapters": [
+      ["Phong Nha River Portals", "Chapter 01 · Boat entry & karst halls"],
+      ["Paradise & Dark Cave", "Chapter 02 · Dry flowstone cathedrals"],
+      ["Hang En & Sơn Đoòng", "Chapter 03 · Skylights & wild camps"],
+      ["Ninh Bình & Tonkin Karst", "Chapter 04 · Misty rice-paddy peaks"]
+    ],
+    "heroes": [
+      ["Paradise Cave Vault", "Phong Nha · Vast dry flowstone gallery"],
+      ["Phong Nha Water Gate", "Son River · Boat glides inside stone"],
+      ["Hang En Beach Camp", "120 m ceiling · Sandbar beneath jungle"],
+      ["Tam Cốc River Caves", "Ninh Bình · Low arches in karst cliffs"]
+    ],
+    "culture": [
+      ["Licensed expedition guides", "Deep jungle caverns like Hang En and Tu Lan require certified Vietnamese safety teams managing helmets, river lines and conservation."],
+      ["Draining jungle shoes", "Combine quick-dry canvas jungle boots with calf-high merino socks for alternating stream crossings and sharp limestone scree."],
+      ["Dry-bag everything", "Pack spare shirts, headlamps and camera bodies tightly inside double roll-top bags before wading emerald river chambers."],
+      ["Support village porters", "Local eco-operators employ former forest harvesters as proud cave stewards and skilled river cooks."]
+    ],
+    "itins": [
+      ["Easy · 1 Day", "Phong Nha & Paradise", "Wooden morning river boat into Phong Nha → afternoon boardwalk tour through Paradise’s giant flowstone.", "Year-round dry halls"],
+      ["Wild · 2 Days", "Hang En Expedition", "Jungle river valley trek → camp on a sandbar inside the world’s third-largest cave chamber.", "Book months ahead"],
+      ["Scenic · 2 Days", "Ninh Bình Karst Boats", "Early quiet rowboat threading flooded limestone river tunnels beside emerald paddies.", "Beat 10:00 crowds"],
+      ["Loop · 2 Days", "Bong Lai Valley", "Cycle quiet dirt lanes between pepper farms, duck stops and towering green karst walls.", "Relaxed rest days"]
+    ],
+    "wl_box_h": "Karst langurs, swiftlets & cave life",
+    "wl_box_p": "Towering inaccessible jungle limestone protects rare Hatinh langurs leaping sheer grey cliffs, swirling cave swiftlets and colourful jungle butterflies drawn to mineral sandbars.",
+    "rules": [["Zero solo wild caving", "Jungle passages conceal sudden pits, shifting silt and flash-flood rivers."], ["Hands off flowstone", "Natural calcite curtains take millennia to form; stay strictly behind boardwalk ropes."], ["Carry three lights", "Redundant helmet lamps keep teams safe during sudden wet river crossings."], ["Check typhoon alerts", "Heavy coastal storms close Son River boat caves promptly each autumn."], ["Use reef-safe gear", "Leave harsh soaps and lotions far outside fragile subterranean rivers."], ["Pack out spent cells", "Carry dead batteries cleanly out of jungle camps back to town hubs."]],
+    "sos": [["113", "Vietnam police"], ["115", "Medical emergency"], ["114", "Fire & rescue"]],
+    "back_h": "Lost skylights.<br>Cathedrals of stone.", "back_s": "Subterranean rivers, giant caverns and jungle karst across Vietnam.",
+    "url_path": "/trails/"
+  },
+  "underground-lava-tubes": {
+    "series": "Underground", "vol": "04", "no": "04",
+    "title": "Underground: Volcanic Lava Tubes — Hawai'i & Jeju",
+    "short": "Lava Tubes",
+    "cover_mode": "vint",
+    "vint": {"word": "LAVA TUBES", "font": "wide", "colour": [196, 78, 36], "wy": 29, "kicker": "Underground · Vol. 04", "head": "Hollow rivers of cooled basalt", "deck": "Thurston, Kīlauea, Kazumura and fiery shield-volcano conduits", "width": 176, "grade": "kodak"},
+    "kicker": "Underground · Vol. 04 · Hawaiʻi Island",
+    "deck": "Subterranean volcanic highways formed when glowing rivers of pahoehoe lava cooled on the outside while roaring onward inside.",
+    "ed_h": "Walking smoothly inside the empty vein of an old eruption",
+    "ed_p1": "Unlike limestone caves carved slowly over millions of years by dripping rain, lava tubes form inside a single fiery afternoon. Step down through mossy tree-fern rainforest at Nāhuku on Hawaiʻi Island and walk straight through a pitch-black volcanic artery.",
+    "ed_p2": "This 19-page volcanic atlas plots real Postgres trails across Hawaiʻi Island’s shield volcanoes, uniting helmet-light lava safety, delicate root-ceiling ecology and active park alerts.",
+    "kpis": [["49", "volcanic island tracks"], ["65 km", "Kazumura tube length"], ["16–20 °C", "tube air temp"], ["Year-round", "island access"], ["500 y", "Nāhuku formation age"], ["4", "lava corridors"]],
+    "seasons": [2,2,2,2,2,2,2,2,2,2,2,2],
+    "champ_h": "Look up — those hanging threads are living tree roots",
+    "champ_p": "Fragile pale threads dangling from dark basalt ceilings are living roots of overhead ʻōhiʻa trees tapping underground moisture — vital lifelines for blind cave insects and strictly off-limits to touch.",
+    "chapters": [
+      ["Nāhuku & Kīlauea Rim", "Chapter 01 · Rainforest lava portals"],
+      ["Kaūmana & Hilo Conduits", "Chapter 02 · Raw unlit skylight tubes"],
+      ["Kazumura Giant System", "Chapter 03 · World’s longest lava tube"],
+      ["Mauna Loa Dark Fields", "Chapter 04 · Recent pahoehoe flows"]
+    ],
+    "heroes": [
+      ["Nāhuku Fern Arch", "Kīlauea · Classic lit volcanic tunnel"],
+      ["Kaūmana Skylight", "Hilo · Jungle tumbling straight below"],
+      ["Kīlauea Iki Crater", "1959 floor · Walking cooled magma"],
+      ["Chain of Craters", "Coast · Rope lava meeting Pacific"]
+    ],
+    "culture": [
+      ["Two headlamps per person", "Raw tubes like Kaūmana stay unlit past the entrance; carry bright primary headlamp, spare torch and extra batteries."],
+      ["Respect ʻōhiʻa rootlets", "Never brush, snap or pull hanging white roots — they nourish endemic planthoppers adapted to pure darkness."],
+      ["Check volcanic gas updates", "Active eruptions near Kīlauea shift trail closures rapidly; check NPS live advisories every morning."],
+      ["Tough closed-toe shoes", "Cooled volcanic basalt slices soft sandals effortlessly — wear sturdy lugged hiking boots."]
+    ],
+    "itins": [
+      ["Easy · Half Day", "Nāhuku & Kīlauea Iki", "Rainforest walk through lit lava tube paired with sweeping loop across cooled crater floor.", "Go before 08:30"],
+      ["Wild · Half Day", "Kaūmana Raw Tube", "Guided or cautious headlamp walk under jungle skylights inside an 1881 magma flow.", "Bring helmets"],
+      ["Scenic · 1 Day", "Chain of Craters Drive", "Wind past prehistoric lava ribbons and petroglyphs straight down to roaring sea arches.", "Sunset highlight"],
+      ["Guided · 1 Day", "Kazumura Expedition", "Specialist tour inside portions of the planet’s deepest and longest surveyed lava conduit.", "Reserve ahead"]
+    ],
+    "wl_box_h": "Blind planthoppers & red honeycreepers",
+    "wl_box_p": "Rainforest skylights above tubes ring with scarlet ʻapapane honeycreepers while subterranean dark zones shelter translucent cave crickets and delicate root-feeding insects.",
+    "rules": [["Verify active lava closures", "Never cross safety ropes or closed crater edges near active volcanic fumes."], ["Clean boots for biosecurity", "Scrub soil cleanly between hikes to stop deadly Rapid ʻŌhiʻa Death fungus."], ["Wear helmet in raw tubes", "Low jagged basalt blisters (‘lavacicles’) slice bare heads instantaneously."], ["Never take lava rocks", "Respect Hawaiian cultural tradition and park law — leave every stone in place."], ["Carry plenty of water", "Exposed black basalt fields radiate harsh dry heat even on breezy mornings."], ["Watch sudden sulfur wind", "Carry asthma medication and pivot upwind swiftly if volcanic haze thickens."]],
+    "sos": [["911", "US emergency & SAR"], ["NPS", "nps.gov/havo alerts"], ["HVO", "USGS live status"]],
+    "back_h": "Cooled fire.<br>Still beneath fern roots.", "back_s": "Rainforest skylights, dark basalt conduits and volcano trails of Hawaiʻi.",
+    "url_path": "/trails/"
+  },
+  "underground-deccan-andhra": {
+    "series": "Underground", "vol": "05", "no": "05",
+    "title": "Underground: Deccan, Andhra & Bastar Karst",
+    "short": "Belum & Borra",
+    "cover_mode": "vint",
+    "vint": {"word": "BELUM", "font": "serif", "colour": [176, 60, 36], "wy": 30, "kicker": "Underground · Vol. 05", "head": "Hidden rivers under red plains", "deck": "Belum, Borra, Kotumsar and the deep karst of central India", "width": 168, "grade": "kodak"},
+    "kicker": "Underground · Vol. 05 · Rayalaseema, Araku & Bastar",
+    "deck": "Ancient quartz-and-limestone labyrinths winding kilometres beneath sunlit southern plains and green Eastern Ghats hills.",
+    "ed_h": "Step off blistering red earth into a cool thousand-year vault",
+    "ed_p1": "Across Andhra Pradesh and neighbouring Bastar, inconspicuous cracks in dry limestone open into India’s longest plains caverns. Descend iron stairs into Belum and cool humid air envelops you immediately while stalactites hang metres above ancient meditation halls.",
+    "ed_p2": "This 19-page regional atlas plots real Postgres tracks and cave sites across Andhra, Telangana and Bastar, blending underground geology, cool travel seasons and local conservation.",
+    "kpis": [["24", "featured core tracks"], ["3.2 km", "Belum Cave length"], ["1,000 m", "Araku valley rim"], ["Oct–Feb", "coolest travel season"], ["80 m", "Borra dome depth"], ["4", "karst zones"]],
+    "seasons": [2,2,1,0,0,0,0,0,1,2,2,2],
+    "champ_h": "Pair Belum’s deep galleries with Gandikota’s sunset canyon",
+    "champ_p": "Start early inside Belum before midday heat climbs across Rayalaseema plains, then drive north two hours to watch the Pennar River glow copper inside Gandikota’s sheer sandstone gorge.",
+    "chapters": [
+      ["Belum Underground Plains", "Chapter 01 · Longest plains cavern"],
+      ["Borra & Araku Valley", "Chapter 02 · Million-year limestone"],
+      ["Yaganti & Kurnool Caves", "Chapter 03 · Sacred rock overhangs"],
+      ["Kotumsar & Bastar Karst", "Chapter 04 · Blind-fish forest caves"]
+    ],
+    "heroes": [
+      ["Belum Meditation Hall", "Kurnool · Carved by lost river water"],
+      ["Borra Daylight Dome", "Araku · Towering karst cathedral"],
+      ["Kotumsar Columns", "Bastar · Deep sal-forest labyrinth"],
+      ["Yaganti Temple Cliffs", "Andhra · Ancient red sandstone arches"]
+    ],
+    "culture": [
+      ["Humidity & breathing ease", "Lower sections of Belum use gentle ventilation shafts; walk calmly, hydrate well and pace steep stair exits."],
+      ["Rail-and-cave pairing", "The scenic Visakhapatnam–Araku train snakes straight through 58 hill tunnels before depositing walkers right beside Borra Caves."],
+      ["Hands off mineral drip", "Oily fingerprints permanently darken delicate pale stalagmites formed over thousands of rainy seasons."],
+      ["Local bamboo chicken & coffee", "Araku hills roast shade-grown organic coffee — pause post-cave at tribal cooperative cafés along the ridge."]
+    ],
+    "itins": [
+      ["Classic · 2 Days", "Belum & Gandikota", "Morning walk through Belum’s 1.5 km lit halls → afternoon sandstone gorge & fort sunset.", "Best: Nov–Jan"],
+      ["Rail · 2 Days", "Vizag to Borra & Araku", "Scenic Vistadome hill train → Borra limestone cathedral → Araku coffee & museum loop.", "Book seats early"],
+      ["Forest · 3 Days", "Kanger Valley & Kotumsar", "Chitrakote Falls paired with guided entry inside Bastar’s deep limestone cavern.", "Closed in monsoon"],
+      ["Heritage · 1 Day", "Yaganti & Orvakal", "Quiet sculptural rock gardens and natural temple caves spread across Kurnool hills.", "Carry plenty of water"]
+    ],
+    "wl_box_h": "Cave fish, bats & sal-forest birds",
+    "wl_box_p": "Bastar’s Kotumsar karst shelters endemic blind loaches swimming inside quiet pools while outer twilight ledges echo with horseshoe bats, barn owls and hill mynas.",
+    "rules": [["Respect monsoon cave closures", "Kanger Valley and Kotumsar close completely June–October due to toxic gases and rising water."], ["Carry small water bottle", "Subterranean humidity triggers silent sweat loss — sip steadily on stairs."], ["Never touch formations", "Admire stalactites with eyes only; broken stone cannot regrow inside human lifetimes."], ["Keep torches off bat roosts", "Shining bright strobes straight upward panics resting colonies."], ["Wear grippy walking shoes", "Condensed limestone moisture turns smooth concrete steps slick."], ["Pack out plastic bottles", "Closed karst corridors hold zero natural drainage for urban litter."]],
+    "sos": [["112", "All-India emergency"], ["108", "Medical ambulance"], ["100", "Local police"]],
+    "back_h": "Cool limestone.<br>Hidden under plains.", "back_s": "Deep karst caverns, hill railways and canyon detours across Andhra & Bastar.",
+    "url_path": "/trails/"
+  },
+  "underground-med-sea-caves": {
+    "series": "Underground", "vol": "06", "no": "06",
+    "title": "Underground: Mediterranean & Sardinian Sea Caves",
+    "short": "Sardinia Grotto",
+    "cover_mode": "story_airy",
+    "story": ["Light inside sea rock", "GROTTO", "Sardinia & Gulf of Orosei · Underground Vol. 06", "wide"],
+    "kicker": "Underground · Vol. 06 · Sardinia, Italy",
+    "deck": "Electric-blue limestone sea grottos, coastal arches and vertical cliffs dropping straight into glassy Tyrrhenian water.",
+    "ed_h": "Where midday sun bounces off white sand straight up cave walls",
+    "ed_p1": "Along Sardinia’s Gulf of Orosei and Capo Caccia, turquoise Mediterranean swell carves deep marble-white halls directly under sheer 400-metre cliffs. Step down 654 cliffside stairs to Neptune’s Grotto or kayak quietly inside Bue Marino’s glowing blue throat.",
+    "ed_p2": "This 19-page coastal karst atlas plots real Postgres Sardinian cliff trails and sea caves, pairing calm-swell entry windows, coastal hikes and marine reserve rules.",
+    "kpis": [["557", "coastal & karst tracks"], ["654", "Capo Caccia cliff steps"], ["May–Oct", "calm-sea window"], ["18–25 °C", "Tyrrhenian water"], ["4", "grotto sectors"], ["100%", "limestone glow"]],
+    "seasons": [0,0,0,1,2,2,2,2,2,2,1,0],
+    "champ_h": "Check westerly wind before booking coastal grotto entries",
+    "champ_p": "Mistral gales turn sea-cave entrances choppy swiftly even under pure blue skies. Morning calm before 10:30 delivers mirror clarity straight inside cobalt arches.",
+    "chapters": [
+      ["Gulf of Orosei Coves", "Chapter 01 · Bue Marino & Cala Luna"],
+      ["Capo Caccia & Alghero", "Chapter 02 · Neptune’s Grotto stairs"],
+      ["Supramonte Inland Karst", "Chapter 03 · Tiscali & Gorropu gorge"],
+      ["Cagliari & South Arches", "Chapter 04 · Chalk prows & bays"]
+    ],
+    "heroes": [
+      ["Neptune's Grotto Stairs", "Alghero · 654 steps etched in sheer cliff"],
+      ["Bue Marino Sea Mouth", "Orosei · Once home to monk seals"],
+      ["Cala Goloritzé Arch", "Baunei · White limestone needle & bay"],
+      ["Gola di Gorropu", "Supramonte · Europe’s dramatic canyon"]
+    ],
+    "culture": [
+      ["Escala del Cabirol", "Walk the dramatic cliffside staircase into Neptune’s Grotto early morning before boat ferries bring midday waves."],
+      ["Respect Cala Goloritzé cap", "Sardinia limits daily visitor numbers to fragile cove trails — book entrance permits cleanly online ahead."],
+      ["Sticky soles on polished karst", "Sun-bleached white limestone turns glassy smooth underfoot; sturdy trail runners outperform smooth flip-flops."],
+      ["Pecorino & pane carasau", "Carry crisp shepherd flatbread, aged sheep cheese and wild mountain figs for cliff-top picnics."]
+    ],
+    "itins": [
+      ["Iconic · 2 Days", "Orosei Sea & Arches", "Morning kayak or boat into Bue Marino → cliff hike down to Cala Goloritzé limestone spire.", "Book entry cap"],
+      ["Classic · 1 Day", "Alghero & Neptune", "Descend dramatic Escala del Cabirol steps → tour illuminated stalagmite lake → sunset cliff walk.", "Calm sea best"],
+      ["Canyon · 1 Day", "Supramonte Gorropu", "Descend fragrant juniper gorge straight between towering 500 m vertical white walls.", "Carry 2.5 L water"],
+      ["Slow · 2 Days", "Cala Luna & Caves", "Coastal mule trail connecting huge arched sea caves directly along sandy turquoise shore.", "Shade abundant"]
+    ],
+    "wl_box_h": "Falcons & turquoise sea life",
+    "wl_box_p": "Look upward on white cliffs for rare Eleonora’s falcons stooping swiftly over warm air currents, shag cormorants drying wings on ledges and sparkling damselfish inside grotto pools.",
+    "rules": [["Respect Mistral storm flags", "Boat entries close immediately whenever high swell crashes against cave thresholds."], ["Zero sand theft", "Removing Sardinian beach sand, pebbles or shells carries severe heavy fines."], ["Pack out every scrap", "Remote Orosei coves have zero trash service — carry everything back out."], ["Reef-safe sun protection", "Wear long-sleeve UV rash guards rather than thick oils in enclosed caves."], ["Carry full water supply", "White limestone reflects intense summer heat with minimal natural springs."], ["Never climb frail arches", "Respect conservation barriers preserving natural sea arches and nesting cliffs."]],
+    "sos": [["112", "European emergency"], ["1530", "Italy Coast Guard"], ["118", "Medical emergency"]],
+    "back_h": "Cobalt glow.<br>Carved into white cliff.", "back_s": "Sea grottos, coastal staircases and limestone canyons across Sardinia.",
+    "url_path": "/trails/"
+  },
+  "ancient-trees-yakushima": {
+    "series": "Sacred Forests & Ancient Trees", "vol": "03", "no": "03",
+    "title": "Ancient Trees: Japan's Yakusugi & Cedar Shrines",
+    "short": "Yakushima",
+    "cover_mode": "vint",
+    "vint": {"word": "YAKUSHIMA", "font": "light", "colour": [244, 236, 216], "wy": 29, "kicker": "Ancient Trees · Vol. 03", "head": "Millennia wrapped in emerald moss", "deck": "Jōmon Sugi, Shiratani Unsuikyo and sacred cedars of Kyushu", "width": 176, "grade": "faded"},
+    "kicker": "Ancient Trees · Vol. 03 · Yakushima & Kyushu",
+    "deck": "Ancient Japanese cryptomeria cedars standing more than two thousand years inside dripping emerald cloud forests.",
+    "ed_h": "Rain falls thirty-five days a month and every root turns neon green",
+    "ed_p1": "Off southern Kyushu, Yakushima’s steep granite cone traps Pacific moisture year-round. Under constant soft mist, slow-growing yakusugi cedars pack dense resinous rings strong enough to survive typhoons for millennia while velvety moss carpets every single boulder.",
+    "ed_p2": "This 19-page botanical dossier maps real Postgres forest trails across Yakushima and Kyushu, uniting old-growth etiquette, dawn trail pacing and rain-soaked woodland craft.",
+    "kpis": [["44", "Kyushu & island tracks"], ["2,170+ y", "Jōmon Sugi age"], ["Apr–Jun", "moss glow window"], ["Sep–Nov", "clear typhoon break"], ["4", "ancient groves"], ["100%", "boardwalk care"]],
+    "seasons": [0,0,1,2,2,1,1,1,2,2,2,0],
+    "champ_h": "Love the rain — dry days hide half of Yakushima’s glow",
+    "champ_p": "Mist ignites every cushion of moss and silver waterfall into luminous neon emerald. Pack a top-tier Gore-Tex shell, umbrella-friendly calm pace and dry layers sealed inside pack liners.",
+    "chapters": [
+      ["Shiratani Unsuikyo Ravine", "Chapter 01 · Moss-draped fairytale glen"],
+      ["Jōmon Sugi Old Rail Trail", "Chapter 02 · Marathon to the giant"],
+      ["Yakusugi Land Circuit", "Chapter 03 · Gentle ancient cedar loops"],
+      ["Kirishima & Shrine Groves", "Chapter 04 · Mainland sacred cedars"]
+    ],
+    "heroes": [
+      ["Jōmon Sugi Monolith", "1,300 m · Japan’s famed ancient cedar"],
+      ["Shiratani Moss Forest", "600 m · Emerald granite & ferns"],
+      ["Wilson's Stump Hollow", "Yakushima · Heart-shaped sky opening"],
+      ["Yakusugi Land Trail", "1,000 m · Boardwalks among elders"]
+    ],
+    "culture": [
+      ["Pre-dawn bus rhythm", "Jōmon Sugi requires a 22 km round trip — board the 05:00 shuttle bus cleanly so you finish comfortably before mountain dusk."],
+      ["Portable toilet pouches", "High fragile granite streams carry zero sewer hookups; pack neat biodegradable backcountry pouches sold at trailheads."],
+      ["Double-layer rain discipline", "Expect steady cloud drip even on sunny forecasts; keep down jackets sealed tightly inside dry sacks."],
+      ["Slow shrine respect", "Mainland Kyushu cedar avenues shelter quiet Shinto shrines — bow gently beneath torii gates and walk peacefully."]
+    ],
+    "itins": [
+      ["Epic · 1 Day", "Jōmon Sugi & Wilson", "Anbo rail track → steep wooden stairs past ancient stumps → unforgettable twilight cedar giant.", "22 km · 9–10 hrs"],
+      ["Magic · Half Day", "Shiratani Unsuikyo", "Moss-coated ravines climbing cleanly to Taikoiwa rock lookout over green island spine.", "4–5 hours"],
+      ["Easy · Half Day", "Yakusugi Land", "Well-maintained cedar suspension bridges and towering 1,800-year trunks without harsh climbs.", "All fitness levels"],
+      ["Mainland · 2 Days", "Kirishima Cedar Shrines", "Pair ancient shrine avenues with misty volcanic crater ridges across southern Kyushu.", "Easy train links"]
+    ],
+    "wl_box_h": "Yakushima deer & moss-forest monkeys",
+    "wl_box_p": "Compact Yakushika deer and thick-furred Yakuzaru macaques wander quietly straight across cedar roots, paying calm walkers little attention inside misty morning silence.",
+    "rules": [["Stay strictly on boardwalks", "Compacting soft peat kills shallow millennial cedar roots silently."], ["Never peel moss or bark", "Resinous ancient bark resists typhoons and rot only when intact."], ["Carry full waterproof shell", "Mountain gullies drop cold swiftly once horizontal Pacific rain hits."], ["Leave macaques space", "Never share snacks or stare directly into monkey eyes along forest roads."], ["Start long hikes early", "Darkness drops swiftly beneath dense canopy by 17:00 in autumn."], ["Respect local rain alerts", "Suspend valley crossings whenever sudden typhoon rain raises granite streams."]],
+    "sos": [["119", "Ambulance & rescue"], ["110", "Japan police"], ["JMA", "Typhoon advisories"]],
+    "back_h": "Soft rain.<br>Two thousand rings.", "back_s": "Mossy granite ravines, shrine avenues and ancient cedars of Kyushu.",
+    "url_path": "/trails/"
+  },
+  "ancient-trees-himalayan-deodars": {
+    "series": "Sacred Forests & Ancient Trees", "vol": "04", "no": "04",
+    "title": "Ancient Trees: Himalayan Millennial Deodars",
+    "short": "Himalayan Deodars",
+    "cover_mode": "vint",
+    "vint": {"word": "DEODAR", "font": "serif", "colour": [168, 56, 38], "wy": 30, "kicker": "Ancient Trees · Vol. 04", "head": "Timber of the gods in quiet mist", "deck": "Jageshwar, Binsar, Chakrata and Kumaon’s towering cedar valleys", "width": 168, "grade": "kodak"},
+    "kicker": "Ancient Trees · Vol. 04 · Kumaon & Garhwal",
+    "deck": "Cathedrals of Cedrus deodara — ‘wood of the gods’ — perfuming ancient stone temple clusters and high mountain ridges.",
+    "ed_h": "Shafts of golden morning sun piercing fifty-metre cedar trunks",
+    "ed_p1": "Across quiet valleys of Kumaon, giant Himalayan deodars stand like dark fluted columns around ninth-century stone shrines. Step off highway asphalt into Jageshwar or Binsar and sweet resinous cedar scent cools the air ten degrees instantly.",
+    "ed_p2": "This 19-page woodland atlas maps real Postgres oak and cedar tracks across Kumaon, blending old temple ecology, monsoon mist windows and peaceful forest walking.",
+    "kpis": [["280", "Kumaon forest tracks"], ["50 m+", "ancient deodar height"], ["1,800–2,800 m", "deodar elevation band"], ["Oct–Apr", "crisp golden light"], ["100+", "Jageshwar shrines"], ["4", "cedar groves"]],
+    "seasons": [2,2,2,1,1,0,0,0,1,2,2,2],
+    "champ_h": "Walk at dawn when cedar smoke meets temple bells",
+    "champ_p": "Mid-morning light washes flat across dark bark. Arrive inside Jageshwar’s stone courtyard at 06:30 when slanted amber rays ignite floating woodsmoke beneath ancient canopies.",
+    "chapters": [
+      ["Jageshwar Temple Forest", "Chapter 01 · 124 shrines under giants"],
+      ["Binsar Sanctuary Ridges", "Chapter 02 · Oak, rhododendron & peaks"],
+      ["Almora & Kasar Devi", "Chapter 03 · Quiet resin ridge paths"],
+      ["Harshil & Upper Garhwal", "Chapter 04 · High snowy cedar floors"]
+    ],
+    "heroes": [
+      ["Jageshwar Cedar Grove", "1,870 m · Ninth-century stone spires"],
+      ["Binsar Zero Point", "2,420 m · Nanda Devi framing forest"],
+      ["Harshil Deodar Walk", "2,620 m · Tall trunks over river mist"],
+      ["Kasar Devi Pine Ridge", "Almora · Quiet golden-hour footpath"]
+    ],
+    "culture": [
+      ["Sacred wood tradition", "For centuries villagers harvested deodar strictly for temple beams — protecting living groves cleanly across steep fragile watersheds."],
+      ["Temple courtyard silence", "Remove shoes cleanly at Jageshwar’s stone entrance gates and keep forest chatter gentle near morning prayers."],
+      ["Warm wool mornings", "Shaded cedar valleys keep morning air crisp near 5 °C well into April — pack cosy knit layers."],
+      ["Kumaoni slow kitchens", "Pause post-walk for rustic bhatt ki churkani black-bean curry, mandua millet rotis and steaming rhododendron squash."]
+    ],
+    "itins": [
+      ["Classic · 2 Days", "Jageshwar & Vriddha", "Early stone-shrine forest walk → gentle climb up to Vriddha Jageshwar ridge for Trishul views.", "Best: Oct–Nov"],
+      ["Sanctuary · 2 Days", "Binsar Oak & Cedar", "Two quiet mornings threading oak-rhododendron trails out to Zero Point peak panorama.", "Zero plastic"],
+      ["Slow · 2 Days", "Kasar Devi & Katarmal", "Linked ridge walks balancing silent pine woods with ancient ninth-century sun temple.", "Easy pacing"],
+      ["Valley · 3 Days", "Harshil Cedar Basin", "Unhurried river strolls under giant old-growth deodars framed by snow peaks.", "Sep–Oct apple gold"]
+    ],
+    "wl_box_h": "Leopards, barking deer & blue magpies",
+    "wl_box_p": "Thick cedar-and-oak ridges shelter cautious barking deer, soaring lammergeiers, red-billed blue magpies flashing cobalt tails and shy leopards moving silently at dusk.",
+    "rules": [["Zero fire or smoking", "Dry fallen pine needles ignite catastrophically across Kumaon hills every spring."], ["Respect shrine photography", "Avoid filming inside inner temple sanctums without explicit priest permission."], ["Stay on forest trails", "Trampling fragile shaded undergrowth erodes moisture-holding moss mats."], ["Carry water quietly", "Pack steel flasks rather than leaving single-use plastic beside sacred springs."], ["Check leopard dusk care", "Return cleanly from deep oak forest tracks well before twilight settles."], ["Leave fallen cones untouched", "Cones feed forest squirrels, birds and natural seedling regeneration."]],
+    "sos": [["112", "All-India emergency"], ["108", "Medical ambulance"], ["1077", "District disaster line"]],
+    "back_h": "Wood of the gods.<br>Still around old stone.", "back_s": "Millennial cedar valleys, temple groves and oak ridges of Kumaon.",
+    "url_path": "/trails/"
+  },
+  "ancient-trees-baobabs": {
+    "series": "Sacred Forests & Ancient Trees", "vol": "05", "no": "05",
+    "title": "Ancient Trees: Baobab Groves & Savannah Giants",
+    "short": "Baobab Giants",
+    "cover_mode": "vint",
+    "vint": {"word": "BAOBAB", "font": "soft", "colour": [196, 86, 36], "wy": 29, "kicker": "Ancient Trees · Vol. 05", "head": "Upside-down giants in red dust", "deck": "Limpopo, Mapungubwe and ancient African savannah monoliths", "width": 168, "grade": "kodak"},
+    "kicker": "Ancient Trees · Vol. 05 · Limpopo & Southern Africa",
+    "deck": "Colossal swollen trunks holding thousands of litres of water across ochre savannahs beneath vast Southern Hemisphere skies.",
+    "ed_h": "Living water towers older than every kingdom around them",
+    "ed_p1": "Standing beneath a two-thousand-year-old African baobab feels like meeting a stone monument that breathes. leafless in winter with gnarled branches flung straight into starlight, each swollen trunk stores rain right inside fibrous wood to outlast cruel decades of drought.",
+    "ed_p2": "This 19-page botanical atlas plots real Postgres trails across northern Limpopo and Mapungubwe, pairing savannah ecology, dry-season light and heritage respect.",
+    "kpis": [["36", "Limpopo & park tracks"], ["1,500–2,500 y", "giant baobab age"], ["May–Sep", "crisp dry window"], ["100,000 L", "water stored inside"], ["4", "baobab realms"], ["100%", "zero-carving ethic"]],
+    "seasons": [0,0,1,1,2,2,2,2,2,1,0,0],
+    "champ_h": "Arrive during dry winter when bare silhouettes meet gold light",
+    "champ_p": "May through September strips away dense bush leaves so giant twisted crowns stand sharply against fiery amber horizons and glittering Milky Way domes.",
+    "chapters": [
+      ["Mapungubwe Sandstone", "Chapter 01 · Confluence & royal hill"],
+      ["Soutpansberg Baobab Belt", "Chapter 02 · Ancient granite valleys"],
+      ["Musina & Venda Elders", "Chapter 03 · Village-guarded monoliths"],
+      ["Pafuri & Northern Kruger", "Chapter 04 · Fever-tree river giants"]
+    ],
+    "heroes": [
+      ["Sagole Big Tree", "Venda · South Africa’s largest baobab"],
+      ["Mapungubwe Silhouette", "Limpopo · Sunset over ochre kopjes"],
+      ["Pafuri Floodplain", "North · Towering riverine elders"],
+      ["Soutpansberg Giants", "Ridge · Starlit leafless crowns"]
+    ],
+    "culture": [
+      ["Sacred community guardians", "Many giant Limpopo baobabs hold deep spiritual significance to Venda families — pause warmly with local caretakers before approaching."],
+      ["Never carve soft bark", "Baobab bark is remarkably thin and fibrous; carvings invite fungal rot that can slowly kill millennial trees."],
+      ["Night pollinators", "White downward-facing baobab blossoms open only after dark, relying entirely on fruit bats for pollination."],
+      ["Wide-brim desert kit", "Savannah trails bake intensely even in cool winter months — carry 3 L cool water, sun hats and neutral dust-friendly clothing."]
+    ],
+    "itins": [
+      ["Heritage · 2 Days", "Mapungubwe & Confluence", "Explore ancient stone kingdom hilltop → river boardwalk → sunset silhouettes among sandstone kopjes.", "May–Sep peak"],
+      ["Giants · 2 Days", "Venda & Sagole Circuit", "Visit community-protected record-breaking monoliths along quiet northern backroads.", "Ask local guides"],
+      ["Wild · 3 Days", "Pafuri Fever-Tree Walk", "Guided morning walks beneath towering baobabs and yellow-barked riverine woods.", "High birdlife"],
+      ["Scenic · 1 Day", "Soutpansberg Pass", "Transition swiftly from misty cloud forests straight down onto arid baobab plains.", "Dramatic contrast"]
+    ],
+    "wl_box_h": "Elephants, bats & savannah kings",
+    "wl_box_p": "Ancient hollow baobabs shelter barn owls, nesting mottled spinetails and colonies of fruit bats while elephants strip mineral-rich bark gently during peak dry seasons.",
+    "rules": [["Respect elephant distance", "Never walk near wild riverine trees after dusk without armed licensed SANParks guides."], ["Keep feet off shallow roots", "Trampling fragile crust around giant trunks compacts essential rain-capture soil."], ["Zero carving or climbing", "Soft spongy trunks damage irreversibly under boots or pocketknives."], ["Hydrate generously", "Low dry humidity drains moisture quickly on exposed kopje climbs."], ["Carry binoculars & red torch", "Preserve night-vision calm during magical starry baobab evenings."], ["Verify park malaria status", "Check seasonal health advisories ahead for lowveld river valleys."]],
+    "sos": [["10111", "South Africa police"], ["10177", "Medical ambulance"], ["SANParks", "Park emergency control"]],
+    "back_h": "Twisted crowns.<br>Water stored in wood.", "back_s": "Millennial baobabs, sandstone kopjes and northern savannahs of Limpopo.",
+    "url_path": "/trails/"
+  },
+  "ancient-trees-nz-kauri": {
+    "series": "Sacred Forests & Ancient Trees", "vol": "06", "no": "06",
+    "title": "Ancient Trees: New Zealand Giant Kauri & Rainforests",
+    "short": "Giant Kauri",
+    "cover_mode": "story_airy",
+    "story": ["Standing with the elders", "KAURI", "Northland NZ · Ancient Trees Vol. 06", "wide"],
+    "kicker": "Ancient Trees · Vol. 06 · Waipoua & Northland",
+    "deck": "Towering straight-trunked ancient kauri giants surrounded by nikau palms, dripping silver ferns and quiet cloud forest.",
+    "ed_h": "Five metres wide, straight as a ship’s mast, alive for two millennia",
+    "ed_p1": "Long before humans reached New Zealand, giant kauri ruled the subtropical north. Step onto raised boardwalks inside Waipoua Forest at dusk to stand before Tāne Mahuta — the Lord of the Forest — feeling impossibly small beneath living bark gardens.",
+    "ed_p2": "This 19-page forest atlas maps real Postgres Northland woodland tracks, uniting strict kauri-dieback boot cleaning, boardwalk care and Māori guardianship lore.",
+    "kpis": [["293", "Northland forest tracks"], ["2,000+ y", "Tāne Mahuta age"], ["51.5 m", "Lord of the Forest"], ["Oct–Apr", "driest walking window"], ["4", "ancient reserves"], ["100%", "clean-boot ethic"]],
+    "seasons": [2,2,2,1,1,0,0,0,1,2,2,2],
+    "champ_h": "Scrub every speck of soil off boots before entering any grove",
+    "champ_p": "Microscopic kauri dieback spores hitchhike inside tiny flecks of mud. Use every trailhead wash-and-spray station thoroughly — protecting these giants starts on your soles.",
+    "chapters": [
+      ["Waipoua & Tāne Mahuta", "Chapter 01 · Lord of the Forest"],
+      ["Te Matua Ngahere", "Chapter 02 · Father of the Woods"],
+      ["Trounson Kauri Park", "Chapter 03 · Night kiwi sanctuary"],
+      ["Coromandel & Ranges", "Chapter 04 · Misty ridge groves"]
+    ],
+    "heroes": [
+      ["Tāne Mahuta", "Waipoua · Largest living kauri tree"],
+      ["Te Matua Ngahere", "5.3 m across · Father of the Forest"],
+      ["Trounson Canopy", "Northland · Fern-laced giant trunks"],
+      ["Coromandel Mist", "Ridge · Coastal kauri & nikau palms"]
+    ],
+    "culture": [
+      ["Māori forest reverence", "Kauri hold sacred status as living ancestors (rangatira); approach silently and listen to wind moving high in epiphyte crowns."],
+      ["Biosecurity first", "Always scrub, rinse and spray boots both entering AND exiting every kauri track — never step off raised timber paths."],
+      ["Twilight guided walks", "Join Te Roroa Māori guides inside Waipoua at dusk to hear ancestral chants and spot nocturnal North Island brown kiwi."],
+      ["Pack wet-weather shell", "Subtropical Northland bursts with brief bright downpours even on warm sunny afternoons."]
+    ],
+    "itins": [
+      ["Iconic · 1 Day", "Waipoua Giants", "Short boardwalk to Tāne Mahuta → quiet longer loop to Four Sisters and Te Matua Ngahere.", "Clean boots strictly"],
+      ["Night · 1 Evening", "Trounson Kiwi Walk", "Guided red-light stroll beneath towering giants listening for calling wild kiwi.", "Zero flashlights"],
+      ["Coastal · 2 Days", "Hokianga & Dunes", "Pair giant kauri forest walks with sweeping golden Tasman sand dunes across the harbour.", "Calm beauty"],
+      ["Ridge · 2 Days", "Coromandel Ranges", "Steep mossy paths linking restored coastal kauri groves with wide ocean views.", "Verify open tracks"]
+    ],
+    "wl_box_h": "Nocturnal kiwi & canopy gardens",
+    "wl_box_p": "One giant kauri trunk supports whole suspended ecosystems of astelia orchids, hanging ferns, native kererū wood pigeons and shy North Island brown kiwi foraging leaf litter.",
+    "rules": [["Check live track closures", "DOC temporarily shuts certain Northland trails to halt dieback spread completely."], ["Never step off boardwalks", "Fragile kauri feeder roots breathe centimetres beneath shallow forest humus."], ["Scrub & spray every station", "Remove every grain of dirt from treads, poles and pack bases."], ["Keep dogs completely outside", "Off-leash pets fatally disturb ground-dwelling wild kiwi populations."], ["Use red light at dusk", "Preserve quiet wildlife calm inside protected nocturnal sanctuaries."], ["Carry spare drinking water", "Warm humid trails drain energy rapidly under dense subtropical canopy."]],
+    "sos": [["111", "NZ emergency & SAR"], ["DOC", "doc.govt.nz closures"], ["MetService", "Northland forecasts"]],
+    "back_h": "Straight to sky.<br>Protected by clean soles.", "back_s": "Towering ancient kauri, nikau palms and rainforest trails of Northland.",
+    "url_path": "/trails/"
+  },
+  "canyons-india-gorges": {
+    "series": "Canyons, Slot Gorges & Badlands", "vol": "01", "no": "01",
+    "title": "Canyons & Gorges: Gandikota, Bhedaghat & Araku",
+    "short": "India Gorges",
+    "cover_mode": "vint",
+    "vint": {"word": "GANDIKOTA", "font": "wide", "colour": [176, 62, 34], "wy": 29, "kicker": "Canyons & Gorges · Vol. 01", "head": "Red walls carved by timeless rivers", "deck": "Gandikota, Bhedaghat marble cliffs, Garbeta and Araku ravines", "width": 176, "grade": "kodak"},
+    "kicker": "Canyons & Gorges · Vol. 01 · Deccan & Central India",
+    "deck": "Serrated red sandstone battlements, luminous white marble river walls and hidden ravines carved deep across peninsular India.",
+    "ed_h": "Where quiet rivers slice sudden theatrical chasms into flat plains",
+    "ed_p1": "Drive across flat red scrub in Andhra Pradesh and the ground drops abruptly ninety metres into Gandikota’s crimson gorge. Head north to Jabalpur and the Narmada parts glowing pure white marble cliffs under full moonlight.",
+    "ed_p2": "This 19-page canyon atlas plots real Postgres tracks and viewpoints across central and southern India’s grandest gorges, balancing golden-hour light, fort heritage and cliff safety.",
+    "kpis": [["32", "gorge & rim tracks"], ["90 m", "Gandikota wall drop"], ["Oct–Feb", "cool golden window"], ["30 m", "Bhedaghat marble walls"], ["4", "dramatic canyons"], ["100%", "rim-safe pacing"]],
+    "seasons": [2,2,1,0,0,0,0,0,1,2,2,2],
+    "champ_h": "Shoot sandstone rims during the last forty minutes of light",
+    "champ_p": "Harsh noon glare flattens Gandikota and Bhedaghat entirely. Arrive at 16:30 when low amber rays ignite layered red quartzite and cool shadows fill the bending river far below.",
+    "chapters": [
+      ["Gandikota & Pennar Gorge", "Chapter 01 · Red fort & crimson canyon"],
+      ["Bhedaghat Marble Rocks", "Chapter 02 · Narmada glowing walls"],
+      ["Araku & Katiki Ravines", "Chapter 03 · Emerald eastern hills"],
+      ["Chambal & Central Badlands", "Chapter 04 · Clay towers & wild rivers"]
+    ],
+    "heroes": [
+      ["Gandikota River Bend", "Andhra · Sweeping red quartzite curve"],
+      ["Bhedaghat Moonlight", "MP · White marble walls over Narmada"],
+      ["Dhuandhar Falls", "Jabalpur · Mist exploding from stone"],
+      ["Pennar Fort Ramparts", "Gandikota · 13th-century citadel rim"]
+    ],
+    "culture": [
+      ["Zero railings at cliff lips", "Historic fort ramparts drop abruptly into canyon air — admire bends cleanly sitting two metres back from loose boulders."],
+      ["Marble boat calm", "Early morning and full-moon boats drift silently between towering white Bhedaghat walls while oarsmen share folklore."],
+      ["Winter desert comfort", "Temperatures hit pleasant 26 °C in December compared to brutal 43 °C April glare across open sandstone flats."],
+      ["Local Rayalaseema spice", "Pair sunset walks with fiery ragi sangati, peanut chutneys and warm cardamom tea inside village homestays."]
+    ],
+    "itins": [
+      ["Weekend · 2 Days", "Gandikota & Belum", "Sunset scrambling safely inside fort ruins → dawn Pennar rim → combine with nearby Belum Caves.", "Best: Nov–Jan"],
+      ["Classic · 2 Days", "Bhedaghat Marble Gorge", "Sunrise rowboat past glowing cliffs → Dhuandhar mist viewpoints → evening full-moon float.", "Check moon dates"],
+      ["Hills · 2 Days", "Araku & Katiki Gorge", "Vistadome rail ride → lush hillside gorge walk → shade-grown tribal coffee tasting.", "Oct green peaks"],
+      ["Wildlife · 2 Days", "Chambal Ravines", "Quiet morning river safari gliding between sculpted clay badlands spotting gharials.", "Binoculars key"]
+    ],
+    "wl_box_h": "Gharials, skimmers & cliff raptors",
+    "wl_box_p": "Wild canyon rivers shelter basking critically endangered gharials along sandy Chambal bars, soaring Egyptian vultures over Gandikota cliffs and bright blue kingfishers.",
+    "rules": [["Stay off overhanging rims", "Weathered sandstone and marble shelves shear cleanly under unexpected body weight."], ["Skip summer midday heat", "Reflective stone plateaus exhaust walkers rapidly between March and June."], ["Wear grippy lugged boots", "Loose scree boulders sit precariously along narrow canyon viewpoints."], ["Never swim gorge currents", "Bhedaghat and Dhuandhar hold lethal submerged marble whirlpools."], ["Pack out plastic completely", "Strong canyon gusts blow stray wrappers straight down into inaccessible river walls."], ["Leave fort stones untouched", "Protect centuries-old carved mosques, granaries and gateways respectfully."]],
+    "sos": [["112", "All-India emergency"], ["108", "Medical ambulance"], ["100", "Local police"]],
+    "back_h": "Crimson walls.<br>Carved into flat stone.", "back_s": "Red sandstone bends, white marble rivers and wild gorges of India.",
+    "url_path": "/trails/"
+  },
+  "canyons-utah-southwest": {
+    "series": "Canyons, Slot Gorges & Badlands", "vol": "02", "no": "02",
+    "title": "Canyons & Gorges: Utah & Arizona Red Rock Slots",
+    "short": "Red Rock Slots",
+    "cover_mode": "vint",
+    "vint": {"word": "RED ROCK", "font": "wide", "colour": [182, 62, 34], "wy": 29, "kicker": "Canyons & Gorges · Vol. 02", "head": "Sculpted by wind and flash floods", "deck": "Zion, Bryce, Escalante and swirling Navajo sandstone corridors", "width": 174, "grade": "kodak"},
+    "kicker": "Canyons & Gorges · Vol. 02 · Colorado Plateau",
+    "deck": "Narrow swirling orange slot walls, soaring hoodoo amphitheatres and desert river meanders across Utah and northern Arizona.",
+    "ed_h": "Walk ten feet wide beneath sky cut to a ribbon of cobalt",
+    "ed_p1": "Across the Colorado Plateau, water plays the long game. Over millions of years, brief desert storms carved soft Navajo sandstone into twisting cathedral corridors where bounced sunlight turns rock walls vivid magenta, tangerine and gold.",
+    "ed_p2": "This 19-page desert atlas plots real Postgres tracks across Utah’s Mighty Five and Escalante, blending flash-flood discipline, permit timing and cryptobiotic soil care.",
+    "kpis": [["717", "desert canyon tracks"], ["600 m", "Zion vertical walls"], ["Apr–May", "spring bloom peak"], ["Sep–Oct", "crisp autumn light"], ["4", "slot regions"], ["100%", "flood-check ethic"]],
+    "seasons": [0,0,1,2,2,1,0,0,2,2,1,0],
+    "champ_h": "Never enter a narrow slot canyon if rain looms fifty miles away",
+    "champ_p": "Thunderstorms invisible over distant mesas send walls of muddy water tearing down dry slots within minutes. Always verify NOAA flash-flood probability at ranger stations before stepping in.",
+    "chapters": [
+      ["Zion & The Narrows", "Chapter 01 · Sheer sandstone river hall"],
+      ["Bryce Canyon Hoodoos", "Chapter 02 · Pink limestone spires"],
+      ["Escalante & Slot Mazes", "Chapter 03 · Solitary desert corridors"],
+      ["Page & Grand Canyon Rim", "Chapter 04 · Deep carved river twists"]
+    ],
+    "heroes": [
+      ["Zion Narrows Gorge", "Virgin River · Wading emerald walls"],
+      ["Bryce Amphitheatre", "2,400 m · Sunrise igniting spires"],
+      ["Escalante Slot Maze", "Utah · Twisted sandstone curves"],
+      ["Horseshoe River Bend", "Page · Emerald loop in red stone"]
+    ],
+    "culture": [
+      ["Don’t bust the crust", "Bumpy black soil crust (cryptobiotic soil) is living desert skin taking centuries to grow — step strictly on rock, sand washes or marked trails."],
+      ["Wading kit for slots", "Rent neoprene socks, wooden walking stick and stiff-soled canyoneering boots in Springdale before tackling The Narrows."],
+      ["Permit lotteries ahead", "Angels Landing, The Wave and overnight Backcountry slots require advance Recreation.gov bookings."],
+      ["Carry double water", "High desert humidity drops under 15% — pack 3–4 L water plus salty snacks on every exposed rim walk."]
+    ],
+    "itins": [
+      ["Classic · 3 Days", "Zion & Bryce Rim", "Early Narrows river wade → Watchman sunset → drive up to Bryce sunrise amphitheatre.", "Spring / Autumn"],
+      ["Wild · 2 Days", "Escalante Slot Loops", "Spooky & Peek-a-Boo narrow sandstone squeezes paired with Calf Creek waterfall.", "Zero rain forecast"],
+      ["Scenic · 2 Days", "Page & Vermilion", "Guided Navajo slot canyon tour → Horseshoe Bend dusk → vast desert horizon views.", "Respect tribal guides"],
+      ["Dawn Loop", "Navajo & Queen's Garden", "Drop into Bryce’s pink hoodoos right at first light when spires glow pure orange.", "Start 06:30"]
+    ],
+    "wl_box_h": "Condors, bighorns & desert ravens",
+    "wl_box_p": "Look straight upward from canyon bottoms for desert bighorn sheep scaling sheer ledges, soaring California condors riding warm cliff thermals and bright Western tanagers.",
+    "rules": [["Check flash-flood odds daily", "Zero compromise — even 20% upstream storm risk cancels narrow slot entries."], ["Stay off living black crust", "Walk single-file strictly on rocky slickrock or sandy wash bottoms."], ["Pack out all waste", "Carry wag-bags inside narrow desert slots — fragile dry sand cannot decompose waste."], ["Respect tribal land rules", "Follow Navajo Nation permit and guide guidelines strictly around Antelope & Page."], ["Carry emergency headlamp", "Deep shadows plunge twisting corridors dark rapidly by late afternoon."], ["Pace altitude gently", "Bryce sits above 2,400 m — hydrate well and ease uphill switchbacks."]],
+    "sos": [["911", "US emergency & SAR"], ["NPS", "nps.gov/zion alerts"], ["NOAA", "Flash-flood watch"]],
+    "back_h": "Swirling orange.<br>A ribbon of blue sky.", "back_s": "Slot canyons, pink hoodoos and sandstone trails of the Colorado Plateau.",
+    "url_path": "/trails/"
+  },
+  "canyons-europe-limestone": {
+    "series": "Canyons, Slot Gorges & Badlands", "vol": "03", "no": "03",
+    "title": "Canyons & Gorges: Verdon & Provençal Limestone",
+    "short": "Verdon Gorge",
+    "cover_mode": "vint",
+    "vint": {"word": "VERDON", "font": "serif", "colour": [168, 56, 38], "wy": 30, "kicker": "Canyons & Gorges · Vol. 03", "head": "Emerald water 700 metres down", "deck": "Sentier Blanc-Martel, Moustiers and Provence’s great rift", "width": 168, "grade": "clean"},
+    "kicker": "Canyons & Gorges · Vol. 03 · Haute-Provence, France",
+    "deck": "Vertiginous white limestone walls plunging 700 metres straight into milky-turquoise glacial river water framed by lavender hills.",
+    "ed_h": "Europe’s grandest canyon glowing turquoise between white cliffs",
+    "ed_p1": "Carved through pale Jurassic limestone of Haute-Provence, the Verdon Gorge rivals Arizona in vertical drama while staying unmistakably French. Hike the famous Sentier Blanc-Martel beside rushing green rapids, passing through hand-cut rock tunnels lit only by your headlamp.",
+    "ed_p2": "This 19-page canyon atlas maps real Postgres cliff and river tracks across Verdon, uniting Blanc-Martel shuttle logistics, turquoise paddling and vultures overhead.",
+    "kpis": [["560", "Provence gorge tracks"], ["700 m", "deepest wall drop"], ["15 km", "Blanc-Martel classic"], ["May–Jun", "wildflower & cool"], ["Sep–Oct", "quiet golden walls"], ["4", "gorge stretches"]],
+    "seasons": [0,0,0,1,2,2,1,1,2,2,1,0],
+    "champ_h": "Take the dawn hiker shuttle so you walk strictly downhill",
+    "champ_p": "Sentier Blanc-Martel runs point-to-point from Chalet de la Maline down to Point Sublime. Ride the early shuttle west so your afternoon ends beside emerald water instead of climbing steep switchbacks.",
+    "chapters": [
+      ["Sentier Blanc-Martel", "Chapter 01 · Tunnels & metal ladders"],
+      ["Sainte-Croix Turquoise", "Chapter 02 · Kayak mouth of the rift"],
+      ["Moustiers & Rim Roads", "Chapter 03 · Route des Crêtes bends"],
+      ["L'Imbut & Wild River", "Chapter 04 · Deep boulder narrows"]
+    ],
+    "heroes": [
+      ["Verdon River Bend", "Sainte-Croix · Milky emerald mouth"],
+      ["Sentier Blanc-Martel", "700 m wall · Classic canyon path"],
+      ["Moustiers-Sainte-Marie", "Provence · Cliff village & star"],
+      ["Route des Crêtes", "Rim · Panoramic eagle viewpoints"]
+    ],
+    "culture": [
+      ["Pack headlamp for tunnels", "Long dark Trescaire tunnels along Blanc-Martel hold cool damp puddles — bring bright torches and watch low rock ceilings."],
+      ["Dam-release vigilance", "EDF hydro stations release sudden water surges into the Verdon river; check posted green/red flow alerts before wading gravel bars."],
+      ["Lavender & honey pauses", "Mid-June turns nearby Valensole plateau electric purple; buy fragrant local thyme honey directly from stone village farms."],
+      ["Refuge & village stays", "Historic stone villages like La Palud-sur-Verdon offer crisp bakeries, climber cafés and hearty Provençal dinners."]
+    ],
+    "itins": [
+      ["Classic · 1 Day", "Sentier Blanc-Martel", "Point-to-point 15 km canyon walk featuring iconic Brèche Imbert ladders and stone tunnels.", "Bring 2.5 L + torch"],
+      ["Water · Half Day", "Sainte-Croix Paddle", "Rent calm pedal-boat or kayak gliding two kilometres upstream beneath soaring white cliffs.", "Start 08:30"],
+      ["Rim · 1 Day", "Route des Crêtes Loop", "Link jaw-dropping cliff balconies watching griffon vultures rise directly past eye level.", "Best late sun"],
+      ["Wild · 1 Day", "Sentier de l'Imbut", "Rugged rocky riverside traverse down deep into narrowest shaded granite sections.", "Sturdy boots only"]
+    ],
+    "wl_box_h": "Griffon vultures riding white thermals",
+    "wl_box_p": "Reintroduced griffon vultures wheel effortlessly past cliff balconies all morning, accompanied by soaring peregrine falcons, chamois on high ledges and emerald damselflies.",
+    "rules": [["Check EDF hydro alarms", "Stay cleanly off river-bed boulders whenever dam release schedules go active."], ["Bring torch & 2.5 L water", "Zero potable fountains sit inside the deep 15 km Blanc-Martel gorge."], ["Watch slick limestone", "White canyon stone polishes glass-smooth under years of trekking soles."], ["Keep clear of loose rock", "Avoid standing beneath popular climbing walls without checking above."], ["Zero open flames", "Fierce dry summer mistral winds trigger severe Provence wildfire bans."], ["Book summer shuttles ahead", "Morning bus slots sell out rapidly between June and September."]],
+    "sos": [["112", "European emergency"], ["18", "France fire & rescue"], ["PGHM", "Alpine rescue dispatch"]],
+    "back_h": "White limestone.<br>Milky emerald below.", "back_s": "River tunnels, vulture rims and turquoise paddling in Haute-Provence.",
+    "url_path": "/trails/"
+  },
+  "canyons-jordan-wadi-rum": {
+    "series": "Canyons, Slot Gorges & Badlands", "vol": "04", "no": "04",
+    "title": "Canyons & Gorges: Jordan Wadi Rum & Dana Canyons",
+    "short": "Wadi Rum & Dana",
+    "cover_mode": "vint",
+    "vint": {"word": "WADI RUM", "font": "serif", "colour": [176, 58, 34], "wy": 30, "kicker": "Canyons & Gorges · Vol. 04", "head": "Red sandstone seas of silence", "deck": "Dana Biosphere, Burdah Rock Bridge and Bedouin desert siqs", "width": 172, "grade": "kodak"},
+    "kicker": "Canyons & Gorges · Vol. 04 · Southern Jordan",
+    "deck": "Towering granite-and-sandstone jebels soaring straight out of crimson sand flats alongside deep green rift-valley wadis.",
+    "ed_h": "Silence so deep you hear wind shift grains across red dunes",
+    "ed_p1": "Southern Jordan weaves two breathtaking canyon worlds together. Walk straight down Dana Biosphere’s cool limestone rift toward the desert floor, then step into Wadi Rum’s vast crimson cathedral where sheer striped domes catch the final embers of sunset.",
+    "ed_p2": "This 19-page desert dossier plots real Postgres tracks across Wadi Rum and Dana, uniting Bedouin hospitality, flash-flood awareness, starlit campcraft and cool-season timing.",
+    "kpis": [["45", "Jordan canyon tracks"], ["1,754 m", "Jabal Um ad Dami"], ["Oct–Apr", "cool desert peak"], ["300+ d", "clear starry skies"], ["4", "desert sectors"], ["100%", "Bedouin guiding"]],
+    "seasons": [2,2,2,2,1,0,0,0,1,2,2,2],
+    "champ_h": "Skip July glare and walk cool golden winter afternoons",
+    "champ_p": "November through March turns Wadi Rum’s crimson sand pleasant 20 °C by day and thrillingly crisp beneath wool blankets and blazing stars after dark.",
+    "chapters": [
+      ["Dana Biosphere Descent", "Chapter 01 · Cliff village to Feynan"],
+      ["Wadi Rum Red Domes", "Chapter 02 · Bridges, dunes & siqs"],
+      ["Jabal Um ad Dami Peak", "Chapter 03 · Jordan’s highest roof"],
+      ["Petra Back-Trail Siqs", "Chapter 04 · Quiet sandstone approaches"]
+    ],
+    "heroes": [
+      ["Burdah Rock Bridge", "Wadi Rum · Soaring natural arch"],
+      ["Khazali Canyon Siq", "Rum · Ancient Nabataean carvings"],
+      ["Dana Valley Rim", "Rift · Dramatic descent toward desert"],
+      ["Red Sand Dune Dusk", "Protected Area · Pure ochre glow"]
+    ],
+    "culture": [
+      ["Hire local Bedouin guides", "Route-finding up scrambling chimneys like Burdah relies completely on Bedouin memory — keeping guiding income rooted inside local tribes."],
+      ["Sage tea by firelight", "Sip sweet hot bedouin sage tea cooked slowly in coals after crisp canyon hikes as stars flood horizon to horizon."],
+      ["Warm down layers for night", "Clear winter sand drops abruptly toward 2 °C before sunrise — pack merino thermals and cosy wool socks."],
+      ["Modest desert respect", "Simple airy linen sleeves protect both against harsh dry sun and honor traditional village hospitality."]
+    ],
+    "itins": [
+      ["Classic · 2 Days", "Wadi Rum & Arch Walk", "Guided scrambles up Burdah or Um Fruth arches → crimson dune sunset → starry camp.", "Best: Oct–Apr"],
+      ["Hike · 1 Day", "Dana to Feynan Gorge", "Dramatic 14 km downhill trek plunging 1,000 m through four distinct ecosystem zones.", "Ecolodge finish"],
+      ["Summit · 1 Day", "Jabal Um ad Dami", "Scramble Jordan’s highest sandstone dome peering straight across red Saudi horizons.", "Cool breeze"],
+      ["Heritage · 2 Days", "Little Petra Back Trail", "Quiet sandstone stairways winding from Beidha straight onto the towering Monastery rim.", "Early start"]
+    ],
+    "wl_box_h": "Hyrax, ibex & desert rosefinches",
+    "wl_box_p": "Look along sunlit Dana cliffs for agile Nubian ibex silhouettes, chirping rock hyrax warming on ledges and bright Sinai rosefinches — Jordan’s national bird.",
+    "rules": [["Verify wadi flash-flood alerts", "Rare winter cloudbursts flood narrow sandstone siqs violently with muddy surge."], ["Never climb scree unguided", "Smooth weathered sandstone chimneys carry serious fall exposure without local route knowledge."], ["Zero graffiti near petroglyphs", "Khazali holds 2,000-year-old Thamudic carvings — keep cameras on, hands off."], ["Carry 3 L water daily", "Bone-dry desert wind evaporates perspiration silently."], ["Stick to existing vehicle tracks", "Off-road tyres scar delicate desert crusts and sparse shrubs for decades."], ["Pack out all camp waste", "Keep starry dune amphitheatres utterly spotless for next visitors."]],
+    "sos": [["911", "Jordan emergency"], ["RSCN", "Dana reserve office"], ["Rum", "Visitor Centre control"]],
+    "back_h": "Red sand.<br>Arches under stars.", "back_s": "Desert domes, cool sandstone siqs and Dana Rift trails in Jordan.",
+    "url_path": "/trails/"
+  },
+  "canyons-greece-vikos": {
+    "series": "Canyons, Slot Gorges & Badlands", "vol": "05", "no": "05",
+    "title": "Canyons & Gorges: Vikos Gorge & Epirus Stone Bridges",
+    "short": "Vikos Gorge",
+    "cover_mode": "story_airy",
+    "story": ["Stone arches of Epirus", "VIKOS", "Northern Greece · Canyons Vol. 05", "wide"],
+    "kicker": "Canyons & Gorges · Vol. 05 · Zagori, Epirus",
+    "deck": "Graceful Ottoman stone arch bridges, crisp slate mountain villages and one of the deepest limestone gorges relative to width on Earth.",
+    "ed_h": "Cobble mule paths linking stone villages across a sheer limestone void",
+    "ed_p1": "Tucked far above Greece’s island crowds, Zagori feels wonderfully timeless. Walk ancient stone kalderimi steps beneath towering plane trees down into the shaded Voidomatis river bed, then look straight up at nearly a kilometre of pale sheer cliff walls.",
+    "ed_p2": "This 19-page Epirus guide plots real Postgres tracks across Vikos–Aoös, uniting classic Monodendri-to-Vikos traversal, arched bridge loops and mountain village hospitality.",
+    "kpis": [["121", "Zagori & gorge tracks"], ["990 m", "dramatic depth"], ["12 km", "classic gorge traverse"], ["May–Oct", "prime hiking season"], ["46", "stone slate villages"], ["4", "Epirus chapters"]],
+    "seasons": [0,0,0,1,2,2,1,1,2,2,1,0],
+    "champ_h": "Walk Monodendri to Vikos early before midday warmth builds",
+    "champ_p": "Shade coats the river floor wonderfully in morning yet steep switchbacks climbing back to Vikos bake in afternoon sun. Start 07:30 with full flasks topped at the icy Voidomatis spring.",
+    "chapters": [
+      ["Vikos Gorge Classic", "Chapter 01 · Monodendri to Vikos"],
+      ["Voidomatis Emerald Pools", "Chapter 02 · Europe’s cleanest river"],
+      ["Zagori Stone Bridges", "Chapter 03 · Graceful arched crossings"],
+      ["Papingo & Dragon Lake", "Chapter 04 · High alpine rock mirrors"]
+    ],
+    "heroes": [
+      ["Oxya Gorge Balcony", "Monodendri · Vertical limestone drop"],
+      ["Plakidas Three-Arch", "Kipoi · Ottoman masonry curve"],
+      ["Voidomatis River Bend", "Epirus · Glassy turquoise cold water"],
+      ["Drakolimni Alpine Tarn", "2,050 m · Mirror facing Astraka"]
+    ],
+    "culture": [
+      ["Slate-roofed architecture", "Every Zagori home, church and fountain uses dark hand-cut local slate — step softly along polished rainy village lanes."],
+      ["Epirus mountain pies", "Finish long canyon hikes inside stone squares sharing warm crisp spinach-and-feta pita baked over wood embers."],
+      ["Crystal spring refills", "Voidomatis river springs bubble freezing-cold straight out of limestone at the trail’s northern exit."],
+      ["Autumn plane-tree fire", "Late October ignites riverside foliage crimson and gold against pale white gorge cliffs."]
+    ],
+    "itins": [
+      ["Classic · 1 Day", "Monodendri to Vikos", "12 km limestone river traverse emerging beside icy turquoise Voidomatis springs.", "Start 07:30"],
+      ["Bridges · Half Day", "Kipoi Arched Circuit", "Gentle cobble loop linking four exquisite centuries-old Ottoman stone bridges.", "Easy pacing"],
+      ["Alpine · 2 Days", "Astraka & Dragon Lake", "Climb from stone village Papingo to refuge night and mirror tarn at 2,050 m.", "Unforgettable"],
+      ["Dip · Half Day", "Voidomatis Bank Path", "Flat shaded riverside stroll beneath giant plane trees with crisp brave toe dips.", "4 °C–9 °C water"]
+    ],
+    "wl_box_h": "Alpine newts & chamois ledges",
+    "wl_box_p": "High glacial Dragon Lake shelters endemic alpine newts while quiet gorge cliffs echo with soaring short-toed eagles, otters in icy pools and wary Balkan chamois.",
+    "rules": [["Verify trailhead transport", "Return taxis between Vikos and Monodendri save exhausting paved road walks."], ["Carry 2.5 L in deep summer", "Mid-gorge holds limited spring water between July and September."], ["Grip slick wet slate", "Stone village lanes turn glossy smooth after brief mountain afternoon showers."], ["Stay off cliff balconies", "Unfenced viewpoints like Oxya drop sheerly — step conservatively back from lips."], ["Respect sanctuary stillness", "Stone churches along trail walls remain active sacred spaces."], ["Leave mountain springs pure", "Keep soaps and sun creams well away from Voidomatis drinking waters."]],
+    "sos": [["112", "European emergency"], ["199", "Greece fire & SAR"], ["166", "Medical ambulance"]],
+    "back_h": "Stone arches.<br>Limestone sky.", "back_s": "Deep canyons, Ottoman bridges and icy river springs of Epirus, Greece.",
+    "url_path": "/trails/"
+  },
+  "canyons-south-africa-cederberg": {
+    "series": "Canyons, Slot Gorges & Badlands", "vol": "06", "no": "06",
+    "title": "Canyons & Gorges: South Africa Cederberg & Cape Gorges",
+    "short": "Cederberg",
+    "cover_mode": "vint",
+    "vint": {"word": "CEDERBERG", "font": "condensed", "colour": [176, 62, 34], "wy": 29, "kicker": "Canyons & Gorges · Vol. 06", "head": "Orange arches and rooibos valleys", "deck": "Wolfberg Cracks, Maltese Cross and fynbos gorges of the Cape", "width": 176, "grade": "kodak"},
+    "kicker": "Canyons & Gorges · Vol. 06 · Western Cape",
+    "deck": "Sculpted burnt-orange sandstone arches, dramatic narrow fissures and fragrant wild rooibos fynbos two hours north of Cape Town.",
+    "ed_h": "Crawl through sunlit sandstone cracks straight into open sky",
+    "ed_p1": "Beyond the lush vineyards of the Cape rises a wild, fiercely quiet desert range of fluted red stone. Squeeze upward between towering walls of the Wolfberg Cracks, stroll across high wind-carved tablelands toward the iconic Arch and dip afterward in cold amber rock pools.",
+    "ed_p2": "This 19-page Western Cape atlas maps real Postgres canyon trails across Cederberg and Bainskloof, uniting permit quotas, rock-art reverence and dry-mountain pacing.",
+    "kpis": [["145", "Cape & gorge tracks"], ["1,500 m", "high sandstone shelf"], ["Apr–Oct", "cool walking window"], ["100%", "permit-protected"], ["4", "rock chapters"], ["5,000+ y", "San rock art age"]],
+    "seasons": [0,0,1,2,2,2,2,2,2,2,1,0],
+    "champ_h": "Book Wolfberg permits early — daily numbers stay delightfully small",
+    "champ_p": "Strict daily hiker caps keep Wolfberg Cracks and the Arch wonderfully quiet. Reserve CapeNature permits cleanly ahead and start cool autumn mornings right at sunrise.",
+    "chapters": [
+      ["Wolfberg Cracks & Arch", "Chapter 01 · Towering orange fissures"],
+      ["Maltese Cross & Sneeuberg", "Chapter 02 · Sculpted sky monoliths"],
+      ["Stadsaal Caves & Art", "Chapter 03 · Ancient San heritage"],
+      ["Bainskloof & River Pools", "Chapter 04 · Clear amber fynbos swims"]
+    ],
+    "heroes": [
+      ["Wolfberg Arch", "Cederberg · Dramatic giant stone span"],
+      ["Wolfberg Cracks", "Fissure · Squeezing skyward in amber"],
+      ["Maltese Cross", "1,650 m · Lone carved rock tower"],
+      ["Bainskloof Pools", "Cape · Glassy mountain swimming rock"]
+    ],
+    "culture": [
+      ["San rock-art reverence", "Stadsaal and Sevilla trails guard fragile ochre paintings thousands of years old — never touch, dampen or chalk painted stone."],
+      ["Wild rooibos country", "Cederberg is the sole place on Earth where wild rooibos tea grows naturally; sip warm cups beside farmhouse hearth fires."],
+      ["Winter cold snaps", "Clear June–August nights dip below freezing on exposed plateaus while midday feels crisp and sunlit."],
+      ["Dark-sky magic", "Zero urban sprawl fills every canyon camp with astonishing crisp Southern Hemisphere Milky Way domes."]
+    ],
+    "itins": [
+      ["Iconic · 1 Day", "Wolfberg Cracks & Arch", "Steep scramble into shadowy rock slot → open high plateau walk → towering sunset arch.", "Book permit ahead"],
+      ["Classic · 1 Day", "Maltese Cross Trail", "Moderate sandy climb beneath surreal wind-carved sandstone spires above wide plains.", "10 km return"],
+      ["Culture · 2 Days", "Sevilla Rock Art", "Gentle river-side canyon loops pairing San paintings with cooling midday rock-pool dips.", "Family friendly"],
+      ["Escape · 1 Day", "Bainskloof Gorge", "Clear amber pools shaded by granite cliffs easily reached from Cape Town.", "Carry swim towel"]
+    ],
+    "wl_box_h": "Hyrax, sugarbirds & black eagles",
+    "wl_box_p": "Scan bright sandstone towers for Verreaux’s black eagles soaring silently past rock arches, Cape sugarbirds sipping protea nectar and comical rock dassies sunning on boulders.",
+    "rules": [["Skip peak summer heat", "January–February midday gorge temps surpass 40 °C with minimal shade."], ["Verify CapeNature permits", "Always carry printed or offline permit receipts for wilderness trail gates."], ["Never touch rock paintings", "Skin oils fade ancient mineral pigments permanently."], ["Carry 3 L water minimum", "Plateau approaches run bone dry between mountain streams."], ["Pack emergency warmth", "Sudden cold Atlantic fronts bring hail and freezing mist swiftly in winter."], ["Stay off fragile fynbos", "Unique Cape Floral Kingdom bulbs thrive strictly beside established sandy tracks."]],
+    "sos": [["10111", "South Africa police"], ["021 937 0300", "Wilderness SAR"], ["CapeNature", "Permit office"]],
+    "back_h": "Burnt orange.<br>Silence in fynbos.", "back_s": "Slot fissures, carved arches and ancient rock art of the Cederberg.",
+    "url_path": "/trails/"
+  },
+  "ruins-india-jungle-forts": {
+    "series": "Ghost Towns, Ruins & Forgotten Forts", "vol": "01", "no": "01",
+    "title": "Ruins & Forgotten Forts: India's Jungle Forts",
+    "short": "Jungle Forts",
+    "cover_mode": "vint",
+    "vint": {"word": "RAIGAD", "font": "wide", "colour": [168, 56, 36], "wy": 29, "kicker": "Ruins & Forgotten Forts · Vol. 01", "head": "Citadels swallowed by monsoon cloud", "deck": "Raigad, Vasota, Rajmachi and Sahyadri fortresses reclaimed by green", "width": 170, "grade": "kodak"},
+    "kicker": "Ruins & Forgotten Forts · Vol. 01 · Sahyadri Jungles",
+    "deck": "Boat-access tiger-reserve citadels, lichen-covered royal gates and dramatic ridge ramparts slowly melting back into monsoon forest.",
+    "ed_h": "Where ancient bastions disappear behind curtains of wild fig",
+    "ed_p1": "Across the steep western spine of Maharashtra, dozens of Maratha hill forts sit half-reclaimed by moss, banyan roots and mist. Cross Shivsagar lake by dawn boat to reach Vasota’s dense forest ramparts or climb Raigad’s monumental stone stairway into rolling cloud.",
+    "ed_p2": "This 19-page heritage atlas plots real Postgres fort climbs and ridge trails across the Sahyadris, pairing forest-permit timing, historical craft and jungle safety.",
+    "kpis": [["399", "mapped fort tracks"], ["1,400+ m", "high bastion walls"], ["Oct–Feb", "best stone grip"], ["350+ y", "fortress legacy"], ["4", "jungle sectors"], ["100%", "zero-litter forts"]],
+    "seasons": [2,2,1,0,0,0,0,0,1,2,2,2],
+    "champ_h": "Book Vasota boats early and keep forest tracks spotless",
+    "champ_p": "Vasota sits strictly inside the Sahyadri Tiger Reserve — gates open only for calm daytime entries with registered village boatmen and forest guards.",
+    "chapters": [
+      ["Raigad & Royal Steps", "Chapter 01 · Capital in the clouds"],
+      ["Vasota Jungle Citadel", "Chapter 02 · Boat-access forest fort"],
+      ["Rajmachi & Twin Peaks", "Chapter 03 · Shrivardhan & Manaranjan"],
+      ["Pratapgad & Mahabaleshwar", "Chapter 04 · Misty ridge watchtowers"]
+    ],
+    "heroes": [
+      ["Raigad Maha Darwaja", "820 m · Towering gateway in basalt"],
+      ["Vasota Forest Ramparts", "1,171 m · Overlooking Koyna backwater"],
+      ["Rajmachi Twin Spires", "Lonavala · Mossy monsoon watch"],
+      ["Pratapgad Ridge Wall", "Satara · Dense emerald foothills"]
+    ],
+    "culture": [
+      ["Living local guardians", "Hire licensed boatmen and village cooks along Koyna and Konkan base towns — heritage tourism sustains whole mountain hamlets."],
+      ["Ancient water-harvest genius", "Pause respectfully beside moss-lined rock cisterns (takis) that still hold crystal rain cleanly three centuries later."],
+      ["Zero-graffiti promise", "Never scratch names onto weathered lime plaster or basalt arches — treat every bastion as an open-air museum."],
+      ["Pithla bhakri recovery", "Nothing beats fiery village pithla, warm jowar bhakri and cool buttermilk after descending 1,400 steep stone steps."]
+    ],
+    "itins": [
+      ["Classic · 1 Day", "Raigad Royal Ascent", "Pre-dawn stair climb up 1,737 stone steps → ruined market lanes → Takmak Tok cliff lookout.", "Ropeway bailout"],
+      ["Wild · 1 Day", "Vasota Tiger Reserve", "Dawn boat across misty Koyna lake → guided forest climb to sheer Konkan Kada drop.", "No plastic rule"],
+      ["Weekend · 2 Days", "Rajmachi & Kondane", "Walk forest tracks past ancient Buddhist rock-cut caves → night in village homestay.", "Fireflies May–Jun"],
+      ["Scenic · 1 Day", "Pratapgad & Mist", "Walk historic stone pathways linking old temples and mossy watchtowers above forested ridges.", "Early start"]
+    ],
+    "wl_box_h": "Giant squirrels, leopards & hornbills",
+    "wl_box_p": "Quiet forest-bound forts shelter Indian giant squirrels darting high across mossy mango canopies, great hornbills cruising ridge winds and watchful jungle owlets.",
+    "rules": [["Verify sanctuary permits", "Vasota and tiger-buffer forts require morning forest-checkpost registration."], ["Never climb broken ledges", "Century-old ramparts crumble unpredictably above sheer drops."], ["Zero plastic inside buffers", "Guards inspect packs cleanly at Bamnoli boat jetties — bring steel bottles."], ["Carry steady headlamps", "Descending steep stone forest stairs after sunset risks nasty ankle rolls."], ["Respect quiet dusk closures", "Leave jungle fort paths calmly before evening wildlife movement begins."], ["Wear high-traction lugs", "Wet moss turns aged polished fort steps slick even in bright autumn."]],
+    "sos": [["112", "All-India emergency"], ["108", "Medical ambulance"], ["1926", "Forest helpline"]],
+    "back_h": "Moss on stone.<br>Walls lost in cloud.", "back_s": "Jungle-bound forts, lake crossings and old Maratha stairs of the Sahyadris.",
+    "url_path": "/trails/"
+  },
+  "ruins-rajasthan-stepwells": {
+    "series": "Ghost Towns, Ruins & Forgotten Forts", "vol": "02", "no": "02",
+    "title": "Ruins & Forgotten Forts: Rajasthan Stepwells & Lost Villages",
+    "short": "Stepwells",
+    "cover_mode": "vint",
+    "vint": {"word": "BAOLI", "font": "serif", "colour": [172, 58, 34], "wy": 30, "kicker": "Ruins & Forgotten Forts · Vol. 02", "head": "Geometric wells in golden desert", "deck": "Chand Baori, Bundi, Kuldhara and Rajasthan’s quiet ruins", "width": 168, "grade": "kodak"},
+    "kicker": "Ruins & Forgotten Forts · Vol. 02 · Rajasthan",
+    "deck": "Hypnotic inverted pyramids of carved sandstone stairs descending thirty metres to cool emerald water alongside haunted desert villages.",
+    "ed_h": "Walking downward into cool silence engineered a thousand years ago",
+    "ed_p1": "Across arid Rajasthan, water was sacred architecture. Stepwells — baolis — turned humble monsoon storage into mind-bending geometric stairways that drop air temperatures five degrees. Pair them with abandoned sandstone hamlets like Kuldhara and Bundi’s crumbling hill palace.",
+    "ed_p2": "This 19-page architectural atlas maps real Postgres tracks and desert ruins across Rajasthan, pairing cool winter timing, stepwell preservation ethics and golden-hour photography.",
+    "kpis": [["7", "featured desert links"], ["3,500", "Chand Baori steps"], ["Nov–Feb", "cool golden window"], ["1,000+ y", "baoli heritage"], ["4", "ruin regions"], ["100%", "no-trespass ethic"]],
+    "seasons": [2,2,1,0,0,0,0,0,0,1,2,2],
+    "champ_h": "Shoot geometric shadows at 08:30 before harsh noon flattens steps",
+    "champ_p": "Side-angled morning light turns thousands of triangular stone staircases into mesmerising light-and-shadow labyrinths. Noon erases every edge completely.",
+    "chapters": [
+      ["Chand Baori & Abhaneri", "Chapter 01 · 3,500 mirrored stairs"],
+      ["Bundi Stepwells & Palace", "Chapter 02 · 50 forgotten baolis"],
+      ["Kuldhara & Thar Ghosts", "Chapter 03 · Deserted sandstone lanes"],
+      ["Bhangarh & Aravalli Ruins", "Chapter 04 · Valley citadel in hills"]
+    ],
+    "heroes": [
+      ["Chand Baori Depth", "Abhaneri · 13-storey inverted pyramid"],
+      ["Raniji ki Baori", "Bundi · Carved arches & blue water"],
+      ["Kuldhara Silence", "Jaisalmer · Abandoned stone village"],
+      ["Bhangarh Hill Walls", "Alwar · Quiet Aravalli ruins"]
+    ],
+    "culture": [
+      ["Stay behind step railings", "ASI protects ancient sandstone wells cleanly with perimeter ropes — admire dramatic symmetry respectfully from upper galleries."],
+      ["Water-wisdom history", "Stepwells cooled local caravans naturally for centuries; ask village elders about local revival efforts restoring dry cisterns."],
+      ["Cool winter layering", "Radiant December afternoons dip briskly near 7 °C after sunset across Jaisalmer and Thar plains."],
+      ["Small-town haveli warmth", "Restored courtyard homes in Bundi preserve frescoes, rooftop teas and genuine quiet far from main tourist hubs."]
+    ],
+    "itins": [
+      ["Classic · 2 Days", "Abhaneri & Bhangarh", "Dawn arrival at Chand Baori → Aravalli valley ruins of Bhangarh → quiet rural drive.", "Zero crowds early"],
+      ["Heritage · 2 Days", "Bundi Baoli Walk", "Stroll blue-painted old lanes linking Raniji ki Baori, Nagar Sagar and Taragarh Fort walls.", "Rich frescoes"],
+      ["Desert · 2 Days", "Kuldhara & Khaba", "Sunset light over abandoned Paliwal sandstone streets and quiet Khaba watchtower.", "Leave by dusk"],
+      ["Add-on · 1 Day", "Ranakpur & Kumbhalgarh", "Combine marble pillared sanctuaries with soaring Aravalli stone battlements.", "Best: Nov–Feb"]
+    ],
+    "wl_box_h": "Owlets, peafowl & langur sentries",
+    "wl_box_p": "Quiet carved baoli niches shelter roosting rock pigeons, spotted owlets blinking down into shade and wary grey langurs patrolling crumbling palace rooftops at golden hour.",
+    "rules": [["Respect ASI closing hours", "Historical sites like Bhangarh and Kuldhara enforce strict sunset closing gates."], ["Zero climbing on arches", "Aged soft sandstone fractures unexpectedly beneath climbing weight."], ["Carry water across Thar", "Dry desert air dehydrates calmly even in pleasant 24 °C winter breeze."], ["Keep drones grounded", "ASI monuments forbid aerial filming without formal advance government permits."], ["Pack out plastic bottles", "Abandoned desert ruins suffer sadly from wind-blown single-use waste."], ["Ask before portraits", "Offer warm greetings before photographing rural village caretakers."]],
+    "sos": [["112", "All-India emergency"], ["108", "Medical ambulance"], ["100", "Local police"]],
+    "back_h": "Inverted stairs.<br>Cool desert silence.", "back_s": "Geometric baolis, abandoned sandstone lanes and hill palaces of Rajasthan.",
+    "url_path": "/trails/"
+  },
+  "ruins-mediterranean-villages": {
+    "series": "Ghost Towns, Ruins & Forgotten Forts", "vol": "03", "no": "03",
+    "title": "Ruins & Forgotten Forts: Italian Stone Ghost Villages",
+    "short": "Abruzzo Ruins",
+    "cover_mode": "vint",
+    "vint": {"word": "ABRUZZO", "font": "serif", "colour": [172, 58, 38], "wy": 30, "kicker": "Ruins & Forgotten Forts · Vol. 03", "head": "Stone hamlets above misty valleys", "deck": "Civita, Rocca Calascio and quiet Apennine mountain ruins", "width": 168, "grade": "faded"},
+    "kicker": "Ruins & Forgotten Forts · Vol. 03 · Central Italy",
+    "deck": "Sky-high medieval stone towers, crumbling cliffside villages and silent mule roads winding through Italy’s wild Apennines.",
+    "ed_h": "Castle ruins floating straight into mountain cloud at 1,460 metres",
+    "ed_p1": "Away from Florence and Venice, central Italy’s Apennine ridges guard haunting medieval silhouettes. Walk old shepherd tracks past stone sheepfolds up to Rocca Calascio — Italy’s highest fortress — glowing pure bone-white against sweeping snow-capped Gran Sasso peaks.",
+    "ed_p2": "This 19-page atlas plots real Postgres mountain paths across Abruzzo, Lazio and Umbria, pairing golden-hour village walks, quiet rural craft and wild wolf country.",
+    "kpis": [["2,751", "Apennine ridge paths"], ["1,460 m", "Rocca Calascio height"], ["May–Oct", "prime walking window"], ["1,000+ y", "stone village age"], ["4", "ruin valleys"], ["100%", "slow Italian pacing"]],
+    "seasons": [0,0,0,1,2,2,2,2,2,2,1,0],
+    "champ_h": "Sleep beside the ridge to catch dawn fog drifting below the tower",
+    "champ_p": "Midday brings casual visitors up to Calascio and Civita. Stay overnight in quiet stone borghi like Santo Stefano di Sessanio and walk up before 07:00 alone with wind and bells.",
+    "chapters": [
+      ["Rocca Calascio & Gran Sasso", "Chapter 01 · Fortress in the clouds"],
+      ["Civita di Bagnoregio", "Chapter 02 · Dying city on volcanic clay"],
+      ["Santo Stefano & Campo", "Chapter 03 · Restored wool villages"],
+      ["Umbria & Forgotten Abbies", "Chapter 04 · Quiet stone hilltops"]
+    ],
+    "heroes": [
+      ["Rocca Calascio Tower", "1,460 m · White stone above Abruzzo"],
+      ["Civita Footbridge", "Lazio · Village perched on clay pillar"],
+      ["Santo Stefano Lanes", "1,250 m · Arched medieval alleys"],
+      ["Campo Imperatore", "Gran Sasso · High empty steppe plain"]
+    ],
+    "culture": [
+      ["Albergo diffuso stays", "Many depopulated Abruzzo villages survive lovingly as ‘scattered hotels’ turning historic stone rooms into cosy guesthouses."],
+      ["Hearty mountain lentils", "Reward crisp autumn hikes with slow-simmered Santo Stefano lentil soups, pecorino cheese and rustic mountain bread."],
+      ["Respect fragile rubble", "Earthquake-shaken stone interiors carry severe collapse hazards; keep cleanly inside restored outer plazas and lanes."],
+      ["Carry cash for tiny bars", "Tiny hillside cafés occasionally run cash-only outside main regional towns."]
+    ],
+    "itins": [
+      ["Classic · 2 Days", "Calascio & Santo Stefano", "Sunrise castle climb → walk rolling stone track to restored wool hamlet → Campo Imperatore.", "Magical autumn"],
+      ["Iconic · 1 Day", "Civita & Calanchi", "Early footbridge walk across dramatic eroded clay spires before day buses arrive.", "Golden morning"],
+      ["Wild · 2 Days", "Gran Sasso Ridge", "High sweeping Apennine trail gazing from snowy peaks straight toward the Adriatic Sea.", "Jun–Sep snow-free"],
+      ["Slow · 2 Days", "Umbrian Hill Abbies", "Connect quiet stone hill towns via olive groves and cypress-framed dirt lanes.", "Easy pacing"]
+    ],
+    "wl_box_h": "Apennine wolves & chamois ridges",
+    "wl_box_p": "Abruzzo’s vast wild parks protect rare Marsican brown bears, Apennine wolves patrolling empty high plateaus, golden eagles and graceful mountain chamois.",
+    "rules": [["Respect seismic barriers", "Never climb over yellow cordon fences inside unstable quake-damaged ghost towns."], ["Pack windproof shell", "Exposed 1,500 m stone ridges chill quickly even during bright sunny afternoons."], ["Verify winter snow chains", "High Apennine plateau passes close regularly under heavy winter drifts."], ["Carry water between hamlets", "Long exposed pasture ridges carry scarce reliable summer drinking taps."], ["Keep voices serene", "Remember small numbers of elderly residents still call peaceful stone alleys home."], ["Leave wildflowers intact", "Rare high-meadow gentians and orchids brighten short alpine summers."]],
+    "sos": [["112", "European emergency"], ["118", "Italy medical & SAR"], ["CNSAS", "Alpine rescue dispatch"]],
+    "back_h": "White limestone.<br>Silent medieval ridge.", "back_s": "Cloud-high fortresses, stone borghi and wild shepherd trails of central Italy.",
+    "url_path": "/trails/"
+  },
+  "ruins-andean-citadels": {
+    "series": "Ghost Towns, Ruins & Forgotten Forts", "vol": "04", "no": "04",
+    "title": "Ruins & Forgotten Forts: Kuelap & Andean Cloud Ruins",
+    "short": "Kuelap Ruins",
+    "cover_mode": "story_airy",
+    "story": ["Cloud citadel of the", "KUELAP", "Chachapoyas Peru · Ruins Vol. 04", "wide"],
+    "kicker": "Ruins & Forgotten Forts · Vol. 04 · Northern Peru",
+    "deck": "Twenty-metre stone fortress walls hiding 400 round cloud-forest houses above misty canyons far from southern tourist crowds.",
+    "ed_h": "Six centuries before the Inca, warriors built a city in the clouds",
+    "ed_p1": "High above northern Peru’s Utcubamba gorge sits Kuelap — the ‘Machu Picchu of the North’ — ringed by massive limestone ramparts dripping with wild orchids and bromeliads. Few travellers make the northern journey, leaving whole cloud-forest valleys blissfully serene.",
+    "ed_p2": "This 19-page cloud-forest atlas maps real Postgres trails across Chachapoyas and Kuelap, pairing Gocta waterfall hikes, heritage ethics and quiet Andean timing.",
+    "kpis": [["43", "northern Peru tracks"], ["3,000 m", "Kuelap wall height"], ["20 m", "limestone ramparts"], ["May–Oct", "driest cloud window"], ["400+", "round stone houses"], ["4", "cloud corridors"]],
+    "seasons": [0,0,0,1,2,2,2,2,2,2,1,0],
+    "champ_h": "Combine Kuelap’s stone fortress with Gocta’s roaring twin plunge",
+    "champ_p": "Pair high cloud-forest masonry with the lush jungle hike to Gocta Falls (771 m) right down the valley — contrasting mist-drenched archaeology with thundering alpine cascades.",
+    "chapters": [
+      ["Kuelap Stone Citadel", "Chapter 01 · Narrow Chachapoya gates"],
+      ["Gocta Waterfall Gorge", "Chapter 02 · 771 m cloud plunge"],
+      ["Karajía Cliff Sarcophagi", "Chapter 03 · Guardians in sheer rock"],
+      ["Revash Funeral Houses", "Chapter 04 · Painted canyon perches"]
+    ],
+    "heroes": [
+      ["Kuelap Main Wall", "3,000 m · Bromeliad-draped fortress"],
+      ["Gocta Twin Cascade", "771 m · Towering jungle mist veil"],
+      ["Karajía Cliff Face", "Chachapoyas · Ancient clay effigies"],
+      ["Utcubamba Canyon", "Andes · Misty green gorge floor"]
+    ],
+    "culture": [
+      ["Check restoration access", "Parts of Kuelap undergo careful structural preservation — verify current inner-wall entry rules and cable-car hours ahead."],
+      ["Community mule & guide teams", "Local Chachapoya villages run clean trail lodges and guided horses along Gocta and Karajía — support them directly."],
+      ["Light rain jacket daily", "Cloud forests brew brief crisp mist showers even inside the dry May–October peak."],
+      ["Warm local soups", "Try rich locro de papa potato soup and fresh roasted northern Peruvian coffee in Chachapoyas plaza."]
+    ],
+    "itins": [
+      ["Classic · 2 Days", "Kuelap & Gocta", "Morning cable-car or climb to fortress ridge → full-day rainforest hike to Gocta Falls.", "Unbeaten north"],
+      ["Heritage · 2 Days", "Karajía & Revash", "Linked canyon viewpoints exploring pre-Inca cliffside tombs perched high over green valleys.", "Bring binoculars"],
+      ["Trek · 2 Days", "La Congona Cloud Ruins", "Quiet uncrowded trail through mossy cloud forest to forgotten round stone houses.", "Hire local guide"],
+      ["Easy · 1 Day", "Chachapoyas Rim", "Gentle strolls across canyon overlooks paired with northern highland market tastings.", "Acclimatise gently"]
+    ],
+    "wl_box_h": "Cock-of-the-rock & cloud hummingbirds",
+    "wl_box_p": "Lush misty trees around Gocta and Kuelap hide radiant red Andean cocks-of-the-rock, rare marvellous spatuletail hummingbirds and wild bromeliad orchids.",
+    "rules": [["Verify inner wall closures", "Respect preservation ropes protecting historic stone ramparts from erosion."], ["Pack waterproof shell & boots", "Red clay cloud trails turn cheerfully slick under sudden mist drizzle."], ["Zero flash inside tombs", "Protect fragile painted pre-Inca murals inside Revash cliffs."], ["Hire registered village guides", "Keep remote trail navigation safe and heritage wealth local."], ["Carry small Peruvian soles", "Remote village ticket huts and trailside cafés run strictly cash-only."], ["Leave wild orchids untouched", "Never pluck bromeliads or mossy epiphytes off living cloud-forest walls."]],
+    "sos": [["105", "Peru police emergency"], ["116", "Fire & rescue"], ["106", "Medical ambulance"]],
+    "back_h": "Twenty-metre stone.<br>Lost in orchid cloud.", "back_s": "Pre-Inca cloud citadels, giant falls and quiet canyons of northern Peru.",
+    "url_path": "/trails/"
+  },
+  "ruins-scotland-castles": {
+    "series": "Ghost Towns, Ruins & Forgotten Forts", "vol": "05", "no": "05",
+    "title": "Ruins & Forgotten Forts: Scottish Clearances & Castles",
+    "short": "Glencoe Ruins",
+    "cover_mode": "vint",
+    "vint": {"word": "GLENCOE", "font": "condensed", "colour": [244, 236, 216], "wy": 29, "kicker": "Ruins & Forgotten Forts · Vol. 05", "head": "Broken stone on silent heather", "deck": "Kilchurn, Glencoe, Eilean Donan and vanished Highland townships", "width": 170, "grade": "cool"},
+    "kicker": "Ruins & Forgotten Forts · Vol. 05 · Argyll & Lochaber",
+    "deck": "Shattered stone cottages of vanished Highland glens and moody loch-island castles rising straight out of silver Scottish mist.",
+    "ed_h": "Where empty moss-green walls still remember the Highland Clearances",
+    "ed_p1": "Across Argyll and Lochaber, roofless stone gable ends sit quietly beside cold peat burns — solemn traces of farming townships cleared two centuries ago. Pair them with dramatic ruined loch castles like Kilchurn and Stalker catching moody shifting Atlantic sky.",
+    "ed_p2": "This 19-page historical atlas maps real Postgres Highland trails and ruin sites, balancing heritage respect, shifting moorland weather and right-to-roam access.",
+    "kpis": [["883", "Highland & ruin tracks"], ["1450", "Kilchurn Castle date"], ["May–Oct", "brightest light window"], ["18 hrs", "June twilight"], ["4", "glen sectors"], ["100%", "quiet reverence"]],
+    "seasons": [0,0,1,1,2,2,2,2,2,2,1,0],
+    "champ_h": "Walk empty ruined townships softly in late afternoon mist",
+    "champ_p": "Harsh midday flattens damp peat hills. Arrive at Kilchurn or deserted glens near 17:30 when golden horizontal light ignites wet heather and mirrors castle arches flawlessly across still lochs.",
+    "chapters": [
+      ["Loch Awe & Kilchurn", "Chapter 01 · Grand ruined island fort"],
+      ["Glencoe & Lost Townships", "Chapter 02 · Quiet stone clachans"],
+      ["Castle Stalker & Appin", "Chapter 03 · Sea-loch island tower"],
+      ["Trossachs & Rob Roy", "Chapter 04 · Misty oak & shieling ruins"]
+    ],
+    "heroes": [
+      ["Kilchurn Castle", "Loch Awe · Iconic 15th-century shell"],
+      ["Castle Stalker", "Appin · Tidal granite sea tower"],
+      ["Glencoe Turf Ruins", "Highlands · Silent clearance walls"],
+      ["Loch Etive Head", "Argyll · Solitary glen path"]
+    ],
+    "culture": [
+      ["Right-to-roam etiquette", "Scotland’s Land Reform Act welcomes foot access kindly — leave gates exact, camp cleanly away from ruins and pack out everything."],
+      ["Waterproof boots & gaiters", "Wet bracken and peat moss keep lower township tracks gloriously squelchy even on sunny weeks."],
+      ["Verify seasonal access", "Historic Environment Scotland closes crumbling masonry interiors during winter gales or stone inspections."],
+      ["Warm pub & soup stops", "End brisk loch walks beside crackling peat fires enjoying Cullen skink and warm oatcakes."]
+    ],
+    "itins": [
+      ["Iconic · 1 Day", "Kilchurn & Glen Orchy", "Sunrise loch-shore walk facing Kilchurn’s ruined arches → scenic riverside cascades.", "Easy flat path"],
+      ["Heritage · 2 Days", "Glencoe & Lost Valley", "Trace abandoned township footprints → climb steep Coire Gabhail hidden gorge.", "Sturdy boots"],
+      ["Sea · 1 Day", "Appin & Castle Stalker", "Gentle coastal cycle or walk peering across golden tide flats to island tower.", "Sunset perfection"],
+      ["Quiet · 2 Days", "Trossachs Shielings", "Explore moss-wrapped stone summer huts beneath oak woods beside calm lochs.", "Great autumn gold"]
+    ],
+    "wl_box_h": "Stags, otters & silent moorland",
+    "wl_box_p": "Deserted stone walls shelter nesting wrens and wheatears while red deer stags bellow across autumn mist and Eurasian otters slip quietly around tidal castle rocks.",
+    "rules": [["Respect unstable stonework", "Never climb crumbling lintels or loose interior gable walls for photographs."], ["Check weather & wind alerts", "Open glens channel ferocious Atlantic squalls swiftly without tree shelter."], ["Carry paper OS maps", "Low damp cloud blanks mobile GPS cleanly on high Highland tracks."], ["Leave peat ruins spotless", "Treat clearance townships as quiet historical memorials, never fire pits."], ["Watch spring nesting birds", "Keep dogs on short leads across damp heather from April through July."], ["Pack midge head-net", "Still warm July dusk belongs warmly to tiny Highland midges."]],
+    "sos": [["999", "UK emergency & SAR"], ["Police", "Ask Mountain Rescue"], ["MWIS", "mwis.org.uk weather"]],
+    "back_h": "Empty gables.<br>Mirrored in dark loch.", "back_s": "Ruined castles, vanished clachans and moody Highland trails of Scotland.",
+    "url_path": "/trails/"
+  },
+  "ruins-japan-mountain-castles": {
+    "series": "Ghost Towns, Ruins & Forgotten Forts", "vol": "06", "no": "06",
+    "title": "Ruins & Forgotten Forts: Japan's Mountain Castles & Post Towns",
+    "short": "Kiso & Castles",
+    "cover_mode": "vint",
+    "vint": {"word": "KISO", "font": "light", "colour": [168, 56, 36], "wy": 29, "kicker": "Ruins & Forgotten Forts · Vol. 06", "head": "Stone ramparts above sea of mist", "deck": "Takeda, Nakasendō post towns and mossy yamajiro fortresses", "width": 168, "grade": "faded"},
+    "kicker": "Ruins & Forgotten Forts · Vol. 06 · Chūbu & Hyōgo",
+    "deck": "Cloud-floating stone ramparts of Japan’s forgotten mountain castles (yamajiro) linked by serene cedar post-town roads.",
+    "ed_h": "Walking through samurai earthworks suspended above morning fog",
+    "ed_p1": "While grand white keeps shine in cities, Japan’s quietest magic rests on wooded hilltops: yamajiro mountain castles where only monumental mossy dry-stone ramparts remain floating above seas of autumn mist — paired beautifully with wooden Nakasendō post towns.",
+    "ed_p2": "This 19-page cultural atlas maps real Postgres hill trails across Chūbu and Kiso, blending cloud-sea sunrise craft, post-town inns and respectful forest walking.",
+    "kpis": [["325", "mountain castle tracks"], ["1,000+ y", "samurai pass lore"], ["Oct–Nov", "cloud-sea peak"], ["Apr–May", "blossom spring"], ["4", "historic belts"], ["100%", "bear-bell care"]],
+    "seasons": [0,0,1,2,2,1,1,1,1,2,2,0],
+    "champ_h": "Chase sea-of-clouds dawns on crisp clear autumn mornings",
+    "champ_p": "October–November brings sharp overnight cooling above damp valleys — climb Takeda or Bitchū Matsuyama ridge viewpoints before 06:00 to catch stone ramparts literally sailing above white fog.",
+    "chapters": [
+      ["Takeda Castle in the Sky", "Chapter 01 · Stone walls over mist"],
+      ["Bitchū Matsuyama Ridge", "Chapter 02 · Original hill keep"],
+      ["Kiso Valley & Magome", "Chapter 03 · Cobble cedar post towns"],
+      ["Iwamura & Mino Ruins", "Chapter 04 · Quiet mossy earthworks"]
+    ],
+    "heroes": [
+      ["Takeda Cloud Ramparts", "353 m · Dry-stone sky fortress"],
+      ["Bitchū Matsuyama", "430 m · Highest original keep"],
+      ["Tsumago Post Town", "Kiso · Preserved wooden inns"],
+      ["Iwamura Stone Walls", "Gifu · Tallest mossy castle tiers"]
+    ],
+    "culture": [
+      ["Bear bells in quiet hills", "Rural cedar trails carry brass ‘kuma-suzu’ bells hung cleanly on packs to let shy Asiatic black bears hear walkers calmly coming."],
+      ["Minshuku inn evenings", "Stay inside creaking wooden post-town inns enjoying tatami futons, cedar soaking tubs and grilled river ayu fish."],
+      ["Respect mossy stone walls", "Century-old dry-stone masonry holds together purely by gravity — stay strictly on gravel viewing paths."],
+      ["Forward luggage effortlessly", "Local Nakasendō tourist offices shuttle heavy bags cleanly village-to-village so walkers hike unburdened."]
+    ],
+    "itins": [
+      ["Iconic · 1 Day", "Takeda Sunrise Mist", "Pre-dawn hike to Ritsuunkyo ridge facing floating stone castle → explore citadel ruins.", "Oct–Nov peak"],
+      ["Classic · 2 Days", "Magome to Tsumago", "8 km cobble cedar post-road hike linking waterfalls, tea houses and preserved Edo towns.", "Bag shuttle easy"],
+      ["Keep · 1 Day", "Bitchū Matsuyama", "Quiet morning ascent to Japan’s sole surviving original hilltop castle keep.", "Autumn maples"],
+      ["Solitude · 1 Day", "Iwamura Mossy Walls", "Stroll hushed cedar switchbacks framing monumental mossy dry-stone castle terraces.", "Zero crowds"]
+    ],
+    "wl_box_h": "Black bears, macaques & autumn calls",
+    "wl_box_p": "Quiet cedar slopes around Bitchū Matsuyama and Kiso shelter troops of wild Japanese macaques, shy black bears, copper pheasants and bright narcissus flycatchers.",
+    "rules": [["Ring bear bells steadily", "Make calm acoustic presence around blind cedar switchbacks."], ["Never climb dry-stone walls", "Dry-stacked historic boulders dislodge dangerously under foot weight."], ["Carry small yen coins", "Rural post-town tea houses and unmanned heritage boxes run cash-only."], ["Check sunrise trail closures", "Takeda enforces seasonal dawn hours and one-way paths during peak autumn."], ["Pack out all wrappers", "Japanese trail etiquette carries every sweet wrapper quietly home."], ["Wear grippy walking shoes", "Mossy forest earthworks and cobbles turn slick in autumn dew."]],
+    "sos": [["119", "Ambulance & rescue"], ["110", "Japan police"], ["JMA", "Weather advisories"]],
+    "back_h": "Stone ramparts.<br>Sailing above white mist.", "back_s": "Hilltop samurai ruins, cedar post towns and cloud-sea dawns of Japan.",
+    "url_path": "/trails/"
+  }
+}

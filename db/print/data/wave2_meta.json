@@ -1,0 +1,922 @@
+{
+  "wild-water-meghalaya-rivers": {
+    "series": "Wild Water", "vol": "03", "no": "03",
+    "title": "Wild Water: Meghalaya Crystal Rivers & Canyons",
+    "short": "Meghalaya Rivers",
+    "cover_mode": "vint",
+    "vint": {"word": "UMNGOT", "font": "serif", "colour": [176, 58, 38], "wy": 30, "kicker": "Wild Water · Vol. 03", "head": "The rivers clear as glass", "deck": "Dawki, Shnongpdeng, Umngot and limestone gorges of the Khasi hills", "width": 162, "grade": "kodak"},
+    "kicker": "Wild Water · Vol. 03 · Khasi & Jaintia Hills",
+    "deck": "Glass-clear turquoise rivers over white sandstone pebbles, roaring vertical canyons and hidden plunge pools across Meghalaya.",
+    "ed_h": "Floating on water so clear the boats hang in mid-air",
+    "ed_p1": "Between November and March, Meghalaya’s rain-fed rivers scrub themselves spotless. Look straight down through four metres of Umngot or Wah Myntdu and every rounded sandstone cobble gleams below the keel as if sealed beneath museum glass.",
+    "ed_p2": "This 19-page volume maps real Postgres canyon trails and river landmarks across the Khasi and Jaintia hills, pairing dry-season swimming windows, plunge-pool ethics and cliff-side safety.",
+    "kpis": [["34", "canyon & river trails"], ["12–18 °C", "winter water temp"], ["Nov–Mar", "glass-water window"], ["4–8 m", "visibility depth"], ["335 m", "Nohkalikai drop"], ["4", "river chapters"]],
+    "seasons": [2,2,2,1,0,0,0,0,0,1,2,2],
+    "champ_h": "Leave early for quiet mirror water before day boats",
+    "champ_p": "Shnongpdeng and Dawki fill quickly after 10:00 in December. Camp upstream along gravel bars and slide into the river at 06:30 when mist drifts quietly over emerald bends.",
+    "chapters": [
+      ["Umngot & Shnongpdeng", "Chapter 01 · Crystal pebble bends"],
+      ["Wah Myntdu & Krang Suri", "Chapter 02 · Jaintia turquoise pools"],
+      ["Sohra Canyon Cascades", "Chapter 03 · Nohkalikai to Wei Sawdong"],
+      ["West Khasi Gorges", "Chapter 04 · Wild untamed valleys"]
+    ],
+    "heroes": [
+      ["Umngot at Shnongpdeng", "Dawki · Glass-clear border river"],
+      ["Krang Suri Falls", "Jaintia · Sapphire forest plunge pool"],
+      ["Wei Sawdong Tiers", "Sohra · Three-stepped jungle basin"],
+      ["Nohkalikai Amphitheatre", "335 m · India’s tallest plunge drop"]
+    ],
+    "culture": [
+      ["Dry-season clarity only", "Monsoon turns gentle pools into ferocious silt torrents overnight; save wild swimming strictly for November–March."],
+      ["Local bamboo rafts & boats", "Hire village boatmen from Shnongpdeng cooperatives — your fare directly funds riverbank litter patrols and forest upkeep."],
+      ["Zero soap or sunscreen", "Crystal river ecosystems hold rare algae and small fish; rinse well away from the waterline before swimming."],
+      ["Warm wool post-swim", "Shaded limestone valleys cool steeply by 16:00; pack a fleece, dry beanie and ginger tea for the climb back."]
+    ],
+    "itins": [
+      ["Classic · 2 Days", "Umngot & Krang Suri", "Dawki → Shnongpdeng river camp → dawn swim → drive to Jaintia Hills for Krang Suri lagoon.", "Best: Dec–Feb"],
+      ["Canyon · 2 Days", "Sohra Tiered Pools", "Wei Sawdong early descent → Dainthlen ledges → Nohkalikai rim walk in crisp afternoon light.", "Bamboo ladders"],
+      ["Day Walk", "Phe Phe Falls Trail", "Short hillside walk to twin sunlit cascades pouring over mossy slate ledges in Jaintia.", "Bring water shoes"],
+      ["Slow Morning", "Mawryngkhang Bamboo", "Thrilling cliff-hugging bamboo walkway overlooking crystal gorges near Wahkhen village.", "Dry weather only"]
+    ],
+    "wl_box_h": "River life suspended over bright cobbles",
+    "wl_box_p": "Quiet morning pools reveal schools of golden mahseer fingerlings, skimming dragonflies, spotted forktails hopping wet rocks and brilliant emerald kingfishers.",
+    "rules": [["Respect currents above falls", "Never wade within 30 m of a waterfall lip; slick algae hides sudden drop-offs."], ["Wear lifejackets in deep pools", "Cold spring-fed depths sap strength far faster than warm coastal bays."], ["Pack out every wrapper", "Riverbanks funnel plastic straight into Bangladesh wetlands downstream."], ["No drones near villages", "Ask headmen before flying cameras over sacred groves or suspension bridges."], ["Follow bamboo trail rails", "Steep sandstone steps stay damp even in winter; step slowly and keep poles stowed."], ["Skip soap completely", "Protect clean drinking water drawn daily by riverside communities."]],
+    "sos": [["112", "All-India emergency"], ["108", "Medical ambulance"], ["1070", "Meghalaya disaster line"]],
+    "back_h": "Cold sandstone.<br>Water like air.", "back_s": "Crystal river bends, tiered falls and canyon tracks across Meghalaya.",
+    "url_path": "/trails/"
+  },
+  "wild-water-himalayan-gorges": {
+    "series": "Wild Water", "vol": "04", "no": "04",
+    "title": "Wild Water: Himalayan Gorges & Emerald Pools",
+    "short": "Himalayan Gorges",
+    "cover_mode": "story_airy",
+    "story": ["Cold currents of the", "GORGES", "Himachal & Garhwal · Wild Water Vol. 04", "wide"],
+    "kicker": "Wild Water · Vol. 04 · Beas, Tirthan & Alaknanda",
+    "deck": "Snow-fed emerald eddies, granite chutes and quiet side-stream dips carved deep beneath cedar valleys of Himachal and Uttarakhand.",
+    "ed_h": "Stepping into snowmelt when pine sap warms the afternoon air",
+    "ed_p1": "Main Himalayan rivers roar far too fiercely for swimming, yet step ten minutes up a quiet side tributary and the granite opens into calm, jewel-green basins warmed lightly by midday sun. Dip for sixty seconds, climb onto flat warm gneiss and feel alive.",
+    "ed_p2": "This 19-page atlas plots real Postgres valley trails and mountain waterfalls across Kullu, Tirthan and Garhwal, blending eddy-reading safety, cold-water pacing and gorge ecology.",
+    "kpis": [["1,038", "valley & gorge tracks"], ["6–14 °C", "side-pool water temp"], ["Apr–Jun", "warm-air dip window"], ["Oct–Nov", "crystal-clear season"], ["4", "river watersheds"], ["100%", "eddy-only ethic"]],
+    "seasons": [0,0,1,2,2,1,0,0,1,2,2,0],
+    "champ_h": "Read the calm side-eddy, never fight the whitewater tongue",
+    "champ_p": "Glacial melt knocks standing adults off their feet effortlessly in knee-deep main flow. Stick strictly to rock-rimmed side pools with clear visibility and easy walk-out gravel bars.",
+    "chapters": [
+      ["Tirthan & Great Himalayan", "Chapter 01 · Cedar-shaded trout pools"],
+      ["Parvati & Beas Side Streams", "Chapter 02 · Quiet granite chutes"],
+      ["Alaknanda & Bhagirathi", "Chapter 03 · Garhwal sapphire gorges"],
+      ["Tons & Yamuna Headwaters", "Chapter 04 · Remote pine canyons"]
+    ],
+    "heroes": [
+      ["Tirthan Granite Basin", "1,650 m · Clear emerald tributary eddy"],
+      ["Jibhi & Jalori Cascades", "Banjar · Cold forest plunge ledges"],
+      ["Devprayag Confluence", "Garhwal · Where twin rivers collide"],
+      ["Tons Valley Pools", "Uttarkashi · Quiet cedar-lined flats"]
+    ],
+    "culture": [
+      ["Cold-shock discipline", "Enter icy mountain water slowly to chest height, calm your breathing and limit dips to 1–3 minutes before warming fully in sun."],
+      ["Sticky soles on gneiss", "Glacial flour and river polish turn smooth boulders treacherous; draining trail shoes prevent twisted ankles."],
+      ["Hot chai after plunge", "Pair every afternoon dip with dry merino socks, wind shell and steaming masala chai back on warm riverbank slabs."],
+      ["Hydro-dam vigilance", "Sirens and sudden water-line rise signal upstream release; step well up the valley slope instantly."]
+    ],
+    "itins": [
+      ["Weekend · 3 Days", "Tirthan Side-Stream Hop", "Gushaini base → gentle walk to Choie waterfall → quiet downstream gravel eddy → oak forest sunset.", "Best: Apr–May"],
+      ["Classic · 4 Days", "Garhwal River Rim", "Rishikesh → Devprayag confluence views → quiet Nayar tributary swim spots → pine-ridge camp.", "Oct clarity peak"],
+      ["Slow · 2 Days", "Banjar & Jibhi Waterfalls", "Early walk linking forested cascades, stone mills and sunlit cedar pools above Tirthan.", "Easy pacing"],
+      ["Wild · 4 Days", "Tons Valley Gorge", "Mori village base → pine-shaded river tracks → calm boulder shelves away from highway noise.", "Carry thermals"]
+    ],
+    "wl_box_h": "Dippers, redstarts & river shadows",
+    "wl_box_p": "Every boulder bar hosts brown dippers plunging headfirst into foaming current, plumbeous water redstarts flashing russet tails and crested kingfishers hovering motionless over bright pools.",
+    "rules": [["Watch dam-release horns", "Downstream channels beneath barrages surge metres higher within minutes."], ["Never swim main rapids", "Cold snowmelt induces gasping and cramps far quicker than ocean surf."], ["Keep dry clothes handy", "Mountain shadow drops gorge air temperature fast after 15:30."], ["Zero riverbank soap", "Mountain villages drink straight from upstream feeder streams."], ["Check snowmelt timing", "Late May–June midday thaw raises silt and velocity noticeably."], ["Pack out all glass & tins", "Broken glass hides invisibly on clear underwater pebble beds."]],
+    "sos": [["112", "All-India emergency"], ["108", "Medical ambulance"], ["1077", "District disaster line"]],
+    "back_h": "Granite chutes.<br>Pure snowmelt blue.", "back_s": "Side-stream plunges, canyon walks and cold-water wisdom in the Himalaya.",
+    "url_path": "/trails/"
+  },
+  "wild-water-mediterranean-coves": {
+    "series": "Wild Water", "vol": "05", "no": "05",
+    "title": "Wild Water: Corsica & Mediterranean Calanques",
+    "short": "Corsica & Calanques",
+    "cover_mode": "vint",
+    "vint": {"word": "CORSICA", "font": "serif", "colour": [182, 62, 42], "wy": 30, "kicker": "Wild Water · Vol. 05", "head": "Granite pools and cobalt bays", "deck": "Red porphyry cliffs, Restonica river basins and secret coves of Corsica", "width": 168, "grade": "kodak"},
+    "kicker": "Wild Water · Vol. 05 · Corsica, Mediterranean",
+    "deck": "Twin water worlds on one wild island: cold alpine granite pools in the maquis and luminous turquoise coves beneath red sea cliffs.",
+    "ed_h": "Swim a mountain river at dawn and a sea cove before dusk",
+    "ed_p1": "Corsica packs dramatic vertical geology right beside the Mediterranean. Within forty minutes of leaving a crystalline mountain cascade shaded by Laricio pines, coastal paths drop through fragrant wild rosemary straight into glassy cobalt calanques.",
+    "ed_p2": "This 19-page guide plots real Postgres mountain and coastal trails across Corsica, uniting wild swimming pools, sea-cliff traverses, weather safety and Mediterranean biodiversity.",
+    "kpis": [["520", "island trails mapped"], ["16–24 °C", "sea & river band"], ["May–Oct", "prime swim window"], ["1,000 km", "Corsican shoreline"], ["2,706 m", "Monte Cinto high"], ["4", "water regions"]],
+    "seasons": [0,0,0,1,2,2,2,2,2,2,1,0],
+    "champ_h": "Hike early before maquis sun peaks, then swim home",
+    "champ_p": "Coastal limestone and porphyry cliffs radiate heat after 11:00 in July–August. Start cove trails at 07:00, linger in cool shadow during midday and swim clear afternoon bays.",
+    "chapters": [
+      ["Restonica & Corte Basins", "Chapter 01 · Snow-fed granite pools"],
+      ["Piana & Scandola Calanques", "Chapter 02 · Red volcanic sea cliffs"],
+      ["Bonifacio White Cliffs", "Chapter 03 · Limestone arches & bays"],
+      ["Bavella Needles & Purcaraccia", "Chapter 04 · Emerald canyon slides"]
+    ],
+    "heroes": [
+      ["Purcaraccia Cascades", "Bavella · Natural rock chutes & pools"],
+      ["Calanques de Piana", "Porto · Red porphyry sea spires"],
+      ["Bonifacio Limestone Cove", "South · Chalk walls over glass water"],
+      ["Restonica Gorge", "Corte · Pine-shadowed alpine basins"]
+    ],
+    "culture": [
+      ["Maquis water carry", "Even short 4 km coastal cove walks expose walkers to fierce sun; carry 2 L cool water and salt snacks."],
+      ["Respect Posidonia meadows", "Dark seagrass ribbons carpeting sandy bays oxygenate Mediterranean clarity — never anchor or disturb beds."],
+      ["Mountain-to-sea packing", "Bring light quick-dry shoes usable on both slippery river granite and rocky limestone sea entries."],
+      ["Charcuterie & chestnut bread", "Village bakeries in Corte and Porto serve figatellu, sheep brocciu cheese and cool sparkling Orezza water."]
+    ],
+    "itins": [
+      ["Day Walk", "Purcaraccia Canyon", "Morning climb up fragrant pine gorge to gleaming granite plunge basins beneath Bavella spires.", "Start 07:30"],
+      ["Coast · 2 Days", "Piana & Capo Rosso", "Ridge walk over orange-red cliffs down to Genoese tower views and sheltered turquoise coves.", "Wild maquis scent"],
+      ["South · 1 Day", "Bonifacio Cliff Path", "White limestone traverse above emerald sea caves with easy afternoon swim return.", "Check wind alerts"],
+      ["Alpine · 1 Day", "Restonica Twin Lakes", "Trail past crystal valley river pools climbing high to glacial Melo and Capitello tarns.", "Snow lingers May"]
+    ],
+    "wl_box_h": "Ospreys & red-cliff seabirds",
+    "wl_box_p": "Scandola’s sea-cliffs protect nesting ospreys, Cory’s shearwaters gliding above evening swell and Corsican nuthatches working high mountain pines above river canyons.",
+    "rules": [["Check flash-flood forecasts", "Dry Mediterranean river canyons flood dangerously during sudden mountain storms."], ["Watch Libeccio wind", "Strong westerly swells turn exposed west-coast calanques choppy and risky."], ["Stay on marked paths", "Fragile coastal scrub and rare orchids erode rapidly off trodden limestone tracks."], ["Reef-safe sun cover", "Swap heavy chemical creams for UV swim shirts in calm enclosed coves."], ["Zero open fire", "Extreme summer dryness makes maquis wildfires spread explosively."], ["Respect reserve buoys", "Swimming and landing rules strictly protect Scandola marine habitats."]],
+    "sos": [["112", "European emergency"], ["196", "French sea rescue"], ["PGHM", "Corte mountain rescue"]],
+    "back_h": "Red sea cliffs.<br>Cold alpine glass.", "back_s": "Granite river pools, wild calanques and coastal tracks of Corsica.",
+    "url_path": "/trails/"
+  },
+  "wild-water-scotland-iceland": {
+    "series": "Wild Water", "vol": "06", "no": "06",
+    "title": "Wild Water: Scottish Fairy Pools & Glens",
+    "short": "Skye & Glens",
+    "cover_mode": "vint",
+    "vint": {"word": "SKYE", "font": "wide", "colour": [244, 236, 216], "wy": 29, "kicker": "Wild Water · Vol. 06", "head": "Aqua pools under dark basalt", "deck": "Glen Brittle, Cuillin corries and peat-amber Highland falls", "width": 168, "grade": "cool"},
+    "kicker": "Wild Water · Vol. 06 · Isle of Skye & Lochaber",
+    "deck": "Crystalline volcanic rock pools cascading off the Black Cuillin, amber Highland gorges and crisp coastal sea-dips.",
+    "ed_h": "Bracing blue pools forged by fire and carved by rain",
+    "ed_p1": "Beneath the jagged gabbro spires of Skye’s Black Cuillin, rainwater runs astonishingly clear down terraced waterfalls into aquamarine basins framed by heather and mist. Step in barefoot and the chill jolts every nerve awake instantly.",
+    "ed_p2": "This 19-page cold-water guide plots real Postgres mountain and coastal trails across Skye and the western Highlands, covering safe plunge timing, wool layering and changing skies.",
+    "kpis": [["188", "Skye & glen trails"], ["7–13 °C", "pool water temp"], ["May–Sep", "brightest season"], ["18 hrs", "June daylight"], ["992 m", "Sgùrr Alasdair"], ["4", "water pockets"]],
+    "seasons": [0,0,0,1,2,2,2,2,2,1,0,0],
+    "champ_h": "Arrive before 08:00 or after 18:00 for serene silence",
+    "champ_p": "Glen Brittle’s Fairy Pools draw crowds mid-morning. Long northern summer twilight gives walkers golden empty pools at 19:30 with Cuillin ridges mirroring cleanly overhead.",
+    "chapters": [
+      ["Glen Brittle & Cuillin", "Chapter 01 · Classic volcanic basins"],
+      ["Sligachan & River Pools", "Chapter 02 · Peat bends & stone bridges"],
+      ["Kintail & Five Sisters", "Chapter 03 · Steep misty cascades"],
+      ["Skye Coastal Sea Dips", "Chapter 04 · Kelp bays & sea cliffs"]
+    ],
+    "heroes": [
+      ["Fairy Pools Terrace", "Glen Brittle · Clear blue rock chutes"],
+      ["Sligachan Old Bridge", "Cuillin · Framing mirror pools at dusk"],
+      ["Eas a' Bhradain", "Skye · Ribbon falls in golden heather"],
+      ["Coral Beach Shallows", "Claigan · Pale turquoise sea bay"]
+    ],
+    "culture": [
+      ["Dry-robe & thermos ritual", "Even 20 °C air feels raw once damp in Highland breeze. Pack wool hat, insulated coat and hot soup before stepping in."],
+      ["Midge-window awareness", "Gentle evening breezes keep midges down; still damp dusk after rain calls for a light mesh head-net."],
+      ["Short joyful dips", "With 9 °C water, sixty calm seconds deliver the full endorphin glow without creeping cold-numbness."],
+      ["Honour single-track roads", "Use passing places politely to let local crofters and emergency vans clear smoothly."]
+    ],
+    "itins": [
+      ["Dawn · Half Day", "Glen Brittle Pools", "Early gravel trail alongside stepped turquoise pools → quiet upper amphitheatre below Cuillin spires.", "4 km round trip"],
+      ["Evening Walk", "Sligachan to Glen", "Gentle riverside hike tasting mossy peat pools beneath dramatic dark peak silhouettes.", "Easy pacing"],
+      ["Coast · Half Day", "Claigan Coral Beach", "Coastal track out to pale crushed-shell sands and bracingly clear turquoise bay swim.", "Bring dry towel"],
+      ["Waterfall Day", "Kintail & Falls of Glomach", "Highland glen climb overlooking one of Britain’s highest plunging misty curtains.", "16 km · Sturdy boots"]
+    ],
+    "wl_box_h": "Otters, stags & heather watchers",
+    "wl_box_p": "Quiet dawn approaches reveal Eurasian otters fishing kelp edges, golden eagles sweeping high ridge updraughts and red deer grazing damp river flats beside the pools.",
+    "rules": [["Check spate flow", "Heavy rain turns mild rock steps into roaring white torrents — stay strictly on the bank."], ["Never jump unknown ledges", "Dark volcanic stone hides submerged boulders directly beneath aerated white foam."], ["Leave peat turf intact", "Step neatly on gravel paths to avoid scarring fragile waterlogged heather."], ["Carry map & whistle", "Low sea cloud drops onto Cuillin glens swiftly, silencing phone GPS."], ["Respect local gates", "Leave farm gates precisely as found and give grazing sheep wide space."], ["Keep dogs leashed", "Ground-nesting moorland birds and lambs stay vulnerable through spring."]],
+    "sos": [["999", "UK emergency & SAR"], ["Police", "Ask for Mountain Rescue"], ["MWIS", "mwis.org.uk forecasts"]],
+    "back_h": "Dark gabbro.<br>Cold blue glass.", "back_s": "Fairy pools, Highland burns and brisk sea dips across Skye and Lochaber.",
+    "url_path": "/trails/"
+  },
+  "bikepacking-alps-dolomites": {
+    "series": "Two Wheels & Dirt", "vol": "03", "no": "03",
+    "title": "Two Wheels: Alps & Dolomites Grand Cols",
+    "short": "Alps & Dolomites",
+    "cover_mode": "vint",
+    "vint": {"word": "STELVIO", "font": "wide", "colour": [196, 52, 36], "wy": 29, "kicker": "Two Wheels & Dirt · Vol. 03", "head": "Hairpins above the tree line", "deck": "Stelvio, Gavia, Gardena and legendary high passes of the Alps", "width": 166, "grade": "clean"},
+    "kicker": "Two Wheels & Dirt · Vol. 03 · Lombardy & South Tyrol",
+    "deck": "Forty-eight stacked switchbacks, pale limestone walls and espresso-fuelled gravel links across Italy’s grandest mountain passes.",
+    "ed_h": "Forty-eight hairpins drawn straight up the sky",
+    "ed_p1": "Few cycling journeys rival cresting Passo dello Stelvio or linking the Sella Ronda passes at golden hour. Smooth alpine tarmac meets crisp gravel forestry roads, rifugio apple strudel replaces energy gels and every descent sweeps past snow-dusted walls.",
+    "ed_p2": "This 19-page riding volume maps real Postgres alpine passes and ridge routes across Lombardy, Engadin and South Tyrol, uniting col strategy, descents and lightweight gear notes.",
+    "kpis": [["3,568", "mapped alpine routes"], ["2,757 m", "Passo dello Stelvio"], ["1,800 m", "classic col climb"], ["Jun–Sep", "pass-open window"], ["48", "Stelvio hairpins"], ["4", "grand loops"]],
+    "seasons": [0,0,0,0,0,2,2,2,2,1,0,0],
+    "champ_h": "Descend in windproof shell and full-finger gloves",
+    "champ_p": "Sweat cools dangerously at 60 km/h off a 2,700 m saddle. Stuff a compact gilet, arm warmers and wind shell into your jersey before cresting even on bright July days.",
+    "chapters": [
+      ["Stelvio & Bormio Giants", "Chapter 01 · 48 stacked switchbacks"],
+      ["Gavia & Mortirolo Walls", "Chapter 02 · Quiet narrow col legends"],
+      ["Sella Ronda & Gardena", "Chapter 03 · Pale Dolomite spires"],
+      ["Engadin & Bernina Gravel", "Chapter 04 · Glacier lakes & trails"]
+    ],
+    "heroes": [
+      ["Passo dello Stelvio", "2,757 m · Iconic northern hairpin wall"],
+      ["Passo Gavia Summit", "2,621 m · Wild stone-walled solitude"],
+      ["Passo Gardena", "2,121 m · Dramatic limestone towers"],
+      ["Val Mora Gravel", "2,235 m · Car-free alpine dirt corridor"]
+    ],
+    "culture": [
+      ["Light frame-bag touring", "Dense rifugio and town hospitality eliminates tent bulk; a crisp 5 kg pack keeps steep 12% ramps joyful."],
+      ["Early-morning col rhythm", "Motorbikes and touring coaches fill famous switchbacks after 10:00. Roll at 06:30 for quiet bird-filled climbs."],
+      ["Tunnel lights mandatory", "Old alpine gallery tunnels along Gavia stay pitch black and icy; mount steady front and rear blinkers."],
+      ["Strudel & macchiato stops", "Every summit pass rewards riders with hot espresso, fresh apple strudel and warm drying rooms."]
+    ],
+    "itins": [
+      ["Classic · 4 Days", "Bormio Giant Trio", "Stelvio → Umbrail descent → Gavia loop → quiet side valleys with town hotel stays.", "High altitude"],
+      ["Dolomites · 3 Days", "Sella & Giau Passes", "Corvara base linking Gardena, Campolongo, Pordoi, Sella and dramatic Passo Giau.", "55–80 km/day"],
+      ["Gravel · 3 Days", "Val Mora & Livigno", "Off-road alpine dirt linking Swiss Engadin valleys cleanly into northern Italy.", "42 mm+ tyres"],
+      ["Day Epic", "Stelvio Classic Loop", "Prato north ramp (48 hairpins) → crest espresso → Umbrail Swiss descent → return.", "1,800 m climb"]
+    ],
+    "wl_box_h": "Whistling marmots above every hairpin",
+    "wl_box_p": "Early morning climbs reveal chamois grazing grassy col lips, whistling alpine marmots darting between boulders and golden eagles thermalling past sheer Dolomite faces.",
+    "rules": [["Check pass-opening dates", "High passes like Stelvio and Gavia stay buried in snow well into late May."], ["Carry front & rear lights", "Rock tunnels run unlit, damp and echoing inside alpine walls."], ["Respect car-free bike days", "Check annual Stelvio and Sella Ronda bike days for unforgettable closed roads."], ["Watch afternoon thunder", "Exposed 2,500 m ridges turn electric swiftly; descend before storm clouds build."], ["Service brakes pre-trip", "Long 1,800 m descents cook worn brake pads quickly; pack fresh spare sets."], ["Follow gravel trail sharing", "Slow politely and ring bells beside mountain hikers on forestry tracks."]],
+    "sos": [["112", "European emergency"], ["118", "Italy medical rescue"], ["1414", "Swiss Rega rescue"]],
+    "back_h": "Forty-eight turns.<br>One sky above.", "back_s": "Iconic alpine passes, Dolomite gravel and col craft across northern Italy.",
+    "url_path": "/trails/"
+  },
+  "bikepacking-northeast-sikkim": {
+    "series": "Two Wheels & Dirt", "vol": "04", "no": "04",
+    "title": "Two Wheels: Sikkim & Eastern Himalaya Highways",
+    "short": "Sikkim Highways",
+    "cover_mode": "story_airy",
+    "story": ["Switchbacks into the", "SIKKIM", "Eastern Himalaya · Two Wheels Vol. 04", "wide"],
+    "kicker": "Two Wheels & Dirt · Vol. 04 · Teesta to Nathu La",
+    "deck": "Cloud-forest hairpins climbing 4,000 metres in a single day past prayer-flag ridges, cardamom valleys and snowy Kangchenjunga walls.",
+    "ed_h": "Climbing straight from banana palms into alpine rhododendrons",
+    "ed_p1": "Nowhere compresses climate zones faster than Sikkim. Begin breakfast beside humid Teesta river bamboos at 300 metres and end afternoon spinning quietly through mist-soaked oaks, monastery drums and gleaming snow peaks above 3,000 metres.",
+    "ed_p2": "This 19-page riding dossier maps real Postgres mountain roads and tracks across Sikkim, pairing permit rules, steep-gradient gearing, rain-layering and quiet village loops.",
+    "kpis": [["88", "mountain routes"], ["300–4,500 m", "climate elevation"], ["Oct–May", "clear-peak window"], ["45–65 km", "smart daily stage"], ["300%", "climber's reward"], ["4", "riding corridors"]],
+    "seasons": [1,1,2,2,1,0,0,0,1,2,2,2],
+    "champ_h": "Low gearing beats bravado on Sikkim’s unbroken ramps",
+    "champ_p": "Unlike rolling alpine valleys, Sikkim climbs relentlessly with few flat recoveries. Fit wide-range cassettes, start dry before morning clouds lock in and respect steep fog visibility.",
+    "chapters": [
+      ["Old Silk Route (Zuluk)", "Chapter 01 · 32 stacked misty loops"],
+      ["West Sikkim & Yuksom", "Chapter 02 · Pelling & Kangchenjunga"],
+      ["North Sikkim & Lachung", "Chapter 03 · Pine gorges & high lakes"],
+      ["Gangtok & Rumtek Ridges", "Chapter 04 · Tea & monastery hills"]
+    ],
+    "heroes": [
+      ["Zuluk 32-Hairpin Wall", "3,100 m · Ribbons coiled in fog"],
+      ["Kangchenjunga Dawn", "Pelling · Third-highest peak on Earth"],
+      ["Yumthang Pine Gorge", "3,564 m · Glacier valley of blossoms"],
+      ["Temi Tea Switchbacks", "South Sikkim · Lush emerald terraces"]
+    ],
+    "culture": [
+      ["Permit prep ahead", "Restricted-area permits govern East and North Sikkim border climbs; arrange paperwork in Gangtok well before rolling out."],
+      ["Waterproof brake discipline", "Constant damp mist eats rim-brake performance fast; hydraulic discs with sintered pads transform steep foggy descents."],
+      ["Momos & thukpa recovery", "Tiny roadside kitchens steam piping vegetable momos and warm noodle broth around every ridge pass."],
+      ["Respect monastery quiet", "Walk bikes calmly past spinning prayer wheels and chortens, circling clockwise in local tradition."]
+    ],
+    "itins": [
+      ["Iconic · 3 Days", "Old Silk Route", "Rongli → Padamchen → Zuluk hairpins → Gnathang high plateau → serene dawn views.", "Permit required"],
+      ["Classic · 4 Days", "West Sikkim Ridges", "Jorethang → Temi Tea → Ravangla → Pelling → Yuksom monastery valley.", "Best: Oct–Nov"],
+      ["Scenic · 3 Days", "South Tea & Monasteries", "Quiet undulating tarmac threading bamboo forests, prayer-flag cols and tea estates.", "Moderate grades"],
+      ["Valley · 4 Days", "North Gorge Approach", "Mangan → Chungthang river bends → Lachung pine climbs (check live landslide updates).", "Verify road open"]
+    ],
+    "wl_box_h": "Cloud-forest wings & red-panda bamboo",
+    "wl_box_p": "Quiet morning climbs above 2,400 m reward riders with scarlet sunbirds, blood pheasants stepping from mist, whistling thrushes and dense moss forests sheltering red pandas.",
+    "rules": [["Check live landslide bulletins", "Eastern Himalaya slopes shift swiftly after heavy rain; confirm highway status daily."], ["Carry full rain shell", "Clear morning views collapse into thick drizzle by 13:00 even in dry shoulder seasons."], ["Pack bright lights", "Thick cloud banks lower visibility to twenty metres inside blind mountain hairpins."], ["Respect military convoys", "Pull safely onto flat shoulders whenever army logistics columns pass narrow climbs."], ["Acclimatise overnight", "Sleep around 2,000–2,600 m before riding above 3,800 m near Gnathang or Lachung."], ["Leave prayer flags untouched", "Enjoy drifting ridges respectfully without leaning heavy frames on shrine walls."]],
+    "sos": [["112", "All-India emergency"], ["108", "Ambulance helpline"], ["1070", "Sikkim disaster control"]],
+    "back_h": "Thirty-two bends.<br>Above the monsoon.", "back_s": "Cloud-forest hairpins, tea ridges and Eastern Himalaya pass riding.",
+    "url_path": "/trails/"
+  },
+  "bikepacking-rajasthan-forts": {
+    "series": "Two Wheels & Dirt", "vol": "05", "no": "05",
+    "title": "Two Wheels: Rajasthan Desert & Fort Gravel",
+    "short": "Mewar & Aravalli",
+    "cover_mode": "vint",
+    "vint": {"word": "MEWAR", "font": "serif", "colour": [168, 62, 34], "wy": 30, "kicker": "Two Wheels & Dirt · Vol. 05", "head": "Sandstone walls and quiet tracks", "deck": "Kumbhalgarh, Udaipur lakes, Aravalli gravel and desert fort roads", "width": 168, "grade": "kodak"},
+    "kicker": "Two Wheels & Dirt · Vol. 05 · Mewar & Aravalli",
+    "deck": "Ancient stone ridge forts, mirror-calm reservoirs and thorny acacia dirt tracks threading Rajasthan’s oldest mountain range.",
+    "ed_h": "Golden sandstone emerging slowly across misty winter plains",
+    "ed_p1": "Rajasthan away from national highways moves at the speed of a camel cart. Roll quiet backroads through the Aravalli hills between Udaipur and Kumbhalgarh and every bend opens onto stepwells, bright mustard fields and hilltop fort ramparts glowing copper at dusk.",
+    "ed_p2": "This 19-page gravel volume maps real Postgres routes across Mewar and the Aravallis, tuned for crisp November–February winter touring, hydration planning and heritage stops.",
+    "kpis": [["11", "featured core tracks"], ["36 km", "Kumbhalgarh fort wall"], ["14–26 °C", "winter riding sweet"], ["Nov–Feb", "prime cool window"], ["45 mm+", "gravel tyre ideal"], ["4", "fort circuits"]],
+    "seasons": [2,2,1,0,0,0,0,0,0,1,2,2],
+    "champ_h": "Plan routes water-to-water and ride golden winter mornings",
+    "champ_p": "Dry desert air feels wonderfully mild in December at 07:00 yet dehydrates stealthily by noon. Top up safe bottles at every village town and finish rocky dirt segments before sunset.",
+    "chapters": [
+      ["Udaipur & Lake Ridges", "Chapter 01 · Aravalli mirror loops"],
+      ["Kumbhalgarh & Ranakpur", "Chapter 02 · Great Wall of India"],
+      ["Chittorgarh Plateau", "Chapter 03 · Sunlit sandstone climbs"],
+      ["Pushkar & Desert Fringe", "Chapter 04 · Sandy tracks & dunes"]
+    ],
+    "heroes": [
+      ["Kumbhalgarh Ramparts", "1,100 m · 36 km winding stone wall"],
+      ["Ranakpur Forest Pass", "Aravalli · Marble valleys & banyans"],
+      ["Chittorgarh Cliff Rim", "Mewar · Towering citadel plateau"],
+      ["Badi Lake Ridge", "Udaipur · Dawn hills over blue water"]
+    ],
+    "culture": [
+      ["Thorns & tubeless sealant", "Acacia thorns litter dry Rajasthan verges. Run fresh tubeless sealant, heavy sidewall tyres and carry patch plugs."],
+      ["Chai & kachori towns", "Every village chowk serves crisp Dal Kachori and sweet cardamom chai in clay kulhads for instant mid-ride joy."],
+      ["Stepwell detours", "Pause off-bike at centuries-old baolis tucked quietly inside small towns — cool stone architecture shaped around monsoon rain."],
+      ["Heritage haveli stays", "Trade tents for restored stone guesthouses inside fort villages for effortless evening warmth and roof sunsets."]
+    ],
+    "itins": [
+      ["Weekend · 2 Days", "Udaipur to Kumbhalgarh", "Quiet rolling Aravalli tarmac and dirt linking lakes, marble valleys and great stone walls.", "85 km total"],
+      ["Classic · 4 Days", "Mewar Heritage Gravel", "Udaipur → Kumbhalgarh → Ranakpur descent → quiet village backroads loop.", "Nov–Feb ideal"],
+      ["Dawn Loop", "Badi Lake & Bahubali", "Short sunrise spin around peaceful hillside water before city traffic wakes.", "32 km · Easy"],
+      ["Desert · 2 Days", "Pushkar Valley Backroads", "Mix compact sand lanes, thorny scrub ridges and serene hilltop temple vistas.", "45 mm tyres"]
+    ],
+    "wl_box_h": "Peafowl, nilgai & soaring desert raptors",
+    "wl_box_p": "Quiet acacia tracks reward dawn riders with dancing Indian peafowl, wary nilgai bounding across mustard fields, green bee-eaters and soaring shikras over warm stone ridges.",
+    "rules": [["Skip April–September heat", "Extreme midday temperatures above 40 °C turn open gravel riding hazardous."], ["Carry spare tubes & plugs", "Dry thorns pierce tyres unexpectedly far from town bike shops."], ["Dress respectfully in villages", "Simple light sleeves and courteous greetings unlock warm local directions."], ["Pack warm dawn layer", "Desert nights plunge near 6 °C in December before warming rapidly after 10:00."], ["Hydrate with electrolytes", "Low humidity evaporates sweat silently — sip steadily before feeling thirsty."], ["Slow near livestock", "Goats, camels and cows share quiet farm lanes around blind stone corners."]],
+    "sos": [["112", "All-India emergency"], ["108", "Ambulance helpline"], ["100", "Police control"]],
+    "back_h": "Copper stone.<br>Long winter roads.", "back_s": "Aravalli gravel, great stone ramparts and calm village lanes in Rajasthan.",
+    "url_path": "/trails/"
+  },
+  "bikepacking-patagonia-andes": {
+    "series": "Two Wheels & Dirt", "vol": "06", "no": "06",
+    "title": "Two Wheels: Patagonia & Carretera Austral",
+    "short": "Carretera Austral",
+    "cover_mode": "vint",
+    "vint": {"word": "AUSTRAL", "font": "condensed", "colour": [244, 236, 216], "wy": 29, "kicker": "Two Wheels & Dirt · Vol. 06", "head": "Gravel at the end of the map", "deck": "Turquoise rivers, hanging glaciers and endless ripio of southern Chile", "width": 168, "grade": "cool"},
+    "kicker": "Two Wheels & Dirt · Vol. 06 · Aysén, Chile",
+    "deck": "Washboard gravel, emerald glacier rivers and wild wind-swept fjords curving 1,200 km south down Chile’s Carretera Austral.",
+    "ed_h": "Where every bend opens onto another unnamed glacier",
+    "ed_p1": "Ruta 7 — the Carretera Austral — is the pilgrimage road of global bikepacking. Ride south through southern beech rainforests and glacial valleys, waving at fellow loaded tourers while waterfalls pour straight onto damp gravel beside turquoise rivers.",
+    "ed_p2": "This 19-page expedition guide plots real Postgres mountain and valley routes along southern Chile’s Andes, pairing ripio bike setup, ferry planning, resupply pacing and Patagonian weather.",
+    "kpis": [["264", "mapped Andes tracks"], ["1,240 km", "Ruta 7 classic arc"], ["50–80 km", "ripio daily stage"], ["Dec–Mar", "austral summer"], ["2.2 in+", "gravel tyre sweet"], ["4", "route sectors"]],
+    "seasons": [2,2,2,1,0,0,0,0,0,1,1,2],
+    "champ_h": "Pack bomb-proof rain gear and laugh at the headwind",
+    "champ_p": "Patagonian weather cycles through sun, hail and fierce westerly gusts inside a single hour. Trust sturdy storm tents, carry two days of emergency rations between villages and keep spirits bright.",
+    "chapters": [
+      ["Chaitén & Queulat Forest", "Chapter 01 · Hanging glacier fjords"],
+      ["Coyhaique & Cerro Castillo", "Chapter 02 · Dramatic granite spires"],
+      ["General Carrera Turquoise", "Chapter 03 · Marble caves & lake wind"],
+      ["Cochrane to Villa O'Higgins", "Chapter 04 · Wild southern terminus"]
+    ],
+    "heroes": [
+      ["Queulat Hanging Glacier", "Aysén · Ice pouring into emerald lake"],
+      ["Cerro Castillo Pass", "1,100 m · Switchbacks beneath needles"],
+      ["General Carrera Lake", "Patagonia · Vivid turquoise gravel edge"],
+      ["Baker River Confluence", "Cochrane · Swirling glacial power"]
+    ],
+    "culture": [
+      ["Ripio shake-down check", "Endless washboard gravel loosens every rack bolt on earth; apply blue thread-locker pre-trip and check racks nightly."],
+      ["Waterproof everything", "Nest down bags and spare wool layers inside heavy roll-top dry bags inside panniers — external bags leak in horizontal rain."],
+      ["Cash & tiny almacenes", "Small wooden village shops stock pasta, oats, peanut butter and warm fresh bread — carry Chilean pesos for remote valleys."],
+      ["Boat-bus ferry timing", "Northern fjord links and the final crossing from Villa O’Higgins depend on weather-sensitive ferries; pad itineraries flexibly."]
+    ],
+    "itins": [
+      ["Iconic · 10 Days", "Coyhaique to Tortel", "Cerro Castillo switchbacks → turquoise General Carrera → Cochrane → wooden-boardwalk village Tortel.", "Peak summer"],
+      ["North · 6 Days", "Chaitén to Coyhaique", "Volcanic cloud forest → Puyuhuapi fjords → Queulat hanging glacier pass.", "Wettest sector"],
+      ["South · 5 Days", "Cochrane to O'Higgins", "The quietest, rawest stretch of gravel ending right beside the Southern Patagonian Ice Field.", "Remote resupply"],
+      ["Day Spin", "Cerro Castillo Trail Link", "Stash panniers in town for an unforgettable hike up to the turquoise glacial lagoon.", "Rest-day jewel"]
+    ],
+    "wl_box_h": "Condors & wild steppe grazers",
+    "wl_box_p": "Scan bright cliffs for Andean condors gliding effortlessly on furious gusts, herds of guanacos along dry eastern steppes and rare huemul deer hidden inside beech woodlands.",
+    "rules": [["Respect ripio downhill speed", "Deep loose gravel ridges wash front wheels sideways without warning on steep turns."], ["Anchor tents rock-solid", "Pitch low behind windbreaks with full guy-lines staked even on calm blue evenings."], ["Carry water filter", "Clear-looking glacial streams are abundant, though cattle pastures sit upstream near towns."], ["Pack emergency stove fuel", "Remote villages occasionally run dry of white gas or screw-top canisters mid-season."], ["Check road-work schedules", "Construction blasting closes isolated stretches for midday hours in summer."], ["Leave wild camps spotless", "Pack every shred of foil and plastic to larger towns with recycling."]],
+    "sos": [["133", "Chile police (Carabineros)"], ["131", "Medical emergency"], ["132", "Fire & rescue"]],
+    "back_h": "Turquoise rivers.<br>Endless wild gravel.", "back_s": "Ripio tracks, glaciers and mountain passes down Chile’s Carretera Austral.",
+    "url_path": "/trails/"
+  },
+  "roads-silk-karakoram": {
+    "series": "Ancient Trade & Pilgrim Roads", "vol": "01", "no": "01",
+    "title": "Ancient Roads: Silk Road & Karakoram Passes",
+    "short": "Silk Road",
+    "cover_mode": "vint",
+    "vint": {"word": "SILK ROAD", "font": "wide", "colour": [172, 68, 36], "wy": 29, "kicker": "Ancient Roads · Vol. 01", "head": "Caravans across the roof", "deck": "Nubra, Shyok, Khardung La and the old Central Asian trade trails", "width": 176, "grade": "kodak"},
+    "kicker": "Ancient Roads · Vol. 01 · Ladakh & Karakoram",
+    "deck": "Stone-walled caravanserais, Bactrian camels among white dunes and high desert saddles linking India to Yarkand and Kashgar.",
+    "ed_h": "Every pass still remembers the hooves of salt and silk trains",
+    "ed_p1": "Centuries before paved highways pierced Ladakh, Yarkandi and Kashmiri traders hauled silk, saffron, apricot kernels and brick tea north over Khardung La and Saser La. Today those exact stone switchbacks and apricot oases remain walkable along the Shyok and Nubra rivers.",
+    "ed_p2": "This 19-page heritage atlas plots real Postgres tracks and mountain pass landmarks across northern Ladakh, exploring caravan architecture, oasis hospitality and high-altitude craft.",
+    "kpis": [["286", "valley & pass tracks"], ["5,359 m", "Khardung La gate"], ["3,100 m", "Nubra oasis floor"], ["Jun–Sep", "pass-open season"], ["2,000 y", "trade corridor age"], ["4", "caravan legs"]],
+    "seasons": [0,0,0,0,0,2,2,2,2,1,0,0],
+    "champ_h": "Follow the apricot oases at the bottom of the desert walls",
+    "champ_p": "Green willow villages like Turtuk, Diskit and Panamik survived solely as lifeline watering stops between brutal dry cols. Walk slow to notice carved wooden balconies and old stone mills.",
+    "chapters": [
+      ["Leh to Khardung La", "Chapter 01 · The first wall north"],
+      ["Nubra Valley Oases", "Chapter 02 · Hunder dunes & Diskit"],
+      ["Turtuk & Balti Border", "Chapter 03 · Apricots & wooden bridges"],
+      ["Shyok & Saser Approach", "Chapter 04 · Wild northern river trade"]
+    ],
+    "heroes": [
+      ["Hunder Silver Dunes", "3,048 m · High desert framed by snow"],
+      ["Diskit Monastery Cliff", "Nubra · Watching the caravan valley"],
+      ["Turtuk Apricot Lanes", "2,900 m · Balti stone terraces"],
+      ["Shyok Braided River", "Karakoram · Glacial sandbars & light"]
+    ],
+    "culture": [
+      ["Living Balti heritage", "Turtuk retains century-old stone cold-storage cellars, wooden mosques and sweet honeyed buckwheat pancakes."],
+      ["Inner-line permits", "Carry printed passport or ID copies for every checkpoint along Nubra, Shyok and frontier valley stations."],
+      ["Slow acclimatisation", "Spend two restful nights in Leh drinking warm water and strolling markets before crossing above 5,000 m."],
+      ["Double-humped history", "Hunder’s Bactrian camels descend straight from old Silk Road pack animals; admire gently without forcing rides."]
+    ],
+    "itins": [
+      ["Classic · 3 Days", "Nubra Oasis Arc", "Leh → Khardung La → Diskit gompa → Hunder sand dunes walk → Panamik springs.", "Permits online"],
+      ["Heritage · 4 Days", "Turtuk & Balti Lanes", "Extend down the Shyok river canyon to walk stone orchard trails and heritage museum houses.", "Oct harvest gold"],
+      ["High Trek · 5 Days", "Sham Valley Warm-Up", "Ancient village-to-village trade footpaths below high passes linking Likir to Hemis Shukpachan.", "Teahouse comfort"],
+      ["Slow Day", "Leh Old Town Loop", "Explore Shanti Stupa, crumbling clay fort ramps and old caravan courtyard gateways.", "Acclimatise day"]
+    ],
+    "wl_box_h": "Desert survivors beneath towering ice",
+    "wl_box_p": "Look along dry rocky fans for Tibetan snowcocks calling down dawn talus, blue sheep grazing steep scree, red foxes slipping past willow hedges and soaring lammergeiers.",
+    "rules": [["Respect altitude limits", "Descend immediately if headaches, confusion or breathlessness worsen over high cols."], ["Stay off dune crusts", "Fragile cold-desert flora anchors shifting white sand around Hunder."], ["Dress modestly at shrines", "Remove shoes inside monastery prayer halls and keep voices gentle."], ["Carry small cash", "Remote oasis homestays and bakeries rarely have reliable card networks."], ["Check road status daily", "Shyok river surges occasionally wash low gravel sections mid-summer."], ["Pack sun & dust protection", "High-altitude UV and dry wind chap lips and eyes fast."]],
+    "sos": [["112", "All-India emergency"], ["1077", "Leh disaster control"], ["1800-180-1551", "BRO road status"]],
+    "back_h": "Silver dunes.<br>Footsteps to Kashgar.", "back_s": "Oasis trails, monastery cliffs and Silk Road passes across northern Ladakh.",
+    "url_path": "/trails/"
+  },
+  "roads-tea-horse-sikkim": {
+    "series": "Ancient Trade & Pilgrim Roads", "vol": "02", "no": "02",
+    "title": "Ancient Roads: Tea Horse Road & Sikkim Passes",
+    "short": "Tea Horse Road",
+    "cover_mode": "vint",
+    "vint": {"word": "TEA ROAD", "font": "serif", "colour": [168, 56, 38], "wy": 29, "kicker": "Ancient Roads · Vol. 02", "head": "Brick tea over misty stone", "deck": "Kalimpong, Jelep La, Zuluk and the old caravan trail to Lhasa", "width": 168, "grade": "faded"},
+    "kicker": "Ancient Roads · Vol. 02 · Kalimpong & East Sikkim",
+    "deck": "Cobble mule paths climbing out of misty Bengal foothills across mossy rhododendron passes towards the Tibetan plateau.",
+    "ed_h": "Where mule bells once echoed through dripping oak cloud forest",
+    "ed_p1": "Long before highways spanned Sikkim, Kalimpong thrived as the bustling bazaar hub for wool, musk and compressed brick tea travelling north across Jelep La and Nathu La into Lhasa. Today stone dak-bungalows, mossy culverts and winding Zuluk loops keep that story alive.",
+    "ed_p2": "This 19-page cultural atlas maps real Postgres tracks and hill passes across East Sikkim and Kalimpong, uniting heritage trail craft, monastery etiquette and crisp mountain seasons.",
+    "kpis": [["147", "old pass & hill tracks"], ["4,386 m", "Jelep La frontier"], ["1,250 m", "Kalimpong hub"], ["Oct–Apr", "crispest views"], ["1904", "height of caravan era"], ["4", "route chapters"]],
+    "seasons": [2,2,2,1,1,0,0,0,1,2,2,2],
+    "champ_h": "Autumn clears the clouds off Kangchenjunga at sunrise",
+    "champ_p": "October–November brings razor-sharp air from dawn until 09:30 before eastern valley mist climbs up the ridges. Sleep high near Gnathang or Reshikhola to beat valley traffic.",
+    "chapters": [
+      ["Kalimpong Bazaar & Ridges", "Chapter 01 · Old wool-trade staging post"],
+      ["Rongli & Padamchen Climb", "Chapter 02 · Cardamom to pine forest"],
+      ["Zuluk & Lungthung Loops", "Chapter 03 · Dramatic terraced bends"],
+      ["Gnathang & Jelep Approach", "Chapter 04 · High misty stone plateaus"]
+    ],
+    "heroes": [
+      ["Gnathang High Valley", "4,115 m · windswept prayer-flag bowl"],
+      ["Zuluk Dawn Mist", "3,100 m · Watching clouds spill below"],
+      ["Kalimpong Pine Rim", "1,250 m · Historic wooden verandahs"],
+      ["Rishikhola River Camp", "600 m · Old foothill crossing spot"]
+    ],
+    "culture": [
+      ["Historic dak-bungalows", "Century-old British and Sikkimese stone rest houses dot every day’s mule stage along the old trade spine."],
+      ["Butter tea & roasted tsampa", "Warm salty Tibetan tea keeps high-altitude energy steady far better than iced sugary drinks."],
+      ["Permit checks at Rongli", "Carry printed passport photos and government ID cleanly sealed in zip pouches for rapid border-post clearance."],
+      ["Woollens for wind chill", "Temperatures at Gnathang plunge below freezing overnight from October through March even under bright skies."]
+    ],
+    "itins": [
+      ["Classic · 4 Days", "Old Silk Route Heritage", "Kalimpong → Rongli → Zuluk → Gnathang plateau → crisp dawn lookout → return.", "Permit needed"],
+      ["Slow · 2 Days", "Kalimpong Trade Walk", "Explore historic wooden warehouses, orchid nurseries and monastery ridge paths.", "No permit needed"],
+      ["Scenic · 3 Days", "Aritar & Mankhim", "Combine calm emerald mountain lakes with panoramic foothill viewpoints over East Sikkim.", "Best: Nov–Feb"],
+      ["Day Walk", "Deolo Ridge Footpath", "Gentle morning stroll past pine trees and cardamom slopes gazing down toward Teesta river.", "Easy access"]
+    ],
+    "wl_box_h": "Cloud-forest pheasants & orchids",
+    "wl_box_p": "Mossy roadside oaks burst with rare slipper orchids in spring, sheltering dazzling satyr tragopans, yellow-billed magpies, giant flying squirrels and laughingthrushes.",
+    "rules": [["Respect border signage", "Never photograph military installations or step off permitted tourist routes near frontier cols."], ["Dress warmly above 3,000 m", "Carry down jacket, wool cap and thermal gloves inside your daypack year-round."], ["Watch sudden thick fog", "Visibility drops instantaneously along hairpin ridges after midday."], ["Carry small cash notes", "Remote village homestays operate cash-only without reliable signal."], ["Pack out plastic completely", "Fragile alpine bowls like Gnathang trap wind-blown wrappers beneath snow."], ["Verify weather closures", "Heavy winter snow occasionally closes upper Zuluk roads for several days."]],
+    "sos": [["112", "All-India emergency"], ["108", "Ambulance helpline"], ["1070", "Sikkim disaster control"]],
+    "back_h": "Brick tea.<br>Mule bells in mist.", "back_s": "Historic caravan ridges, old rest houses and mossy passes of East Sikkim.",
+    "url_path": "/trails/"
+  },
+  "roads-sahyadri-trade-ghats": {
+    "series": "Ancient Trade & Pilgrim Roads", "vol": "03", "no": "03",
+    "title": "Ancient Roads: Sahyadri Trade Ghats",
+    "short": "Sahyadri Ghats",
+    "cover_mode": "vint",
+    "vint": {"word": "NANEGHAT", "font": "wide", "colour": [150, 58, 34], "wy": 28, "kicker": "Ancient Roads · Vol. 03", "head": "Two-thousand-year-old steps", "deck": "Naneghat, Bhimashankar, Kumbharli and the basalt trade corridors", "width": 170, "grade": "kodak"},
+    "kicker": "Ancient Roads · Vol. 03 · Satavahana Trade Spine",
+    "deck": "Rock-cut staircases, giant stone toll jars and monsoon ridge passes joining Konkan ports straight up to Deccan kingdoms.",
+    "ed_h": "Footprints worn three inches deep into solid black basalt",
+    "ed_p1": "Over 2,200 years ago, Satavahana merchants climbed sheer Konkan escarpments hauling Roman wine, salt and glass straight into Junnar and Paithan. Walk Naneghat today and the rock-cut coin jar, Brahmi wall inscriptions and sheer cliff steps remain completely intact.",
+    "ed_p2": "This 19-page historical trail guide maps real Postgres Sahyadri routes and old trade passes from Naneghat south to Kumbharli, pairing epigraphy notes, monsoon cautions and Deccan geology.",
+    "kpis": [["604", "mapped Ghat tracks"], ["2,200 y", "Naneghat pass age"], ["750–1,400 m", "escarpment climb"], ["Oct–Feb", "best stone grip"], ["4", "trade corridors"], ["100%", "basalt cliff steps"]],
+    "seasons": [2,2,1,0,0,0,0,0,1,2,2,2],
+    "champ_h": "Step off-season for carved inscriptions without slick fog",
+    "champ_p": "Monsoon brings famous reverse waterfalls at Naneghat yet wraps inscriptions in wet cloud. Walk crisp October–January mornings to read ancient stone cisterns in golden low light.",
+    "chapters": [
+      ["Naneghat & Junnar Caves", "Chapter 01 · The coin-jar toll pass"],
+      ["Malshej & Harishchandragad", "Chapter 02 · Ancient fort trade watch"],
+      ["Bhimashankar & Shidi Ghat", "Chapter 03 · Pilgrim forest spine"],
+      ["Varandha & Kumbharli", "Chapter 04 · Southern Konkan gates"]
+    ],
+    "heroes": [
+      ["Naneghat Stone Pass", "750 m · Carved Brahmi cave gallery"],
+      ["Jivdhan Fortress Wall", "1,145 m · Guarding the cliff gateway"],
+      ["Varandha Escarpment", "Bhor · Old winding Mahad highway"],
+      ["Harishchandragad Rim", "1,424 m · Konkan Kada precipice"]
+    ],
+    "culture": [
+      ["Stone toll-jar heritage", "Notice the massive carved basalt vessel at the top of Naneghat where arriving merchant caravans dropped customs tolls."],
+      ["Ancient water cisterns", "Every historic pass features sculpted rock tanks harvesting pure monsoon rain — never wash or pollute surviving tanks."],
+      ["Respect Brahmi carvings", "Touch nothing with chalk, pens or stones; Naneghat holds some of India’s oldest preserved numeric inscriptions."],
+      ["Zunka bhakar stops", "Tiny village homes along Junnar and Malshej serve fiery green-chilli thecha, millet bhakri and cool buttermilk."]
+    ],
+    "itins": [
+      ["Classic · 1 Day", "Naneghat Ancient Climb", "Vaishakhare base → rock-cut merchant stairs → cave inscriptions → Jivdhan spire views.", "10 km · Moderate"],
+      ["Weekend · 2 Days", "Junnar Heritage Circuit", "Combine Lenyadri and Shivneri cave stairs with crisp dawn light at Naneghat pass.", "Rich epigraphy"],
+      ["Forest · 2 Days", "Bhimashankar Old Trail", "Climb via Ganesh Ghat beneath giant sacred trees linking Konkan mist to temple crest.", "Best: Nov–Jan"],
+      ["Road & Walk", "Varandha to Mahad", "Trace historic trade hairpins linking Bhor valleys down past forts to coastal ports.", "Scenic winter"]
+    ],
+    "wl_box_h": "Shekaru squirrels & cliff swifts",
+    "wl_box_p": "Ancient forested trade corridors double as quiet wildlife sanctuaries sheltering Indian giant squirrels, soaring Bonelli’s eagles, rock agamas and chattering cliff swifts.",
+    "rules": [["Guard slippery cliff steps", "Polished basalt turns razor-slick under rain mist — wear high-grip trail lugs."], ["Keep clear of Konkan lips", "Sudden strong winds blast sheer cliffs without warning; stay three paces back."], ["Zero chalk or graffiti", "Ancient inscriptions are irreplaceable archaeological heritage."], ["Carry 2.5 L water", "Open southern escarpments heat sharply by late morning outside monsoon."], ["Use trusted local guides", "Dense monsoon cloud disorients walkers swiftly across featureless ridge plateaus."], ["Pack out every wrapper", "Help village committees keep centuries-old trade caves spotless."]],
+    "sos": [["112", "All-India emergency"], ["108", "Medical ambulance"], ["1070", "Maharashtra disaster line"]],
+    "back_h": "Carved basalt.<br>Two thousand years.", "back_s": "Merchant staircases, ancient cave tolls and cliff passes of the Sahyadris.",
+    "url_path": "/trails/"
+  },
+  "roads-camino-europe": {
+    "series": "Ancient Trade & Pilgrim Roads", "vol": "04", "no": "04",
+    "title": "Ancient Roads: Camino de Santiago & Pyrenees",
+    "short": "Camino de Santiago",
+    "cover_mode": "story_airy",
+    "story": ["Following yellow arrows", "CAMINO", "Pyrenees to Galicia · Ancient Roads Vol. 04", "wide"],
+    "kicker": "Ancient Roads · Vol. 04 · Northern Spain",
+    "deck": "Stone Roman bridges, vineyard ridges and oak-shaded medieval footpaths stretching from the misty Pyrenees across green Galicia.",
+    "ed_h": "One quiet yellow arrow pointing west every morning",
+    "ed_p1": "Few walks strip life down to pure rhythm like the Camino de Santiago. Lace up before sunrise outside a stone albergue, pass silent wheat fields and Gothic chapels, share simple bread and wine with strangers and arrive into misty eucalyptus groves.",
+    "ed_p2": "This 19-page pilgrim dossier maps real Postgres footpaths across northern Spain and the Pyrenees, blending stage pacing, packing minimalism, credential stamps and quiet regional food.",
+    "kpis": [["4,335", "northern Spain paths"], ["780 km", "Camino Francés spine"], ["20–25 km", "classic pilgrim stage"], ["Apr–Jun", "spring blossom peak"], ["Sep–Oct", "harvest gold window"], ["4", "classic stretches"]],
+    "seasons": [0,0,1,2,2,2,1,1,2,2,1,0],
+    "champ_h": "Keep your pack under ten percent of body weight",
+    "champ_p": "Every extra kilogram multiplies sharply across thirty consecutive mornings. Carry two merino shirts, lightweight waterproof shell, flip-flops for evening albergues and let lightness carry you farther.",
+    "chapters": [
+      ["Pyrenees & Navarre", "Chapter 01 · Roncesvalles misty col"],
+      ["La Rioja Vineyards", "Chapter 02 · Red earth & bell towers"],
+      ["Meseta Stone Horizons", "Chapter 03 · High silent wheat plains"],
+      ["Galicia & Finisterre", "Chapter 04 · Mossy walls & Atlantic"]
+    ],
+    "heroes": [
+      ["Roncesvalles Col", "1,430 m · Crossing the high Pyrenees"],
+      ["Puente la Reina", "Navarre · Six-arched Romanesque bridge"],
+      ["Cruz de Ferro", "1,504 m · Cairn of pilgrim stones"],
+      ["O Cebreiro Mist", "Galicia · Thatched Celtic hill village"]
+    ],
+    "culture": [
+      ["Credencial & sellos", "Stamp your paper pilgrim passport twice daily at chapels, cafés and village town halls to mark every stage cleanly."],
+      ["Menu del peregrino", "Affordable three-course evening dinners bring walkers together over lentil stew, crusty bread and regional Rioja."],
+      ["Blister prevention first", "Change into dry merino socks midday, air hot feet at fountains and tape friction hotspots before they blister."],
+      ["Quiet morning departures", "Pack backpacks outside dorm rooms the night before so fellow walkers sleep peacefully past 05:30."]
+    ],
+    "itins": [
+      ["Classic · 5 Days", "Final Galician Century", "Sarria → Portomarín → Palas de Rei → Arzúa → stone lanes into Santiago.", "115 km total"],
+      ["Alpine · 4 Days", "Pyrenees to Pamplona", "Saint-Jean-Pied-de-Port → Roncesvalles oak forest → Zubiri riverside → old walled city.", "Iconic start"],
+      ["Coastal · 6 Days", "Camino del Norte", "San Sebastián cliff paths threading emerald Basque fishing bays and cider orchards.", "Cooler in July"],
+      ["End of Earth · 3 Days", "Santiago to Finisterre", "Continue past the cathedral straight to the wild Atlantic lighthouse edge.", "90 km extension"]
+    ],
+    "wl_box_h": "Storks, nightingales & green hedge lanes",
+    "wl_box_p": "Look up on village church belfries for nesting white storks clattering beaks, golden orioles singing inside oak copses and Iberian wall lizards warming sunlit stone walls.",
+    "rules": [["Respect the Napoleon route gate", "Winter snow closes the high Pyrenees route from November to March — take the safe Valcarlos valley."], ["Carry water across the Meseta", "Expose plains between towns hold fierce afternoon sun with zero shade."], ["Walk facing traffic on asphalt", "Keep bright reflective tags strapped neatly on packs during foggy dawn road links."], ["Leave stones, not litter", "Pack fruit peels, tissues and bandage backing cleanly to village bins."], ["Listen politely at shrines", "Silence phones and keep shoulders covered inside working Romanesque churches."], ["Pace rest days joyfully", "Take slow afternoons in Burgos or León before fatigue turns minor aches chronic."]],
+    "sos": [["112", "European emergency"], ["062", "Guardia Civil rescue"], ["061", "Spain medical line"]],
+    "back_h": "Yellow arrows.<br>All the way west.", "back_s": "Pyrenean cols, Roman bridges and quiet oak lanes across northern Spain.",
+    "url_path": "/trails/"
+  },
+  "roads-inca-qhapaq-nan": {
+    "series": "Ancient Trade & Pilgrim Roads", "vol": "05", "no": "05",
+    "title": "Ancient Roads: Inca Qhapaq Ñan Stone Highways",
+    "short": "Qhapaq Ñan",
+    "cover_mode": "vint",
+    "vint": {"word": "ANDES", "font": "soft", "colour": [196, 78, 36], "wy": 29, "kicker": "Ancient Roads · Vol. 05", "head": "Stone roads along the clouds", "deck": "Sacred Valley, Choquequirao, Lares and the Royal Inca Highway", "width": 168, "grade": "kodak"},
+    "kicker": "Ancient Roads · Vol. 05 · Cusco & Sacred Valley",
+    "deck": "Fitted stone causeways, high-altitude tunnels and terraced mountain sanctuaries woven through Peru’s Sacred Valley.",
+    "ed_h": "Dry-stone highways still defying gravity after five centuries",
+    "ed_p1": "Across 30,000 kilometres of deserts and glacier cols, the Inca stitched an empire together on foot using the Qhapaq Ñan. Walk away from Cusco’s busy main tracks and original flagstone stairways climb through cloud-forest bromeliads right into silent granite citadels.",
+    "ed_p2": "This 19-page atlas maps real Postgres high-Andean routes around Cusco and the Sacred Valley, covering acclimatisation, heritage rules, alternate stone trails and cloud-forest ecology.",
+    "kpis": [["85", "Cusco-area tracks"], ["4,215 m", "Dead Woman's Pass"], ["3,400 m", "Cusco base height"], ["May–Sep", "crisp dry window"], ["500+ y", "stonework heritage"], ["4", "Andean corridors"]],
+    "seasons": [0,0,0,1,2,2,2,2,2,1,0,0],
+    "champ_h": "Give Cusco three calm nights before tackling high passes",
+    "champ_p": "Flying straight from sea level to 3,400 m taxes every heart and lung. Sip coca or muña herbal tea, eat light warm soups and stroll flat Sacred Valley ruins before ascending past 4,000 m.",
+    "chapters": [
+      ["Sacred Valley Terraces", "Chapter 01 · Ollantaytambo & Pisac"],
+      ["Choquequirao Canyon Trail", "Chapter 02 · Quiet twin of Machu Picchu"],
+      ["Lares High-Pass Villages", "Chapter 03 · Alpaca herds & weavers"],
+      ["Cloud-Forest Causeways", "Chapter 04 · Wiñay Wayna & terraces"]
+    ],
+    "heroes": [
+      ["Ollantaytambo Wall", "2,792 m · Steep pink-granite terraces"],
+      ["Choquequirao Citadel", "3,050 m · Solitary canyon cloud ruin"],
+      ["Pisac Ridge Trail", "3,300 m · Flagstone stairs above river"],
+      ["Lares Glacial Lake", "4,400 m · Cobalt mirror & weavers"]
+    ],
+    "culture": [
+      ["Original drainage engineering", "Notice angled stone gutters built diagonally across stairs — engineered so torrential summer rain never washes steps away."],
+      ["Keep poles rubber-tipped", "Bare steel trekking tips scar soft historic flagstones; protect ancient stonework with crisp rubber ferrules."],
+      ["Quechua village craft", "Buy hand-dyed alpaca textiles straight from weaving cooperatives along Lares and Chinchero trailheads."],
+      ["Dry-bag cloud protection", "Afternoon mist wraps upper stone valleys fast even in dry season; seal layers and cameras tightly."]
+    ],
+    "itins": [
+      ["Classic · 4 Days", "Choquequirao Out-and-Back", "Dramatic drop into Apurímac canyon followed by steep sunlit climb to quiet terraced ruins.", "Few crowds"],
+      ["Culture · 3 Days", "Lares Weavers & Peaks", "High Andean lakes, hot-spring village finish and authentic pastoral stone hamlets.", "No permit wait"],
+      ["Day Walk", "Pisac Stone Ridge", "Start at upper citadel ruins and walk ancient steps straight down to bustling valley plaza.", "3–4 hours"],
+      ["Acclimatise", "Maras & Moray Rim", "Gentle plateau loops passing circular agricultural terraces and glittering salt pans.", "Easy altitude"]
+    ],
+    "wl_box_h": "Condors, hummingbirds & mountain viscacha",
+    "wl_box_p": "Upper cloud-forest stone steps buzz with dazzling violet-throated hummingbirds, chinchilla-like vizcachas sunning on ruins and elusive spectacled bears roaming steep valleys.",
+    "rules": [["Respect permit quotas", "Classic Inca Trail slots sell out 5–6 months ahead; alternate routes match its beauty cleanly."], ["Stick to stone causeways", "Never cut switchbacks across ancient fragile agricultural terrace walls."], ["Treat every stream", "Pastoral grazing occupies high valleys; filter or boil all mountain water carefully."], ["Carry cold-night insulation", "Clear dry-season nights plunge below freezing above 3,800 m."], ["Hire licensed local porters", "Confirm ethical load limits, proper boots and fair wages with every trekking agency."], ["Zero drones over ruins", "Archaeological parks strictly forbid aerial filming across Inca monuments."]],
+    "sos": [["105", "Peru police emergency"], ["116", "Fire & rescue"], ["106", "Medical ambulance"]],
+    "back_h": "Dry-stone stairs.<br>High above clouds.", "back_s": "Royal Inca highways, terraced ruins and quiet valley passes in Peru.",
+    "url_path": "/trails/"
+  },
+  "roads-atlas-caravans": {
+    "series": "Ancient Trade & Pilgrim Roads", "vol": "06", "no": "06",
+    "title": "Ancient Roads: High Atlas Caravan Passes",
+    "short": "High Atlas",
+    "cover_mode": "vint",
+    "vint": {"word": "ATLAS", "font": "serif", "colour": [176, 62, 34], "wy": 30, "kicker": "Ancient Roads · Vol. 06", "head": "Salt trails to the Sahara", "deck": "Imlil, Tizi n'Tichka, Toubkal and Amazigh earthen villages", "width": 168, "grade": "kodak"},
+    "kicker": "Ancient Roads · Vol. 06 · Morocco High Atlas",
+    "deck": "Ochre earthen villages, walnut valleys and rugged mule passes linking Marrakech south to the palm oases of the Sahara.",
+    "ed_h": "Mint tea on a mud-brick roof beneath four-thousand-metre stone",
+    "ed_p1": "Just an hour south of Marrakech, red flatlands buckle suddenly skyward into North Africa’s highest chain. Following ancient Amazigh mule tracks past walnut groves and terraced barley plots, travellers still walk the exact routes that carried salt, dates and wool out of the Sahara.",
+    "ed_p2": "This 19-page guide plots real Postgres tracks across the High Atlas, pairing village-to-village gîte stays, pass logistics, spring bloom timing and dry-mountain safety.",
+    "kpis": [["25", "Atlas core tracks"], ["4,167 m", "Jbel Toubkal high"], ["2,260 m", "Tizi n'Tichka pass"], ["Apr–Jun", "wildflower window"], ["Sep–Oct", "crisp autumn peak"], ["4", "valley sectors"]],
+    "seasons": [0,0,1,2,2,2,1,1,2,2,1,0],
+    "champ_h": "Respect the sharp swing between blazing sun and crisp nights",
+    "champ_p": "High Atlas passes sit under fierce desert sunlight until 16:00 and plunge cold instantaneously once peaks cast shadow. Layer breathable sun shirts over packable down.",
+    "chapters": [
+      ["Imlil & Mizane Valley", "Chapter 01 · Walnut groves & mules"],
+      ["Azzaden Earthen Villages", "Chapter 02 · Red clay cliff hamlets"],
+      ["Tizi n'Tichka & Telouet", "Chapter 03 · Old Glaoui salt road"],
+      ["Ourika & Setti Fatma", "Chapter 04 · Waterfall gorge trails"]
+    ],
+    "heroes": [
+      ["Azzaden Red Terraces", "1,850 m · Ochre villages above canyon"],
+      ["Tizi n'Tichka Saddle", "2,260 m · Gateway to Saharan slopes"],
+      ["Telouet Kasbah", "1,800 m · Weathered earthen palace"],
+      ["Jbel Toubkal Crest", "4,167 m · North Africa’s highest wall"]
+    ],
+    "culture": [
+      ["Licensed mountain guides", "Morocco requires registered local Amazigh guides for high-peak climbs like Toubkal — supporting valley livelihoods directly."],
+      ["Village gîtes & tagine", "Sleep warmly inside family mud-brick guesthouses enjoying slow-simmered vegetable tagines, warm flatbread and fresh mint tea."],
+      ["Respect irrigation canals", "Ancient earthen channels (seguias) carry precious glacial melt to terraced orchards; step gently across stone slabs."],
+      ["Ask before portraits", "Always offer warm greetings (‘Salam Alaikum’) and request permission politely before photographing villagers."]
+    ],
+    "itins": [
+      ["Classic · 3 Days", "Three Valleys Loop", "Imlil → Tizi Mzik pass → Azzaden red villages → Tizi Oudite → walnut grove finish.", "Gîte comfort"],
+      ["Peak · 2 Days", "Toubkal Summit", "Imlil → mountain refuge night → pre-dawn scree ascent to 4,167 m panoramic roof.", "Guide mandatory"],
+      ["Heritage · 2 Days", "Telouet & Salt Road", "Walk historic valley lanes between crumbling earthen kasbahs and almond terraces.", "Quiet tracks"],
+      ["Day Walk", "Ourika Gorge Cascades", "Brisk morning climb past riverside cafés into higher quieter rocky waterfalls.", "Start early"]
+    ],
+    "wl_box_h": "Barbary macaques & cliff flyers",
+    "wl_box_p": "Look above dry limestone ledges for soaring red-billed choughs, golden eagles, colourful Moussier’s redstarts and elusive Barbary sheep along steep southern gorges.",
+    "rules": [["Check winter crampon gear", "Ice locks Toubkal and passes above 2,800 m from November right into late April."], ["Purify valley stream water", "Livestock graze every upper spring; treat water carefully with tablets or filter."], ["Carry small dirham coins", "Remote village trailside stands stock oranges, nuts and tea cash-only."], ["Pack sun cover & shades", "High dry air intensifies glare aggressively off bare red scree."], ["Avoid lone scree descents", "Loose shifting rock hides fast-rolling ankle twists on steep afternoon descents."], ["Respect local dress codes", "Modest shoulders and knees show gracious courtesy inside rural Amazigh villages."]],
+    "sos": [["19", "Morocco police"], ["15", "Medical & fire"], ["177", "Royal Gendarmerie"]],
+    "back_h": "Red earth.<br>Passes to the sand.", "back_s": "Amazigh mule roads, walnut valleys and high saddles of Morocco’s Atlas.",
+    "url_path": "/trails/"
+  },
+  "capes-india-lighthouses": {
+    "series": "Lighthouses, Capes & Edge of the Earth", "vol": "01", "no": "01",
+    "title": "Edge of the Earth: India's Lighthouses & Sea Forts",
+    "short": "Konkan Lights",
+    "cover_mode": "vint",
+    "vint": {"word": "KONKAN", "font": "serif", "colour": [176, 58, 38], "wy": 30, "kicker": "Edge of the Earth · Vol. 01", "head": "Lanterns above red sea stone", "deck": "Sindhudurg, Ratnagiri, Korlai and the headland forts of the Konkan", "width": 168, "grade": "kodak"},
+    "kicker": "Edge of the Earth · Vol. 01 · Konkan & Goa",
+    "deck": "Striped stone beacons, wave-lashed island fortresses and breezy headland walks tracing Maharashtra and Goa’s dramatic capes.",
+    "ed_h": "Salt spray, red laterite walls and a rotating beam at dusk",
+    "ed_p1": "Before GPS blinked on glass cockpits, sailors rounded India’s west coast by counting basalt sea forts and lantern flashes atop red laterite bluffs. Climb those spiral stairs at 17:00 and the entire Arabian Sea turns molten amber beneath the Fresnel glass.",
+    "ed_p2": "This 19-page coastal atlas maps real Postgres headland trails and lighthouse points from Alibaug down through Ratnagiri and Goa, pairing visiting hours, sea-fort ferries and cliff safety.",
+    "kpis": [["552", "coastal & fort tracks"], ["450 km", "Alibaug to Goa"], ["Nov–Mar", "calm ferry season"], ["16:00–17:30", "tower sunset slot"], ["20+", "historic beacons"], ["4", "headland stretches"]],
+    "seasons": [2,2,2,1,0,0,0,0,0,1,2,2],
+    "champ_h": "Time lighthouse climbs for late afternoon golden light",
+    "champ_p": "Most coastal Indian lighthouses open visitors strictly between 16:00 and 17:30 — perfect for catching blazing horizon sunsets and the exact moment the beam switches alive.",
+    "chapters": [
+      ["Alibaug, Korlai & Janjira", "Chapter 01 · Striped towers & moat forts"],
+      ["Ratnagiri & Jaigad Bluffs", "Chapter 02 · High laterite sea ridges"],
+      ["Sindhudurg & Vengurla", "Chapter 03 · Island fortresses & reefs"],
+      ["Goa Aguada to Cabo", "Chapter 04 · Cliff bastions & coves"]
+    ],
+    "heroes": [
+      ["Korlai Striped Beacon", "Alibaug · Black-and-white cliff tower"],
+      ["Sindhudurg Sea Fort", "Malvan · Island walls built in surf"],
+      ["Ratnagiri Cliff Light", "Konkan · Sweeping red-rock bay view"],
+      ["Aguada & Cabo de Rama", "Goa · Portuguese stone over ocean"]
+    ],
+    "culture": [
+      ["Small-ticket tower visits", "Carry crisp small cash notes for official DGLL lighthouse tickets and remove bags calmly before climbing steep spiral stairs."],
+      ["Respect active coastguards", "Working radar beacons and keeper quarters stay strictly off-limits; keep cameras focused seaward on landscape panoramas."],
+      ["Fisher ferry etiquette", "Island forts like Sindhudurg and Janjira rely on wooden passenger boats — wear lifejackets cleanly during breezy afternoon crossings."],
+      ["Malvani coastal tables", "Finish windy dusk climbs with tangy solkadhi, roasted spice curries and warm bhakri at family harbour kitchens."]
+    ],
+    "itins": [
+      ["Weekend · 2 Days", "Korlai & Murud-Janjira", "Alibaug ferry → Korlai headland climb → wooden sailboat to undefeated island fort.", "Best: Dec–Feb"],
+      ["Classic · 4 Days", "Konkan Lighthouse Arc", "Jaigad bluff → Ratnagiri sunset tower → Vijaydurg ramparts → Sindhudurg boat ride.", "450 km road & walk"],
+      ["Goa · 2 Days", "Aguada to Cabo Ridge", "Old bastion walk north of Panjim → south coast headland loop over crashing surf.", "Golden hours"],
+      ["Day Walk", "Vengurla Rocks View", "Early breezy cliff track overlooking rocky coastal islets and working lighthouse ridge.", "Carry hat & water"]
+    ],
+    "wl_box_h": "Sea eagles riding every basalt thermal",
+    "wl_box_p": "Stay quiet along lighthouse parapets at dusk to watch white-bellied sea eagles patrolling surf lines, swiftlets wheeling inside old cannon slots and dolphins arcing offshore.",
+    "rules": [["Check evening closing times", "Lighthouse gates shut promptly at 17:30–18:00; arrive half an hour early to enjoy views."], ["Hold iron stair rails", "Salt breeze leaves narrow cast-iron spiral steps slick and windy near the gallery."], ["Skip monsoon boat rides", "Rough Arabian Sea swells cancel island fort ferries from June to September."], ["Stay back from eroded walls", "Crumbling century-old laterite ramparts lack railings over sheer drops."], ["Zero drones near beacons", "Aviation and coastal security regulations strictly prohibit drone flights near working towers."], ["Pack out sea-fort trash", "Island forts carry zero waste pickup — haul every wrapper back ashore."]],
+    "sos": [["112", "All-India emergency"], ["1093", "Coastal security line"], ["1554", "Indian Coast Guard"]],
+    "back_h": "Red stone.<br>Light on dark water.", "back_s": "Historic lighthouses, island forts and coastal ridge walks along the Konkan.",
+    "url_path": "/trails/"
+  },
+  "capes-scottish-hebrides": {
+    "series": "Lighthouses, Capes & Edge of the Earth", "vol": "02", "no": "02",
+    "title": "Edge of the Earth: Scottish Hebrides & Northern Capes",
+    "short": "Outer Hebrides",
+    "cover_mode": "story_airy",
+    "story": ["Storm lights of the", "HEBRIDES", "Wild Scotland · Edge of the Earth Vol. 02", "wide"],
+    "kicker": "Edge of the Earth · Vol. 02 · Skye, Harris & Lewis",
+    "deck": "White-washed Stevenson beacons perched on gneiss headlands where turquoise Atlantic shallows meet peat moorland and fierce gales.",
+    "ed_h": "Where white paint gleams brightest just before an Atlantic squall",
+    "ed_p1": "Designed by the famous Stevenson family of engineers, Scotland’s northern lighthouses cling defiantly to black sea stacks and wind-bent headlands. Walk out along grassy machair cliffs on Skye or Harris and watch rainbows bridge straight from white stone to roaring swell.",
+    "ed_p2": "This 19-page coastal atlas maps real Postgres island paths and capes across the Hebrides, uniting ferry rhythm, wild gale safety and Atlantic wildlife watching.",
+    "kpis": [["212", "island & cape tracks"], ["May–Sep", "long-light window"], ["18–19 hrs", "June daylight"], ["25–60 kt", "winter gale gusts"], ["4", "island capes"], ["100%", "Stevenson grit"]],
+    "seasons": [0,0,1,1,2,2,2,2,2,1,0,0],
+    "champ_h": "Walk with the tide and expect four seasons in one mile",
+    "champ_p": "Atlantic lows sweep swiftly east across Lewis and Skye. Carry full taped waterproofs even under blue skies and respect roaring cliff-top gusts.",
+    "chapters": [
+      ["Skye & Neist Point", "Chapter 01 · Dramatic basalt prow"],
+      ["Harris & Luskentyre", "Chapter 02 · White sand & machair"],
+      ["Lewis & Butt of Lewis", "Chapter 03 · North Atlantic storm tower"],
+      ["Barra & Southern Isles", "Chapter 04 · Tidal beaches & stone forts"]
+    ],
+    "heroes": [
+      ["Neist Point Lighthouse", "Skye · Cliff prow into the Minch"],
+      ["Butt of Lewis", "Lewis · Red brick in roaring wind"],
+      ["Luskentyre Sands", "Harris · Pale turquoise Arctic edge"],
+      ["Eilean Glas Beacon", "Scalpay · Historic 1789 Hebridean light"]
+    ],
+    "culture": [
+      ["Book CalMac ferries early", "Summer island crossings sell out weeks ahead; leave flexible weather buffers for stormy sailing days."],
+      ["Respect peatland machair", "Flower-rich sandy turf around Harris beaches shelters rare bumblebees and nesting birds — stay neatly on worn lines."],
+      ["Bothy & café warmth", "Tiny island honesty-box bakeries serve warm scones, sourdough and strong tea beside sheltered harbour walls."],
+      ["Layer wind first", "A crisp breathable wind-smock outperforms bulky coats during brisk dry coastal squalls."]
+    ],
+    "itins": [
+      ["Classic · 1 Day", "Neist Point Sunset", "Steep concrete steps down basalt ridge to the iconic white lighthouse facing distant islands.", "6 km return"],
+      ["Islands · 4 Days", "Harris & Lewis Capes", "Luskentyre tidal walk → Eilean Glas headland trail → dramatic red tower at Butt of Lewis.", "Book ferry early"],
+      ["Quiet · 2 Days", "Scalpay & Sea Cliffs", "Circular rocky headland walk watching dolphins and gannets dive offshore.", "Unmarked bog sections"],
+      ["Wild · 2 Days", "Barra Beach & Head", "Land by tide-timed flight or ferry to explore empty sandy bays and outer cliffs.", "Windy joy"]
+    ],
+    "wl_box_h": "Puffins, gannets & basking whales",
+    "wl_box_p": "Neist Point and Butt of Lewis double as world-class ocean lookouts for minke whales, Risso’s dolphins, plunge-diving northern gannets and comical Atlantic puffins.",
+    "rules": [["Watch sudden cliff gusts", "Keep generous distance from steep grassy edges — wet turf gives way unpredictably."], ["Carry paper OS maps", "Fog wraps open Lewis peat plateaus completely, blanking phone reception."], ["Pack full waterproof kit", "Cotton jeans soak fast and chill dangerously in 40 km/h salt wind."], ["Respect croft gates", "Close every fence cleanly behind you and give sheep wide quiet berth."], ["Check CalMac weather alerts", "Winter and autumn gales pause ferry sailings regularly."], ["Leave seabirds undisturbed", "Never climb cliff ledges above active guillemot or razorbill nesting colonies."]],
+    "sos": [["999", "UK Coastguard & SAR"], ["Mountain", "Ask Police → Coastguard"], ["MWIS", "mwis.org.uk weather"]],
+    "back_h": "Red brick & white stone.<br>Against the Minch.", "back_s": "Stevenson lighthouses, machair coasts and wild capes of the Hebrides.",
+    "url_path": "/trails/"
+  },
+  "capes-brittany-atlantic": {
+    "series": "Lighthouses, Capes & Edge of the Earth", "vol": "03", "no": "03",
+    "title": "Edge of the Earth: Brittany & Atlantic Storm Lights",
+    "short": "Brittany Capes",
+    "cover_mode": "vint",
+    "vint": {"word": "BRITTANY", "font": "wide", "colour": [244, 236, 216], "wy": 29, "kicker": "Edge of the Earth · Vol. 03", "head": "Granite towers in white foam", "deck": "Pointe du Raz, Pink Granite Coast and the GR34 customs path", "width": 170, "grade": "cool"},
+    "kicker": "Edge of the Earth · Vol. 03 · Finistère, France",
+    "deck": "Wave-battered granite phares, yellow gorse headlands and the sweeping GR34 coastal footpath curving across wild Brittany.",
+    "ed_h": "Pink granite carved by ten-metre tides and centuries of spray",
+    "ed_p1": "Brittany’s Finistère literally means ‘end of the earth’. Along the historic GR34 customs path, golden gorse and purple heather spill straight over sculpted granite boulders toward offshore stone lighthouses built right onto tidal reefs.",
+    "ed_p2": "This 19-page guide plots real Postgres coastal tracks and beacons across Brittany, pairing tidal timing, GR34 trail staging, galette pauses and dramatic storm-watching safety.",
+    "kpis": [["1,397", "coastal path segments"], ["2,000 km", "full GR34 length"], ["May–Oct", "best walking light"], ["10–12 m", "spring tidal swing"], ["50+", "iconic phares"], ["4", "granite capes"]],
+    "seasons": [0,0,1,1,2,2,2,2,2,1,0,0],
+    "champ_h": "Time rocky causeways strictly against French tide coefficients",
+    "champ_p": "Brittany holds some of Europe’s largest tidal swings. Check daily tide coefficients before stepping onto tidal islands or low boulder coves — fast water cuts retreats off quickly.",
+    "chapters": [
+      ["Pointe du Raz & Iroise", "Chapter 01 · Land’s End storm prows"],
+      ["Côte de Granit Rose", "Chapter 02 · Ploumanac'h rose spires"],
+      ["Crozon Peninsula", "Chapter 03 · Heather arches & cliffs"],
+      ["Belle-Île & Quiberon", "Chapter 04 · Wild Atlantic offshore"]
+    ],
+    "heroes": [
+      ["Ploumanac'h Red Light", "Granite Coast · Sculpted pink boulders"],
+      ["Pointe du Raz", "Finistère · Roaring reef lighthouses"],
+      ["Phare du Petit Minou", "Brest · Bridge to the Atlantic"],
+      ["Pointe de Saint-Mathieu", "Iroise · Abbey ruins & beacon"]
+    ],
+    "culture": [
+      ["GR34 red-white blazes", "France’s famed Sentier des Douaniers stays superbly marked around virtually every single cove and headland."],
+      ["Buckwheat galettes & cider", "Stone harbour crêperies serve crisp savoury galettes and dry orchard cidre after brisk windy miles."],
+      ["Respect storm barriers", "During winter equinox storms, waves clear 30-metre lighthouse galleries; admire spray strictly behind safe yellow lines."],
+      ["Pack windproof layers", "Even bright July sunshine cools briskly on exposed Finistère cliff noses once sea breeze picks up."]
+    ],
+    "itins": [
+      ["Iconic · 1 Day", "Pink Granite Path", "Perros-Guirec → Ploumanac’h red lighthouse → rounded rose sea boulders → harbour loop.", "8 km · Easy"],
+      ["Dramatic · 2 Days", "Pointe du Raz & Audierne", "Walk sweeping heather cliffs watching La Vieille lighthouse battered by surging currents.", "Strong sea wind"],
+      ["Wild · 3 Days", "Crozon Peninsula", "Link Camaret-sur-Mer, turquoise sea arches and quiet pine-backed sandy bays.", "18 km/day"],
+      ["Island · 2 Days", "Belle-Île Coastal Loop", "Ferry from Quiberon to walk dramatic dark sea stacks and Port-Coton needles.", "Classic Monet coast"]
+    ],
+    "wl_box_h": "Seabird stacks & coastal dolphins",
+    "wl_box_p": "Protected rocky reserves around Sept-Îles and Iroise shelter northern gannets, shags, grey seals resting in kelp and bottlenose dolphins patrolling outer tidal races.",
+    "rules": [["Check tidal coefficients", "Avoid tidal reef crossings whenever rising water approaches mid-tide speed."], ["Stay behind storm railings", "Rogue Atlantic waves sweep seemingly dry lower granite slabs instantaneously."], ["Stay on GR34 footpaths", "Delicate coastal thrift and heather cushions collapse swiftly under stray boots."], ["Keep dogs leashed on cliffs", "Sudden seabird flushes lead to dangerous cliff-edge tumbles."], ["Pack reusable bottle", "Small harbour villages refill tap water happily along every stage."], ["Respect abbey ruins", "Keep voices gentle inside historic cliffside chapels and war memorials."]],
+    "sos": [["112", "European emergency"], ["196", "Atlantic sea rescue"], ["15", "France medical"]],
+    "back_h": "Pink granite.<br>Foam on the lens.", "back_s": "Storm lighthouses, heather cliffs and GR34 trails across Brittany.",
+    "url_path": "/trails/"
+  },
+  "capes-patagonia-horn": {
+    "series": "Lighthouses, Capes & Edge of the Earth", "vol": "04", "no": "04",
+    "title": "Edge of the Earth: Patagonia & Tierra del Fuego",
+    "short": "Tierra del Fuego",
+    "cover_mode": "vint",
+    "vint": {"word": "CAPE HORN", "font": "condensed", "colour": [244, 236, 216], "wy": 29, "kicker": "Edge of the Earth · Vol. 04", "head": "The last trees before Antarctica", "deck": "Beagle Channel, Ushuaia, Les Éclaireurs and the southern end", "width": 176, "grade": "cool"},
+    "kicker": "Edge of the Earth · Vol. 04 · Beagle Channel & Horn",
+    "deck": "Red-and-white channel beacons, wind-sculpted flag trees and snowy granite teeth standing at the very southern rim of South America.",
+    "ed_h": "Where the road simply ends in kelp, snow and roaring wind",
+    "ed_p1": "Down at 55° South, beech trees grow sideways permanently shaped by Antarctic gales. Follow wooden boardwalks beside the Beagle Channel past peat bogs and glacial lakes and the red-and-white Les Éclaireurs lighthouse marks the gateway to the Southern Ocean.",
+    "ed_p2": "This 19-page atlas plots real Postgres trails across Tierra del Fuego and southern Patagonia, uniting layered cold-weather craft, coastal walks and sub-Antarctic wildlife.",
+    "kpis": [["91", "southern edge tracks"], ["55° S", "Beagle Channel lat"], ["Dec–Mar", "austral summer"], ["17 hrs", "December daylight"], ["3–12 °C", "summer air band"], ["4", "southern zones"]],
+    "seasons": [2,2,1,0,0,0,0,0,0,1,1,2],
+    "champ_h": "Dress like autumn even on the longest day of summer",
+    "champ_p": "Fierce westerlies blast down the Beagle Channel within minutes. Pair merino base layers, fleece mid-layer and waterproof hard-shell on every single coastal walk.",
+    "chapters": [
+      ["Ushuaia & Beagle Channel", "Chapter 01 · Les Éclaireurs & bays"],
+      ["Tierra del Fuego Park", "Chapter 02 · Peat, kelp & Lapataia"],
+      ["Martial Glacier & Peaks", "Chapter 03 · High views over ice"],
+      ["Estancia & Outer Capes", "Chapter 04 · Wind-bent flag trees"]
+    ],
+    "heroes": [
+      ["Les Éclaireurs Light", "Beagle Channel · Red-white rock tower"],
+      ["Bahía Lapataia End", "Ruta 3 · Southern road terminus"],
+      ["Laguna Esmeralda", "Tierra del Fuego · Turquoise peat bowl"],
+      ["Martial Glacier Ridge", "Ushuaia · Sweeping channel panorama"]
+    ],
+    "culture": [
+      ["Layer wind & water first", "Sub-Antarctic gusts drive sleet horizontally; skip umbrellas completely and rely on snug hooded storm shells."],
+      ["Microspikes for peat mud", "Spring and autumn melt leaves lower forest paths delightfully boggy; high waterproof boots and gaiters keep feet happy."],
+      ["King crab & hot chocolate", "Harbour kitchens in Ushuaia serve steaming spider-crab stews and rich hot chocolate after brisk channel walks."],
+      ["Stamp the End of the World", "Visitor huts along Lapataia Bay offer a classic nostalgic lighthouse ink stamp for trail journals."]
+    ],
+    "itins": [
+      ["Classic · 1 Day", "Senda Costera & Lapataia", "Sweeping coastal path linking sub-Antarctic beech woods, kelp coves and the end of Ruta 3.", "8 km · Moderate"],
+      ["Channel · Half Day", "Beagle & Sea Lions", "Small boat cruise circling Les Éclaireurs beacon, cormorant colonies and snowy peaks.", "Layer up warmly"],
+      ["Alpine · 1 Day", "Laguna Esmeralda", "Cross soft peat valleys and beaver ponds straight up to glowing milky-turquoise glacial water.", "Waterproof boots"],
+      ["Edge · 2 Days", "Estancia Harberton", "Explore wind-twisted coastal woods and outer channel bays facing the open Drake Passage.", "Wind-swept wonder"]
+    ],
+    "wl_box_h": "Penguins, albatrosses & kelp geese",
+    "wl_box_p": "Outer islands host Magellanic penguins, Imperial cormorants lining lighthouse rocks, wandering albatrosses soaring past capes and white-chested kelp geese foraging surf.",
+    "rules": [["Check wind forecasts daily", "Sustained gusts above 60 km/h close exposed glacier ridges and pause channel boats."], ["Stay on raised boardwalks", "Fragile centuries-old sphagnum peat bogs collapse permanently under stray boots."], ["Keep generous wildlife space", "Never approach penguin burrows or sea-lion rocks closer than ten paces."], ["Pack wool gloves & hat", "Even bright sunny January walks turn bitter once clouds block midday warmth."], ["Leave zero waste behind", "Fierce constant winds scatter stray tissues kilometres into pristine bays."], ["Register multi-day treks", "Check in with park rangers at Tierra del Fuego HQ before overnight backcountry loops."]],
+    "sos": [["911", "Argentina emergency"], ["106", "Naval Coast Guard"], ["107", "Medical rescue"]],
+    "back_h": "Fifty-five south.<br>Nothing but ocean.", "back_s": "Channel beacons, beech forests and wind-bent capes of Tierra del Fuego.",
+    "url_path": "/trails/"
+  },
+  "capes-new-zealand-wild": {
+    "series": "Lighthouses, Capes & Edge of the Earth", "vol": "05", "no": "05",
+    "title": "Edge of the Earth: New Zealand Wild Capes",
+    "short": "NZ Wild Capes",
+    "cover_mode": "story_airy",
+    "story": ["Southern edges of", "FIORDLAND", "South Island NZ · Edge of the Earth Vol. 05", "wide"],
+    "kicker": "Edge of the Earth · Vol. 05 · South Island & Catlins",
+    "deck": "Wind-raked sandstone prows, emerald sea cliffs and lonely white beacons facing the roaring Southern Ocean.",
+    "ed_h": "Standing on a headland where the next stop south is Antarctica",
+    "ed_p1": "Along New Zealand’s South Island, dramatic capes slice straight into cold Tasman and Southern Ocean rollers. Hike past wind-sheared tussock and flax to Nugget Point or Cape Farewell and watch fur seals sprawl below glowing sea-stack lights.",
+    "ed_p2": "This 19-page atlas charts real Postgres coastal and fjord trails across South Island’s wild edges, pairing DOC hut wisdom, wildlife distance rules and storm safety.",
+    "kpis": [["993", "South Island tracks"], ["Nov–Apr", "prime austral light"], ["16 hrs", "summer daylight"], ["10–18 °C", "coastal air band"], ["4", "wild edge zones"], ["100%", "DOC trail craft"]],
+    "seasons": [2,2,2,1,0,0,0,0,1,1,2,2],
+    "champ_h": "Check tide charts on every beach-to-cape track",
+    "champ_p": "Catlins sea arches and Abel Tasman headlands lock walkers onto cliffs swiftly when incoming swells fill narrow sandy caves. Pair every coastal outing with exact daily tide tables.",
+    "chapters": [
+      ["Nugget Point & Catlins", "Chapter 01 · Sea stacks & dawn light"],
+      ["Fiordland & Milford Capes", "Chapter 02 · Sheer rain-swept walls"],
+      ["Farewell Spit & Abel", "Chapter 03 · Golden arcs & dunes"],
+      ["Stewart Island & Bluff", "Chapter 04 · Furthest southern trails"]
+    ],
+    "heroes": [
+      ["Nugget Point Beacon", "Catlins · 1870 tower above rocky islets"],
+      ["Milford Sound Cliff", "Fiordland · Mitre Peak & falling mist"],
+      ["Cape Farewell Arch", "Golden Bay · Sculpted sandstone prow"],
+      ["Curio Bay Petrified", "Catlins · Ancient forest in surf"]
+    ],
+    "culture": [
+      ["Respect DOC huts & passes", "Great Walks and popular coastal huts require advance bookings — always sign hut intentions books clearly."],
+      ["Biosecurity boot scrub", "Scrub soil cleanly off soles at trailhead stations to protect ancient native flora from dieback disease."],
+      ["Sandfly-proof layers", "Fiordland dusk brings lively sandflies; lightweight long sleeves and calm airflow beat frantic slapping."],
+      ["Check clean-fuel stoves", "Gas canisters sell freely in Queenstown and Te Anau; never light open fires in dry coastal tussock."]
+    ],
+    "itins": [
+      ["Classic · 2 Days", "Catlins Wild Coast", "Nugget Point sunrise beacon → Purakaunui Falls → Curio Bay twilight penguins.", "Unhurried road & walk"],
+      ["Iconic · 4 Days", "Abel Tasman Coast", "Golden granite coves linked by tide-timed estuaries, kayaks and beachfront huts.", "Book huts early"],
+      ["Wild · 2 Days", "Cape Farewell & Wharariki", "Wind-carved limestone sea arches, giant shifting dunes and seal-pup rock pools.", "Low tide magic"],
+      ["Epic · 1 Day", "Key Summit & Milford", "Short alpine climb in Fiordland revealing three glacial valleys before fjord sunset.", "Rain shell essential"]
+    ],
+    "wl_box_h": "Penguins, fur seals & cheeky kea",
+    "wl_box_p": "Coastal rocks shelter yellow-eyed penguins returning at dusk, sleepy New Zealand fur seals basking in spray and intelligent olive-green kea patrolling Fiordland ridges.",
+    "rules": [["Check live DOC alerts", "Heavy West Coast rain washes bridges and swells fjord streams rapidly."], ["Give seals ten-metre space", "Never step between resting sea lions or fur seals and their clear path to the sea."], ["Never feed kea parrots", "Human snacks poison alpine parrots and teach destructive gear-chewing habits."], ["Carry PLB on wild capes", "Mobile coverage drops off cleanly past most South Island trailheads."], ["Respect red-flag surf", "Cold Southern Ocean rips along exposed beaches turn dangerous instantly."], ["Leave petrified wood intact", "Ancient fossil stumps at Curio Bay survive only with zero climbing or chipping."]],
+    "sos": [["111", "NZ emergency & SAR"], ["DOC", "doc.govt.nz alerts"], ["MetService", "Live coastal wind"]],
+    "back_h": "White beacon.<br>Roaring southern edge.", "back_s": "Wild sea stacks, fiord cliffs and coastal huts across New Zealand.",
+    "url_path": "/trails/"
+  },
+  "capes-pacific-northwest": {
+    "series": "Lighthouses, Capes & Edge of the Earth", "vol": "06", "no": "06",
+    "title": "Edge of the Earth: Pacific Northwest Sea Stacks",
+    "short": "Olympic Coast",
+    "cover_mode": "vint",
+    "vint": {"word": "OLYMPIC", "font": "light", "colour": [244, 236, 216], "wy": 29, "kicker": "Edge of the Earth · Vol. 06", "head": "Sea stacks lost in cedar fog", "deck": "Rialto, Cape Flattery, Heceta Head and misty Oregon capes", "width": 168, "grade": "faded"},
+    "kicker": "Edge of the Earth · Vol. 06 · Washington & Oregon",
+    "deck": "Driftwood-strewn wild beaches, giant mossy sea stacks and historic cliff beacons standing watch above Pacific surf.",
+    "ed_h": "Where temperate rainforest drops straight into crashing Pacific fog",
+    "ed_p1": "Nowhere on America’s west coast feels wilder than the Olympic Peninsula down through Oregon’s rugged headlands. Walk beneath towering Sitka spruces, duck past weathered driftwood logs and emerge onto black-sand surf punctuated by basalt spires.",
+    "ed_p2": "This 19-page coastal atlas maps real Postgres beach and headland tracks from Cape Flattery down to Heceta Head, uniting strict tide-table routing, driftwood camping and marine ecology.",
+    "kpis": [["573", "coastal & cliff tracks"], ["550 km", "Flattery to Heceta"], ["Jun–Sep", "driest fog window"], ["8–12 °C", "Pacific surf temp"], ["4", "cape corridors"], ["100%", "tide-timed craft"]],
+    "seasons": [0,0,1,1,1,2,2,2,2,1,0,0],
+    "champ_h": "Round rocky headlands strictly below 1.8 m tide",
+    "champ_p": "Olympic coast capes like Hole-in-the-Wall and Cape Alava pin walkers beneath sheer cliffs during rising surf. Carry a printed paper tide chart in a zip pouch and build generous time margins.",
+    "chapters": [
+      ["Cape Flattery & Ozette", "Chapter 01 · Boardwalks to sea stacks"],
+      ["Rialto & Second Beach", "Chapter 02 · Driftwood & stone arches"],
+      ["Cape Disappointment", "Chapter 03 · Dramatic river-bar lights"],
+      ["Oregon Heceta & Haystack", "Chapter 04 · Storm-carved cliff towers"]
+    ],
+    "heroes": [
+      ["Rialto Hole-in-the-Wall", "Olympic · Giant carved basalt arch"],
+      ["Heceta Head Light", "Oregon · Iconic 1894 cliff beacon"],
+      ["Cape Flattery Prow", "Makah · Northwest tip of the US"],
+      ["Cape Disappointment", "Columbia · Historic lighthouse headland"]
+    ],
+    "culture": [
+      ["Bear canisters required", "Wild coastal beaches on the Olympic Peninsula mandate approved bear-proof food canisters — raccoons and black bears patrol driftwood lines."],
+      ["Respect Makah tribal lands", "Purchase the annual Makah Recreation Pass politely before driving onto Cape Flattery’s sacred trailheads."],
+      ["Never climb driftwood piles", "Enormous winter-storm logs weigh tons and roll silently when rogue sneaker waves shift wet sand underneath."],
+      ["Layered fleece over rain shell", "Coastal fog hovers near 11 °C even during inland heatwaves; pack warm dry hats for misty campfire evenings."]
+    ],
+    "itins": [
+      ["Classic · 2 Days", "Ozette Triangle Loop", "Cedar boardwalk through rainforest → wild Cape Alava stacks → tide-timed beach walk → return.", "15 km loop"],
+      ["Day Walk", "Rialto & Sea Arch", "Low-tide stroll past glistening tidepools rich with purple sea stars to Hole-in-the-Wall.", "6 km return"],
+      ["Scenic · 3 Days", "Oregon Lighthouse Drive", "Link Ecola State Park, Haystack Rock, Cape Kiwanda and dramatic Heceta Head trail.", "Easy access"],
+      ["Edge · 1 Day", "Cape Flattery Trail", "Short cedar boardwalk leading to dramatic ocean lookout platforms over sea caves.", "Makah pass"]
+    ],
+    "wl_box_h": "Sea otters, stars & grey whales",
+    "wl_box_p": "Low-tide basalt crevices gleam with bright ochre sea stars and giant green anemones, while bald eagles watch offshore kelp beds for sea otters and migrating grey whales.",
+    "rules": [["Watch sneaker waves", "Deceptively huge Pacific swells arrive unannounced across flat dry sand; never turn your back on surf."], ["Never disturb tidepool life", "Look gently with eyes only — prying anemones or stars off stone kills them fast."], ["Verify Olympic permits", "Overnight beach camping requires advance wilderness permits via Recreation.gov."], ["Keep dogs off snowy plover", "Marked seasonal sand ropes protect vulnerable nesting shorebirds."], ["Pack backup headlamp", "Dense towering spruce forests turn pitch black long before beach twilight fades."], ["Check storm closures", "Winter windstorms regularly topple giant trees across boardwalk access roads."]],
+    "sos": [["911", "US emergency & SAR"], ["USCG", "Marine VHF Ch. 16"], ["NPS", "nps.gov/olym alerts"]],
+    "back_h": "Giant spruce.<br>Beacons in the mist.", "back_s": "Sea stacks, storm lights and tide-timed wilderness trails of the Pacific Northwest.",
+    "url_path": "/trails/"
+  }
+}

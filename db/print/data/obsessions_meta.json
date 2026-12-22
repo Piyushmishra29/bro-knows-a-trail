@@ -1,0 +1,3386 @@
+{
+  "wild-water-western-ghats": {
+    "series": "Wild Water",
+    "vol": "01",
+    "no": "01",
+    "title": "Wild Water: Western Ghats Pools & Falls",
+    "short": "Western Ghats",
+    "cover_style": "wildwater",
+    "accent": "#3DD6C6",
+    "kicker": "Wild Water · Vol. 01 · Sahyadri & Southern Ghats",
+    "deck": "Plunge pools, emerald forest cascades and bedrock swimming holes sculpted along 1,600 km of basalt and gneiss escarpment.",
+    "ed_h": "Where the monsoon turns cliff edges into theatre",
+    "ed_p1": "From the thunderous twin chutes of Jog and Dudhsagar to quiet laterite plunge pools tucked behind Goa and Malnad coffee valleys, the Western Ghats hold India’s finest freshwater swimming geography. Clear bedrock channels cool off within weeks of the rains, revealing glassy turquoise basins under fig and jambhul canopy.",
+    "ed_p2": "This 19-page volume maps real Postgres GPS tracks and waterfall coordinates over shaded relief, pairing depth-conscious swimming seasons, river safety notes and forest ecology.",
+    "kpis": [
+      [
+        "905",
+        "mapped Ghat trails"
+      ],
+      [
+        "1,600 km",
+        "escarpment spine"
+      ],
+      [
+        "20–24 °C",
+        "pool water temp"
+      ],
+      [
+        "Oct–Mar",
+        "clear-pool window"
+      ],
+      [
+        "120+",
+        "major cascades"
+      ],
+      [
+        "4",
+        "river chapters"
+      ]
+    ],
+    "seasons": [
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2
+    ],
+    "champ_h": "Post-monsoon clarity vs. peak-rains drama",
+    "champ_p": "Visit June–August strictly to admire waterfalls from safe railings and ridge viewpoints. For wild swimming, wait until October–February when silt settles, rock shelves dry and undercurrents drop.",
+    "chapters": [
+      [
+        "Northern Sahyadri Cascades",
+        "Chapter 01 · Maharashtra & Tamhini"
+      ],
+      [
+        "Goa & Kali River Gorges",
+        "Chapter 02 · Dudhsagar to Dandeli"
+      ],
+      [
+        "Malnad & Sharavathi Pools",
+        "Chapter 03 · Karnataka high country"
+      ],
+      [
+        "Southern Ghats & Nilgiri Falls",
+        "Chapter 04 · Kerala & Tamil Nadu"
+      ]
+    ],
+    "heroes": [
+      [
+        "Dudhsagar Falls",
+        "310 m · Four-tiered cascade on the Mandovi"
+      ],
+      [
+        "Jog & Sharavathi Gorge",
+        "253 m · Plunge basin carved in granite"
+      ],
+      [
+        "Athirappilly & Chalakudy",
+        "25 m · Rainforest curtain in Kerala"
+      ],
+      [
+        "Devkund Plunge Pool",
+        "Tamhini · Emerald amphitheatre in forest"
+      ]
+    ],
+    "culture": [
+      [
+        "Dry-bag discipline",
+        "Pack a 5 L dry bag, microfibre towel and wool layers even in warm seasons; shaded river canyons turn chilly fast after a swim."
+      ],
+      [
+        "Grip over speed",
+        "Wet basalt and algae-slick laterite cause most slips. Wear draining trail shoes or sticky-rubber water sandals across entry slabs."
+      ],
+      [
+        "Zero-soap waters",
+        "Sunscreen, repellent and soap devastate endemic amphibians and river snails. Rinse away from streams and leave water pristine."
+      ],
+      [
+        "Village guardians",
+        "Many pools sit beside sacred shrines or forest checkpoints. Pay entry fees gladly, ask elders about depth and observe closing hours."
+      ]
+    ],
+    "itins": [
+      [
+        "Weekend · 2 Days",
+        "Tamhini & Devkund Circuit",
+        "Base in Mulshi → sunrise trek to Devkund → afternoon viewpoint at Plus Valley → quiet camp above Kundalika.",
+        "Best: Oct–Jan"
+      ],
+      [
+        "Classic · 4 Days",
+        "Goa to Karwar Waterline",
+        "Mollem & Dudhsagar → Netravali twin falls → Kali backwaters near Dandeli → coastal river mouths.",
+        "Moderate walks"
+      ],
+      [
+        "Explorer · 5 Days",
+        "Sharavathi & Uttara Kannada",
+        "Jog viewpoints → Unchalli & Magod falls → Vibhuti bedrock pools → Honnavar estuary rest.",
+        "Carry water filter"
+      ],
+      [
+        "Day Out",
+        "Athirappilly & Vazhachal",
+        "Forest road walk linking Kerala’s twin rainforest curtains with horn-bill watching along Chalakudy River.",
+        "Start 07:30"
+      ]
+    ],
+    "wl_box_h": "Amphibian & hornbill corridors",
+    "wl_box_p": "Quiet plunge pools shelter endemic dancing frogs, Malabar gliding frogs and kingfishers. Pause at dawn before entering the water and watch moss-draped figs for great hornbills.",
+    "rules": [
+      [
+        "Check flash-flood gauges",
+        "Upstream cloudbursts raise Ghat streams within minutes; never camp or lounge on dry boulder bars in rain season."
+      ],
+      [
+        "Never dive blind",
+        "Submerged boulders shift after every monsoon. Wade slowly and probe depth before committing."
+      ],
+      [
+        "Skip cliff jumps",
+        "Wet ledges mask drop-offs and hidden shelves; admire height from above and swim only in verified basins."
+      ],
+      [
+        "Respect sanctuary gates",
+        "Forest departments close flood-prone falls overnight and during red-alert monsoon days."
+      ],
+      [
+        "Pack out every wrapper",
+        "Riverbanks collect plastic downstream; carry a spare rubbish pouch inside your daypack."
+      ],
+      [
+        "Keep voices low",
+        "Echoing gorges carry sound far and disturb kingfishers, otters and temple devotees."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "108",
+        "Ambulance & medical"
+      ],
+      [
+        "1926",
+        "Forest helpline (KA)"
+      ]
+    ],
+    "back_h": "Cold granite.<br>Clear monsoon water.",
+    "back_s": "Every cascade, gorge trail and swimming season along the Western Ghats.",
+    "url_path": "/trails/",
+    "story": [
+      "Plunge pools of the",
+      "GHATS",
+      "Western Ghats · Wild Water Vol. 01",
+      "anton"
+    ],
+    "issue": 1
+  },
+  "wild-water-konkan-coves": {
+    "series": "Wild Water",
+    "vol": "02",
+    "no": "02",
+    "title": "Wild Water: Konkan, Goa & Gokarna Coves",
+    "short": "Konkan Coves",
+    "cover_style": "wildwater",
+    "accent": "#5EC8E8",
+    "kicker": "Wild Water · Vol. 02 · Arabian Sea Headlands",
+    "deck": "Laterite sea cliffs, horseshoe bays and tidal lagoons strung between Ratnagiri, Goa and Gokarna’s rocky capes.",
+    "ed_h": "Footpaths connecting one blue bay to the next",
+    "ed_p1": "Between the busy beaches of India’s west coast lie dozens of pockets reachable only by headland footpaths over rust-red laterite plateaus. Step over wild sea grass and casuarina needles and an empty crescent of water opens beneath sheer volcanic stone.",
+    "ed_p2": "This 19-page coastal water guide charts real Postgres headland tracks, sea-cliff viewpoints, safe low-tide coves and estuarine birdlife across the Konkan–Karavali shoreline.",
+    "kpis": [
+      [
+        "76",
+        "coastal headland trails"
+      ],
+      [
+        "450 km",
+        "Ratnagiri–Gokarna arc"
+      ],
+      [
+        "26–29 °C",
+        "sea temperature"
+      ],
+      [
+        "Nov–Apr",
+        "calm-swell window"
+      ],
+      [
+        "3",
+        "states crossed"
+      ],
+      [
+        "4",
+        "coastal chapters"
+      ]
+    ],
+    "seasons": [
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2
+    ],
+    "champ_h": "Follow the low tide, not the midday heat",
+    "champ_p": "Rock-shelf crossings between Gokarna, Half Moon and Paradise coves are effortless at low tide and impassable during heavy swell. Start at 06:30 with a tide chart saved offline.",
+    "chapters": [
+      [
+        "Ratnagiri & Sindhudurg Bays",
+        "Chapter 01 · Hidden Maharashtra coves"
+      ],
+      [
+        "North Goa Headlands",
+        "Chapter 02 · Sea forts & cliff tracks"
+      ],
+      [
+        "South Goa Quiet Arcs",
+        "Chapter 03 · Cabo de Rama to Galgibaga"
+      ],
+      [
+        "Gokarna & Karwar Capes",
+        "Chapter 04 · Laterite rock trails"
+      ]
+    ],
+    "heroes": [
+      [
+        "Gokarna Five-Beach Trail",
+        "8 km · Cliff footpaths over four coves"
+      ],
+      [
+        "Butterfly & Palolem Cove",
+        "South Goa · Sheltered turquoise crescent"
+      ],
+      [
+        "Cabo de Rama Headland",
+        "Canacona · Fort walls over pounding surf"
+      ],
+      [
+        "Velas & Tarkarli Shallows",
+        "Konkan · Clear coral ledges & lagoons"
+      ]
+    ],
+    "culture": [
+      [
+        "Tide-table awareness",
+        "Always pair coastal cliff walks with exact daily tide times. Spring high tides erase narrow rock ledges quickly."
+      ],
+      [
+        "Sun & salt kit",
+        "Laterite plateaus offer little shade between coves. Carry 2 L electrolyte water, wide-brim hat and mineral reef-safe sunscreen."
+      ],
+      [
+        "Respect turtle zones",
+        "Galgibaga, Morjim and Velas host Olive Ridley nests from November to March. Avoid torches and loud steps on nesting sands."
+      ],
+      [
+        "Local fisher boats",
+        "Small wooden skiffs offer gentle returns from remote coves when heat rises — agree a fair fare before boarding."
+      ]
+    ],
+    "itins": [
+      [
+        "Day Walk",
+        "Gokarna Headland Traverse",
+        "Kudle → Om Beach → Half Moon → Paradise Beach → return via shaded hillside path or fisher boat.",
+        "8 km · Easy–Moderate"
+      ],
+      [
+        "Weekend · 2 Days",
+        "South Goa Quiet Coves",
+        "Agonda dawn paddle → Cabo de Rama cliff walk → Cola lagoon swim → Galgibaga sunset stroll.",
+        "Calm winter seas"
+      ],
+      [
+        "Classic · 4 Days",
+        "Konkan Coastal Forts",
+        "Sindhudurg sea fort → Tarkarli lagoon → Devgad headland → Ratnagiri lighthouse cliffs.",
+        "Best: Dec–Feb"
+      ],
+      [
+        "Sunrise Loop",
+        "Chapora to Vagator Cliffs",
+        "Early ridge walk over red cliffs before beaches awaken, dropping down to tidal rock pools.",
+        "5 km · 2 hours"
+      ]
+    ],
+    "wl_box_h": "Tidal shelves & soaring coastal raptors",
+    "wl_box_p": "White-bellied sea eagles and brahminy kites ride cliff updraughts above every headland, while low-tide pools reveal hermit crabs, blennies and bright intertidal anemones.",
+    "rules": [
+      [
+        "Respect red flags",
+        "Rip currents form quickly beside rocky headlands; swim parallel to shore if pulled seaward."
+      ],
+      [
+        "Never swim June–September",
+        "Arabian Sea monsoon swells turn gentle coves dangerous with heavy undertow and debris."
+      ],
+      [
+        "Stay off cliff lips",
+        "Weathered laterite crumbles unpredictably under body weight; keep two paces back from overhangs."
+      ],
+      [
+        "Leave shells & corals",
+        "Intertidal life relies on empty shells for shelter and reef fragments for substrate."
+      ],
+      [
+        "Avoid lone night swims",
+        "Bioluminescence looks inviting, yet darkness hides tidal rocks and strong lateral drift."
+      ],
+      [
+        "Support coastal cafés",
+        "Refill bottles at family shacks rather than leaving single-use plastic in remote coves."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "1093",
+        "Coastal security helpline"
+      ],
+      [
+        "1554",
+        "Indian Coast Guard"
+      ]
+    ],
+    "back_h": "Red laterite.<br>Salt-clear bays.",
+    "back_s": "Headland paths, calm coves and tide wisdom from Ratnagiri to Gokarna.",
+    "url_path": "/trails/",
+    "story": [
+      "Secret bays of the",
+      "Konkan Coast",
+      "Goa & Gokarna · Wild Water Vol. 02",
+      "serif"
+    ],
+    "issue": 2
+  },
+  "bikepacking-ladakh-spiti": {
+    "series": "Two Wheels & Dirt",
+    "vol": "01",
+    "no": "01",
+    "title": "Two Wheels: Ladakh, Zanskar & Spiti Passes",
+    "short": "Ladakh & Spiti",
+    "cover_style": "twowheels",
+    "accent": "#C84B24",
+    "kicker": "Two Wheels & Dirt · Vol. 01 · Trans-Himalaya",
+    "deck": "Thin-air gravel climbs, ochre desert gorges and 5,000 m saddles threaded across Ladakh, Zanskar and Spiti.",
+    "ed_h": "High-altitude silence earned one pedal stroke at a time",
+    "ed_p1": "Nowhere on Earth tests pacing, gearing and wonder like the trans-Himalayan highway network. Above the tree line, prayer flags snap across iron-red scree slopes, meltwater streams slash gravel tracks and every village monastery arrives like a mirage.",
+    "ed_p2": "This 19-page bikepacking dossier maps real Postgres mountain tracks over DEM relief, featuring pass-elevation profiles, acclimatisation pacing, gravel kit notes and desert wildlife.",
+    "kpis": [
+      [
+        "1,087",
+        "high-country tracks"
+      ],
+      [
+        "5,359 m",
+        "headline saddle"
+      ],
+      [
+        "40–70 km",
+        "smart daily stage"
+      ],
+      [
+        "Jun–Sep",
+        "snow-free window"
+      ],
+      [
+        "2.2 in+",
+        "ideal tyre width"
+      ],
+      [
+        "4",
+        "pass corridors"
+      ]
+    ],
+    "seasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0
+    ],
+    "champ_h": "Climb slowly, sleep low, gear lower still",
+    "champ_p": "Loaded gravel rigs feel twice as heavy above 4,000 m. Fit a 1:0.7 granny gear (or smaller), keep daily gains under 900 m during week one and spend two full rest nights in Leh before crossing high passes.",
+    "chapters": [
+      [
+        "Indus Valley & Leh Loops",
+        "Chapter 01 · Acclimatisation gravel"
+      ],
+      [
+        "Zanskar & Suru Valleys",
+        "Chapter 02 · Shingo La & Padum"
+      ],
+      [
+        "Changthang High Lakes",
+        "Chapter 03 · Pangong to Tso Moriri"
+      ],
+      [
+        "Spiti & Pin River Circuits",
+        "Chapter 04 · Kunzum & barren gorges"
+      ]
+    ],
+    "heroes": [
+      [
+        "Kunzum La & Spiti",
+        "4,551 m · Gateway to cold desert valleys"
+      ],
+      [
+        "Khardung La Ridge",
+        "5,359 m · Classic ascent above Leh"
+      ],
+      [
+        "Zanskar Gorge Track",
+        "3,600 m · Turquoise river cut in slate"
+      ],
+      [
+        "Tso Moriri Plateau",
+        "4,522 m · Brackish mirror at altitude"
+      ]
+    ],
+    "culture": [
+      [
+        "Tubeless & spares",
+        "Thorns, washboard gravel and sharp slate shred thin casings. Run sealant, carry two TPU tubes, spare derailleur hanger and quick links."
+      ],
+      [
+        "Homestay hospitality",
+        "Family guesthouses in Zanskar and Spiti serve tsampa, thukpa and hot butter tea — carry small cash notes and book early in peak months."
+      ],
+      [
+        "Cold-morning layering",
+        "Temperatures plunge below freezing before dawn even in July. Keep wind-proof gloves, neck gaiter and insulated vest accessible."
+      ],
+      [
+        "Water filtration",
+        "Glacial silt clogs hollow-fibre filters quickly; let water settle in a collapsible bladder before filtering or carry purification tablets."
+      ]
+    ],
+    "itins": [
+      [
+        "Acclimatise · 3 Days",
+        "Indus Monastery Gravel",
+        "Leh → Hemis → Thiksey → quiet backroads across Saboo and Stok valley floor.",
+        "3,200–3,600 m"
+      ],
+      [
+        "Classic · 7 Days",
+        "Spiti High Villages",
+        "Kaza → Langza → Komic → Hikkim → Demul → Dhankar → Tabo cliff monasteries.",
+        "45–60 km/day"
+      ],
+      [
+        "Expedition · 10 Days",
+        "Padum & Shingo La",
+        "Kargil → Rangdum → Pensi La → Padum → Shingo La gravel descent towards Darcha.",
+        "High remoteness"
+      ],
+      [
+        "Plateau · 6 Days",
+        "Changthang Lakes",
+        "Tso Kar → Puga hot springs → Tso Moriri → back via Mahe gorge to Indus valley.",
+        "Windy afternoons"
+      ]
+    ],
+    "wl_box_h": "High-steppe dwellers beside the track",
+    "wl_box_p": "Scan talus slopes for bharal (blue sheep), Himalayan marmots whistling near camp and kiang wild asses galloping across Changthang flats at sunrise.",
+    "rules": [
+      [
+        "Respect altitude symptoms",
+        "Persistent headache, nausea or dizziness demands immediate descent — never push over a higher pass unwell."
+      ],
+      [
+        "Start before 06:30",
+        "Glacial stream crossings surge after midday melt; ford knee-deep channels early on foot if unsure."
+      ],
+      [
+        "Protect local water",
+        "Never wash bike chains or cookware directly in glacial streams used by downstream villages."
+      ],
+      [
+        "Yield to loaded trucks",
+        "On narrow shelf roads, hug the mountainside edge and make clear eye contact with drivers."
+      ],
+      [
+        "Check permit updates",
+        "Inner-line rules change regularly for Changthang and frontier valleys; verify requirements in Leh or Kaza."
+      ],
+      [
+        "Pack out punctures",
+        "Carry shredded tubes and CO₂ cartridges back to major hubs for disposal."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "1077",
+        "District disaster control"
+      ],
+      [
+        "1800-180-1551",
+        "BRO road status"
+      ]
+    ],
+    "back_h": "Thin air.<br>Gravel to the sky.",
+    "back_s": "Pass profiles, acclimatisation craft and wild desert loops across Ladakh & Spiti.",
+    "url_path": "/trails/",
+    "story": [
+      "Pedalling across",
+      "HIGH PASSES",
+      "Ladakh, Zanskar & Spiti · Two Wheels Vol. 01",
+      "wide"
+    ],
+    "issue": 3
+  },
+  "bikepacking-deccan-ghats": {
+    "series": "Two Wheels & Dirt",
+    "vol": "02",
+    "no": "02",
+    "title": "Two Wheels: Deccan Gravel & Ghats Loops",
+    "short": "Deccan & Ghats",
+    "cover_style": "twowheels",
+    "accent": "#2E6F56",
+    "kicker": "Two Wheels & Dirt · Vol. 02 · South India Backroads",
+    "deck": "Red-earth farm lanes, granite tank bunds and misty coffee-estate descents fanning outward from Bengaluru to the Western Ghats.",
+    "ed_h": "Quiet tarmac, red dirt and filter coffee before noon",
+    "ed_p1": "Within an hour of Bengaluru’s bustle, highway noise fades into tamarind-lined village roads, rolling ragi fields and granite inselbergs. Push west across Sakleshpur and Chikmagalur and red-soil gravel climbs straight into shade-grown coffee and shola mist.",
+    "ed_p2": "This 19-page riding guide compiles real Postgres backroad and Ghat tracks over DEM relief, designed for weekend gravel rigs, touring bikes and dawn-start coffee loops.",
+    "kpis": [
+      [
+        "256",
+        "mapped ridge tracks"
+      ],
+      [
+        "35–110 km",
+        "loop sweet spot"
+      ],
+      [
+        "600–1,800 m",
+        "elevation band"
+      ],
+      [
+        "Oct–Feb",
+        "crisp riding season"
+      ],
+      [
+        "38 mm+",
+        "tyre sweet spot"
+      ],
+      [
+        "4",
+        "riding regions"
+      ]
+    ],
+    "seasons": [
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2
+    ],
+    "champ_h": "Red clay turns to peanut butter in rain",
+    "champ_p": "After sharp monsoon squalls, red laterite tracks pack tightly around narrow brakes. Fit 40 mm tubeless tyres with generous mud clearance and stick to tarmac Ghat roads during heavy July rains.",
+    "chapters": [
+      [
+        "Bengaluru Granites & Bunds",
+        "Chapter 01 · Ramanagara to Kanakapura"
+      ],
+      [
+        "Mysuru & Cauvery Flats",
+        "Chapter 02 · Quiet river backroads"
+      ],
+      [
+        "Sakleshpur & Hasan Estates",
+        "Chapter 03 · Red-dirt coffee climbs"
+      ],
+      [
+        "Coorg & Chikmagalur Cols",
+        "Chapter 04 · Hairpins & mist ridges"
+      ]
+    ],
+    "heroes": [
+      [
+        "Chikmagalur Estate Ridge",
+        "1,400 m · Winding tarmac through arabica"
+      ],
+      [
+        "Bisle Ghat Descent",
+        "Subramanya · Rainforest switchbacks"
+      ],
+      [
+        "Cauvery Valley Bund",
+        "Kanakapura · Dawn mist & palm silhouettes"
+      ],
+      [
+        "Sakleshpur Dirt Spine",
+        "Western Ghats · Red clay & pepper vines"
+      ]
+    ],
+    "culture": [
+      [
+        "Village breakfast rhythm",
+        "Start at 05:30 and earn steaming idlis, khara bath and strong filter coffee by 08:30 at roadside darshinis in every taluk town."
+      ],
+      [
+        "Gearing for short walls",
+        "Deccan rollers rarely exceed 4 km, yet estate ramps spike to 14–16%. A 1:1 lowest gear saves knees on multi-day loops."
+      ],
+      [
+        "Light-pack minimalism",
+        "Warm nights and frequent towns mean a seat pack plus frame bag suffice for credit-card touring without heavy panniers."
+      ],
+      [
+        "Respect estate gates",
+        "Ask plantation managers before entering private coffee dirt tracks and close cattle gates cleanly behind you."
+      ]
+    ],
+    "itins": [
+      [
+        "Dawn Loop · 65 km",
+        "Kanakapura & Mekedatu Rim",
+        "Quiet rolling tarmac past eucalyptus groves, granite outcrops and Cauvery river viewpoints.",
+        "Finish by 11:00"
+      ],
+      [
+        "Weekend · 2 Days",
+        "Sakleshpur Coffee Circuit",
+        "Overnight bus to Hassan → dirt estate climb to Bisle viewpoint → stay in planter homestay → Subramanya descent.",
+        "Tubeless ideal"
+      ],
+      [
+        "Classic · 3 Days",
+        "Coorg to Bekal Coast",
+        "Madikeri misty dawn → rolling descent through rubber & arecanut estates → flat Arabian Sea finish.",
+        "220 km total"
+      ],
+      [
+        "Gravel Day",
+        "Manchanabele & Savandurga",
+        "Mix of lake-bund singletrack, red farm dirt and views of Asia’s largest granite monolith.",
+        "52 km · +620 m"
+      ]
+    ],
+    "wl_box_h": "Dawn risers along tank bunds",
+    "wl_box_p": "Quiet lake roads reward early riders with Indian rollers, peacock calls from dry scrub, basking pond turtles and darting drongos patrolling sunlit canopies.",
+    "rules": [
+      [
+        "Light up early",
+        "Pre-dawn fog hangs in river dips; run bright steady red tail-lights and reflective ankle bands."
+      ],
+      [
+        "Respect elephant zones",
+        "Never ride dawn or dusk through Bandipur, Nagarhole or Sakleshpur buffer corridors; use daylight transport."
+      ],
+      [
+        "Hydrate with salt",
+        "Deccan dry heat drains quickly after 09:30; carry two 750 ml bottles and oral rehydration sachets."
+      ],
+      [
+        "Slow through villages",
+        "Expect livestock, speed bumps and morning walkers around every blind curve."
+      ],
+      [
+        "Yield on Ghat hairpins",
+        "Buses cut wide on steep turns; stay alert on descents and cover your brakes."
+      ],
+      [
+        "Carry chain lube & rag",
+        "Red dust grinds drivetrains fast — wipe and re-lube lightly every evening."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "108",
+        "Ambulance helpline"
+      ],
+      [
+        "1926",
+        "Karnataka forest line"
+      ]
+    ],
+    "back_h": "Red earth.<br>Long coffee mornings.",
+    "back_s": "Gravel backroads, granite rollers and Ghat hairpins from Bengaluru to the coast.",
+    "url_path": "/trails/",
+    "story": [
+      "Red-earth loops of",
+      "DECCAN",
+      "Bengaluru & Ghats Gravel · Two Wheels Vol. 02",
+      "anton"
+    ],
+    "issue": 4
+  },
+  "kayak-kerala-mangroves": {
+    "series": "Kayak, Paddle & Drift",
+    "vol": "01",
+    "no": "01",
+    "title": "Kayak & Drift: Kerala & Karavali Mangroves",
+    "short": "Kerala & Mangroves",
+    "cover_style": "kayak",
+    "accent": "#E07A5F",
+    "kicker": "Kayak, Paddle & Drift · Vol. 01 · Backwaters & Estuaries",
+    "deck": "Mirror-calm narrow canals, arching stilt roots and tidal river islands from Vembanad and Kollam north to Honnavar and Goa.",
+    "ed_h": "Too shallow for motorboats, just deep enough for a paddle",
+    "ed_p1": "Big houseboats stay locked to wide shipping channels, leaving thousands of kilometres of shaded village canals and dense mangrove tunnels untouched. Slip a touring kayak under overhanging coconut palms and hear only dip, glide and pied kingfisher.",
+    "ed_p2": "This 19-page paddling volume maps real Postgres waterside routes and estuaries, blending tidal windows, mangrove ecology and peaceful multi-day kayak itineraries.",
+    "kpis": [
+      [
+        "307",
+        "waterside tracks"
+      ],
+      [
+        "0.5–3 m",
+        "backwater draft"
+      ],
+      [
+        "5–14 km",
+        "relaxed paddle"
+      ],
+      [
+        "Oct–Mar",
+        "calmest season"
+      ],
+      [
+        "12+",
+        "tidal estuaries"
+      ],
+      [
+        "4",
+        "paddle corridors"
+      ]
+    ],
+    "seasons": [
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2
+    ],
+    "champ_h": "Paddle with the morning glass, rest in afternoon wind",
+    "champ_p": "Open lagoons like Vembanad and Ashtamudi ruffle with brisk westerly sea breezes after 13:00. Launch at 06:15 when water mirrors the palms, break for lunch beneath shade and finish before wind rises.",
+    "chapters": [
+      [
+        "Alleppey & Kuttanad Canals",
+        "Chapter 01 · Paddy bunds & narrow lanes"
+      ],
+      [
+        "Kollam & Munroe Islands",
+        "Chapter 02 · Mangrove cathedral loops"
+      ],
+      [
+        "Malabar & Kavvayi Estuary",
+        "Chapter 03 · Quiet northern lagoons"
+      ],
+      [
+        "Karavali & Goa Mangroves",
+        "Chapter 04 · Sharavathi to Chapora"
+      ]
+    ],
+    "heroes": [
+      [
+        "Munroe Island Canals",
+        "Kollam · Tight arched mangrove tunnels"
+      ],
+      [
+        "Alleppey Dawn Mirror",
+        "Vembanad · Coconut shadows & village dykes"
+      ],
+      [
+        "Honnavar & Aghanashini",
+        "Karnataka · Quiet tidal river islets"
+      ],
+      [
+        "Sal & Chorao Mangroves",
+        "Goa · Bird sanctuaries by sea kayak"
+      ]
+    ],
+    "culture": [
+      [
+        "Early ferry wakes",
+        "Public steel ferries hold right of way on main channels. Turn your bow 45° into their wake and keep steady strokes through wash."
+      ],
+      [
+        "Waterproof phone pouch",
+        "Wear a buoyant waterproof sleeve on a lanyard rather than stuffing cameras into footwells."
+      ],
+      [
+        "Toddy-tapper etiquette",
+        "Slow near wooden fishing nets, duck-herding boats and coir-soaking rafts — give local livelihoods wide berth."
+      ],
+      [
+        "Long-sleeve sun cover",
+        "Water reflects harsh UV straight upward. Lightweight sun hoodies, buff and polarised glasses outperform heavy creams."
+      ]
+    ],
+    "itins": [
+      [
+        "Dawn Classic",
+        "Alleppey Inner Canals",
+        "Launch south of town → thread quiet Kuttanad farm dykes → appam breakfast → glide home before ferries peak.",
+        "7 km · 3 hours"
+      ],
+      [
+        "Half Day",
+        "Munroe Island Mangroves",
+        "High-tide loop threading dense mangrove arches linking eight emerald river islets in Ashtamudi.",
+        "8 km · Flat water"
+      ],
+      [
+        "Weekend · 2 Days",
+        "Kavvayi & Valiyaparamba",
+        "Two unhurried days exploring north Kerala’s least-crowded estuary with island homestay.",
+        "22 km total"
+      ],
+      [
+        "Morning Loop",
+        "Chorao & Dr Salim Ali",
+        "Paddle slowly along Goa’s protected mangrove fringes watching herons, bee-eaters and mudskippers.",
+        "6 km · Tide-timed"
+      ]
+    ],
+    "wl_box_h": "Root nurseries of the estuarine edge",
+    "wl_box_p": "Submerged mangrove prop roots shelter juvenile prawns and crabs, drawing white-throated and pied kingfishers, pond herons, brahminy kites and watchful river otters.",
+    "rules": [
+      [
+        "Always wear a PFD",
+        "Even seasoned swimmers capsize awkwardly around submerged timber or ferry wash."
+      ],
+      [
+        "Time mangrove tides",
+        "Low tide exposes dense mudflats and turns scenic tunnels into impassable root mazes."
+      ],
+      [
+        "Avoid lone lagoon crossings",
+        "Lightning builds swiftly over open backwaters; hug shoreline reeds if thunder rolls."
+      ],
+      [
+        "Watch powerlines & nets",
+        "Low bamboo fish traps and drooping lines cross quiet side-canals at neck height."
+      ],
+      [
+        "Leave roots untouched",
+        "Never grab or snap prop-root saplings to steady your boat; use gentle paddle bracing."
+      ],
+      [
+        "Carry spare drinking water",
+        "Estuarine air feels humid yet dehydration strikes rapidly without cool freshwater stops."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "108",
+        "Ambulance helpline"
+      ],
+      [
+        "1093",
+        "Coastal police line"
+      ]
+    ],
+    "back_h": "Dip, glide.<br>Under green tunnels.",
+    "back_s": "Backwaters, mangrove mazes and gentle estuary tides across Kerala and Karavali.",
+    "url_path": "/trails/",
+    "story": [
+      "Gliding through",
+      "Mangroves",
+      "Kerala & Karavali · Kayak & Drift Vol. 01",
+      "serif"
+    ],
+    "issue": 5
+  },
+  "kayak-norway-fjords": {
+    "series": "Kayak, Paddle & Drift",
+    "vol": "02",
+    "no": "02",
+    "title": "Kayak & Drift: Western Norwegian Fjords",
+    "short": "Norwegian Fjords",
+    "cover_style": "kayak",
+    "accent": "#7AD7F0",
+    "kicker": "Kayak, Paddle & Drift · Vol. 02 · Fjordland",
+    "deck": "Vertical granite walls, ribbon waterfalls and glassy salt inlets threading Aurlandsfjord, Nærøyfjord and Geirangerfjord.",
+    "ed_h": "A kayak puts you at eye level with waterfalls a kilometre tall",
+    "ed_p1": "From the deck of a cruise ship, western Norway feels monumental; from the cockpit of a sea kayak, it feels intimate. Shear rock drops straight into dark indigo depths, snowmelt mists cool your face and tiny harbour seals surface quietly beside the bow.",
+    "ed_p2": "This 19-page paddling atlas integrates real Postgres shoreline trails and fjord relief, uniting cold-water safety, right-to-roam camping rules and multi-day fjord voyages.",
+    "kpis": [
+      [
+        "657",
+        "fjord-side trails"
+      ],
+      [
+        "1,400 m",
+        "cliff wall drop"
+      ],
+      [
+        "8–14 °C",
+        "summer water temp"
+      ],
+      [
+        "May–Sep",
+        "paddling window"
+      ],
+      [
+        "20 hrs",
+        "June daylight"
+      ],
+      [
+        "4",
+        "fjord sectors"
+      ]
+    ],
+    "seasons": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "champ_h": "Read the katabatic wind before crossing open water",
+    "champ_p": "Steep fjord walls funnel gusty winds swiftly without warning. Hug the leeward cliff edge, watch for white-capped gusts rushing off glaciers and check Yr.no hourly marine forecasts before leaving shore.",
+    "chapters": [
+      [
+        "Nærøyfjord & Aurlandsfjord",
+        "Chapter 01 · UNESCO narrow walls"
+      ],
+      [
+        "Geirangerfjord & Sunnmøre",
+        "Chapter 02 · Seven Sisters & peaks"
+      ],
+      [
+        "Hardangerfjord Orchards",
+        "Chapter 03 · Glacier-fed calm arms"
+      ],
+      [
+        "Nordfjord & Coast Islands",
+        "Chapter 04 · Sea stacks & skerries"
+      ]
+    ],
+    "heroes": [
+      [
+        "Nærøyfjord Narrows",
+        "250 m wide · Towering sheer basalt walls"
+      ],
+      [
+        "Geirangerfjord Mirrors",
+        "15 km · Cascades pouring straight to sea"
+      ],
+      [
+        "Hardanger Apple Shore",
+        "Folgefonna · Snow caps over calm inlets"
+      ],
+      [
+        "Gudvangen Launch Bay",
+        "Aurland · Classic gateway to fjordland"
+      ]
+    ],
+    "culture": [
+      [
+        "Allemannsretten freedom",
+        "Norway’s right-to-roam allows tenting on uncultivated land 150 m from houses — leave mossy ledges spotless and pack out every scrap."
+      ],
+      [
+        "Cold-water immersion",
+        "Always dress for water temperature, not air. Neoprene or breathable dry-suits plus pogies protect against rapid cold-shock."
+      ],
+      [
+        "Cruise-ship corridors",
+        "Large liners create surprising surge reflections bouncing off vertical cliffs; pull calmly into shallow embayments as they pass."
+      ],
+      [
+        "Shoreline hike pairings",
+        "Most iconic kayak camps double as trailheads — climb 400 m above your tent in midnight twilight for unforgettable fjord panoramas."
+      ]
+    ],
+    "itins": [
+      [
+        "Classic · 2 Days",
+        "Nærøyfjord Explorer",
+        "Gudvangen → Bakka → wild camp on mossy ledge → Styvi historic post road → return via ferry.",
+        "18 km paddling"
+      ],
+      [
+        "Scenic · 3 Days",
+        "Geiranger & Skageflå",
+        "Geiranger launch → Seven Sisters waterfall mist → hike up to Skageflå cliff farm → quiet inner cove.",
+        "Book early in Jul"
+      ],
+      [
+        "Calm · 2 Days",
+        "Hardanger Glaciers",
+        "Odda & Sørfjorden orchards beneath Folgefonna snowfields with calm early-morning reflections.",
+        "Shelter abundant"
+      ],
+      [
+        "Half Day",
+        "Flåm & Aurland Dawn",
+        "Launch at 05:30 ahead of ferry traffic for mirror water and echoing bird calls under steep ledges.",
+        "8 km out-and-back"
+      ]
+    ],
+    "wl_box_h": "Harbour seals, porpoises & sea eagles",
+    "wl_box_p": "Stay quiet along narrow kelp-rimmed ledges to spot harbour seals resting on boulders, harbour porpoises arching past at dawn and white-tailed eagles circling high cliffs.",
+    "rules": [
+      [
+        "Dress for 10 °C water",
+        "Hypothermia arrives fast outside a wetsuit or dry-suit, even on bright 22 °C afternoons."
+      ],
+      [
+        "File a float plan",
+        "Tell guesthouses or friends your exact launch point, camp bay and expected return time."
+      ],
+      [
+        "Carry VHF or PLB",
+        "Deep fjords block mobile signals rapidly; bring waterproof marine radio or satellite beacon."
+      ],
+      [
+        "Watch sudden squalls",
+        "Rain-laden down-draughts funnel down side valleys turning flat glass into choppy metre waves."
+      ],
+      [
+        "Keep wildlife distance",
+        "Maintain at least 50 m buffer from seal haul-outs and nesting cliff seabirds."
+      ],
+      [
+        "Respect quiet camps",
+        "Carry stoves instead of open fires during dry summer windows and leave zero charcoal scars."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "Police & emergency"
+      ],
+      [
+        "120",
+        "Coastal VHF rescue"
+      ],
+      [
+        "113",
+        "Medical emergency"
+      ]
+    ],
+    "back_h": "Vertical stone.<br>Midnight-glass water.",
+    "back_s": "Sea-kayak corridors, cliff hikes and cold-water craft across western Norway.",
+    "url_path": "/trails/",
+    "story": [
+      "Sea-kayaking the",
+      "FJORDS",
+      "Western Norway · Kayak & Drift Vol. 02",
+      "anton"
+    ],
+    "issue": 6
+  },
+  "thermal-himalaya-springs": {
+    "series": "Cold Plunge & Hot Steam",
+    "vol": "01",
+    "no": "01",
+    "title": "Cold Plunge & Hot Steam: Himalayan Springs",
+    "short": "Himalayan Springs",
+    "cover_style": "thermal",
+    "accent": "#E05A2B",
+    "kicker": "Cold Plunge & Hot Steam · Vol. 01 · Indian Himalaya",
+    "deck": "Sulphur pools steaming beside 4 °C glacial rivers, stone temple baths and high-valley hot springs from Ladakh to Uttarakhand.",
+    "ed_h": "Steam rising straight into crisp alpine snowlight",
+    "ed_p1": "Across the Main Central Thrust fault line, fractured granite channels superheated mineral water straight up beside roaring meltwater rivers. Walk an icy trail all morning, step into a 42 °C stone tank and watch woodsmoke curl past prayer flags.",
+    "ed_p2": "This 19-page contrast-therapy dossier maps real Postgres mountain tracks and hot-spring landmarks, balancing traditional bath etiquette, altitude precautions and glacier-tarn plunges.",
+    "kpis": [
+      [
+        "1,644",
+        "mountain trail tracks"
+      ],
+      [
+        "38–65 °C",
+        "natural spring vents"
+      ],
+      [
+        "3–6 °C",
+        "glacial meltwater"
+      ],
+      [
+        "Oct–May",
+        "steamiest season"
+      ],
+      [
+        "50+",
+        "Indian hot springs"
+      ],
+      [
+        "4",
+        "thermal valleys"
+      ]
+    ],
+    "seasons": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2
+    ],
+    "champ_h": "Contrast works best in gentle, unhurried rounds",
+    "champ_p": "Alternate 8–10 minutes in warm spring water with a brief cool step into alpine air or shallow river spray. Rehydrate steadily — high-altitude steam dehydrates faster than you notice.",
+    "chapters": [
+      [
+        "Parvati & Kullu Springs",
+        "Chapter 01 · Kasol, Kheerganga & Vashisht"
+      ],
+      [
+        "Ladakh Geothermal Belts",
+        "Chapter 02 · Panamik, Puga & Chumathang"
+      ],
+      [
+        "Garhwal & Kumaon Baths",
+        "Chapter 03 · Tapovan, Badrinath & Garam Pani"
+      ],
+      [
+        "Glacial Tarns & Cold Dips",
+        "Chapter 04 · High-altitude ice basins"
+      ]
+    ],
+    "heroes": [
+      [
+        "Kheerganga Steam Pool",
+        "2,960 m · Ridge-top bath after forest trek"
+      ],
+      [
+        "Panamik & Nubra Vents",
+        "3,183 m · Mineral terraces under snow peaks"
+      ],
+      [
+        "Vashisht Stone Kunds",
+        "2,050 m · Cedar temple tanks above Beas"
+      ],
+      [
+        "Puga Valley Geysers",
+        "4,400 m · Borax flats & rising plumes"
+      ]
+    ],
+    "culture": [
+      [
+        "Temple bathing respect",
+        "Many Himalayan springs (Vashisht, Manikaran, Badrinath) are sacred sites. Shower beforehand, dress modestly and observe gender-separated enclosures."
+      ],
+      [
+        "Never test vents bare-handed",
+        "Boiling source vents at Manikaran and Puga exceed 85 °C; use only designated cooling tanks fed by mountain stream blends."
+      ],
+      [
+        "Wool socks & sandals",
+        "Wet stone steps freeze swiftly after sunset in winter. Flip-flops with grip plus dry wool socks prevent slips and chill."
+      ],
+      [
+        "Soak post-trek, not pre-climb",
+        "Heavy heat relaxes legs and drops blood pressure — save deep soaks for recovery after returning down the valley."
+      ]
+    ],
+    "itins": [
+      [
+        "Classic · 2 Days",
+        "Parvati & Kheerganga",
+        "Barshaini forest ascent → pine-framed thermal soak → sunrise chai overlooking snow-walled valley → descend.",
+        "12 km each way"
+      ],
+      [
+        "High Road · 4 Days",
+        "Ladakh Hot-Spring Arc",
+        "Leh → Khardung La → Panamik mineral springs in Nubra → return via Shyok to Chumathang river vents.",
+        "Carry thermals"
+      ],
+      [
+        "Culture · 3 Days",
+        "Kullu Temple Baths",
+        "Vashisht morning soak → Manikaran geothermal langar → Tirthan icy river contrast wade.",
+        "Easy pacing"
+      ],
+      [
+        "Alpine · 5 Days",
+        "Tapovan & Valley of Flowers",
+        "Joshimath → Tapovan river springs → alpine meadows → chilly glacial stream dip.",
+        "Jul–Sep meadows"
+      ]
+    ],
+    "wl_box_h": "Alpine life thriving along thermal edges",
+    "wl_box_p": "Steaming mineral seepage keeps narrow strips snow-free in midwinter, drawing red foxes, whistling thrushes, dippers hunting in clear icy currents and hardy high-altitude moss.",
+    "rules": [
+      [
+        "Check temperature with wrist",
+        "Spring temperatures fluctuate wildly after landslides and seismic shifts."
+      ],
+      [
+        "Skip soap & shampoo",
+        "Natural mineral baths serve communities downstream and host delicate thermophilic mats."
+      ],
+      [
+        "Limit altitude soaks",
+        "Stay under 15 minutes above 3,000 m and drink warm water between rounds to avoid light-headedness."
+      ],
+      [
+        "Never swim fast glacial rivers",
+        "Use calm ankle-deep side eddies for cold plunges — icy current knocks footing out instantly."
+      ],
+      [
+        "Keep valuables sealed",
+        "High sulphur vapour tarnishes silver jewellery and corrodes phone charging ports rapidly."
+      ],
+      [
+        "Step lightly on sinter",
+        "Pale mineral crusts around Puga and Panamik take centuries to form and fracture underfoot."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "108",
+        "Medical ambulance"
+      ],
+      [
+        "1077",
+        "District emergency"
+      ]
+    ],
+    "back_h": "Glacial chill.<br>Living mountain steam.",
+    "back_s": "Sacred thermal tanks, geothermal valleys and ice-water contrast across the Himalaya.",
+    "url_path": "/trails/",
+    "story": [
+      "Steaming valleys of the",
+      "HIMALAYA",
+      "Thermal Springs · Cold & Hot Vol. 01",
+      "wide"
+    ],
+    "issue": 7
+  },
+  "thermal-iceland-geothermal": {
+    "series": "Cold Plunge & Hot Steam",
+    "vol": "02",
+    "no": "02",
+    "title": "Cold Plunge & Hot Steam: Iceland Geothermal",
+    "short": "Iceland Thermal",
+    "cover_style": "thermal",
+    "accent": "#4AB8E8",
+    "kicker": "Cold Plunge & Hot Steam · Vol. 02 · Mid-Atlantic Ridge",
+    "deck": "Wild geothermal rivers, basalt hot-pots and crisp Atlantic sea dips carved directly by fire and ice across Iceland.",
+    "ed_h": "Sit waist-deep in 39 °C water while snow drifts across black moss",
+    "ed_p1": "Sitting astride two pulling tectonic plates, Iceland turns volcanic heat into an everyday outdoor culture. From Reykjadalur’s steaming valley river to lonely turf-rimmed hot-pots overlooking Westfjords whales, bathing here is part hike, part ritual.",
+    "ed_p2": "This 19-page atlas plots real Postgres geothermal hiking trails and volcano-zone landmarks over shaded relief, covering bathing ethics, winter road pacing and wild thermal craft.",
+    "kpis": [
+      [
+        "502",
+        "island hiking tracks"
+      ],
+      [
+        "36–41 °C",
+        "river soak sweet spot"
+      ],
+      [
+        "2–8 °C",
+        "Atlantic cold dip"
+      ],
+      [
+        "Sep–Apr",
+        "steam & aurora peak"
+      ],
+      [
+        "600+",
+        "geothermal vents"
+      ],
+      [
+        "4",
+        "thermal zones"
+      ]
+    ],
+    "seasons": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "champ_h": "Walk upstream for warmer pools, downstream to cool",
+    "champ_p": "Geothermal rivers like Reykjadalur naturally mix boiling vents with glacial runoff. Slide carefully upstream until the blend hits your exact comfort zone — usually around 38–40 °C.",
+    "chapters": [
+      [
+        "Reykjanes & South Steam Valley",
+        "Chapter 01 · Reykjadalur & Hveragerði"
+      ],
+      [
+        "Highlands & Landmannalaugar",
+        "Chapter 02 · Rhyolite peaks & pools"
+      ],
+      [
+        "Westfjords Coastal Hot-Pots",
+        "Chapter 03 · Sea-edge basalt tubs"
+      ],
+      [
+        "Mývatn & North Rift",
+        "Chapter 04 · Silica basins & lava"
+      ]
+    ],
+    "heroes": [
+      [
+        "Reykjadalur Hot River",
+        "Hveragerði · Boardwalks in steam valley"
+      ],
+      [
+        "Landmannalaugar Basin",
+        "Fjallabak · Painted peaks & warm reed pool"
+      ],
+      [
+        "Geysir & Strokkur Rift",
+        "Golden Circle · Erupting water column"
+      ],
+      [
+        "Mývatn Silica Lagoon",
+        "North · Milky blue geothermal heat"
+      ]
+    ],
+    "culture": [
+      [
+        "Shower naked first",
+        "Iceland’s municipal pools enforce thorough soap-and-water showers before entering so pools remain crisp with minimal chlorine."
+      ],
+      [
+        "Heitur pottur conversations",
+        "Every tiny fishing town centres on its community hot-pot — listen quietly for weather tips, road closures and local lore."
+      ],
+      [
+        "Microspikes in winter",
+        "Spray from warm trails freezes into mirror-clear black ice within minutes once air drops below zero."
+      ],
+      [
+        "Honesty-box upkeep",
+        "Many rural coastal hot-pots survive on small voluntary coin boxes; contribute warmly to keep changing huts open."
+      ]
+    ],
+    "itins": [
+      [
+        "Day Hike",
+        "Reykjadalur Thermal River",
+        "Hveragerði trailhead → climb past mud pots & waterfalls → soak on timber decks → return via sunset steam.",
+        "7 km round trip"
+      ],
+      [
+        "Highland · 2 Days",
+        "Landmannalaugar & Rhyolite",
+        "Brennisteinsalda colourful lava loop → long evening soak beside grassy marsh → early tent dawn.",
+        "Jun–Sep access"
+      ],
+      [
+        "Road Trip · 5 Days",
+        "Westfjords Sea-Dip Loop",
+        "Hellulaug basalt basin → Drangsnes shoreline tubs → quick North Atlantic plunge between heats.",
+        "4x4 helpful"
+      ],
+      [
+        "North · 3 Days",
+        "Mývatn & Hverir Fields",
+        "Bubbling sulphur mud flats → lava labyrinth walk → twilight silica bath under aurora skies.",
+        "Winter classic"
+      ]
+    ],
+    "wl_box_h": "Hardiness along the rift edge",
+    "wl_box_p": "Harsh geothermal edges shelter hardy moss cushions, arctic terns guarding summer gravel flats, whooper swans on warm marsh pools and elusive arctic foxes in winter.",
+    "rules": [
+      [
+        "Stay strictly on boardwalks",
+        "Boiling mud beneath thin silica crusts breaks unexpectedly and causes severe burns."
+      ],
+      [
+        "Pack out swimsuits dry",
+        "Store damp gear in sealed dry bags; high winds chill wet packs to freezing quickly."
+      ],
+      [
+        "Watch wind-chill exposure",
+        "Sub-zero gales numb ears and shoulders above hot water — wear a wool beanie while soaking."
+      ],
+      [
+        "Check SafeTravel.is",
+        "Iceland’s weather shifts from sun to whiteout in 20 minutes; check road.is before every drive."
+      ],
+      [
+        "Respect swimmer’s itch rules",
+        "Rinse after muddy backcountry pools like Landmannalaugar to avoid natural skin irritation."
+      ],
+      [
+        "Park only in marked bays",
+        "Never drive off gravel tracks — delicate Icelandic moss takes 70 years to regrow."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "Iceland emergency & SAR"
+      ],
+      [
+        "1777",
+        "Road conditions line"
+      ],
+      [
+        "SafeTravel",
+        "safetravel.is alerts"
+      ]
+    ],
+    "back_h": "Black lava.<br>Steam under stars.",
+    "back_s": "Wild thermal rivers, highland pools and North Atlantic cold dips across Iceland.",
+    "url_path": "/trails/",
+    "story": [
+      "Hot rivers across",
+      "Iceland",
+      "Geothermal & Ice · Cold & Hot Vol. 02",
+      "serif"
+    ],
+    "issue": 8
+  },
+  "underground-meghalaya-karst": {
+    "series": "Underground",
+    "vol": "01",
+    "no": "01",
+    "title": "Underground: Meghalaya Megacaves & Karst",
+    "short": "Meghalaya Caves",
+    "cover_style": "underground",
+    "accent": "#E8A338",
+    "kicker": "Underground · Vol. 01 · Khasi & Jaintia Hills",
+    "deck": "India’s deepest limestone labyrinths, subterranean rivers and sandstone caverns hidden beneath the wettest plateaus on Earth.",
+    "ed_h": "Half a kilometre of rain overhead, a cathedral of silence below",
+    "ed_p1": "Beneath Meghalaya’s dripping bamboo ridges lie more than 1,700 catalogued caves stretching over 500 kilometres of mapped passages. Some require squeezes through cold waist-deep streams; others open into grand calcite chambers lit faintly by jungle skylights.",
+    "ed_p2": "This 19-page subterranean dossier plots real Postgres cave locations and jungle approach tracks over shaded relief, balancing safe guided show caves with conservation-first karst ethics.",
+    "kpis": [
+      [
+        "1,700+",
+        "catalogued caves"
+      ],
+      [
+        "34 km",
+        "Krem Liat Prah length"
+      ],
+      [
+        "14–18 °C",
+        "cave air temp"
+      ],
+      [
+        "Nov–Mar",
+        "dry caving window"
+      ],
+      [
+        "500+ km",
+        "mapped passages"
+      ],
+      [
+        "4",
+        "karst belts"
+      ]
+    ],
+    "seasons": [
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2
+    ],
+    "champ_h": "Never enter wild Meghalaya caves without dry weather",
+    "champ_p": "Subterranean rivers flood completely within an hour of surface rain. Visit horizontal show caves year-round if safe, and restrict wild river-passage exploration strictly to dry November–March windows with local guides.",
+    "chapters": [
+      [
+        "Sohra & Mawsmai Karst",
+        "Chapter 01 · Accessible limestone portals"
+      ],
+      [
+        "Jaintia Hills Megacaves",
+        "Chapter 02 · Krem Liat Prah & giants"
+      ],
+      [
+        "Garo & Siju River Caves",
+        "Chapter 03 · Bats & subterranean streams"
+      ],
+      [
+        "Sandstone Arches & Canyons",
+        "Chapter 04 · Mawmluh & Krem Puri"
+      ]
+    ],
+    "heroes": [
+      [
+        "Mawsmai Show Cave",
+        "Sohra · Dramatic illuminated stalagmites"
+      ],
+      [
+        "Arwah Lumshynna",
+        "Cherrapunji · Marine fossils in limestone"
+      ],
+      [
+        "Siju Bat Cavern",
+        "Garo Hills · River mouth & limestone halls"
+      ],
+      [
+        "Krem Liat Prah",
+        "Jaintia · India’s longest surveyed cave"
+      ]
+    ],
+    "culture": [
+      [
+        "Three-light rule",
+        "Every wild caver carries three independent light sources — helmet lamp, backup headlamp and pocket torch — with fresh lithium cells."
+      ],
+      [
+        "Hire local Khasi guides",
+        "Village scouts know unstable choke points, seasonal water levels and sacred cave boundaries far better than GPS alone."
+      ],
+      [
+        "Helmet & kneepads",
+        "Limestone ceilings hang sharp and low; even gentle horizontal crawls reward hard-shell helmets, gloves and draining boots."
+      ],
+      [
+        "Leave fossils in place",
+        "Arwah and Mawmluh hold fragile Cretaceous marine shells and calcite curtains — admire with light, never touch with bare hands."
+      ]
+    ],
+    "itins": [
+      [
+        "Beginner · 1 Day",
+        "Sohra Show Caves",
+        "Arwah morning fossil walk → Mawsmai limestone corridors → Seven Sisters viewpoint above canyon mist.",
+        "Lit pathways"
+      ],
+      [
+        "Classic · 2 Days",
+        "Garo & Siju River",
+        "Approach walk through Simsang valley → guided entry to Siju’s vast outer river chamber → dusk bat emergence.",
+        "Torch required"
+      ],
+      [
+        "Expedition · 3 Days",
+        "Jaintia Hills Karst",
+        "Local specialist-led horizontal exploration near Lumshnong and Shnongrim limestone ridges.",
+        "Dry season only"
+      ],
+      [
+        "Scenic Walk",
+        "Krem Puri Approach",
+        "Explore sandstone ravines around Mawsynram containing the world’s longest surveyed sandstone cave system.",
+        "Guided access"
+      ]
+    ],
+    "wl_box_h": "Blind fish & twilight sanctuary builders",
+    "wl_box_p": "Deep limestone streams protect pale troglobitic cavefish — including rare newly discovered species — while outer ledges shelter horseshoe bats, cave swiftlets and whip scorpions.",
+    "rules": [
+      [
+        "Zero solo caving",
+        "Always enter wild passages in groups of three or more and leave an exact surface exit time."
+      ],
+      [
+        "Hands off speleothems",
+        "Skin oils halt centuries-old calcite drip growth and permanently stain white flowstone brown."
+      ],
+      [
+        "Abort on sky darkening",
+        "Rising thunder or brown murky stream water demands immediate calm retreat to daylight."
+      ],
+      [
+        "Respect sacred caverns",
+        "Several caves host local rituals; confirm permissions with village headmen before photographing."
+      ],
+      [
+        "Pack out spent batteries",
+        "Heavy metals leach rapidly into fragile groundwater aquifers inside closed karst basins."
+      ],
+      [
+        "Speak softly near bats",
+        "Disturbing roosting colonies burns fatal fat reserves — dim white lights toward the floor."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "108",
+        "Ambulance helpline"
+      ],
+      [
+        "SDRF",
+        "Meghalaya rescue · 1070"
+      ]
+    ],
+    "back_h": "Black limestone.<br>Rivers beneath stone.",
+    "back_s": "Megacaves, fossil passages and dry-season caving ethics across Meghalaya.",
+    "url_path": "/trails/",
+    "story": [
+      "Deep inside",
+      "MEGHALAYA",
+      "Megacaves & Karst · Underground Vol. 01",
+      "anton"
+    ],
+    "issue": 9
+  },
+  "underground-alpine-karst": {
+    "series": "Underground",
+    "vol": "02",
+    "no": "02",
+    "title": "Underground: Alpine Karst & Lava Tubes",
+    "short": "Alpine Karst",
+    "cover_style": "underground",
+    "accent": "#D96B43",
+    "kicker": "Underground · Vol. 02 · Classical Karst & Dinaric Alps",
+    "deck": "Canyon-sized limestone halls, vanishing alpine rivers and glacial ice caverns spanning Slovenia, Austria and northern Italy.",
+    "ed_h": "Where entire rivers disappear straight through the mountain",
+    "ed_p1": "The word ‘karst’ itself was born in this limestone corridor linking Trieste, Škocjan and Postojna. Here sinking alpine rivers carve multi-storey underground gorges large enough to hold suspension bridges, railways and soaring cathedral vaults.",
+    "ed_p2": "This 19-page atlas plots real Postgres trails and subterranean cave clusters across Slovenia and the eastern Alps, connecting classic show caverns with trailhead geology and cold-cave prep.",
+    "kpis": [
+      [
+        "6,905",
+        "mapped surface trails"
+      ],
+      [
+        "146 m",
+        "Škocjan canyon height"
+      ],
+      [
+        "8–10 °C",
+        "year-round cave temp"
+      ],
+      [
+        "Apr–Oct",
+        "peak surface hiking"
+      ],
+      [
+        "10,000+",
+        "catalogued karst caves"
+      ],
+      [
+        "4",
+        "subterranean zones"
+      ]
+    ],
+    "seasons": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0
+    ],
+    "champ_h": "Dress ten degrees cooler than the valley outside",
+    "champ_p": "Alpine karst holds steady 8–10 °C dampness all summer, and ice caves drop below zero. Carry fleece, windproof shell and grippy boots even on hot July afternoons.",
+    "chapters": [
+      [
+        "Škocjan Underground Canyon",
+        "Chapter 01 · Vanishing Reka River"
+      ],
+      [
+        "Postojna & Predjama Karst",
+        "Chapter 02 · Flowstone halls & cliff forts"
+      ],
+      [
+        "Dachstein & Austrian Ice Caves",
+        "Chapter 03 · Frozen underground vaults"
+      ],
+      [
+        "Trieste & Classical Plateau",
+        "Chapter 04 · Sinkholes & dry valleys"
+      ]
+    ],
+    "heroes": [
+      [
+        "Škocjan Martel Chamber",
+        "146 m · Vast roaring river canyon"
+      ],
+      [
+        "Predjama Cave Castle",
+        "123 m cliff · Fortress sealed in rock"
+      ],
+      [
+        "Postojna Flowstone Halls",
+        "24 km · Classic limestone formations"
+      ],
+      [
+        "Rakov Škocjan Arches",
+        "Karst · Collapsed natural bridges"
+      ]
+    ],
+    "culture": [
+      [
+        "Reserve timed entries",
+        "Škocjan and Eisriesenwelt limit group sizes to protect delicate air balance; book morning slots ahead in summer."
+      ],
+      [
+        "Respect photo bans",
+        "Flash pulses and tripods stall narrow bridges inside active canyons — enjoy raw acoustic grandeur without shutters."
+      ],
+      [
+        "Surface sinkhole loops",
+        "Pair every underground tour with its matching above-ground trail across dolines, dry bridges and juniper meadows."
+      ],
+      [
+        "Warm soup after chill",
+        "Karst villages serve hearty jota bean-and-sauerkraut stew and local Teran red beside limestone stone walls."
+      ]
+    ],
+    "itins": [
+      [
+        "UNESCO Day",
+        "Škocjan Canyon & Trail",
+        "Guided descent along Reka river gorge → emerge via giant collapse doline → circular rim educational walk.",
+        "3–4 hours total"
+      ],
+      [
+        "Classic · 2 Days",
+        "Postojna & Predjama",
+        "Morning limestone formations → afternoon cliff-embedded medieval castle → quiet forest trail in Javorniki.",
+        "Easy logistics"
+      ],
+      [
+        "Ice · 1 Day",
+        "Dachstein & Eisriesenwelt",
+        "Cable car to alpine karst plateau → guided lantern walk through crystalline glacial ice formations.",
+        "Sub-zero air"
+      ],
+      [
+        "Surface · 1 Day",
+        "Rakov Škocjan Valley",
+        "Unhurried loop crossing natural limestone bridges, vanishing springs and sunlit moss gorges.",
+        "7 km · Easy"
+      ]
+    ],
+    "wl_box_h": "The blind salamander of the dark",
+    "wl_box_p": "Classical karst rivers shelter the olm (Proteus anguinus) — a pale aquatic salamander capable of living a century in pitch blackness — alongside endemic cave beetles and bats.",
+    "rules": [
+      [
+        "Stay on lit walkways",
+        "Invisible drop-offs descend 50–100 m beside narrow subterranean canyon ledges."
+      ],
+      [
+        "Keep jackets dry",
+        "High 90–100% humidity chills cotton fast; layer synthetic or merino wool underneath."
+      ],
+      [
+        "Watch slick limestone",
+        "Condensed cave mist turns polished steps greasy — hold handrails down steep descents."
+      ],
+      [
+        "Never disturb formations",
+        "Broken stalactites represent millennia of mineral drip; keep poles folded or capped."
+      ],
+      [
+        "Check flood closures",
+        "Heavy autumn rains raise the Reka River dramatically, occasionally closing lower chambers."
+      ],
+      [
+        "No drones in dolines",
+        "Echoing collapse craters disturb nesting alpine choughs, falcons and cave swifts."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "European emergency"
+      ],
+      [
+        "112",
+        "Cave rescue dispatch (SI/AT)"
+      ],
+      [
+        "GZS",
+        "Slovenian alpine alerts"
+      ]
+    ],
+    "back_h": "Roaring chasms.<br>Carved inside stone.",
+    "back_s": "Underground canyons, ice vaults and classical karst trails across the eastern Alps.",
+    "url_path": "/trails/",
+    "story": [
+      "Subterranean",
+      "KARST",
+      "Alpine Caverns · Underground Vol. 02",
+      "wide"
+    ],
+    "issue": 10
+  },
+  "fishing-himalaya-rivers": {
+    "series": "Fish the Current",
+    "vol": "01",
+    "no": "01",
+    "title": "Fish the Current: Himalayan Trout & Mahseer",
+    "short": "Himalayan Rivers",
+    "cover_style": "fishing",
+    "accent": "#2C6E7F",
+    "kicker": "Fish the Current · Vol. 01 · Himachal & Kumaon",
+    "deck": "Gin-clear boulder pockets, golden mahseer runs and catch-and-release trout craft along the Tirthan, Pabbar and Ramganga rivers.",
+    "ed_h": "Reading seam lines where glacial water slows behind granite",
+    "ed_p1": "Angling in the Himalaya is an excuse to stand quietly inside cold, emerald water while Himalayan bulbuls and blue whistling thrushes work the bank. In the upper valleys, brown and rainbow trout sip dry flies at dusk; lower down, bronze golden mahseer patrol turbulent confluence pools.",
+    "ed_p2": "This 19-page river-craft volume pairs real Postgres riverside trails with water-reading notes, strict catch-and-release ethics, licence steps and seasonal hatches.",
+    "kpis": [
+      [
+        "1,167",
+        "valley & river tracks"
+      ],
+      [
+        "8–16 °C",
+        "trout water window"
+      ],
+      [
+        "Mar–Jun",
+        "prime dry-fly season"
+      ],
+      [
+        "Sep–Nov",
+        "mahseer clarity peak"
+      ],
+      [
+        "C&R",
+        "barbless ethic only"
+      ],
+      [
+        "4",
+        "classic watersheds"
+      ]
+    ],
+    "seasons": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0
+    ],
+    "champ_h": "Fish low, slow and light after monsoon silt clears",
+    "champ_p": "Snowmelt runs milky in late May and monsoon turns every stream brown July–August. Time trips for March–April or crisp October–November when cobble beds gleam clearly beneath waist-deep seams.",
+    "chapters": [
+      [
+        "Tirthan & Great Himalayan Valley",
+        "Chapter 01 · Boulder trout pockets"
+      ],
+      [
+        "Pabbar & Rohru Streams",
+        "Chapter 02 · High meadow runs"
+      ],
+      [
+        "Kumaon & Ramganga Pools",
+        "Chapter 03 · Golden mahseer craft"
+      ],
+      [
+        "Beas & Sainj Tributaries",
+        "Chapter 04 · Quiet alpine feeders"
+      ]
+    ],
+    "heroes": [
+      [
+        "Tirthan Emerald Runs",
+        "1,600 m · Clear deodar-lined trout stream"
+      ],
+      [
+        "Pabbar Upper Valley",
+        "Rohru · Classic gravel riffles & eddies"
+      ],
+      [
+        "Ramganga Gorge Pools",
+        "Kumaon · Bronze mahseer stronghold"
+      ],
+      [
+        "Sainj Glacial Seam",
+        "Kullu · Quiet snow-fed tributary"
+      ]
+    ],
+    "culture": [
+      [
+        "Permits before casting",
+        "Obtain official Himachal or Uttarakhand Fisheries Department day licences at block offices or registered river guides — checks are strict."
+      ],
+      [
+        "Pinch every barb flat",
+        "De-barbed single hooks release fragile trout and endangered golden mahseer swiftly with minimal tissue damage."
+      ],
+      [
+        "Keep fish wet",
+        "Hold hooked fish gently inside current facing upstream until tail kicks strongly away — never lay trout on dry warm stone."
+      ],
+      [
+        "Tackle footprint",
+        "Pack out every snagged centimetre of nylon monofilament; drifting line tangles dippers and river kingfishers."
+      ]
+    ],
+    "itins": [
+      [
+        "Weekend · 3 Days",
+        "Tirthan Dry-Fly Reset",
+        "Base in Gushaini → morning seam walks below Batadhar → afternoon rest in deodar shade → dusk rise.",
+        "3–4 wt fly rod"
+      ],
+      [
+        "Classic · 4 Days",
+        "Pabbar Meadow Loops",
+        "Rohru → Chirgaon gravel flats → upper boulder pockets beneath oak forest ridges.",
+        "Barbless only"
+      ],
+      [
+        "Heritage · 5 Days",
+        "Kumaon Mahseer Run",
+        "Local river-camp guides along Ramganga & Pancheshwar confluences practising strict catch-and-release.",
+        "Oct–Nov peak"
+      ],
+      [
+        "Day Walk",
+        "Sainj Valley Bank Path",
+        "Follow quiet riverside footpaths reading riffles, pools and insect hatches with binoculars.",
+        "Zero gear needed"
+      ]
+    ],
+    "wl_box_h": "River companions sharing the gravel bar",
+    "wl_box_p": "Look upstream for brown dippers plunging into whitewater, white-capped water redstarts flicking tails across wet boulders and crested kingfishers hovering over sunlit runs.",
+    "rules": [
+      [
+        "Respect closed seasons",
+        "Trout spawning closures (Nov–Feb in Himachal) are sacred; never wade active gravel redds."
+      ],
+      [
+        "Use felt or studded soles",
+        "Smooth Himalayan river cobbles turn dangerously slick under flowing force."
+      ],
+      [
+        "Carry wading staff",
+        "Never cross knee-deep fast currents alone without three points of contact."
+      ],
+      [
+        "Skip wading downstream of dusk",
+        "Glacial snowmelt surges subtly with afternoon warmth — stay alert to water-line markers."
+      ],
+      [
+        "Zero riverbank litter",
+        "Carry foil packets, tippet spools and food scraps directly back to town."
+      ],
+      [
+        "Hire river conservators",
+        "Local catch-and-release community guides directly protect golden mahseer from illegal dynamiting."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "108",
+        "Medical ambulance"
+      ],
+      [
+        "1077",
+        "District emergency"
+      ]
+    ],
+    "back_h": "Clear riffles.<br>Hold gently, release.",
+    "back_s": "Trout streams, golden mahseer pools and river-craft ethics across the Himalaya.",
+    "url_path": "/trails/",
+    "story": [
+      "Casting into",
+      "Mountain Rivers",
+      "Trout & Mahseer · Fish the Current Vol. 01",
+      "serif"
+    ],
+    "issue": 11
+  },
+  "fishing-scotland-lochs": {
+    "series": "Fish the Current",
+    "vol": "02",
+    "no": "02",
+    "title": "Fish the Current: Scottish Highlands & Lochs",
+    "short": "Scottish Lochs",
+    "cover_style": "fishing",
+    "accent": "#7A3E48",
+    "kicker": "Fish the Current · Vol. 02 · Highland Glen & Burn",
+    "deck": "Peat-tinted hill lochs, spate salmon rivers and wind-ruffled sea trout craft across Glen Coe, Speyside and the western Highlands.",
+    "ed_h": "Dark peat water, heather wind and silver flashes under cloud",
+    "ed_p1": "Across the Scottish Highlands, fishing is inseparable from walking across open moorland in shifting grey light. Hike an hour past bracken and granite erratics and a dark peaty lochan opens at your feet, dimpled gently by rising wild brown trout.",
+    "ed_p2": "This 19-page ledger pairs real Postgres Highland tracks with loch-and-burn craft, right-to-roam customs, midge timing and Highland wildlife watching.",
+    "kpis": [
+      [
+        "865",
+        "Highland tracks"
+      ],
+      [
+        "10–15 °C",
+        "prime loch temp"
+      ],
+      [
+        "Apr–Sep",
+        "trout & salmon arc"
+      ],
+      [
+        "C&R",
+        "conservation norm"
+      ],
+      [
+        "30,000+",
+        "Scottish lochs"
+      ],
+      [
+        "4",
+        "classic glens"
+      ]
+    ],
+    "seasons": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0
+    ],
+    "champ_h": "A soft ripple beats mirror calm every time",
+    "champ_p": "Wild Highland brown trout turn wary beneath flat bright skies. Look for days with high broken cloud and a gentle westerly breeze pushing surface insects straight across leeward rocky bays.",
+    "chapters": [
+      [
+        "Lochaber & Glen Coe Burns",
+        "Chapter 01 · Granite corries & hill tarns"
+      ],
+      [
+        "Speyside & Cairngorm Rivers",
+        "Chapter 02 · Gravel glides & pines"
+      ],
+      [
+        "Argyll & Sea-Loch Edges",
+        "Chapter 03 · Tidal mouths & sea trout"
+      ],
+      [
+        "Skye & Outer Moorland",
+        "Chapter 04 · Peat lochs under ridge mist"
+      ]
+    ],
+    "heroes": [
+      [
+        "Glen Etive River Pools",
+        "Lochaber · Peaty granite cascades"
+      ],
+      [
+        "River Spey Gravel Glides",
+        "Cairngorms · Classic Scottish salmon run"
+      ],
+      [
+        "Loch Etive Headwaters",
+        "Argyll · Tidal fjord meets moorland"
+      ],
+      [
+        "Quiraing Hill Lochans",
+        "Skye · Wind-rippled cliff tarns"
+      ]
+    ],
+    "culture": [
+      [
+        "Day permits via estates",
+        "Even with right-to-roam foot access, rod fishing always requires a valid beat or association permit — often sold in village shops."
+      ],
+      [
+        "Traditional wet flies",
+        "Simple dark spiders, Bibio and Black Pennell patterns remain unbeatable across acidic peat lochs in changing drizzle."
+      ],
+      [
+        "Midge net discipline",
+        "Between June and August, calm damp evenings belong to Highland midges; pack a fine head-net and light breeze plan."
+      ],
+      [
+        "Dry wool & bothy warmth",
+        "Keep a dry merino base layer and flask of tea sealed inside your pack; moorland weather flips in ten minutes."
+      ]
+    ],
+    "itins": [
+      [
+        "Day Walk",
+        "Glen Coe High Tarns",
+        "Follow old peat tracks onto high shoulders fishing small rocky lochans with dramatic ridge reflections.",
+        "5 wt rod + rain shell"
+      ],
+      [
+        "Classic · 3 Days",
+        "Speyside River Path",
+        "Link riverside footpaths between Grantown and Aberlour watching Atlantic salmon pools and ospreys.",
+        "Permits online"
+      ],
+      [
+        "Wild · 2 Days",
+        "Argyll Sea-Loch Edges",
+        "Pair coastal forest tracks with dawn high-tide casts along kelp-lined river mouths.",
+        "Watch tide flow"
+      ],
+      [
+        "Moorland Loop",
+        "Skye Remote Lochans",
+        "Cross heather plateaus away from tourist roads for solitary rising wild brown trout.",
+        "Carry compass"
+      ]
+    ],
+    "wl_box_h": "Heather ridges & lochside hunters",
+    "wl_box_p": "Scan dead pines and calm bays for hunting ospreys, red-throated divers calling across mist, red deer stags along skyline ridges and agile Eurasian otters slipping through kelp.",
+    "rules": [
+      [
+        "Disinfect waders & nets",
+        "Check-Clean-Dry prevents deadly invasive parasites from travelling between river systems."
+      ],
+      [
+        "Practise barbless C&R",
+        "Wild Atlantic salmon stocks need careful handling; release every spring fish swiftly in the net."
+      ],
+      [
+        "Keep dogs on leads",
+        "Ground-nesting curlews, lapwings and golden plovers rely on undisturbed moorland heather."
+      ],
+      [
+        "Check spate gauges",
+        "Peat burns rise violently during Highland rain bursts; never wade swollen amber currents."
+      ],
+      [
+        "Respect deer-stalking dates",
+        "Check hill-estate notices from August to October to avoid disturbing active upland stalking."
+      ],
+      [
+        "Carry paper OS map",
+        "Wet screens and low cloud defeat phones rapidly above the glen floor."
+      ]
+    ],
+    "sos": [
+      [
+        "999",
+        "UK emergency & SAR"
+      ],
+      [
+        "Mountain",
+        "Ask Police → Mountain Rescue"
+      ],
+      [
+        "SEPA",
+        "River level gauges"
+      ]
+    ],
+    "back_h": "Peat water.<br>Silver under cloud.",
+    "back_s": "Wild brown trout lochs, spate rivers and moorland craft across the Highlands.",
+    "url_path": "/trails/",
+    "story": [
+      "Peat water of the",
+      "HIGHLANDS",
+      "Scottish Lochs · Fish the Current Vol. 02",
+      "anton"
+    ],
+    "issue": 12
+  },
+  "storms-arctic-aurora": {
+    "series": "Storm Chasers",
+    "vol": "01",
+    "no": "01",
+    "title": "Storm Chasers: Polar Night, Aurora & Ice",
+    "short": "Arctic Aurora",
+    "cover_style": "storms",
+    "accent": "#6EE7B7",
+    "kicker": "Storm Chasers · Vol. 01 · Tromsø & Arctic Norway",
+    "deck": "Solar storms rippling green across fjord cliffs, polar blue twilight and wind-sculpted winter trails north of 68°.",
+    "ed_h": "Standing still in minus twelve while the sky folds green",
+    "ed_p1": "Between late September and March, northern Norway sits squarely under the auroral oval. During deep polar night, midday glows pastel rose and cobalt for two hours; after dark, coronal mass ejections sweep ribbons of emerald and violet over dark snow peaks.",
+    "ed_p2": "This 19-page seasonal-spectacle volume plots real Postgres coastal and mountain trails around Tromsø and Lyngen, pairing Kp-index forecasting, cold-battery craft and Arctic safety.",
+    "kpis": [
+      [
+        "226",
+        "Arctic coastal tracks"
+      ],
+      [
+        "69° N",
+        "auroral oval core"
+      ],
+      [
+        "−15 to 2 °C",
+        "winter air band"
+      ],
+      [
+        "Oct–Mar",
+        "aurora chase peak"
+      ],
+      [
+        "2 hrs",
+        "midwinter blue glow"
+      ],
+      [
+        "4",
+        "viewing corridors"
+      ]
+    ],
+    "seasons": [
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2
+    ],
+    "champ_h": "Clear inland skies beat high Kp forecasts",
+    "champ_p": "A weak Kp 2 storm under crisp stars beats Kp 7 behind coastal cloud. Track Yr.no cloud layers carefully — when Atlantic fog hugs Tromsø island, driving 45 minutes inland toward Lyngen or Skibotn often opens stars.",
+    "chapters": [
+      [
+        "Tromsø & Kvaløya Fjords",
+        "Chapter 01 · Quick city-escape bays"
+      ],
+      [
+        "Lyngen Alps Ice Walls",
+        "Chapter 02 · Dry inland sky windows"
+      ],
+      [
+        "Senja Dramatic Ridges",
+        "Chapter 03 · Sea spires & blue twilight"
+      ],
+      [
+        "Alta & Finnmark Plateau",
+        "Chapter 04 · Crisp sub-zero stillness"
+      ]
+    ],
+    "heroes": [
+      [
+        "Lyngenfjord Reflection",
+        "69.5° N · Sharp glacial peaks & green arcs"
+      ],
+      [
+        "Kvaløya Ersfjordbotn",
+        "Tromsø · Classic western fjord mirror"
+      ],
+      [
+        "Segla & Senja Sea Wall",
+        "639 m · Razor fin over Arctic surf"
+      ],
+      [
+        "Skibotn Dry Valley",
+        "Inland · Highest clear-sky odds in Norway"
+      ]
+    ],
+    "culture": [
+      [
+        "Battery warmth strategy",
+        "Sub-zero air drains lithium batteries in 20 minutes. Keep spare camera cells inside your inner chest pocket right against body heat."
+      ],
+      [
+        "Red headlamp courtesy",
+        "Preserving night vision matters on shared beaches. Use dim red-mode torches and dim dashboard lights while waiting for substorms."
+      ],
+      [
+        "Manual focus at infinity",
+        "Pre-focus lenses on distant lights or bright stars before hands turn numb; tape focus rings gently in place."
+      ],
+      [
+        "Wool, wind, down",
+        "Standing motionless for three hours requires twice the insulation of hiking — pack rated −20 °C boots, mitts and insulated thermos."
+      ]
+    ],
+    "itins": [
+      [
+        "Classic · 4 Nights",
+        "Tromsø & Inland Chase",
+        "Base in Tromsø → check live cloud radar at 19:00 → pivot between Kvaløya coasts and inland Skibotn.",
+        "High flexibility"
+      ],
+      [
+        "Scenic · 3 Days",
+        "Senja Winter Arc",
+        "Ferry or drive across Senja’s jagged bays for pastel polar-noon hikes and sea-level aurora mirrors.",
+        "Studded tyres"
+      ],
+      [
+        "Mountain · 3 Days",
+        "Lyngenfjord Base",
+        "Stay along quiet fjord shores where towering peaks frame dancing auroral arcs above calm water.",
+        "Fewer streetlights"
+      ],
+      [
+        "Deep Freeze · 2 Days",
+        "Alta Clear Plateau",
+        "Trade coastal moisture for crisp continental cold and serene pine-forest snowshoe nights.",
+        "Thermal suits"
+      ]
+    ],
+    "wl_box_h": "White coats built for the dark",
+    "wl_box_p": "Look along frozen headlands for willow ptarmigan turning pure snow-white, white-tailed eagles patrolling ice-free bays, herds of coastal reindeer and humpback whales chasing winter herring.",
+    "rules": [
+      [
+        "Verify avalanche bulletins",
+        "Consult Varsom.no before stepping onto any snowy slope above 30° — steep fjords slide unpredictably."
+      ],
+      [
+        "Stay off thin tidal ice",
+        "Saltwater cracks quietly beneath snow blankets near river mouths and fjord edges."
+      ],
+      [
+        "Pull completely off roads",
+        "Never stop on narrow Arctic highways to photograph overhead displays; use cleared lay-bys."
+      ],
+      [
+        "Use traction cleats",
+        "Packed coastal snow melts slightly and refreezes into lethal glass-smooth skating sheets."
+      ],
+      [
+        "Pack emergency blanket",
+        "Carry wind-proof bivvy bag, spare gloves and hot drink even on short 2 km coastal watches."
+      ],
+      [
+        "Never disturb resting reindeer",
+        "Winter energy margins are razor thin; keep a calm distance along roadside snowbanks."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "Norway emergency"
+      ],
+      [
+        "113",
+        "Medical rescue"
+      ],
+      [
+        "Varsom",
+        "varsom.no avalanche"
+      ]
+    ],
+    "back_h": "Polar silence.<br>Skies on fire.",
+    "back_s": "Aurora windows, blue-hour fjord walks and winter expedition craft north of 68°.",
+    "url_path": "/trails/",
+    "story": [
+      "Chasing the",
+      "AURORA",
+      "Polar Night & Ice · Storm Chasers Vol. 01",
+      "wide"
+    ],
+    "issue": 13
+  },
+  "storms-monsoon-ghats": {
+    "series": "Storm Chasers",
+    "vol": "02",
+    "no": "02",
+    "title": "Storm Chasers: Monsoon Landfall & Swells",
+    "short": "Monsoon Landfall",
+    "cover_style": "storms",
+    "accent": "#F2B705",
+    "kicker": "Storm Chasers · Vol. 02 · Arabian Sea & Sahyadri",
+    "deck": "Wall-clouds rolling ashore in June, reverse waterfalls flung skyward by gale updraughts and roaring Sahyadri ridges.",
+    "ed_h": "Watching the sky breathe four metres of rain onto green basalt",
+    "ed_p1": "Nothing rearranges India’s landscape faster than the southwest monsoon. Within a week of landfall, dusty brown basalt turns luminous emerald, fog swallows cliff paths inside a single heartbeat and fierce updraughts hurl waterfalls backward into the sky.",
+    "ed_p2": "This 19-page seasonal-drama guide maps real Postgres Sahyadri escarpment viewpoints and storm trails, focusing on safe ridge-watching, weather-proofing optics and monsoon ecology.",
+    "kpis": [
+      [
+        "527",
+        "escarpment trails"
+      ],
+      [
+        "3,500+ mm",
+        "seasonal rainfall"
+      ],
+      [
+        "Jun–Sep",
+        "storm window"
+      ],
+      [
+        "80+ km/h",
+        "crest gale gusts"
+      ],
+      [
+        "4",
+        "landfall theatres"
+      ],
+      [
+        "100%",
+        "visibility flux"
+      ]
+    ],
+    "seasons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0
+    ],
+    "champ_h": "Watch the wall from safe viewpoints, not raging gullies",
+    "champ_p": "Monsoon beauty peaks during active cloud breaks right after heavy squalls pass. Check IMD district colour alerts every morning — red alerts mean admire rain from valley verandas, never exposed crests.",
+    "chapters": [
+      [
+        "Malshej & Naneghat Winds",
+        "Chapter 01 · Reverse-waterfall crests"
+      ],
+      [
+        "Amboli & Chorla Clouds",
+        "Chapter 02 · Rainforest mist corridors"
+      ],
+      [
+        "Kaas & Mahabaleshwar",
+        "Chapter 03 · Plateau fog & blooms"
+      ],
+      [
+        "Konkan Storm Swells",
+        "Chapter 04 · Cliff spray & sea walls"
+      ]
+    ],
+    "heroes": [
+      [
+        "Naneghat Reverse Fall",
+        "750 m · Updraughts tossing water skyward"
+      ],
+      [
+        "Amboli Fog Wall",
+        "690 m · Wettest ridge in Maharashtra"
+      ],
+      [
+        "Malshej Cloud Highway",
+        "700 m · Escarpment spires in silver mist"
+      ],
+      [
+        "Konkan Cliff Spray",
+        "Ratnagiri · Dark June swells hitting stone"
+      ]
+    ],
+    "culture": [
+      [
+        "Double-bag electronics",
+        "Even waterproof packs seep after four continuous hours of horizontal rain. Nest gear inside thick dry-bags with silica packs."
+      ],
+      [
+        "Leech socks & salt",
+        "Damp lower forests buzz with harmless leeches; high merino socks and calm removal beat harsh sprays that injure skin."
+      ],
+      [
+        "Hot bhajji pauses",
+        "Roadside tapris serving hot kanda bhajji and ginger chai turn soaked descents into pure ritual."
+      ],
+      [
+        "Post-storm lens care",
+        "Carry sealed microfibre cloths and silica gel cases — humid fog condenses instantly inside unsealed camera barrels."
+      ]
+    ],
+    "itins": [
+      [
+        "Day Chase",
+        "Malshej & Naneghat",
+        "Early highway start → watch clouds spill over Konkan lip → pause at safe viewpoints during reverse-fall gusts.",
+        "Zero gully walking"
+      ],
+      [
+        "Weekend · 2 Days",
+        "Amboli & Sawantwadi",
+        "Mist-shrouded rainforest roads, safe roadside viewpoints, hot Malvani meals and frog-call night walks.",
+        "Check red alerts"
+      ],
+      [
+        "Bloom Pivot",
+        "Kaas & Thoseghar",
+        "Late August–September shift as heavy rains soften into carpet wildflowers and brimming cascades.",
+        "Book plateau slot"
+      ],
+      [
+        "Coast · 2 Days",
+        "Harne & Dapoli Cliffs",
+        "Safe high-cliff watching of huge Arabian Sea groundswells breaking across ancient laterite sea forts.",
+        "Keep off ledges"
+      ]
+    ],
+    "wl_box_h": "Monsoon’s sudden symphony of life",
+    "wl_box_p": "Rain awakens hidden Sahyadri life overnight: Malabar gliding frogs chorusing across mossy bamboo, jewel-bright butterflies, bioluminescent forest fungi and vibrant land crabs crossing fog-soaked trails.",
+    "rules": [
+      [
+        "Respect red-alert days",
+        "Stay off landslides-prone Ghat roads and ridge scrambles whenever IMD issues red warnings."
+      ],
+      [
+        "Avoid lone waterfalls",
+        "Rapid cloudbursts send debris walls down narrow ravines without warning sounds."
+      ],
+      [
+        "Keep distance from lightning",
+        "Exposed metal railings, towers and bare plateau crests turn perilous during electrical squalls."
+      ],
+      [
+        "Carry complete dry kit",
+        "Seal a spare synthetic shirt, wool beanie and dry socks inside your pack solely for the ride home."
+      ],
+      [
+        "Step around crossing crabs",
+        "Drive slowly on misty hill roads — endangered frogs, crabs and snakes shelter on warm tarmac."
+      ],
+      [
+        "Never swim monsoon surf",
+        "Massive backwash and rip currents erase safe coastal swimming entirely until October."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "1070",
+        "State disaster control"
+      ],
+      [
+        "108",
+        "Ambulance helpline"
+      ]
+    ],
+    "back_h": "Rolling thunder.<br>Emerald basalt alive.",
+    "back_s": "Safe storm-watching viewpoints, mist ridges and rain-season craft across the Ghats.",
+    "url_path": "/trails/",
+    "story": [
+      "When the",
+      "Monsoon",
+      "Hits the Western Ghats · Storm Chasers Vol. 02",
+      "serif"
+    ],
+    "issue": 14
+  },
+  "sacred-groves-india": {
+    "series": "Sacred Forests & Ancient Trees",
+    "vol": "01",
+    "no": "01",
+    "title": "Sacred Forests: Law Kyntang & Devarakadus",
+    "short": "Sacred Groves",
+    "cover_style": "sacredtrees",
+    "accent": "#CFA355",
+    "kicker": "Sacred Forests · Vol. 01 · Living Monuments of India",
+    "deck": "Centuries-old forest islands guarded by village deities, giant buttress figs and untouched devarakadu biodiversity sanctuaries.",
+    "ed_h": "Where folklore became the oldest conservation law on Earth",
+    "ed_p1": "Long before national parks were drawn on paper, Indian villages protected patches of primeval forest through taboo and devotion. No axe enters a Kodagu devarakadu or a Khasi law kyntang; not a twig leaves the leaf litter. Inside, ancient trees tower over quiet springs that still feed surrounding fields.",
+    "ed_p2": "This 19-page botanical volume maps real Postgres forest trails and protected sanctuary clusters across southern India and the Western Ghats, honouring living heritage and quiet forest craft.",
+    "kpis": [
+      [
+        "138",
+        "mapped forest tracks"
+      ],
+      [
+        "13,000+",
+        "groves across India"
+      ],
+      [
+        "300–800 y",
+        "canopy tree ages"
+      ],
+      [
+        "Oct–Mar",
+        "best walking light"
+      ],
+      [
+        "100%",
+        "zero-extraction rule"
+      ],
+      [
+        "4",
+        "grove traditions"
+      ]
+    ],
+    "seasons": [
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "champ_h": "Walk quietly: these are living shrines, not theme parks",
+    "champ_p": "Many groves carry clear rules from village elders — remove footwear near shrine stones, keep conversations hushed and never remove fallen seeds, feathers or mossy sticks.",
+    "chapters": [
+      [
+        "Kodagu Devarakadus",
+        "Chapter 01 · Coorg’s sacred forest islands"
+      ],
+      [
+        "Konkan & Sahyadri Devrais",
+        "Chapter 02 · Relic village canopies"
+      ],
+      [
+        "Kerala Kavu Sanctuaries",
+        "Chapter 03 · Serpent groves & ponds"
+      ],
+      [
+        "Banyan & Heritage Giants",
+        "Chapter 04 · Living pillar cathedrals"
+      ]
+    ],
+    "heroes": [
+      [
+        "Devarakadu Old-Growth",
+        "Kodagu · Giant buttress figs & mist"
+      ],
+      [
+        "Western Ghats Devrai",
+        "Konkan · Undisturbed climax canopy"
+      ],
+      [
+        "Kerala Sacred Kavu",
+        "Malabar · Cool ponds & liana drapes"
+      ],
+      [
+        "Ancient Banyan Canopy",
+        "Deccan · Aerial roots forming halls"
+      ]
+    ],
+    "culture": [
+      [
+        "Community custodianship",
+        "Ask village priests or local elders for guidance before stepping inside small groves; local stories reveal centuries of tree history."
+      ],
+      [
+        "Water-table guardians",
+        "Intact leaf litter acts like a giant sponge — sacred groves regularly hold the only perennial freshwater spring in a dry taluk."
+      ],
+      [
+        "Dress with modesty",
+        "Simple earth-toned clothes and respectful posture honour shrines tucked beneath fig roots and stone monoliths."
+      ],
+      [
+        "Leave nothing, take nothing",
+        "Follow the classic Khasi principle: ‘Whatever is in the forest must remain inside the forest.’"
+      ]
+    ],
+    "itins": [
+      [
+        "Half Day",
+        "Kodagu Devarakadu Walk",
+        "Visit protected grove edges with a local naturalist exploring endemic orchids, giant figs and bird waves.",
+        "Ask elder permission"
+      ],
+      [
+        "Weekend · 2 Days",
+        "Sahyadri Devrai Circuit",
+        "Pair Bhimashankar’s sacred crest with smaller village devrais perched along mossy basalt spurs.",
+        "Oct–Feb light"
+      ],
+      [
+        "Heritage · 2 Days",
+        "Kerala Kavu Trail",
+        "Quiet morning strolls connecting temple ponds, liana curtains and traditional Theyyam heritage centres.",
+        "Quiet attire"
+      ],
+      [
+        "Slow Day",
+        "Great Banyan & Arboreta",
+        "Study aerial-root architecture, fig-wasp ecology and cooling microclimates beneath India’s great giants.",
+        "Golden-hour study"
+      ]
+    ],
+    "wl_box_h": "Last arks for rare Ghats specialists",
+    "wl_box_p": "Unlogged sacred canopies harbor giant squirrels, paradise flycatchers, endemic bush frogs, rare woody lianas and orchids vanished from surrounding plantations.",
+    "rules": [
+      [
+        "Zero collection",
+        "Never pluck leaves, pick wildflowers or pocket fallen nuts inside consecrated grove limits."
+      ],
+      [
+        "Footwear at shrines",
+        "Remove shoes neatly where village stone thresholds mark inner sanctums."
+      ],
+      [
+        "No drones or loud music",
+        "Buzzing rotors shatter silence and disturb hornbills, monkeys and worshippers."
+      ],
+      [
+        "Stick to worn paths",
+        "Trampling fragile forest floor compresses soil around shallow ancient feeder roots."
+      ],
+      [
+        "Respect photo limits",
+        "Avoid photographing local rituals or shrine interiors without warm, explicit consent."
+      ],
+      [
+        "Carry water quietly",
+        "Leave plastic bottles outside and pack out any food wrappers completely."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "1926",
+        "Forest helpline (KA)"
+      ],
+      [
+        "108",
+        "Medical ambulance"
+      ]
+    ],
+    "back_h": "Untouched roots.<br>Ancient vows kept.",
+    "back_s": "Sacred groves, giant figs and living heritage sanctuaries across India.",
+    "url_path": "/trails/",
+    "story": [
+      "Sanctuaries of",
+      "SACRED GROVES",
+      "Law Kyntang & Devarakadus · Sacred Forests Vol. 01",
+      "anton"
+    ],
+    "issue": 15
+  },
+  "ancient-trees-redwoods": {
+    "series": "Sacred Forests & Ancient Trees",
+    "vol": "02",
+    "no": "02",
+    "title": "Ancient Trees: Sequoias & Pacific Redwoods",
+    "short": "Pacific Redwoods",
+    "cover_style": "sacredtrees",
+    "accent": "#D98A4E",
+    "kicker": "Ancient Trees · Vol. 02 · California Coast & Sierra",
+    "deck": "Cathedrals of coastal fog and high-Sierra granite sheltering Earth’s tallest and most massive living organisms.",
+    "ed_h": "Where a single bark ridge is older than half of written history",
+    "ed_p1": "Two cousins divide California between ocean mist and alpine granite. Along the Pacific coast, coastal redwoods drink marine fog straight into canopies 115 metres high. High in the western Sierra, giant sequoias swell into cinnamon-red columns standing more than 2,500 years.",
+    "ed_p2": "This 19-page botanical dossier charts real Postgres old-growth trail systems over shaded relief, balancing forest ecology, fire-resilience history and unhurried cathedral walks.",
+    "kpis": [
+      [
+        "3,128",
+        "mapped forest tracks"
+      ],
+      [
+        "115 m",
+        "tallest coast redwood"
+      ],
+      [
+        "2,000–3,200 y",
+        "giant sequoia ages"
+      ],
+      [
+        "Apr–Oct",
+        "prime Sierra window"
+      ],
+      [
+        "30 cm+",
+        "fireproof bark depth"
+      ],
+      [
+        "4",
+        "old-growth groves"
+      ]
+    ],
+    "seasons": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0
+    ],
+    "champ_h": "Walk at dawn when fog turns shafts of sun into solid gold",
+    "champ_p": "Coast redwood groves shine brightest in misty morning marine layers; afternoon glare flattens depth. Head into Sierra giant sequoias midweek before 08:30 for solitary silence under cinnamon bark.",
+    "chapters": [
+      [
+        "Redwood National & Prairie Creek",
+        "Chapter 01 · Fern canyons & elk beaches"
+      ],
+      [
+        "Big Sur & Ventana Groves",
+        "Chapter 02 · Steep coastal fog canyons"
+      ],
+      [
+        "Sequoia Giant Forest",
+        "Chapter 03 · Sherman & Congress Trail"
+      ],
+      [
+        "Yosemite Mariposa & Tuolumne",
+        "Chapter 04 · Sierra granite giants"
+      ]
+    ],
+    "heroes": [
+      [
+        "General Sherman Tree",
+        "83.8 m · Largest living tree by volume"
+      ],
+      [
+        "Prairie Creek Fog Trail",
+        "Humboldt · Sword ferns & coast giants"
+      ],
+      [
+        "Fern Canyon Walls",
+        "Redwood NP · Drip-moss vertical corridor"
+      ],
+      [
+        "Mariposa Grove Arch",
+        "Yosemite · Restored ancient sequoia loop"
+      ]
+    ],
+    "culture": [
+      [
+        "Fire as architect",
+        "Thick tannin-rich bark protects giants from low ground fires that clear rival shade and crack open tiny sequoia cones onto mineral ash."
+      ],
+      [
+        "Keep feet on boardwalks",
+        "Despite towering stature, redwood and sequoia roots sit surprisingly shallow — just one metre deep — and compact fatally under foot traffic."
+      ],
+      [
+        "Fog-drip hydration",
+        "Coastal redwoods harvest up to 40% of summer water straight out of passing Pacific fog without a drop of rain."
+      ],
+      [
+        "Check seasonal chains",
+        "High Sierra groves above 2,000 m hold deep snow well into May; verify NPS road status before driving up from the valley."
+      ]
+    ],
+    "itins": [
+      [
+        "Classic · 1 Day",
+        "Congress & Giant Forest",
+        "Early morning paved & dirt loop connecting General Sherman, House Group and Senate sequoias.",
+        "8 km · Mild altitude"
+      ],
+      [
+        "Coastal · 2 Days",
+        "Prairie Creek & Fern Canyon",
+        "Link James Irvine Trail beneath towering coast redwoods straight down to Pacific fog beaches.",
+        "Permit May–Sep"
+      ],
+      [
+        "Heritage · 1 Day",
+        "Mariposa Grove Loop",
+        "Shuttle to arrival plaza → quiet climb past Grizzly Giant to upper Guardians Loop.",
+        "11 km · Yosemite"
+      ],
+      [
+        "Slow Morning",
+        "Big Sur Pfeiffer Grove",
+        "Stroll gentle river redwoods right above coastal surf before inland valley heat builds.",
+        "3 km · Year-round"
+      ]
+    ],
+    "wl_box_h": "Canopy gardens & coastal elk",
+    "wl_box_p": "Look up for banana slugs glistening on fern fronds, Roosevelt elk grazing misty Redwood beaches, black bears patrolling Sierra berry patches and spotted owls resting high in broken snags.",
+    "rules": [
+      [
+        "Stay off exposed roots",
+        "Never step across barriers onto bare soil beneath named monoliths for photographs."
+      ],
+      [
+        "Store food in bear boxes",
+        "Sierra black bears open unlocked cars effortlessly; clear every scented wrapper and balm."
+      ],
+      [
+        "Check wildfire alerts",
+        "Verify air quality and park closures daily via NPS.gov during late-summer dry spells."
+      ],
+      [
+        "Respect quiet groves",
+        "Cathedral acoustics carry voices cleanly; speak softly so wind and birds stay audible."
+      ],
+      [
+        "Skip carving or picking",
+        "Never carve bark or gather fallen giant cones inside protected national park units."
+      ],
+      [
+        "Pack layers for coastal chill",
+        "Foggy redwood canyons hover near 10 °C even when inland valleys bake at 32 °C."
+      ]
+    ],
+    "sos": [
+      [
+        "911",
+        "US emergency & SAR"
+      ],
+      [
+        "NPS",
+        "nps.gov/seki alerts"
+      ],
+      [
+        "CalFire",
+        "fire.ca.gov updates"
+      ]
+    ],
+    "back_h": "Cinnamon bark.<br>Three thousand years.",
+    "back_s": "Old-growth coastal redwoods, giant sequoias and cathedral trails of California.",
+    "url_path": "/trails/",
+    "story": [
+      "Standing beneath",
+      "Redwoods",
+      "Giant Sequoias · Ancient Trees Vol. 02",
+      "serif"
+    ],
+    "issue": 16
+  },
+  "forage-himalaya-harvest": {
+    "series": "Forage, Brew & Harvest",
+    "vol": "01",
+    "no": "01",
+    "title": "Forage & Harvest: Himalayan Morels & Orchards",
+    "short": "Himalayan Harvest",
+    "cover_style": "forage",
+    "accent": "#8C3B2B",
+    "kicker": "Forage, Brew & Harvest · Vol. 01 · Kinnaur, Kullu & Spiti",
+    "deck": "Wild gucchi morels after spring thaw, sour sea-buckthorn berries, apricot blossoms and high-valley hearth kitchens.",
+    "ed_h": "Every altitude serves its own season on a brass plate",
+    "ed_p1": "Walk uphill in the Himalaya and you travel straight through a vertical larder. Spring mist wakes wild morel fungi beneath oak and deodar; late summer loads Kinnaur branches with honeyed apples and apricots; autumn glows orange with vitamin-rich sea-buckthorn along dry riverbeds.",
+    "ed_p2": "This 19-page seasonal almanac maps real Postgres orchard and valley tracks across Himachal, pairing ethical foraging wisdom, harvest calendars and slow hearth-food heritage.",
+    "kpis": [
+      [
+        "877",
+        "valley & orchard tracks"
+      ],
+      [
+        "Mar–May",
+        "gucchi morel thaw"
+      ],
+      [
+        "Aug–Oct",
+        "apple & apricot peak"
+      ],
+      [
+        "1,800–3,500 m",
+        "harvest elevation"
+      ],
+      [
+        "1/3 rule",
+        "ethical harvest norm"
+      ],
+      [
+        "4",
+        "seasonal pantries"
+      ]
+    ],
+    "seasons": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      0
+    ],
+    "champ_h": "Buy wild morels from village harvesters; never forage blind",
+    "champ_p": "Wild fungi carry dangerous lookalikes. Unless walking directly alongside a seasoned local elder, observe and photograph mushrooms in place — and support mountain families by purchasing sun-dried gucchi cleanly in valley markets.",
+    "chapters": [
+      [
+        "Spring Gucchi & Fiddleheads",
+        "Chapter 01 · Thaw-line forest larder"
+      ],
+      [
+        "Kullu & Tirthan Orchards",
+        "Chapter 02 · Cherries, plums & honey"
+      ],
+      [
+        "Kinnaur Apricots & Chilgoza",
+        "Chapter 03 · High dry-valley nuts"
+      ],
+      [
+        "Spiti Sea-Buckthorn & Barley",
+        "Chapter 04 · Cold-desert super-berry"
+      ]
+    ],
+    "heroes": [
+      [
+        "Kinnaur Apricot Terraces",
+        "2,800 m · Sun-drying rooftops in autumn"
+      ],
+      [
+        "Deodar Forest Thaw",
+        "Kullu · Spring moss & wild herb beds"
+      ],
+      [
+        "Sea-Buckthorn Riverbeds",
+        "Spiti · Bright orange autumn hedges"
+      ],
+      [
+        "Kullu Apple Heritage",
+        "2,100 m · Stone-walled terrace paths"
+      ]
+    ],
+    "culture": [
+      [
+        "Siddu & walnut oil",
+        "Steamed wheat buns stuffed with pounded walnuts, poppy seeds and mountain herbs — eaten hot with clarified ghee after ridge walks."
+      ],
+      [
+        "Rooftop drying season",
+        "September paints Kinnaur roofs vivid orange and gold as apricots dry naturally in crisp zero-humidity mountain wind."
+      ],
+      [
+        "Zero-waste hearth craft",
+        "Apricot kernels press into soothing culinary oil, sea-buckthorn turns into tart winter juice and wild stinging nettles simmer into tonic soup."
+      ],
+      [
+        "Harvest sharing",
+        "Ask orchard owners warmly before picking fallen fruit — villagers regularly share handfuls of apples with passing walkers."
+      ]
+    ],
+    "itins": [
+      [
+        "Spring · 3 Days",
+        "Kullu Fern & Blossom Walk",
+        "Walk deodar-oak valleys watching wild lingri fiddleheads and apple blossom clouds unfold.",
+        "Late Mar–Apr"
+      ],
+      [
+        "Autumn · 4 Days",
+        "Kinnaur Orchard Circuit",
+        "Kalpa → Chitkul → village terraces draped in drying apricots, wild sea-buckthorn and crisp peaks.",
+        "Sep–Oct gold"
+      ],
+      [
+        "Slow · 2 Days",
+        "Tirthan Hearth Stay",
+        "Local homestay cooking lesson pairing red rice, rajma, wild mint chutney and siddu.",
+        "Book ahead"
+      ],
+      [
+        "Desert · 3 Days",
+        "Spiti Barley & Berry Trail",
+        "Kaza & Pin valley harvest walks exploring roasted tsampa barley and tangy sea-buckthorn drinks.",
+        "Early Sep"
+      ]
+    ],
+    "wl_box_h": "Pollinators & berry sharers of the terrace",
+    "wl_box_p": "Wild orchards double as quiet habitat: Himalayan honeybees work spring blossom walls, yellow-billed blue magpies raid ripe stone fruit and rosefinches feast on sea-buckthorn thickets.",
+    "rules": [
+      [
+        "Never eat unknown fungi",
+        "False morels and toxic caps mimic edibles closely; rule one is absolute certainty or admiration only."
+      ],
+      [
+        "Take at most one third",
+        "Leave ample seeds, fruits and herbs behind so wildlife and next season’s patch thrive."
+      ],
+      [
+        "Respect orchard fences",
+        "Private Himalayan terraces fund an entire year of village income — never pluck uninvited."
+      ],
+      [
+        "Leave roots intact",
+        "Snip young green tops cleanly rather than uprooting perennial wild herbs or bulbs."
+      ],
+      [
+        "Wash river herbs well",
+        "Wild watercress and streamside greens require clean boiling or thorough rinsing before eating."
+      ],
+      [
+        "Store seeds cleanly",
+        "Dry spices and kernels fully before sealing to prevent mountain dampness spoiling harvest gifts."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "108",
+        "Medical ambulance"
+      ],
+      [
+        "1077",
+        "District emergency"
+      ]
+    ],
+    "back_h": "Spring thaw.<br>Autumn on the roof.",
+    "back_s": "Wild morels, orchard trails and mountain hearth kitchens across Himachal.",
+    "url_path": "/trails/",
+    "story": [
+      "Spring thaw and",
+      "HARVEST",
+      "Himalayan Morels & Orchards · Forage Vol. 01",
+      "anton"
+    ],
+    "issue": 17
+  },
+  "forage-ghats-spice": {
+    "series": "Forage, Brew & Harvest",
+    "vol": "02",
+    "no": "02",
+    "title": "Forage & Harvest: Ghats Greens & Spice Forests",
+    "short": "Ghats & Spice",
+    "cover_style": "forage",
+    "accent": "#4E6B3C",
+    "kicker": "Forage, Brew & Harvest · Vol. 02 · Idukki, Wayanad & Kodagu",
+    "deck": "Wild cardamom shaded by forest giants, climbing black pepper vines, tender monsoon greens and single-estate spice harvests.",
+    "ed_h": "Walking through the living perfume that built world trade",
+    "ed_p1": "Before pepper sat quietly in kitchen shakers, sailors crossed oceans following these exact forested ridges. Under tall rosewood and jackfruit canopy, black pepper vines coil upward, cardamom pods split close to damp forest soil and wild cinnamon bark perfumes cool mist.",
+    "ed_p2": "This 19-page harvest almanac charts real Postgres ridge and plantation paths across the southern Western Ghats, honouring spice-forest botany, monsoon greens and small-grower craft.",
+    "kpis": [
+      [
+        "228",
+        "spice-ridge tracks"
+      ],
+      [
+        "800–1,600 m",
+        "spice canopy belt"
+      ],
+      [
+        "Oct–Feb",
+        "pepper & cardamom"
+      ],
+      [
+        "Jun–Aug",
+        "monsoon wild greens"
+      ],
+      [
+        "4",
+        "classic flavours"
+      ],
+      [
+        "100%",
+        "shade-grown ecology"
+      ]
+    ],
+    "seasons": [
+      2,
+      2,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "champ_h": "Shade-grown spices keep the forest standing",
+    "champ_p": "Traditional Wayanad, Idukki and Coorg spice plots mimic natural rainforest strata — canopy trees shade pepper, cardamom cools underneath and hornbills glide overhead. Buying direct keeps small farms biodiverse.",
+    "chapters": [
+      [
+        "Idukki Cardamom Hills",
+        "Chapter 01 · Mist-fed pod harvests"
+      ],
+      [
+        "Wayanad Pepper Forests",
+        "Chapter 02 · Climbing vines & turmeric"
+      ],
+      [
+        "Monsoon Wild Greens & Bamboo",
+        "Chapter 03 · Seasonal forest plates"
+      ],
+      [
+        "Nilgiri & Travancore Brews",
+        "Chapter 04 · Single-estate tea & cocoa"
+      ]
+    ],
+    "heroes": [
+      [
+        "Cardamom Under Canopy",
+        "Idukki · Mist-cooled forest floor pods"
+      ],
+      [
+        "Malabar Black Pepper",
+        "Wayanad · Ancient vine trade slopes"
+      ],
+      [
+        "Bamboo Shoot & Greens",
+        "Monsoon · Traditional forest kitchen"
+      ],
+      [
+        "Smallholder Spice Yard",
+        "Coorg · Sun-drying pepper on mats"
+      ]
+    ],
+    "culture": [
+      [
+        "Buy direct from growers",
+        "Estate co-operatives sell fresh single-origin green cardamom, Tellicherry pepper and wild honey far fresher than urban supermarket jars."
+      ],
+      [
+        "Monsoon bamboo ethic",
+        "Harvesters take only tender young shoots in early rain season, leaving mother clumps strong to regenerate intact."
+      ],
+      [
+        "Fermented comfort food",
+        "Cool wet hills celebrate sour kokum curries, bamboo pickles, red rice kanji and crushed-pepper rasam after muddy hikes."
+      ],
+      [
+        "Forest honey respect",
+        "Support certified tribal honey collectives practising sustainable comb-clipping rather than destructive smoke harvesting."
+      ]
+    ],
+    "itins": [
+      [
+        "Classic · 3 Days",
+        "Idukki Spice Hills",
+        "Base near Kumily or Udumbanchola → guided cardamom walk → small-lot spice curing tour → ridge sunset.",
+        "Oct–Jan aroma"
+      ],
+      [
+        "Heritage · 2 Days",
+        "Wayanad Pepper & Coffee",
+        "Morning shade-forest estate hike → sun-dried black pepper tasting → quiet Wayanad backroad loop.",
+        "Easy pacing"
+      ],
+      [
+        "Monsoon · 2 Days",
+        "Forest Kitchen Stay",
+        "Join a local homestay cook identifying edible monsoon greens, jackfruit seeds and tender bamboo.",
+        "Ask local elders"
+      ],
+      [
+        "Brew Day",
+        "Travancore Tea & Cocoa",
+        "Pair high-ridge tea plucking paths with small artisan bean-to-bar cocoa fermentation sheds.",
+        "Year-round"
+      ]
+    ],
+    "wl_box_h": "A living spice canopy full of wings",
+    "wl_box_p": "Shade-grown cardamom and pepper estates act as vital wildlife corridors, hosting Malabar trogons, fairy bluebirds, giant squirrels, wild nutmeg pigeons and vibrant jewel beetles.",
+    "rules": [
+      [
+        "Walk with local growers",
+        "Active spice forests conceal irrigation pipes, beehives and snakes beneath dense leaf litter."
+      ],
+      [
+        "Never snap pepper vines",
+        "Climbing vines take five years to fruit; keep poles and hands off living trunks."
+      ],
+      [
+        "Skip unverified greens",
+        "Monsoon forest greens include toxic lookalikes — learn directly from village kitchens before cooking."
+      ],
+      [
+        "Check spice-shed etiquette",
+        "Drying mats stay scrupulously clean; remove outdoor muddy boots before stepping near sun-drying pepper."
+      ],
+      [
+        "Watch elephant crossings",
+        "Buffer spice estates around Periyar and Wayanad border active elephant movement paths."
+      ],
+      [
+        "Zero plastic in estates",
+        "Pack out wrappers completely so wildlife never raids spice-shed borders."
+      ]
+    ],
+    "sos": [
+      [
+        "112",
+        "All-India emergency"
+      ],
+      [
+        "108",
+        "Medical ambulance"
+      ],
+      [
+        "1926",
+        "Forest helpline"
+      ]
+    ],
+    "back_h": "Cardamom mist.<br>Living trade routes.",
+    "back_s": "Pepper vines, cardamom hills and wild monsoon kitchens across the southern Ghats.",
+    "url_path": "/trails/",
+    "story": [
+      "Inside the",
+      "Spice Forests",
+      "Western Ghats Greens · Forage Vol. 02",
+      "serif"
+    ],
+    "issue": 18
+  }
+}

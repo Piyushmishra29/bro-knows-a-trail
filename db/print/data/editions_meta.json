@@ -1,0 +1,674 @@
+{
+  "tour-du-mont-blanc": {
+    "shelf": "crossings", "no": "02", "title": "Tour du Mont Blanc", "short": "Mont Blanc",
+    "cover_style": "tmb", "kicker": "Great Crossing · No. 02 · France, Italy & Switzerland",
+    "deck": "170 km around Western Europe’s highest massif across three countries, eleven high cols and alpine refuges.",
+    "ed_h": "One granite giant, three countries on foot",
+    "ed_p1": "Few mountain circuits match the effortless drama of the Tour du Mont Blanc: glaciers spilling down into Chamonix larch valleys, espresso stops above Courmayeur, and cowbell meadows leading into Switzerland’s Val Ferret.",
+    "ed_p2": "This 19-page crossing dossier plots real Postgres GPS tracks over shaded relief, paired with stage elevation ribbons, high-col notes, refuge culture and Alpine wildlife.",
+    "kpis": [["170 km", "classic full circuit"], ["10,000 m", "cumulative climb"], ["3", "countries crossed"], ["4,806 m", "Mont Blanc summit"], ["Jul–Sep", "snow-free window"], ["9–11 d", "typical duration"]],
+    "seasons": [0,0,0,0,0,1,2,2,2,1,0,0],
+    "champ_h": "Anti-clockwise or clockwise?",
+    "champ_p": "Over 80% walk anti-clockwise from Les Houches to Chamonix, placing the steepest climb up Col du Bonhomme early and finishing with Aiguilles Rouges balconies facing Mont Blanc’s glaciers.",
+    "chapters": [
+      ["Chamonix & French Cols", "Chapter 01 · Haute-Savoie"],
+      ["Val Veny & Courmayeur", "Chapter 02 · Aosta Valley, Italy"],
+      ["Val Ferret & Swiss Passes", "Chapter 03 · Valais, Switzerland"],
+      ["Aiguilles Rouges Finale", "Chapter 04 · Balcony views"]
+    ],
+    "heroes": [
+      ["Aiguille du Midi", "3,842 m · Granite needles above Chamonix"],
+      ["Grand Col Ferret", "2,537 m · Italy–Switzerland frontier"],
+      ["Lac Blanc", "2,352 m · Mirror facing the Mer de Glace"],
+      ["Courmayeur & Val Veny", "1,224 m · Italian south flank"]
+    ],
+    "culture": [
+      ["Refuge half-board", "French refuges and Italian rifugi serve hearty three-course dinners and packed lunches — book 6–9 months ahead for July and August."],
+      ["Three-language trail", "Switch effortlessly from Savoyard tartiflette and genepi in France to Valdostan polenta and espresso in Italy, and Rösti in Switzerland."],
+      ["Luggage shuttles", "Daily bag-transfer vans connect major valley hubs, letting trekkers carry a crisp 6–7 kg daypack over 1,200 m col days."],
+      ["Weather escapes", "Local buses and cable cars link Courmayeur, Champex-Lac and La Fouly — easy bailouts if summer thunderstorms linger."]
+    ],
+    "itins": [
+      ["Classic · 10 Days", "Full TMB Anti-Clockwise", "Les Houches → Les Contamines → Les Chapieux → Courmayeur → La Fouly → Champex → Trient → Chamonix.", "Daily avg: 17 km · +1,000 m"],
+      ["Express · 6 Days", "Italian & Swiss Highlights", "Courmayeur → Rifugio Bonatti → Grand Col Ferret → La Fouly → Champex-Lac → Fenêtre d’Arpette.", "Uses local bus links"],
+      ["Day Walk", "Lac Blanc Balcony", "Cable car to Flégère → traverse beneath Aiguilles Rouges → mirror reflection of Mont Blanc.", "9 km · 3–4 hours"],
+      ["Rest Day", "Courmayeur & Skyway", "Ride Skyway Monte Bianco rotating gondola to Punta Helbronner (3,466 m) above Vallée Blanche.", "Mid-circuit reset"]
+    ],
+    "wl_box_h": "Alpine icons above the treeline",
+    "wl_box_p": "Watch dawn ridges above Col de Balme and Val Ferret for alpine ibex, chamois herds, whistling marmots and soaring golden eagles patrolling thermals beneath hanging seracs.",
+    "rules": [["Check col snowfields", "Even in late June, Col du Bonhomme and Fenêtre d’Arpette can hold steep snow; carry microspikes early season."], ["Book refuges early", "Peak July–August dorm beds sell out months ahead. Confirm reservations in writing before flights."], ["Start before 07:30", "Afternoon convective thunderstorms roll across high cols fast — cross exposed ridges before 14:00."], ["Pack layer discipline", "Carry hardshell, down mid-layer and waterproof gloves even during bright Chamonix forecasts."], ["Follow alpine signage", "TMB yellow diamonds and red-white GR blazes guide intersections; download offline GPX."], ["Respect quiet hours", "Refuge lights go out at 22:00; pack quietly in the hallway before early departures."]],
+    "sos": [["112", "European alpine emergency"], ["PGHM", "Chamonix rescue · +33 4 50 53 16 89"], ["1414", "Rega Swiss air rescue"]],
+    "back_h": "Three countries.<br>One giant massif.", "back_s": "Every high col, refuge and GPS track around Mont Blanc. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "dolomites-alta-via": {
+    "shelf": "crossings", "no": "03", "title": "The Dolomites: Alta Via 1", "short": "Dolomites",
+    "cover_style": "dolomites", "kicker": "Great Crossing · No. 03 · South Tyrol & Veneto, Italy",
+    "deck": "120 km through pale limestone spires, turquoise lakes and Europe’s finest rifugio network.",
+    "ed_h": "Pale towers glowing crimson at dusk",
+    "ed_p1": "Forged from ancient Triassic coral reefs, the Dolomites erupt in sheer pale blades that blaze rose-pink at sunset — the famed enrosadira. Alta Via 1 stitches them north to south from Lago di Braies to Belluno.",
+    "ed_p2": "Built on 389 real Postgres GPS tracks in our Dolomites sector, this 19-page guide pairs relief mapping and elevation profiles with Italian rifugio hospitality and side trips to Tre Cime and Seceda.",
+    "kpis": [["120 km", "Lago di Braies to Belluno"], ["6,650 m", "total elevation gain"], ["389", "GPS tracks in database"], ["3,343 m", "Marmolada high point"], ["Jun–Oct", "rifugio season"], ["8–11 d", "typical traverse"]],
+    "seasons": [0,0,0,0,0,2,2,2,2,1,0,0],
+    "champ_h": "The enrosadira hour",
+    "champ_p": "Magnesium-rich dolomitic limestone reflects low-angle sunset light into blazing coral and violet — never skip stepping outside the rifugio terrace 20 minutes before dusk.",
+    "chapters": [
+      ["Braies, Fanes & Lagazuoi", "Chapter 01 · Northern stages"],
+      ["Cinque Torri & Cortina", "Chapter 02 · Iconic towers"],
+      ["Civetta & Pelmo Massifs", "Chapter 03 · Central spine"],
+      ["Tre Cime & Seceda Detours", "Chapter 04 · Side classics"]
+    ],
+    "heroes": [
+      ["Tre Cime di Lavaredo", "2,999 m · Three colossal limestone fangs"],
+      ["Seceda Ridgeline", "2,519 m · Knife-edge Odle panorama"],
+      ["Lago di Braies", "1,496 m · Emerald northern gateway"],
+      ["Lagazuoi Tunnels", "2,778 m · WWI gallery ridge"]
+    ],
+    "culture": [
+      ["Rifugio magic", "Forget damp tents: Italian mountain huts serve fresh tagliatelle, strudel, wine and warm duvets perched above 2,400 m saddles."],
+      ["WWI history", "Alta Via 1 crosses fortified trenches and hand-carved limestone tunnels along Lagazuoi and Cinque Torri from the 1915–17 White War."],
+      ["Ladin heritage", "South Tyrol’s alpine valleys preserve Ladin language, timbered barns and hearty speck-and-dumpling (canederli) kitchens."],
+      ["Via ferrata optional", "Classic AV1 stays non-technical, while optional secured iron-cable spurs open dramatic ridges for equipped hikers."]
+    ],
+    "itins": [
+      ["Classic · 10 Days", "Full Alta Via 1", "Lago di Braies → Rif. Biella → Fanes → Lagazuoi → Nuvolau → Coldai → Tissi → Pramperet → La Pissa.", "North to south · 120 km"],
+      ["Compact · 5 Days", "Cortina Best-Of", "Lagazuoi → Cinque Torri → Passo Giau → Rif. Nuvolau → Lago di Sorapis → Tre Cime loop.", "Max drama, minimal logistics"],
+      ["Day Hike", "Tre Cime Loop", "Classic 10 km circuit around the Three Peaks with sweeping north-face verticality.", "10 km · +400 m"],
+      ["Photo Classic", "Seceda & Alpe di Siusi", "Cable car from Ortisei → jagged Odle spine walk → wide flower meadows below Sassolungo.", "8 km · easy ridge"]
+    ],
+    "wl_box_h": "Alpine life between scree and larch",
+    "wl_box_p": "Scan talus slopes for chamois, ibex and alpine marmots while spotted nutcrackers and golden eagles cruise the pale vertical walls above Fanes and Civetta.",
+    "rules": [["Book rifugi early", "High-season huts fill up 6–10 months prior. Always carry a light silk sleep-sheet liner."], ["Expect afternoon storms", "Summer dolomitic storms hit exposed saddles hard; clear passes before 13:30."], ["Bring cash euros", "Several high huts still run cash-only or satellite card links."], ["Stay on CAI paths", "Red-white-red CAI numbers mark every junction clearly across loose scree."], ["Headlamp for tunnels", "Lagazuoi’s 1 km WWI descent gallery is dark, wet and icy year-round."], ["Respect wildlife", "Never approach resting chamois or feed marmots near viewpoints."]],
+    "sos": [["112", "Italian mountain emergency"], ["118", "Alpine ambulance dispatch"], ["CAI", "Red-white-red trail network"]],
+    "back_h": "Limestone spires.<br>Espresso at 2,700 m.", "back_s": "389 Dolomites GPS tracks, rifugio plans and high-pass profiles. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "annapurna-circuit": {
+    "shelf": "crossings", "no": "04", "title": "Annapurna Circuit", "short": "Annapurna",
+    "cover_style": "annapurna", "kicker": "Great Crossing · No. 04 · Central Nepal Himalaya",
+    "deck": "Across Thorong La (5,416 m) from subtropical river gorges into rain-shadow Mustang desert.",
+    "ed_h": "From paddy terraces to 5,416 metres",
+    "ed_p1": "Widely celebrated as the world’s most complete mountain traverse, the Annapurna Circuit climbs through rhododendron forest, Gurung villages, Buddhist monasteries and barren Tibetan plateau before crossing Thorong La into Mustang.",
+    "ed_p2": "Drawn from 190 real Postgres trail tracks across the Annapurna massif, this 19-page dossier covers modern road-bypass strategy, side hikes to Tilicho Lake and Ice Lake, and safe high-pass acclimatisation.",
+    "kpis": [["160–230 km", "route & side treks"], ["5,416 m", "Thorong La pass"], ["190", "GPS tracks in region"], ["8,091 m", "Annapurna I massif"], ["Oct–Nov · Mar–May", "clear sky windows"], ["12–16 d", "with side hikes"]],
+    "seasons": [1,1,2,2,2,0,0,0,1,2,2,1],
+    "champ_h": "Smart acclimatisation in Manang",
+    "champ_p": "Spending two full nights in Manang (3,540 m) with a side climb to Ice Lake (4,600 m) or Tilicho Base Camp turns Thorong La from an ordeal into a triumphant high-pass sunrise.",
+    "chapters": [
+      ["Marsyangdi Valley Ascent", "Chapter 01 · Lush gorges"],
+      ["Manang & High Side Treks", "Chapter 02 · Acclimatisation"],
+      ["Thorong La Crossing", "Chapter 03 · 5,416 m summit day"],
+      ["Lower Mustang & Kali Gandaki", "Chapter 04 · Wind-carved descent"]
+    ],
+    "heroes": [
+      ["Thorong La Pass", "5,416 m · Prayer flags at dawn"],
+      ["Tilicho Lake", "4,919 m · Turquoise glacial bowl"],
+      ["Manang Valley", "3,540 m · Gangapurna & stone stupas"],
+      ["Annapurna II & III", "7,937 m · Towering south ramparts"]
+    ],
+    "culture": [
+      ["Teahouse rhythm", "Stone lodges serve dal bhat, momos, apple pie and ginger tea — zero camping gear required from valley to valley."],
+      ["Buddhist high valleys", "Prayer wheels, mani walls and ancient gompas in Braga and Manang anchor daily life beneath towering glaciated walls."],
+      ["Mustang wind & apples", "Beyond Thorong La lies the rain-shadow Kali Gandaki gorge, famed for Marpha apple brandy, Thakali cuisine and fossilised ammonites."],
+      ["Beat the jeep tracks", "Use the marked NATT (New Annapurna Trekking Trails) footpaths to stay on quiet forest ridges above road construction."]
+    ],
+    "itins": [
+      ["Classic · 14 Days", "Full Circuit + Tilicho", "Besisahar/Chame → Upper Pisang → Manang → Tilicho Lake → Yak Kharka → Thorong Phedi → Muktinath → Jomsom.", "Top overall experience"],
+      ["Compact · 10 Days", "High Valley Express", "Jeep to Chame (2,670 m) → Upper Pisang → Manang (2 nights) → Thorong La → fly Jomsom to Pokhara.", "Skips dusty lower road"],
+      ["Side Classic", "Ice Lake (Kicho Tal)", "Acclimatisation day hike climbing 1,100 m above Manang beneath Annapurna III’s giant ice wall.", "14 km RT · 4,600 m"],
+      ["Recovery", "Tatopani Hot Springs", "Natural riverside geothermal pools beside the roaring Kali Gandaki after descending Mustang.", "End-of-trek reward"]
+    ],
+    "wl_box_h": "Blue sheep, snow leopards & lammergeiers",
+    "wl_box_p": "Above 3,800 m near Yak Kharka and Tilicho, sharp eyes spot Himalayan blue sheep (bharal) grazing steep cliffs, whistling pikas, red-billed choughs and elusive snow leopards patrolling the snowline.",
+    "rules": [["Cross Thorong early", "Depart Thorong Phedi at 04:00–04:30 to beat fierce afternoon ridge winds sweeping down into Muktinath."], ["Mandatory guide & TIMS", "Verify current Nepal Tourism Board / ACAP permit rules and register at every valley checkpoint."], ["Attend HRA talk", "Manang’s Himalayan Rescue Association hosts daily 15:00 altitude medicine briefings — never skip."], ["Walk NATT trails", "Follow blue-white painted blazes to bypass jeep roads along the Upper Pisang and Mustang flanks."], ["Filter every drop", "Carry water purification drops or UV steriliser to eliminate single-use plastic bottles."], ["Carry −15°C bag", "Unheated lodge rooms at Thorong Phedi (4,525 m) freeze overnight even in October."]],
+    "sos": [["100", "Nepal police emergency"], ["HRA", "Manang altitude clinic"], ["ACAP", "Conservation permit checkpoints"]],
+    "back_h": "5,416 metres.<br>Two worlds apart.", "back_s": "190 Annapurna GPS tracks, high-pass profiles and acclimatisation guides. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "lofoten-arctic-fjords": {
+    "shelf": "crossings", "no": "05", "title": "Lofoten & Arctic Fjords", "short": "Lofoten",
+    "cover_style": "lofoten", "kicker": "Great Crossing · No. 05 · Nordland, Arctic Norway",
+    "deck": "Granite sea spires plunging straight into turquoise Arctic water under midnight sun and aurora skies.",
+    "ed_h": "Razor ridges rising out of the Arctic sea",
+    "ed_p1": "Located above the Arctic Circle yet warmed by the Gulf Stream, Norway’s Lofoten archipelago feels impossible: white-sand surf bays framed by vertical 1,000-metre granite teeth and red fishermen’s cabins (rorbuer).",
+    "ed_p2": "Mapped from 53 real Postgres GPS tracks across Moskenes, Flakstad and Austvågøya, this 19-page guide pairs coastal ridge profiles with Arctic seabird colonies and seasonal midnight-sun timing.",
+    "kpis": [["68° N", "above the Arctic Circle"], ["53", "coastal GPS trails"], ["1,146 m", "Higravstinden peak"], ["Jun–Aug", "midnight sun hikes"], ["Sep–Mar", "aurora season"], ["4–7 d", "island-hop sweet spot"]],
+    "seasons": [0,1,1,1,1,2,2,2,2,1,0,0],
+    "champ_h": "Two magical seasons in one archipelago",
+    "champ_p": "June and July offer 24-hour golden daylight so you can summit Reinebringen at 01:00 in total solitude, while September–October pairs fiery autumn tundra with early Northern Lights.",
+    "chapters": [
+      ["Reine & Moskenes Peaks", "Chapter 01 · Postcard granite"],
+      ["Beaches & Sea Passes", "Chapter 02 · Kvalvika & Horseid"],
+      ["Central Ridges & Flakstad", "Chapter 03 · Ryten & Offersøykammen"],
+      ["Svolvær & Trollfjord", "Chapter 04 · Eastern archipelago"]
+    ],
+    "heroes": [
+      ["Reinebringen", "448 m · Stone-stepped fjord icon"],
+      ["Ryten & Kvalvika", "543 m · Turquoise Arctic surf bay"],
+      ["Hermannsdalstinden", "1,029 m · Western granite crown"],
+      ["Reine & Hamnøy", "Red rorbuer below Olstinden"]
+    ],
+    "culture": [
+      ["Rorbuer stays", "Historic wooden cod-fishing cabins built on stilts above tidal granite — wake up to gulls and glassy fjord mirrors."],
+      ["Stockfish racks", "Wooden A-frame drying racks hold Arctic skrei cod each winter, connecting Lofoten’s coastal villages to a thousand-year trade."],
+      ["Allemannsretten", "Norway’s right-to-roam law lets walkers explore wild ridges and pitch tents responsibly 150 m from homes."],
+      ["Unstad Arctic surf", "Surfers paddle world-class slabs below snow-dusted cliffs — one of Earth’s most surreal surfing beaches."]
+    ],
+    "itins": [
+      ["Day 1 · South Icon", "Reine & Reinebringen", "Early coffee in Reine → stone-stepped Sherpa stair to Reinebringen → kayak the Reinefjord beneath Olstinden.", "448 m · iconic frame"],
+      ["Day 2 · White Sand", "Ryten to Kvalvika Beach", "Sweep across bog-boardwalks to Ryten cliff overhang → drop down to Kvalvika for twilight beach camp.", "10 km · moderate"],
+      ["Day 3 · High Spine", "Hermannsdalstinden", "Ferry across fjord to Vindstad → long granite ascent to Moskenes’s highest summit.", "12 km · strenuous"],
+      ["Road & Ferry", "E10 Scenic Drive", "Link Svolvær → Henningsvær football pitch → Ramberg beach → Nusfjord historic village → Å.", "Full island spine"]
+    ],
+    "wl_box_h": "Sea eagles, puffins & Arctic waters",
+    "wl_box_p": "White-tailed sea eagles patrol nearly every fjord headland, while Røst and Værøy outer stacks shelter Europe’s densest Atlantic puffin, kittiwake and guillemot colonies.",
+    "rules": [["Expect fast weather", "Coastal Arctic squalls shift visibility from bluebird to whiteout in 15 minutes — always pack waterproofs."], ["Stay on stone stairs", "Fragile Arctic tundra erodes swiftly under shortcuts; keep boots strictly on Sherpa-built trails."], ["Use bog boardwalks", "Waterlogged coastal flats recover slowly; step along timber planks."], ["Leave no trace", "No fires on heather; carry human-waste bags and all food scraps off remote beaches."], ["Bring microspikes early", "North-facing gullies stay snow-packed into mid-June."], ["Park responsibly", "Use designated E10 pullouts — narrow coastal roads serve emergency access."]],
+    "sos": [["112", "Norway police / rescue"], ["113", "Medical emergency"], ["YR.NO", "Essential hourly mountain forecast"]],
+    "back_h": "Granite teeth.<br>Midnight light.", "back_s": "53 Arctic ridge tracks, fjords and coastal seabird guides across Lofoten. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "japan-sacred-trails": {
+    "shelf": "crossings", "no": "06", "title": "Japan's Sacred Trails", "short": "Japan",
+    "cover_style": "japan", "kicker": "Sacred Paths · No. 06 · Kii, Nagano & Yamanashi",
+    "deck": "Ancient cedar pilgrim routes, stone-flagged post towns and Mount Fuji’s volcanic flanks.",
+    "ed_h": "Stone paths older than empires",
+    "ed_p1": "Japan’s sacred walking network turns travel into meditation: moss-carpeted cedar stairs on the Kumano Kodo, preserved Edo-era post towns along the Nakasendō, and pre-dawn lantern climbs up Mount Fuji.",
+    "ed_p2": "Backed by 575 real Postgres GPS tracks across Honshu’s mountain spine, this 19-page guide links ancient pilgrimage stamps, onsen inns and cedar-forest ecology into one serene print companion.",
+    "kpis": [["575", "Honshu GPS tracks"], ["3,776 m", "Mount Fuji summit"], ["1,000+ yr", "Kumano pilgrimage"], ["UNESCO", "Dual Pilgrim route"], ["Oct–Nov · Apr–May", "prime walking"], ["7–12 d", "ideal trail trip"]],
+    "seasons": [0,0,1,2,2,1,1,1,1,2,2,0],
+    "champ_h": "Dual Pilgrim heritage",
+    "champ_p": "Kumano Kodo and Spain’s Camino de Santiago are the only two UNESCO-listed pilgrimage routes on Earth linked as sister trails — collect wooden shrine stamps along every forest stage.",
+    "chapters": [
+      ["Kumano Kodo · Nakahechi", "Chapter 01 · Cedar shrines"],
+      ["Nakasendō Post Towns", "Chapter 02 · Edo highway"],
+      ["Mount Fuji & Five Lakes", "Chapter 03 · Volcanic crown"],
+      ["Yoshino & Sacred Forests", "Chapter 04 · Blossoms & moss"]
+    ],
+    "heroes": [
+      ["Nachi Falls & Pagoda", "133 m · Iconic red pagoda & cascade"],
+      ["Mount Fuji", "3,776 m · Japan’s volcanic silhouette"],
+      ["Magome to Tsumago", "8 km · Preserved wooden post towns"],
+      ["Kumano Hongū Taisha", "Giant torii & valley convergence"]
+    ],
+    "culture": [
+      ["Ryokan & onsen", "Finish every muddy cedar walk soaking in mineral-rich volcanic hot springs followed by seasonal kaiseki dinner and tatami sleep."],
+      ["Stamp passports", "Pick up a paper pilgrimage booklet at trailheads to stamp wooden ink seals at tiny Oji wayside shrines."],
+      ["Shinto–Buddhist harmony", "Torii gates, mossy Jizo statues and soaring hinoki cypress groves share ancient mountain ridges without strict divides."],
+      ["Seamless trains", "JR rail, luggage forwarding (takkyubin) and rural buses make point-to-point linear walking effortless."]
+    ],
+    "itins": [
+      ["4–5 Days", "Kumano Nakahechi", "Takijiri-oji → Tsugizakura → Kumano Hongū Taisha → Nachi Taisha & 133 m waterfall.", "UNESCO Dual Pilgrim"],
+      ["1–2 Days", "Nakasendō Classic", "Walk stone cobbles from Magome over Magome Pass into car-free timbered Tsumago.", "8 km · gentle"],
+      ["2 Days", "Mount Fuji Yoshida", "5th Station (2,305 m) → hut sleep → pre-dawn crater rim sunrise → Five Lakes onsen.", "Jul–early Sep only"],
+      ["Day Walk", "Yoshino Cherry Ridge", "Climb historic temple ridges coated in 30,000 yamazakura mountain cherry trees (April).", "9 km · cultural"]
+    ],
+    "wl_box_h": "Forest spirits & Japanese serows",
+    "wl_box_p": "Quiet dawn walks beneath Kii cedar canopies reveal sika deer, elusive Japanese serows (goat-antelopes), copper pheasants and bright kingfishers flashing over clear boulder streams.",
+    "rules": [["Respect Fuji season", "Climbing outside the official Jul–Sep window risks severe icing and closed mountain huts."], ["Carry bell for bears", "Wear a small bear bell in quiet forested Nagano and Kii valleys."], ["Remove shoes indoors", "Always swap to provided indoor slippers inside shrines, ryokan and bathhouses."], ["Pack out waste", "Public bins are rare along rural trails — carry a small rubbish zip bag back to your inn."], ["Check onsen etiquette", "Wash thoroughly seated before entering communal hot spring water; towels stay out."], ["Reserve rural inns", "Mountain minshuku guesthouses cook meals to headcount — book weeks ahead."]],
+    "sos": [["110", "Japan police"], ["119", "Fire & ambulance"], ["JMA", "Volcano & typhoon advisories"]],
+    "back_h": "Cedar stairs.<br>Silent shrines.", "back_s": "575 sacred trail tracks across Kumano, Nakasendō and Fuji. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "peru-inca-andes": {
+    "shelf": "crossings", "no": "07", "title": "Inca & Andean Trails", "short": "Peru",
+    "cover_style": "peru", "kicker": "Sacred Paths · No. 07 · Cusco & Cordillera Blanca",
+    "deck": "Granite Inca highways, turquoise glacier lagoons and 6,000-metre Andean walls.",
+    "ed_h": "Stone roads built into the clouds",
+    "ed_p1": "Nowhere on Earth do high-altitude trekking and ancient engineering fuse more dramatically than Peru’s Andes: hand-fitted Inca flagstones dropping past orchids into Machu Picchu, and jagged glaciated horizons above Huaraz.",
+    "ed_p2": "Built on 239 real Postgres trail tracks spanning Cusco and Cordillera Blanca, this 19-page guide lays out Salkantay, Ausangate, the Classic Inca Trail and high-Andes acclimatisation.",
+    "kpis": [["239", "Andean GPS tracks"], ["4,600 m", "Salkantay Pass"], ["5,000+ m", "Ausangate high cols"], ["6,768 m", "Huascarán peak"], ["May–Sep", "dry Andean winter"], ["4–8 d", "circuit durations"]],
+    "seasons": [0,0,0,1,2,2,2,2,2,1,0,0],
+    "champ_h": "Three days in Cusco before any pass",
+    "champ_p": "Cusco sits at 3,400 m — spending 48–72 hours exploring Sacsayhuamán and the Sacred Valley lets blood chemistry adapt smoothly before tackling Dead Woman’s Pass or Salkantay.",
+    "chapters": [
+      ["Classic Inca Trail", "Chapter 01 · Machu Picchu approach"],
+      ["Salkantay & Humantay", "Chapter 02 · Ice to cloud forest"],
+      ["Ausangate & Rainbow", "Chapter 03 · High alpaca circuit"],
+      ["Cordillera Blanca", "Chapter 04 · Huaraz glacier lakes"]
+    ],
+    "heroes": [
+      ["Machu Picchu", "2,430 m · Cloud-forest citadel"],
+      ["Salkantay Pass", "4,600 m · Below glaciated Apu"],
+      ["Laguna 69", "4,600 m · Electric glacier basin"],
+      ["Ausangate Peak", "6,384 m · Sacred Cusco massif"]
+    ],
+    "culture": [
+      ["Qhapaq Ñan", "The Inca Empire linked 40,000 km of stone roads across deserts, cloud forests and snow passes without wheels or iron tools."],
+      ["Quechua communities", "High-altitude weavers around Ausangate and Sacred Valley preserve natural cochineal dyes and alpaca herding traditions."],
+      ["Fair porter welfare", "Verify operators limit porter loads, supply warm tents/sleeping pads and pay transparent wages on regulated Inca Trail permits."],
+      ["Coca tea & altitude", "Locals sip mate de coca for mild fatigue — helpful comfort, though true acclimatisation still requires slow ascent."]
+    ],
+    "itins": [
+      ["4 Days", "Classic Inca Trail", "Km 82 → Wayllabamba → Dead Woman’s Pass (4,215 m) → Wiñay Wayna → Sun Gate sunrise.", "Book permits 6 mo ahead"],
+      ["5 Days", "Salkantay Traverse", "Humantay turquoise lake → Salkantay Pass (4,600 m) → coffee farms → Aguas Calientes.", "No permit cap"],
+      ["5 Days", "Ausangate Circuit", "Remote high-pass loop past red ridges, hot springs and grazing llama herds above 4,500 m.", "Best wild Andes feel"],
+      ["Day Classic", "Laguna 69 (Huaraz)", "High-altitude glacier lake hike directly beneath Chacraraju’s fluted white ice wall.", "14 km RT · 4,600 m"]
+    ],
+    "wl_box_h": "Condors, vicuñas & spectacled bears",
+    "wl_box_p": "Scan steep rock amphitheatres for Andean condors riding morning thermals, wild vicuñas on windswept puna grass, fluffy vizcachas and rare spectacled bears in humid cloud-forest ravines.",
+    "rules": [["Book Inca Trail early", "Daily permit quotas (500 including crew) sell out 5–6 months prior; closed every February."], ["Acclimatise first", "Never drive straight from sea-level Lima onto 4,600 m passes — stage in Cusco or Huaraz."], ["Guard against UV", "Equatorial altitude doubles UV intensity; SPF 50+, hat and Cat 4 eyewear are vital."], ["Bring soles cash", "Small villages and park gates rarely accept foreign cards."], ["Pack rain shell", "Even dry-season afternoons along cloud-forest ridges turn damp and misty."], ["Respect ruins", "Stay off ancient stonework and follow guided directional circuits inside Machu Picchu."]],
+    "sos": [["105", "Peru police emergency"], ["106", "SAMU medical ambulance"], ["SERNANP", "National park ranger stations"]],
+    "back_h": "Granite roads.<br>Glacier skies.", "back_s": "239 real Andean GPS tracks across Cusco and Huaraz. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "bhutan-dragon-paths": {
+    "shelf": "crossings", "no": "08", "title": "Bhutan: Dragon Paths", "short": "Bhutan",
+    "cover_style": "bhutan", "kicker": "Sacred Paths · No. 08 · Eastern Himalaya",
+    "deck": "Cliffside monasteries, blue-pine yak ridges and uncrowded Himalayan passes.",
+    "ed_h": "Walking through a living monastery",
+    "ed_p1": "Measured by Gross National Happiness and protected under strict constitutional forest cover, Bhutan preserves trails where fluttering prayer flags cross glacial yak meadows without a single commercial lodge in sight.",
+    "ed_p2": "Mapped from 99 real Postgres GPS tracks across Paro, Thimphu and Punakha, this 19-page guide covers Tiger’s Nest, the Druk Path, Jomolhari Base Camp and monastic etiquette.",
+    "kpis": [["99", "Bhutan GPS tracks"], ["3,120 m", "Paro Taktsang cliff"], ["4,235 m", "Druk Path high pass"], ["7,326 m", "Jomolhari peak"], ["Oct–Nov · Mar–May", "crisp valley views"], ["5–9 d", "classic treks"]],
+    "seasons": [1,1,2,2,2,0,0,0,1,2,2,1],
+    "champ_h": "Zero peak-climbing above 6,000 m",
+    "champ_p": "Out of respect for sacred mountain deities, Bhutan permanently banned mountaineering above 6,000 m — keeping summits like Gangkhar Puensum unclimbed and pristine forever.",
+    "chapters": [
+      ["Paro & Tiger’s Nest", "Chapter 01 · Cliffside sanctuaries"],
+      ["Druk Path High Ridge", "Chapter 02 · Lakes & dzongs"],
+      ["Jomolhari Base Camp", "Chapter 03 · Yak pastures"],
+      ["Punakha & Dochula", "Chapter 04 · 108 chortens"]
+    ],
+    "heroes": [
+      ["Paro Taktsang", "3,120 m · Iconic cliffside monastery"],
+      ["Dochula Pass", "3,100 m · 108 memorial chortens"],
+      ["Punakha Dzong", "River-fork fortress monastery"],
+      ["Jomolhari Range", "7,326 m · Sacred western frontier"]
+    ],
+    "culture": [
+      ["Dzong architecture", "Massive whitewashed mud-and-timber fortresses serve both civic administration and monastic colleges without using a single iron nail."],
+      ["Ema datshi warmth", "Bhutan’s fiery national dish of chillies and melted yak cheese pairs perfectly with red rice after misty ridge descents."],
+      ["Sustainable fee", "All visitors contribute to Bhutan’s Sustainable Development Fee supporting free healthcare, education and 70% forest conservation."],
+      ["Respect the clockwise rule", "Always pass chortens, mani walls and prayer wheels keeping them on your right hand."]
+    ],
+    "itins": [
+      ["Day Icon", "Paro Taktsang (Tiger’s Nest)", "Start 07:00 through blue pines past prayer wheels to the sheer cliff monastery café and main shrine.", "6 km RT · +900 m"],
+      ["5 Days", "Druk Path Trek", "Link Paro Valley across alpine trout lakes and Jimilang Tsho straight down into Thimphu.", "Max 4,235 m"],
+      ["7–8 Days", "Jomolhari Base Camp", "Follow Paro Chhu river up yak pastures to Jangothang camp right below Jomolhari’s north wall.", "Moderate–Hard"],
+      ["Cultural Day", "Dochula & Punakha", "Dawn snow-peak panorama from 108 chortens, followed by Chimi Lhakhang rice-terrace walk.", "Easy valley day"]
+    ],
+    "wl_box_h": "Takins, red pandas & black-necked cranes",
+    "wl_box_p": "Bhutan’s intact cloud forests shelter the bizarre national animal — the Bhutan takin — alongside endangered red pandas, golden langurs, Himalayan monals and wintering black-necked cranes in Phobjikha Valley.",
+    "rules": [["Guided travel required", "Arrange visas, licensed Bhutanese guides and trek logistics through authorised operators."], ["Dress modestly", "Cover shoulders and knees inside dzongs and lhakhang temples; remove hats and shoes."], ["No photography inside", "Camera bans apply strictly inside sacred shrine sanctums."], ["Keep plastic out", "Use refillable bottles; Bhutan actively bans single-use plastics."], ["Respect mountain spirits", "Never throw litter into alpine lakes or climb above signed limits."], ["Watch road curves", "Allow generous drive buffers between Paro, Thimphu and Punakha."]],
+    "sos": [["113", "Bhutan police"], ["112", "Medical emergency"], ["SDF", "Guide handles all park permits"]],
+    "back_h": "Prayer flags.<br>Pristine peaks.", "back_s": "99 Bhutan GPS tracks across Paro, Druk Path and Jomolhari. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "nandi-skandagiri-hills": {
+    "shelf": "special", "no": "14", "title": "Nandi & Skandagiri Hills", "short": "Chikkaballapur",
+    "cover_style": "nandi", "kicker": "Karnataka Rock Trilogy · No. 14 · North of Bengaluru",
+    "deck": "Cloud-sea fortresses, pre-dawn granite staircases and Chikkaballapur’s 27 ridge trails.",
+    "ed_h": "Chasing cloud seas 60 km from Bengaluru",
+    "ed_p1": "An hour north of Bengaluru’s airport, the plains rise into steep granite batholiths crowned by Tipu-era stone forts: Skandagiri floating above white cloud seas, Nandi Hills glowing amber at first light, and quiet Makalidurga curving beside a railway lake.",
+    "ed_p2": "Companion volume to our Hampi & Ramanagara editions, this 19-page guide maps all 27 real Postgres GPS tracks across Chikkaballapur with dawn permits, elevation profiles and local breakfast stops.",
+    "kpis": [["27", "GPS tracks mapped"], ["1,478 m", "Nandi Hills summit"], ["1,450 m", "Skandagiri crest"], ["60 km", "north of Bengaluru"], ["Oct–Feb", "best cloud-sea months"], ["4–6 h", "half-day loops"]],
+    "seasons": [2,2,1,0,0,0,1,1,1,2,2,2],
+    "champ_h": "The winter cloud-sea window",
+    "champ_p": "Between October and January, cool night air traps low valley mist right below Skandagiri and Nandi’s 1,450 m walls — turning familiar Karnataka plains into floating islands.",
+    "chapters": [
+      ["Skandagiri & Nandi Crest", "Chapter 01 · Cloud-sea giants"],
+      ["Makalidurga & Railway Lake", "Chapter 02 · Scrub ridge climb"],
+      ["Gudibande & Avalabetta", "Chapter 03 · Fort steps & cliffs"],
+      ["Channarayana & Hidden Knolls", "Chapter 04 · Quiet granite loops"]
+    ],
+    "heroes": [
+      ["Skandagiri (Kalavara Durga)", "1,450 m · Above the winter clouds"],
+      ["Nandi Hills", "1,478 m · Tipu’s Drop & historic hill"],
+      ["Makalidurga", "1,117 m · Ridge curving over lake"],
+      ["Avalabetta", "Stepped hill & boulder cliff"]
+    ],
+    "culture": [
+      ["Bhoga Nandeeshwara", "At Nandi’s eastern base sits one of Karnataka’s finest surviving Chola-and-Nolamba temple complexes with serene stepped kalyanis."],
+      ["Gudibande fort tanks", "Built by local chieftain Byre Gowda, Gudibande’s seven concentric walls feature clever rainwater harvesting cisterns on every level."],
+      ["Cycling heritage", "Every Sunday before dawn, hundreds of Bengaluru cyclists climb Nandi’s 40 hairpin bends before sharing hot filter coffee."],
+      ["KFD permit slots", "Most hills north of BLR require advance online Karnataka Forest Department booking (Aranya Vihara) to limit weekend erosion."]
+    ],
+    "itins": [
+      ["Combo 1 · Iconic", "Skandagiri Dawn + Temple", "03:45 leave BLR → permitted Skandagiri sunrise → descent to Bhoga Nandeeshwara temple → Devanahalli breakfast.", "4 km RT · moderate"],
+      ["Combo 2 · Scenic", "Makalidurga Morning", "Drive past Doddaballapur → railway-line approach → steady boulder ridge over curved lake → coffee stop.", "5 km RT · +350 m"],
+      ["Combo 3 · Heritage", "Gudibande + Avalabetta", "Quick fort climb up Gudibande’s rainwater steps paired with breezy Avalabetta plateau viewpoints.", "Zero rush · half day"],
+      ["Combo 4 · Easy", "Nandi Loop & Tipu’s Drop", "Early weekday road/trail ascent → cool eucalyptus ridge walk → Sultanpet viewpoints.", "Best weekday morning"]
+    ],
+    "wl_box_h": "Dryland birds & shy granite wildlife",
+    "wl_box_p": "Look along scrub margins for spotted owlets, white-throated kingfishers, yellow-throated bulbuls, fan-throated lizards and occasional leopards moving quietly near Nandi’s outer foothills.",
+    "rules": [["Book online permits", "Reserve Skandagiri and Makalidurga slots on Karnataka Forest Dept portal before driving."], ["Carry real headlamps", "Night starts hit loose rock steps long before first light."], ["Start strictly early", "Heat builds sharply on bare granite by 09:30."], ["No cliff edge stunts", "Unfenced granite drops at Avalabetta and Tipu’s Drop demand safe distance."], ["Carry layers", "Pre-dawn windchill on 1,450 m summits dips to 11–13°C in December."], ["Pack out waste", "Leave zero bottles or snack wrappers around ruined fort walls."]],
+    "sos": [["112", "Karnataka emergency"], ["1926", "Forest & wildlife helpline"], ["BLR", "Chikkaballapur town clinics"]],
+    "back_h": "Cloud seas.<br>60 km north.", "back_s": "All 27 hills, forts and dawn trails across Chikkaballapur. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "badami-sandstone-cliffs": {
+    "shelf": "special", "no": "15", "title": "Badami, Pattadakal & Aihole", "short": "Badami",
+    "cover_style": "badami", "kicker": "Karnataka Rock Trilogy · No. 15 · Chalukya Country",
+    "deck": "Red sandstone canyon cliffs, 6th-century cave temples, mirror lakes and India’s classic trad crags.",
+    "ed_h": "Sandstone walls carved by kings & climbers",
+    "ed_p1": "Long before Hampi’s granite empire, the Early Chalukyas sculpted magnificent caves into glowing terracotta sandstone above Agastya Lake — creating a compact pocket canyon loved equally by historians, photographers and rock climbers.",
+    "ed_p2": "Completing our Karnataka trilogy beside Hampi and Ramanagara, this 19-page guide links cliffside fort walks, Agastya Lake light, Pattadakal’s UNESCO shrines and Aihole’s architectural birthplace.",
+    "kpis": [["6th C.", "Chalukya rock-cut caves"], ["150+", "sport & trad climbs"], ["Agastya", "mirror sandstone lake"], ["UNESCO", "Pattadakal temples"], ["Nov–Feb", "cool climbing window"], ["2–3 d", "ideal slow circuit"]],
+    "seasons": [2,2,1,0,0,0,0,1,1,1,2,2],
+    "champ_h": "Twin walls of terracotta sandstone",
+    "champ_p": "Facing each other across Agastya Lake, the South Cliff cradles four intricate cave temples while the North Fort rises through narrow rock clefts to sandstone Shivalaya bastions glowing molten orange at dusk.",
+    "chapters": [
+      ["Badami Cliffs & Caves", "Chapter 01 · South & north walls"],
+      ["Agastya Lake & Bhutanatha", "Chapter 02 · Water & reflections"],
+      ["Pattadakal & Malaprabha", "Chapter 03 · UNESCO riverside"],
+      ["Aihole & Sandstone Ridges", "Chapter 04 · Cradle of temple art"]
+    ],
+    "heroes": [
+      ["Cave Temples 1–4", "6th C. · Sculpted rock-cut sanctums"],
+      ["Bhutanatha Group", "Sandstone shrines mirrored in water"],
+      ["Badami North Fort", "Narrow cleft & cliff bastions"],
+      ["Pattadakal Complex", "UNESCO fusion of Nagara & Dravida"]
+    ],
+    "culture": [
+      ["Cradle of temple styles", "Aihole’s 120+ shrines experimented with architectural plans later perfected across South India’s greatest temples."],
+      ["Sandstone climbing", "Clean pockets, steep crimps and warm winter friction make Badami’s outer crags a beloved Indian sport-climbing pilgrimage."],
+      ["North Karnataka table", "Try crisp jolada rotti, spicy yennegayi brinjal curry, peanut chutney powder and fresh sugarcane juice after climbing."],
+      ["Malaprabha bends", "Quiet rural lanes link Badami, Banashankari, Mahakuta stepped springs and Pattadakal beside green riverside fields."]
+    ],
+    "itins": [
+      ["Day 1 · Badami Bowl", "Caves, Fort & Mirror Dusk", "07:00 North Fort cliff walk → cool midday rest → 15:00 Caves 1–4 → sunset reflections at Bhutanatha.", "Compact · all on foot"],
+      ["Day 2 · Royal Circuit", "Mahakuta, Pattadakal & Aihole", "Morning sacred tank at Mahakuta → UNESCO Pattadakal temples → afternoon wandering quiet Aihole shrines.", "35 km road loop"],
+      ["Climbers Day", "Badami Sandstone Crags", "Start early on shaded west/east faces around temple outskirts; avoid midday glare off red rock.", "Bring chalk brush & water"],
+      ["Slow Morning", "Agastya & Banashankari", "Golden-hour lake walk past washer-ghats and towering red cliffs before heading south toward Hampi.", "Pairs easily with Hampi"]
+    ],
+    "wl_box_h": "Bonnet macaques, eagles & scrub birds",
+    "wl_box_p": "Cliffs shelter cliff-nesting swifts, soaring booted eagles, painted francolins and curious bonnet macaques — keep snacks packed cleanly inside zippered daypacks.",
+    "rules": [["Respect heritage rock", "Never climb or place chalk on carved ASI cave faces or temple precincts."], ["Guard food from monkeys", "Zip backpacks securely; macaques target plastic bags immediately on cave stairs."], ["Start before heat", "Red sandstone radiates oven heat past 10:30 even in winter."], ["Wear modest attire", "Cover shoulders/knees around active shrines like Banashankari and Mahakuta."], ["Carry plenty of water", "Hydration points are sparse along the North Fort plateau loop."], ["Check crag ethics", "Respect local climbers’ access agreements on village-adjacent boulders."]],
+    "sos": [["112", "Karnataka emergency"], ["1926", "Forest & wildlife helpline"], ["BADAMI", "Direct rail on Hubballi–Solapur line"]],
+    "back_h": "Red cliffs.<br>Living stone.", "back_s": "Badami’s caves, lakes, North Fort walks and Chalukya circuits. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "himalayan-passes-india": {
+    "shelf": "special", "no": "16", "title": "High Mountain Passes", "short": "Himalayan Passes",
+    "cover_style": "passes", "kicker": "Special Edition · No. 16 · Ladakh, Spiti, Himachal & Uttarakhand",
+    "deck": "India’s loftiest wind-scoured saddles, ancient caravan roads and dramatic snowline corridors.",
+    "ed_h": "Where valleys trade air for sky",
+    "ed_p1": "Across the Indian Himalaya, passes define culture, language and monsoon boundaries: crossing Kunzum moves you from green Lahaul into dry Spiti; crossing Zoji La flips Kashmir meadows into Ladakh’s moonscape.",
+    "ed_p2": "Drawn from 1,320 Postgres trail tracks and 3,591 mapped mountain features across Ladakh, Spiti, Himachal and Garhwal, this 19-page atlas charts India’s classic motorable and trekking saddles.",
+    "kpis": [["1,283", "India passes in DB"], ["5,798 m", "Umling La (world high)"], ["5,359 m", "Khardung La"], ["4,551 m", "Kunzum La"], ["Jun–Sep", "open summer window"], ["5", "Himalayan basins"]],
+    "seasons": [0,0,0,0,1,2,2,2,2,1,0,0],
+    "champ_h": "Acclimatise before you climb high",
+    "champ_p": "Never rush from sea level onto 5,000 m passes in 48 hours. Sleep low, drink 4 litres daily and recognise early headache or dizziness immediately.",
+    "chapters": [
+      ["Ladakh & Karakoram Giants", "Chapter 01 · 5,000 m+ saddles"],
+      ["Zanskar & Suru Links", "Chapter 02 · Remote glacial roads"],
+      ["Spiti, Lahaul & Kinnaur", "Chapter 03 · Monsoon rain shadow"],
+      ["Garhwal & Classic Trek Passes", "Chapter 04 · Foot-only crossings"]
+    ],
+    "heroes": [
+      ["Umling La", "5,798 m · Changthang frontier saddle"],
+      ["Khardung La", "5,359 m · Gateway to Nubra Valley"],
+      ["Kunzum La", "4,551 m · Portal into Spiti"],
+      ["Hampta / Pin Parvati", "Dramatic green-to-desert crossings"]
+    ],
+    "culture": [
+      ["Prayer-flag rituals", "Travellers tie coloured prayer flags across pass cairns to offer gratitude and carry blessings into every wind direction."],
+      ["Ancient trade arteries", "Changthang salt, pashmina wool and silk caravans crossed these exact cols centuries before tarmac arrived."],
+      ["BRO engineering", "India’s Border Roads Organisation clears metres of avalanche snow every spring to reopen lifeline highway corridors."],
+      ["Weather reversals", "Even July afternoons can flip from blazing sun to sleet and whiteouts above 4,800 m within twenty minutes."]
+    ],
+    "itins": [
+      ["Ladakh Circuit", "Passes of the Roof", "Leh → Khardung La → Nubra → Wari La → Chang La → Pangong → Umling La (permit required).", "Acclimatise 2 nights first"],
+      ["Spiti Loop", "Shimla to Manali", "Kinnaur → Nako → Kaza → Kunzum La (4,551 m) → Chandra Tal → Atal Tunnel.", "7–9 days scenic"],
+      ["Trek Classic", "Hampta Pass Crossing", "Lush Kullu meadows over 4,270 m pass down into barren Lahaul desert.", "4–5 days"],
+      ["Alpine Dare", "Rupin & Buran Ghati", "Hanging valleys, waterfalls and snow-wall rappels linking Kinnaur to Pabbar.", "6–7 days"]
+    ],
+    "wl_box_h": "High-altitude survivors",
+    "wl_box_p": "Scan scree edges below Tanglang La and Kunzum for Himalayan marmots, woolly hares, red foxes, Tibetan wild asses (kiang) and bearded vultures riding gale-force ridge updrafts.",
+    "rules": [["Verify Inner Line Permits", "Umling La, Hanle and border corridors require online/DC permits for Indian & foreign visitors."], ["Limit pass stops", "Keep time above 5,000 m to 15–20 minutes on early acclimatisation days."], ["Check BRO status", "Verify live snow-clearance advisories after western disturbances."], ["Carry full winter kit", "Down jacket, windproof gloves and thermos stay in the daypack year-round."], ["Respect fragile tundra", "Never drive off-track onto alpine meadows or wetland basins."], ["Carry fuel & spares", "Stations disappear for 250+ km along Leh–Manali and Zanskar routes."]],
+    "sos": [["112", "National emergency"], ["1926", "Forest & mountain rescue"], ["BRO", "Highway clearance & posts"]],
+    "back_h": "Thin air.<br>Open sky.", "back_s": "India’s loftiest Himalayan passes, elevation profiles and route logistics. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "coorg-chikmagalur-coffee": {
+    "shelf": "special", "no": "17", "title": "Coorg & Chikmagalur", "short": "Coffee & Shola",
+    "cover_style": "coffee", "kicker": "Coffee, Tea & Spice · No. 17 · Malnad, Karnataka",
+    "deck": "Shade-grown Arabica estates, mist-wrapped shola peaks and Malabar spice valleys.",
+    "ed_h": "Where cloud ridges smell of roasted coffee",
+    "ed_p1": "Across Karnataka’s Malnad crest, centuries-old silver-oak canopies shelter India’s finest shade-grown coffee directly beneath sweeping grassland peaks: Mullayanagiri, Baba Budangiri, Kudremukh and Tadiandamol.",
+    "ed_p2": "Drawn from 59 real Postgres GPS tracks and 522 mapped Malnad places, this 19-page guide pairs high-ridge hikes with estate harvest calendars, shola biodiversity and roast-to-cup stops.",
+    "kpis": [["59", "Malnad GPS tracks"], ["1,930 m", "Mullayanagiri peak"], ["1,748 m", "Tadiandamol (Coorg)"], ["Nov–Feb", "coffee harvest season"], ["2,000+ mm", "monsoon rainfall"], ["3–5 d", "estate + trek trip"]],
+    "seasons": [2,2,1,1,0,0,0,1,1,2,2,2],
+    "champ_h": "Shade-grown coffee protects wildlife corridors",
+    "champ_p": "Unlike monoculture farms, traditional Indian coffee estates keep native canopy trees overhead — creating living bridges for hornbills, giant squirrels, civets and migrating birds between forest reserves.",
+    "chapters": [
+      ["Chikmagalur & Mullayanagiri", "Chapter 01 · Highest Karnataka peaks"],
+      ["Kudremukh & Shola Ridges", "Chapter 02 · Emerald grassland waves"],
+      ["Kodagu (Coorg) Summits", "Chapter 03 · Tadiandamol & Pushpagiri"],
+      ["Estates, Falls & Rivers", "Chapter 04 · Coffee, pepper & cascades"]
+    ],
+    "heroes": [
+      ["Mullayanagiri", "1,930 m · Karnataka’s rooftop ridge"],
+      ["Kudremukh Peak", "1,894 m · Rolling shola horse-head"],
+      ["Tadiandamol", "1,748 m · Coorg’s sweeping mist peak"],
+      ["Abbey & Hebbe Falls", "Estate cascades after rain"]
+    ],
+    "culture": [
+      ["Baba Budan legend", "Seventeenth-century Sufi saint Baba Budan is credited with bringing seven coffee beans from Mocha to plant these misty Chikmagalur slopes."],
+      ["White blossom weeks", "In late March/April after first pre-monsoon showers, entire hills burst snow-white with jasmine-scented coffee blossoms."],
+      ["Kodava table", "Sample pandi curry, steamed akki roti, bamboo-shoot bhaimbale and dark estate filter coffee beside wood-burning hearths."],
+      ["Harvest rhythm", "November–February brings ruby-red Arabica picking, sun-drying patios and fresh micro-lot tastings at family estates."]
+    ],
+    "itins": [
+      ["Chikmagalur · 2 Days", "Peaks & Estate Roast", "Dawn ridge hike Mullayanagiri → Baba Budangiri → afternoon estate tasting → sunset Hirekolale Lake.", "4–5 h walking daily"],
+      ["Kudremukh · 1 Day", "Classic Shola Trek", "Permitted 22 km RT forest-to-grassland trek crossing streams beneath rolling emerald crests.", "Book KFD online"],
+      ["Coorg · 2 Days", "Tadiandamol & Abbey", "Tadiandamol sunrise climb → Nalknad Palace → coffee estate stay → Madikeri viewpoint.", "Easy–Moderate"],
+      ["Slow Drive", "Pepper & Waterfalls", "Link Kalhatti, Hebbe Falls estate trail, Honnamana Kere and quiet river homestays.", "Best post-monsoon"]
+    ],
+    "wl_box_h": "Biodiversity beneath the canopy",
+    "wl_box_p": "Estate edges record Malabar giant squirrels, great hornbills, Nilgiri wood pigeons, vibrant bush frogs and drifting flocks of crimson-backed sunbirds.",
+    "rules": [["Book KFD permits", "Kudremukh, Netravathi and Pushpagiri cap daily hikers via official online booking."], ["Wear leech socks", "June–October trails require salt/gaiters and quick-dry socks across shaded streams."], ["No off-trail cuts", "Shola grasslands shelter delicate endemic orchids and ground-nesting birds."], ["Carry rain cover", "Afternoon mist drops visibility rapidly along exposed 1,800 m crests."], ["Respect estate gates", "Never walk private plantation roads without permission."], ["Support small roasters", "Buy direct single-estate Arabica & black pepper from family growers."]],
+    "sos": [["112", "Karnataka emergency"], ["1926", "Forest & wildlife helpline"], ["HUB", "Chikmagalur / Madikeri towns"]],
+    "back_h": "Mist, coffee.<br>Shola sky.", "back_s": "59 Malnad trail tracks, estate seasons and coffee-belt peaks. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "munnar-nilgiris-tea": {
+    "shelf": "special", "no": "18", "title": "Munnar, Wayanad & Nilgiris", "short": "Tea & Spice",
+    "cover_style": "tea", "kicker": "Coffee, Tea & Spice · No. 18 · Kerala & Tamil Nadu",
+    "deck": "Sculpted emerald tea ridges, cardamom cloud forests and Nilgiri tahr crags.",
+    "ed_h": "Rolling green carpets at 2,000 metres",
+    "ed_p1": "From Wayanad’s spice canopies and Nilgiri blue hills to Munnar’s razor-edged tea gardens below Anamudi, the Southern Western Ghats deliver India’s lushest high-country walking.",
+    "ed_p2": "Built on 97 real Postgres GPS tracks and 335 southern-ghat places, this 19-page guide links Kolukkumalai, Chembra, Doddabetta and Coonoor with tea-flush notes and shola conservation.",
+    "kpis": [["97", "southern GPS tracks"], ["2,695 m", "Anamudi (S. India high)"], ["2,637 m", "Doddabetta peak"], ["12 yr", "Neelakurinji bloom"], ["Sep–Mar", "crisp tea-hill light"], ["4–6 d", "multi-hill circuit"]],
+    "seasons": [2,2,2,1,0,0,0,1,2,2,2,2],
+    "champ_h": "Endemic stronghold of the Nilgiri tahr",
+    "champ_p": "Eravikulam and high Anamalai crags shelter over half the world’s remaining wild Nilgiri tahr — stocky mountain goats found nowhere on Earth outside the Southern Western Ghats.",
+    "chapters": [
+      ["Munnar & High Range", "Chapter 01 · Tea & Anamudi"],
+      ["Kolukkumalai & Meesapulimala", "Chapter 02 · Border cloud ridges"],
+      ["Nilgiris & Coonoor", "Chapter 03 · Blue hills & rail"],
+      ["Wayanad & Spice Forests", "Chapter 04 · Cardamom & mist"]
+    ],
+    "heroes": [
+      ["Meesapulimala", "2,640 m · Eight rolling cloud crests"],
+      ["Kolukkumalai", "2,160 m · World’s highest organic tea"],
+      ["Chembra Peak", "2,100 m · Heart-shaped sky tarn"],
+      ["Nilgiri Hills", "Toy train & blue-gum ridges"]
+    ],
+    "culture": [
+      ["Orthodox vs CTC tea", "Tour heritage colonial factories at Kolukkumalai and Coonoor to watch withering, rolling, oxidation and single-estate tasting."],
+      ["Cardamom shade", "Deep inside Idukki’s cloud forest, green cardamom thrives strictly beneath tall native canopy — spice farming that needs healthy forest."],
+      ["Nilgiri Mountain Railway", "UNESCO-listed blue rack-and-pinion steam train winds past Coonoor tea gardens and stone viaducts from Mettupalayam to Ooty."],
+      ["Neelakurinji blooms", "Once every twelve years, Strobilanthes kunthiana carpets Munnar’s grasslands in surreal purple-blue waves."]
+    ],
+    "itins": [
+      ["Munnar · 2 Days", "Tea Sunrise & Cloud Ridge", "Dawn Kolukkumalai tea ridge → factory tour → Meesapulimala (KFDC permit) or Lakshmi Hill walk.", "Crisp cool air"],
+      ["Nilgiris · 2 Days", "Coonoor & Doddabetta", "Heritage toy train → Lamb’s Rock & Dolphin’s Nose → quiet avalanche shola loop.", "Family friendly"],
+      ["Wayanad · 2 Days", "Chembra & Edakkal", "Early hike to Chembra heart-lake → prehistoric petroglyphs at Edakkal Caves.", "Moderate walking"],
+      ["Scenic Link", "Gap Road & Top Station", "Follow misty hairpin ridges between Munnar, Suryanelli and Vattavada vegetable terraces.", "Best golden hour"]
+    ],
+    "wl_box_h": "Shola–grassland islands",
+    "wl_box_p": "Patches of stunted mossy shola forest tucked inside wind-sheltered valleys shelter Nilgiri flycatchers, laughingthrushes, Malabar whistling thrushes, gaur and endangered tahr.",
+    "rules": [["Check breeding closures", "Eravikulam closes roughly Feb–Mar for Nilgiri tahr calving; confirm dates first."], ["Permits for Meesapulimala", "Book KFDC slots directly ahead of weekends."], ["Carry light fleece", "Munnar mornings at 1,800–2,200 m drop sharply to 8–12°C."], ["Stay off tea bushes", "Walk established estate roads and footpaths only."], ["Avoid single-use plastic", "Strict eco-checkposts operate across Nilgiris and Munnar."], ["Respect wild elephants", "Never stop vehicles close to roadside herds after dusk."]],
+    "sos": [["112", "National emergency"], ["1926", "Forest & wildlife helpline"], ["KFDC", "Munnar official trek desk"]],
+    "back_h": "Emerald waves.<br>Single-estate mist.", "back_s": "97 tea-hill trails, cloud ridges and southern-ghat ecology. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "dark-sky-deserts-india": {
+    "shelf": "special", "no": "19", "title": "Dark Skies & Deserts", "short": "Dark Skies",
+    "cover_style": "darksky", "kicker": "Special Edition · No. 19 · Ladakh, Spiti, Kutch & Thar",
+    "deck": "Bortle-1 night horizons, salt flats, cold high deserts and Milky Way trekking calendars.",
+    "ed_h": "Where the night sky outshines the ground",
+    "ed_p1": "Across India’s arid frontiers — from Hanle’s high observatory in Ladakh to the luminous white salt pans of the Great Rann of Kutch — zero humidity and minimal light pollution unveil a blazing river of stars.",
+    "ed_p2": "Drawn from 1,817 desert and high-arid trails and 5,113 mapped places, this 19-page guide pairs Bortle-class astronomy planning with cold- and hot-desert wildlife.",
+    "kpis": [["1,817", "arid & desert trails"], ["Bortle 1–2", "Hanle Dark Sky Reserve"], ["4,500 m", "Hanle altitude"], ["New Moon", "prime Milky Way window"], ["Oct–Mar", "desert season"], ["5", "star-chart regions"]],
+    "seasons": [2,2,1,1,1,1,0,0,1,2,2,2],
+    "champ_h": "Hanle: India’s first Dark Sky Reserve",
+    "champ_p": "Encircling the Indian Astronomical Observatory at 4,500 m, Hanle enforces warm shielded village lighting and zero skyglow — making naked-eye zodiacal light and the Milky Way core unforgettable.",
+    "chapters": [
+      ["Hanle & Changthang Cold Desert", "Chapter 01 · Bortle-1 high sky"],
+      ["Spiti Valley & Pin Cold Arid", "Chapter 02 · High monastery skies"],
+      ["Great & Little Rann of Kutch", "Chapter 03 · White salt horizons"],
+      ["Thar, Sam & Jaisalmer", "Chapter 04 · Golden dunes & forts"]
+    ],
+    "heroes": [
+      ["Hanle Observatory", "4,500 m · India’s premier dark sky"],
+      ["Great Rann of Kutch", "Endless white salt crust"],
+      ["Spiti Night Horizon", "Key Monastery under stars"],
+      ["Thar Golden Dunes", "Wind-carved desert ridges"]
+    ],
+    "culture": [
+      ["Red-light etiquette", "Protect night vision for fellow stargazers and local wildlife — switch headlamps strictly to red mode around viewing spots."],
+      ["Milky Way core window", "The bright galactic centre rises cleanly above the southern horizon between March and September (pre-dawn spring, evening autumn)."],
+      ["Desert astronomy heritage", "Combine star-filled desert nights with Jaipur’s historic Jantar Mantar sundials and Hanle’s modern gamma-ray telescopes."],
+      ["Warm chai under stars", "Sub-zero nights hit both Hanle (−15°C) and the winter Thar (5°C) — bring layered wool and a vacuum flask."]
+    ],
+    "itins": [
+      ["Ladakh · 3 Nights", "Hanle Dark Sky Circuit", "Leh → Pangong → Hanle Dark Sky Reserve → Umling La day drive → Tso Moriri mirror camp.", "Time for New Moon"],
+      ["Gujarat · 2 Nights", "White Rann & Dholavira", "Harappan ruins of Dholavira → road to heaven salt flat → stargazing far from festival tents.", "Nov–Feb peak"],
+      ["Rajasthan · 2 Nights", "Deep Thar Beyond Sam", "Skip loud tourist dunes for quiet Desert National Park edges & Khuri dusk walks.", "Winter crispness"],
+      ["Spiti · 3 Nights", "Kaza, Langza & Kibber", "Fossil village Langza silhouette → Key Monastery sky → Pin Valley solitude.", "May–Oct open"]
+    ],
+    "wl_box_h": "Nocturnal specialists of the arid belt",
+    "wl_box_p": "Dusk awakens desert foxes, Indian wild asses (khur) across the Rann, blackbuck, chinkara, soaring steppe eagles and silent owls patrolling open salt pans and cold steppes.",
+    "rules": [["Check moon phase", "Book stargazing trips within 3 days of New Moon for deepest Milky Way contrast."], ["Use red headlamp mode", "White LED flashes ruin human dark adaptation for 20+ minutes."], ["Respect sensitive wildlife", "Never spotlight foxes, bustards or wild asses at night."], ["Layer for dry cold", "Desert temperatures plummet 20–25°C within two hours after sunset."], ["Verify border permits", "Hanle and outer Rann zones require advance permits."], ["Pack backup power", "Cold desert nights drain camera & phone batteries at double speed."]],
+    "sos": [["112", "National emergency"], ["1926", "Desert sanctuary helpline"], ["IAO", "Hanle reserve guidelines"]],
+    "back_h": "Bortle one.<br>Infinite horizon.", "back_s": "Dark-sky deserts, Milky Way timing and high-arid trails across India. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "meghalaya-root-bridges": {
+    "shelf": "special", "no": "20", "title": "Meghalaya: Root Bridges", "short": "Meghalaya",
+    "cover_style": "meghalaya", "kicker": "Monsoon & Cloud Forest · No. 20 · Northeast India",
+    "deck": "Living Ficus elastica bridges, deep limestone canyons and the wettest plateaus on Earth.",
+    "ed_h": "Architecture grown by patience & rain",
+    "ed_p1": "Beneath the relentless clouds of Sohra (Cherrapunji) and Mawsynram, Khasi and Jaintia communities weave living rubber-fig roots across raging canyons over 30–50 years — crafting bridges that grow stronger with every monsoon.",
+    "ed_p2": "Mapped from 34 real Postgres GPS tracks and 128 Khasi–Jaintia landmarks, this 19-page edition unites Nongriat, Mawryngkhang’s bamboo skywalk, Laitlum Canyon and Umngot’s glass-clear river.",
+    "kpis": [["34", "Meghalaya GPS tracks"], ["11,872 mm", "annual Mawsynram rain"], ["3,500", "steps to Nongriat"], ["100+ yr", "living bridge lifespan"], ["Oct–Apr", "clear canyon skies"], ["4–6 d", "ideal state loop"]],
+    "seasons": [2,2,2,1,0,0,0,0,1,2,2,2],
+    "champ_h": "Living engineering stronger than steel",
+    "champ_p": "Traditional steel cables rust within a decade under 11 metres of annual rain; trained Ficus elastica roots anchor deep into canyon walls and thicken dynamically over generations.",
+    "chapters": [
+      ["Nongriat & Double Decker", "Chapter 01 · Living root icon"],
+      ["Sohra Plateaus & Falls", "Chapter 02 · Nohkalikai & Seven Sisters"],
+      ["Mawryngkhang & Laitlum", "Chapter 03 · Bamboo skywalk & cliffs"],
+      ["Dawki, Umngot & Jaintia", "Chapter 04 · Crystal rivers & caves"]
+    ],
+    "heroes": [
+      ["Umshiang Double Decker", "Two-tier living Ficus bridge"],
+      ["Nohkalikai Falls", "340 m · India’s tallest plunge fall"],
+      ["Umngot River (Dawki)", "Glass-clear emerald water"],
+      ["Laitlum Canyons", "Sweeping cloud-filled gorge"]
+    ],
+    "culture": [
+      ["Matrilineal Khasi heritage", "Property and lineage pass through the youngest daughter (khadduh), shaping proud, community-led village stewardship."],
+      ["Sacred groves (Law Kyntang)", "Ancient forests like Mawphlang remain untouched by strict taboo — not a single leaf or twig leaves the sacred grove."],
+      ["Bamboo skywalk", "Mawryngkhang’s towering hand-lashed bamboo trail clings safely along vertical sandstone canyon walls in East Khasi Hills."],
+      ["Jadoh & smoked tea", "Warm rice cooked with pork/lentils, sesame chutney and local Lakadong turmeric spice recharge tired legs after 3,500 steps."]
+    ],
+    "itins": [
+      ["Day 1–2", "Nongriat & Rainbow Falls", "Descend 3,500 steps from Tyrna → stay overnight in Nongriat homestay → dawn hike to Rainbow Falls.", "Leave heavy pack in Sohra"],
+      ["Day 3", "Sohra Waterfalls & Caves", "Nohkalikai cliff rim → Mawsmai / Arwah limestone caves → Dainthlen cascade.", "Post-monsoon clarity"],
+      ["Day 4", "Laitlum & Mawryngkhang", "Early mist over Laitlum Canyon → exhilarating bamboo skywalk trail above roaring stream.", "Zero fear of heights!"],
+      ["Day 5", "Shnongpdeng & Umngot", "Crystal boating & cliff swims upriver from busy Dawki border town.", "Peak clarity Nov–Feb"]
+    ],
+    "wl_box_h": "Cloud-forest life & cave wonders",
+    "wl_box_p": "Protected Khasi groves shelter vibrant orchids, carnivorous pitcher plants (Nepenthes khasiana), barking deer, flying squirrels and dozens of endemic monsoon amphibians.",
+    "rules": [["Travel light to Nongriat", "Carry a small overnight backpack; climbing 3,500 wet steps back up demands light knees."], ["Start before 07:30", "Beats humid heat and peak day-tripper crowds on the Double Decker."], ["Never swim in flash floods", "Check upstream clouds before dipping in plunge pools."], ["Respect Mawphlang rules", "Take nothing out of sacred groves — not even pebbles or fallen leaves."], ["Footwear grip essential", "Wet mossy stone stairs turn slippery even in dry season."], ["Book local guides", "Khasi village guides enrich every root-bridge & cave walk."]],
+    "sos": [["112", "Meghalaya emergency"], ["1926", "Forest & wildlife helpline"], ["SHL", "Shillong main hospitals"]],
+    "back_h": "Grown by rain.<br>Built to last.", "back_s": "Living root bridges, bamboo skywalks and Meghalaya canyon tracks. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "monsoon-western-ghats": {
+    "shelf": "special", "no": "21", "title": "Monsoon Western Ghats", "short": "Monsoon Ghats",
+    "cover_style": "monsoon", "kicker": "Monsoon & Cloud Forest · No. 21 · Sahyadri Escarpment",
+    "deck": "Cloud-drenched dark forests, roaring seasonal cascades and Kaas Plateau’s wildflower blooms.",
+    "ed_h": "When the Sahyadri wall turns electric green",
+    "ed_p1": "Between June and September, the southwest monsoon slams straight into the 1,600-km Western Ghats wall — waking thousands of ephemeral waterfalls, shrouding ridges in flying silver mist and carpets of endemic blooms.",
+    "ed_p2": "Drawn from 624 real Postgres Sahyadri trails and 449 landmarks, this 19-page monsoon almanac covers Andharban, Devkund, Kaas Plateau, Malshej and safe wet-season hill craft.",
+    "kpis": [["624", "Sahyadri GPS tracks"], ["3,500+ mm", "crest rainfall"], ["850+", "Kaas bloom species"], ["Jun–Sep", "peak cloud season"], ["Sep–Oct", "wildflower carpet"], ["1–2 d", "weekend range"]],
+    "seasons": [0,0,0,0,0,2,2,2,2,2,1,0],
+    "champ_h": "Andharban: walking the dark cloud forest",
+    "champ_p": "True to its Marathi name (“Dark Forest”), Andharban descends quietly beneath dense evergreen canopy flanked by valley-drop waterfalls — one of India’s purest atmospheric monsoon walks.",
+    "chapters": [
+      ["Andharban & Tamhini Mist", "Chapter 01 · Cloud-forest trails"],
+      ["Kaas Plateau & Blooms", "Chapter 02 · UNESCO wildflower table"],
+      ["Malshej, Harishchandra & Forts", "Chapter 03 · Dramatic cliff drops"],
+      ["Devkund & Monsoon Cascades", "Chapter 04 · Plunge falls & valleys"]
+    ],
+    "heroes": [
+      ["Kaas Plateau", "UNESCO laterite bloom sea (Sep)"],
+      ["Malshej Ghat", "Mist-veiled Konkan drop"],
+      ["Harishchandragad", "Konkankada cliff overhang"],
+      ["Tamhini & Devkund", "Emerald gorge & turquoise pool"]
+    ],
+    "culture": [
+      ["Bloom calendar", "Late August to mid-October transforms Satara’s rocky Kaas tableland into pastel pinks and purples of Smithia, balsams and ground orchids."],
+      ["Reverse waterfalls", "Strong Sahyadri updrafts push cascading water straight back into the sky at Malshej and Nanemachi cliff edges."],
+      ["Kanda bhaji & chai", "No monsoon hike finishes without steaming onion fritters and ginger-cardamom chai at misty ghat tapris."],
+      ["Frog chorus nights", "Monsoon rain triggers extraordinary biodiversity: dancing frogs, golden-backed bush frogs and glowing bioluminescent fungi."]
+    ],
+    "itins": [
+      ["Day Walk · Classic", "Andharban Traverse", "Pimpri Dam start → misty canopy descent past Kundalika valley views → Bhira Dam finish.", "13 km · point-to-point"],
+      ["September Special", "Kaas + Thoseghar Falls", "Online-booked morning walk across blooming Kaas Plateau paired with towering Thoseghar cascade.", "Easy · photography"],
+      ["Fort Epic", "Harishchandragad", "Khireshwar or Pachnai route up to Konkankada overhang — camp or day hike with guide.", "Moderate–Hard"],
+      ["Easy Mist", "Malshej & Kalu Falls", "Scenic ghat drive with short viewpoints above towering valley curtains.", "Beginner friendly"]
+    ],
+    "wl_box_h": "Endemic amphibians & Malabar giants",
+    "wl_box_p": "Rain-soaked forests burst with endemic Sahyadri bush frogs, gliding frogs, Malabar giant squirrels, pit vipers and dazzling monsoonal swallowtail butterflies.",
+    "rules": [["Respect stream surges", "Never cross waist-deep brown flash currents — wait patiently for levels to drop."], ["Book Kaas online", "Satara forest caps daily visitors during peak September bloom."], ["Double-bag electronics", "Carry dry sacks + zip-locks inside your rain-covered pack."], ["Choose grippy soles", "Wet volcanic basalt grows treacherous green moss fast."], ["Skip cliff edges in fog", "Keep 3 m back from wet Konkankada and Malshej drops."], ["Zero plastic litter", "Pack all tea cups and rain-ponchos back to base."]],
+    "sos": [["112", "Maharashtra emergency"], ["1926", "Forest & wildlife helpline"], ["SAH", "Local ghat rescue teams"]],
+    "back_h": "Fly with the clouds.<br>Walk the green wall.", "back_s": "624 Sahyadri trails, monsoon waterfalls and bloom guides. Free, no sign-up.",
+    "url_path": "/trails/"
+  },
+  "weird-extreme-india": {
+    "shelf": "special", "no": "22", "title": "Weird & Extreme India", "short": "Weird India",
+    "cover_style": "weird", "kicker": "Collector's Edition · No. 22 · Geological Curiosities",
+    "deck": "Meteorite crater lakes, floating islands, marble canyons, mud volcanoes & basalt columns.",
+    "ed_h": "India’s strangest geology, mapped",
+    "ed_p1": "Beyond Himalayan peaks and palm beaches lies a wonderfully bizarre geological atlas: a 50,000-year-old hypervelocity meteorite crater filled with emerald soda water, volcanic mud domes bubbling in mangroves, and islands made of floating weeds.",
+    "ed_p2": "Curated across the entire subcontinent as a playful vintage field-science specimen book, this 19-page edition pinpoints India’s most extraordinary geological anomalies — with real trail context and visiting seasons.",
+    "kpis": [["12", "geological anomalies"], ["50,000 yr", "Lonar crater age"], ["100 m", "Gandikota gorge wall"], ["Hexagonal", "St. Mary’s basalt"], ["40+ km²", "Loktak phumdi lake"], ["Oct–Mar", "best all-India window"]],
+    "seasons": [2,2,1,0,0,0,0,1,1,2,2,2],
+    "champ_h": "Lonar: Earth’s basalt meteorite crater",
+    "champ_p": "Formed when a roaring asteroid smashed straight into Deccan volcanic basalt ~50,000 years ago, Lonar’s 1.8-km ring holds alkaline-saline water unlike any other lake in India — occasionally blooming flamingo pink.",
+    "chapters": [
+      ["Craters, Columns & Canyons", "Chapter 01 · Violent geology"],
+      ["Floating Lakes & Mud Domes", "Chapter 02 · Living water & gas"],
+      ["Gorges, Badlands & Rocks", "Chapter 03 · Sculpted earth"],
+      ["Mirages, Spits & Deserts", "Chapter 04 · Edge-of-map wonders"]
+    ],
+    "heroes": [
+      ["Lonar Crater Lake", "1.8 km wide · Meteorite impact ring"],
+      ["Gandikota Canyon", "Pennar River’s red granite gorge"],
+      ["Bhedaghat Marble Rocks", "White magnesium gorge on Narmada"],
+      ["Loktak Floating Islands", "Phumdi ring ecosystem · Manipur"]
+    ],
+    "culture": [
+      ["Columnar lava geometry", "St. Mary’s Islands off Malpe preserve hexagonal rhyolitic columns fractured as Madagascar tore away from India 88 million years ago."],
+      ["Living phumdi rings", "Manipur’s Keibul Lamjao is the world’s only floating national park — sheltering the endangered brow-antlered sangai deer."],
+      ["Magnetic illusion", "Ladakh’s Magnetic Hill uses an optical horizon trick (gravity hill) where a gentle downhill slope convincingly looks uphill."],
+      ["Ghost spit of Rama’s Bridge", "Cyclone-battered Dhanushkodi stretches into turquoise meeting seas between the Bay of Bengal and Indian Ocean."]
+    ],
+    "itins": [
+      ["Deccan Trio", "Lonar + Ajanta + Ellora", "Pair basalt meteorite crater rim walk with neighbouring rock-cut UNESCO masterpieces.", "3 days · Maharashtra"],
+      ["Southern Wonders", "Gandikota + Belum Caves", "Sunset over Pennar canyon walls + deep karst underground caverns in Andhra Pradesh.", "2 days · easy"],
+      ["Central Gorge", "Bhedaghat + Dhuandhar", "Moonlit boat glide between towering white marble cliffs beside roaring Narmada mist.", "1–2 days · MP"],
+      ["Island Curious", "St. Mary’s + Udupi Coast", "Morning boat ride onto geometric volcanic basalt stacks off Malpe beach.", "Half day · Karnataka"]
+    ],
+    "wl_box_h": "Rare habitats created by odd geology",
+    "wl_box_p": "Bizarre landforms foster bizarre life: alkaline bacteria feeding flamingos at Lonar, endangered sangai deer balancing on floating Loktak mats, and gharials patrolling carved Chambal ravines.",
+    "rules": [["Respect crater ecology", "Never disturb Lonar’s alkaline shoreline mud or ancient lakeside temples."], ["Check island ferry hours", "St. Mary’s boat access closes strictly during monsoon swells (May–Sep)."], ["Watch canyon ledges", "Gandikota’s sheer drops have zero guardrails — keep safe margin in wind."], ["Stay with forest guides", "Baratang mud volcanoes and Chambal boat safaris require licensed guides."], ["No rock hammering", "Basalt columns and fossil sites are irreplaceable geological heritage."], ["Best light windows", "Canyons and marble gorges shine brightest at dawn and late golden hour."]],
+    "sos": [["112", "National emergency"], ["1926", "Forest & wildlife helpline"], ["GSI", "Geo-heritage conservation sites"]],
+    "back_h": "Strange earth.<br>Real maps.", "back_s": "India’s craters, floating lakes, basalt islands and canyons. Free, no sign-up.",
+    "url_path": "/trails/"
+  }
+}
