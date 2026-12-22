@@ -824,7 +824,7 @@ CODE_PREFIX = re.compile(r"^(EST|ET|MT|TR)\s?\d+[a-z]?\s*[:\-–]\s*", re.I)
 
 # trekking companies' names are not part of a trail's name, and we don't print them
 OPERATORS = re.compile(r"\b(indiahikes|trek the himalayas|bikat adventures|thrillophilia|trekmunk|bmc trek|tth)\b\s*", re.I)
-SMALL = {"to", "of", "and", "the", "via", "from", "in", "on", "at", "ka", "ki", "ke", "se", "da", "la", "ri", "tso", "or"}
+SMALL = {"to", "of", "and", "the", "via", "from", "in", "on", "at", "ka", "ki", "ke", "se", "da", "la", "ri", "tso", "or", "a", "de", "des", "du", "del", "di", "et", "les"}
 # names that are not walks someone would choose: bits of town, farm and station, and placeholders
 NAME_BAD = re.compile(r"\b(basti|colony|campus|platform|walkaway|rice mill|cattle|foot?h?path|sarani|exclusively|private|college|school|"
                       r"hospital|apartment|layout|society|sector|phase|block|plot|gate no|ward|restricted|closed|nonaktif|descent|marshrut|hiking route$|"

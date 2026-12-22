@@ -1808,8 +1808,8 @@ PHOTOS.update({
 
 # wave 2 (wave2.py): 20 more launch editions, each its own word and layout
 DESIGNS.update({
-    "wild-water-meghalaya-rivers": vint2("GLASS", "wide", (250, 246, 236), "Wild Water · Vol. 03 · Khasi and Jaintia hills", "A river clear as glass",
-        "The Umngot at Dawki and Shnongpdeng, Krang Suri and the gorges of the west Khasi hills", layout="foot", width=170, grade="kodak", top=.75, vs_pos="bottom:62mm", vl_pos="bottom:62mm"),
+    "wild-water-meghalaya-rivers": vint2("GLASS", "wide", (250, 246, 236), "Wild Water · Vol. 03 · Meghalaya", "A river clear as glass",
+        "The Umngot at Dawki and Shnongpdeng, Krang Suri and the gorges of the west Khasi hills", layout="foot", width=170, grade="kodak", top=.75, vs_pos="bottom:62mm", vl_pos="bottom:62mm", kc="#F7F1E4"),
     "bikepacking-rajasthan-forts": vint2("THAR", "anton", (242, 182, 84), "Two Wheels · Vol. 05 · Rajasthan", "Gravel to the forts",
         "Udaipur's lake ridges, Kumbhalgarh's wall, Chittorgarh and the desert edge at Pushkar", width=150, grade="faded"),
     "roads-atlas-caravans": vint2("KASBAH", "anton", (250, 238, 214), "Ancient Roads · Vol. 06 · High Atlas", "Salt roads to the Sahara",
