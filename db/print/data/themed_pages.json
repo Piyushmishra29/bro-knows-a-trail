@@ -24585,6 +24585,10 @@
     "h": 4000,
     "caption": "Tea on the way up to Kolukkumalai"
    }
+  },
+  "cover": {
+   "head": "The high tea hills",
+   "deck": "Munnar, Kolukkumalai and the western Nilgiris, from the tea up to the shola"
   }
  },
  "dark-sky-deserts-india": {
@@ -25720,6 +25724,10 @@
    "82730": "Oct-Feb",
    "82731": "Oct-Feb",
    "83540": "Oct-Feb"
+  },
+  "cover": {
+   "head": "When the Ghats turn white",
+   "deck": "Kalsubai, Malshej, Bhimashankar and Mahabaleshwar in the green months"
   }
  },
  "japan-sacred-trails": {
@@ -26492,100 +26500,104 @@
     "h": 6000,
     "caption": "Hveradalir, Kerlingarfjöll"
    }
+  },
+  "cover": {
+   "head": "Where the ground boils",
+   "deck": "Strokkur, Hveradalir, Landmannalaugar and the long walk to Skógar"
   }
  },
  "kayak-norway-fjords": {
-  "ed_h": "The fjord by water, the hills on foot",
+  "ed_h": "Paddle low, then walk high",
   "editor": [
-   "The Nærøyfjord is about 17 km long and only 250 m wide at its narrowest. From a kayak you see the farms on the shore and the waterfalls above them. The Geirangerfjord, further north, is wider and busier. Both have been on the World Heritage List since 2005.",
-   "The routes mapped here are walks and old roads, not paddling routes. They climb the hills beside the same fjords, from Bergen north to Romsdal. For the water itself, go with a local guide or ask a kayak centre which stretch suits you and the day's wind."
+   "In a kayak you sit almost at the level of the water. The rock goes up on both sides, a farm sits on a ledge far above, and a waterfall you heard ten minutes ago comes round the corner.",
+   "The routes mapped in this book are footpaths, old roads and hill walks near the fjords. They are not paddling routes. For the water, go with a local guide, who will bring the dry gear and know the wind. Then keep a day for one of these walks."
   ],
   "chapters": [
    {
+    "title": "Nærøyfjord and Sogn",
+    "dek": "The narrow arm of the great fjord, and the old King's Road from Lærdal over the mountains."
+   },
+   {
     "title": "Geiranger and Sunnmøre",
-    "dek": "Steep walks between the Geirangerfjord and the Hjørundfjord."
+    "dek": "Waterfalls, abandoned ledge farms and steep summits straight above salt water."
    },
    {
-    "title": "Trollstigen and Romsdal",
-    "dek": "High ground around the hairpin road and the valley below it."
+    "title": "Romsdal and Trollstigen",
+    "dek": "Jagged peaks over a green river valley, and a road with eleven bends."
    },
    {
-    "title": "Inner Sognefjord and Voss",
-    "dek": "The hills above the Nærøyfjord, and the old King's Road to the east."
-   },
-   {
-    "title": "The Hills Around Bergen",
-    "dek": "Lower paths and old post roads, close to the city."
+    "title": "Bergen, Osterøy and Voss",
+    "dek": "Gentler hills and old post roads, close to the city and its islands."
    }
   ],
   "itins": [
    [
     "On the water · 1 day",
-    "Nærøyfjord from Gudvangen",
-    "Join a guided trip from Gudvangen, at the head of the fjord. Keep near the shore and well clear of the ferries. Turn back early if the wind gets up.",
+    "Nærøyfjord",
+    "Join a guided kayak trip from Gudvangen or Flåm. The guide supplies the boat, life vest and spray skirt.",
     "May to September"
    ],
    [
-    "Water and walk · 1 day",
-    "Skageflå",
-    "A boat can land you below this old farm for a very steep climb. On foot from Geiranger it takes two to four hours each way.",
+    "Farm and falls · 2 days",
+    "Geiranger",
+    "Paddle with a guide towards the Seven Sisters on one day. Walk up to Skageflå on the other.",
     "June to September"
    ],
    [
-    "Long walk · 5 days",
-    "The King's Road",
-    "About 100 km from Vang to Lærdal, on the old road over Filefjell. The high part is usually open from about 10 June to 1 October.",
+    "Old road · 5 days",
+    "Kongevegen",
+    "The King's Road runs about 100 km between Vang and Lærdal. Walk it all, or choose one restored stretch.",
     "June to September"
    ],
    [
-    "Drive and walk · 1 day",
-    "Trollstigen",
-    "Take the hairpin road and walk from the top. It is always shut in winter and can close for rockfall, so check that morning.",
-    "June to September"
+    "City and hills · 2 days",
+    "Bergen",
+    "Stay in town and take a hill path each day. It rains often here, so bring a proper jacket.",
+    "May to September"
    ]
   ],
   "culture": [
    [
-    "The post path",
-    "When ice closed the Nærøyfjord, farmers carried the mail on foot along the shore between Styvi and Bleiklindi. The path can still be walked."
+    "The first road between two cities",
+    "Kongevegen was finished in the 1790s. It was the first road for carriages between eastern and western Norway."
    ],
    [
-    "Farms on the ledges",
-    "People lived at Skageflå, some 250 m above the Geirangerfjord, until 1916. The buildings are still there."
+    "Farms on a ledge",
+    "Families lived at Skageflå until 1916. Everything they needed came up the cliff on somebody's back."
    ],
    [
-    "The Seven Sisters",
-    "Seven streams fall side by side into the Geirangerfjord. They are fullest from May to July, when the snow melts."
+    "Salmon lookouts",
+    "On the Osterfjord you can still see tall wooden stands. A man sat on top and watched for salmon to swim into the net."
    ],
    [
-    "Quieter boats",
-    "Since January 2026, passenger ships under 10,000 gross tonnes must run without emissions in the World Heritage fjords. Larger ships have until 2032."
+    "Quieter ships",
+    "Since January 2026, smaller passenger ships must run without emissions in the World Heritage fjords. The largest have until 2032."
    ]
   ],
   "rules": [
    [
-    "Wear a life jacket",
-    "Norwegian law asks for one in any boat under 8 m that is moving. That includes kayaks, canoes and paddle boards."
-   ],
-   [
     "Dress for the water",
-    "The fjord stays cold in summer. Wear a wetsuit or a drysuit even on a warm day, and learn how to get back in before you go."
+    "A fall into a fjord is cold even in July. Wear what your guide gives you, and keep the vest closed."
    ],
    [
-    "Watch the wind",
-    "Wind funnels down the side valleys and rises quickly. Ask locally in the morning and stay close to a shore where you can land."
+    "Stay off the cliffs",
+    "Rocks fall without warning. Do not stop to rest under a wall or a waterfall."
    ],
    [
-    "Give ships room",
-    "Ferries and cruise ships cannot turn quickly, and their wash breaks against the cliffs. Cross the fjord only when it is clear."
+    "Let ships see you",
+    "Ferries and cruise ships cannot turn quickly. Keep together and near the shore."
    ],
    [
     "Camp with care",
-    "You may camp on open, uncultivated land at least 150 m from the nearest lived-in house or cabin. Look for local signs that say otherwise."
+    "Stay at least 150 metres from houses, and no more than two nights in one spot."
    ],
    [
-    "Do not stop under cliffs",
-    "Stones and snow come down these walls. Take your breaks on open ground, away from fresh rock on the shore."
+    "No open fires in summer",
+    "Fires in or near woods are generally banned from 15 April to 15 September."
+   ],
+   [
+    "Wait for the snow to go",
+    "High paths can hold snow into July. Ask at the visitor centre first."
    ]
   ],
   "meta": {
@@ -26595,12 +26607,12 @@
      "length of the Nærøyfjord"
     ],
     [
-     "250 m",
-     "its narrowest point"
-    ],
-    [
      "15 km",
      "length of the Geirangerfjord"
+    ],
+    [
+     "About 250 m",
+     "Skageflå farm above the water"
     ]
    ],
    "seasons": [
@@ -26617,51 +26629,65 @@
     0,
     0
    ],
-   "back_h": "Keep to the shore.<br>Look up often.",
-   "back_s": ""
+   "back_h": "Keep to<br>the quiet side.",
+   "back_s": "Fjord days and hill paths in western Norway.",
+   "sos": [
+    [
+     "112",
+     "Police"
+    ],
+    [
+     "113",
+     "Ambulance"
+    ],
+    [
+     "120",
+     "Sea rescue"
+    ]
+   ]
   },
   "cover": {
    "head": "A paddle into the Nærøyfjord",
-   "deck": "The narrow fjord by kayak, and walks from Bergen to Geiranger and Romsdal"
+   "deck": "Guided days on the water, and footpaths from Bergen to Romsdal"
   },
   "groups": [
-   [
-    1291176,
-    1290384,
-    1289136,
-    "Danefossen"
-   ],
-   [
-    1291916,
-    1292397,
-    1292986,
-    "Alnesreset"
-   ],
    [
     1291055,
     1286907,
     1290314,
-    1289737,
     1290640
    ],
    [
+    1291176,
+    1290384,
+    1289136
+   ],
+   [
+    1291916,
+    1292397,
+    1292986
+   ],
+   [
     1288000,
+    1287507,
     1287944,
     1288491,
-    1288451,
     1288098,
-    1287507
+    1288451,
+    1287891,
+    1289737
    ]
   ],
   "names": {
-   "1291176": "Geiranger and Herdalen",
-   "1291055": "Above the Nærøyfjord",
-   "1291916": "Trollstigen Hills",
+   "1291176": "Geiranger and Herdalen path",
+   "1291055": "Nærøyfjord mountain path",
+   "1291916": "Trollstigen mountain path",
    "1286907": "Kongevegen over Filefjell",
    "1292397": "Normalveien, Romsdal",
    "1292986": "Fjelløypa, Bjorli",
-   "1289737": "Ekstrem Stien",
-   "1288000": "Christiania Postveg"
+   "1289737": "Ekstrem path",
+   "1288000": "Old Christiania post road",
+   "1287891": "Hjelle to Borgafjellet"
   },
   "drop": [
    1287891,
@@ -26690,73 +26716,95 @@
   ],
   "plates": [
    {
-    "title": "Skageflå",
-    "text": "The old farm at Skageflå stands about 250 m above the Geirangerfjord. Across the water are the Seven Sisters. People farmed this ledge until 1916, and the turf-roofed buildings are still here. The path up from the shore is very steep."
+    "title": "Boats at Fjærland",
+    "text": "Kayaks wait on the quay in this small village on an arm of the Sognefjord. The water turns pale green in summer from fine rock dust, carried down by melting glaciers. Look for a guided trip that suits your level."
    },
    {
     "title": "The Nærøyfjord",
-    "text": "The walls rise straight from the water on both sides. At its narrowest the fjord is only 250 m across, and near Bakka it is just 12 m deep. Ferries use the same channel, so paddlers keep close to the shore."
+    "text": "It is 17 km long and very narrow in places. With the Geirangerfjord it has been a World Heritage Site since 2005. Most trips on the water begin at Gudvangen or Flåm. Ferries use it too, so keep to the side."
    },
    {
-    "title": "Kayak at Fjærland",
-    "text": "Fjærland is a small village at the head of the Fjærlandsfjord, a long side arm of the Sognefjord. Boathouses line the water. On a still morning this is a gentle place to paddle, but the water stays cold all summer."
+    "title": "Out from Eidfjord",
+    "text": "This is one of the inner arms of the Hardangerfjord. Mornings are often calmer than afternoons, when wind can blow up the valley. The water stays cold all summer, so dress for a swim you did not plan."
    },
    {
-    "title": "The Hardangerfjord",
-    "text": "The Hardangerfjord lies south-east of Bergen. Its inner arms are quieter than Geiranger, with farms on the lower slopes and steep hills behind them. Low cloud often sits on the hills early in the day."
+    "title": "Across from Skageflå",
+    "text": "Skageflå is an old farm on a ledge about 250 metres above the Geirangerfjord. The Seven Sisters fall down the cliff on the other side. A steep path climbs to it from the shore, and another comes over the hill."
    }
   ],
   "photos": {
    "editor": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/22_2024_Sogn_og_Fjordane_02.jpg/1920px-22_2024_Sogn_og_Fjordane_02.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:22_2024_Sogn_og_Fjordane_02.jpg",
-    "title": "22 2024 Sogn og Fjordane 02",
-    "file_title": "File:22 2024 Sogn og Fjordane 02.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Die_Nebel_lichten_sich%2C_Morgenstimmung_am_Hardangerfjord._05.jpg/1920px-Die_Nebel_lichten_sich%2C_Morgenstimmung_am_Hardangerfjord._05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Die_Nebel_lichten_sich,_Morgenstimmung_am_Hardangerfjord._05.jpg",
+    "title": "Die Nebel lichten sich, Morgenstimmung am Hardangerfjord. 05",
+    "file_title": "File:Die Nebel lichten sich, Morgenstimmung am Hardangerfjord. 05.jpg",
+    "author": "Holger Uwe Schmitt",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4016,
+    "h": 6016,
+    "caption": "Morning mist on the Hardangerfjord"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/2024_4_Sogn_og_Fjordane_24.jpg/1920px-2024_4_Sogn_og_Fjordane_24.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2024_4_Sogn_og_Fjordane_24.jpg",
+    "title": "2024 4 Sogn og Fjordane 24",
+    "file_title": "File:2024 4 Sogn og Fjordane 24.jpg",
     "author": "Øyvind Holmstad",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 4000,
-    "h": 6000,
-    "caption": "The Aurlandsfjord from Otternes"
+    "w": 5983,
+    "h": 3989,
+    "caption": "The Nærøyfjord"
    },
-   "ch1_a": null,
    "ch1_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Hj%C3%B8rundfjord.JPG/1920px-Hj%C3%B8rundfjord.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Hj%C3%B8rundfjord.JPG",
-    "title": "Hjørundfjord",
-    "file_title": "File:Hjørundfjord.JPG",
-    "author": "Aagy",
-    "license": "CC BY-SA 3.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/2024_Sogn_og_Fjordane_80.jpg/1920px-2024_Sogn_og_Fjordane_80.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Sogn_og_Fjordane_80.jpg",
+    "title": "2024 Sogn og Fjordane 80",
+    "file_title": "File:2024 Sogn og Fjordane 80.jpg",
+    "author": "Øyvind Holmstad",
+    "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 4288,
-    "h": 2416,
-    "caption": "The Sunnmøre Alps above the Hjørundfjord"
+    "w": 5720,
+    "h": 3814,
+    "caption": "Undredal"
    },
    "ch2_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/%22Eine_beeindruckende_Passstra%C3%9Fe%22_07.jpg/1920px-%22Eine_beeindruckende_Passstra%C3%9Fe%22_07.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%22Eine_beeindruckende_Passstra%C3%9Fe%22_07.jpg",
-    "title": "\"Eine beeindruckende Passstraße\" 07",
-    "file_title": "File:\"Eine beeindruckende Passstraße\" 07.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%22Einer_der_bekanntesten_Fjorde_Norwegens%22._08.jpg/1920px-%22Einer_der_bekanntesten_Fjorde_Norwegens%22._08.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%22Einer_der_bekanntesten_Fjorde_Norwegens%22._08.jpg",
+    "title": "\"Einer der bekanntesten Fjorde Norwegens\". 08",
+    "file_title": "File:\"Einer der bekanntesten Fjorde Norwegens\". 08.jpg",
     "author": "Holger Uwe Schmitt",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
     "w": 5906,
-    "h": 3939,
-    "caption": "The hairpin road at Trollstigen"
+    "h": 3235,
+    "caption": "The Geirangerfjord"
    },
    "ch2_b": null,
-   "ch3_a": null,
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/2012-07_Trollstigen.jpg/1920px-2012-07_Trollstigen.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2012-07_Trollstigen.jpg",
+    "title": "2012-07 Trollstigen",
+    "file_title": "File:2012-07 Trollstigen.jpg",
+    "author": "Chell Hill",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4600,
+    "h": 3073,
+    "caption": "Trollstigen"
+   },
    "ch3_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/2023-07-05-Aurlandsfjord-6854.jpg/1920px-2023-07-05-Aurlandsfjord-6854.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:2023-07-05-Aurlandsfjord-6854.jpg",
-    "title": "2023-07-05-Aurlandsfjord-6854",
-    "file_title": "File:2023-07-05-Aurlandsfjord-6854.jpg",
-    "author": "Superbass",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Breitinden%2C_Trolltindene_and_Rauma_river_in_Rauma%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_May.jpg/1920px-Breitinden%2C_Trolltindene_and_Rauma_river_in_Rauma%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_May.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Breitinden,_Trolltindene_and_Rauma_river_in_Rauma,_M%C3%B8re_og_Romsdal,_Norway,_2025_May.jpg",
+    "title": "Breitinden, Trolltindene and Rauma river in Rauma, Møre og Romsdal, Norway, 2025 May",
+    "file_title": "File:Breitinden, Trolltindene and Rauma river in Rauma, Møre og Romsdal, Norway, 2025 May.jpg",
+    "author": "Ximonic (Simo Räsänen)",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 6223,
-    "h": 4149,
-    "caption": "The Aurlandsfjord from Stegastein"
+    "w": 3600,
+    "h": 2461,
+    "caption": "Trolltindene and the Rauma river"
    },
    "ch4_a": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Indre_Osterfjorden.JPG/1920px-Indre_Osterfjorden.JPG",
@@ -26768,20 +26816,20 @@
     "source": "Wikimedia Commons",
     "w": 3008,
     "h": 2000,
-    "caption": "The inner Osterfjord, north-east of Bergen"
+    "caption": "The inner Osterfjord"
    },
    "ch4_b": null,
    "hero_1": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg/1920px-7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg",
-    "title": "7 systrene frå Skageflå",
-    "file_title": "File:7 systrene frå Skageflå.jpg",
-    "author": "Zdenek Svoboda",
-    "license": "CC BY 2.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._09.jpg/1920px-%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._09.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._09.jpg",
+    "title": "\"Hier trifft der mächtige Sognefjord auf denJostedalsbreen\". 09",
+    "file_title": "File:\"Hier trifft der mächtige Sognefjord auf denJostedalsbreen\". 09.jpg",
+    "author": "Holger Uwe Schmitt",
+    "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 3008,
-    "h": 2000,
-    "caption": "The Seven Sisters from Skageflå"
+    "w": 5906,
+    "h": 3562,
+    "caption": "Kayaks at Fjærland"
    },
    "hero_2": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/2024_Sogn_og_Fjordane_72.jpg/1920px-2024_Sogn_og_Fjordane_72.jpg",
@@ -26796,30 +26844,6 @@
     "caption": "The Nærøyfjord"
    },
    "hero_3": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._06.jpg/1920px-%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._06.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._06.jpg",
-    "title": "\"Hier trifft der mächtige Sognefjord auf denJostedalsbreen\". 06",
-    "file_title": "File:\"Hier trifft der mächtige Sognefjord auf denJostedalsbreen\". 06.jpg",
-    "author": "Holger Uwe Schmitt",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 5906,
-    "h": 3937,
-    "caption": "Kayak on the Fjærlandsfjord"
-   },
-   "hero_4": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/AW_Hardangerfjord_08.jpg/1920px-AW_Hardangerfjord_08.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:AW_Hardangerfjord_08.jpg",
-    "title": "AW Hardangerfjord 08",
-    "file_title": "File:AW Hardangerfjord 08.jpg",
-    "author": "Alice Wiegand",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 3921,
-    "h": 4901,
-    "caption": "The Hardangerfjord"
-   },
-   "notes": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Kayakers_at_Eidfjorden.jpg/1920px-Kayakers_at_Eidfjorden.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Kayakers_at_Eidfjorden.jpg",
     "title": "Kayakers at Eidfjorden",
@@ -26829,32 +26853,76 @@
     "source": "Wikimedia Commons",
     "w": 4032,
     "h": 3024,
-    "caption": "Kayaks near Eidfjord, Hardanger"
+    "caption": "Kayakers near Eidfjord"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg/1920px-7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg",
+    "title": "7 systrene frå Skageflå",
+    "file_title": "File:7 systrene frå Skageflå.jpg",
+    "author": "Zdenek Svoboda",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 3008,
+    "h": 2000,
+    "caption": "Skageflå and the Seven Sisters"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Boat_Houses_-_panoramio_%281%29.jpg/1920px-Boat_Houses_-_panoramio_%281%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Boat_Houses_-_panoramio_(1).jpg",
+    "title": "Boat Houses - panoramio (1)",
+    "file_title": "File:Boat Houses - panoramio (1).jpg",
+    "author": "Kurth Brekke",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3182,
+    "h": 2049,
+    "caption": "Boathouses on the Hjørundfjord"
    },
    "go": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/17_2024_Sogn_og_Fjordane_11.jpg/1920px-17_2024_Sogn_og_Fjordane_11.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:17_2024_Sogn_og_Fjordane_11.jpg",
-    "title": "17 2024 Sogn og Fjordane 11",
-    "file_title": "File:17 2024 Sogn og Fjordane 11.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Fjord_reflections.jpg/1920px-Fjord_reflections.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fjord_reflections.jpg",
+    "title": "Fjord reflections",
+    "file_title": "File:Fjord reflections.jpg",
+    "author": "Peter",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2816,
+    "h": 1880,
+    "caption": "Still water at Fjærland"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/12_2024_Vestland_10_-_Lustrafjorden.jpg/1920px-12_2024_Vestland_10_-_Lustrafjorden.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:12_2024_Vestland_10_-_Lustrafjorden.jpg",
+    "title": "12 2024 Vestland 10 - Lustrafjorden",
+    "file_title": "File:12 2024 Vestland 10 - Lustrafjorden.jpg",
     "author": "Øyvind Holmstad",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 6000,
-    "h": 4000,
-    "caption": "Rowing boat on the Fjærlandsfjord"
-   },
-   "back": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Fjaerlandfjorden.jpg/1920px-Fjaerlandfjorden.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Fjaerlandfjorden.jpg",
-    "title": "Fjaerlandfjorden",
-    "file_title": "File:Fjaerlandfjorden.jpg",
-    "author": "User:China_Crisis",
-    "license": "CC BY-SA 2.5",
-    "source": "Wikimedia Commons",
-    "w": 2304,
-    "h": 2727,
-    "caption": "The Fjærlandsfjord"
+    "w": 3968,
+    "h": 5953,
+    "caption": "The Lustrafjord"
    }
+  },
+  "months": {
+   "1290384": "Jul-Sep",
+   "1288000": "May-Sep",
+   "1289737": "Jul-Sep",
+   "1287944": "May-Sep",
+   "1287507": "May-Sep",
+   "1291176": "Jul-Sep",
+   "1292397": "Jul-Sep",
+   "1291055": "Jul-Sep",
+   "1288491": "May-Sep",
+   "1289136": "May-Sep",
+   "1286907": "Jun-Sep",
+   "1288451": "May-Sep",
+   "1290640": "Jul-Sep",
+   "1288098": "May-Sep",
+   "1292986": "Jul-Sep",
+   "1290314": "May-Sep",
+   "1287891": "May-Sep",
+   "1291916": "Jul-Sep"
   }
  },
  "underground-alpine-karst": {
@@ -27249,6 +27317,10 @@
    "804796": "Jun-Sep",
    "804759": "Jun-Sep",
    "805001": "Jun-Sep"
+  },
+  "cover": {
+   "head": "Under the limestone",
+   "deck": "Škocjan's canyon, the castle at Predjama and the ice cave of Eisriesenwelt"
   }
  },
  "fishing-scotland-lochs": {
@@ -27604,6 +27676,10 @@
     "h": 4480,
     "caption": "Glen Coe"
    }
+  },
+  "cover": {
+   "head": "Peat water and snow",
+   "deck": "Loch Maree, Loch Tay, Glen Coe and the road to Skye"
   }
  },
  "thermal-himalaya-springs": {

@@ -76,10 +76,19 @@ def months_for(c):
     return R.snow_safe(c)
 
 
+def kind_word(t):
+    """What a place is, in one word. The map calls some caves, temples and forts peaks."""
+    k = t["kind"].split("/")[0].strip().replace("_", " ")
+    m = re.search(r"\b(cave|temple|fort)s?\b", t["name"], re.I) if k == "peak" else None
+    return m[1].lower() if m else k
+
+
 def route_note(c, i):
     """Two short sentences a walker can use, from the trail's own record."""
     bits, h = [], c.get("est_hours") or 0
     town, km = c.get("nearest_town"), c.get("nearest_town_km")
+    if town and re.search(r"petrol|\bpump\b|hospital|\bschool\b|\bshop\b|hotel|resort|toll ?plaza", town, re.I): town = None  # map junk, not a settlement
+    if town: town = re.sub(r" colony$", " Colony", town)
     if town and re.search(r"[A-Za-z]{3}", town) and town.lower() not in ("hamlet", "house", "home", "village", "building") and km is not None and km < 25:
         bits.append((f"Passes {town}." if km < .6 else f"{town} is the nearest settlement, {km:.0f} km off." if km >= 1.5 else f"Runs close by {town}."))
     if h:
@@ -300,7 +309,7 @@ class Book:
             if x["kind"] == "t":
                 f, n = facts_line(t), route_note(self.info.get(t["id"]) or {}, j)
             else:
-                f = " · ".join(z for z in ((f'{"about " if t.get("about") else ""}{t["ele_m"]:,} m' if t.get("ele_m") else ""), t["kind"].split("/")[0].strip().replace("_", " ")) if z)
+                f = " · ".join(z for z in ((f'{"about " if t.get("about") else ""}{t["ele_m"]:,} m' if t.get("ele_m") else ""), kind_word(t)) if z)
                 n = R.trim(magpages.commas(t["story"]), 150) if t.get("story") else ""
             return f'<div class="rt"><h4><em style="background:{pins[j][3]}">{start + j}</em>{E(clean(t["name"]))}</h4><p class="f">{E(f)}</p>' + (f'<p>{E(n)}</p>' if n else "") + '</div>'
         cards = [card(j, x) for j, x in enumerate(q)]
