@@ -1331,7 +1331,7 @@ def state_guide(s, trials=False):
         ("Getting there and the weather", magpages.access_page(R, name, feats, trails, 6) if feats else ""),
         ("Weekend trips", magpages.trips_page(R, name, lst, feats, api)),
         ("Into the parks", magpages.parks_page(R, name, lst)),
-        ("Along the way", magpages.places_page(R, name, trails)),
+        ("Along the way", magpages.places_page(R, name, trails, lst)),
         ("Seen from the trail", magpages.essay_page(R, name, shots)),
         ("Before you go", magpages.safety_page(R, name, safety_kind(s), r.get("country")) if safety_kind(s) else magpages.kit_page(R, name, r.get("country"))),
         ("Field notes", magpages.notes_page(R, name)),

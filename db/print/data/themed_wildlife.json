@@ -10256,22 +10256,22 @@
     "lic": "CC BY-NC"
    },
    {
-    "id": 508056,
-    "c": "Sarus Crane",
-    "s": "Antigone antigone",
+    "id": 7160,
+    "c": "Knob-billed Duck",
+    "s": "Sarkidiornis melanotos",
     "g": "Birds",
     "i": null,
-    "n": 42,
-    "park": "Mukundra Hills NP",
-    "pn": 23,
-    "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/235517741/medium.jpg",
-    "a": "(c) Maryse, some rights reserved (CC BY-NC), uploaded by Maryse",
-    "inat": "https://www.inaturalist.org/taxa/508056",
+    "n": 13,
+    "park": "Jambughoda WLS",
+    "pn": 13,
+    "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/13813083/medium.jpeg",
+    "a": "(c) copper, some rights reserved (CC BY-NC), uploaded by copper",
+    "inat": "https://www.inaturalist.org/taxa/7160",
     "h": "Wetland",
-    "m": "Feb",
+    "m": "Nov–Feb",
     "inv": false,
-    "author": "Maryse",
-    "lic": "CC BY-NC"
+    "lic": "CC BY-NC",
+    "author": "copper"
    }
   ]
  },

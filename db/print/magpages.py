@@ -108,7 +108,7 @@ def season_page(R, name, feats, lst, climate=None):
         for m in maps.best_set(x.get("best_months")):
             sc[m] += 1
     top = max(sc) or 1
-    bars = "".join(f'<td><div class="bar" style="height:{14 * v / top:.1f}mm"></div><span>{v}</span></td>' for v in sc)
+    bars = "".join(f'<td><div class="bar" style="height:{24 * v / top:.1f}mm"></div><span>{v}</span></td>' for v in sc)
     best = MONTHS[sc.index(max(sc))] if max(sc) else None
     head = "".join(f"<th>{m}</th>" for m in MONTHS)
     wet = R.SERIES.get(R.NOW.get("slug"), {}).get("country", "India") in MONSOON
@@ -116,6 +116,7 @@ def season_page(R, name, feats, lst, climate=None):
     return (f'<section class="page paper mag season">{R.runhead(name, "when to go")}'
             f'<h2 class="mh">When to go</h2>'
             f'<p class="lead">Filled squares are the good months for each trail. {"The hatched columns are the monsoon, when paths get slippery and some areas close." if wet else ""}{" Most trails here are at their best in " + best + "." if best else ""}</p>'
+            f'<style>.season table.cal:not(.bars) td{{height:{min(12.5, 132 / max(1, len(feats))):.1f}mm}}</style>'
             f'<table class="cal"><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table>'
             f'<h3 class="mh3">All {len(lst):,} trails, by month</h3>'
             f'<table class="cal bars"><tbody><tr><th>trails in season</th>{bars}</tr></tbody><tfoot><tr><th></th>{head}</tr></tfoot></table></section>')
@@ -272,7 +273,7 @@ table.cal td{height:7.4mm;background:#E2D6BB}
 table.cal td.mon{background:repeating-linear-gradient(45deg,#E2D6BB 0 .8mm,#D3C4A3 .8mm 1.6mm)}
 table.cal td.on{background:#3E4129}
 table.cal td.on.mon{background:#27708E}
-table.cal.bars td{background:none;height:20mm;vertical-align:bottom;text-align:center}
+table.cal.bars td{background:none;height:30mm!important;vertical-align:bottom;text-align:center}
 table.cal.bars .bar{background:#F2A91E;width:100%}
 table.cal.bars span{font:700 5.6pt Montserrat}
 .kcols{display:flex;gap:10mm}.kcols>div{flex:1}
@@ -285,7 +286,8 @@ ol.lnt b{display:block;font:400 11pt/1.1 Disp;text-transform:uppercase}
 .sos{margin-top:6mm;background:#B3242B;color:#F4ECD8;padding:4mm 5mm}
 .sos h3{margin:0 0 2mm;font:800 7pt Montserrat;letter-spacing:.28em;text-transform:uppercase}
 .sos p{margin:0;font:400 14pt/1.3 Disp}.sos p b{display:inline-block;width:18mm;color:#F2A91E;font-weight:400}
-.sos p.small{font:500 8pt/1.3 Archivo;margin-top:2mm}
+.kit ul.tick li{padding:2.5mm 0}.kit ol.lnt li{font-size:10.4pt;margin-bottom:4.4mm}.kit ol.lnt b{font-size:13pt}
+.sos p.small{font:500 8pt/1.3 Archivo;color:#F4ECD8!important;margin-top:2mm}
 .nhead{display:flex;gap:4mm;margin-bottom:3mm}
 .nhead span{flex:1;border-bottom:.3mm solid #241C1A;padding-top:6mm;font:700 5.6pt Montserrat;letter-spacing:.2em;text-transform:uppercase}
 .nl{height:7.6mm;border-bottom:.2mm solid #b9aa88}
@@ -327,7 +329,7 @@ def records_page(R, name, lst, feats, trails):
     if sh:
         s = min(sh, key=lambda x: x["km"])
         recs.append(("Shortest", R.fmt_km(s["km"]), s["name"]))
-    cells = "".join(f'<div class="rec"><h5>{esc(a)}</h5><b>{esc(b)}</b><p>{esc(c)}</p></div>' for a, b, c in recs[:8])
+    cells = "".join(f'<div class="rec"><h5>{esc(a)}</h5><b>{esc(b)}</b><p>{esc(c)}</p></div>' for a, b, c in recs[:len(recs) // 2 * 2][:6])  # in pairs
     n = len(lst)
     loops = sum(1 for x in lst if (x.get("route_type") or "").lower().startswith(("loop", "circular")))
     parks = sum(1 for x in lst if x.get("park"))
@@ -338,11 +340,18 @@ def records_page(R, name, lst, feats, trails):
         grades[g] = grades.get(g, 0) + 1
     facts = [(f"{loops}", "loop routes"), (f"{parks}", "inside protected areas"), (f"{permit}", "likely need a permit"),
              (f'{sum(x.get("km") or 0 for x in lst):,.0f} km', "of trail in all")]
-    frow = "".join(f'<div><b>{a}</b><span>{esc(b)}</span></div>' for a, b in facts)
+    frow = "".join(f'<div><b>{a}</b><span>{esc(b)}</span></div>' for a, b in facts if a != "0")
+    def ten(key, f):
+        seen, xs = set(), []
+        for x in sorted((x for x in lst if x.get(key)), key=lambda x: -x[key]):
+            if x["name"] not in seen: seen.add(x["name"]); xs.append(x)
+        return "".join(f'<li><b>{esc(x["name"])}</b><span>{f(x[key])}</span></li>' for x in xs[:9])
+    tops = (f'<div class="pcols tens"><div class="pk"><h3 class="mh3">The longest</h3><ul>{ten("km", R.fmt_km)}</ul></div>'
+            f'<div class="pk"><h3 class="mh3">The highest</h3><ul>{ten("max_ele", R.fmt_m)}</ul></div></div>') if n >= 12 else ""
     gl = "".join(f'<div style="flex:{v};background:{GRADE_COL.get(k, "#9b8b72")}"><span>{esc(k)} {v}</span></div>' for k, v in sorted(grades.items(), key=lambda kv: -kv[1]))
     return (f'<section class="page paper mag records">{R.runhead(name, "records")}'
             f'<h2 class="mh">The records</h2><p class="lead">The extremes among {n:,} named trails in {esc(name)}.</p>'
-            f'<div class="recs">{cells}</div><div class="frow">{frow}</div><h3 class="mh3">By grade</h3><div class="gbar">{gl}</div></section>')
+            f'<div class="recs">{cells}</div><div class="frow">{frow}</div><h3 class="mh3">By grade</h3><div class="gbar">{gl}</div>{tops}</section>')
 
 
 def month_page(R, name, lst, feats, first_feat_page):
@@ -403,7 +412,7 @@ def trips_page(R, name, lst, feats, api):
         days = "".join(f'<li><i style="background:{cols[i]}"></i><span>Day {i + 1}</span><b>{esc(x["name"])}</b>'
                        f'<em>{R.fmt_km(x.get("km"))}{" · up to " + R.fmt_m(x["max_ele"]) if x.get("max_ele") else ""} · {R.fmt_h(x.get("hours"))}'
                        f'{" · p. " + str(6 + feats.index(x)) if x in feats else ""}</em></li>' for i, x in enumerate(g))
-        title = f"Base: {base}" if base else esc(g[0].get("region") or name)
+        title = f"Near {base}" if base else esc(g[0].get("region") or name)
         blocks += f'<div class="trip"><div class="tmap">{mp}</div><div class="ttx"><h3>{esc(title)}</h3><ol>{days}</ol></div></div>'
     return (f'<section class="page paper mag trips">{R.runhead(name, "weekend trips")}'
             f'<h2 class="mh">Weekend trips</h2><p class="lead">Trails that start within 20 km of each other, so you can stay in one place and walk a different one each day.</p>{blocks}</section>')
@@ -417,7 +426,7 @@ def access_page(R, name, feats, trails, first_feat_page):
         def cl(m):
             if len(cm) == 12 and cm[m]:
                 lo, hi, rain = cm[m]
-                return f'<td class="c">{lo}–{hi}°<br><span>{rain} mm</span></td>'
+                return f'<td class="c">{round((lo + hi) / 2)}°<br><span>{rain} mm</span></td>'
             return '<td class="c">–</td>'
         town = t.get("nearest_town")
         dist = t.get("nearest_town_km")
@@ -427,13 +436,14 @@ def access_page(R, name, feats, trails, first_feat_page):
                  f'<td>{"Yes" if t.get("permit_likely") else "Not usually"}{"<br><span>" + esc(acc.get("mode")) + "</span>" if acc.get("mode") else ""}</td>'
                  f'{cl(0)}{cl(3)}{cl(6)}{cl(9)}</tr>')
     return (f'<section class="page paper mag access">{R.runhead(name, "getting there")}'
-            f'<h2 class="mh">Getting there and the weather</h2><p class="lead">The nearest village or town to each start, whether you need a permit, '
-            f'and the usual low and high temperature and rain at the start in January, April, July and October.</p>'
-            f'<table class="acc"><thead><tr><th>Trail</th><th>Nearest town</th><th>Permit</th><th>Jan</th><th>Apr</th><th>Jul</th><th>Oct</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table><p class="small">Climate: long-term monthly averages for the start point. Check the forecast before you go.</p></section>')
+            f'<h2 class="mh">Getting there and the weather</h2><p class="lead">The nearest named place to each start, whether you need a permit, '
+            f'and the average temperature and rain in January, April, July and October.</p>'
+            f'<style>table.acc td,table.acc tbody th{{padding-top:{(g := min(4.2, max(1.8, 90 / max(1, len(feats)) - 5))):.1f}mm;padding-bottom:{g:.1f}mm}}</style>'
+            f'<table class="acc"><thead><tr><th>Trail</th><th>Nearest place</th><th>Permit</th><th>Jan</th><th>Apr</th><th>Jul</th><th>Oct</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table><p class="small">Climate: long-term monthly averages (NASA POWER), worked out for a height halfway up the trail. Afternoons are warmer and nights colder. Check the forecast before you go.</p></section>')
 
 
-def parks_page(R, name, lst):
+def parks_page(R, name, lst, bare=False):
     counts = {}
     for x in lst:
         if x.get("park"):
@@ -443,6 +453,9 @@ def parks_page(R, name, lst):
     top = sorted(counts.items(), key=lambda kv: -kv[1])[:24]
     mx = top[0][1]
     rows = "".join(f'<li><b>{esc(k)}</b><span class="bar" style="width:{60 * v / mx:.1f}mm"></span><em>{v}</em></li>' for k, v in top)
+    if (len(top) <= 10) != bare: return ""  # a short list is printed on the places page instead
+    if bare: return (f'<h3 class="mh3">Into the parks</h3><p class="pnote">{sum(counts.values())} trails run through protected land. Many of these places ask for a permit or a guide.</p>'
+                     f'<ul class="plist">{rows}</ul>')
     return (f'<section class="page paper mag parks">{R.runhead(name, "protected areas")}'
             f'<h2 class="mh">Into the parks</h2><p class="lead">{sum(counts.values())} of the trails here run through national parks, '
             f'wildlife sanctuaries and reserves. Most need a permit or a forest guide, and some close in the monsoon.</p>'
@@ -463,21 +476,30 @@ def plural(kind):
     return k + "s"
 
 
-def places_page(R, name, trails):
+DULL_PLACE = __import__("re").compile(r"^(view ?-?point|waterfalls?|rapids|cave|peak|treetop|camp(site)?|top|summit|temple|spring|lake|hill|view)\b[\s,\d]*(altitude|altitute)?[\s\d]*m?$|"
+                                      r"blocked|obstacle|squeeze|dead end|\bvenue\b|parking|\bhotel\b|resort|restaurant|\btoilet|view ?point,? alt", __import__("re").I)
+
+
+def places_page(R, name, trails, lst=()):
     seen, by = set(), {}
     for t in trails.values():
         for p in (t or {}).get("places") or []:
             k = p.get("name")
-            if not k or k in seen:
+            kk = R.re.sub(r"[^a-z]+", "", (k or "").lower()).rstrip("s"); kk = "shepherdcamp" if "shepherd" in kk else kk
+            if DULL_PLACE.search(k) or not R.re.match(r"^[\u0000-\u024F\u1E00-\u1EFF\u2000-\u206F]+$", k): continue
+            if not k or kk in seen:
                 continue
-            seen.add(k)
+            seen.add(kk)
             kind = (p.get("kind") or "place").split("/")[0].strip()
             by.setdefault(kind, []).append(p)
+    park_n = len({x["park"] for x in lst if x.get("park")})
     if sum(len(v) for v in by.values()) < 4:
-        return ""
+        return parks_page(R, name, lst) if park_n > 10 else ""
+    park = parks_page(R, name, lst, bare=True)
+    room = 56 - (len(park.split("<li>")) * 2 + 4 if park else 0)
     blocks, lines = "", 0
     for kind, ps in sorted(by.items(), key=lambda kv: -len(kv[1])):
-        take = min(len(ps), 12, 56 - lines - 3)  # one page: two columns of about 28 lines
+        take = min(len(ps), 12, room - lines - 3)  # one page: two columns of about 28 lines
         if take < 2:
             break
         lines += take + 3
@@ -486,7 +508,7 @@ def places_page(R, name, trails):
         blocks += f'<div class="pk"><h3 class="mh3">{esc(plural(kind))}</h3><ul>{items}</ul></div>'
     return (f'<section class="page paper mag places">{R.runhead(name, "along the way")}'
             f'<h2 class="mh">Along the way</h2><p class="lead">Peaks, waterfalls, forts and other places you pass on the featured trails.</p>'
-            f'<div class="pcols">{blocks}</div></section>')
+            f'<style>.places .pk li{{padding:{min(3.2, max(1.2, 50 / max(1, lines))):.1f}mm 0}}</style><div class="pcols">{blocks}</div>{park}</section>')
 
 
 def essay_page(R, name, shots):
@@ -537,6 +559,7 @@ table.acc tbody th b{display:inline-block;width:7mm;color:#B3242B;font-weight:40
 table.acc td{border-bottom:.2mm solid #cdbf9f;padding:1.8mm 1.5mm;vertical-align:top}
 table.acc td span{color:#6a5b4a;font-size:6.6pt}
 table.acc td.c{text-align:center;white-space:nowrap}
+.pnote{margin:0 0 2mm;font:500 8.4pt/1.35 Archivo}.tens{margin-top:3mm}.tens .pk li b{font-weight:400;max-width:66mm}
 ul.plist{list-style:none;margin:0;padding:0}
 ul.plist li{display:flex;align-items:center;gap:3mm;padding:1.6mm 0;border-bottom:.2mm solid #cdbf9f}
 ul.plist b{width:92mm;font:400 10.5pt/1.1 Disp;text-transform:uppercase}
@@ -725,6 +748,7 @@ table.cal.bars .bar{{background:{b}!important}}
     if head:
         out += f'.feature h2,.mh,.idxh,.nright h2,.trip h3,.ttx h3{{{head}}}\n'
     if font == "wide":  # letter-spaced caps run long: keep titles inside their column
+        out += '.mh:not([style]),.idxh{font-size:26pt!important;line-height:1.1}.trip h3,.ttx h3{font-size:13pt!important}\n'
         out += '.nright h2{font-size:17pt!important;line-height:1.15}.edh{font-size:40pt!important}.btitle h2{font-size:30pt!important}\n'
     # a long title must never widen its column and push the page sideways
     out += '.ngrid>div{min-width:0}.nright{overflow:hidden}.nright h2,.feature h2,.mh,.edh{overflow-wrap:break-word;hyphens:manual}\n'
@@ -755,7 +779,7 @@ def editor_page(R, name, r, lst, feats, story, photo_uri, photo, theme_font):
     if months:
         paras.append(f'Most trails here are at their best in {", ".join(months[:-1]) + " and " + months[-1] if len(months) > 1 else months[0]}. '
                      "Check each trail's page for its own months.")
-    paras.append(f'We picked {len(feats)} trails for their own pages: well-known ones, ones with good photos, and a spread across the state. '
+    paras.append(f'We picked {len(feats)} trails for their own pages: well-known ones, ones with good photos, and a spread across the map. '
                  f'The rest are listed at the back with a box to tick. If something on a trail has changed, tell us on the website so the next issue is right.')
     if photo_uri:
         img = f'<figure class="edimg"><img src="{photo_uri}"><figcaption>{photo}</figcaption></figure>'

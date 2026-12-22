@@ -61,7 +61,7 @@ def route_note(c, i):
     """Two short sentences a walker can use, from the trail's own record."""
     bits, h = [], c.get("est_hours") or 0
     town, km = c.get("nearest_town"), c.get("nearest_town_km")
-    if town and re.search(r"[A-Za-z]{3}", town) and town.lower() != "hamlet" and km is not None and km < 25:
+    if town and re.search(r"[A-Za-z]{3}", town) and town.lower() not in ("hamlet", "house", "home", "village", "building") and km is not None and km < 25:
         bits.append((f"Passes {town}." if km < .6 else f"{town} is the nearest settlement, {km:.0f} km off." if km >= 1.5 else f"Runs close by {town}."))
     if h:
         days = math.ceil(h / 7)
@@ -425,6 +425,7 @@ class Book:
 
         # wildlife
         wl = (load("themed_wildlife.json").get(self.slug) or {}).get("species") or []
+        seen = set(); wl = [w for w in wl if not (w.get("s") or w["c"]) in seen and not seen.add(w.get("s") or w["c"])]  # one animal, one card
         cards = ""
         for s in wl[:6]:
             ph = dict(thumb=s["u"], title=f'{s["c"]} ({s["s"]})', author=s["author"], license=s["lic"], source="iNaturalist", page=s.get("inat") or "")
