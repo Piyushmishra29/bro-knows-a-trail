@@ -372,6 +372,10 @@ class Book:
         for i in plates:
             t = (x.get("plates") or [])[i] if len(x.get("plates") or []) > i else {}
             toc.append((pg, t.get("title") or self.name(self.ph(f"hero_{i + 1}")))); pg += 1
+        for t in trails:  # a route mapped in pieces: chart its longest unbroken stretch and say so
+            q, part = R.true_profile([p[:2] for p in t.get("profile") or []], t.get("length_km"))
+            t["profile"] = q
+            if part and q: t["pf_part"] = True
         pf = sorted([t for t in trails if rise(t) >= 15 and t.get("length_km") and len(t.get("profile") or []) >= 4], key=lambda t: -t["length_km"])[:6]
         for lab in (["Ups and downs"] if len(pf) > 1 else []) + ["Wildlife", "Trips and field notes", "Before you go", "Credits"]:
             toc.append((pg, lab)); pg += 1
@@ -419,8 +423,8 @@ class Book:
         pl = "".join(self.plate(i, self.pll[j % 2]) for j, i in enumerate(plates))
 
         # profiles: as many as fill the page
-        mod = importlib.import_module(self.fam); hh = min(44, 214 / max(4, len(pf)) - 9)
-        ps = "".join(f'<div class="pf"><div><b>{E(clean(t["name"]))}</b><span>{E(facts_line(t))}</span></div>{mod.elev_ribbon_svg(t, 184, hh, accent=COLS[i % 5])}</div>' for i, t in enumerate(pf))
+        mod = importlib.import_module(self.fam); hh = {2: 88, 3: 58}.get(len(pf)) or min(44, 214 / max(4, len(pf)) - 9)
+        ps = "".join(f'<div class="pf"><div><b>{E(clean(t["name"]))}</b><span>{E(facts_line(t))}{" · longest unbroken stretch shown" if t.get("pf_part") else ""}</span></div>{mod.elev_ribbon_svg(t, 184, hh, accent=COLS[i % 5])}</div>' for i, t in enumerate(pf))
         p5 = self.page(f'{self.h("Ups and downs", 184, 46, lines=1)}<p class="td">The climbs on the longer routes, drawn to fit the page. Check the height scale on the left before you compare two of them.</p>{ps}', run="Profiles") if len(pf) > 1 else ""
 
         # wildlife
