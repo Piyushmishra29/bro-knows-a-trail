@@ -80,9 +80,13 @@ def route_note(c, i):
     return " ".join(bits)
 
 
+def rise(t):  # lowest to highest point; the climb totals in the data are far too high, so they are not printed
+    return max(0, (t.get("max_ele") or 0) - (t.get("min_ele") or 0)) if t.get("max_ele") and t.get("min_ele") is not None else 0
+
+
 def facts_line(t):
     s = f'{t["length_km"]:.1f} km'
-    if t.get("gain_m"): s += f' · {t["gain_m"]:,} m up'
+    if rise(t): return s + f' · {t["min_ele"]:,} to {t["max_ele"]:,} m'
     if t.get("max_ele"): s += f' · high point {t["max_ele"]:,} m'
     return s
 
@@ -337,7 +341,7 @@ class Book:
         for i in plates:
             t = (x.get("plates") or [])[i] if len(x.get("plates") or []) > i else {}
             toc.append((pg, t.get("title") or self.name(self.ph(f"hero_{i + 1}")))); pg += 1
-        pf = sorted([t for t in trails if t.get("gain_m") and t.get("length_km") and len(t.get("profile") or []) >= 4], key=lambda t: -t["length_km"])[:6]
+        pf = sorted([t for t in trails if rise(t) and t.get("length_km") and len(t.get("profile") or []) >= 4], key=lambda t: -t["length_km"])[:6]
         for lab in (["Ups and downs"] if len(pf) > 1 else []) + ["Wildlife", "Trips and field notes", "Before you go", "Credits"]:
             toc.append((pg, lab)); pg += 1
         tl = "".join(f"<li><b>{a}</b><span>{E(b)}</span></li>" for a, b in toc)
@@ -351,23 +355,23 @@ class Book:
                        f'<div class="ab" style="left:13mm;right:13mm;top:212mm"><p class="tk">In this issue</p><ol class="toc">{tl}</ol></div>')
 
         # 3: numbers, seasons and every route on one chart
-        ts = sorted([t for t in trails if t.get("gain_m") and t.get("length_km")], key=lambda t: -t["length_km"])
+        ts = sorted([t for t in trails if rise(t) and t.get("length_km")], key=lambda t: -t["length_km"])
         kp = [k for k in m["kpis"] if not re.search(r"100\s*%|safe|verified|free", " ".join(k), re.I) and not re.match(r"[02-4]$|zero|360|ILP$|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)", k[0], re.I)]  # filler, or already in the season strip
         kp = kp[:3] if len(kp) >= 3 else []  # full rows of three only
         ks = [(f"{n_routes}", "routes mapped"), (f"{km:,.0f} km", "in all"), (f'{max((t.get("max_ele") or 0) for t in trails):,} m' if trails else "", "highest on a route")] + [tuple(k) for k in kp]
         ks_ = ks
         ks = "".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a, b in ks if a)
         se = "".join(f'<div class="s{v}"><b>{mo}</b><span>{("quiet", "good", "best")[v]}</span></div>' for mo, v in zip(MON, m["seasons"]))
-        mx = max([t["length_km"] for t in ts] or [1]); mg = max([t["gain_m"] for t in ts] or [1])
+        mx = max([t["length_km"] for t in ts] or [1]); mg = max([rise(t) for t in ts] or [1])
         rows = ts[:16]
-        bars = "".join(f'<div class="br"><span>{E(clean(t["name"]))}</span><i><u style="width:{max(1, 100 * t["length_km"] / mx):.1f}%"></u></i><b>{t["length_km"]:.{0 if t["length_km"] >= 10 else 1}f} km</b><i><u class="g" style="width:{max(1, 100 * t["gain_m"] / mg):.1f}%"></u></i><b>{t["gain_m"]:,} m</b></div>' for t in rows)
+        bars = "".join(f'<div class="br"><span>{E(clean(t["name"]))}</span><i><u style="width:{max(1, 100 * t["length_km"] / mx):.1f}%"></u></i><b>{t["length_km"]:.{0 if t["length_km"] >= 10 else 1}f} km</b><i><u class="g" style="width:{max(1, 100 * rise(t) / mg):.1f}%"></u></i><b>{rise(t):,} m</b></div>' for t in rows)
         rh = min(11.5, 150 / max(6, len(rows)))
         chart = len(rows) > 1
         top = 78 + 19 * (len(ks_) // 3) + (20 + rh * len(rows) if chart else 0)  # what is left at the foot takes a photograph
         nu3, np3 = self.img("numbers", "In numbers", 1900, vignette=.08) if 297 - top > 70 and self.ph("numbers") else (None, None)
         foot3 = f'<img class="ab" style="left:0;bottom:0;width:210mm;height:{297 - top:.0f}mm" src="{nu3}"><p class="ab cr vb" style="right:13mm;top:{top + 4:.0f}mm">{self.cap(np3)}</p>' if nu3 else ""
         p3 = self.page(f'{self.h(self.short + " in numbers", 184, 46, lines=1)}<div class="ks">{ks}</div><p class="tk">When to go</p><div class="se">{se}</div>' + (""if not chart else
-                       f'<p class="tk" style="margin-top:7mm">Every route, longest first</p><div class="brh"><span></span><span>distance</span><span>climb</span></div><div style="--r:0" class="bars">{bars.replace(chr(60) + "div class=" + chr(34) + "br" + chr(34), f"<div class={chr(34)}br{chr(34)} style={chr(34)}height:{rh:.1f}mm{chr(34)}")}</div>') + foot3, "onph" if nu3 else "", run="In numbers")
+                       f'<p class="tk" style="margin-top:7mm">Every route, longest first</p><div class="brh"><span></span><span>distance</span><span>low to high</span></div><div style="--r:0" class="bars">{bars.replace(chr(60) + "div class=" + chr(34) + "br" + chr(34), f"<div class={chr(34)}br{chr(34)} style={chr(34)}height:{rh:.1f}mm{chr(34)}")}</div>') + foot3, "onph" if nu3 else "", run="In numbers")
 
         # 4: the map, with the same numbers the chapters use
         short = lambda z: z if len(z) <= 27 else z[:27].rsplit(" ", 1)[0]

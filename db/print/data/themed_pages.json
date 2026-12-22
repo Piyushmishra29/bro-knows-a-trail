@@ -579,6 +579,13 @@
     "Bring everything back",
     "There are no bins above the villages. Carry a bag for your own rubbish, and no fires on the grass."
    ]
+  ],
+  "ele": {
+   "Nanda Devi": 7816,
+   "Nanda Devi East": 7434
+  },
+  "drop": [
+   77656
   ]
  },
  "grasslands-himachal-meadows": {
@@ -869,7 +876,22 @@
  },
  "grasslands-kashmir-margs": {
   "meta": {
-   "back_s": "The margs and lakes of Kashmir, on foot."
+   "back_s": "The margs and lakes of Kashmir, on foot.",
+   "back_h": "Snow above.<br>Sheep on the grass.",
+   "kpis": [
+    [
+     "2,730 m",
+     "Doodhpathri"
+    ],
+    [
+     "3,569 m",
+     "Zoji La"
+    ],
+    [
+     "4,191 m",
+     "Gadsar Pass"
+    ]
+   ]
   },
   "photos": {
    "editor": {
@@ -1151,7 +1173,15 @@
     "Give height some time",
     "The Great Lakes passes are near 4,200 m. Spend a night at Sonamarg before going higher."
    ]
-  ]
+  ],
+  "names": {
+   "74231": "Basam Gali",
+   "74232": "Greater Lakes"
+  },
+  "cover": {
+   "head": "High grass under the snow",
+   "deck": "Sonamarg, Doodhpathri, Gulmarg and Yousmarg"
+  }
  },
  "grasslands-nilgiri-sholas": {
   "meta": {
@@ -2319,7 +2349,10 @@
     "Carry rubbish down",
     "There is no collection on the paths. Take a cloth bag and a steel bottle."
    ]
-  ]
+  ],
+  "ele": {
+   "Satopanth": 7075
+  }
  },
  "parikrama-gujarat-hills": {
   "meta": {
@@ -2666,7 +2699,21 @@
  },
  "parikrama-nallamala-shrines": {
   "meta": {
-   "back_s": "Forest paths and temple steps, from Ahobilam to Tirumala."
+   "back_s": "Forest paths and temple steps, from Ahobilam to Tirumala.",
+   "seasons": [
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2
+   ]
   },
   "photos": {
    "editor": {
@@ -2964,7 +3011,34 @@
  },
  "parikrama-south-forest-shrines": {
   "meta": {
-   "back_s": "Pilgrim paths through the forests of Kerala and Tamil Nadu."
+   "back_s": "Pilgrim paths through the forests of Kerala and Tamil Nadu.",
+   "back_h": "Seven hills.<br>One lamp at the top.",
+   "kpis": [
+    [
+     "1,868 m",
+     "Agasthyarkoodam"
+    ],
+    [
+     "28 km",
+     "one-way forest"
+    ],
+    [
+     "Jan–Feb",
+     "permit season"
+    ],
+    [
+     "100%",
+     "zero-plastic"
+    ],
+    [
+     "4",
+     "sacred peaks"
+    ],
+    [
+     "3",
+     "biospheres"
+    ]
+   ]
   },
   "photos": {
    "editor": {
@@ -3251,7 +3325,13 @@
     "Avoid the rains",
     "From June to September the paths are slippery, full of leeches and often closed."
    ]
-  ]
+  ],
+  "names": {
+   "35": "Lokhalli Trek",
+   "36": "Dhondenling Hard Loop",
+   "37": "Dhondenling Easy Loop",
+   "68385": "Falls Trail"
+  }
  },
  "parikrama-himalayan-yatras": {
   "meta": {
