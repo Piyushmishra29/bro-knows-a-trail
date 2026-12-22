@@ -17,7 +17,7 @@ Exit code 1 if anything is marked FAIL.
 import collections, glob, json, os, re, subprocess, sys
 
 A4 = (595, 842)
-LEAKS = re.compile(r"\bNone\b|\bnan\b|\bnull\b|undefined|\{|\}|&amp;|&#\d+;|&lt;|&gt;|\bNaN\b|Traceback|\b0 trails\b|\b1 trails\b|\bp\.(?!\s*[\d–])|(?<![.…])\.\.(?![.…/])")
+LEAKS = re.compile(r"\bNone\b(?! (?:of|is|are|had|have)\b)|\bnan\b|\bnull\b|undefined|\{|\}|&amp;|&#\d+;|&lt;|&gt;|\bNaN\b|Traceback|\b0 trails\b|\b1 trails\b|\bp\.(?!\s*[\d–])|(?<![.…])\.\.(?![.…/])")
 DOUBLE = re.compile(r"\b(\w{2,})\s+\1\b", re.I)
 TRAIL_URL = re.compile(r"/trail/(\d+)")
 
@@ -128,7 +128,7 @@ def check_book(pdf):
         issues.append(("FAIL", f"p{p} text outside the page margin: {w!r}"))
     for i, t in enumerate(texts, 1):
         flat = re.sub(r"\s+", " ", t)
-        for m in ROBOTIC.finditer(flat):
+        for m in ROBOTIC.finditer("" if flat.count("Wikimedia Commons") > 2 else flat):  # photo titles on the credits page are not our words
             issues.append(("FAIL", f"p{i} robotic or unprovable copy {m.group(0)!r}: …{flat[max(0, m.start() - 30): m.end() + 30]}…"))
     for i, e in enumerate(empty_run(pdf), 1):
         if e > .24 and 1 < i < n and not QUIET.search(texts[i - 1][:400]) and texts[i - 1].count("commons.wikimedia") < 3:

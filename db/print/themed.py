@@ -184,13 +184,14 @@ class Book:
         o = (self.x.get("photos") or {})
         return o[slot] if slot in o else self.d["photos"].get(slot)
 
-    def img(self, slot, where, px=1900, **kw):
+    def img(self, slot, where, px=1900, full=False, **kw):
         p = self.ph(slot)
         if not p: return None, None
         if p.get("local_file"):
             im = Image.open(os.path.join(R.HERE, "data", p["local_file"])).convert("RGB")
         else:
-            im = R.photo_img(p["thumb"], px)
+            im = R.photo_img(p["thumb"], px, full)
+            if im and full: px = max(px, im.width)
         if im is None:
             sys.stderr.write(f"[WARN] photo missing: {self.slug} {slot}\n"); return None, None
         im.thumbnail((px, px), Image.Resampling.LANCZOS)
@@ -218,6 +219,9 @@ class Book:
     def map(self, ts, pins, w, h, bbox=None, cid="m", labels=False):
         b = bbox or bbox_of(ts, [p[1:3] for p in pins]) or self.d["atlas_bbox"]
         v = View(b, w, h, pad=.05); lay = ""
+        for _ in range(6):  # the scale bar sits along the foot: move the map up until no number is under it
+            if bbox or not any(v.pt(p[1], p[2])[1] > h - 11 for p in pins): break
+            b = [b[0], b[1] - max(b[3] - b[1], .01) * .09, b[2], b[3]]; v = View(b, w, h, pad=.05)
         for i, t in enumerate(ts):
             if t.get("geojson"): lay += R.route_layer(v, t["geojson"], color=COLS[i % len(COLS)], width=1.0, casing=1.7)
         placed = []
@@ -235,7 +239,7 @@ class Book:
 
     # ---- chapter layouts ----
     def chapter(self, i, q, title, dek, kind, start):
-        a, pa = self.img(f"ch{i + 1}_a", title, 2000 if kind in ("lead", "inset", "column") else 1500, vignette=.06, fade_bottom=.45 if kind == "lead" else 0)
+        a, pa = self.img(f"ch{i + 1}_a", title, 2000 if kind in ("lead", "inset", "column") else 1500, full=kind in ("lead", "inset", "column"), vignette=.06, fade_bottom=.45 if kind == "lead" else 0)
         b, pb = self.img(f"ch{i + 1}_b", title, 1500, vignette=.06) if kind in ("strip", "mapfirst", "mosaic") else (None, None)
         if not a: kind = "mapfirst"
         if kind == "mapfirst" and not b: b, pb = a, pa
@@ -289,7 +293,7 @@ class Book:
         t = (self.x.get("plates") or [{}] * 4)[i] if len(self.x.get("plates") or []) > i else {}
         title, text = t.get("title") or self.name(p), t.get("text") or ""
         full = kind == "full"
-        u, p = self.img(slot, title, 2300, vignette=.1, fade_bottom=.75 if full else 0)
+        u, p = self.img(slot, title, 2300, full=full, vignette=.1, fade_bottom=.75 if full else 0)
         if not u: return ""
         tx = f'<p class="pt">{E(text)}</p>' if text else ""
         if full:
@@ -341,7 +345,7 @@ class Book:
         for i in plates:
             t = (x.get("plates") or [])[i] if len(x.get("plates") or []) > i else {}
             toc.append((pg, t.get("title") or self.name(self.ph(f"hero_{i + 1}")))); pg += 1
-        pf = sorted([t for t in trails if rise(t) and t.get("length_km") and len(t.get("profile") or []) >= 4], key=lambda t: -t["length_km"])[:6]
+        pf = sorted([t for t in trails if rise(t) >= 15 and t.get("length_km") and len(t.get("profile") or []) >= 4], key=lambda t: -t["length_km"])[:6]
         for lab in (["Ups and downs"] if len(pf) > 1 else []) + ["Wildlife", "Trips and field notes", "Before you go", "Credits"]:
             toc.append((pg, lab)); pg += 1
         tl = "".join(f"<li><b>{a}</b><span>{E(b)}</span></li>" for a, b in toc)
@@ -368,7 +372,7 @@ class Book:
         rh = min(11.5, 150 / max(6, len(rows)))
         chart = len(rows) > 1
         top = 78 + 19 * (len(ks_) // 3) + (20 + rh * len(rows) if chart else 0)  # what is left at the foot takes a photograph
-        nu3, np3 = self.img("numbers", "In numbers", 1900, vignette=.08) if 297 - top > 70 and self.ph("numbers") else (None, None)
+        nu3, np3 = self.img("numbers", "In numbers", 1900, vignette=.08) if 297 - top > 60 and self.ph("numbers") else (None, None)
         foot3 = f'<img class="ab" style="left:0;bottom:0;width:210mm;height:{297 - top:.0f}mm" src="{nu3}"><p class="ab cr vb" style="right:13mm;top:{top + 4:.0f}mm">{self.cap(np3)}</p>' if nu3 else ""
         p3 = self.page(f'{self.h(self.short + " in numbers", 184, 46, lines=1)}<div class="ks">{ks}</div><p class="tk">When to go</p><div class="se">{se}</div>' + (""if not chart else
                        f'<p class="tk" style="margin-top:7mm">Every route, longest first</p><div class="brh"><span></span><span>distance</span><span>low to high</span></div><div style="--r:0" class="bars">{bars.replace(chr(60) + "div class=" + chr(34) + "br" + chr(34), f"<div class={chr(34)}br{chr(34)} style={chr(34)}height:{rh:.1f}mm{chr(34)}")}</div>') + foot3, "onph" if nu3 else "", run="In numbers")
@@ -424,7 +428,7 @@ class Book:
         p8 = self.page((f'<img class="ab" style="top:0;left:0;width:210mm;height:108mm" src="{gu}"><p class="ab cr" style="top:109.5mm;right:13mm">{self.cap(gp)}</p><div style="height:104mm"></div>' if gu else "")
                        + f'{self.h("Before you go", 184, 44, lines=1)}<div class="g2 rl{"" if gu else " big"}">{rl}</div><div class="so">{so}</div>' + (pk if not gu else ""), "nohd" if gu else "", run=None if gu else "Before you go")
 
-        bu, bp = self.img("back", "Back cover", 2000, vignette=.1, fade_top=.6, fade_bottom=.5)
+        bu, bp = self.img("back", "Back cover", 2000, full=True, vignette=.1, fade_top=.6, fade_bottom=.5)
         cred = (f'<section class="flow wcred"><h2 class="th" style="font-size:30pt">Credits</h2>{self.cr.html()}<h3>Data and maps</h3><p>Trails and places: OpenStreetMap contributors (ODbL), as mapped on Bro Knows A Trail. '
                 f'Wildlife records: iNaturalist. Relief: Mapzen terrain tiles (SRTM, GMTED). Type: Anton, DM Serif Display, Montserrat and Archivo (SIL Open Font License). Check conditions locally before you set out; trails, permits and opening dates change.</p></section>')
         back = (f'<section class="page bk">' + (f'<img class="ab" style="top:0;left:0;width:210mm;height:297mm" src="{bu}">' if bu else "") + f'<div class="ab onp" style="left:13mm;top:18mm;width:170mm"><h2 class="th" style="font-size:{34 if self.face == "wide" else 50}pt">{m["back_h"]}</h2><p class="pt">{E(m["back_s"])}</p></div>'

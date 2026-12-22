@@ -99,7 +99,7 @@ def snakes(R, ctx):
 def fungi(R, ctx):
     """Black page; the photo is seen only through the letters."""
     lg, strap, cr, ft = common(R, ctx, logo_w=84)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         ph = R.film.grade(fit(im, W, H, .5, .45), vignette=.05)
@@ -123,7 +123,7 @@ def fungi(R, ctx):
 def forts(R, ctx):
     """The photo cut into a battlement, the title on the black above it."""
     lg, strap, cr, ft = common(R, ctx, logo_w=84)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         top = 128 * PX
@@ -276,7 +276,7 @@ def behind(im, scale, fx, at, word, font, axes, colour, wy, is_sky, sky_dark=.8,
 def kailash(R, ctx):
     """The north face stands in front of its own name."""
     lg, strap, cr, ft = common(R, ctx, logo_w=92, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         page, _ = behind(im, 1.0, .5, .5, "KAILASH", FRAUNCES, [144, 500, 0, 0], (242, 178, 58), 164,
@@ -291,7 +291,7 @@ def kailash(R, ctx):
 def rukum(R, ctx):
     """A shepherd jumps his flock across a Dhorpatan pasture; his staff cuts through the title."""
     lg, strap, cr, ft = common(R, ctx, ink="#26421D", logo_w=84, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         page, _ = behind(im, 1.9, .49, .62, "Rukum", FRAUNCES, [144, 900, 100, 0], (38, 66, 29), 132,
@@ -338,7 +338,7 @@ def _fade(page, top=0.0, bottom=0.0, frac=.3):
 def forts2(R, ctx):
     """Kumbhalgarh's palace and ramparts stand up into the title."""
     lg, strap, cr, ft = common(R, ctx, ink="#2A1A14", logo_w=84, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         page, _ = behind(im, 1.4, .44, .62, "Forts", DMSERIF, None, (158, 42, 30), 117,
@@ -354,7 +354,7 @@ def forts2(R, ctx):
 def glaciers2(R, ctx):
     """Baltoro from the air, its moraines running at the reader; one word in the white sky above."""
     lg, strap, cr, ft = common(R, ctx, ink="#10293A", logo_w=84, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         page, _ = behind(im, 1.0, .5, .5, None, None, None, None, 0, lambda r, g, b: r > 9999, sky_dark=1.0)
@@ -370,7 +370,7 @@ def glaciers2(R, ctx):
 def fungi2(R, ctx):
     """A bridal-veil stinkhorn from Kerala; the title glows behind its lace and shows through the holes."""
     lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         ph = fit(im.convert("RGB"), W, H, .5, .55)
@@ -426,7 +426,7 @@ def word_img(word, font, width_mm, track=0.0):
 def lakes(R, ctx):
     """Pangong in a dead calm: the title rests on the waterline and the lake gives it back, rippled."""
     lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         page, _ = behind(im, 1.9, .6, .5, None, None, None, None, 0, lambda r, g, b: r > 9999, sky_dark=.55, blend=160)
@@ -456,7 +456,7 @@ def lakes(R, ctx):
 def rivers(R, ctx):
     """Devprayag, where the jade Bhagirathi meets the silt of the Alaknanda: the title crosses the seam and swaps colour with it."""
     lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         ph = R.film.grade(fit(im.convert("RGB"), W, H, .3, .5), vignette=.03)
@@ -615,7 +615,7 @@ def surfeast(R, ctx):
     """Dawn on the Bay of Bengal, one boat going out: a quiet serif title in the haze."""
     ink = "#3A2A1C"
     lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=84, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         ph = _fill_h(im, .44); a = _vintage(np.asarray(ph, np.float32), warm=(1.0, 1.0, .97), fade=8, sat=.9)
@@ -641,7 +641,7 @@ def peaks(word, font, axes, colour, wy, kicker, deck, scale=1.0, fx=.5, at=.5, f
     """A family of NatGeo covers: the country's name set in the sky, its own mountains, karst or dunes standing in front."""
     def design(R, ctx):
         lg, strap, cr, ft = common(R, ctx, logo_w=88, centred=True, logo_top=14)
-        im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+        im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
         uri = ""
         if im is not None:
             page, _ = behind(im.convert("RGB"), scale, fx, at, word, brand_ttf("archivo") if font == "archivo" else font, axes, colour, wy, sky, sky_dark=sky_dark, fade_bottom=fade, blend=120)
@@ -659,7 +659,7 @@ def plate(word, font, axes, colour, wy, kicker, deck, fx=.5, fy=.5, zoom=1.0, in
     """A full-bleed photograph with the name laid straight on it, coloured from the picture itself."""
     def design(R, ctx):
         lg, strap, cr, ft = common(R, ctx, ink=ink, logo_w=88, centred=True, logo_top=14)
-        im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+        im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
         uri = ""
         if im is not None:
             sc = max(W / im.width, H / im.height) * zoom; ph = im.convert("RGB").resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
@@ -761,7 +761,7 @@ CAVES_FONT = "montserrat"
 def caves2(R, ctx):
     """Looking up from the floor of the Borra caves at the one hole of daylight; the title below, lit from above."""
     lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         sc = W * 1.12 / im.width; ph = im.convert("RGB").resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
@@ -808,7 +808,7 @@ def caves2(R, ctx):
 def glaciers3(R, ctx):
     """The Karakoram's glaciers seen from the space station, turned upright so the ice runs down the page like roads."""
     lg, strap, cr, ft = common(R, ctx, logo_w=84, centred=True, logo_top=14)
-    im = R.photo_img(ctx["thumb"], 2000) if ctx.get("thumb") else None
+    im = R.photo_img(ctx["thumb"], 2000, True) if ctx.get("thumb") else None
     uri = ""
     if im is not None:
         ph = fit(im.convert("RGB").transpose(Image.ROTATE_270), W, H, .5, .5)

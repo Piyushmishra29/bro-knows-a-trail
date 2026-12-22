@@ -3890,16 +3890,16 @@
     "caption": "Watching birds in Eaglenest Wildlife Sanctuary"
    },
    "ch1_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Peaceful_India.jpg/1280px-Peaceful_India.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Peaceful_India.jpg",
-    "title": "Peaceful India",
-    "file_title": "File:Peaceful India.jpg",
-    "author": "Rajkartikeyan",
-    "license": "CC0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Elysian.jpg/1920px-Elysian.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Elysian.jpg",
+    "title": "Elysian",
+    "file_title": "File:Elysian.jpg",
+    "author": "SoumyaKammar4",
+    "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 1840,
-    "h": 4080,
-    "caption": "A path near Sangetsar"
+    "w": 3024,
+    "h": 4032,
+    "caption": "Nuranang falls at Jang, on the road to Tawang"
    },
    "ch2_a": null,
    "ch2_b": {
@@ -3998,6 +3998,32 @@
     "w": 2048,
     "h": 1376,
     "caption": "Snow on the slopes at Sela"
+   },
+   "ch1_b": null,
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Dirrang_2.jpg/1920px-Dirrang_2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dirrang_2.jpg",
+    "title": "Dirrang 2",
+    "file_title": "File:Dirrang 2.jpg",
+    "author": "Arpandhar",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2816,
+    "h": 2112,
+    "caption": "The Dirang valley"
+   },
+   "ch3_b": null,
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Ch%C3%B6ten_Kora-c.jpg/1920px-Ch%C3%B6ten_Kora-c.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%B6ten_Kora-c.jpg",
+    "title": "Chöten Kora-c",
+    "file_title": "File:Chöten Kora-c.jpg",
+    "author": "Christopher J. Fynn",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4928,
+    "h": 3264,
+    "caption": "Chorten Kora, Trashiyangtse, Bhutan"
    }
   },
   "ed_h": "Over the Sela to Tawang",
@@ -4116,12 +4142,292 @@
   "meta": {
    "back_s": "Rice fields, pine hills and big rivers in the far east."
   },
-  "photos": {},
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Unnamed2_-_panoramio_%28858%29.jpg/1920px-Unnamed2_-_panoramio_%28858%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Unnamed2_-_panoramio_(858).jpg",
+    "title": "Unnamed2 - panoramio (858)",
+    "file_title": "File:Unnamed2 - panoramio (858).jpg",
+    "author": "Anto Rukbo",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2400,
+    "h": 3200,
+    "caption": "The Siang near Pasighat"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/20161009_131858_Richtone%28HDR%29-01.jpg/1920px-20161009_131858_Richtone%28HDR%29-01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20161009_131858_Richtone(HDR)-01.jpg",
+    "title": "20161009 131858 Richtone(HDR)-01",
+    "file_title": "File:20161009 131858 Richtone(HDR)-01.jpg",
+    "author": "Tapang Tasso",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3096,
+    "h": 4128,
+    "caption": "Hills around Ziro, in the Subansiri basin"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Clean_ziro_green_ziro.jpeg/1920px-Clean_ziro_green_ziro.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:Clean_ziro_green_ziro.jpeg",
+    "title": "Clean ziro green ziro",
+    "file_title": "File:Clean ziro green ziro.jpeg",
+    "author": "Unknown",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "w": 4864,
+    "h": 2736,
+    "caption": "Rice fields at Ziro"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Paddy_and_Pisciculture_at_Ziro.jpg/1920px-Paddy_and_Pisciculture_at_Ziro.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Paddy_and_Pisciculture_at_Ziro.jpg",
+    "title": "Paddy and Pisciculture at Ziro",
+    "file_title": "File:Paddy and Pisciculture at Ziro.jpg",
+    "author": "Ashwani Kumar",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5882,
+    "h": 3856,
+    "caption": "Flooded rice fields at Ziro"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Lohit_river_AJTJ_DSCN3961.jpg/1920px-Lohit_river_AJTJ_DSCN3961.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lohit_river_AJTJ_DSCN3961.jpg",
+    "title": "Lohit river AJTJ DSCN3961",
+    "file_title": "File:Lohit river AJTJ DSCN3961.jpg",
+    "author": "A. J. T. Johnsingh, WWF-India and NCF",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3456,
+    "caption": "The Lohit in its valley"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Burma_Nalla.jpg/1920px-Burma_Nalla.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Burma_Nalla.jpg",
+    "title": "Burma Nalla",
+    "file_title": "File:Burma Nalla.jpg",
+    "author": "Rohit Naniwadekar",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2816,
+    "h": 2112,
+    "caption": "Burma Nala, Namdapha"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang%2C_Arunachal_Pradesh_792122_05.jpg/1920px-20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang%2C_Arunachal_Pradesh_792122_05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang,_Arunachal_Pradesh_792122_05.jpg",
+    "title": "20200305 143438 Namdapha National Park & Tiger Reserve Miao Changlang, Arunachal Pradesh 792122 05",
+    "file_title": "File:20200305 143438 Namdapha National Park & Tiger Reserve Miao Changlang, Arunachal Pradesh 792122 05.jpg",
+    "author": "Sourabh.biswas003",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Forest hills at Namdapha"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Lohit_river.jpg/1920px-Lohit_river.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lohit_river.jpg",
+    "title": "Lohit river",
+    "file_title": "File:Lohit river.jpg",
+    "author": "Anupom_sarmah",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "The Lohit river"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Paddy_fields_at_Ziro%2C_Arunachal_Pradesh%2C_India_%28edit%29.jpg/1920px-Paddy_fields_at_Ziro%2C_Arunachal_Pradesh%2C_India_%28edit%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Paddy_fields_at_Ziro,_Arunachal_Pradesh,_India_(edit).jpg",
+    "title": "Paddy fields at Ziro, Arunachal Pradesh, India (edit)",
+    "file_title": "File:Paddy fields at Ziro, Arunachal Pradesh, India (edit).jpg",
+    "author": "Ashwani Kumar Derivative work: UnpetitproleX",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5776,
+    "h": 3660,
+    "caption": "Terraces at Ziro"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang%2C_Arunachal_Pradesh_792122_01.jpg/1920px-20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang%2C_Arunachal_Pradesh_792122_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang,_Arunachal_Pradesh_792122_01.jpg",
+    "title": "20200305 143438 Namdapha National Park & Tiger Reserve Miao Changlang, Arunachal Pradesh 792122 01",
+    "file_title": "File:20200305 143438 Namdapha National Park & Tiger Reserve Miao Changlang, Arunachal Pradesh 792122 01.jpg",
+    "author": "Sourabh.biswas003",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "A forest stream in Namdapha"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Parshuram_Kunda.jpg/1920px-Parshuram_Kunda.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Parshuram_Kunda.jpg",
+    "title": "Parshuram Kunda",
+    "file_title": "File:Parshuram Kunda.jpg",
+    "author": "Jyoti Chiring",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2252,
+    "h": 4000,
+    "caption": "The Lohit at Parshuram Kund"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang%2C_Arunachal_Pradesh_792122_11.jpg/1920px-20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang%2C_Arunachal_Pradesh_792122_11.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang,_Arunachal_Pradesh_792122_11.jpg",
+    "title": "20200305 143438 Namdapha National Park & Tiger Reserve Miao Changlang, Arunachal Pradesh 792122 11",
+    "file_title": "File:20200305 143438 Namdapha National Park & Tiger Reserve Miao Changlang, Arunachal Pradesh 792122 11.jpg",
+    "author": "Sourabh.biswas003",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "The valley at Namdapha"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Anini_village_%287453910550%29.jpg/1280px-Anini_village_%287453910550%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Anini_village_(7453910550).jpg",
+    "title": "Anini village (7453910550)",
+    "file_title": "File:Anini village (7453910550).jpg",
+    "author": "goldentakin",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 1816,
+    "h": 1229,
+    "caption": "Anini, in the upper Dibang valley, in 1987"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang%2C_Arunachal_Pradesh_792122_09.jpg/1920px-20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang%2C_Arunachal_Pradesh_792122_09.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20200305_143438_Namdapha_National_Park_%26_Tiger_Reserve_Miao_Changlang,_Arunachal_Pradesh_792122_09.jpg",
+    "title": "20200305 143438 Namdapha National Park & Tiger Reserve Miao Changlang, Arunachal Pradesh 792122 09",
+    "file_title": "File:20200305 143438 Namdapha National Park & Tiger Reserve Miao Changlang, Arunachal Pradesh 792122 09.jpg",
+    "author": "Sourabh.biswas003",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3264,
+    "h": 2448,
+    "caption": "Evening sky at Namdapha"
+   }
+  },
   "cover_alt": {
    "word": "MECHUKA",
    "head": "Valleys in the far east",
    "deck": "Mechuka, Ziro, the Siang and the forests of Namdapha"
-  }
+  },
+  "ed_h": "Rice valleys and far rivers",
+  "editor": [
+   "The east of Arunachal is a set of separate valleys, each with its own river: the Subansiri, the Siang, the Dibang and the Lohit. The roads run up the valleys and few of them join, so pick one or two and give them time.",
+   "Ziro, the home of the Apatani, is the gentlest place to begin. Namdapha, in the south-east corner, is deep rainforest and needs a guide. The trails nearest to Tibet are on our map as well, but they are border country and closed to ordinary walkers."
+  ],
+  "chapters": [
+   {
+    "title": "The upper Subansiri border",
+    "dek": "Paths and passes along the border with Tibet. They are here to read on the map, and are not open to visitors."
+   },
+   {
+    "title": "Ziro and the Siang hills",
+    "dek": "Talle Valley is the walk to do from Ziro, through forest to about 2,500 m. Payum is far to the north-east, in the hills of the Siang."
+   },
+   {
+    "title": "Walong and the upper Lohit",
+    "dek": "The Lohit comes in from Tibet near Kaho, and runs past Kibithu and Walong. The Glei pass path is a patrol route and is not for visitors."
+   },
+   {
+    "title": "Kamlang and Namdapha",
+    "dek": "Two big forests in the south-east. Glao Lake is in Kamlang, and the Hornbill trail starts across the river from Deban in Namdapha."
+   }
+  ],
+  "itins": [
+   [
+    "Easy · 3 days",
+    "Ziro and its villages",
+    "Walk the field paths between Hong, Hari and the other Apatani villages. The fields grow rice and fish together, and the harvest is in late September and October.",
+    "Sep to Nov, Mar to Apr"
+   ],
+   [
+    "Forest walk · 2 days",
+    "Talle Valley",
+    "A guided trip from Ziro into high, wet forest, with a night out in it. Ask the forest office in Ziro about permission first.",
+    "Oct to Nov, Mar to Apr"
+   ],
+   [
+    "Remote · 4 days",
+    "Mechuka",
+    "A wide, open valley close to the border, with an old monastery on a hill above the river. The road in is long, so keep a spare day at each end.",
+    "Oct to Apr"
+   ],
+   [
+    "Rainforest · 5 days",
+    "Namdapha from Deban",
+    "Cross the Noa-Dihing and walk in to the Hornbill camp, named for the birds seen around it. Go with a guide, and carry camping gear and food.",
+    "Nov to Mar"
+   ]
+  ],
+  "culture": [
+   [
+    "Rice and fish",
+    "Apatani farmers raise carp in their flooded rice fields. The valley floor is kept for rice, and the slopes for forest."
+   ],
+   [
+    "Ask before a portrait",
+    "Some older Apatani women have tattooed faces and wear nose plugs. Ask before you take a picture, and accept a no."
+   ],
+   [
+    "Donyi-Polo",
+    "Many people here follow Donyi-Polo, the faith of the sun and the moon. Look for its white flag with a red sun over houses and prayer halls."
+   ],
+   [
+    "The Dree festival",
+    "The Apatani hold Dree in early July, to pray for a good harvest. It falls in the rains, so expect wet roads."
+   ]
+  ],
+  "rules": [
+   [
+    "Get the permit first",
+    "Indian visitors need an inner line permit for Arunachal Pradesh. Apply online before you travel and carry printed copies."
+   ],
+   [
+    "Stay back from the border",
+    "Do not follow paths towards the passes. Civilians are stopped beyond Kaho, and the army can turn you back earlier."
+   ],
+   [
+    "Walk with a guide",
+    "The forests of Namdapha, Kamlang and Talle are large, and paths close over quickly. Go with someone from the place."
+   ],
+   [
+    "Leeches and rain",
+    "From April to October there are leeches in the forest. Wear long socks, and keep your things in dry bags."
+   ],
+   [
+    "Slow roads",
+    "Landslides close the hill roads for hours or days. Do not book a flight home for the day you come down."
+   ],
+   [
+    "Buy nothing wild",
+    "Do not buy feathers, skins, claws or horns. Trade in them is against the law, and it empties the forest."
+   ]
+  ],
+  "plates": [
+   {
+    "title": "The Lohit",
+    "text": "The river comes out of the hills and spreads into many channels over a wide bed of stones. This is where the mountains end and the plains begin. Further down it joins the other rivers that make the Brahmaputra."
+   },
+   {
+    "title": "Fields at Ziro",
+    "text": "Rice terraces in the Ziro valley, home of the Apatani people. Many farmers here raise fish in the same flooded fields as the rice. The green is at its best in July and August."
+   },
+   {
+    "title": "A stream in Namdapha",
+    "text": "Ferns and wet leaves close in on both sides of a small stream. Most walking in the park is like this, in shade and often in water. Wear shoes that can get wet, and check for leeches."
+   },
+   {
+    "title": "Parshuram Kund",
+    "text": "The Lohit below the pilgrim site of Parshuram Kund. Thousands of people come to bathe here at Makar Sankranti, in the middle of January. At other times of the year it is a quiet place."
+   }
+  ]
  },
  "northeast-nagaland-manipur": {
   "meta": {
@@ -7003,7 +7309,7 @@
    [
     "Lake · 2 days",
     "Bhrigu from Vashisht",
-    "The route in this book climbs 2,727 m, so camp on the way. The lake is at about 4,200 m.",
+    "The route in this book climbs about 2,100 m, so camp on the way. The lake is at about 4,200 m.",
     "June to October"
    ],
    [
@@ -7598,7 +7904,7 @@
    [
     "Ridge · 1 day",
     "Galikonda",
-    "The short trail climbs 487 m in 2.6 km. The longer path takes 17 km. Start early for the view.",
+    "The short trail climbs about 470 m in 2.6 km. The longer path takes 17 km. Start early for the view.",
     "October to February"
    ]
   ],

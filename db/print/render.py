@@ -162,8 +162,15 @@ def _fetch(url):
     return data
 
 
-def photo_img(url, max_px=1800):
-    """The photo as a PIL image, trying a larger Wikimedia rendition first."""
+def _wider(u):
+    """Wikimedia files bigger than the 1,920 px one: the 3,840 px rendition, then the original."""
+    m = re.match(r"(https://)(?:upload|thumb)(\.wikimedia\.org/wikipedia/\w+/)thumb/(\w/\w\w/[^/]+)/1920px-", u)
+    return [u.replace("/1920px-", "/3840px-"), f"{m[1]}upload{m[2]}{m[3]}"] if m and re.search(r"\.jpe?g$", m[3], re.I) else []
+
+
+def photo_img(url, max_px=1800, full=False):
+    """The photo as a PIL image, trying a larger Wikimedia rendition first.
+    full: the photo fills an upright page, so a landscape one is sized by its height and needs a wider file."""
     if not url:
         return None
     if url.startswith("/"):
@@ -182,6 +189,15 @@ def photo_img(url, max_px=1800):
             im = Image.open(io.BytesIO(data)); im.draft("RGB", (max_px, max_px)); im = im.convert("RGB")
         except Exception:
             continue
+        if full and im.width > im.height and max_px >= 1900:
+            for b in _wider(u):
+                try:
+                    z = _fetch(b); z = z and Image.open(io.BytesIO(z)).convert("RGB")
+                except Exception:
+                    z = None
+                if z and z.height > im.height and abs(z.width / z.height - im.width / im.height) < .02:
+                    im = z; break
+            k = min(1, 1800 / im.height); max_px = max(max_px, int(im.width * k))
         im.thumbnail((max_px, max_px), Image.Resampling.LANCZOS)
         return im
     return None
