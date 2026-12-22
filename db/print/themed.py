@@ -150,6 +150,7 @@ def chapter_name(q, info, used):
 
 
 HEIGHTS = load("peak_heights.json")
+FACTS = load("themed_facts.json")  # {trail id: facts} for the illustrated books, read straight from the trail table
 
 
 def height(q, el):
@@ -191,6 +192,7 @@ class Book:
         ids = [t["id"] for t in self.d["trails"] if t.get("id")]
         self.info = {}
         for i in ids:
+            if str(i) in FACTS: self.info[i] = FACTS[str(i)]; continue  # the full record of a 3,000 km route takes minutes to load
             t = R.api("trail", tid=i) or {}
             c = dict(t.get("card") or {}); c.update({k: v for k, v in t.items() if k not in ("card", "photos", "geojson", "profile")})
             self.info[i] = c
