@@ -250,7 +250,7 @@ class Book:
                     f'<div class="ab g2" style="left:89mm;right:13mm;top:{H + 9}mm">{"".join(cards)}</div>')
             return self.page(body)
         if kind == "column":
-            body = (f'<img class="ab" style="top:0;left:0;width:80mm;height:297mm" src="{a}"><p class="ab cr vb" style="left:5mm;bottom:5mm;width:70mm">{self.cap(pa)}</p>'
+            body = (f'<img class="ab" style="top:0;left:0;width:80mm;height:297mm" src="{a}"><p class="ab cr vb" style="left:11mm;bottom:7mm;width:62mm">{self.cap(pa)}</p>'
                     f'<div class="ab" style="left:88mm;right:13mm;top:14mm">{k}{self.h(title, 108, 40)}{dk}{self.map(ts, pins, 109, 78, cid=cid)}<div class="g1">{"".join(cards)}</div></div>')
             return self.page(body, "rightft")
         if kind == "strip":
@@ -362,14 +362,15 @@ class Book:
                        f'<p class="tk" style="margin-top:7mm">Every route, longest first</p><div class="brh"><span></span><span>distance</span><span>climb</span></div><div style="--r:0" class="bars">{bars.replace(chr(60) + "div class=" + chr(34) + "br" + chr(34), f"<div class={chr(34)}br{chr(34)} style={chr(34)}height:{rh:.1f}mm{chr(34)}")}</div>') + foot3, "onph" if nu3 else "", run="In numbers")
 
         # 4: the map, with the same numbers the chapters use
+        short = lambda z: z if len(z) <= 27 else z[:27].rsplit(" ", 1)[0]
         pins, key, n0, starts = [], "", 1, []
         for q in qs:
             starts.append(n0)
             for j, it in enumerate(q):
-                pins.append((n0 + j, it["p"][0], it["p"][1], self.acc if it["kind"] == "t" else INK)); key += f'<div><b>{n0 + j}</b><span>{E(clean(it["t"]["name"]))}</span></div>'
+                pins.append((n0 + j, it["p"][0], it["p"][1], self.acc if it["kind"] == "t" else INK)); key += f'<div><b>{n0 + j}</b><span>{E(short(clean(it["t"]["name"])))}</span></div>'
             n0 += len(q)
         p4 = self.page(f'<div class="ab" style="left:0;top:0">{self.map([i["t"] for q in qs for i in q if i["kind"] == "t"], pins, 210, 214, cid="atl")}</div>'
-                       f'<div class="ab" style="left:13mm;right:13mm;top:219mm"><div class="mh">{self.h("The map", 60, 30, lines=1)}<p class="td">Red numbers are routes, black ones are places. The numbers match the chapters.</p></div><div class="key">{key}</div></div>')
+                       f'<div class="ab" style="left:13mm;right:13mm;top:219mm"><div class="mh">{self.h("The map", 60, 30, lines=1)}<p class="td">Coloured numbers are routes, black ones are places. The numbers match the chapters.</p></div><div class="key">{key}</div></div>')
 
         ch = "".join(self.chapter(i, q, self.ch_titles[i], (ct[i].get("dek") if i < len(ct) else "") or "", self.chl[i % 2], starts[i]) for i, q in enumerate(qs))
         pl = "".join(self.plate(i, self.pll[j % 2]) for j, i in enumerate(plates))
@@ -454,7 +455,7 @@ CSS = """
 .se{display:grid;grid-template-columns:repeat(12,1fr);gap:1.2mm}.se div{height:13mm;text-align:center;padding-top:2.6mm;background:#dccfb2;color:#4a3f37}.se b{display:block;font:800 7pt Montserrat}.se span{font-size:6.2pt}.se .s2{background:ACC;color:#F4ECD8}.se .s1{background:ACC2;color:#241C1A}
 .brh{display:flex;font:700 6pt Montserrat;color:#6a5b4a}.brh span{width:64mm}.brh span+span{width:62mm}
 .br{display:flex;align-items:center;gap:2mm;border-top:.15mm solid #cbbf9f;font-size:8pt}.br span{width:62mm;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.br i{width:44mm;height:3.4mm;background:#e0d5bb;display:block}.br u{display:block;height:3.4mm;background:ACC}.br u.g{background:ACC2}.br b{width:13mm;font:700 7pt Montserrat;text-align:right;margin-right:1mm}
-.mh{display:flex;align-items:baseline;gap:7mm}.mh .td{margin:0}.key{columns:4;column-gap:5mm;font-size:7pt}.key div{display:flex;gap:1.5mm;padding:.75mm 0;border-bottom:.12mm solid #cbbf9f;break-inside:avoid}.key b{font:400 8.4pt Anton;color:ACC;width:5mm;flex:none}.key span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh{display:flex;align-items:baseline;gap:7mm}.mh .td{margin:0;font-size:10.2pt}.key{columns:4;column-gap:5mm;font-size:7pt}.key div{display:flex;gap:1.5mm;padding:.75mm 0;border-bottom:.12mm solid #cbbf9f;break-inside:avoid}.key b{font:400 8.4pt Anton;color:ACC;width:5mm;flex:none}.key span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf{border-top:.35mm solid #241C1A;padding-top:1.5mm;margin-bottom:1.5mm}.pf>div{display:flex;justify-content:space-between}.pf b{font:700 10pt Archivo}.pf span{font:700 6.4pt Montserrat;color:#4a3f37}
 .wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm 6mm}.wl img{width:100%;height:48mm}.wl h4{font:400 14pt/1.05 FFACE;font-weight:FWT;margin:2mm 0 .3mm;color:#F4ECD8}.wl i{font:italic 8.6pt DMSerifI;color:ACC2}.wl p{font-size:8.2pt;line-height:1.4;margin:.6mm 0 0;color:#e0d5bb}
 .tr{margin-top:2mm}.tc{border-top:1.2mm solid ACC;padding-top:2mm}.tc span{font:800 6.4pt Montserrat;letter-spacing:.1em;text-transform:uppercase;color:ACC}.tc h4,.nt h4,.rl h4{font:700 12pt/1.15 Archivo;margin:.8mm 0 1mm}.tc p,.nt p,.rl p{font-size:9pt;line-height:1.45;margin:0}.tc u{display:block;text-decoration:none;font:700 6.6pt Montserrat;color:#6a5b4a;margin-top:1.4mm}
