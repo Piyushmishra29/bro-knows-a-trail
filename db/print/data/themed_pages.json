@@ -44928,24 +44928,24 @@
   "ed_h": "Clean your boots, then look up",
   "editor": [
    "Kauri grow only in the north of New Zealand. The trunk goes straight up without branches, as grey as stone, and then opens into a wide crown. Loggers took most of them for masts and houses. The biggest ones left are in Waipoua Forest, on the Northland west coast.",
-   "A disease in the soil, kauri dieback, is killing them. People carry it on dirty shoes, and there is no cure. So many tracks are closed, or have new boardwalks and cleaning stations. Each route here must be checked on the day with DOC or Auckland Council."
+   "A disease in the soil, kauri dieback, is killing them. People carry it on dirty shoes, and there is no cure. So many tracks are closed, or have new boardwalks and cleaning stations. We cannot promise that any route here is open. Check its page on the DOC website before you go."
   ],
   "chapters": [
    {
     "title": "Hokianga and Bay of Islands",
-    "dek": "Long forest ridges in the west, and a lighthouse cape in the east."
+    "dek": "Long forest ridges and a lighthouse cape. Check the DOC page before you go."
    },
    {
     "title": "Whangārei",
-    "dek": "Volcanic heads above the harbour, a town waterfall and a hard ridge."
+    "dek": "Volcanic heads and a hard ridge. Check that each track is open before you go."
    },
    {
-    "title": "Hauraki Gulf and Coromandel",
-    "dek": "Two islands and a mountain range, all once full of kauri."
+    "title": "Waiheke Island",
+    "dek": "Beaches, vines and short climbs, a ferry ride from Auckland."
    },
    {
-    "title": "Waitākere Ranges",
-    "dek": "Black sand and wet forest, an hour from the city of Auckland."
+    "title": "Aotea and Coromandel",
+    "dek": "Once full of kauri. Check that each track is open before you go."
    }
   ],
   "itins": [
@@ -44958,19 +44958,19 @@
    [
     "On foot · 2 hours",
     "Te Matua Ngahere",
-    "The stoutest kauri, more than 16 m round. The walks to it and to the Four Sisters reopened in November 2026 as Rākau Rangatira, with a new 1.5 km loop. Look up the opening hours with DOC first.",
+    "The stoutest kauri, more than 16 m round. It stands with the Four Sisters on a loop called Rākau Rangatira, which opened again on 30 November 2026. DOC gives the hours as nine to four. Check before you go.",
     "October to April"
    ],
    [
     "On foot · 2 days",
     "Cape Brett",
-    "A steep ridge walk to the old lighthouse and a hut. The first part is on Māori land and there is a fee, so book before you go.",
+    "A steep ridge walk to the old lighthouse and a hut. Part is on Māori land and there is a fee. Some steps are worn away, so stay on the track, and check the DOC page first.",
     "October to April"
    ],
    [
     "On foot · 3 days",
     "The Aotea Track",
-    "Great Barrier Island, with two huts, old tram lines and the base of a kauri dam. A storm broke the dam in 2014.",
+    "Great Barrier Island, with two huts, old tram lines and the base of a kauri dam. A storm broke the dam in 2014. Check the DOC page before you go.",
     "October to April"
    ]
   ],
@@ -45006,12 +45006,12 @@
     "Do not walk round a gate or tape. Some tracks have been shut for good to protect the trees."
    ],
    [
-    "Hillary Trail in parts",
-    "The council no longer offers it as one walk. Some sections are open again, and slips have cut the coast path to Te Henga."
+    "No Hillary Trail for now",
+    "It is not in this book. The council no longer offers it as one walk, and slips have cut the coast path to Te Henga."
    ],
    [
-    "Take care on the west coast",
-    "Surf and currents at Piha and Karekare are strong. Swim only between the flags."
+    "Know your level",
+    "Tangihua is a track for experienced trampers. Waima and Waipapa are long and rough, with few people about."
    ],
    [
     "No dogs in kiwi forest",
@@ -45070,12 +45070,14 @@
   },
   "cover": {
    "head": "Kauri and coast in northern New Zealand",
-   "deck": "Northland, the Hauraki Gulf, Coromandel and the Waitākere Ranges."
+   "deck": "Northland, Waiheke, Great Barrier Island and Coromandel."
   },
   "drop": [
-   563488,
    567341,
+   563488,
    568439,
+   563293,
+   563295,
    569426
   ],
   "names": {
@@ -45092,7 +45094,8 @@
    "568677": "Tokatea Forest",
    "569377": "Eastern Coromandel Track",
    "563293": "Hillary Trail",
-   "563295": "Hillary Trail, from the Bus"
+   "563295": "Hillary Trail, from the Bus",
+   "569426": "Matamataharakeke Walk"
   },
   "groups": [
    [
@@ -45111,17 +45114,12 @@
    ],
    [
     563389,
-    568438,
+    568438
+   ],
+   [
     563626,
     568677,
     569377
-   ],
-   [
-    563293,
-    563295,
-    "Waitoru Falls",
-    "Ōkiritoto Falls",
-    "Lucas Creek Waterfall"
    ]
   ],
   "months": {
@@ -45144,19 +45142,19 @@
   "plates": [
    {
     "title": "Trounson Kauri Park",
-    "text": "This small forest south of Waipoua was saved from the loggers more than a hundred years ago. Kauri drop their lower branches as they grow, so the trunk is bare for a long way up. Whole gardens of other plants live in the crown."
+    "text": "This small forest south of Waipoua was saved from the loggers more than a hundred years ago. Kauri drop their lower branches as they grow, so the trunk is bare for a long way up. Look at the DOC page before you go, in case the walk is shut."
    },
    {
     "title": "Cathedral Grove, Waipoua",
     "text": "A few big kauri stand close together on the way to the tree called Yakas. The ground below is soft and full of fine roots. Look up which Waipoua walks are open before you drive, as they change with the boardwalk work."
    },
    {
-    "title": "The Watchman, Karekare",
-    "text": "This rock stands at the back of Karekare beach, west of Auckland. The sand is black because it holds iron from old volcanoes. The surf here is strong, and so is the wind in winter."
+    "title": "Port Fitzroy",
+    "text": "This deep harbour is on the west side of Great Barrier Island, called Aotea in Māori. Steep islands shelter it from the wind. Boats use it in rough weather, and the hills behind are thick with young forest."
    },
    {
     "title": "A stream in Puketi",
-    "text": "Puketi Forest lies inland from the Bay of Islands and has some of the best kauri in Northland. Several tracks have been closed for good to protect the trees. The streams run clear over flat rock between tree ferns."
+    "text": "Puketi Forest lies inland from the Bay of Islands and has some of the best kauri in Northland. Several tracks, the Upper Waipapa among them, are closed for good. The streams run clear over flat rock between tree ferns."
    }
   ],
   "photos": {
@@ -45210,16 +45208,16 @@
    },
    "ch2_b": null,
    "ch3_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Isla_Gran_Barerra_10.jpg/1920px-Isla_Gran_Barerra_10.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Isla_Gran_Barerra_10.jpg",
-    "title": "Isla Gran Barerra 10",
-    "file_title": "File:Isla Gran Barerra 10.jpg",
-    "author": "LBM1948",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Man_o%27_War_Vineyards_and_Hooks_Bay.jpg/1280px-Man_o%27_War_Vineyards_and_Hooks_Bay.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Man_o%27_War_Vineyards_and_Hooks_Bay.jpg",
+    "title": "Man o' War Vineyards and Hooks Bay",
+    "file_title": "File:Man o' War Vineyards and Hooks Bay.jpg",
+    "author": "RadishSlice",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 3767,
-    "h": 2317,
-    "caption": "Port Fitzroy, Great Barrier Island, New Zealand"
+    "w": 1329,
+    "h": 2000,
+    "caption": "Vines above Hooks Bay, Waiheke, New Zealand"
    },
    "ch3_b": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Matiatia_track_1.jpg/1920px-Matiatia_track_1.jpg",
@@ -45234,16 +45232,16 @@
     "caption": "The coast at Matiatia, Waiheke, New Zealand"
    },
    "ch4_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Kitekite_Falls%2C_Piha_%282013%29_01.jpg/1920px-Kitekite_Falls%2C_Piha_%282013%29_01.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Kitekite_Falls,_Piha_(2013)_01.jpg",
-    "title": "Kitekite Falls, Piha (2013) 01",
-    "file_title": "File:Kitekite Falls, Piha (2013) 01.jpg",
-    "author": "russellstreet",
-    "license": "CC BY-SA 2.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Isla_Gran_Barerra_05.jpg/1920px-Isla_Gran_Barerra_05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Isla_Gran_Barerra_05.jpg",
+    "title": "Isla Gran Barerra 05",
+    "file_title": "File:Isla Gran Barerra 05.jpg",
+    "author": "LBM1948",
+    "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 3744,
-    "h": 5616,
-    "caption": "Kitekite Falls, Piha, New Zealand"
+    "w": 3256,
+    "h": 2155,
+    "caption": "A sea stack off Great Barrier Island, New Zealand"
    },
    "ch4_b": null,
    "hero_1": {
@@ -45271,16 +45269,16 @@
     "caption": "Cathedral Grove, Waipoua Forest, New Zealand"
    },
    "hero_3": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/The_Watchman%2C_Waitakere_Ranges.jpg/1920px-The_Watchman%2C_Waitakere_Ranges.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:The_Watchman,_Waitakere_Ranges.jpg",
-    "title": "The Watchman, Waitakere Ranges",
-    "file_title": "File:The Watchman, Waitakere Ranges.jpg",
-    "author": "russellstreet",
-    "license": "CC BY-SA 2.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Isla_Gran_Barerra_11.jpg/1920px-Isla_Gran_Barerra_11.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Isla_Gran_Barerra_11.jpg",
+    "title": "Isla Gran Barerra 11",
+    "file_title": "File:Isla Gran Barerra 11.jpg",
+    "author": "LBM1948",
+    "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 5616,
-    "h": 3744,
-    "caption": "The Watchman at Karekare, New Zealand"
+    "w": 4288,
+    "h": 2316,
+    "caption": "Port Fitzroy, Great Barrier Island, New Zealand"
    },
    "hero_4": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Pukatea_Stream.jpg/1920px-Pukatea_Stream.jpg",
@@ -46579,7 +46577,7 @@
    },
    {
     "title": "Tantallon Castle",
-    "text": "These broken walls look out to the Bass Rock. On the land side, one great wall of red stone cuts off the cliff top. The castle is near North Berwick and has opened from April to September. Parts were closed for repairs."
+    "text": "One great wall of red stone cuts off the cliff top, with the sea on the other three sides. The castle is near North Berwick and has opened from April to September. Some parts were closed for repairs, so look online first."
    }
   ],
   "itins": [
@@ -46875,16 +46873,16 @@
     "caption": "Urquhart Castle"
    },
    "hero_4": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/East_Lothian%2C_UK_-_panoramio_%2812%29.jpg/1920px-East_Lothian%2C_UK_-_panoramio_%2812%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:East_Lothian,_UK_-_panoramio_(12).jpg",
-    "title": "East Lothian, UK - panoramio (12)",
-    "file_title": "File:East Lothian, UK - panoramio (12).jpg",
-    "author": "Francisco Jose",
-    "license": "CC BY-SA 3.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Coastal_East_Lothian_%2C_Tantallon_Castle_-_geograph.org.uk_-_2296951.jpg/1920px-Coastal_East_Lothian_%2C_Tantallon_Castle_-_geograph.org.uk_-_2296951.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Coastal_East_Lothian_,_Tantallon_Castle_-_geograph.org.uk_-_2296951.jpg",
+    "title": "Coastal East Lothian , Tantallon Castle - geograph.org.uk - 2296951",
+    "file_title": "File:Coastal East Lothian , Tantallon Castle - geograph.org.uk - 2296951.jpg",
+    "author": "Richard West",
+    "license": "CC BY-SA 2.0",
     "source": "Wikimedia Commons",
-    "w": 3264,
-    "h": 2448,
-    "caption": "Tantallon and the Bass Rock"
+    "w": 2560,
+    "h": 1920,
+    "caption": "Tantallon Castle"
    },
    "notes": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Falls_of_Dochart_-_Beerdigungsst%C3%A4tte_des_Clans_MacNab_-_Braveheart-Athmo.jpg/1920px-Falls_of_Dochart_-_Beerdigungsst%C3%A4tte_des_Clans_MacNab_-_Braveheart-Athmo.jpg",
@@ -48034,16 +48032,16 @@
     "caption": "Balta di Strinka, Iliochori"
    },
    "ch3_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Metsovo_Greece.jpg/1920px-Metsovo_Greece.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Metsovo_Greece.jpg",
-    "title": "Metsovo Greece",
-    "file_title": "File:Metsovo Greece.jpg",
-    "author": "DimitrisP67",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Vovousa_Bridge_-_Greece_Hellas.jpg/1920px-Vovousa_Bridge_-_Greece_Hellas.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vovousa_Bridge_-_Greece_Hellas.jpg",
+    "title": "Vovousa Bridge - Greece Hellas",
+    "file_title": "File:Vovousa Bridge - Greece Hellas.jpg",
+    "author": "Stelios Papalampropoulos",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 6000,
-    "h": 4000,
-    "caption": "Chimneys in Metsovo"
+    "w": 3232,
+    "h": 2424,
+    "caption": "The bridge at Vovousa"
    },
    "ch4_a": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Lakmos_2.jpg/1920px-Lakmos_2.jpg",
@@ -48767,16 +48765,16 @@
     "caption": "Bain's Kloof Pass"
    },
    "ch2_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bain%27s_Kloof_Pass_1797-1864_-_Andrew_Geddes_Bain._Between_Wellington_%26_Wolseley._03.jpg/1920px-Bain%27s_Kloof_Pass_1797-1864_-_Andrew_Geddes_Bain._Between_Wellington_%26_Wolseley._03.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Bain%27s_Kloof_Pass_1797-1864_-_Andrew_Geddes_Bain._Between_Wellington_%26_Wolseley._03.jpg",
-    "title": "Bain's Kloof Pass 1797-1864 - Andrew Geddes Bain. Between Wellington & Wolseley. 03",
-    "file_title": "File:Bain's Kloof Pass 1797-1864 - Andrew Geddes Bain. Between Wellington & Wolseley. 03.jpg",
-    "author": "A3alb",
-    "license": "CC BY-SA 3.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Franschhoek_2022_12.jpg/1920px-Franschhoek_2022_12.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Franschhoek_2022_12.jpg",
+    "title": "Franschhoek 2022 12",
+    "file_title": "File:Franschhoek 2022 12.jpg",
+    "author": "TapticInfo",
+    "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 4608,
-    "h": 3072,
-    "caption": "Bain's Kloof"
+    "w": 4032,
+    "h": 3024,
+    "caption": "The Franschhoek valley"
    },
    "ch3_a": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Old_bridge_Genadendal_over_the_Sonderend_Rivier.JPG/1920px-Old_bridge_Genadendal_over_the_Sonderend_Rivier.JPG",
@@ -48851,15 +48849,15 @@
     "caption": "Bain's Kloof Pass"
    },
    "hero_4": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Balade_dans_la_montagne_%283331228795%29.jpg/1280px-Balade_dans_la_montagne_%283331228795%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Balade_dans_la_montagne_(3331228795).jpg",
-    "title": "Balade dans la montagne (3331228795)",
-    "file_title": "File:Balade dans la montagne (3331228795).jpg",
-    "author": "Julien Carnot",
-    "license": "CC BY-SA 2.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Fynbos%2C_Lion%27s_Head_and_trees_from_Table_Mountain_trail.jpg/1920px-Fynbos%2C_Lion%27s_Head_and_trees_from_Table_Mountain_trail.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fynbos,_Lion%27s_Head_and_trees_from_Table_Mountain_trail.jpg",
+    "title": "Fynbos, Lion's Head and trees from Table Mountain trail",
+    "file_title": "File:Fynbos, Lion's Head and trees from Table Mountain trail.jpg",
+    "author": "Daniel Case",
+    "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
-    "w": 1536,
-    "h": 2048,
+    "w": 6048,
+    "h": 4032,
     "caption": "Lion's Head"
    },
    "notes": {

@@ -40,7 +40,7 @@ CSS = """
 .cdark .wkick{color:#F2A91E}
 
 /* Subtle overrides for airy BEACHES-style story covers */
-.s-cover.airy .s-scrim.top{height:76mm;opacity:.76}
+.s-cover.airy .s-scrim.top{height:104mm;opacity:.92}
 .s-cover.airy .s-scrim.bottom{height:98mm;opacity:1}
 .s-cover.airy .s-logo.bottom{top:auto;bottom:16mm;width:186mm;left:12mm}
 
@@ -233,7 +233,7 @@ def render_wave2_cover(m, slug, cov_lp, cov_im, cov_pm, url):
         f'<span class="sm">{safe_esc(sm_line)}</span>'
         f'<span class="bigwrap" style="font-size:{fs:.0f}pt">{big_html}</span>'
         f'<span class="tail">{safe_esc(tail_line)}</span>'
-        f'<span class="deck" style="color:#E6DCC2">{safe_esc(k_deck)}</span></div>',
+        f'<span class="deck" style="color:#E6DCC2">{safe_esc(re.sub(r"(?<=\w) ?– ?(?=\w)", " to ", k_deck))}</span></div>',
         f'<ul class="s-lines bottom right" style="bottom:46mm;color:{txt}"><li class="h" style="color:{MUSTARD}">Inside</li>{items_li}</ul>',
         f'<img class="s-logo bottom" src="{lu}">',
         f'<p class="s-credit" style="color:#DDD2B1;bottom:40mm">{cred_line}</p>' if cov_pm else "",
