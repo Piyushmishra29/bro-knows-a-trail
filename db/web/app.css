@@ -261,7 +261,7 @@ body.lowz .rb{display:block}
 @media (max-width:900px){
  #top{flex-wrap:wrap;gap:.5rem;padding:.6rem .8rem}.search{order:3;flex-basis:100%;max-width:none}.brand span{display:none}
  @media (max-width:560px){#l-picks .picks,.frow,.fgrid{grid-template-columns:1fr}.hstats div{flex:1 1 40%;padding:0 0 0 .9rem;border-left:.16rem dotted rgba(242,233,206,.4)!important}.hacts .btn{flex:1;justify-content:center}}
- main{grid-template-columns:1fr;grid-template-rows:38vh 1fr}body:not(.landing) #mapwrap{order:-1}
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:38vh 1fr}body:not(.landing) #mapwrap{order:-1}
  #lhero{min-height:0}#lhero::before{background:linear-gradient(180deg,rgba(21,26,22,.62),rgba(21,26,22,.82))}.htext{padding:3rem 0 1.4rem}.mhead{flex-direction:column;align-items:flex-start;gap:1rem}#heromap{height:60vh}.pcred{position:static;display:block;padding:0 1.3rem .7rem}#l-picks .pick{aspect-ratio:4/3}
  .band{padding:3rem 0}.band h2{font-size:1.8rem}.hstats{gap:1rem 0}.hstats div{padding:0 .9rem}.hstats dt{font-size:1.5rem}
  .safe ul{grid-template-columns:1fr}.reg{grid-template-columns:1fr auto}.reg .bar{display:none}
