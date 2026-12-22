@@ -288,20 +288,23 @@ class Book:
 
     def cover(self):
         import importlib
-        m, mod = self.m, importlib.import_module(self.fam)
+        m, mod = self.m, importlib.import_module(self.fam); cv = self.x.get("cover") or {}  # cover words that match the photo
         pm = self.d["photos"].get("cover"); u = im = lp = None
         if pm:
             lp = os.path.join(R.HERE, "data", pm["local_file"]); im = Image.open(lp).convert("RGB"); im.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
-        lines = [(c[:24], f"p. {5 + i}") for i, c in enumerate(self.ch_titles[:3])]
+        lines = [(c if len(c) <= 34 else c[:35].rsplit(" ", 1)[0].rstrip(" ,&"), f"p. {5 + i}") for i, c in enumerate(self.ch_titles[:3])]
         oph = onecover.PHOTOS.get(self.slug) if onecover.has(self.slug) else None
         if oph:
             same = pm and oph.get("thumb") in (pm.get("thumb"), f"/app/data/{pm.get('local_file')}")
             self.cr.add({**pm, "title": pm.get("file_title") or pm.get("title")} if same else oph, f"Cover · {self.short}")
             strap = f'{m["series"]} · Vol. {m["vol"]}' if m.get("series") else m.get("kicker", "").split(" · ")[0] + f' · No. {m["no"]}'
             return onecover.cover(R, self.slug, dict(thumb=oph["thumb"], credit=mod.safe_esc(mod.photo_credit_str(pm)) if same else R.credit_line(oph), url=self.url,
-                                                     foot="Free edition", strap=strap, region=m["short"], lines=lines))
+                                                     foot="Free edition", strap=strap, region=m["short"], lines=lines, **cv))
         if pm: self.cr.add({**pm, "title": pm.get("file_title") or pm.get("title")}, f"Cover · {self.short}")
         m2 = {**m, "chapters": [[c, ""] for c in self.ch_titles]}
+        if cv and m2.get("vint"): m2["vint"] = {**m2["vint"], **cv}
+        if cv and m2.get("story"): m2["story"] = [cv.get("line") or m2["story"][0], cv.get("word") or m2["story"][1]] + list(m2["story"][2:])
+        if cv.get("deck"): m2["cover_deck"] = cv["deck"]
         if self.fam == "editions": return mod.render_cover(m2, R.film.to_uri(R.film.grade(im, vignette=.05)), pm)
         if self.fam == "obsessions": return mod.adaptive_cover(m2, self.slug, R.film.to_uri(R.film.grade(im, vignette=.14, fade_top=.70, fade_bottom=.82)), im, pm, self.url)
         return mod.render_cover(m2, self.slug, lp, im, pm, self.url)
@@ -431,7 +434,7 @@ CSS = """
 .rt{border-top:.4mm solid #241C1A;padding-top:1.6mm;min-width:0}.g1 .rt{padding-bottom:3mm}
 .rt h4{font:700 9.6pt/1.15 Archivo;margin:0 0 .8mm}.rt h4 em{font:800 6.4pt Montserrat;color:#F4ECD8;border-radius:3mm;padding:.5mm 1.5mm;margin-right:1.5mm;vertical-align:.3mm}
 .rt p{font-size:7.9pt;line-height:1.38;margin:0;color:#3a2f28}.rt .f{font:700 6.3pt/1.4 Montserrat;color:ACC;margin-bottom:.7mm}
-.panel{background:#EFE6D2;padding:7mm 7mm 6mm}.pin{display:flex;gap:6mm}.pin>div:first-child{flex:none;width:62mm}.pin .g2{flex:1}
+.panel{background:#EFE6D2;padding:7mm 7mm 6mm}.pin{display:flex;gap:6mm}.pin>div:first-child{flex:none;width:62mm}.pin .g2{flex:none;width:104mm;grid-template-columns:49.5mm 49.5mm}
 .pt{font-size:11pt;line-height:1.5;margin:0;max-width:165mm}.onp .pt{color:#F4ECD8}.tp div[style*=center] .pt{margin:0 auto}
 .ed{margin-top:4mm}.ed p{font-size:10.6pt;line-height:1.52;margin:0 0 3mm}.ed .dc{float:left;font:400 44pt/1 FFACE;color:ACC;height:15mm;margin:.6mm 2.4mm 0 0}
 .toc{list-style:none;margin:0;padding:0;columns:3;column-gap:6mm}.toc li{display:flex;gap:2.4mm;border-top:.2mm solid #b9ab8d;padding:1.5mm 0;font:600 8pt/1.2 Archivo;break-inside:avoid}.toc b{font:400 10pt Anton;color:ACC;width:6mm;flex:none}.toc span{flex:1;min-width:0}

@@ -39,8 +39,8 @@ CSS = """
 .cdark .wkick{color:#F2A91E}
 
 /* Subtle overrides for airy BEACHES-style story covers */
-.s-cover.airy .s-scrim.top{height:76mm;background:linear-gradient(rgba(20,16,14,.42),rgba(20,16,14,0))}
-.s-cover.airy .s-scrim.bottom{height:98mm;background:linear-gradient(rgba(20,16,14,0),rgba(20,16,14,.74))}
+.s-cover.airy .s-scrim.top{height:76mm;opacity:.76}
+.s-cover.airy .s-scrim.bottom{height:98mm;opacity:1}
 .s-cover.airy .s-logo.bottom{top:auto;bottom:16mm;width:186mm;left:12mm}
 
 /* Interior shared styles */
@@ -215,7 +215,7 @@ def render_wave3_cover(m, slug, cov_lp, cov_im, cov_pm, url):
         fs = magpages.fit_pt(big_word.upper(), 184, 118, "anton", lines=1)
 
     items_li = "".join(
-        f'<li><b>{safe_esc(ch[0][:26])}</b> <span style="color:#E6DCC2">p.&nbsp;{5 + i}</span></li>'
+        f'<li><b>{safe_esc(ch[0] if len(ch[0]) <= 32 else ch[0][:33].rsplit(" ", 1)[0].rstrip(" ,&"))}</b> <span style="color:#E6DCC2">p.&nbsp;{5 + i}</span></li>'
         for i, ch in enumerate(m["chapters"][:4])
     )
     k_deck = f'{m["kpis"][0][0]} {m["kpis"][0][1]} · {m["kpis"][3][0]}'

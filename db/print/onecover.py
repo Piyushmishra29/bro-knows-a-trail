@@ -733,7 +733,7 @@ def vint(word, font, colour, wy, kicker, head, deck, width=186, grade="kodak", z
             f = ImageFont.truetype(brand_ttf("archivo") if fo == "archivo" else fo, 600)
             if ax:
                 f.set_variation_by_axes(ax)
-            t = word_img(word, f, width, track=track); al = np.zeros((H, W), np.float32)
+            t = word_img(ctx.get("word") or word, f, width, track=track); al = np.zeros((H, W), np.float32)
             ty = int(max(wy, 33) * PX) if wy < 100 else int(wy * PX); tx = (W - t.width) // 2; th = min(t.height, H - ty)
             al[ty:ty + th, tx:tx + t.width] = (np.asarray(t, np.float32) / 255)[:th]
             if mask:
@@ -744,11 +744,12 @@ def vint(word, font, colour, wy, kicker, head, deck, width=186, grade="kodak", z
                 r_ = np.clip((np.arange(H, dtype=np.float32) / H - .66) / .2, 0, 1)[:, None, None] * .86
                 a = np.asarray(a, np.float32) * (1 - r_) + np.array([236, 224, 198], np.float32) * r_
             page = _fade(Image.fromarray(np.asarray(a).clip(0, 255).astype(np.uint8)), top=.4, bottom=fade, frac=.3)
+            if not text and deck_at == "bottom": page = _readable(page, 226, 268, goal=74, foot=True)
             uri = R.film.to_uri(page, 88)
         lines = "".join(f'<li><b>{esc(t)}</b><span>{esc(sub)}</span></li>' for t, sub in ctx["lines"][:3])
         tx_ = f' style="color:{text};border-color:{text}"' if text else ""; kc_ = ' style="color:#8A3A1C"' if text else ""
         return (f'<img class="oc-bg" src="{uri}">{strap}{lg}'
-                f'<div class="vs {deck_at}"{tx_}><p class="k"{kc_}>{esc(kicker)}</p><div class="hd">{esc(head)}</div><p>{esc(deck)}</p></div>'
+                f'<div class="vs {deck_at}"{tx_}><p class="k"{kc_}>{esc(kicker)}</p><div class="hd">{esc(ctx.get("head") or head)}</div><p>{esc(ctx.get("deck") or deck)}</p></div>'
                 f'<ul class="oc-lines vl {lines_at}"{tx_}>{lines}</ul>{cr}{ft}')
     design.__name__ = "vint"
     return design
@@ -1370,6 +1371,17 @@ PHOTOS["weird-extreme-india"] = {"thumb": "https://upload.wikimedia.org/wikipedi
 
 PHOTOS["bhutan-dragon-paths"]["author"] = "Christopher Michel"
 
+def _readable(page, y0, y1, goal=92, foot=False):
+    """Pale lettering over a pale or busy photo cannot be read: shade that end of it just enough, easing out beyond the text."""
+    a = np.asarray(page, np.float32); h = a.shape[0]; mm = h / 297
+    lum = np.percentile(a[int(y0 * mm):int(y1 * mm)].mean(axis=2), 85)
+    if lum <= goal:
+        return page
+    k = max(goal / lum, .34); y = np.arange(h, dtype=np.float32) / mm
+    t = np.clip((y0 - y if foot else y - y1) / 62, 0, 1); t = t * t * (3 - 2 * t)
+    return Image.fromarray((a * (k + (1 - k) * t)[:, None, None]).clip(0, 255).astype(np.uint8))
+
+
 def vint2(word, font, colour, kicker, head, deck, layout="classic", width=186, grade="kodak", zoom=1.0, fx=.5, fy=.5, mask=None,
           wy=None, align="center", text="#F7F1E4", kc="#F2A91E", ink=CREAM, track=0.0, head_pt=25, top=.4, fade=.8, vs_pos=None, vl_pos=None, foot_ink=None):
     """The vintage family with its own layouts: classic (word at the head), foot (word at the foot, story up top),
@@ -1399,7 +1411,7 @@ def vint2(word, font, colour, kicker, head, deck, layout="classic", width=186, g
             f = ImageFont.truetype(brand_ttf("archivo") if fo == "archivo" else fo, 600)
             if ax:
                 f.set_variation_by_axes(ax)
-            ws = [word_img(w_, f, width, track) for w_ in word.split("\n")] if layout != "story" else []
+            ws = [word_img(w_, f, width, track) for w_ in (ctx.get("word") or word).split("\n")] if layout != "story" else []
             gap = int(1.6 * PX); tot = sum(t.height for t in ws) + gap * max(len(ws) - 1, 0); wh_mm = tot / PX
             ty_mm = {"classic": 33, "stack": 33, "mid": wy or 120, "plate": 190, "foot": 266 - wh_mm, "corner": 266 - wh_mm,
                      "paperfoot": 268 - wh_mm}.get(layout, wy or 33) if wy is None or layout in ("foot", "corner", "paperfoot", "plate") else wy
@@ -1428,6 +1440,10 @@ def vint2(word, font, colour, kicker, head, deck, layout="classic", width=186, g
                     r_ = np.clip((np.arange(H, dtype=np.float32) / H - .58) / .16, 0, 1)[:, None, None]
                     a = paint(a * (1 - r_) + np.array(PAPER, np.float32) * r_)
                 page = _fade(Image.fromarray(a.clip(0, 255).astype(np.uint8)), top=top, bottom=0 if layout == "paperfoot" else fade, frac=.3)
+                if layout in ("foot", "corner") and vs_pos is None and int(text[1:3], 16) > 170:
+                    page = _readable(page, 32, 76)
+                elif layout in ("classic", "mid", "stack") and vs_pos is None and int(text[1:3], 16) > 170:
+                    page = _readable(page, 226, 268, goal=74, foot=True)
             uri = R.film.to_uri(page, 88)
         lines = "".join(f'<li><b>{esc(t)}</b><span>{esc(sub)}</span></li>' for t, sub in ctx["lines"][:3])
         side = "right:12mm;left:auto;text-align:right" if align == "right" else "left:12mm"
@@ -1441,7 +1457,7 @@ def vint2(word, font, colour, kicker, head, deck, layout="classic", width=186, g
               if layout == "story" else "")
         return (f'<img class="oc-bg" src="{uri}">{strap}{lg}{sw}'
                 f'<div class="vs" style="{vs};color:{text};border-color:{text}"><p class="k" style="color:{kc}">{esc(kicker)}</p>'
-                f'<div class="hd" style="font-size:{head_pt}pt">{esc(head)}</div><p>{esc(deck)}</p></div>'
+                f'<div class="hd" style="font-size:{head_pt}pt">{esc(ctx.get("head") or head)}</div><p>{esc(ctx.get("deck") or deck)}</p></div>'
                 f'<ul class="oc-lines vl" style="{vl};color:{text}">{lines}</ul>{cr}{ft}')
     design.__name__ = "vint"
     return design

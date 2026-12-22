@@ -302,9 +302,9 @@ CSS = r'''
 .s-bg{position:absolute;left:0;top:0;width:210mm;height:297mm;object-fit:cover}
 .s-ov{position:absolute;left:0;top:0}
 .s-scrim{position:absolute;left:0;right:0;height:120mm}
-.s-scrim.top{top:0;height:95mm;background:linear-gradient(rgba(20,15,12,.55),rgba(20,15,12,0))}
-.s-scrim.bottom{bottom:0;background:linear-gradient(rgba(20,15,12,0),rgba(20,15,12,.72))}
-.s-scrim.mid{top:90mm;height:110mm;background:linear-gradient(rgba(20,15,12,0),rgba(20,15,12,.5),rgba(20,15,12,0))}
+.s-scrim.top{top:0;height:95mm;background:SCRIMTOP}
+.s-scrim.bottom{bottom:0;background:SCRIMBOT}
+.s-scrim.mid{top:90mm;height:110mm;background:SCRIMMID}
 .s-strap{position:absolute;left:12mm;right:12mm;top:7mm;display:flex;justify-content:space-between;font:700 5.6pt Montserrat;letter-spacing:.3em;text-transform:uppercase}
 .s-logo{position:absolute;left:12mm;top:12mm;width:186mm}
 .s-logo.small{width:112mm}
@@ -332,3 +332,18 @@ CSS = r'''
 .s-credit{position:absolute;right:12mm;bottom:17mm;margin:0;font-size:5pt}
 .s-foot{position:absolute;left:12mm;right:12mm;bottom:7mm;display:flex;justify-content:space-between;align-items:flex-start;border-top:.3mm solid;padding-top:2mm;font:800 6pt Montserrat;letter-spacing:.24em;text-transform:uppercase}
 '''
+
+
+def scrim(*stops):
+    """Shading as a soft PNG strip: a CSS gradient box leaves a one-pixel dark seam at its edge in PDF viewers."""
+    import base64, io
+    import numpy as np
+    from PIL import Image
+    n = 512; x = np.linspace(0, 1, n); a = np.interp(x, [q for q, _ in stops], [v for _, v in stops])
+    im = np.zeros((n, 2, 4), np.uint8); im[..., 0], im[..., 1], im[..., 2] = 20, 15, 12; im[..., 3] = (a * 255).round()[:, None]
+    b = io.BytesIO(); Image.fromarray(im, "RGBA").save(b, "PNG")
+    return "url(data:image/png;base64," + base64.b64encode(b.getvalue()).decode() + ") 0 0/100% 100% no-repeat"
+
+
+CSS = (CSS.replace("SCRIMTOP", scrim((0, .55), (1, 0))).replace("SCRIMBOT", scrim((0, 0), (1, .72)))
+       .replace("SCRIMMID", scrim((0, 0), (.5, .5), (1, 0))))

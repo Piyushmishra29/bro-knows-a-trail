@@ -118,7 +118,7 @@ def check_book(pdf):
             ctx = flat[max(0, m.start() - 30): m.end() + 30]
             issues.append(("FAIL", f"p{i} leaked/odd text {m.group(0)!r}: …{ctx}…"))
         for m in DOUBLE.finditer(re.sub(r"\s+", " ", raw[i - 1] if i - 1 < len(raw) else "")):
-            if m.group(1).lower() not in ("la", "na", "ri", "do", "ha", "bo", "tso", "kang", "chu", "ma", "pa", "best", "good", "quiet", "peak") and not m.group(1).isdigit() and not m.group(1).isupper():  # real names: Kang Kang, Tso Tso
+            if m.group(1).lower() not in ("la", "na", "ri", "do", "ha", "bo", "tso", "kang", "chu", "ma", "pa", "best", "good", "quiet", "peak") and not m.group(1).isdigit() and not m.group(1).isupper() and not re.match(r"([A-Z][a-z]+) (?=[a-z])", m.group(0)):  # real names: Kang Kang, Tso Tso
                 issues.append(("WARN", f"p{i} doubled word {m.group(0)!r}"))
         refs += [int(x) for x in re.findall(r"\bp\. ?(\d+)", flat)]
     for r in refs:
