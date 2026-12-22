@@ -346,7 +346,11 @@ class Book:
     def build(self):
         m, d, x = self.m, self.d, self.x
         trails, places = d["trails"], d["places"]
-        qs = chapters_by_place(trails, places); used = set()
+        if x.get("groups"):  # chapters set by hand: lists of trail ids and exact place names
+            by = {**{str(t["id"]): dict(kind="t", t=t, p=mid(t)) for t in trails}, **{q["name"]: dict(kind="p", t=q, p=(q["lon"], q["lat"])) for q in places}}
+            qs = [[by[str(k)] for k in g] for g in x["groups"]]
+        else: qs = chapters_by_place(trails, places)
+        used = set()
         if self.drop:  # after the grouping, so the chapters keep the places their titles name
             gone = lambda t: t.get("id") in self.drop or t["name"] in self.drop
             qs = [[i for i in q if not gone(i["t"])] for q in qs]; trails = [t for t in trails if not gone(t)]; places = [q for q in places if not gone(q)]

@@ -54,7 +54,9 @@ def api(fn, **q):
             if attempt == 2:
                 raise
             time.sleep(3 * (attempt + 1))
-    return d[0] if isinstance(d, list) and d and fn == "trail" else d
+    d = d[0] if isinstance(d, list) and d and fn == "trail" else d
+    if fn == "trail" and d and d.get("card"): drop_noisy(d["card"], d)
+    return d
 
 
 def api_post(fn, body):
@@ -406,12 +408,12 @@ def did_you_know(lst):
     def top(key):
         xs = [x for x in lst if x.get(key)]
         return max(xs, key=lambda x: x[key]) if xs else None
-    hi, lo, cl = top("max_ele"), top("km"), top("gain")
+    hi, lo, cl = top("max_ele"), top("km"), top("rise")
     sc = season_counts(lst); bm = max(range(12), key=lambda i: sc[i])
     months = "January February March April May June July August September October November December".split()
     boxes = []
     if hi: boxes.append(("Highest", fmt_m(hi["max_ele"]), hi["name"]))
-    if cl: boxes.append(("Biggest climb", "+" + fmt_m(cl["gain"]), cl["name"]))
+    if cl: boxes.append(("Biggest height range", fmt_m(cl["rise"]), cl["name"]))
     if lo: boxes.append(("Longest", fmt_km(lo["km"]), lo["name"]))
     if sc[bm]: boxes.append(("Best month", months[bm][:3].upper(), f"Good for {sc[bm]} routes"))
     return '<div class="dyk">' + "".join(f'<div class="dbox"><h5>{esc(a)}</h5><b>{esc(b)}</b><p>{esc(c)}</p></div>' for a, b, c in boxes[:4]) + "</div>"
@@ -437,7 +439,7 @@ def fmt_months(best):
 
 
 def stats_line(c):
-    cells = [(fmt_km(c.get("km")), "distance"), ("+" + fmt_m(c.get("gain")) if c.get("gain") is not None else "–", "climb"),
+    cells = [(fmt_km(c.get("km")), "distance"), (fmt_m(c.get("rise")) if c.get("rise") is not None else "–", "low to high"),
              (fmt_m(c.get("max_ele")), "high point"), (fmt_h(c.get("hours")), "walking"),
              ((c.get("difficulty") or "–").lower(), "grade"), (fmt_months(c.get("best_months")), "best")]
     return '<div class="sline">' + "".join(f'<div><b{" class=sm" if len(v) > 8 else ""}>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in cells) + "</div>"
@@ -688,7 +690,7 @@ def trail_guide(tid):
 
     ov = overlay_svg(70, 82, c["bbox"], routes=[t["geom"]], dots=[(c["start"][0], c["start"][1], "S")] if c.get("start") else [])
     cells = "".join(f'<div><b>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in [
-        (fmt_km(c.get("km")), "distance"), ("+" + fmt_m(c.get("gain")) if c.get("gain") is not None else "–", "climb"),
+        (fmt_km(c.get("km")), "distance"), (fmt_m(c.get("rise")) if c.get("rise") is not None else "–", "low to high"),
         (fmt_m(c.get("max_ele")), "high point"), (fmt_h(c.get("hours")), "walking"), ((c.get("difficulty") or "–").lower(), "grade")])
     p1 = (f'<section class="page cover">'
           + cover_base(cover_uri, f"Bro Knows A Trail · Trail guide · {esc(EDITION)}", c["name"], (region or where).lower(), credit_line(cover))
@@ -714,7 +716,7 @@ def trail_guide(tid):
         f'<li><b>{esc(poi_name(p["name"]))}</b> <span>{esc(p.get("kind"))}{" · " + format(int(p["ele"]), ",") + " m" if p.get("ele") else ""}</span></li>' for p in along) + "</ul>") if along else ""
     nearby = (t.get("nearby") or [])[:5]
     near_html = ("<h3 class='sect'>trails nearby</h3><ul class='along'>" + "".join(
-        f'<li><b>{esc(n["name"])}</b> <span>{fmt_km(n.get("km"))}{" · +" + fmt_m(n.get("gain")) if n.get("gain") else ""}{" · " + n["difficulty"] if n.get("difficulty") else ""} · /trail/{n["id"]}</span></li>' for n in nearby) + "</ul>") if nearby else ""
+        f'<li><b>{esc(n["name"])}</b> <span>{fmt_km(n.get("km"))}{" · " + n["difficulty"] if n.get("difficulty") else ""} · /trail/{n["id"]}</span></li>' for n in nearby) + "</ul>") if nearby else ""
     p3 = (f'<section class="page paper inner">{runhead(c["name"], "plan your trip")}'
           f'<p class="lede">{esc(desc)}</p>'
           f'<div class="cols"><div class="col">'
@@ -746,7 +748,7 @@ def poster(tid, size="a3"):
     m = maps.map_svg(view, px_per_mm=9 if size == "a3" else 7, parks=parks, layers=layers, contour_target=30, cid="pm")
     url = trail_url(tid, c["name"])
     where = " · ".join(x for x in [c.get("region") if c.get("region") != "Trail lines" else None, c.get("collection"), c.get("country")] if x)
-    cells = [(fmt_km(c.get("km")), "distance"), ("+" + fmt_m(c.get("gain")) if c.get("gain") else "–", "climb"),
+    cells = [(fmt_km(c.get("km")), "distance"), (fmt_m(c.get("rise")) if c.get("rise") else "–", "low to high"),
              (fmt_m(c.get("max_ele")), "high point"), (fmt_h(c.get("hours")), "walking"), ((c.get("difficulty") or "–").lower(), "grade"),
              (fmt_months(c.get("best_months")), "best")]
     st = "".join(f'<div><b>{esc(v)}</b><span>{esc(kk)}</span></div>' for v, kk in cells)
@@ -836,23 +838,27 @@ def poi_name(n):
     return re.sub(r"^unnamed\s+", "", n, flags=re.I).capitalize() if re.match(r"unnamed\b", n, re.I) else n
 
 
-def noisy_climb(x):
-    """Long routes whose summed climb is GPS/DEM noise: real multi-day treks average under 50 m per km.
-    (Meditation Caves Trek: 293 km with +37,630 m, on a profile that never goes above 4,000 m.)"""
-    km, g = x.get("km") or 0, x.get("gain") or 0
-    return (km > 40 and g > 50 * km) or (km > 8 and g > 180 * km)
+LOW = _load("low_points.json")  # lowest point of each named trail: the list calls leave it out
 
 
 def drop_noisy(x, t=None):
-    if noisy_climb(x):
-        for k in ("gain", "loss", "descent_m", "hours"):
-            x[k] = None
-        if t is not None:
-            t["descent_m"] = None
-            for k in ("description", "terrain_note"):
-                if re.search(r"\bclimb", t.get(k) or "") or re.search(r"\bclimb", (t.get("card") or {}).get(k) or ""):
-                    t[k] = ""
-                    if t.get("card"): t["card"][k] = ""
+    """The summed climbs in the map data are far too high (Ben Nevis reads 4,151 m; the hill is 1,345 m), and the walking hours and the grade
+    were worked out from them. Use the height between the lowest and highest point instead."""
+    if "rise" not in x:
+        lo, hi, km, g = x.get("min_ele", LOW.get(str(x.get("id")))), x.get("max_ele"), x.get("km") or 0, x.get("gain") or 0
+        x["rise"] = rise = hi - lo if lo is not None and hi is not None and hi >= lo else None
+        if rise is None: x["hours"] = None
+        elif km:
+            x["hours"] = km / 4 + rise / 600
+            if g > rise * 1.5 + 100:
+                score = km + rise / 100
+                x["difficulty"] = "Easy" if score < 5 else "Moderate" if score < 13 else "Hard" if score < 40 else "Very hard"
+        x["gain"] = x["descent"] = None
+    if t is not None:
+        t["descent_m"] = None
+        for k in ("description", "terrain_note"):
+            for d in (t, t.get("card") or {}):
+                if re.search(r"\b(climb|ascen[dt]|gain)\w*\b[^.]*\d", d.get(k) or "", re.I): d[k] = ""
 
 
 def clean_list(lst):
@@ -924,8 +930,8 @@ def numbers_page(r, lst, name, photo_uri2, photo2, feats_n, strip=""):
                  f"an elevation profile and the facts you need. The rest are listed at the back.")
     diff = {"Easy": 0, "Moderate": 0, "Hard": 0}
     for x in lst:
-        if x.get("difficulty") in diff:
-            diff[x["difficulty"]] += 1
+        k = (x.get("difficulty") or "").replace("Very hard", "Hard")
+        if k in diff: diff[k] += 1
     tot = max(sum(diff.values()), 1)
     bar = "".join(f'<div style="width:{100 * v / tot:.1f}%;background:{col}"><span>{v}</span></div>'
                   for (k, v), col in zip(diff.items(), (FOREST, MUSTARD, TOMATO)) if v)
@@ -1089,7 +1095,7 @@ def state_guide(s, trials=False):
     parks = [p for p in parks if p.get("collection") == name]
     ov = overlay_svg(86, 104, ob, polys=outline, parks=parks if outline else [], routes=None if outline else [x.get("line") for x in lst],
                      dots=[(x["start"][0], x["start"][1], str(i)) for i, x in enumerate(lines3, 1) if x.get("start") and None not in x["start"]])
-    cover_lines = "".join(f'<li><i>{i}</i><b>{esc(x["name"])}</b><span>{fmt_km(x.get("km"))}{" · +" + fmt_m(x.get("gain")) if x.get("gain") else ""} · p. {3 + i}</span></li>'
+    cover_lines = "".join(f'<li><i>{i}</i><b>{esc(x["name"])}</b><span>{fmt_km(x.get("km"))}{" · up to " + fmt_m(x.get("max_ele")) if x.get("max_ele") else ""} · p. {3 + i}</span></li>'
                           for i, x in enumerate(lines3, 1))
     edition_no = edition_of(s)
     p1 = (f'<section class="page cover">'

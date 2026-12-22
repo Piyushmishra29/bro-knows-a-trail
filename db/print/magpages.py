@@ -24,7 +24,7 @@ def contents_page(R, name, feats, thumbs, first_feat_page, extra):
         img = f'<img src="{t}">' if t else f'<div class="noimg">{i:02d}</div>'
         cells.append(f'<div class="ct">{img}<div class="ctx"><span class="pg">{first_feat_page + i - 1}</span>'
                      f'<b>{esc(x["name"])}</b><span class="m">{R.fmt_km(x.get("km"))}'
-                     f'{" · +" + R.fmt_m(x["gain"]) if x.get("gain") else ""}</span></div></div>')
+                     f'{" · up to " + R.fmt_m(x["max_ele"]) if x.get("max_ele") else ""}</span></div></div>')
     rest = "".join(f'<li><span>{p}</span>{esc(tt)}</li>' for p, tt in extra)
     return (f'<section class="page paper mag contents">{R.runhead(name, "contents")}'
             f'<h2 class="mh">Inside this issue</h2>'
@@ -33,13 +33,13 @@ def contents_page(R, name, feats, thumbs, first_feat_page, extra):
 
 
 def picker_page(R, name, feats, lst, first_feat_page):
-    """Distance against climb for every named trail, featured ones numbered; plus a skyline of high points."""
+    """Distance against height range for every named trail, featured ones numbered; plus a skyline of high points."""
     W, H = 182, 118
-    pts = [x for x in lst if x.get("km") and x.get("gain") is not None]
+    pts = [x for x in lst if x.get("km") and x.get("rise") is not None]
     if not pts:
         return ""
     kmax = max(x["km"] for x in pts) * 1.05
-    gmax = max(max(x["gain"] for x in pts) * 1.08, 100)
+    gmax = max(max(x["rise"] for x in pts) * 1.08, 100)
     # log-ish x so short walks don't all pile up at zero
     fx = lambda k: 14 + (W - 18) * math.log1p(k) / math.log1p(kmax)
     fy = lambda g: H - 10 - (H - 16) * (g / gmax)
@@ -54,13 +54,13 @@ def picker_page(R, name, feats, lst, first_feat_page):
     while g < gmax:
         y = fy(g)
         grid += (f'<line x1="14" y1="{y:.1f}" x2="{W - 4}" y2="{y:.1f}" stroke="{INK}" stroke-opacity=".15" stroke-width=".2"/>'
-                 f'<text x="12" y="{y + 1:.1f}" text-anchor="end" font-family="Montserrat" font-weight="700" font-size="2.6" fill="{INK}">+{g:,}</text>')
+                 f'<text x="12" y="{y + 1:.1f}" text-anchor="end" font-family="Montserrat" font-weight="700" font-size="2.6" fill="{INK}">{g:,}</text>')
         g += step
-    dots = "".join(f'<circle cx="{fx(x["km"]):.1f}" cy="{fy(x["gain"]):.1f}" r=".9" fill="{INK}" fill-opacity=".35"/>' for x in pts if x not in feats)
+    dots = "".join(f'<circle cx="{fx(x["km"]):.1f}" cy="{fy(x["rise"]):.1f}" r=".9" fill="{INK}" fill-opacity=".35"/>' for x in pts if x not in feats)
     for i, x in enumerate(feats, 1):
-        if not (x.get("km") and x.get("gain") is not None):
+        if not (x.get("km") and x.get("rise") is not None):
             continue
-        cx, cy = fx(x["km"]), fy(x["gain"])
+        cx, cy = fx(x["km"]), fy(x["rise"])
         col = GRADE_COL.get(_grade(x), INK)
         dots += (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3" fill="{col}" stroke="{CREAM}" stroke-width=".5"/>'
                  f'<text x="{cx:.1f}" y="{cy + 1:.1f}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="2.8" fill="{CREAM}">{i}</text>')
@@ -70,7 +70,7 @@ def picker_page(R, name, feats, lst, first_feat_page):
                f'<text x="{W - 6}" y="{H - 13}" text-anchor="end" font-family="DMSerif" font-style="italic" font-size="5" fill="{FOREST}">long and gentle</text>')
     chart = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">{grid}{corners}{dots}'
              f'<text x="{W - 4}" y="{H - 1}" text-anchor="end" font-family="Montserrat" font-weight="800" font-size="2.4" letter-spacing=".4" fill="{INK}">DISTANCE →</text>'
-             f'<text x="2" y="4" font-family="Montserrat" font-weight="800" font-size="2.4" letter-spacing=".4" fill="{INK}">CLIMB ↑</text></svg>')
+             f'<text x="2" y="4" font-family="Montserrat" font-weight="800" font-size="2.4" letter-spacing=".4" fill="{INK}">METRES, LOW TO HIGH ↑</text></svg>')
     # skyline: each featured trail's high point as a peak, left to right by height
     sk = sorted([(i, x) for i, x in enumerate(feats, 1) if x.get("max_ele")], key=lambda p: p[1]["max_ele"])
     sky = ""
@@ -89,7 +89,7 @@ def picker_page(R, name, feats, lst, first_feat_page):
                f'<line x1="0" y1="{SH - 12}" x2="{SW}" y2="{SH - 12}" stroke="{INK}" stroke-width=".4"/>{sky}</svg>')
     key = "".join(f'<span><i style="background:{c}"></i>{k}</span>' for k, c in (("easy", FOREST), ("moderate", SLATE), ("hard", TOMATO)))
     return (f'<section class="page paper mag picker">{R.runhead(name, "pick your trail")}'
-            f'<h2 class="mh">Pick your trail</h2><p class="lead">Every named trail in {esc(name)} by distance and climb. '
+            f'<h2 class="mh">Pick your trail</h2><p class="lead">Every named trail in {esc(name)} by distance and by height from lowest to highest point. '
             f'The numbers are the {len(feats)} trails with their own page (p. {first_feat_page}–{first_feat_page + len(feats) - 1}).</p>'
             f'<div class="chart">{chart}</div><div class="gkey">{key}<span><i style="background:{INK};opacity:.35"></i>other trails</span></div>{sky}</section>')
 
@@ -235,12 +235,12 @@ def checklist(R, name, lst, site):
     rows = "".join(
         f'<tr><td class="cb"><i></i></td><td><b>{esc(x["name"])}</b>'
         f'{"<span> · " + esc(x["region"]) + "</span>" if x.get("region") and x["region"] != "Trail lines" else ""}</td>'
-        f'<td class="r">{R.fmt_km(x.get("km"))}</td><td class="r">{"+" + R.fmt_m(x.get("gain")) if x.get("gain") is not None else "–"}</td>'
+        f'<td class="r">{R.fmt_km(x.get("km"))}</td><td class="r">{R.fmt_m(x.get("rise")) if x.get("rise") is not None else "–"}</td>'
         f'<td class="r">{R.fmt_m(x.get("max_ele"))}</td><td>{esc((x.get("difficulty") or "–").lower())}</td>'
         f'<td class="n">{x["id"]}</td></tr>' for x in lst)
     return (f'<section class="flow"><h2 class="idxh">Every trail in {esc(name)}</h2>'
             f'<p class="small">Tick them off as you go. Look any of them up at {esc(site.replace("https://", ""))}/trail/<i>number</i>.</p>'
-            f'<table class="idx chk"><thead><tr><th class="cb"></th><th>Trail</th><th class="r">Distance</th><th class="r">Climb</th>'
+            f'<table class="idx chk"><thead><tr><th class="cb"></th><th>Trail</th><th class="r">Distance</th><th class="r">Low to high</th>'
             f'<th class="r">High</th><th>Grade</th><th class="n">Site no.</th></tr></thead><tbody>{rows}</tbody></table></section>')
 
 
@@ -310,9 +310,9 @@ def records_page(R, name, lst, feats, trails):
         xs = [x for x in rows if x.get(key) is not None]
         return max(xs, key=lambda x: x[key]) if xs else None
     recs = []
-    hi, lo, cl, hr = top("max_ele"), top("km"), top("gain"), top("hours")
+    hi, lo, cl, hr = top("max_ele"), top("km"), top("rise"), top("hours")
     if hi: recs.append(("Highest", R.fmt_m(hi["max_ele"]), hi["name"]))
-    if cl: recs.append(("Biggest climb", "+" + R.fmt_m(cl["gain"]), cl["name"]))
+    if cl: recs.append(("Biggest height range", R.fmt_m(cl["rise"]), cl["name"]))
     if lo: recs.append(("Longest", R.fmt_km(lo["km"]), lo["name"]))
     if hr: recs.append(("Longest day", R.fmt_h(hr["hours"]), hr["name"]))
     steep = [t for t in trails.values() if t and t.get("max_grade_pct")]
@@ -362,7 +362,7 @@ def month_page(R, name, lst, feats, first_feat_page):
             continue
         pg = f'<span class="pg">p. {first_feat_page + feats.index(x)}</span>' if x in feats else f'<span class="pg">No. {x["id"]}</span>'
         cells += (f'<div class="mcard{" mon" if m in (5, 6, 7, 8) else ""}"><h5>{MONTHS[m]}</h5><b>{esc(x["name"])}</b>'
-                  f'<p>{R.fmt_km(x.get("km"))}{" · +" + R.fmt_m(x["gain"]) if x.get("gain") else ""} · {esc((x.get("difficulty") or "").lower())}</p>{pg}</div>')
+                  f'<p>{R.fmt_km(x.get("km"))}{" · up to " + R.fmt_m(x["max_ele"]) if x.get("max_ele") else ""} · {esc((x.get("difficulty") or "").lower())}</p>{pg}</div>')
     return (f'<section class="page paper mag months">{R.runhead(name, "a trail for every month")}'
             f'<h2 class="mh">A trail for every month</h2><p class="lead">One trail picked for each month, from the ones in season then. '
             f'Page numbers point to the trail pages; the rest you can look up by number on the website.</p><div class="mgrid">{cells}</div></section>')
@@ -379,7 +379,7 @@ def trips_page(R, name, lst, feats, api):
         near = [x for x in pts if x["id"] not in taken and x is not lead and _hav(lead["start"], x["start"]) < 20]
         if len(near) < 1:
             continue
-        near.sort(key=lambda x: (x not in feats, -(x.get("gain") or 0)))
+        near.sort(key=lambda x: (x not in feats, -(x.get("rise") or 0)))
         grp = [lead] + near[:2]
         for x in grp:
             taken.add(x["id"])
@@ -399,7 +399,7 @@ def trips_page(R, name, lst, feats, api):
         routes = "".join(R.route_layer(v, x.get("line") or [], width=1.1, casing=2.2, color=cols[i]) for i, x in enumerate(g))
         mp = maps.map_svg(v, px_per_mm=5, layers=routes, contour_target=6, cid=f"tr{g[0]['id']}")
         days = "".join(f'<li><i style="background:{cols[i]}"></i><span>Day {i + 1}</span><b>{esc(x["name"])}</b>'
-                       f'<em>{R.fmt_km(x.get("km"))}{" · +" + R.fmt_m(x["gain"]) if x.get("gain") else ""} · {R.fmt_h(x.get("hours"))}'
+                       f'<em>{R.fmt_km(x.get("km"))}{" · up to " + R.fmt_m(x["max_ele"]) if x.get("max_ele") else ""} · {R.fmt_h(x.get("hours"))}'
                        f'{" · p. " + str(6 + feats.index(x)) if x in feats else ""}</em></li>' for i, x in enumerate(g))
         title = f"Base: {base}" if base else esc(g[0].get("region") or name)
         blocks += f'<div class="trip"><div class="tmap">{mp}</div><div class="ttx"><h3>{esc(title)}</h3><ol>{days}</ol></div></div>'
@@ -611,8 +611,8 @@ def dropcap(text, raw=False):
 
 def plain_summary(R, c):
     bits = [f'A {R.fmt_km(c.get("km"))} {(c.get("route_type") or "route").lower()}']
-    if c.get("gain"):
-        bits.append(f'with {R.fmt_m(c["gain"])} of climbing')
+    if (c.get("rise") or 0) >= 50:
+        bits.append(f'with {R.fmt_m(c["rise"])} between its lowest and highest points')
     s = " ".join(bits)
     if c.get("max_ele"):
         s += f', topping out at {R.fmt_m(c["max_ele"])}'
@@ -727,7 +727,7 @@ def editor_page(R, name, r, lst, feats, story, photo_uri, photo, theme_font):
     subs = [s for s in subs if s.get("region") and s["region"] != "Trail lines" and s["region"] not in (r.get("country"), name)
             and not s["region"].lower().startswith((r.get("country") or "~").lower()) and not s["region"].lower().startswith("all of")]
     hi = max((x for x in lst if x.get("max_ele")), key=lambda x: x["max_ele"], default=None)
-    cl = max((x for x in lst if x.get("gain")), key=lambda x: x["gain"], default=None)
+    cl = max((x for x in lst if x.get("rise")), key=lambda x: x["rise"], default=None)
     sc = [0] * 12
     for x in lst:
         for m in maps.best_set(x.get("best_months")):
@@ -741,7 +741,7 @@ def editor_page(R, name, r, lst, feats, story, photo_uri, photo, theme_font):
     if hi:
         p = f'The highest you can walk to is {R.fmt_m(hi["max_ele"])}, on {esc(hi["name"])}.'
         if cl and cl is not hi:
-            p += f' The biggest single climb is {R.fmt_m(cl["gain"])}, on {esc(cl["name"])}.'
+            p += f' The most height on one route is {R.fmt_m(cl["rise"])} from bottom to top, on {esc(cl["name"])}.'
         paras.append(p)
     if months:
         paras.append(f'Most trails here are at their best in {", ".join(months[:-1]) + " and " + months[-1] if len(months) > 1 else months[0]}. '

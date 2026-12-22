@@ -74,7 +74,7 @@ def all_covers(R, ctx, only=None):
     def lines_html(cls, numbered=True):
         return f'<ol class="{cls}">' + "".join(
             f'<li>{f"<i>{i}</i>" if numbered else ""}<b>{esc(x["name"])}</b><span>{R.fmt_km(x.get("km"))}'
-            f'{" · +" + R.fmt_m(x.get("gain")) if x.get("gain") else ""} · p. {3 + i}</span></li>' for i, x in enumerate(lines3, 1)) + "</ol>"
+            f'{" · up to " + R.fmt_m(x.get("max_ele")) if x.get("max_ele") else ""} · p. {3 + i}</span></li>' for i, x in enumerate(lines3, 1)) + "</ol>"
 
     def bg(uri, cls="bg"):
         return f'<img class="{cls}" src="{uri}">' if uri else '<div class="bg blank"></div>'
@@ -342,7 +342,7 @@ def more_covers(R, ctx, only=None):
     #     the featured routes as one bold yellow line each, and a long right-hand table of contents.
     v = View(ctx["ob"], 120, 170, pad=0.02)
     rts = "".join(f'<path d="{route_d(v, x.get("line"))}" fill="none" stroke="{MUSTARD}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>' for x in feats)
-    toc = "".join(f'<li><b>{esc(x["name"])}</b><span>{R.fmt_km(x.get("km"))} · +{R.fmt_m(x.get("gain") or 0)} · {esc((x.get("region") or name).split("/")[0].strip())}</span><i>{3 + i}</i></li>'
+    toc = "".join(f'<li><b>{esc(x["name"])}</b><span>{R.fmt_km(x.get("km"))} · up to {R.fmt_m(x.get("max_ele"))} · {esc((x.get("region") or name).split("/")[0].strip())}</span><i>{3 + i}</i></li>'
                   for i, x in enumerate(feats[:6], 1))
     out.append(("Vol. band", (
         f'<section class="page c10">{bg(p0)}'
@@ -411,7 +411,7 @@ def more_covers(R, ctx, only=None):
                       f'<circle cx="{gx:.1f}" cy="{gy:.1f}" r="2" fill="{TOMATO}" stroke="{CREAM}" stroke-width=".4"/>'
                       f'<text x="{gx:.1f}" y="{gy + .75:.1f}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="2.1" fill="{CREAM}">{i}</text>')
             labels += (f'<div class="lab {side}" style="top:{ly - 3:.1f}mm"><i>{i}</i><b>{esc(x["name"])}</b>'
-                       f'<span>{R.fmt_km(x.get("km"))} · +{R.fmt_m(x.get("gain") or 0)}</span></div>')
+                       f'<span>{R.fmt_km(x.get("km"))} · up to {R.fmt_m(x.get("max_ele"))}</span></div>')
     thumbs = "".join(f'<img src="{circle_thumb(u)}">' for u in (ctx.get("thumbs") or ph)[:6]) if want("Annotated atlas") else ""
     out.append(("Annotated atlas", (
         f'<section class="page paper c13"><div class="hd"><h1>{esc(N)}</h1><p>An annotated map of {r["named"]:,} treks and hikes<br>{esc(ed)} · No. {no_n:02d}</p></div>'
@@ -449,7 +449,7 @@ def more_covers(R, ctx, only=None):
         calls += (f'<path d="M{gx:.1f},{gy:.1f}L150,{ly:.1f}H154" fill="none" stroke="{CREAM}" stroke-width=".25"/>'
                   f'<circle cx="{gx:.1f}" cy="{gy:.1f}" r="1.7" fill="{MUSTARD}" stroke="{CREAM}" stroke-width=".35"/>')
         labs += (f'<div class="lab" style="top:{ly - 3.5:.1f}mm"><b>{esc(x["name"])}</b>'
-                 f'<span>{R.fmt_km(x.get("km"))} · +{R.fmt_m(x.get("gain") or 0)} · p. {4 + k}</span></div>')
+                 f'<span>{R.fmt_km(x.get("km"))} · up to {R.fmt_m(x.get("max_ele"))} · p. {4 + k}</span></div>')
     big = (f'<svg class="big" xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">'
            f'<g transform="translate({ox},{oy})"><path d="{pk}" fill="{OLIVE}" fill-opacity=".9" stroke="{CREAM}" stroke-width=".25" fill-rule="evenodd"/>'
            f'{outline_svg(v8, ctx["outline"], CREAM, .9)}</g>{calls}</svg>')
@@ -698,7 +698,7 @@ def issue_cover(R, ctx, recipe=None):
             col = CREAM if base in ("photo", "night", "torn-low", "torn-high") else TOMATO
             parts.append(f'<div class="u-note" style="{pos};color:{col}">{esc(note_txt).replace(" ", "<br>", 1)}</div>')
     # ---- contents: three routes, placed where there is room
-    lines = "".join(f'<li><i style="background:{A};color:{A_ink}">{i}</i><b>{esc(x["name"])}</b><span style="color:{sub}">{R.fmt_km(x.get("km"))} · +{R.fmt_m(x.get("gain") or 0)} · p. {3 + i}</span></li>'
+    lines = "".join(f'<li><i style="background:{A};color:{A_ink}">{i}</i><b>{esc(x["name"])}</b><span style="color:{sub}">{R.fmt_km(x.get("km"))} · up to {R.fmt_m(x.get("max_ele"))} · p. {3 + i}</span></li>'
                     for i, x in enumerate(feats[:3], 1))
     if base == "torn-low":
         stats = [(f'{r["named"]:,}', "routes"), (f'{r["km"]:,} km', "mapped"), (f'{high:,} m', "highest"), (f'{r.get("parks") or 0}', "protected areas")]
