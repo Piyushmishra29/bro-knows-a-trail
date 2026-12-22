@@ -138,7 +138,7 @@ def check_book(pdf):
         for w, h, ppi in ps:
             if ppi < 110 and w / ppi > 5: issues.append(("WARN", f"p{i} photo prints at {ppi} ppi ({w}x{h})"))
     for i, t in enumerate(texts, 1):
-        if "Full route, GPX and live map" in t and not any(w >= 900 for w, h, _ in sizes.get(i, [])):
+        if "Full route, GPX and live map" in t and "Photo:" not in t:  # every photo prints its credit; a map alone does not
             issues.append(("WARN", f"p{i} trail page without a photo"))
     # featured trails: the trail pages carry the trail's URL in their footer
     feats = []
