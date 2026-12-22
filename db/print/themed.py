@@ -58,7 +58,7 @@ clean = lambda n: R.clean_name(re.sub(r"^\s*EST\s*\d+\s*:\s*", "", n or "")) or 
 
 
 # (lon west, east, lat south, north, [[from this high point in m, snow-free months], ...]), highest first
-SNOW = [(-2, 17.5, 42, 48.6, [[2600, "Jul-Sep"], [2000, "Jun-Sep"], [1300, "May-Oct"]]),          # Alps, Pyrenees
+SNOW = [(-2, 17.5, 42, 48.9, [[2600, "Jul-Sep"], [2000, "Jun-Sep"], [1300, "May-Oct"], [1000, "Apr-Oct"]]),          # Alps, Pyrenees
         (4, 31, 60, 72, [[900, "Jul-Sep"], [300, "Jun-Sep"], [0, "May-Sep"]]), (-25, -13, 63, 67, [[500, "Jul-Sep"], [0, "Jun-Sep"]]),  # Scandinavia, Iceland
         (-8, -1, 55, 60, [[600, "May-Sep"], [0, "Apr-Oct"]]), (135, 146, 34.5, 46, [[2400, "Jul-Sep"], [1500, "Jun-Oct"]]),  # Scotland, Japan
         (-82, -64, -20, 0, [[2500, "May-Sep"]]), (-76, -62, -56, -38, [[0, "Nov-Mar"]]), (166, 179, -47.5, -34, [[1200, "Dec-Mar"]]),    # Andes (dry season), Patagonia, New Zealand

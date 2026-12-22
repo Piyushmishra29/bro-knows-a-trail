@@ -23513,7 +23513,12 @@
     66031,
     66147
    ]
-  ]
+  ],
+  "months": {
+   "82851": "Oct-Apr",
+   "88936": "Oct-Apr",
+   "9403": "Apr-May, Oct-Nov"
+  }
  },
  "peru-inca-andes": {
   "ed_h": "Old roads and high passes",
@@ -27267,7 +27272,8 @@
    "804789": "Jun-Sep",
    "804796": "Jun-Sep",
    "804759": "Jun-Sep",
-   "805001": "Jun-Sep"
+   "805001": "Jun-Sep",
+   "806906": "Jul-Sep"
   },
   "cover": {
    "head": "Under the limestone",
@@ -27634,262 +27640,363 @@
   }
  },
  "thermal-himalaya-springs": {
-  "ed_h": "Hot water in cold valleys",
+  "ed_h": "Hot water beside a cold river",
   "editor": [
-   "At Manikaran the river is icy and the ground beside it steams. Rice for the pilgrims' kitchen is lowered into the spring in cloth bags and comes out cooked. People have been coming to bathe and pray here for centuries.",
-   "Most of the springs in these pages are reached by road, or by one short walk. The mapped routes are long mountain treks in the same country, and few of them pass a spring. Some go close to the border, where permits change and parts can be shut."
+   "At Manikaran the water comes up close to boiling, a few steps from the cold Parvati. People lower rice in cloth bags into the pools and it cooks in about twenty minutes. Vashisht, Kheerganga, Panamik and Chumathang each have springs too, and each is used in its own way.",
+   "Most of the routes mapped here are not walks to the springs. They are long road and trail journeys through Himachal, Ladakh and Garhwal, and some pass near one. Many follow motor roads. Use them to plan the travel between the springs, and ask locally before you bathe anywhere."
   ],
   "chapters": [
    {
-    "title": "Parvati, Kullu and Chamba",
-    "dek": "Hot springs beside temples, and long walks through forest and over high passes."
-   },
-   {
-    "title": "Changthang and Nubra",
-    "dek": "Salt lakes, wild asses and hot springs on the high, dry side of Ladakh."
-   },
-   {
-    "title": "Zanskar and the lower Indus",
-    "dek": "Bare gorges and high passes between Kargil, Padum and Leh."
+    "title": "Kullu and the Parvati",
+    "dek": "Manikaran, Vashisht and Kheerganga lie in these valleys."
    },
    {
     "title": "Spiti, Kinnaur and Garhwal",
-    "dek": "Cliffs above the Spiti river, then green meadows below Nanda Devi."
+    "dek": "The long road by the Satluj and the Spiti, and a high walk in Garhwal."
+   },
+   {
+    "title": "Leh, Nubra and Zanskar",
+    "dek": "High passes north and south of Leh. Panamik is in Nubra."
+   },
+   {
+    "title": "Along the Indus",
+    "dek": "From Kargil and Lamayuru to Tso Moriri. Chumathang is on the river."
    }
   ],
   "itins": [
    [
-    "Springs · 3 days",
-    "Kasol and Manikaran",
-    "See the steaming springs at Manikaran and eat in the gurdwara's kitchen. Walk to Kheerganga and back on a clear day.",
-    "April to June, October to November"
-   ],
-   [
     "Easy · 2 days",
-    "Vashisht and Kalath",
-    "Two villages near Manali with hot baths. Walk to the Vashisht waterfall in between.",
-    "March to June, October to November"
+    "Manikaran and Vashisht",
+    "Visit the gurdwara and temples at Manikaran, and use the indoor baths there. Go on to Vashisht, just above Manali, where the temple has separate baths for men and women.",
+    "May to June, September to October"
    ],
    [
-    "High road · 4 days",
-    "Nubra and Panamik",
-    "Spend two nights in Leh first. The spring at Panamik is about 150 km away, across Khardung La.",
+    "Walk · 1 day",
+    "Kheerganga",
+    "About 12 km each way from Barshaini, up to 2,960 m. Overnight camping has been banned since 2024, so start early and be down before dark.",
+    "May to June, September to October"
+   ],
+   [
+    "Road · 3 days",
+    "Panamik from Leh",
+    "Drive over Khardung La into Nubra and stay two nights. Spend two or three days in Leh first to get used to the height.",
     "June to September"
    ],
    [
-    "Pilgrimage · 4 days",
-    "Badrinath",
-    "Travel up by road with a stop at Joshimath. Register for the Char Dham journey before you leave.",
-    "May to June, September to October"
+    "Road · 3 days",
+    "Chumathang and Tso Moriri",
+    "Follow the Indus from Leh to Chumathang, then turn up through the Puga valley to the lake. Nights are cold even in July.",
+    "June to September"
    ]
   ],
   "culture": [
    [
-    "Cooked by the ground",
-    "Manikaran's springs reach about 96 degrees. The gurdwara uses them to cook the free meal called langar."
+    "A kitchen on a spring",
+    "The gurdwara at Manikaran cooks much of its langar with heat from the ground. Pots of rice and dal stand in the hot water."
    ],
    [
-    "Shiva's earring",
-    "The story says Parvati lost a jewel at Manikaran. Shiva made the earth boil until it was given back."
+    "Bath before the temple",
+    "At Badrinath, pilgrims bathe at Tapt Kund before they go in to the shrine. The spring is just below the temple."
    ],
    [
-    "Two faiths, one spring",
-    "A Sikh gurdwara and Hindu temples stand side by side over the hot water at Manikaran."
+    "Springs under a lake",
+    "The old springs at Tattapani, on the Satluj, went under water when the Kol Dam filled. Guides that still show baths on the bank are out of date."
    ],
    [
-    "Rice at Yamunotri",
-    "Pilgrims tie rice in cloth and cook it in the hot spring by the temple. They take it home as prasad."
+    "Heat for power",
+    "Puga has hot springs, mud pools and crusts of sulphur and borax. Engineers are drilling there for India's first geothermal power project."
    ]
   ],
   "rules": [
    [
-    "Never test it with your foot",
-    "Some springs can scald in a second. Bathe only in the pools where local people do."
+    "Never test it with a hand",
+    "Spring water can be close to boiling where it comes out. Use only the baths set aside for people, and keep children away from open pools."
    ],
    [
     "Keep it short",
-    "Hot water at altitude can make you faint. Do not go in alone or after drinking."
+    "Hot water at height can make you faint. Get out if you feel dizzy, drink water, and do not bathe alone or after alcohol."
    ],
    [
-    "Follow the temple's rules",
-    "Shower first if asked, dress modestly, and do not use soap in the water."
+    "Ask a doctor first",
+    "If you are pregnant or have a heart or blood pressure problem, get medical advice before using a hot bath."
    ],
    [
-    "Ask before you take a picture",
-    "People are bathing and praying. Many places do not allow cameras."
+    "Stay out of the river",
+    "The Parvati and the Indus are cold and fast. Do not cool off in them, even at the edge."
    ],
    [
-    "Stay away from the river",
-    "The Parvati and Beas are cold and very fast, and dams can raise the level suddenly."
+    "Follow the bath rules",
+    "Most of these springs belong to a temple or gurdwara. Dress modestly, wash first, use no soap in the pool and take no photographs of bathers."
    ],
    [
-    "Watch the monsoon",
-    "In July and August, landslides and floods often close roads in Himachal and Uttarakhand."
+    "Go up slowly",
+    "Leh is at about 3,500 m. Rest for two or three days before going higher, and go down if a headache gets worse."
    ]
   ],
   "meta": {
    "kpis": [
     [
-     "About 96°C",
-     "water at Manikaran"
+     "1,760 m",
+     "height of Manikaran"
     ],
     [
      "12 km",
-     "Barshaini to Kheerganga, one way"
+     "Barshaini to Kheerganga"
     ],
     [
-     "About 150 km",
-     "Leh to Panamik"
+     "2,960 m",
+     "height of Kheerganga"
     ]
    ],
    "seasons": [
+    0,
+    0,
+    0,
+    0,
     1,
-    1,
+    2,
     1,
     1,
     2,
-    2,
     1,
-    1,
-    2,
-    2,
-    1,
-    1
+    0,
+    0
    ],
-   "back_h": "Cold river.<br>Warm hands.",
-   "back_s": "Hot springs and long mountain walks in Himachal, Ladakh and Garhwal.",
-   "sos": [
-    [
-     "112",
-     "All emergencies"
-    ],
-    [
-     "108",
-     "Ambulance"
-    ],
-    [
-     "101",
-     "Fire"
-    ]
-   ]
+   "back_h": "Warm hands.<br>Cold river.",
+   "back_s": ""
   },
   "cover": {
    "head": "Steam on the Parvati",
-   "deck": "Manikaran, Kheerganga, Badrinath and the springs of Ladakh"
+   "deck": "Manikaran, Vashisht, Kheerganga and the springs of Ladakh, with the long routes between"
   },
   "groups": [
    [
     89002,
     89000,
-    75323,
-    75066
-   ],
-   [
-    88995,
-    76445,
-    88996
-   ],
-   [
-    88992,
-    88994,
-    88993,
-    88998,
-    75235,
-    88997
+    102543
    ],
    [
     89001,
     89003,
-    102543,
     77663
+   ],
+   [
+    88995,
+    88996,
+    88998,
+    88997
+   ],
+   [
+    88992,
+    88993,
+    88994,
+    76445
    ]
   ],
   "names": {
-   "89003": "Rampur to Spiti",
-   "89001": "Spiti Valley and Kunzum",
-   "88995": "Chang La and Pangong",
-   "89002": "Kullu and the southern valleys",
+   "89003": "Rampur to Kaza through Kinnaur",
+   "89001": "Manali to Kaza over Kunzum La",
+   "88995": "Leh, Khardung La and Chang La",
+   "89002": "Rampur to Manali over Jalori",
    "89000": "Barot to Manali",
    "88992": "Kargil to Leh over Fotu La",
-   "88997": "Zanskar to Lahaul",
-   "88993": "Zanskar gorge line",
+   "88997": "Darcha to Padum over Shinku La",
+   "88993": "Padum to Nimmu by the river",
    "88994": "Lamayuru to Lingshed",
-   "88996": "Nubra Valley",
+   "88996": "Turtuk to Tangtse by the Shyok",
    "88998": "Kargil to Padum over Pensi La",
    "76445": "Stok to Tso Moriri",
    "102543": "Riyog Ghati",
-   "77663": "Jhinji to Wan",
-   "75235": "Rangdum to Kanji",
-   "75066": "Sach Pass",
-   "75323": "Sukh Dali"
+   "77663": "Jhinji to Wan"
   },
   "months": {
-   "88995": "Jul-Sep",
-   "88996": "Jun-Sep",
-   "88998": "Jul-Sep",
-   "88992": "Jun-Sep",
-   "88993": "Jul-Sep",
-   "89001": "Jul-Sep",
-   "88994": "Jul-Sep",
-   "88997": "Jul-Sep",
-   "76445": "Jul-Sep",
-   "89003": "Jun-Oct",
-   "89002": "Apr-Jun and Oct-Nov",
-   "89000": "Mar-Jun and Oct-Nov",
-   "102543": "Apr-May and Oct-Nov",
-   "77663": "May-Jun and Sep-Oct",
-   "75235": "Jul-Sep",
-   "75066": "Jul-Sep",
-   "75323": "Jun and Sep-Oct"
+   "88995": "Jun–Sep",
+   "88996": "Jun–Sep",
+   "88998": "Jun–Sep",
+   "88992": "Jun–Sep",
+   "88993": "Jun–Sep",
+   "89001": "Jun–Sep",
+   "88994": "Jul–Sep",
+   "88997": "Jul–Sep",
+   "76445": "Jul–Sep",
+   "89003": "May–Jun, Sep",
+   "89002": "May–Jun, Sep",
+   "89000": "May–Jun, Sep",
+   "102543": "Apr–Jun, Sep–Nov",
+   "77663": "May–Jun, Sep–Oct"
   },
   "drop": [
-   65842
+   75235,
+   65842,
+   75066,
+   75323,
+   "Rezang La",
+   "Jamlung La",
+   "Umling La Road highest point",
+   "Shangrang La",
+   "Bodpo La",
+   "Kepsang La",
+   "Kiu La",
+   "Mana Pass",
+   "Muling La",
+   "Umling La",
+   "Bongru La",
+   "Mana Pass",
+   "Jainti Dhura",
+   "Marsimik La",
+   "Marchon La",
+   "Kyungzing La",
+   "Muling La",
+   "Khekod La",
+   "Kungri Bingri Pass",
+   "Ane La",
+   "Gangstang La",
+   "Shimdang Pass",
+   "Rezang La II",
+   "Zaga La"
   ],
   "plates": [
    {
+    "title": "Cooking in the spring",
+    "text": "At the gurdwara in Manikaran, pots stand in the bubbling spring under wet sacking. The rice and dal go into the langar, the free meal served to everyone who comes. The water is close to boiling, so keep behind the rail."
+   },
+   {
     "title": "Kheerganga",
-    "text": "The path from Barshaini is about 12 km each way, through forest and past waterfalls, to a meadow with a hot spring. Overnight camping has been banned since July 2024. Start early, and leave time to walk back in daylight."
-   },
-   {
-    "title": "Tapovan",
-    "text": "On the road from Joshimath towards the Niti valley, hot water comes up through orange, sulphur-stained ground. It can be close to boiling. Look from a distance, because the crust near the edge may be thin."
-   },
-   {
-    "title": "Badrinath",
-    "text": "Pilgrims bathe at Tapt Kund, a hot spring below the temple, before they go in. The air may be near freezing. The temple shuts for the winter, usually in November, and opens again in late April or May."
+    "text": "The meadow at Kheerganga is at about 2,960 m, a 12 km walk from Barshaini. The spring is a holy place. Tents were banned here in 2024, so plan to walk up and back in one day, and carry your rubbish down."
    },
    {
     "title": "Vashisht",
-    "text": "The village stands above Manali on the far side of the Beas. Hot spring water is led into stone baths next to the old temple, with separate baths for men and women. Go early in the morning, when there are fewer people."
+    "text": "Vashisht is a village on the hill above Manali. The old temple is built of stone and carved wood, and sulphur water is led into baths beside it. Men and women bathe separately. Go early, before the lanes fill up."
+   },
+   {
+    "title": "Tso Kar",
+    "text": "Tso Kar means white lake, for the salt along its edge. It lies in Changthang, on the high plain west of the Puga springs. The nights are very cold, even in summer. Stay on the marked tracks, as birds nest on the wet ground."
    }
   ],
   "photos": {
    "editor": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Autumn_Trees_Parbati_Himachal_Nov21_D72_21218.jpg/1920px-Autumn_Trees_Parbati_Himachal_Nov21_D72_21218.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Autumn_Trees_Parbati_Himachal_Nov21_D72_21218.jpg",
-    "title": "Autumn Trees Parbati Himachal Nov21 D72 21218",
-    "file_title": "File:Autumn Trees Parbati Himachal Nov21 D72 21218.jpg",
-    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but p",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Hot_water_spring_in_Kalath%2C_Manali.jpg/1920px-Hot_water_spring_in_Kalath%2C_Manali.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hot_water_spring_in_Kalath,_Manali.jpg",
+    "title": "Hot water spring in Kalath, Manali",
+    "file_title": "File:Hot water spring in Kalath, Manali.jpg",
+    "author": "Accesscrawl",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 4000,
-    "h": 6000,
-    "caption": "Autumn on the Tosh to Kutla path"
+    "w": 3000,
+    "h": 4000,
+    "caption": "The hot spring at Kalath, near Manali"
    },
    "ch1_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Boulders_Mountain_Kutla_Himachal_Nov21_D72_21135.jpg/1920px-Boulders_Mountain_Kutla_Himachal_Nov21_D72_21135.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Boulders_Mountain_Kutla_Himachal_Nov21_D72_21135.jpg",
-    "title": "Boulders Mountain Kutla Himachal Nov21 D72 21135",
-    "file_title": "File:Boulders Mountain Kutla Himachal Nov21 D72 21135.jpg",
-    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but p",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Celestial_Playground.jpg/1920px-Celestial_Playground.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Celestial_Playground.jpg",
+    "title": "Celestial Playground",
+    "file_title": "File:Celestial Playground.jpg",
+    "author": "Amrit Visa",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 6000,
-    "h": 4000,
-    "caption": "Kutla, Parvati valley"
+    "w": 2592,
+    "h": 4608,
+    "caption": "The Parvati near Jari"
    },
    "ch1_b": null,
    "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Losar-Kunzum_Road_Jun18_D72_7836.jpg/1920px-Losar-Kunzum_Road_Jun18_D72_7836.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Losar-Kunzum_Road_Jun18_D72_7836.jpg",
+    "title": "Losar-Kunzum Road Jun18 D72 7836",
+    "file_title": "File:Losar-Kunzum Road Jun18 D72 7836.jpg",
+    "author": "Timothy Gonsalves",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3707,
+    "h": 4942,
+    "caption": "On the road from Losar to Kunzum La"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/..._hot_sulphur_spring_water_near_Tapovan_%287752051762%29.jpg/1920px-..._hot_sulphur_spring_water_near_Tapovan_%287752051762%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:..._hot_sulphur_spring_water_near_Tapovan_(7752051762).jpg",
+    "title": "... hot sulphur spring water near Tapovan (7752051762)",
+    "file_title": "File:... hot sulphur spring water near Tapovan (7752051762).jpg",
+    "author": "Dinesh Valke from Thane, India",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 2672,
+    "caption": "Sulphur spring near Tapovan, Garhwal"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Khardung_La_%28pass%29%2C_Ladakh_Range%2C_North_India%2C_Himalaya.jpg/1920px-Khardung_La_%28pass%29%2C_Ladakh_Range%2C_North_India%2C_Himalaya.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Khardung_La_(pass),_Ladakh_Range,_North_India,_Himalaya.jpg",
+    "title": "Khardung La (pass), Ladakh Range, North India, Himalaya",
+    "file_title": "File:Khardung La (pass), Ladakh Range, North India, Himalaya.jpg",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3072,
+    "h": 2048,
+    "caption": "The Ladakh Range from Khardung La"
+   },
+   "ch3_b": null,
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Indus_River_in_Ladakh_02.jpg/1920px-Indus_River_in_Ladakh_02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Indus_River_in_Ladakh_02.jpg",
+    "title": "Indus River in Ladakh 02",
+    "file_title": "File:Indus River in Ladakh 02.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4966,
+    "h": 3311,
+    "caption": "The Indus near Alchi"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Alchi%2C_Ladakh%2C_India.jpg/1920px-Alchi%2C_Ladakh%2C_India.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alchi,_Ladakh,_India.jpg",
+    "title": "Alchi, Ladakh, India",
+    "file_title": "File:Alchi, Ladakh, India.jpg",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3072,
+    "h": 2048,
+    "caption": "Fields at Alchi, by the Indus"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Natural_Hot_Spring.jpg/1920px-Natural_Hot_Spring.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Natural_Hot_Spring.jpg",
+    "title": "Natural Hot Spring",
+    "file_title": "File:Natural Hot Spring.jpg",
+    "author": "Gurpreet Singh",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "Langar pots in the spring at Manikaran"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Kheerganga.JPG/1920px-Kheerganga.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Kheerganga.JPG",
+    "title": "Kheerganga",
+    "file_title": "File:Kheerganga.JPG",
+    "author": "Slopetrotter",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4032,
+    "h": 3024,
+    "caption": "Kheerganga"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Saint_Vashisht_Temple%2C_Kullu%2C_Himachal_Pradesh%2C_India_%282017%29.jpg/1920px-Saint_Vashisht_Temple%2C_Kullu%2C_Himachal_Pradesh%2C_India_%282017%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Saint_Vashisht_Temple,_Kullu,_Himachal_Pradesh,_India_(2017).jpg",
+    "title": "Saint Vashisht Temple, Kullu, Himachal Pradesh, India (2017)",
+    "file_title": "File:Saint Vashisht Temple, Kullu, Himachal Pradesh, India (2017).jpg",
+    "author": "Shivendrahans",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3488,
+    "h": 3488,
+    "caption": "The Vashisht temple"
+   },
+   "hero_4": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/India_-_Ladakh_-_Trekking_-_018_-_Tso_Kar_reflections_%283892846298%29.jpg/1920px-India_-_Ladakh_-_Trekking_-_018_-_Tso_Kar_reflections_%283892846298%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:India_-_Ladakh_-_Trekking_-_018_-_Tso_Kar_reflections_(3892846298).jpg",
     "title": "India - Ladakh - Trekking - 018 - Tso Kar reflections (3892846298)",
@@ -27901,138 +28008,41 @@
     "h": 2448,
     "caption": "Tso Kar"
    },
-   "ch2_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Chinchu2_Tibetan_Wild_Ass_at_Tso_Kar.jpg/1920px-Chinchu2_Tibetan_Wild_Ass_at_Tso_Kar.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Chinchu2_Tibetan_Wild_Ass_at_Tso_Kar.jpg",
-    "title": "Chinchu2 Tibetan Wild Ass at Tso Kar",
-    "file_title": "File:Chinchu2 Tibetan Wild Ass at Tso Kar.jpg",
-    "author": "Chinchu2",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 6000,
-    "h": 4000,
-    "caption": "Tibetan wild asses at Tso Kar"
-   },
-   "ch3_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Indus_River_in_Ladakh_01.jpg/1920px-Indus_River_in_Ladakh_01.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Indus_River_in_Ladakh_01.jpg",
-    "title": "Indus River in Ladakh 01",
-    "file_title": "File:Indus River in Ladakh 01.jpg",
-    "author": "Bernard Gagnon",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 5184,
-    "h": 3456,
-    "caption": "The Indus near the Zanskar confluence"
-   },
-   "ch3_b": null,
-   "ch4_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Spiti_Gorge_Kaza_Losar_Jun18_D72_7818.jpg/1920px-Spiti_Gorge_Kaza_Losar_Jun18_D72_7818.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Spiti_Gorge_Kaza_Losar_Jun18_D72_7818.jpg",
-    "title": "Spiti Gorge Kaza Losar Jun18 D72 7818",
-    "file_title": "File:Spiti Gorge Kaza Losar Jun18 D72 7818.jpg",
-    "author": "Timothy A. Gonsalves",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 6000,
-    "h": 4000,
-    "caption": "Spiti gorge above Kaza"
-   },
-   "ch4_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Nanda_Devi.jpg/1920px-Nanda_Devi.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Nanda_Devi.jpg",
-    "title": "Nanda Devi",
-    "file_title": "File:Nanda Devi.jpg",
-    "author": "Michael Scalet from India",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 3456,
-    "h": 2304,
-    "caption": "Nanda Devi from the west"
-   },
-   "hero_1": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Kheerganga.JPG/1920px-Kheerganga.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Kheerganga.JPG",
-    "title": "Kheerganga",
-    "file_title": "File:Kheerganga.JPG",
-    "author": "Slopetrotter",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 4032,
-    "h": 3024,
-    "caption": "The meadow at Kheerganga"
-   },
-   "hero_2": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/..._hot_sulphur_spring_water_near_Tapovan_%287752051762%29.jpg/1920px-..._hot_sulphur_spring_water_near_Tapovan_%287752051762%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:..._hot_sulphur_spring_water_near_Tapovan_(7752051762).jpg",
-    "title": "... hot sulphur spring water near Tapovan (7752051762)",
-    "file_title": "File:... hot sulphur spring water near Tapovan (7752051762).jpg",
-    "author": "Dinesh Valke from Thane, India",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 4000,
-    "h": 2672,
-    "caption": "Hot spring near Tapovan"
-   },
-   "hero_3": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Badrinath_on_banks_of_Alaknanda_during_a_snowy_morning.jpg/1920px-Badrinath_on_banks_of_Alaknanda_during_a_snowy_morning.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Badrinath_on_banks_of_Alaknanda_during_a_snowy_morning.jpg",
-    "title": "Badrinath on banks of Alaknanda during a snowy morning",
-    "file_title": "File:Badrinath on banks of Alaknanda during a snowy morning.jpg",
-    "author": "Bhavabhuthi",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 3456,
-    "h": 5184,
-    "caption": "Badrinath and the Alaknanda on a snowy morning"
-   },
-   "hero_4": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Saint_Vashisht_Temple%2C_Kullu%2C_Himachal_Pradesh%2C_India_%282017%29.jpg/1920px-Saint_Vashisht_Temple%2C_Kullu%2C_Himachal_Pradesh%2C_India_%282017%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Saint_Vashisht_Temple,_Kullu,_Himachal_Pradesh,_India_(2017).jpg",
-    "title": "Saint Vashisht Temple, Kullu, Himachal Pradesh, India (2017)",
-    "file_title": "File:Saint Vashisht Temple, Kullu, Himachal Pradesh, India (2017).jpg",
-    "author": "Shivendrahans",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 3488,
-    "h": 3488,
-    "caption": "The temple at Vashisht"
-   },
    "notes": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Manikaran_bridge.jpg/1920px-Manikaran_bridge.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Manikaran_bridge.jpg",
-    "title": "Manikaran bridge",
-    "file_title": "File:Manikaran bridge.jpg",
-    "author": "Riturajrj",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 4096,
-    "h": 2304,
-    "caption": "The bridge at Manikaran"
-   },
-   "go": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Snow_capped_mountains_over_Spiti_River.jpg/1920px-Snow_capped_mountains_over_Spiti_River.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Snow_capped_mountains_over_Spiti_River.jpg",
-    "title": "Snow capped mountains over Spiti River",
-    "file_title": "File:Snow capped mountains over Spiti River.jpg",
-    "author": "Yogeshwar167",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 4032,
-    "h": 2268,
-    "caption": "Snow above the Spiti river"
-   },
-   "back": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Nanda_Devi_Peak_-_Garhwal_Range_%2823034766626%29.jpg/1920px-Nanda_Devi_Peak_-_Garhwal_Range_%2823034766626%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Nanda_Devi_Peak_-_Garhwal_Range_(23034766626).jpg",
-    "title": "Nanda Devi Peak - Garhwal Range (23034766626)",
-    "file_title": "File:Nanda Devi Peak - Garhwal Range (23034766626).jpg",
-    "author": "Rajarshi MITRA from Mumbai, India",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/India_-_Ladakh_-_Travel_-_015_-_The_Indus_River_%283905911929%29.jpg/1920px-India_-_Ladakh_-_Travel_-_015_-_The_Indus_River_%283905911929%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:India_-_Ladakh_-_Travel_-_015_-_The_Indus_River_(3905911929).jpg",
+    "title": "India - Ladakh - Travel - 015 - The Indus River (3905911929)",
+    "file_title": "File:India - Ladakh - Travel - 015 - The Indus River (3905911929).jpg",
+    "author": "McKay Savage from London, UK",
     "license": "CC BY 2.0",
     "source": "Wikimedia Commons",
-    "w": 4016,
-    "h": 6016,
-    "caption": "Nanda Devi"
+    "w": 3264,
+    "h": 2448,
+    "caption": "The Indus near Mahe, on the way to Tso Moriri"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/A_Tributary_of_Parvati_river%2C_Nov21.jpg/1920px-A_Tributary_of_Parvati_river%2C_Nov21.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Tributary_of_Parvati_river,_Nov21.jpg",
+    "title": "A Tributary of Parvati river, Nov21",
+    "file_title": "File:A Tributary of Parvati river, Nov21.jpg",
+    "author": "Sammandi",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3072,
+    "caption": "A side stream of the Parvati near Kutla"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hikers_Peak_Boulders_Glacier_Kutla_Trail_Himachal_Nov21_D72_21192.jpg/1920px-Hikers_Peak_Boulders_Glacier_Kutla_Trail_Himachal_Nov21_D72_21192.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hikers_Peak_Boulders_Glacier_Kutla_Trail_Himachal_Nov21_D72_21192.jpg",
+    "title": "Hikers Peak Boulders Glacier Kutla Trail Himachal Nov21 D72 21192",
+    "file_title": "File:Hikers Peak Boulders Glacier Kutla Trail Himachal Nov21 D72 21192.jpg",
+    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but p",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3789,
+    "h": 5683,
+    "caption": "Walkers on the Kutla trail, Parvati valley"
    }
   }
  },
@@ -29217,112 +29227,112 @@
   }
  },
  "wild-water-western-ghats": {
-  "ed_h": "Look first, and swim almost never",
+  "ed_h": "Look at the falls, walk the ridges",
   "editor": [
-   "The rain stops around the end of September, and for a few weeks the Western Ghats have both clear skies and full rivers. This is the time to see the falls. By February many of the smaller ones are only a wet mark on the rock.",
-   "The big falls in these pages run from Maharashtra to Kerala. The mapped routes do not. All of them are long hill walks in Maharashtra, between Malshej Ghat and Mahabaleshwar, and few of them end at a pool. People have drowned at falls like these. Treat this as a book for looking at water, not for jumping into it."
+   "For a few months every year, water runs off every edge of the Western Ghats. The large falls are loudest from July to September. By October the sky is clear and there is still plenty of water. By January, many are only a thin line on the rock.",
+   "The mapped routes are all in Maharashtra, on the ridges between Harishchandragad and Mahabaleshwar. They are fort and forest walks, and few of them reach a large waterfall. The big falls in this book are places you visit by road or see from a train."
   ],
   "chapters": [
    {
-    "title": "Around Harishchandragad",
-    "dek": "High, wet country from the fort to Malshej Ghat, with cliffs facing the Konkan."
+    "title": "Harishchandragad",
+    "dek": "Dry, open country above a cliff that curves like a bowl."
    },
    {
-    "title": "Bhimashankar to Karjat",
-    "dek": "Forest near the temple, and hill lines down towards Karjat."
+    "title": "Bhimashankar and Ahupe",
+    "dek": "Cloud forest, a famous temple and paths along the edge of the Konkan."
    },
    {
-    "title": "Tamhini, Rajgad and Torna",
-    "dek": "Fort ridges and valleys west and south-west of Pune."
+    "title": "Karjat and Lonavala",
+    "dek": "Short green valleys behind Mumbai, where every slope has a stream in the rains."
    },
    {
-    "title": "Mahabaleshwar and the Jor Valley",
-    "dek": "Cliff edge and deep forest below the hill town."
+    "title": "Rajgad to Mahabaleshwar",
+    "dek": "Hill forts, long ridges and the deep valleys of the Koyna and Savitri."
    }
   ],
   "itins": [
    [
-    "Lake and falls · 2 days",
-    "Bhandardara",
-    "Stay by the lake behind Wilson Dam. Randha Falls, on the Pravara, is about 10 km away. Watch it from the railings.",
-    "October to January"
+    "Falls · 3 days",
+    "Jog and Yellapur",
+    "See Jog in the morning, before cloud fills the valley. Go on to Sathodi and Magod the next day.",
+    "September to November"
+   ],
+   [
+    "Train · 1 day",
+    "Past Dudhsagar",
+    "Take a daytime train between Goa and Karnataka and stay in your seat. The view lasts only a minute or two.",
+    "August to November"
    ],
    [
     "Fort walk · 2 days",
-    "Harishchandragad",
-    "Climb from Khireshwar with a local guide. Reach Konkan Kada before sunset and stay well back from the edge.",
+    "Rajgad and Torna",
+    "A long ridge joins the two forts. Take a local guide, start early and carry enough water for the day.",
     "October to February"
    ],
    [
     "Hill town · 2 days",
-    "Mahabaleshwar and Lingmala",
-    "Lingmala Falls is about 6 km from the town. Go soon after the rains, when there is still plenty of water.",
-    "October to November"
-   ],
-   [
-    "Kerala · 1 day",
-    "Athirappilly",
-    "The Chalakudy river drops about 25 m through forest. See it from the top and from the path below, inside the marked areas.",
-    "October to January"
+    "Mahabaleshwar",
+    "Walk to Lingmala and the viewpoints at the edge of the plateau. Thoseghar falls, near Satara, are a day trip.",
+    "September to December"
    ]
   ],
   "culture": [
    [
-    "The cave with water",
-    "In the Kedareshwar cave at Harishchandragad, a linga about five feet tall stands in very cold water all year round."
+    "Four falls, four names",
+    "At Jog, the Sharavathi splits into Raja, Rani, Roarer and Rocket. Each one falls in its own way."
    ],
    [
-    "A dam and its fall",
-    "The British built Wilson Dam across the Pravara and finished it in 1926. In the rains the overflow makes Umbrella Falls."
+    "The first fort",
+    "Shivaji took Torna when he was still in his teens. Rajgad, on the next hill, became his capital for many years."
    ],
    [
-    "Two names, one fall",
-    "Unchalli Falls, on the Aghanashini in Karnataka, drops 116 m. It is also called Lushington Falls, after a British officer."
+    "Water in the rock",
+    "Forts here kept their own water in tanks cut into the stone. Look for them near the gates."
    ],
    [
-    "Closed for a reason",
-    "The district has shut Devkund to visitors in the monsoon, and swimming there is banned. Two men drowned at the falls in July 2026."
+    "Rock made by lava",
+    "The northern Ghats are layers of old lava. That is why the hills look like steps."
    ]
   ],
   "rules": [
    [
-    "Obey closure orders",
-    "Many falls and forest trails are shut from June to the end of September. Check with the district or forest office before you leave home."
+    "Stay out of the pools",
+    "People drown at these falls every monsoon. A calm surface can hide deep water and strong currents."
    ],
    [
-    "Do not swim below a fall",
-    "The water is deep and pulls you under, and rocks move every monsoon. A calm surface tells you nothing about it."
+    "Obey closing orders",
+    "Districts shut many falls in the rains. Devkund, near Bhira, was closed after deaths in July 2026."
    ],
    [
-    "Leave if the water changes",
-    "If a stream turns brown, rises or gets louder, climb away from it at once. Rain far upstream can flood a dry bed."
+    "Get off the stream bed",
+    "If the water turns brown or gets louder, climb out at once."
    ],
    [
-    "Keep off wet rock",
-    "Most falls start with a slip. Stay behind the railings, and never go to the lip of a waterfall for a photograph."
+    "Keep back from wet edges",
+    "Rock with green growth on it is as slippery as ice."
    ],
    [
-    "Take a local guide",
-    "These ridges have many side paths and few signs. A guide from the nearest village also knows which streams can be crossed."
+    "Go with a village guide",
+    "Many of these ridge paths have no signs, and cloud hides the cliffs."
    ],
    [
-    "Carry water and a torch",
-    "Hill springs dry up after the winter. Start early, take three litres each and plan to be down before dark."
+    "Leave no soap or plastic",
+    "Small frogs and fish live in these streams, and villages below drink from them."
    ]
   ],
   "meta": {
    "kpis": [
     [
-     "198 m",
-     "height of Magod Falls"
+     "253 m",
+     "height of Jog Falls"
     ],
     [
-     "116 m",
-     "height of Unchalli Falls"
+     "About 310 m",
+     "height of Dudhsagar"
     ],
     [
-     "25 m",
-     "height of Athirappilly"
+     "Three",
+     "steps at Soochipara"
     ]
    ],
    "seasons": [
@@ -29333,45 +29343,59 @@
     0,
     0,
     0,
-    0,
-    0,
+    1,
+    1,
     2,
     2,
     2
    ],
-   "back_h": "Stay on the rock.<br>Let the river pass.",
-   "back_s": ""
+   "back_h": "Listen first.<br>Then look.",
+   "back_s": "Waterfalls and ridge walks in the Western Ghats.",
+   "sos": [
+    [
+     "112",
+     "All emergencies"
+    ],
+    [
+     "108",
+     "Ambulance"
+    ],
+    [
+     "101",
+     "Fire"
+    ]
+   ]
   },
   "cover": {
-   "head": "Pools below the falls",
-   "deck": "Jog, Magod, Sathodi and Randha, with hill walks from Malshej to Mahabaleshwar"
+   "head": "After the rains",
+   "deck": "Jog, Dudhsagar and the fort ridges of the Sahyadri"
   },
   "cover_alt": {
    "word": "FALLS",
-   "head": "The rivers after the rain",
-   "deck": "Jog, Magod, Sathodi and Randha, with hill walks from Malshej to Mahabaleshwar"
+   "head": "After the rains",
+   "deck": "Jog, Dudhsagar and the fort ridges of the Sahyadri"
   },
   "groups": [
    [
+    82737,
     83720,
-    82725,
-    83718,
-    82737
+    83718
    ],
    [
-    83721,
-    82724,
+    82725,
     83576,
+    82724,
+    83721
+   ],
+   [
     82714,
-    83482
+    83482,
+    83462
    ],
    [
     82727,
     82728,
     82743,
-    83462
-   ],
-   [
     83539,
     82730,
     82731,
@@ -29379,88 +29403,59 @@
    ]
   ],
   "names": {
-   "82727": "SRT Range, Rajgad and Torna",
+   "82727": "Sinhagad, Rajgad and Torna",
    "82728": "Mohari to Singapur",
    "82743": "Kudali Khurd to Jambhali",
    "83539": "Jor to Vadakumbhroshi",
    "82730": "Vadakumbhroshi to Metatale",
    "82731": "Metatale to Ambavli",
    "83540": "Ambavli to Bombay Point",
-   "83721": "Bhamner Range",
-   "83462": "Ambavane to Asanwadi",
-   "83718": "NH 61 to Khandichiwadi"
+   "83721": "Bhamner range",
+   "83462": "Ambevane to Asanwadi",
+   "83718": "Highway 61 to Khandichiwadi",
+   "82714": "Karjat to Dodhani",
+   "82737": "Thakarwadi to Valhivare",
+   "82724": "Kondval to Padharwadi",
+   "83482": "Kusur to Karjat",
+   "82725": "Ghatghar to Ahupe",
+   "83576": "Ahupe to Kondval",
+   "83720": "Khireshwar to Bhoirwadi"
   },
   "drop": [
-   97366,
-   "Kolaribetta",
-   "Doddabetta Viewpoint",
-   "P. 2594",
-   "Snowdon Peak",
-   "Billi Betta",
-   "Pichal Bettu",
-   "Devar Betta",
-   "Mukurthi Peak",
-   "Elk Hill",
-   "Gulkal",
-   "Club Hill",
-   "Anginda",
-   "Nilgiri Peak",
-   "Vavul Mala",
-   "Wapshare Peak",
-   "Vellarimala",
-   "Sispara",
-   "Pykara",
-   "Elivai Malai",
-   "Chembra peak",
-   "Pykara Waterfalls",
-   "Banasura Peak",
-   "Scripture Union Campsite",
-   "Seven Cascades"
+   97366
   ],
   "plates": [
    {
-    "title": "Sathodi Falls",
-    "text": "Sathodi is only about 15 m high, but it is wide, and it fills a broad pool among the rocks. It is in the forest near Yellapur in Karnataka, and its water runs on to the Kali river. Look from the bank, and do not swim under the fall."
+    "title": "Dudhsagar",
+    "text": "The falls drop about 310 metres in steps, on the border of Goa and Karnataka, and a railway bridge crosses halfway down. Walking on the track is banned and fined. Take a train past it, or a forest jeep, usually from October to May."
    },
    {
-    "title": "Magod Falls",
-    "text": "The Bedti river drops nearly 200 m here in two leaps, in deep forest near Yellapur. You see it from a viewpoint across the gorge, high above the river. It is at its fullest in the monsoon and just after."
+    "title": "Sathodi",
+    "text": "This wide curtain of water is in the forest near Yellapur, in Uttara Kannada. The last part is on foot. The rocks at the base are slippery and the stream rises quickly after rain, so watch it from the bank."
    },
    {
     "title": "Soochipara",
-    "text": "Soochipara is in the forest near Meppadi, in the Wayanad hills of Kerala. The forest department limits the number of visitors each day, so go early. Check that it is open before you set out, above all after heavy rain."
+    "text": "In Wayanad, these falls come down in three steps through thick forest. There is a ticket gate and a stepped path to the base. The forest department shuts it when the water is high, so ask in the morning."
    },
    {
-    "title": "Pykara",
-    "text": "The Pykara river comes down over broad steps of rock in the Nilgiris, on the road from Ooty to Gudalur. The river is sacred to the Toda people. Stay behind the fence, as the flow can change quickly."
+    "title": "Lingmala",
+    "text": "Near Mahabaleshwar, the Venna drops over a dark basalt step and then a much higher cliff. A forest path leads to both views. It is at its fullest from July to October, when the town is also at its wettest."
    }
   ],
   "photos": {
    "editor": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Thoseghar_Falls_an_other_view_3.jpg/1920px-Thoseghar_Falls_an_other_view_3.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Thoseghar_Falls_an_other_view_3.jpg",
-    "title": "Thoseghar Falls an other view 3",
-    "file_title": "File:Thoseghar Falls an other view 3.jpg",
-    "author": "Shaybajas",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Igatpuri_waterfall.jpg/1920px-Igatpuri_waterfall.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Igatpuri_waterfall.jpg",
+    "title": "Igatpuri waterfall",
+    "file_title": "File:Igatpuri waterfall.jpg",
+    "author": "Mahi29",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 2448,
-    "h": 3264,
-    "caption": "Thoseghar Falls, near Satara"
+    "w": 3264,
+    "h": 4928,
+    "caption": "A waterfall near Igatpuri"
    },
    "ch1_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/View_from_Malshej_%2851546132718%29.jpg/1920px-View_from_Malshej_%2851546132718%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:View_from_Malshej_(51546132718).jpg",
-    "title": "View from Malshej (51546132718)",
-    "file_title": "File:View from Malshej (51546132718).jpg",
-    "author": "Dinesh Valke from Thane, India",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 5472,
-    "h": 3648,
-    "caption": "The hills from Malshej Ghat"
-   },
-   "ch1_b": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/A_view_from_Kokankada_%2833380757806%29.jpg/1920px-A_view_from_Kokankada_%2833380757806%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:A_view_from_Kokankada_(33380757806).jpg",
     "title": "A view from Kokankada (33380757806)",
@@ -29472,44 +29467,105 @@
     "h": 2576,
     "caption": "View from Konkan Kada, Harishchandragad"
    },
+   "ch1_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Harishchandragarh-tree.jpg/1920px-Harishchandragarh-tree.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Harishchandragarh-tree.jpg",
+    "title": "Harishchandragarh-tree",
+    "file_title": "File:Harishchandragarh-tree.jpg",
+    "author": "Swapnilraikar",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "On the way up Harishchandragad"
+   },
    "ch2_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Bhimashankar_1.JPG/1920px-Bhimashankar_1.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Bhimashankar_1.JPG",
-    "title": "Bhimashankar 1",
-    "file_title": "File:Bhimashankar 1.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bhimashankar33.JPG/1920px-Bhimashankar33.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhimashankar33.JPG",
+    "title": "Bhimashankar33",
+    "file_title": "File:Bhimashankar33.JPG",
     "author": "Gauravyawalkar.2012",
     "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
     "w": 2592,
     "h": 1944,
-    "caption": "A valley near Bhimashankar"
+    "caption": "Cloud at Bhimashankar"
    },
    "ch2_b": null,
    "ch3_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Near_TAMHINI_-_panoramio.jpg/1280px-Near_TAMHINI_-_panoramio.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Near_TAMHINI_-_panoramio.jpg",
-    "title": "Near TAMHINI - panoramio",
-    "file_title": "File:Near TAMHINI - panoramio.jpg",
-    "author": "Abhay Bhosale",
-    "license": "CC BY-SA 3.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/..._near_Prabal_Machi_%284789709031%29.jpg/1920px-..._near_Prabal_Machi_%284789709031%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:..._near_Prabal_Machi_(4789709031).jpg",
+    "title": "... near Prabal Machi (4789709031)",
+    "file_title": "File:... near Prabal Machi (4789709031).jpg",
+    "author": "Dinesh Valke from Thane, India",
+    "license": "CC BY-SA 2.0",
     "source": "Wikimedia Commons",
-    "w": 1632,
-    "h": 1224,
-    "caption": "A hill near Tamhini after the rains"
+    "w": 4000,
+    "h": 2248,
+    "caption": "Monsoon stream near Prabal Machi"
    },
    "ch3_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Tamhini_Ghat_in_Rainy_season_17.JPG/1920px-Tamhini_Ghat_in_Rainy_season_17.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Tamhini_Ghat_in_Rainy_season_17.JPG",
-    "title": "Tamhini Ghat in Rainy season 17",
-    "file_title": "File:Tamhini Ghat in Rainy season 17.JPG",
-    "author": "Abhijeet Safai",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Bhaja_Caves_Amit_R_Mahadik_14.jpg/1920px-Bhaja_Caves_Amit_R_Mahadik_14.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhaja_Caves_Amit_R_Mahadik_14.jpg",
+    "title": "Bhaja Caves Amit R Mahadik 14",
+    "file_title": "File:Bhaja Caves Amit R Mahadik 14.jpg",
+    "author": "Amitmahadik100",
     "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
-    "w": 3648,
-    "h": 2736,
-    "caption": "Backwaters near Tamhini Ghat"
+    "w": 1944,
+    "h": 2592,
+    "caption": "Water over rock by the Bhaja caves"
    },
    "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/A_view_of_fort_torna_in_monsoon.jpg/1920px-A_view_of_fort_torna_in_monsoon.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_fort_torna_in_monsoon.jpg",
+    "title": "A view of fort torna in monsoon",
+    "file_title": "File:A view of fort torna in monsoon.jpg",
+    "author": "Pushpak14795",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4160,
+    "h": 2340,
+    "caption": "Torna in the monsoon"
+   },
+   "ch4_b": null,
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Doodhsagar_Walls.jpg/1920px-Doodhsagar_Walls.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Doodhsagar_Walls.jpg",
+    "title": "Doodhsagar Walls",
+    "file_title": "File:Doodhsagar Walls.jpg",
+    "author": "Kashishsehgal",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1728,
+    "caption": "Dudhsagar and its railway bridge"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/%E0%B2%B8%E0%B2%BE%E0%B2%A4%E0%B3%8B%E0%B2%A1%E0%B2%BF_%E0%B2%9C%E0%B2%B2%E0%B2%AA%E0%B2%BE%E0%B2%A4%E0%B3%A7.JPG/1920px-%E0%B2%B8%E0%B2%BE%E0%B2%A4%E0%B3%8B%E0%B2%A1%E0%B2%BF_%E0%B2%9C%E0%B2%B2%E0%B2%AA%E0%B2%BE%E0%B2%A4%E0%B3%A7.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:%E0%B2%B8%E0%B2%BE%E0%B2%A4%E0%B3%8B%E0%B2%A1%E0%B2%BF_%E0%B2%9C%E0%B2%B2%E0%B2%AA%E0%B2%BE%E0%B2%A4%E0%B3%A7.JPG",
+    "title": "ಸಾತೋಡಿ ಜಲಪಾತ೧",
+    "file_title": "File:ಸಾತೋಡಿ ಜಲಪಾತ೧.JPG",
+    "author": "Subrahmanyahs",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Sathodi Falls"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Soochippara_falls.jpg/1920px-Soochippara_falls.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Soochippara_falls.jpg",
+    "title": "Soochippara falls",
+    "file_title": "File:Soochippara falls.jpg",
+    "author": "Rathimeena96",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3456,
+    "h": 5184,
+    "caption": "Soochipara, Wayanad"
+   },
+   "hero_4": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Lingamala_Waterfall.jpg/1920px-Lingamala_Waterfall.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Lingamala_Waterfall.jpg",
     "title": "Lingamala Waterfall",
@@ -29519,70 +29575,9 @@
     "source": "Wikimedia Commons",
     "w": 5184,
     "h": 3456,
-    "caption": "Lingmala Falls, Mahabaleshwar"
-   },
-   "ch4_b": null,
-   "hero_1": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/VCA_Sathodi_008.JPG/1920px-VCA_Sathodi_008.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:VCA_Sathodi_008.JPG",
-    "title": "VCA Sathodi 008",
-    "file_title": "File:VCA Sathodi 008.JPG",
-    "author": "Vidyu44",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 2592,
-    "h": 1936,
-    "caption": "Sathodi Falls"
-   },
-   "hero_2": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Magod_Falls.jpg/1920px-Magod_Falls.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Magod_Falls.jpg",
-    "title": "Magod Falls",
-    "file_title": "File:Magod Falls.jpg",
-    "author": "Tiruka.yatrika",
-    "license": "CC BY-SA 3.0",
-    "source": "Wikimedia Commons",
-    "w": 3872,
-    "h": 2592,
-    "caption": "Magod Falls"
-   },
-   "hero_3": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Soochipara_Falls_in_Wayand%2C_Kerala.jpg/1920px-Soochipara_Falls_in_Wayand%2C_Kerala.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Soochipara_Falls_in_Wayand,_Kerala.jpg",
-    "title": "Soochipara Falls in Wayand, Kerala",
-    "file_title": "File:Soochipara Falls in Wayand, Kerala.jpg",
-    "author": "Gaurav Kapatia",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 6000,
-    "h": 4000,
-    "caption": "Soochipara Falls, Wayanad"
-   },
-   "hero_4": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Pykara_Falls_%2816473434961%29.jpg/1920px-Pykara_Falls_%2816473434961%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Pykara_Falls_(16473434961).jpg",
-    "title": "Pykara Falls (16473434961)",
-    "file_title": "File:Pykara Falls (16473434961).jpg",
-    "author": "Ashwin Kumar from Bangalore, India",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 4928,
-    "h": 3264,
-    "caption": "Pykara Falls"
+    "caption": "By Lingmala, Mahabaleshwar"
    },
    "notes": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chalakudy_River_Basin_%2811%29.jpg/1920px-Chalakudy_River_Basin_%2811%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Chalakudy_River_Basin_(11).jpg",
-    "title": "Chalakudy River Basin (11)",
-    "file_title": "File:Chalakudy River Basin (11).jpg",
-    "author": "Prajaneeshp",
-    "license": "CC BY 4.0",
-    "source": "Wikimedia Commons",
-    "w": 4160,
-    "h": 1920,
-    "caption": "The Chalakudy river near Vazhachal"
-   },
-   "go": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Thoseghar_Falls1.jpg/1920px-Thoseghar_Falls1.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Thoseghar_Falls1.jpg",
     "title": "Thoseghar Falls1",
@@ -29592,20 +29587,51 @@
     "source": "Wikimedia Commons",
     "w": 4020,
     "h": 2603,
-    "caption": "The stream above Thoseghar Falls"
+    "caption": "Above Thoseghar Falls, Satara"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Pykara_Falls_%2816288924789%29.jpg/1920px-Pykara_Falls_%2816288924789%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pykara_Falls_(16288924789).jpg",
+    "title": "Pykara Falls (16288924789)",
+    "file_title": "File:Pykara Falls (16288924789).jpg",
+    "author": "Ashwin Kumar from Bangalore, India",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 4928,
+    "h": 3264,
+    "caption": "Pykara, in the Nilgiris"
    },
    "back": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Venna_Lake_1.jpg/1920px-Venna_Lake_1.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Venna_Lake_1.jpg",
-    "title": "Venna Lake 1",
-    "file_title": "File:Venna Lake 1.jpg",
-    "author": "Rangan Datta Wiki",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/A_view_of_Zunjar_machi_from_torna_fort.jpg/1920px-A_view_of_Zunjar_machi_from_torna_fort.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Zunjar_machi_from_torna_fort.jpg",
+    "title": "A view of Zunjar machi from torna fort",
+    "file_title": "File:A view of Zunjar machi from torna fort.jpg",
+    "author": "Pushpak14795",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 4780,
-    "h": 3166,
-    "caption": "Venna Lake, Mahabaleshwar"
+    "w": 2340,
+    "h": 4160,
+    "caption": "Zunjar Machi, Torna"
    }
+  },
+  "months": {
+   "82727": "Oct-Feb",
+   "82714": "Oct-Feb",
+   "82728": "Oct-Feb",
+   "83540": "Oct-Feb",
+   "83539": "Oct-Feb",
+   "82737": "Oct-Feb",
+   "82724": "Oct-Feb",
+   "83482": "Oct-Feb",
+   "82730": "Oct-Feb",
+   "83721": "Oct-Feb",
+   "82725": "Oct-Feb",
+   "83718": "Oct-Feb",
+   "82731": "Oct-Feb",
+   "83576": "Oct-Feb",
+   "83462": "Oct-Feb",
+   "83720": "Oct-Feb",
+   "82743": "Oct-Feb"
   }
  },
  "bikepacking-deccan-ghats": {
