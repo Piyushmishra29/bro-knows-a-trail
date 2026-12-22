@@ -6,6 +6,9 @@ Checks, per book:
   pages      - page count, A4 size, near-blank pages (overflow spill), pages with stray template text
   text       - leaked code (None, nan, {}, &amp;), doubled words, "1 trails", empty "p. " refs,
                page refs beyond the end of the book, words running past the page edge
+  photos     - trail pages with no photo, photos too small for the size they print at, one photo in two books
+  layout     - pages with a large empty stretch
+  copy       - robotic or unprovable lines ("GPS tracks", "100% safe", "mapped by OpenStreetMap contributors")
   fonts      - every font embedded (no fallback to a system font)
   featured   - which trails got their own page; no trail is featured in two books
 Across the source: spelling of our own copy (string literals in the .py files), British English.
@@ -17,6 +20,38 @@ A4 = (595, 842)
 LEAKS = re.compile(r"\bNone\b|\bnan\b|\bnull\b|undefined|\{|\}|&amp;|&#\d+;|&lt;|&gt;|\bNaN\b|Traceback|\b0 trails\b|\b1 trails\b|\bp\.(?!\s*[\d–])|(?<![.…])\.\.(?![.…/])")
 DOUBLE = re.compile(r"\b(\w{2,})\s+\1\b", re.I)
 TRAIL_URL = re.compile(r"/trail/(\d+)")
+
+
+ROBOTIC = re.compile(r"postgres|\bGPS tracks?\b|mapped by OpenStreetMap contributors|100\s?%|collector.s (?:volume|edition)|verified (?:creative|field)|\bdatabase\b|quiet local wisdom|"
+                     r"rugged trail geography|species per (?:km|square)|\bnestled\b|breathtaking|hidden gem|aquatic predator \(carnivore\)", re.I)
+PHOTO_PAGE = re.compile(r"commons\.wikimedia\.org/wiki/File:\S+|inaturalist\.org/(?:photos|observations)/\d+")
+QUIET = re.compile(r"\bcredits\b|field notes|every trail in|photographs", re.I)  # pages that are meant to have room
+
+
+def empty_run(pdf):
+    """Per page: the tallest run of rows with nothing on them, as a share of the page (paper grain ignored)."""
+    from PIL import Image
+    import tempfile
+    out = []
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run(["pdftoppm", "-r", "20", "-gray", pdf, d + "/p"])
+        for f in sorted(glob.glob(d + "/*.pgm")):
+            im = Image.open(f); w, h = im.size; px = im.load(); best = run = 0
+            for y in range(int(h * .04), int(h * .95)):
+                row = [px[x, y] for x in range(4, w - 4)]
+                run = run + 1 if max(row) - min(row) < 34 else 0
+                best = max(best, run)
+            out.append(best / h)
+    return out
+
+
+def photo_sizes(pdf):
+    """{page: [(width px, height px, ppi)]} for photographs (JPEG) in the file."""
+    out = collections.defaultdict(list)
+    for l in sh("pdfimages", "-list", pdf).splitlines()[2:]:
+        c = l.split()
+        if len(c) > 13 and c[8] == "jpeg": out[int(c[0])].append((int(c[3]), int(c[4]), int(c[12])))
+    return out
 
 
 def sh(*a):
@@ -50,7 +85,7 @@ def edge_words(pdf):
         m = re.search(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>', line)
         # past the 13 mm page margin (covers: 8 mm); map attributions sit inside the map frame by design
         lim = 22 if page == 1 else 36
-        if m and m.group(5) not in ("©", "OpenStreetMap") and (float(m.group(3)) > w - lim or float(m.group(1)) < lim - 6):
+        if m and not re.search(r"^[NESW]$|\d°|^(©|OpenStreetMap|Contours|\d+|m|Trails|contributors|·|Terrain:|Mapzen/AWS|terrain|tiles|\(SRTM,|GMTED\))$", m.group(5)) and (float(m.group(3)) > w - lim or float(m.group(1)) < lim - 6):
             bad.append((page, m.group(5)))
     return bad
 
@@ -83,7 +118,7 @@ def check_book(pdf):
             ctx = flat[max(0, m.start() - 30): m.end() + 30]
             issues.append(("FAIL", f"p{i} leaked/odd text {m.group(0)!r}: …{ctx}…"))
         for m in DOUBLE.finditer(re.sub(r"\s+", " ", raw[i - 1] if i - 1 < len(raw) else "")):
-            if m.group(1).lower() not in ("la", "na", "ri", "do", "ha", "bo", "tso", "kang", "chu", "ma", "pa"):  # real names: Kang Kang, Tso Tso
+            if m.group(1).lower() not in ("la", "na", "ri", "do", "ha", "bo", "tso", "kang", "chu", "ma", "pa", "best", "good", "quiet", "peak") and not m.group(1).isdigit() and not m.group(1).isupper():  # real names: Kang Kang, Tso Tso
                 issues.append(("WARN", f"p{i} doubled word {m.group(0)!r}"))
         refs += [int(x) for x in re.findall(r"\bp\. ?(\d+)", flat)]
     for r in refs:
@@ -91,6 +126,20 @@ def check_book(pdf):
             issues.append(("FAIL", f"page reference p. {r} but the book has {n} pages"))
     for p, w in edge_words(pdf)[:10]:
         issues.append(("FAIL", f"p{p} text outside the page margin: {w!r}"))
+    for i, t in enumerate(texts, 1):
+        flat = re.sub(r"\s+", " ", t)
+        for m in ROBOTIC.finditer(flat):
+            issues.append(("FAIL", f"p{i} robotic or unprovable copy {m.group(0)!r}: …{flat[max(0, m.start() - 30): m.end() + 30]}…"))
+    for i, e in enumerate(empty_run(pdf), 1):
+        if e > .24 and 1 < i < n and not QUIET.search(texts[i - 1][:400]) and texts[i - 1].count("commons.wikimedia") < 3:
+            issues.append(("WARN", f"p{i} has an empty stretch, {e:.0%} of the page"))
+    sizes = photo_sizes(pdf)
+    for i, ps in sizes.items():
+        for w, h, ppi in ps:
+            if ppi < 110 and w / ppi > 5: issues.append(("WARN", f"p{i} photo prints at {ppi} ppi ({w}x{h})"))
+    for i, t in enumerate(texts, 1):
+        if "Full route, GPX and live map" in t and not any(w >= 900 for w, h, _ in sizes.get(i, [])):
+            issues.append(("WARN", f"p{i} trail page without a photo"))
     # featured trails: the trail pages carry the trail's URL in their footer
     feats = []
     for i, t in enumerate(texts, 1):
@@ -100,7 +149,8 @@ def check_book(pdf):
                 feats.append(int(m.group(1)))
     if len(feats) != len(set(feats)):
         issues.append(("FAIL", f"a trail is featured twice in this book: {[x for x, c in collections.Counter(feats).items() if c > 1]}"))
-    return dict(book=name, pages=n, issues=issues, featured=feats)
+    return dict(book=name, pages=n, issues=issues, featured=feats,
+                photos=sorted({re.sub(r"[.,;)]+$", "", x) for x in PHOTO_PAGE.findall("\n".join(raw))}))
 
 
 def spell_source(src):
@@ -127,7 +177,13 @@ def spell_source(src):
 def main():
     d = sys.argv[1]
     src = sys.argv[sys.argv.index("--src") + 1] if "--src" in sys.argv else os.path.dirname(os.path.abspath(__file__))
-    results = [check_book(p) for p in sorted(glob.glob(os.path.join(d, "*.pdf"))) if not p.endswith("-covers-32.pdf")]
+    from multiprocessing import Pool
+    with Pool(7) as pool:
+        results = pool.map(check_book, [p for p in sorted(glob.glob(os.path.join(d, "*.pdf"))) if not p.endswith("-covers-32.pdf")], chunksize=1)
+    where = collections.defaultdict(list)
+    for r in results:
+        for x in r.get("photos") or []: where[x].append(r["book"])
+    twice = {x: b for x, b in where.items() if len(b) > 1}
     owner = collections.defaultdict(list)
     for r in results:
         for t in r["featured"]:
@@ -148,6 +204,8 @@ def main():
             print(f"        trail {t}: {', '.join(b)}")
     else:
         print(" ok   no trail is featured in two books")
+    print(f"{'WARN' if twice else ' ok '}  {len(twice)} photos credited in more than one book")
+    for x, b in list(twice.items())[:30]: print(f"        {x}: {', '.join(b)}")
     sp = spell_source(src)
     print(f"\nspelling, our own copy: {len(sp)} unknown words" + (": " + ", ".join(sp) if sp else ""))
     json.dump(dict(results=results, duplicates=dup, spelling=sp), open(os.path.join(d, "qa-report.json"), "w"), indent=1)

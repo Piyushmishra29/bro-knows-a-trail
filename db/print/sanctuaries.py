@@ -343,6 +343,7 @@ def build(slug):
         d["parks"] = order
     for st, tx in zip(d.get("stories") or [], x.get("stories") or []): st["text"] = tx
     d["deck"] = x.get("deck") or d["deck"]
+    d["subtitle"] = re.sub(r"^Collector.s Edition · ", "Hidden sanctuaries · ", d["subtitle"])
     parks = d["parks"]
     by_id = {p["id"]: p for p in parks}
     chapters = d["chapters"]
@@ -660,7 +661,7 @@ def build(slug):
     )
 
     # Back cover BEFORE credits!
-    back_meta = ph.get("back")
+    back_meta = xp.get("back") or ph.get("back")
     back_u = take(back_meta, 1800, f"Back cover · {title}", vignette=.10)
 
     p18 = (
@@ -680,7 +681,7 @@ def build(slug):
         f'<h2>Small wilds,<br>big life.</h2>'
         f'<p class="s">Explore every sanctuary in {safe_esc(title)} with live species checklists and regional maps. Free, no sign-up.</p>'
         f'<div class="q">{R.qr(url, 30)}{safe_esc(url.replace("https://", ""))}</div>'
-        + (f'<p class="cr">{safe_esc(back_meta["common_name"] + " · ") if back_meta and back_meta.get("common_name") else ""}{R.credit_line(back_meta)}</p>' if back_meta else "")
+        + (f'<p class="cr">{safe_esc((back_meta.get("caption") or back_meta["common_name"]) + " · ") if back_meta and (back_meta.get("caption") or back_meta.get("common_name")) else ""}{R.credit_line(back_meta)}</p>' if back_meta else "")
         + f'<div class="ft"><span>Bro Knows A Trail · Hidden sanctuaries · {safe_esc(title)}</span><span>{safe_esc(R.EDITION)}</span></div>'
         f'</section>'
     )

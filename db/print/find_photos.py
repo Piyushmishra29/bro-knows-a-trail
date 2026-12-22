@@ -17,6 +17,7 @@ GAP = 1.7
 BAD = re.compile(r"view of earth|iss0\d|\bnasa\b|sentinel|landsat|\bmap\b|karte|logo|diagram|sign ?board|\bsign\b|board|plaque|inscription|notice|poster|selfie|portrait|"
                  r"hotel|interior|museum|office|school|hospital|airport|toilet|parking|stamp|coat of arms|flag of|\bcar\b|herbarium|specimen|\bbook\b|page \d", re.I)
 FREE = re.compile(r"^(cc[ -]by(-sa)?[ -]|cc0|cc-zero|public domain|pd\b|no restrictions)", re.I)
+_api = [0.0]
 _last = threading.local()  # each stream keeps its own pace
 
 
@@ -40,6 +41,7 @@ def get(url, tries=4):
 def api(_n=0, **q):
     q.update(action="query", format="json", prop="imageinfo", iiprop="url|size|extmetadata|mime", iiurlwidth=1920,
              iiextmetadatafilter="LicenseShortName|Artist|ImageDescription|GPSLatitude|GPSLongitude|Restrictions")
+    time.sleep(max(0, 8 - (time.time() - _api[0]))); _api[0] = time.time()  # lookups are limited more tightly than thumbnails
     b = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q))
     if b is None: raise RuntimeError("Commons did not answer")  # never record a failed search as "no photos"
     j = json.loads(b)
@@ -76,10 +78,13 @@ POOL = ThreadPoolExecutor(4)
 
 
 def collect(j, got):
-    for q in j.get("q") or []:
-        for p in api(0, generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=30): got.append(row(p, q))
+    for c in j.get("cat") or []:  # categories and coordinates still answer when the text search is overloaded
+        for p in api(0, generator="categorymembers", gcmtitle="Category:" + c, gcmtype="file", gcmlimit=80): got.append(row(p, c))
     for lon, lat in j.get("pts") or []:
         for p in api(0, generator="geosearch", ggscoord=f"{lat}|{lon}", ggsradius=min(10000, int(j.get("km", 8) * 1000)), ggslimit=60, ggsnamespace=6): got.append(row(p, "near"))
+    if j.get("enough") and len([r for r in got if r]) >= j["enough"]: return
+    for q in j.get("q") or []:
+        for p in api(0 if not j.get("enough") else 3, generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=30): got.append(row(p, q))
 
 
 def main():
@@ -91,7 +96,9 @@ def main():
         if os.path.exists(f + ".json"): continue
         got, seen = [], set()
         try: collect(j, got)
-        except Exception as e: print(j['key'], 'FAILED', e, flush=True); continue
+        except Exception as e:
+            print(j['key'], 'FAILED', e, flush=True)
+            if not [r for r in got if r]: continue
         c = []
         for r in got:
             if r and r["page"] not in seen and norm(r["title"]) not in claimed and norm(r["file_title"]) not in claimed:

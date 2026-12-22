@@ -152,6 +152,7 @@ class Book:
         self.fam, pre, self.m, order = find(slug)
         self.d = load(f"{pre}{slug}.json")
         self.x = load("themed_pages.json").get(slug, {})  # hand-checked photos, titles and copy
+        self.m = {**self.m, **(self.x.get("meta") or {})}  # corrected numbers, seasons, cover and back-cover lines
         sib = [s for s in order]
         v = int(re.sub(r"\D", "", str(self.m.get("vol") or self.m.get("no") or sib.index(slug) + 1)) or 1)
         self.look = LOOKS[self.x.get("look", (v - 1 + sum(map(ord, str(self.m.get("series") or self.m.get("shelf") or "")))) % len(LOOKS))]
@@ -332,7 +333,8 @@ class Book:
 
         # 3: numbers, seasons and every route on one chart
         ts = sorted([t for t in trails if t.get("gain_m") and t.get("length_km")], key=lambda t: -t["length_km"])
-        kp = [k for k in m["kpis"] if not re.search(r"100\s*%|safe|verified|free", " ".join(k), re.I)][:3]
+        kp = [k for k in m["kpis"] if not re.search(r"100\s*%|safe|verified|free", " ".join(k), re.I) and not re.match(r"[02-4]$|zero|360|ILP$|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)", k[0], re.I)]  # filler, or already in the season strip
+        kp = kp[:3] if len(kp) >= 3 else []  # full rows of three only
         ks = [(f"{n_routes}", "routes mapped"), (f"{km:,.0f} km", "in all"), (f'{max((t.get("max_ele") or 0) for t in trails):,} m' if trails else "", "highest point")] + [tuple(k) for k in kp]
         ks = "".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a, b in ks if a)
         se = "".join(f'<div class="s{v}"><b>{mo}</b><span>{("quiet", "good", "best")[v]}</span></div>' for mo, v in zip(MON, m["seasons"]))

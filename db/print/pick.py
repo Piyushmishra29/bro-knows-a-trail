@@ -1,8 +1,9 @@
 """Record photos chosen by eye. Runs on the host.  python3 -I pick.py <picks.json> <candidates dir>
 picks.json: {"page_photos": {slug: {"feats": [...], "photos": {trail: [["file", index, "caption"], ...]}, "fill": [[...]]}},
              "themed_pages": {slug: {..., "photos": {slot: ["file", index, "caption"]}}}}   -> merged into data/<name>.json"""
-import json, os, sys
+import fcntl, json, os, sys
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+LOCK = open("/tmp/bkat-pick.lock", "w"); fcntl.flock(LOCK, fcntl.LOCK_EX)  # several people may save picks at once
 def ph(x, c):
     if x is None or isinstance(x, dict): return x
     r = json.load(open(os.path.join(c, x[0] + ".json"), encoding="utf-8"))[x[1]]
@@ -17,7 +18,7 @@ for name, books in json.load(open(sys.argv[1], encoding="utf-8")).items():
         else: b["photos"] = {t: ph(p, sys.argv[2]) for t, p in (b.get("photos") or {}).items()}
         old = cur.get(s, {})  # maps (photos, texts, names, notes) merge key by key, so new copy never wipes old photos
         cur[s] = {**old, **{k: {**old.get(k, {}), **v} if isinstance(v, dict) else v for k, v in b.items()}}
-    json.dump(cur, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(cur, open(f + ".new", "w", encoding="utf-8"), ensure_ascii=False, indent=1); os.replace(f + ".new", f)
 seen = {}
 for n in ("page_photos", "themed_pages", "sanct_pages"):
     f = os.path.join(D, n + ".json")
