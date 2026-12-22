@@ -5595,7 +5595,22 @@
      "Aug–Oct",
      "flowers"
     ]
-   ]
+   ],
+   "seasons": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "back_h": "Flat on top.<br>Steep on every side."
   },
   "photos": {
    "editor": {
@@ -5884,6 +5899,10 @@
   ],
   "names": {
    "83710": "Kamalgad Fort, second path"
+  },
+  "cover": {
+   "head": "Flat hilltops and forest forts",
+   "deck": "Kaas, Mahabaleshwar, Kamalgad and Vasota"
   }
  },
  "plateaus-panchgani-konkan": {
