@@ -57,6 +57,25 @@ nw = lambda n: NUM[n] if n < len(NUM) else f"{n:,}"
 clean = lambda n: R.clean_name(re.sub(r"^\s*EST\s*\d+\s*:\s*", "", n or "")) or n
 
 
+# (lon west, east, lat south, north, [[from this high point in m, snow-free months], ...]), highest first
+SNOW = [(-2, 17.5, 42, 48.6, [[2600, "Jul-Sep"], [2000, "Jun-Sep"], [1300, "May-Oct"]]),          # Alps, Pyrenees
+        (4, 31, 60, 72, [[900, "Jul-Sep"], [300, "Jun-Sep"], [0, "May-Sep"]]), (-25, -13, 63, 67, [[500, "Jul-Sep"], [0, "Jun-Sep"]]),  # Scandinavia, Iceland
+        (-8, -1, 55, 60, [[600, "May-Sep"], [0, "Apr-Oct"]]), (135, 146, 34.5, 46, [[2400, "Jul-Sep"], [1500, "Jun-Oct"]]),  # Scotland, Japan
+        (-82, -64, -20, 0, [[2500, "May-Sep"]]), (-76, -62, -56, -38, [[0, "Nov-Mar"]]), (166, 179, -47.5, -34, [[1200, "Dec-Mar"]]),    # Andes (dry season), Patagonia, New Zealand
+        (-125, -103, 41, 60, [[1500, "Jul-Sep"]]), (-125, -103, 34, 41, [[2800, "Jul-Sep"], [2200, "Jun-Sep"]]), (-10, -2, 30, 33, [[3000, "Jun-Sep"]])]  # Rockies and Cascades, Atlas
+
+
+def months_for(c):
+    """The map data gives the driest months, which put Alta Via 9 (3,099 m) in March. Mountain regions get their snow-free ones."""
+    at, hi = c.get("start") or [], c.get("max_ele") or 0
+    if len(at) > 1 and None not in at[:2]:
+        for w, e, so, n, rows in SNOW:
+            if w <= at[0] <= e and so <= at[1] <= n:
+                m = next((m for ele, m in rows if hi >= ele), None)
+                if m: return m
+    return R.snow_safe(c)
+
+
 def route_note(c, i):
     """Two short sentences a walker can use, from the trail's own record."""
     bits, h = [], c.get("est_hours") or 0
@@ -66,7 +85,7 @@ def route_note(c, i):
     if h:
         days = math.ceil(h / 7)
         t = (f"about {max(1, round(h))} hour{'s' if round(h) > 1 else ''}" if h < 7.5 else f"{nw(days)} days")
-        mo = R.snow_safe(c)
+        mo = c["months"] if "months" in c else months_for(c)
         if mo and not re.search(r"\d", mo) and len(mo) < 24:
             mo = mo.replace("–", " to ").replace(",", " and")
             bits.append([f"Allow {t}; best in {mo}.", f"Best in {mo}. Allow {t}."][i % 2])
@@ -150,6 +169,8 @@ def chapter_name(q, info, used):
 
 
 HEIGHTS = load("peak_heights.json")
+HABITAT = {"forest": "in forest", "woodland": "in woodland", "riverine": "along rivers", "rock": "on rocky ground", "saxicolous": "on rocky ground", "wetland": "in wetlands", "wetlands": "in wetlands", "grassland": "in grassland", "shrubland": "in scrub", "rocky areas": "on rocky ground", "rocky": "on rocky ground",
+           "desert": "in desert", "savanna": "in savanna", "coastal": "along the coast", "marine": "out at sea", "freshwater": "in and around fresh water", "alpine": "on high ground", "urban": "around towns", "caves": "in caves"}
 FACTS = load("themed_facts.json")  # {trail id: facts} for the illustrated books, read straight from the trail table
 
 
@@ -192,9 +213,10 @@ class Book:
         ids = [t["id"] for t in self.d["trails"] if t.get("id")]
         self.info = {}
         for i in ids:
-            if str(i) in FACTS: self.info[i] = FACTS[str(i)]; continue  # the full record of a 3,000 km route takes minutes to load
+            own = {"months": self.x["months"][str(i)]} if str(i) in (self.x.get("months") or {}) else {}  # set by hand for one route
+            if str(i) in FACTS: self.info[i] = {**FACTS[str(i)], **own}; continue  # the full record of a 3,000 km route takes minutes to load
             t = R.api("trail", tid=i) or {}
-            c = dict(t.get("card") or {}); c.update({k: v for k, v in t.items() if k not in ("card", "photos", "geojson", "profile")})
+            c = dict(t.get("card") or {}); c.update({k: v for k, v in t.items() if k not in ("card", "photos", "geojson", "profile")}); c.update(own)
             self.info[i] = c
         self.n = 1
 
@@ -442,8 +464,8 @@ class Book:
             st = {"CR": "critically endangered", "EN": "endangered", "VU": "vulnerable", "NT": "near threatened"}.get(s.get("i") or "")
             n = (f"Recorded in {park}" + (f", {s['pn']:,} sightings." if s["pn"] > 4 else ".")) if park else "Lives in the country this book covers."
             if st: n += f" Listed as {st}."
-            hb = (s.get("h") or "").split(",")[0].strip()
-            if hb and len(hb) < 40: n += f" Look in {hb.lower()}."
+            hb = next((h.strip().lower() for h in re.split(r"[,·]", s.get("h") or "") if h.strip().lower() in HABITAT), None)
+            if hb: n += f" Look {HABITAT[hb]}."
             cards += f'<div><img src="{iu}"><h4>{E(s["c"])}</h4><i>{E(s["s"])}</i><p>{E(n)}</p></div>'
         p6 = self.page(f'{self.h("Who lives here", 184, 46, lines=1)}<p class="td">Six animals recorded near the routes in this issue. Sightings are from iNaturalist.</p><div class="wl">{cards}</div>', run="Wildlife", dark=True)
 
