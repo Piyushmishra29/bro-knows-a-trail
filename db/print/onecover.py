@@ -1630,7 +1630,7 @@ DESIGNS.update({
     "bikepacking-deccan-ghats": vint2("RED\nDIRT", "condensed", (250, 242, 222), "Two Wheels · Vol. 02 · South India", "Gravel loops of the Deccan",
         "Bengaluru's granite bunds, the Cauvery flats and the cols of Coorg and Chikmagalur", layout="stack", align="left", width=82, grade="kodak", kc="#F7F1E4"),
     "kayak-kerala-mangroves": vint2("KAYAK", "condensed", (246, 240, 222), "Kayak & Drift · Vol. 01 · Backwaters and estuaries", "Paddling into the mangroves",
-        "Kuttanad's canals, the Munroe islands and the estuary at Kavvayi", layout="story", head_pt=44, grade="kodak", top=.7),
+        "Kuttanad's canals, the Munroe islands and the estuary at Kavvayi", layout="story", head_pt=33, grade="kodak", top=.7),
     "kayak-norway-fjords": vint2("FJORD", "anton", (250, 246, 236), "Kayak & Drift · Vol. 02 · Western Norway", "A paddle into the Nærøyfjord",
         "Aurland, Geiranger, the orchards of Hardanger and the islands off Nordfjord", layout="foot", width=186, grade="cool", top=.75),
     "thermal-himalaya-springs": vint2("HOT\nSPRINGS", "condensed", (242, 178, 70), "Cold Plunge & Hot Steam · Vol. 01 · Indian Himalaya", "Steam on the Parvati",
