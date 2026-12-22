@@ -62,7 +62,7 @@ EDITORS = {
     "Rajasthan": ("Forts and hills of the", "ARAVALLI", "Rajasthan", "anton"),
     "West Bengal": ("The trek to", "SANDAKPHU", "West Bengal", "wide"),
     "Gujarat": ("The steps up", "GIRNAR", "Gujarat", "anton"),
-    "Telangana": ("Rocks and rivers of", "The Deccan", "Telangana", "serif"),
+    "Telangana": ("Rocks and rivers of", "Telangana", "The Deccan and the Krishna", "serif"),
     "Uttar Pradesh": ("Walking the", "Pilgrim Routes", "Uttar Pradesh", "serif"),
     "Jharkhand": ("Waterfalls and", "FORESTS", "Jharkhand", "anton"),
     "Assam": ("Hills along the", "Brahmaputra", "Assam", "serif"),
@@ -260,7 +260,7 @@ def story_cover(R, ctx):
     avail = 186 - (inset - 12)
     if st["font"] == "serif":
         big_html = f'<span class="b serif" style="color:{hl}">{esc(big.title() if len(big) > 6 else big.title())}</span>'
-        fs = min(118, 2.835 * avail / (.5 * max(len(w) for w in big.split())))
+        fs = min(118, 2.835 * avail / ((.56 if max(len(w) for w in big.split()) > 11 else .5) * max(len(w) for w in big.split())))
     elif st["font"] == "wide":
         big_html = f'<span class="b wide" style="color:{hl}">{esc(big)}</span>'
         fs = min(96, 2.835 * (avail - 6) / ((.74 + .35) * len(big)))

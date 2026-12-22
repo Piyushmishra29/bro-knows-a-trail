@@ -863,6 +863,29 @@ def season(book, x):
     return next((m for ele, m in SEASONS.get(book) or [] if (x.get("max_ele") or 0) >= ele), None)
 
 
+WINTER_TREKS = re.compile(r"kedarkantha|brahmatal|dayara", re.I)  # walked on snow in winter, with a guide
+
+
+def snow_safe(x):
+    """Himalayan months with the snowed-in ones taken out. The map data had Zoji La and Pensi La open in January."""
+    best, hi, at = x.get("best_months"), x.get("max_ele") or 0, x.get("start") or []
+    if len(at) < 2 or not (68 < at[0] < 98 and 26 < at[1] < 38) or hi < 3400 or WINTER_TREKS.search(x.get("name") or ""):
+        return best
+    lon, lat = at[:2]
+    if lat > 32.5: shut, dflt = {10, 11, 0, 1, 2, 3}, "Jun-Sep"
+    elif lon < 81: shut, dflt = ({10, 11, 0, 1, 2, 3} if hi >= 4200 else {11, 0, 1, 2}), "May-Jun, Sep-Oct"
+    else: shut, dflt = ({11, 0, 1} if hi < 5000 else {11, 0, 1, 2}) if hi >= 4000 else set(), "Apr-May, Oct-Nov"
+    ms = maps.best_set(best)
+    if not ms & shut: return best
+    ok = [m for m in range(12) if m in ms - shut]
+    if not ok: return dflt
+    runs = []
+    for m in ok:
+        if runs and runs[-1][1] == m - 1: runs[-1][1] = m
+        else: runs.append([m, m])
+    return ", ".join(MON_ABBR[p] if p == q else f"{MON_ABBR[p]}-{MON_ABBR[q]}" for p, q in runs)
+
+
 COVER_PHOTO = _load("cover_photos.json")  # {book: cover photo chosen by eye}
 WRONG_COUNTRY = _load("wrong_country.json")  # {book: [trail ids that start in another country]}
 LOW = _load("low_points.json")  # lowest point of each named trail: the list calls leave it out
@@ -1087,7 +1110,7 @@ def state_guide(s, trials=False):
         feats = [by[i] for i in hand["feats"] if i in by][:FEATURED]
     for x in lst:  # map-tag names ("Bogd - Khongoryn sand") get a readable one, and a real description
         x["name"] = (hand.get("names") or {}).get(str(x["id"]), x["name"])
-        x["best_months"] = (hand.get("months") or {}).get(str(x["id"])) or (hand.get("months") or {}).get("all") or season(s, x) or x.get("best_months")
+        x["best_months"] = (hand.get("months") or {}).get(str(x["id"])) or (hand.get("months") or {}).get("all") or season(s, x) or snow_safe(x)
         x["hand_text"] = (hand.get("texts") or {}).get(str(x["id"]))
     feats.sort(key=lambda x: lst.index(x))
     trails = {x["id"]: api("trail", tid=x["id"]) for x in feats}
@@ -1255,7 +1278,7 @@ def state_guide(s, trials=False):
         ph = next((p for p in free if p.get("hand")), None) or best_photo(free)
         caption = (ph or {}).get("caption")
         if x.get("hand_text"): c["name"] = x["name"]
-        if hand.get("months") or s in SEASONS: c["best_months"] = t["best_months"] = x["best_months"]
+        if hand.get("months") or s in SEASONS or x["best_months"] != c.get("best_months"): c["best_months"] = t["best_months"] = x["best_months"]
         if not ph and str(c["id"]) in NEAR_PHOTOS and NEAR_PHOTOS[str(c["id"])]["thumb"] not in used_thumbs:
             ph = NEAR_PHOTOS[str(c["id"])]; caption = ph["caption"]  # chosen by eye, captioned with what it shows
         if not ph and c.get("start"):

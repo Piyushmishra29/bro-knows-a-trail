@@ -66,7 +66,7 @@ def route_note(c, i):
     if h:
         days = math.ceil(h / 7)
         t = (f"about {max(1, round(h))} hour{'s' if round(h) > 1 else ''}" if h < 7.5 else f"{nw(days)} days")
-        mo = c.get("best_months")
+        mo = R.snow_safe(c)
         if mo and not re.search(r"\d", mo) and len(mo) < 24:
             mo = mo.replace("–", " to ").replace(",", " and")
             bits.append([f"Allow {t}; best in {mo}.", f"Best in {mo}. Allow {t}."][i % 2])
