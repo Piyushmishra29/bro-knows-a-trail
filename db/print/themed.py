@@ -341,7 +341,7 @@ class Book:
         if cv.get("deck"): m2["cover_deck"] = cv["deck"]
         if self.fam == "editions": return mod.render_cover(m2, R.film.to_uri(R.film.grade(im, vignette=.05)), pm)
         if self.fam == "obsessions": return mod.adaptive_cover(m2, self.slug, R.film.to_uri(R.film.grade(im, vignette=.14, fade_top=.70, fade_bottom=.82)), im, pm, self.url)
-        return mod.render_cover(m2, self.slug, lp, im, pm, self.url)
+        return getattr(mod, f"render_{self.fam}_cover", None) and getattr(mod, f"render_{self.fam}_cover")(m2, self.slug, lp, im, pm, self.url) or mod.render_cover(m2, self.slug, lp, im, pm, self.url)
 
     def build(self):
         m, d, x = self.m, self.d, self.x
