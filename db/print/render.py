@@ -156,9 +156,10 @@ def _fetch(url):
             time.sleep(1 + attempt)
     if data or missing:
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p + f".{os.getpid()}.tmp", "wb") as f:
+        tmp = f"{p}.{os.urandom(6).hex()}.tmp"  # every container is process 1, so the pid is not unique
+        with open(tmp, "wb") as f:
             f.write(data or b"")
-        os.replace(p + f".{os.getpid()}.tmp", p)
+        os.replace(tmp, p)
     return data
 
 

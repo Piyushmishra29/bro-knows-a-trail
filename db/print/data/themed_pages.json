@@ -4473,16 +4473,16 @@
    },
    "ch3_a": null,
    "ch3_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mt._Koubru.jpg/1920px-Mt._Koubru.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Mt._Koubru.jpg",
-    "title": "Mt. Koubru",
-    "file_title": "File:Mt. Koubru.jpg",
-    "author": "Petekai96",
-    "license": "CC BY-SA 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/3_Loktak_Lake_Manipur_India.jpg/1920px-3_Loktak_Lake_Manipur_India.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:3_Loktak_Lake_Manipur_India.jpg",
+    "title": "3 Loktak Lake Manipur India",
+    "file_title": "File:3 Loktak Lake Manipur India.jpg",
+    "author": "ch_15march",
+    "license": "CC BY 2.0",
     "source": "Wikimedia Commons",
-    "w": 1947,
-    "h": 1737,
-    "caption": "Mount Koubru"
+    "w": 3208,
+    "h": 1772,
+    "caption": "Loktak Lake, in the south of the Imphal valley"
    },
    "ch4_a": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Boats_%26_other_watercrafts_in_a_port_-_Inland_water_navigation_or_inland_waterway_transport_%28IWT%29_activities_in_the_Loktak_Lake_%28alias_%22Meitei_Sea%22%29_-_world%27s_only_floating_lake_-_in_Kangleipak_%28Manipur%29_06.jpg/1920px-Boats_%26_other_watercrafts_in_a_port_-_Inland_water_navigation_or_inland_waterway_transport_%28IWT%29_activities_in_the_Loktak_Lake_%28alias_%22Meitei_Sea%22%29_-_world%27s_only_floating_lake_-_in_Kangleipak_%28Manipur%29_06.jpg",
@@ -4704,28 +4704,28 @@
     "caption": "A hillside near Lunglei"
    },
    "ch1_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Wider_View_of_Tam_Dil.jpg/1920px-Wider_View_of_Tam_Dil.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Wider_View_of_Tam_Dil.jpg",
-    "title": "Wider View of Tam Dil",
-    "file_title": "File:Wider View of Tam Dil.jpg",
-    "author": "Georgeluvpotato",
-    "license": "CC0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Vawmpalung.jpg/1920px-Vawmpalung.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vawmpalung.jpg",
+    "title": "Vawmpalung",
+    "file_title": "File:Vawmpalung.jpg",
+    "author": "Puia 98",
+    "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 5194,
-    "h": 3456,
-    "caption": "Tam Dil, near Saitual in Mizoram"
+    "w": 5472,
+    "h": 3648,
+    "caption": "Vawmpalung, a rock near Lungthulien"
    },
    "ch1_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Lunglei%2C_Mizoram_-_panoramio_%283%29.jpg/1920px-Lunglei%2C_Mizoram_-_panoramio_%283%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Lunglei,_Mizoram_-_panoramio_(3).jpg",
-    "title": "Lunglei, Mizoram - panoramio (3)",
-    "file_title": "File:Lunglei, Mizoram - panoramio (3).jpg",
-    "author": "R london",
-    "license": "CC BY-SA 3.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Parbung_Heliport_View.jpg/1920px-Parbung_Heliport_View.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Parbung_Heliport_View.jpg",
+    "title": "Parbung Heliport View",
+    "file_title": "File:Parbung Heliport View.jpg",
+    "author": "Puia 98",
+    "license": "CC0",
     "source": "Wikimedia Commons",
-    "w": 5184,
-    "h": 3456,
-    "caption": "Morning mist in the valleys near Lunglei"
+    "w": 4000,
+    "h": 3000,
+    "caption": "Parbung, in Pherzawl district"
    },
    "ch2_a": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Reiek_top%2C_Mizoram.jpg/1920px-Reiek_top%2C_Mizoram.jpg",
@@ -4993,7 +4993,300 @@
   "meta": {
    "back_s": "River islands, rainforest and the hills of Assam."
   },
-  "photos": {}
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/A_street_at_Chitadar_chuk%2C_Majuli%2C_Assam.jpg/1920px-A_street_at_Chitadar_chuk%2C_Majuli%2C_Assam.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_street_at_Chitadar_chuk,_Majuli,_Assam.jpg",
+    "title": "A street at Chitadar chuk, Majuli, Assam",
+    "file_title": "File:A street at Chitadar chuk, Majuli, Assam.jpg",
+    "author": "Joli Rumi",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2268,
+    "h": 4032,
+    "caption": "A road through bamboo on Majuli"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/New_Haflong_Railway_station_%2C_Dima_Hasao.jpg/1920px-New_Haflong_Railway_station_%2C_Dima_Hasao.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:New_Haflong_Railway_station_,_Dima_Hasao.jpg",
+    "title": "New Haflong Railway station , Dima Hasao",
+    "file_title": "File:New Haflong Railway station , Dima Hasao.jpg",
+    "author": "JyotiPN",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4096,
+    "h": 3072,
+    "caption": "New Haflong station, in the Barail hills"
+   },
+   "ch1_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Open_wing_mud-puddling_position_of_Bhutanitis_lidderdalii_Atkinson%2C_1873_-_Bhutan_Glory_DSC_2018Talley.jpg/1920px-Open_wing_mud-puddling_position_of_Bhutanitis_lidderdalii_Atkinson%2C_1873_-_Bhutan_Glory_DSC_2018Talley.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Open_wing_mud-puddling_position_of_Bhutanitis_lidderdalii_Atkinson,_1873_-_Bhutan_Glory_DSC_2018Talley.jpg",
+    "title": "Open wing mud-puddling position of Bhutanitis lidderdalii Atkinson, 1873 - Bhutan Glory DSC 2018Talley",
+    "file_title": "File:Open wing mud-puddling position of Bhutanitis lidderdalii Atkinson, 1873 - Bhutan Glory DSC 2018Talley.jpg",
+    "author": "Aniruddha97350",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4661,
+    "h": 2913,
+    "caption": "Bhutan glory butterfly, Talle Valley"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Mokokchung_town.jpg/1920px-Mokokchung_town.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mokokchung_town.jpg",
+    "title": "Mokokchung town",
+    "file_title": "File:Mokokchung town.jpg",
+    "author": "Rocktim2019",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "Mokokchung"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Astonishing_beauty_of_the_Dzuko_Valley_in_Manipur-Nagaland_border.jpg/1920px-Astonishing_beauty_of_the_Dzuko_Valley_in_Manipur-Nagaland_border.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Astonishing_beauty_of_the_Dzuko_Valley_in_Manipur-Nagaland_border.jpg",
+    "title": "Astonishing beauty of the Dzuko Valley in Manipur-Nagaland border",
+    "file_title": "File:Astonishing beauty of the Dzuko Valley in Manipur-Nagaland border.jpg",
+    "author": "Samudra bikash hazarika",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4512,
+    "h": 3000,
+    "caption": "Burnt trees above Dzükou"
+   },
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Dz%C3%BCkou_Valley_Nagaland_%2893705%29.jpg/1920px-Dz%C3%BCkou_Valley_Nagaland_%2893705%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dz%C3%BCkou_Valley_Nagaland_(93705).jpg",
+    "title": "Dzükou Valley Nagaland (93705)",
+    "file_title": "File:Dzükou Valley Nagaland (93705).jpg",
+    "author": "Suraj Digrase",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 2252,
+    "caption": "The hills on the way to Dzükou"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/A_scenic_view_of_Haflong.jpg/1920px-A_scenic_view_of_Haflong.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_scenic_view_of_Haflong.jpg",
+    "title": "A scenic view of Haflong",
+    "file_title": "File:A scenic view of Haflong.jpg",
+    "author": "JyotiPN",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3072,
+    "h": 4096,
+    "caption": "A hill road near Haflong"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/A_wetland_in_Majuli.jpg/1920px-A_wetland_in_Majuli.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_wetland_in_Majuli.jpg",
+    "title": "A wetland in Majuli",
+    "file_title": "File:A wetland in Majuli.jpg",
+    "author": "Biju Lahan",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Wet fields on Majuli"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/A_male_Western_Hoolock_Gibbon_from_Hoollongapar_Gibbon_Sanctuary%2C_Jorhat_-_Assam.jpg/1920px-A_male_Western_Hoolock_Gibbon_from_Hoollongapar_Gibbon_Sanctuary%2C_Jorhat_-_Assam.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_male_Western_Hoolock_Gibbon_from_Hoollongapar_Gibbon_Sanctuary,_Jorhat_-_Assam.jpg",
+    "title": "A male Western Hoolock Gibbon from Hoollongapar Gibbon Sanctuary, Jorhat - Assam",
+    "file_title": "File:A male Western Hoolock Gibbon from Hoollongapar Gibbon Sanctuary, Jorhat - Assam.jpg",
+    "author": "কুমুদ ঘোষ",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2760,
+    "h": 1899,
+    "caption": "Male hoolock gibbon, Hollongapar"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Panimur_Waterfall%2C_Dimahasao_District%2C_Assam_%284%29.jpg/1920px-Panimur_Waterfall%2C_Dimahasao_District%2C_Assam_%284%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panimur_Waterfall,_Dimahasao_District,_Assam_(4).jpg",
+    "title": "Panimur Waterfall, Dimahasao District, Assam (4)",
+    "file_title": "File:Panimur Waterfall, Dimahasao District, Assam (4).jpg",
+    "author": "কুমুদ ঘোষ",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "The Kopili at Panimur"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Dipterocarpus_macrocarpus_young_leaf_P1100189.jpg/1920px-Dipterocarpus_macrocarpus_young_leaf_P1100189.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dipterocarpus_macrocarpus_young_leaf_P1100189.jpg",
+    "title": "Dipterocarpus macrocarpus young leaf P1100189",
+    "file_title": "File:Dipterocarpus macrocarpus young leaf P1100189.jpg",
+    "author": "Rohit Naniwadekar",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3456,
+    "caption": "Young hollong leaves, Dehing Patkai"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Adobe_of_Nature.jpg/1920px-Adobe_of_Nature.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Adobe_of_Nature.jpg",
+    "title": "Adobe of Nature",
+    "file_title": "File:Adobe of Nature.jpg",
+    "author": "Arshadur Rahman",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3456,
+    "caption": "Huts on stilts, Majuli"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/BOGIBEEL.jpg/1920px-BOGIBEEL.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:BOGIBEEL.jpg",
+    "title": "BOGIBEEL",
+    "file_title": "File:BOGIBEEL.jpg",
+    "author": "Trideep Dutta Photography",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 8152,
+    "h": 4445,
+    "caption": "The Brahmaputra at Bogibeel"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/A_view_of_sunset_in_Bokakhat%2C_Assam.jpg/1920px-A_view_of_sunset_in_Bokakhat%2C_Assam.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_sunset_in_Bokakhat,_Assam.jpg",
+    "title": "A view of sunset in Bokakhat, Assam",
+    "file_title": "File:A view of sunset in Bokakhat, Assam.jpg",
+    "author": "Baby Devi 26",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4095,
+    "h": 2605,
+    "caption": "Sunset at Bokakhat"
+   }
+  },
+  "ed_h": "River island, rainforest and blue hills",
+  "editor": [
+   "Majuli is a flat island of rice, boats and bamboo houses in the Brahmaputra. It is known for its satras, the monasteries that follow the teaching of Srimanta Sankardev. The river has been wearing the island away for decades, and people still cross to it by ferry.",
+   "South of the river are the rainforests of Dehing Patkai and the hills of Dima Hasao. Assam itself has few mapped walking trails, so most of the routes in this issue are in the hills around it, in Arunachal, Nagaland and Manipur."
+  ],
+  "chapters": [
+   {
+    "title": "Talle Valley to the Barail",
+    "dek": "A forest trek near Ziro in Arunachal, and two short walks in Assam. One of them is on the old metre-gauge railway in the Barail hills."
+   },
+   {
+    "title": "Mokokchung and the Naga hills",
+    "dek": "Short walks around the town and villages of Mokokchung, and high ground near the Myanmar border to the east."
+   },
+   {
+    "title": "Dzükou Valley",
+    "dek": "A high valley on the line between Nagaland and Manipur. From Assam, go through Dimapur and Kohima."
+   },
+   {
+    "title": "The Barail hills and west Manipur",
+    "dek": "Trails at the southern end of the Barail hills and on into Manipur. Check the travel advice before you cross the state line."
+   }
+  ],
+  "itins": [
+   [
+    "Island · 2 days",
+    "Majuli by cycle",
+    "Take the ferry from Nimati Ghat, near Jorhat, and cycle between the satras. See the mask makers at Samaguri. The lanes are flat and the days in winter are mild.",
+    "Nov to Feb"
+   ],
+   [
+    "Rainforest · 2 days",
+    "Dehing Patkai",
+    "A national park since 2021, with some of the largest lowland rainforest left in the country. Go in with a guide from the place, and start at first light for hoolock gibbons.",
+    "Nov to Mar"
+   ],
+   [
+    "Hills · 3 days",
+    "Haflong, Jatinga and Umrangso",
+    "Haflong is the hill town of Dima Hasao, on the railway from Lumding. In autumn, Amur falcons gather to roost near Umrangso, further west.",
+    "Oct to Mar"
+   ],
+   [
+    "Easy · 1 day",
+    "Hollongapar gibbon forest",
+    "About 21 sq km of forest among tea gardens near Jorhat. Hoolock gibbons, the only apes in India, live in the tall trees. Mornings are best.",
+    "Nov to Mar"
+   ]
+  ],
+  "culture": [
+   [
+    "Inside a satra",
+    "Take off your shoes, sit where you are shown, and do not touch the monks or the altar. Ask before you take pictures."
+   ],
+   [
+    "Masks",
+    "At Samaguri the masks are made from bamboo, cloth, clay and dung, and used in plays about Krishna and Ram."
+   ],
+   [
+    "Raas",
+    "Majuli's biggest festival is Raas, at the full moon of Kartik, usually in November. Rooms fill up weeks ahead."
+   ],
+   [
+    "The birds of Jatinga",
+    "On dark, misty nights from September to November, birds flying over Jatinga come down towards lights. Nobody has fully explained it."
+   ]
+  ],
+  "rules": [
+   [
+    "Watch the ferry times",
+    "Boats to Majuli depend on the river and the light. Ask about the last one back before you leave the ghat."
+   ],
+   [
+    "Permits outside Assam",
+    "Assam needs no inner line permit. Arunachal, Nagaland and Manipur do, and each one is separate."
+   ],
+   [
+    "Avoid the flood months",
+    "From June to September the Brahmaputra floods, and slides can stop trains in the Barail hills."
+   ],
+   [
+    "Quiet in the forest",
+    "Do not call to gibbons or play recordings. Stand still, look up and let them move on."
+   ],
+   [
+    "Leeches and wet ground",
+    "The rainforest is damp even in the dry months. Wear long socks and shoes that can get wet."
+   ],
+   [
+    "Dzükou has its own rules",
+    "A registered local guide is compulsory, and no one may trek after 3 pm in winter. Enter only from Viswema or Jakhama."
+   ]
+  ],
+  "plates": [
+   {
+    "title": "Evening on Majuli",
+    "text": "Wet fields on Majuli, the river island in the Brahmaputra. The land is flat and low, and the river floods parts of it most years. In winter it dries out, and you can go from village to village by cycle."
+   },
+   {
+    "title": "Hoolock gibbon",
+    "text": "A male western hoolock gibbon in the Hollongapar sanctuary near Jorhat. Hoolocks are the only apes found in India. Go in with a forest guide early in the morning, when the families call to each other."
+   },
+   {
+    "title": "Panimur",
+    "text": "The Kopili river drops over broad shelves of rock at Panimur, in Dima Hasao district. The flow changes with the season and with the dams upstream, so keep off the wet rock near the edge."
+   },
+   {
+    "title": "New leaves of the hollong",
+    "text": "The hollong is the state tree of Assam and one of the tallest in the Dehing Patkai forest. Its young leaves come out red, folded like a fan. Look up in the forest, and on the ground for the winged seeds."
+   }
+  ],
+  "drop": [
+   "Shelter",
+   11910,
+   6967,
+   6367,
+   6368,
+   6362,
+   6369
+  ],
+  "names": {
+   "78618": "Forest Village Border",
+   "29212": "Lumding to Silchar Old Line"
+  }
  },
  "northeast-sikkim-singalila": {
   "meta": {
@@ -5304,7 +5597,294 @@
     ]
    ]
   },
-  "photos": {}
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/ClearSky_at_Kaas_Plateau.jpg/1920px-ClearSky_at_Kaas_Plateau.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ClearSky_at_Kaas_Plateau.jpg",
+    "title": "ClearSky at Kaas Plateau",
+    "file_title": "File:ClearSky at Kaas Plateau.jpg",
+    "author": "Rjsharayu",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3120,
+    "h": 4208,
+    "caption": "An old tree on Kaas"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Mahabaleshwar_views-_vrvbsatara102k23iph_%28119%29.jpg/1920px-Mahabaleshwar_views-_vrvbsatara102k23iph_%28119%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mahabaleshwar_views-_vrvbsatara102k23iph_(119).jpg",
+    "title": "Mahabaleshwar views- vrvbsatara102k23iph (119)",
+    "file_title": "File:Mahabaleshwar views- vrvbsatara102k23iph (119).jpg",
+    "author": "Vinayaraj",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4032,
+    "h": 3024,
+    "caption": "The cliffs of Mahabaleshwar"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Mahabaleshwar_hill_river_side.jpg/1920px-Mahabaleshwar_hill_river_side.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mahabaleshwar_hill_river_side.jpg",
+    "title": "Mahabaleshwar hill river side",
+    "file_title": "File:Mahabaleshwar hill river side.jpg",
+    "author": "Capt. Anupam Prabhakara",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "The Krishna valley and Balkawadi dam"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Krishna_river_behind_the_Wai_temple.jpg/1920px-Krishna_river_behind_the_Wai_temple.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Krishna_river_behind_the_Wai_temple.jpg",
+    "title": "Krishna river behind the Wai temple",
+    "file_title": "File:Krishna river behind the Wai temple.jpg",
+    "author": "Wunderbarp2",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3264,
+    "h": 2448,
+    "caption": "The Krishna at Wai"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Afzal_buruj%28bastions%29.jpg/1920px-Afzal_buruj%28bastions%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Afzal_buruj(bastions).jpg",
+    "title": "Afzal buruj(bastions)",
+    "file_title": "File:Afzal buruj(bastions).jpg",
+    "author": "Vhgb",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5456,
+    "h": 3632,
+    "caption": "Afzal bastion, Pratapgad"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Vasota_fort_Maharashtra.jpg/1920px-Vasota_fort_Maharashtra.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vasota_fort_Maharashtra.jpg",
+    "title": "Vasota fort Maharashtra",
+    "file_title": "File:Vasota fort Maharashtra.jpg",
+    "author": "Amolmore8999",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 4128,
+    "h": 3096,
+    "caption": "Cliffs seen from Vasota"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/View_of_koyna_river.jpg/1920px-View_of_koyna_river.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_koyna_river.jpg",
+    "title": "View of koyna river",
+    "file_title": "File:View of koyna river.jpg",
+    "author": "Suwarna tandale",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2560,
+    "h": 1440,
+    "caption": "The Koyna from Vasota"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Carpet_of_flowers_at_Kaas_01.jpg/1920px-Carpet_of_flowers_at_Kaas_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Carpet_of_flowers_at_Kaas_01.jpg",
+    "title": "Carpet of flowers at Kaas 01",
+    "file_title": "File:Carpet of flowers at Kaas 01.jpg",
+    "author": "HEMehta",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2816,
+    "h": 2112,
+    "caption": "Flowers at Kaas"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Another_day_in_Paradise.jpg/1920px-Another_day_in_Paradise.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Another_day_in_Paradise.jpg",
+    "title": "Another day in Paradise",
+    "file_title": "File:Another day in Paradise.jpg",
+    "author": "Amit Shinde",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4727,
+    "h": 2918,
+    "caption": "Thoseghar"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Plant_Life_Landscape.jpg/1920px-Plant_Life_Landscape.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Plant_Life_Landscape.jpg",
+    "title": "Plant Life Landscape",
+    "file_title": "File:Plant Life Landscape.jpg",
+    "author": "Ganesh R. Mandavkar",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4604,
+    "h": 2665,
+    "caption": "A pond on the Kaas plateau"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Mahipatgad4.jpg/1920px-Mahipatgad4.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mahipatgad4.jpg",
+    "title": "Mahipatgad4",
+    "file_title": "File:Mahipatgad4.jpg",
+    "author": "Ccmarathe",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4671,
+    "h": 2999,
+    "caption": "Forest path, Mahipatgad"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Windmills_and_sunset_at_Chalkewadi_Satara%2C_Maharashtra%2C_India.jpg/1920px-Windmills_and_sunset_at_Chalkewadi_Satara%2C_Maharashtra%2C_India.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Windmills_and_sunset_at_Chalkewadi_Satara,_Maharashtra,_India.jpg",
+    "title": "Windmills and sunset at Chalkewadi Satara, Maharashtra, India",
+    "file_title": "File:Windmills and sunset at Chalkewadi Satara, Maharashtra, India.jpg",
+    "author": "Rohitjahnavi",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 3264,
+    "h": 1484,
+    "caption": "Windmills at Chalkewadi"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Kas_lake_viewed_from_plateau_%281652140115%29.jpg/1920px-Kas_lake_viewed_from_plateau_%281652140115%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kas_lake_viewed_from_plateau_(1652140115).jpg",
+    "title": "Kas lake viewed from plateau (1652140115)",
+    "file_title": "File:Kas lake viewed from plateau (1652140115).jpg",
+    "author": "Dinesh Valke from Thane, India",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2816,
+    "h": 2112,
+    "caption": "Kaas lake from the plateau"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Mahabaleshwar_views-_vrvbsatara102k23iph_%28126%29.jpg/1920px-Mahabaleshwar_views-_vrvbsatara102k23iph_%28126%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mahabaleshwar_views-_vrvbsatara102k23iph_(126).jpg",
+    "title": "Mahabaleshwar views- vrvbsatara102k23iph (126)",
+    "file_title": "File:Mahabaleshwar views- vrvbsatara102k23iph (126).jpg",
+    "author": "Vinayaraj",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3024,
+    "h": 4032,
+    "caption": "Looking out from Mahabaleshwar"
+   }
+  },
+  "ed_h": "Flat hilltops that flower after the rain",
+  "editor": [
+   "Kaas is a flat sheet of laterite at about 1,200 m, west of Satara. For most of the year it looks bare. When the monsoon eases, small flowers come up in the thin wet soil, and from September to early October the ground changes colour.",
+   "The walks in this issue lie around it, from the cliffs of Mahabaleshwar to the hill forts above the Koyna water and the Konkan. Kaas is for a slow morning on marked paths. The forts are proper hill days, and best once the rains are over."
+  ],
+  "chapters": [
+   {
+    "title": "Mahabaleshwar's edge",
+    "dek": "Cliff-top viewpoints above the Konkan, and one steep path that climbs up from below."
+   },
+   {
+    "title": "Kamalgad and Jor",
+    "dek": "A fort above Wai, and the green valley of Jor behind it."
+   },
+   {
+    "title": "Pratapgad side forests",
+    "dek": "Long forest stages west of Mahabaleshwar, with the forts of Makarandgad and Rasalgad on the way."
+   },
+   {
+    "title": "Vasota and the Koyna",
+    "dek": "Forts deep in the forest, some of them inside the tiger reserve."
+   }
+  ],
+  "plates": [
+   {
+    "title": "Kaas in flower",
+    "text": "The soil on the plateau is very thin, and most of the flowers in it are small. Different kinds come up as the weeks go by, so two visits in one season can look quite different. Stay on the marked paths, even for a photograph."
+   },
+   {
+    "title": "Thoseghar",
+    "text": "These falls drop into a deep green gorge south of Satara. They are at their strongest in the monsoon and thin out through the winter. Watch from the viewing platforms, as the edges are wet and steep."
+   },
+   {
+    "title": "A pond on the plateau",
+    "text": "Rain collects in the hollows of the laterite and makes shallow ponds. Water plants grow in them for a few months, and then most of them dry out. Walk around the wet ground, never through it."
+   },
+   {
+    "title": "Under the trees at Mahipatgad",
+    "text": "Mahipatgad, above Khed, is covered in forest, and the path up is shaded for much of the way. It is the tallest of three forts on the same spur. The path is easy to lose in the thick forest, so take a guide."
+   }
+  ],
+  "itins": [
+   [
+    "Flowers · 1 day",
+    "Kaas in bloom",
+    "Book the first slot of the morning and walk the marked paths slowly. Kaas lake is close by, for afterwards.",
+    "September, early October"
+   ],
+   [
+    "Boat and fort · 1 day",
+    "Vasota",
+    "A boat from Bamnoli crosses the Koyna backwater, and a forest path climbs to the fort. You need a forest permit and photo ID.",
+    "November to February"
+   ],
+   [
+    "Fort · 1 day",
+    "Kamalgad",
+    "Start from Nandgane, near Wai. An iron ladder takes you into the fort, and a deep shaft cut in red earth lies on top.",
+    "October to February"
+   ],
+   [
+    "Ridge · 2 days",
+    "Rasalgad to Mahipatgad",
+    "Three forts on one spur above Khed, joined by thick forest. Sumargad, in the middle, is the hard one, so take a guide.",
+    "November to February"
+   ]
+  ],
+  "culture": [
+   [
+    "Ramdas at Sajjangad",
+    "Samarth Ramdas, the seventeenth-century saint, has his samadhi on this hill fort near Satara. Pilgrims come all year."
+   ],
+   [
+    "Kas or Kaas",
+    "You will see both spellings. Pathar is the Marathi word for a flat hilltop."
+   ],
+   [
+    "World Heritage",
+    "Kaas is part of the Western Ghats World Heritage Site, listed in 2012 for its plants and animals."
+   ],
+   [
+    "Falls at Thoseghar",
+    "The falls south of Satara are fullest in the monsoon. Look at them from the viewing platforms."
+   ]
+  ],
+  "rules": [
+   [
+    "Book Kaas ahead",
+    "In the flower season only 3,000 people a day are let in, in three time slots. Holidays and weekends need online booking."
+   ],
+   [
+    "Stay off the flowers",
+    "The plants grow in very thin soil. One step off the path can crush a whole patch."
+   ],
+   [
+    "Vasota has closed days",
+    "The fort shuts for the monsoon, and has also been closed from 30 December to 1 January. Ask at Bamnoli first."
+   ],
+   [
+    "Keep back from edges",
+    "The cliff tops are grassy and slippery when wet, and mist can hide the drop."
+   ],
+   [
+    "Carry water",
+    "There is little shade on the plateaus and forts. Take at least two litres each."
+   ],
+   [
+    "Leave before dark",
+    "The Koyna forests are tiger reserve. Keep to the permitted path and be back at the boat on time."
+   ]
+  ],
+  "drop": [
+   "Rajlaxmi Arogyadham",
+   "Dhobi"
+  ],
+  "names": {
+   "83710": "Kamalgad Fort, second path"
+  }
  },
  "plateaus-panchgani-konkan": {
   "meta": {
