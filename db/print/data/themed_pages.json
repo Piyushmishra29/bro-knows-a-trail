@@ -41034,7 +41034,7 @@
   "ed_h": "By boat into the dark at Phong Nha",
   "editor": [
    "The engine stops at the cave mouth, and the crew take up their paddles. After that you hear water, and people talking more quietly than before. Phong Nha is a river cave, and a boat is how you see most of it.",
-   "The caves are in the centre of Vietnam, but most routes in this book are in the north. They climb the hills round Sa Pa and Tà Xùa, or cross the old forest of Cúc Phương. There are no routes in Sarawak. We name the caves near each area, so you can plan both."
+   "The caves are in the centre of Vietnam, but most routes in this book are in the north. They climb the hills round Sa Pa and Tà Xùa, or cross the old forest of Cúc Phương. We name the caves near each area, so you can plan both."
   ],
   "chapters": [
    {
@@ -41395,7 +41395,7 @@
   "ed_h": "Where a river of lava once ran",
   "editor": [
    "At Nāhuku you walk down through tree ferns, and then the forest stops and a round tunnel begins. Lava once ran here. The outside cooled and went hard, the inside kept moving, and when it drained away it left this empty pipe.",
-   "All the routes in this book are on Hawaiʻi Island. There are none on Jeju. Most stay above ground, on old lava, along the coast and up the long slope of Mauna Loa. Nāhuku and Kaūmana are the two caves to see on your own. For the longest one, Kazumura, you need a guide."
+   "All the routes in this book are on Hawaiʻi Island. Most stay above ground, on old lava, along the coast and up the long slope of Mauna Loa. Nāhuku and Kaūmana are the two caves to see on your own. For the longest one, Kazumura, you need a guide."
   ],
   "chapters": [
    {
@@ -41762,7 +41762,7 @@
   "ed_h": "Hot plains above, great caves below",
   "editor": [
    "At Belum the fields are flat and hot, and nothing tells you there is a cave. Then you see a hole in the ground with a stair in it. The passages below run for more than 3 km, and about 1.5 km of them are open to visitors.",
-   "The caves here are Belum, in the dry south, and Borra, in the hills near Araku. We have no walking route at either one, and none in Bastar. The routes in this book are close by in the Eastern Ghats, or are short climbs to forts and temples across Andhra Pradesh and Telangana."
+   "The caves here are Belum, in the dry south, and Borra, in the hills near Araku. We have no walking route at either one. The routes in this book are close by in the Eastern Ghats, or are short climbs to forts and temples across Andhra Pradesh and Telangana."
   ],
   "chapters": [
    {
@@ -43322,7 +43322,7 @@
     "dek": "Forest roads, deep river valleys and a very wide waterfall."
    },
    {
-    "title": "Unzen and Amakusa",
+    "title": "Unzen, Amakusa",
     "dek": "A volcano above the sea, and islands with a long coast path."
    },
    {
@@ -43796,8 +43796,8 @@
      "height a deodar can reach"
     ],
     [
-     "1,500 to 3,200 m",
-     "where deodars grow"
+     "3,200 m",
+     "about as high as deodars grow"
     ],
     [
      "7,816 m",
@@ -43917,12 +43917,12 @@
   },
   "plates": [
    {
-    "title": "Deodar forest",
+    "title": "An old deodar",
     "text": "In a thick stand the trees grow straight and the lower branches fall away. An old deodar on its own looks quite different, wide and flat on top. The young tips of the branches hang down a little, and that helps you know the tree."
    },
    {
-    "title": "Shaped by wind",
-    "text": "On an open ridge the wind kills the buds on one side, so the tree grows only on the other. These deodars have taken that shape over many years. Snow bends them too, and still they stand."
+    "title": "The forest below Auli",
+    "text": "The way up to the Auli meadows goes through light forest first. In the morning, sun comes in between the trunks and picks out any smoke or mist. Higher up the trees stop and the big peaks come into view."
    },
    {
     "title": "The road to Jageshwar",
@@ -43984,16 +43984,16 @@
     "caption": "Bedni Bugyal, Uttarakhand"
    },
    "ch3_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/IMAGE_OF_WHITE_HIMALAY.jpg/1920px-IMAGE_OF_WHITE_HIMALAY.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:IMAGE_OF_WHITE_HIMALAY.jpg",
-    "title": "IMAGE OF WHITE HIMALAY",
-    "file_title": "File:IMAGE OF WHITE HIMALAY.jpg",
-    "author": "Rahul upreti",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chaukhamba_at_Boodha_Madhyamaheshwar.jpg/1920px-Chaukhamba_at_Boodha_Madhyamaheshwar.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chaukhamba_at_Boodha_Madhyamaheshwar.jpg",
+    "title": "Chaukhamba at Boodha Madhyamaheshwar",
+    "file_title": "File:Chaukhamba at Boodha Madhyamaheshwar.jpg",
+    "author": "Abhishek.ghosh1984",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 4608,
-    "h": 3456,
-    "caption": "Snow peaks from near Tungnath, Uttarakhand"
+    "w": 4928,
+    "h": 3264,
+    "caption": "Chaukhamba from above Madhyamaheshwar, Uttarakhand"
    },
    "ch3_b": null,
    "ch4_a": {
@@ -44021,28 +44021,28 @@
     "caption": "Hills near Joshimath, Uttarakhand"
    },
    "hero_1": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Cedrus_deodara_India10.jpg/1920px-Cedrus_deodara_India10.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Cedrus_deodara_India10.jpg",
-    "title": "Cedrus deodara India10",
-    "file_title": "File:Cedrus deodara India10.jpg",
-    "author": "Gv3101992",
-    "license": "CC BY-SA 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Cedrus_deodara_Manali_2.jpg/1920px-Cedrus_deodara_Manali_2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cedrus_deodara_Manali_2.jpg",
+    "title": "Cedrus deodara Manali 2",
+    "file_title": "File:Cedrus deodara Manali 2.jpg",
+    "author": "Paul Evans from London, United Kingdom",
+    "license": "CC BY 2.0",
     "source": "Wikimedia Commons",
-    "w": 5184,
-    "h": 3888,
-    "caption": "A deodar forest in India"
+    "w": 2112,
+    "h": 2816,
+    "caption": "An old deodar near Manali, Himachal Pradesh"
    },
    "hero_2": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Cedrus_deodara_India22.jpg/1920px-Cedrus_deodara_India22.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Cedrus_deodara_India22.jpg",
-    "title": "Cedrus deodara India22",
-    "file_title": "File:Cedrus deodara India22.jpg",
-    "author": "Gv3101992",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Life_in_the_woods.jpg/1920px-Life_in_the_woods.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Life_in_the_woods.jpg",
+    "title": "Life in the woods",
+    "file_title": "File:Life in the woods.jpg",
+    "author": "Ashwani Kumar",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 5184,
-    "h": 3888,
-    "caption": "Deodars shaped by the wind, India"
+    "w": 6000,
+    "h": 4000,
+    "caption": "Forest on the way to Auli, Uttarakhand"
    },
    "hero_3": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Roadside_shrines_along_the_way_to_Jageshwar_%286133316911%29.jpg/1280px-Roadside_shrines_along_the_way_to_Jageshwar_%286133316911%29.jpg",
@@ -44081,16 +44081,16 @@
     "caption": "Evening light on the high peaks, Uttarakhand"
    },
    "go": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Panchachuli_Peaks.jpg/1920px-Panchachuli_Peaks.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Panchachuli_Peaks.jpg",
-    "title": "Panchachuli Peaks",
-    "file_title": "File:Panchachuli Peaks.jpg",
-    "author": "Mukul.pandey07",
-    "license": "CC BY-SA 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Panchachuli_from_khalia_tanti_Trilok2.jpg/1920px-Panchachuli_from_khalia_tanti_Trilok2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panchachuli_from_khalia_tanti_Trilok2.jpg",
+    "title": "Panchachuli from khalia tanti Trilok2",
+    "file_title": "File:Panchachuli from khalia tanti Trilok2.jpg",
+    "author": "त्रिलोक सिंह राणा",
+    "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
-    "w": 5604,
-    "h": 3440,
-    "caption": "The Panchachuli peaks, Uttarakhand"
+    "w": 5144,
+    "h": 2712,
+    "caption": "The Panchachuli peaks from Khalia, Uttarakhand"
    },
    "back": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Nanda_Devi_Peak_-_Garhwal_Range_%2823034766626%29.jpg/1920px-Nanda_Devi_Peak_-_Garhwal_Range_%2823034766626%29.jpg",
