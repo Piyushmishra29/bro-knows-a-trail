@@ -20937,7 +20937,7 @@
    [
     "Bridges · 2 days",
     "Nongriat",
-    "Walk down from Tyrna, stay the night in the village, and climb back up in the cool of the morning. The steps are steep and there are about 3,500 of them. Take a small bag.",
+    "Walk down from Tyrna, stay the night in the village, and climb back up in the cool of the morning. The steps are steep and there are about 3,000 of them. Take a small bag.",
     "October to April"
    ],
    [
@@ -21028,7 +21028,7 @@
      "the drop at Nohkalikai"
     ],
     [
-     "About 3,500",
+     "About 3,000",
      "steps down to Nongriat"
     ],
     [
@@ -28421,6 +28421,11 @@
     "h": 2835,
     "caption": "Aurora at Kilpisjärvi"
    }
+  },
+  "cover_alt": {
+   "word": "Aurora",
+   "head": "Chasing the northern lights",
+   "deck": "Tromsø, Senja, the Finnmark plateau and Lapland"
   }
  },
  "sacred-groves-india": {
