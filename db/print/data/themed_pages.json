@@ -44106,6 +44106,20 @@
     "h": 6016,
     "caption": "Nanda Devi, Uttarakhand"
    }
+  },
+  "cover_alt": {
+   "head": "Forests under the great peaks",
+   "deck": "Jageshwar and the high valleys of Kumaon and Garhwal.",
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Adherents_of_GOD.jpg/1920px-Adherents_of_GOD.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Adherents_of_GOD.jpg",
+    "title": "Adherents of GOD",
+    "file_title": "File:Adherents of GOD.jpg",
+    "author": "Gagan v-jay",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "local_file": "cover_deodar_forest.jpg"
+   }
   }
  },
  "capes-india-lighthouses": {
@@ -46507,6 +46521,385 @@
     "w": 4640,
     "h": 6960,
     "caption": "The cliffs at Karajía"
+   }
+  }
+ },
+ "ruins-scotland-castles": {
+  "ed_h": "Broken walls and empty glens",
+  "editor": [
+   "Many castles in the Highlands were burned, blown up or simply left to the rain. People left too. In the 1700s and 1800s landlords cleared families from the glens to make room for sheep, and by 1850 many farms along Loch Tay stood empty.",
+   "These are mainly walking routes that pass old places on the way. The Great Glen Way starts near Inverlochy Castle, and a path in Glen Coe leads to the Lost Valley. The best-known cleared villages, such as Rosal, lie further north than this book goes."
+  ],
+  "chapters": [
+   {
+    "title": "Kintail",
+    "dek": "High passes and a tall waterfall, a short drive from the castle of Eilean Donan."
+   },
+   {
+    "title": "Lochaber and Loch Ness",
+    "dek": "Glen Coe, Ben Nevis and the long line of lochs that runs from sea to sea."
+   },
+   {
+    "title": "Loch Tay to Lothian",
+    "dek": "Farm ruins under Ben Lawers, old cattle country in Perthshire and castles by the Forth."
+   },
+   {
+    "title": "Loch Lomond and Argyll",
+    "dek": "Sea lochs, forest paths and Kilchurn Castle at the head of Loch Awe."
+   }
+  ],
+  "plates": [
+   {
+    "title": "The Lost Valley",
+    "text": "Coire Gabhail hangs above Glen Coe behind a pile of huge fallen rocks. The MacDonalds are said to have hidden cattle here. In February 1692 soldiers killed about 38 of the clan in the glen, and some who escaped found shelter in this valley."
+   },
+   {
+    "title": "Steall Falls",
+    "text": "The path from the end of the Glen Nevis road goes through a narrow gorge and comes out in a flat green meadow. The waterfall comes down the far side. The gorge path is rough and has steep drops, so take care with children and in the wet."
+   },
+   {
+    "title": "Urquhart Castle",
+    "text": "The ruin stands on a point above Loch Ness. The last soldiers are said to have blown up the gatehouse when they left in 1692. Part of the tall Grant Tower fell in a storm in 1715, and you can still climb what is left of it."
+   },
+   {
+    "title": "Inverlochy Castle",
+    "text": "The Comyn family built this castle beside the River Lochy, near Fort William, in the 1200s. Four round towers stand at the corners of a square. Parts have been fenced off for stone checks, so look up the latest access before you go."
+   }
+  ],
+  "itins": [
+   [
+    "Short climb · half day",
+    "Into the Lost Valley",
+    "Cross the River Coe and climb through the trees and boulders to the flat floor of Coire Gabhail. It is steep and rocky, so allow three hours or more.",
+    "May to September"
+   ],
+   [
+    "Long walk · 5 to 7 days",
+    "The Great Glen Way",
+    "Walk from Fort William to Inverness beside canals and lochs. The path passes near Inverlochy, Invergarry and Urquhart castles.",
+    "May to September"
+   ],
+   [
+    "Waterfall · 1 day",
+    "Falls of Glomach",
+    "Walk over the pass from Morvich to a waterfall with a single drop of 113 metres. Go back the same way, and stay well away from the wet edge.",
+    "May to September"
+   ],
+   [
+    "Cattle country · 5 days",
+    "The Cateran Trail",
+    "This circle of about 103 km starts in Blairgowrie. It is named after the cattle thieves who once raided these glens.",
+    "May to September"
+   ]
+  ],
+  "culture": [
+   [
+    "Kilchurn from outside",
+    "The Campbells built Kilchurn in the mid-1400s. It is closed inside for repairs, but you can walk up to it and round the outside."
+   ],
+   [
+    "Castle Stalker",
+    "The tower on its small island near Appin is a private home. Small boat tours run on some days from spring to autumn, and you must book."
+   ],
+   [
+    "Summer huts",
+    "Families once took their cattle to high pastures and lived in small huts called shielings. Traces of them remain on the slopes of Ben Lawers."
+   ],
+   [
+    "Eilean Donan",
+    "Warships ruined this castle in 1719. What you see today was rebuilt between 1912 and 1932."
+   ]
+  ],
+  "rules": [
+   [
+    "Do not climb the walls",
+    "Old mortar gives way without warning. Obey the fences, as stone does fall."
+   ],
+   [
+    "Read a mountain forecast",
+    "Wind and cloud arrive fast. Take a paper map and compass, and know how to use them."
+   ],
+   [
+    "Ask about deer stalking",
+    "From July to 20 October, check for stalking on the hills before you set out."
+   ],
+   [
+    "Camp with care",
+    "Wild camping is allowed in many places. Beside parts of Loch Lomond you need a permit from March to September."
+   ],
+   [
+    "Leave ruins as they are",
+    "An empty house was somebody's home. Do not move stones or light a fire inside."
+   ],
+   [
+    "Keep dogs on a lead",
+    "There are lambs and nesting birds in spring and early summer."
+   ]
+  ],
+  "drop": [
+   689511,
+   694170,
+   691364,
+   695737
+  ],
+  "names": {
+   "689201": "Dorusduain and Falls of Glomach",
+   "692224": "Ben Lawers circuit",
+   "689985": "Ben Lui, north side",
+   "687377": "East Lothian core paths",
+   "691962": "Cort-ma Law",
+   "687651": "Ben Nevis trail",
+   "689927": "Glen Loin loop",
+   "689492": "Glencoe orbital path",
+   "693271": "Weem forest trail",
+   "695969": "Loch Brandy trail"
+  },
+  "months": {
+   "689927": "May-Sep",
+   "689492": "May-Sep",
+   "687139": "May-Sep",
+   "689985": "May-Sep",
+   "693271": "May-Sep",
+   "695969": "May-Sep",
+   "687134": "May-Sep",
+   "692224": "May-Sep",
+   "687205": "May-Sep",
+   "689201": "May-Sep",
+   "687651": "May-Sep",
+   "691962": "May-Sep",
+   "687377": "Apr-Oct",
+   "687151": "May-Sep"
+  },
+  "groups": [
+   [
+    689201,
+    "Bealach an Lapain",
+    "Bealach Coire Mhalagain",
+    "Bealach na Craoibhe",
+    "Bealach Choire a' Chait"
+   ],
+   [
+    687134,
+    689492,
+    687651,
+    "Màm Choire Ghearraig",
+    "Bealach Fuar-chathaidh"
+   ],
+   [
+    687139,
+    687151,
+    692224,
+    693271,
+    695969,
+    687377
+   ],
+   [
+    687205,
+    689927,
+    689985,
+    691962,
+    "Bealach Buidhe",
+    "Lairig Torran"
+   ]
+  ],
+  "cover": {
+   "head": "Castles, lochs and empty glens",
+   "deck": "Walks past ruined walls from Glen Coe and Loch Ness to the coast of East Lothian"
+  },
+  "meta": {
+   "kpis": [
+    [
+     "1692",
+     "Glencoe massacre"
+    ],
+    [
+     "113 m",
+     "Falls of Glomach"
+    ],
+    [
+     "1719",
+     "Eilean Donan destroyed"
+    ],
+    [
+     "May–Sep",
+     "Best months"
+    ]
+   ],
+   "seasons": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    0,
+    0
+   ],
+   "back_h": "Empty walls.<br>Still water.",
+   "back_s": "Ruined castles, quiet glens and loch-side paths in Scotland.",
+   "sos": [
+    [
+     "999",
+     "Ask for Police, then Mountain Rescue"
+    ],
+    [
+     "112",
+     "Reaches the same service"
+    ],
+    [
+     "Text 999",
+     "Register your phone first"
+    ]
+   ]
+  },
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/A_Misty_Coire_Gabhail%2C_Glencoe_-_geograph.org.uk_-_2427588.jpg/1920px-A_Misty_Coire_Gabhail%2C_Glencoe_-_geograph.org.uk_-_2427588.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Misty_Coire_Gabhail,_Glencoe_-_geograph.org.uk_-_2427588.jpg",
+    "title": "A Misty Coire Gabhail, Glencoe - geograph.org.uk - 2427588",
+    "file_title": "File:A Misty Coire Gabhail, Glencoe - geograph.org.uk - 2427588.jpg",
+    "author": "wfmillar",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2916,
+    "h": 4080,
+    "caption": "Mist in Coire Gabhail, Glen Coe"
+   },
+   "ch1_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Eilean_Donan_Castle_-_geograph.org.uk_-_7764205.jpg/1920px-Eilean_Donan_Castle_-_geograph.org.uk_-_7764205.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eilean_Donan_Castle_-_geograph.org.uk_-_7764205.jpg",
+    "title": "Eilean Donan Castle - geograph.org.uk - 7764205",
+    "file_title": "File:Eilean Donan Castle - geograph.org.uk - 7764205.jpg",
+    "author": "John Myers",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 5248,
+    "h": 2952,
+    "caption": "Eilean Donan castle"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/130707_Glen_Coe_from_east_C.jpg/1920px-130707_Glen_Coe_from_east_C.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:130707_Glen_Coe_from_east_C.jpg",
+    "title": "130707 Glen Coe from east C",
+    "file_title": "File:130707 Glen Coe from east C.jpg",
+    "author": "Dave souza",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3072,
+    "h": 1914,
+    "caption": "The old road into Glen Coe"
+   },
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2011_Tantallon_Castle.JPG/1920px-2011_Tantallon_Castle.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:2011_Tantallon_Castle.JPG",
+    "title": "2011 Tantallon Castle",
+    "file_title": "File:2011 Tantallon Castle.JPG",
+    "author": "Dakotsmom229",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2272,
+    "h": 1704,
+    "caption": "Tantallon Castle, East Lothian"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/2018_07_17_Schottland_%2882%29.jpg/1920px-2018_07_17_Schottland_%2882%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2018_07_17_Schottland_(82).jpg",
+    "title": "2018 07 17 Schottland (82)",
+    "file_title": "File:2018 07 17 Schottland (82).jpg",
+    "author": "Bewahrerderwerte",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Loch Awe near Kilchurn Castle"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Coire_Gabhail%2C_The_Lost_Valley_-_geograph.org.uk_-_6818487.jpg/1920px-Coire_Gabhail%2C_The_Lost_Valley_-_geograph.org.uk_-_6818487.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Coire_Gabhail,_The_Lost_Valley_-_geograph.org.uk_-_6818487.jpg",
+    "title": "Coire Gabhail, The Lost Valley - geograph.org.uk - 6818487",
+    "file_title": "File:Coire Gabhail, The Lost Valley - geograph.org.uk - 6818487.jpg",
+    "author": "Scott Cormie",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3888,
+    "caption": "The Lost Valley, Glen Coe"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/An_Steall_-_The_Steall_Waterfall_-_geograph.org.uk_-_7309549.jpg/1920px-An_Steall_-_The_Steall_Waterfall_-_geograph.org.uk_-_7309549.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:An_Steall_-_The_Steall_Waterfall_-_geograph.org.uk_-_7309549.jpg",
+    "title": "An Steall - The Steall Waterfall - geograph.org.uk - 7309549",
+    "file_title": "File:An Steall - The Steall Waterfall - geograph.org.uk - 7309549.jpg",
+    "author": "Raibeart MacAoidh",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 3707,
+    "h": 5559,
+    "caption": "Steall Falls, Glen Nevis"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/2018_07_11_Schottland_%2815%29.jpg/1920px-2018_07_11_Schottland_%2815%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2018_07_11_Schottland_(15).jpg",
+    "title": "2018 07 11 Schottland (15)",
+    "file_title": "File:2018 07 11 Schottland (15).jpg",
+    "author": "Bewahrerderwerte",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Urquhart Castle on Loch Ness"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Inverlochy_Castle_-_geograph.org.uk_-_5360156.jpg/1920px-Inverlochy_Castle_-_geograph.org.uk_-_5360156.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Inverlochy_Castle_-_geograph.org.uk_-_5360156.jpg",
+    "title": "Inverlochy Castle - geograph.org.uk - 5360156",
+    "file_title": "File:Inverlochy Castle - geograph.org.uk - 5360156.jpg",
+    "author": "M J Richardson",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 3264,
+    "h": 2448,
+    "caption": "Inverlochy Castle"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/2018_07_17_Schottland_%2815%29.jpg/1920px-2018_07_17_Schottland_%2815%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2018_07_17_Schottland_(15).jpg",
+    "title": "2018 07 17 Schottland (15)",
+    "file_title": "File:2018 07 17 Schottland (15).jpg",
+    "author": "Bewahrerderwerte",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "The floor of Glen Coe"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Coire_Gabhail_looking_up_to_Bealach_Dearg.jpg/1920px-Coire_Gabhail_looking_up_to_Bealach_Dearg.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Coire_Gabhail_looking_up_to_Bealach_Dearg.jpg",
+    "title": "Coire Gabhail looking up to Bealach Dearg",
+    "file_title": "File:Coire Gabhail looking up to Bealach Dearg.jpg",
+    "author": "dave souza",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1944,
+    "caption": "Walkers in the Lost Valley"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Path_to_Steall_waterfall_-_geograph.org.uk_-_7065704.jpg/1920px-Path_to_Steall_waterfall_-_geograph.org.uk_-_7065704.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Path_to_Steall_waterfall_-_geograph.org.uk_-_7065704.jpg",
+    "title": "Path to Steall waterfall - geograph.org.uk - 7065704",
+    "file_title": "File:Path to Steall waterfall - geograph.org.uk - 7065704.jpg",
+    "author": "Steven Brown",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 3024,
+    "h": 4032,
+    "caption": "The path to Steall Falls"
    }
   }
  }
