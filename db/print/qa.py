@@ -140,6 +140,9 @@ def check_book(pdf):
     for i, t in enumerate(texts, 1):
         if "Full route, GPX and live map" in t and "Photo:" not in t:  # every photo prints its credit; a map alone does not
             issues.append(("WARN", f"p{i} trail page without a photo"))
+    for i, t in enumerate(texts, 1):
+        u = t.upper()
+        if all(w in u for w in ("DISTANCE", "HIGH POINT", "WALKING", "GRADE", "BRO TIP")) and "FULL ROUTE" not in u: issues.append(("FAIL", f"p{i} the foot of the trail page is cut off"))
     # featured trails: the trail pages carry the trail's URL in their footer
     feats = []
     for i, t in enumerate(texts, 1):

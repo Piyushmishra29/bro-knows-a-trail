@@ -351,12 +351,13 @@ def profile_svg(profile, w, h, *, color=ROUTE, compact=False):
     while k <= km + 1e-6:
         g.append(f'<text x="{X(k):.2f}" y="{h - 1.6}" text-anchor="middle">{k:g}{" km" if k == 0 else ""}</text>')
         k += ks
+    gid = f"{abs(hash(tuple(pts))):x}"  # one gradient each: a shared id loses its colour on later pages
     imax = max(range(len(pts)), key=lambda i: pts[i][1])
     mx, my = X(pts[imax][0]), Y(pts[imax][1])
     anchor = "end" if mx > w * 0.8 else ("start" if mx < w * 0.2 else "middle")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}" font-family="Montserrat" font-size="2.1" fill="{INK}">'
-            f'<defs><linearGradient id="pg{int(w)}{int(h)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A91E" stop-opacity=".85"/><stop offset="1" stop-color="#F2A91E" stop-opacity=".12"/></linearGradient></defs>'
-            f'{"".join(g)}<path d="{area}" fill="url(#pg{int(w)}{int(h)})" opacity=".9"/><path d="{line}" fill="none" stroke="{color}" stroke-width=".45" stroke-linejoin="round"/>'
+            f'<defs><linearGradient id="pg{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A91E" stop-opacity=".85"/><stop offset="1" stop-color="#F2A91E" stop-opacity=".12"/></linearGradient></defs>'
+            f'{"".join(g)}<path d="{area}" fill="#F2A91E" fill-opacity=".45"/><path d="{line}" fill="none" stroke="{color}" stroke-width=".45" stroke-linejoin="round"/>'
             f'<line x1="{L}" x2="{w - R}" y1="{h - B}" y2="{h - B}" stroke="{INK}" stroke-width=".25"/>'
             f'<circle cx="{mx:.2f}" cy="{my:.2f}" r=".8" fill="{INK}"/><text x="{mx:.2f}" y="{my - 1.4:.2f}" text-anchor="{anchor}" font-weight="700">{pts[imax][1]:,.0f} m</text></svg>')
 

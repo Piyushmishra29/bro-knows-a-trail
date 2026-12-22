@@ -315,7 +315,7 @@ def records_page(R, name, lst, feats, trails):
     if cl: recs.append(("Biggest height range", R.fmt_m(cl["rise"]), cl["name"]))
     if lo: recs.append(("Longest", R.fmt_km(lo["km"]), lo["name"]))
     if hr: recs.append(("Longest day", R.fmt_h(hr["hours"]), hr["name"]))
-    steep = [t for t in trails.values() if t and t.get("max_grade_pct")]
+    steep = []  # the gradients come from the same noisy heights as the climb totals (some read max 9 %, average 10 %)
     if steep:
         st = max(steep, key=lambda t: t["max_grade_pct"])
         recs.append(("Steepest stretch", f'{st["max_grade_pct"]}%', st["card"]["name"]))
@@ -355,10 +355,12 @@ def month_page(R, name, lst, feats, first_feat_page):
         picks.append(pick)
     if sum(1 for p in picks if p) < 6:
         return ""
+    hs = sorted(x.get("max_ele") or 0 for x in feats) or [0]; cold = hs[len(hs) // 2] >= 2800
     cells = ""
     for m, x in enumerate(picks):
         if not x:
-            cells += f'<div class="mcard off"><h5>{MONTHS[m]}</h5><p>Too wet or too hot for most trails here.</p></div>'
+            why = "Snow closes most trails here." if cold and m in (10, 11, 0, 1, 2, 3) else "Too wet for most trails here." if cold else "Too wet or too hot for most trails here."
+            cells += f'<div class="mcard off"><h5>{MONTHS[m]}</h5><p>{why}</p></div>'
             continue
         pg = f'<span class="pg">p. {first_feat_page + feats.index(x)}</span>' if x in feats else f'<span class="pg">No. {x["id"]}</span>'
         cells += (f'<div class="mcard{" mon" if m in (5, 6, 7, 8) else ""}"><h5>{MONTHS[m]}</h5><b>{esc(x["name"])}</b>'
@@ -512,7 +514,8 @@ CSS2 = r'''
 .gbar div{display:flex;align-items:center;padding-left:2mm;overflow:hidden}
 .gbar span{font:800 6pt Montserrat;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .mgrid{display:flex;flex-wrap:wrap;gap:3mm}
-.mcard{width:42.4mm;height:52mm;background:#E2D6BB;padding:3mm;position:relative}
+.ppart{margin:2mm 0 0 11mm;font:600 6.5pt Archivo;color:#5a4c3e}
+.mcard{width:42.4mm;height:64mm;background:#E2D6BB;padding:3mm;position:relative}
 .mcard.mcardn{background:#d6e0e2}.mcard.off{background:none;border:.3mm dashed #9b8b72}
 .mcard h5{margin:0 0 2mm;font:400 22pt/1 Disp;color:#B3242B;text-transform:uppercase}
 .mcard b{display:block;font:400 11pt/1.05 Disp;text-transform:uppercase}
@@ -568,7 +571,7 @@ LAYOUT_ORDERS = [
     ["bleed", "column", "classic", "column"],
 ]
 ROBOT = __import__("re").compile(r"^(mapped osm|official openstreetmap|footpaths mapped|osm trail|trail character:)|trail network \(|steepest pitch|"
-                                 r"mapped along the way|marked openstreetmap|mapped by openstreetmap contributors", __import__("re").I)
+                                 r"mapped along the way|marked openstreetmap|mapped by openstreetmap contributors|mapped trail\.|difficulty:|from openstreetmap|^landmark along|\w_\w", __import__("re").I)
 
 
 FONT = {}  # the issue's headline face, set by render.state_guide: anton | serif | wide
@@ -610,15 +613,14 @@ def dropcap(text, raw=False):
 
 
 def plain_summary(R, c):
-    bits = [f'A {R.fmt_km(c.get("km"))} {(c.get("route_type") or "route").lower()}']
+    bits = [f'A {R.fmt_km(c.get("km"))} { {"point to point": "one-way walk", "trail network": "network of paths"}.get((c.get("route_type") or "route").lower(), (c.get("route_type") or "route").lower())}']
     if (c.get("rise") or 0) >= 50:
-        bits.append(f'with {R.fmt_m(c["rise"])} between its lowest and highest points')
-    s = " ".join(bits)
-    if c.get("max_ele"):
-        s += f', topping out at {R.fmt_m(c["max_ele"])}'
-    s += "."
+        bits.append(f'between {R.fmt_m(c["max_ele"] - c["rise"])} and {R.fmt_m(c["max_ele"])}')
+    elif c.get("max_ele"):
+        bits.append(f'at about {R.fmt_m(c["max_ele"])}')
+    s = " ".join(bits) + "."
     if c.get("hours"):
-        s += f' Most people take about {R.fmt_h(c["hours"])}.'
+        h = c["hours"]; s += f' Allow about {max(1, round(h))} hour{"s" if round(h) > 1 else ""} of walking.'
     return s
 
 
@@ -634,7 +636,10 @@ def story_bits(R, t, c, near):
     if not (pq or body):
         body = plain_summary(R, c)
     box = ""
-    st = t.get("story")
+    st = R.re.sub(r"^landmark along/near this route\s*[—–-]\s*", "", t.get("story") or "", flags=R.re.I)
+    dull = R.re.compile(r"\bpopulation\b|\bcensus\b", R.re.I)  # a district's headcount is no story
+    if dull.search(st): st = ""
+    near = [n for n in near if not dull.search(n.get("story") or "")]
     if st:
         box = (f'<div class="story"><h5>The story</h5><p>{esc(commas(R.trim(st, 230)))}</p>'
                f'<span>From Wikipedia{" · " + esc(t["wiki_title"]) if t.get("wiki_title") else ""} (CC BY-SA)</span></div>')
@@ -647,17 +652,21 @@ def story_bits(R, t, c, near):
 
 def feature_page(R, i, x, t, c, name, uri, ph, caption, layout, near, page_no):
     where = c.get("region") if c.get("region") and c["region"] != "Trail lines" else name
+    where = " · ".join(w.strip() for w in where.split("/")[:2])
     u = R.trail_url(c["id"], c["name"])
     pq, body, story = story_bits(R, t, c, near)
     if x.get("hand_text"): pq, body, story = "", x["hand_text"], ""
     credit = (esc(caption) + " · " if caption else "") + R.credit_line(ph) if ph else "Shaded relief from Mapzen terrain tiles"
     foot = (f'<div class="ffoot">{R.qr(u, 14)}<p><b>Full route, GPX and live map</b><br>{esc(u.replace("https://", ""))}</p>'
             f'<p class="pg">{esc(name.lower())} — {page_no}</p></div>')
-    prof = lambda w, h: f'<div class="profile">{maps.profile_svg(t.get("profile"), w, h, compact=True)}</div>'
+    prof = lambda w, h: (f'<div class="profile">{"<p class=ppart>The longest unbroken stretch</p>" if t.get("profile_part") else ""}'
+                         f'{maps.profile_svg(t.get("profile"), w, h, compact=True)}</div>') if t.get("profile") else ""
     quote = f'<blockquote>{esc(pq)}</blockquote>' if pq else ""
     f_ = FONT.get("now", "anton")
     width = {"column": 92, "bleed": 182, "maphero": 182}.get(layout, 182)
     size = fit_pt(c["name"], width, {"column": 30, "bleed": 42}.get(layout, 38) * (0.62 if f_ == "wide" else 1), f_)
+    two = GLYPH[f_] * size * .3528 * len(c["name"]) > width * .93  # a title on two lines takes its room from the height chart
+    less = (14 if two else 0) + (4 if t.get("profile_part") else 0)
     title = f'<p class="kicker">{esc(where)}</p><h2 style="font-size:{size:.1f}pt!important">{esc(c["name"])}</h2>'
     if layout == "bleed":
         m, _ = R.trail_map(t, 92, 70, px_per_mm=6, cid=f"f{i}")
@@ -665,24 +674,24 @@ def feature_page(R, i, x, t, c, name, uri, ph, caption, layout, near, page_no):
                 f'<div class="bleed"><img src="{uri}"><span class="num">{i:02d}</span>{R.stickers(t)}'
                 f'<div class="btitle">{title}</div></div><p class="fcredit">{credit}</p>'
                 f'<div class="inner2">{R.stats_line(c)}<div class="fcols"><div class="fmap">{m}</div><div class="ftext">{quote}<p>{esc(body)}</p>'
-                f'{R.bro_tip(t)}</div></div>{story}{prof(182, 18)}{foot}</div></section>')
+                f'{R.bro_tip(t)}</div></div>{story}{prof(182, (26 if story else 44) - (less if not two else 4))}{foot}</div></section>')
     if layout == "column":
         m, _ = R.trail_map(t, 182, 54, px_per_mm=6, cid=f"f{i}")
         return (f'<section class="page paper feature lay-column"><div class="ctop">'
                 f'<div class="cimg"><img src="{uri}"><span class="num">{i:02d}</span><p class="fcredit">{credit}</p></div>'
                 f'<div class="ctext">{title}{R.stats_line(c)}{quote}<p class="dropcap">{dropcap(body) if len(body) >= 160 else esc(body)}</p>{R.bro_tip(t)}{story}</div></div>'
-                f'<div class="fmapw">{m}</div>{prof(182, 18)}{foot}</section>')
+                f'<div class="fmapw">{m}</div>{prof(182, 34 - less % 14)}{foot}</section>')
     if layout == "maphero":
         m, _ = R.trail_map(t, 182, 116, px_per_mm=6, cid=f"f{i}")
         return (f'<section class="page paper feature lay-map"><div class="mhero">{m}<span class="num">{i:02d}</span>{R.stickers(t)}</div>'
                 f'{title}{R.stats_line(c)}<div class="fcols"><div class="ftext wide">{quote}<p>{esc(body)}</p>{story}</div>'
-                f'<div class="fside">{R.bro_tip(t)}{R.facts_html(t, compact=True)}</div></div>{prof(182, 20)}{foot}</section>')
+                f'<div class="fside">{R.bro_tip(t)}{R.facts_html(t, compact=True)}</div></div>{prof(182, 34 - less)}{foot}</section>')
     # classic
     m, _ = R.trail_map(t, 104, 80, px_per_mm=6, cid=f"f{i}")
     return (f'<section class="page paper feature">'
             f'<div class="fphoto"><img src="{uri}"><span class="num">{i:02d}</span>{R.stickers(t)}</div><p class="fcredit">{credit}</p>'
             f'{title}{R.stats_line(c)}<div class="fcols"><div class="fmap">{m}</div><div class="ftext">{quote}<p>{esc(body)}</p>'
-            f'{R.bro_tip(t)}{story or R.facts_html(t, compact=True)}</div></div>{prof(182, 22)}{foot}</section>')
+            f'{R.bro_tip(t)}{story or R.facts_html(t, compact=True)}</div></div>{prof(182, max(14, 22 - less))}{foot}</section>')
 
 
 # ------------------------------------------------------------------------------------------------

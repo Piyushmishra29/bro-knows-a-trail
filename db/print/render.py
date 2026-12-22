@@ -372,7 +372,7 @@ def stickers(t):
     c = t["card"]; out = []
     best = maps.best_set(c.get("best_months") or t.get("best_months"))
     if t.get("permit_likely"): out.append(("PERMIT", "NEEDED", TOMATO))
-    if (c.get("max_ele") or 0) >= 1500: out.append(("SUMMIT", fmt_m(c.get("max_ele")), FOREST))
+    if (c.get("max_ele") or 0) >= 1500: out.append(("HIGH POINT", fmt_m(c.get("max_ele")), FOREST))
     if best and not (best & {5, 6, 7}) and SERIES.get(NOW.get("slug"), {}).get("country", "India") in magpages.MONSOON: out.append(("SKIP THE", "MONSOON", TOMATO))
     if (t.get("viewpoint_count") or 0) >= 2: out.append(("BIG", "VIEWS", FOREST))
     if (t.get("water_count") or 0) > 0: out.append(("WATER", "ON ROUTE", SLATE))
@@ -626,9 +626,9 @@ def facts_html(t, compact=False):
     if c.get("park"): rows.append(("Protected area", c["park"]))
     if t.get("nearest_town"): rows.append(("Nearest town", f'{t["nearest_town"]}' + (f' · {t["nearest_town_km"]:g} km' if t.get("nearest_town_km") is not None else "")))
     if c.get("route_type"): rows.append(("Route", c["route_type"]))
-    if t.get("surface"): rows.append(("Surface", str(t["surface"]).capitalize()))
-    if t.get("avg_grade_pct") is not None: rows.append(("Gradient", f'avg {t["avg_grade_pct"]}% · max {t.get("max_grade_pct") or "–"}%'))
-    rows.append(("On the way", f'{t.get("water_count") or 0} water · {t.get("camp_count") or 0} camp · {t.get("viewpoint_count") or 0} viewpoint'))
+    if t.get("surface") and "_" not in str(t["surface"]): rows.append(("Surface", str(t["surface"]).capitalize()))
+    on = [f"{n} {w}{'s' if n > 1 else ''}" for n, w in ((t.get("water_count") or 0, "water point"), (t.get("camp_count") or 0, "camp"), (t.get("viewpoint_count") or 0, "viewpoint")) if n]
+    if on: rows.append(("On the way", " · ".join(on)))
     if acc.get("mode") or t.get("permit_likely"):
         rows.append(("Permit", acc.get("mode") or "Likely needed: check with the forest or park office"))
     if compact:
@@ -822,7 +822,9 @@ NAME_BAD = re.compile(r"\b(basti|colony|campus|platform|walkaway|rice mill|cattl
 def clean_name(n):
     n = CODE_PREFIX.sub("", (n or "").strip())
     n = OPERATORS.sub("", n).strip(" -–:")
+    n = re.sub(r"\s*[-–(]?\s*(trail )?hidden gem\)?\s*\d*$", "", n, flags=re.I)
     n = re.sub(r"^jalur (pendakian )?", "", n, flags=re.I)  # Indonesian "climbing route": keep the mountain's name
+    n = re.sub(r"(?<!course)(?<!trail)(?<!route)(?<!stage)(?<!part)(?<!day)(?<!section)(?<!phase)(?<!point) 2 (?=[A-Za-z]{3})", " to ", n, flags=re.I)  # "Taluka 2 Hanuman Chatti"
     n = re.sub(r"\s*,\s*", ", ", re.sub(r"\s+", " ", n)).replace("{", "(").replace("}", ")")
     if n.isupper() and len(n) > 4:  # "PANCHI KA PURA, KHANDER"
         n = n.lower()
@@ -838,7 +840,23 @@ def poi_name(n):
     return re.sub(r"^unnamed\s+", "", n, flags=re.I).capitalize() if re.match(r"unnamed\b", n, re.I) else n
 
 
+NEAR_PHOTOS = _load("near_photos.json")  # {trail id: photo} for trails without a photo of their own
 LOW = _load("low_points.json")  # lowest point of each named trail: the list calls leave it out
+
+
+def true_profile(prof, km):
+    """A route mapped in pieces has one profile that jumps the gaps between them, so it runs longer than the route
+    (Thousand Year Old Tree Trail: 33 km on the ground, 68 km on the chart). Keep the longest piece without a jump."""
+    pts = [p for p in prof or [] if p and p[1] is not None]
+    if len(pts) < 3 or not km or pts[-1][0] <= km * 1.08: return pts, False
+    steps = sorted(b[0] - a[0] for a, b in zip(pts, pts[1:])); cut = max(steps[len(steps) // 2] * 4, .12)
+    runs = [[pts[0]]]
+    for a, b in zip(pts, pts[1:]):
+        if b[0] - a[0] > cut: runs.append([])
+        runs[-1].append(b)
+    r = max(runs, key=lambda r: r[-1][0] - r[0][0])
+    if len(r) < 10 or r[-1][0] - r[0][0] < .8 or r[-1][0] - r[0][0] > km: return [], False
+    return [[p[0] - r[0][0], *p[1:]] for p in r], True
 
 
 def drop_noisy(x, t=None):
@@ -856,9 +874,10 @@ def drop_noisy(x, t=None):
         x["gain"] = x["descent"] = None
     if t is not None:
         t["descent_m"] = None
+        if "profile_part" not in t: t["profile"], t["profile_part"] = true_profile(t.get("profile"), x.get("km"))
         for k in ("description", "terrain_note"):
             for d in (t, t.get("card") or {}):
-                if re.search(r"\b(climb|ascen[dt]|gain)\w*\b[^.]*\d", d.get(k) or "", re.I): d[k] = ""
+                if re.search(r"\b(climb|ascen[dt]|gain)\w*\b[^.]*\d|\d[^.]*\b(climb|ascent|gain)\b", d.get(k) or "", re.I): d[k] = ""
 
 
 def clean_list(lst):
@@ -1198,6 +1217,8 @@ def state_guide(s, trials=False):
         caption = (ph or {}).get("caption")
         if x.get("hand_text"): c["name"] = x["name"]
         if hand.get("months"): c["best_months"] = t["best_months"] = x["best_months"]
+        if not ph and str(c["id"]) in NEAR_PHOTOS and NEAR_PHOTOS[str(c["id"])]["thumb"] not in used_thumbs:
+            ph = NEAR_PHOTOS[str(c["id"])]; caption = ph["caption"]  # chosen by eye, captioned with what it shows
         if not ph and c.get("start"):
             # no photo of the trail itself: a reviewed photo of a place on or near it, with its own credit
             for q in api("print_near_photos", lon=c["start"][0], lat=c["start"][1], km=8, n=6) or []:
