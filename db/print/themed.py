@@ -477,7 +477,7 @@ class Book:
             if st: n += f" Listed as {st}."
             hb = next((h.strip().lower() for h in re.split(r"[,·]", s.get("h") or "") if h.strip().lower() in HABITAT), None)
             if hb: n += f" Look {HABITAT[hb]}."
-            cards += f'<div><img src="{iu}" style="object-position:50% {s.get('pos', 15)}%"><h4>{E(re.sub(r"(^|(?<= ))[a-z]", lambda m: m[0].upper(), s["c"]))}</h4><i>{E(s["s"])}</i><p>{E(n)}</p></div>'
+            cards += f'<div><img src="{iu}" style="object-position:50% {s.get('pos', 17 if s.get('g') in ('Birds', 'Animals') else 48)}%"><h4>{E(re.sub(r"(^|(?<= ))[a-z]", lambda m: m[0].upper(), s["c"]))}</h4><i>{E(s["s"])}</i><p>{E(n)}</p></div>'
         p6 = self.page(f'{self.h("Who lives here", 184, 46, lines=1)}<p class="td">Six animals recorded near the routes in this issue. Sightings are from iNaturalist.</p><div class="wl">{cards}</div>', run="Wildlife", dark=True)
 
         # trips + notes on one page
