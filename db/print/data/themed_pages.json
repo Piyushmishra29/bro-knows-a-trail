@@ -46524,6 +46524,20 @@
     "caption": "The cliffs at Karajía"
    },
    "numbers": null
+  },
+  "cover_alt": {
+   "head": "Kuelap, Karajía and the falls of Gocta",
+   "deck": "Walled towns, cliff tombs and tall waterfalls in the cloud forest of northern Peru",
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Casa_circular_-_Ku%C3%A9lap.jpg/1920px-Casa_circular_-_Ku%C3%A9lap.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Casa_circular_-_Ku%C3%A9lap.jpg",
+    "title": "Casa circular - Kuélap",
+    "file_title": "File:Casa circular - Kuélap.jpg",
+    "author": "Ceciluqp",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "local_file": "cover_kuelap_house.jpg"
+   }
   }
  },
  "ruins-scotland-castles": {
@@ -46909,6 +46923,20 @@
     "caption": "Urquhart"
    },
    "numbers": null
+  },
+  "cover_alt": {
+   "head": "Ruined castles and quiet glens",
+   "deck": "Glen Coe, Loch Awe, Perthshire and East Lothian",
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/130707_Glen_Coe_from_east_C.jpg/1920px-130707_Glen_Coe_from_east_C.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:130707_Glen_Coe_from_east_C.jpg",
+    "title": "130707 Glen Coe from east C",
+    "file_title": "File:130707 Glen Coe from east C.jpg",
+    "author": "Dave souza",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "local_file": "cover_glencoe_path.jpg"
+   }
   }
  },
  "ruins-japan-mountain-castles": {
@@ -47322,6 +47350,11 @@
     "caption": "Fog below Takeda Castle, Hyōgo"
    },
    "numbers": null
+  },
+  "cover_alt": {
+   "head": "Castle ruins and old post roads",
+   "deck": "Takeda in Hyōgo, the wooden towns of the Kiso Valley and the roads between them",
+   "word": "TAKEDA"
   }
  },
  "ruins-mediterranean-villages": {
