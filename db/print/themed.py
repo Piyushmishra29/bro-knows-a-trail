@@ -108,6 +108,15 @@ def route_note(c, i):
     return " ".join(bits)
 
 
+BAD_HEIGHTS = {"544430": (524, 900)}  # height data gone wrong: 6,910 m in Los Alerces, where nothing is that high
+
+
+def level(t):
+    """Coastal routes dip below the sea in the height data. No route in these books really does."""
+    lo, hi = BAD_HEIGHTS.get(str(t.get("id")), (t.get("min_ele"), t.get("max_ele")))
+    return {**t, "max_ele": hi, "min_ele": max(0, lo) if lo is not None else lo, "profile": [[p[0], max(0, p[1])] if len(p) > 1 and p[1] is not None else p for p in t.get("profile") or []]}
+
+
 def rise(t):  # lowest to highest point; the climb totals in the data are far too high, so they are not printed
     return max(0, (t.get("max_ele") or 0) - (t.get("min_ele") or 0)) if t.get("max_ele") and t.get("min_ele") is not None else 0
 
@@ -222,7 +231,7 @@ class Book:
         nm, el, drop = self.x.get("names") or {}, self.x.get("ele") or {}, set(self.x.get("drop") or [])  # corrections to the map data
         self.d = {**self.d,
                   "places": [height(q, el) for q in self.d["places"]]}; self.drop = drop
-        self.named = lambda t: {**t, "name": nm.get(str(t.get("id"))) or nm.get(t["name"]) or plain(t)}
+        self.named = lambda t: {**level(t), "name": nm.get(str(t.get("id"))) or nm.get(t["name"]) or plain(t)}
         sib = [s for s in order]
         v = int(re.sub(r"\D", "", str(self.m.get("vol") or self.m.get("no") or sib.index(slug) + 1)) or 1)
         self.look = LOOKS[self.x.get("look", (v - 1 + sum(map(ord, str(self.m.get("series") or self.m.get("shelf") or "")))) % len(LOOKS))]
