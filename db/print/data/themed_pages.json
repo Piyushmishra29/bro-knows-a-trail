@@ -42152,7 +42152,7 @@
    },
    {
     "title": "Grand Canyon",
-    "dek": "The Tonto ledge above the river, and two remote trails from the north side."
+    "dek": "The long Tonto ledge on the south side, and the remote Tuckup Trail on the north."
    }
   ],
   "itins": [
@@ -42278,6 +42278,7 @@
   "drop": [
    895195,
    895228,
+   895239,
    896311,
    896523,
    896530,
@@ -42318,7 +42319,6 @@
    ],
    [
     895223,
-    895239,
     896515
    ]
   ],
@@ -42342,7 +42342,7 @@
    },
    {
     "title": "The Waterpocket Fold",
-    "text": "Capitol Reef in Utah protects a great bend in the rock, nearly 160 km long. One side was pushed up over the other, and rain cut the raised edge into domes and narrow canyons. Hollows in the stone hold rainwater, and that gave it the name."
+    "text": "Capitol Reef in Utah protects a great bend in the rock, about 150 km long. One side was pushed up over the other, and rain cut the raised edge into domes and narrow canyons. Hollows in the stone hold rainwater, and that gave it the name."
    },
    {
     "title": "Toroweap",
@@ -42906,7 +42906,7 @@
   "chapters": [
    {
     "title": "Dana and Shobak",
-    "dek": "Old villages on the edge of the plateau and wadis going down to the west."
+    "dek": "Old villages and deep wadis. The White Dome Trail opens from 15 March to 31 October."
    },
    {
     "title": "Petra",
@@ -43320,12 +43320,12 @@
     "dek": "Forest roads, deep river valleys and a very wide waterfall."
    },
    {
-    "title": "Unzen, Amakusa",
-    "dek": "A volcano above the sea, and islands with a long coast path."
+    "title": "Amakusa",
+    "dek": "Islands in the west of Kyushu, with a long path over hills and coast."
    },
    {
     "title": "Kirishima to Yakushima",
-    "dek": "South by crater lakes and the cone of Kaimon to the cedar island."
+    "dek": "South by the wooded slopes of Kirishima and the cone of Kaimon to the cedar island."
    }
   ],
   "itins": [
@@ -43453,8 +43453,10 @@
    "deck": "Yakusugi Land and Jōmon Sugi, and the volcanoes of Kyushu from Kujū to Kaimon."
   },
   "drop": [
+   1566873,
    1566875,
-   1566873
+   1571608,
+   1571740
   ],
   "names": {
    "1578721": "Kujū Mountains",
@@ -43468,7 +43470,7 @@
    "1571441": "Kyushu Trail, Amakusa",
    "1571467": "Kyushu Trail, North",
    "1571507": "Onbo-Para",
-   "1575120": "Ebino Crater Path",
+   "1575120": "Shiratori Slopes, Ebino",
    "1574681": "Ōsumi Hills",
    "1572119": "Mount Kaimon",
    "1570547": "Nagata Ridge, Yakushima",
@@ -43491,8 +43493,6 @@
     "Manai Falls"
    ],
    [
-    1571740,
-    1571608,
     1571441,
     1571467,
     1571507
@@ -43527,19 +43527,19 @@
   "plates": [
    {
     "title": "Shiratani Unsuikyō",
-    "text": "Moss covers the rocks, the roots and the fallen logs in this ravine on Yakushima. Many of the trees grow on the stumps of cedars cut long ago. Paths are short near the gate and rougher higher up."
+    "text": "Moss covers the rocks, the roots and the fallen logs in this ravine on Yakushima. Many of the trees grow on the stumps of cedars cut long ago. There are paths of different lengths, and the longest goes on to Taiko Rock."
    },
    {
     "title": "The Aso grasslands",
-    "text": "The rim of Aso is grass because people burn it each spring to stop the trees coming back. Cattle and horses feed on it in summer. From the rim you look down on a flat floor of rice fields and small towns."
+    "text": "Aso stays grass because people burn it each spring to stop the trees coming back. Without the fires it would turn to forest. Cattle and horses graze here, and people have kept the land open in this way for more than a thousand years."
    },
    {
     "title": "Senpiro Falls",
-    "text": "The water drops about 60 m past one great slope of granite in the south of Yakushima. The old name says that a thousand people holding hands could hardly go round the rock. You see it from a platform near the road."
+    "text": "The water drops about 60 m past one great slope of granite in the south of Yakushima. The name is said to come from this rock, which looks as wide as a thousand people holding hands. You see it from viewpoints near the road."
    },
    {
     "title": "Mount Miyanoura",
-    "text": "This is the highest mountain on Yakushima. The top is low bamboo and bare granite, far above the cedars. The walk takes a long day or two short ones, and cloud can hide everything within minutes."
+    "text": "At 1,936 m this is the highest mountain on Yakushima. Low bamboo grows above the cedar forest, and rain has worn the granite near the top into odd shapes. The walk from Yodogawa takes about five hours each way."
    }
   ],
   "photos": {
@@ -43920,15 +43920,15 @@
    },
    {
     "title": "The forest below Auli",
-    "text": "The way up to the Auli meadows goes through light forest first. In the morning, sun comes in between the trunks and picks out any smoke or mist. Higher up the trees stop and the big peaks come into view."
+    "text": "Oak and deodar grow on the slopes round Auli, on the way to the high meadows. In this photo the sun comes in between the trunks and picks out the haze. Higher up the trees stop, and Nanda Devi and other big peaks come into view."
    },
    {
     "title": "The road to Jageshwar",
-    "text": "Small stone shrines stand among the deodars before you reach the main temples. They were built from about the seventh century onward. Some have lost their tops, and moss grows on the walls. Take your shoes off at the door."
+    "text": "Small stone shrines stand among the deodars before you reach the main temples. The oldest temples in this valley are more than a thousand years old. Some have lost their tops, and moss grows on the walls. Take your shoes off at the door."
    },
    {
     "title": "Below Chandrashila",
-    "text": "Stone huts like this one stand along the path above Tungnath. The ridge is higher than the last trees, and the wind is strong. Most people start in the dark to see the sun come up over the snow peaks."
+    "text": "A stone hut stands on this high slope in Uttarakhand. The top of Chandrashila is about 1.5 km above the temple of Tungnath, and the last climb is steep. Many people start in the dark to see the sun come up over the snow peaks."
    }
   ],
   "photos": {
@@ -44559,7 +44559,7 @@
    [
     "By road · 1 day",
     "The Sagole tree",
-    "The largest living baobab in South Africa, near Tshipise in Venda. The trunk is almost 33 m round. It is on the national list of Champion Trees.",
+    "The largest living baobab in South Africa, near Tshipise in Venda. The trunk is about 33 m round. It is on the national list of Champion Trees.",
     "May to September"
    ],
    [
@@ -44629,7 +44629,7 @@
    "kpis": [
     [
      "33 m",
-     "round the trunk of the Sagole tree, nearly"
+     "round the trunk of the Sagole tree, about"
     ],
     [
      "2003",
@@ -44762,11 +44762,11 @@
    },
    {
     "title": "Mapungubwe",
-    "text": "About 800 years ago a rich kingdom had its capital on a flat hill near this valley. Its people traded gold and ivory with ports on the Indian Ocean. The land today is a park of red sandstone, elephants and baobabs."
+    "text": "About 800 years ago a rich kingdom had its capital on a hill in this park. Its people traded gold and ivory with ports on the Indian Ocean. The land today is a place of red sandstone, elephants and baobabs."
    },
    {
     "title": "The Three Rondavels",
-    "text": "South of the Abel Erasmus Pass the Blyde River has cut a deep canyon in Mpumalanga. Three round peaks stand on its edge, named after round huts with grass roofs. The viewpoint is beside a road, and the light is best late in the day."
+    "text": "South of the Abel Erasmus Pass the Blyde River has cut a deep canyon in Mpumalanga. Three round peaks stand on its edge, named after round huts with grass roofs. The viewpoint is a short drive off the R532, and parts of it have no rail."
    }
   ],
   "photos": {
@@ -44937,7 +44937,7 @@
    },
    {
     "title": "Waiheke Island",
-    "dek": "Beaches, vines and short climbs, a ferry ride from Auckland."
+    "dek": "Beaches, vines and short climbs. Check with Auckland Council before you go."
    },
    {
     "title": "Great Barrier Island",
@@ -45134,19 +45134,19 @@
   "plates": [
    {
     "title": "Trounson Kauri Park",
-    "text": "This small forest south of Waipoua was saved from the loggers more than a hundred years ago. Kauri drop their lower branches as they grow, so the trunk is bare for a long way up. Look at the DOC page before you go, in case the walk is shut."
+    "text": "The first part of this small forest south of Waipoua was set aside in the 1890s, when loggers were at work all round. Kauri drop their lower branches as they grow, so the trunk is bare for a long way up. Look at the DOC page before you go."
    },
    {
     "title": "Cathedral Grove, Waipoua",
-    "text": "A few big kauri stand close together on the way to the tree called Yakas. The ground below is soft and full of fine roots. Look up which Waipoua walks are open before you drive, as they change with the boardwalk work."
+    "text": "A few big kauri stand close together here, on the old path to the tree called Yakas. The new Rākau Rangatira loop goes to Te Matua Ngahere and the Four Sisters. We found no notice about the path to this grove, so ask DOC first."
    },
    {
     "title": "Port Fitzroy",
-    "text": "This deep harbour is on the west side of Great Barrier Island, called Aotea in Māori. Steep islands shelter it from the wind. Boats use it in rough weather, and the hills behind are thick with young forest."
+    "text": "This large natural harbour is on the west side of Great Barrier Island, called Aotea in Māori. Kaikōura Island lies across the entrance and keeps out most of the weather. Steep, forested hills rise behind the bays."
    },
    {
     "title": "A stream in Puketi",
-    "text": "Puketi Forest lies inland from the Bay of Islands and has some of the best kauri in Northland. Several tracks, the Upper Waipapa among them, are closed for good. The streams run clear over flat rock between tree ferns."
+    "text": "Puketi Forest lies inland from the Bay of Islands, and kauri grow there among many other trees. Several tracks, the Upper Waipapa among them, are closed for good to protect them. In this photo the stream runs clear over rock."
    }
   ],
   "photos": {
@@ -45325,7 +45325,7 @@
  "canyons-europe-limestone": {
   "ed_h": "Green water under white cliffs",
   "editor": [
-   "The Verdon comes down from the Alps and cuts through a plateau of pale limestone in the south of France. In places the walls stand about 700 m above the water. Fine dust in the river gives it a green colour, which is where the word on the cover comes from.",
+   "The Verdon comes down from the Alps and cuts through a plateau of pale limestone in the south of France. In places the walls stand about 700 m above the water. The water often looks green, which is where the word on the cover comes from.",
    "Only one mapped route ends at the main gorge: the long path from Saint-Raphaël to Rougon. The rest are in the hills round about, from the red Daluis gorge to the bare top of Lure. The classic gorge walks are on the trips page."
   ],
   "chapters": [
@@ -45343,7 +45343,7 @@
    },
    {
     "title": "From the sea to the gorge",
-    "dek": "Out of the red Estérel and over the hills behind Grasse to Rougon."
+    "dek": "From the red Estérel to Rougon. Ask at Saint-Cézaire if the Siagne path is open."
    }
   ],
   "itins": [
@@ -45471,7 +45471,9 @@
    "deck": "The Verdon gorge, and the hills from the Estérel to the Montagne de Lure."
   },
   "drop": [
-   1953335
+   1916858,
+   1953335,
+   2050760
   ],
   "names": {
    "1918842": "Round Thorame",
@@ -45500,7 +45502,6 @@
     "Col de Séoune"
    ],
    [
-    2050760,
     1918732,
     2047246,
     1953800,
@@ -45516,7 +45517,6 @@
    ],
    [
     1916517,
-    1916858,
     2050386,
     "Col de la Cornille"
    ]
@@ -45547,11 +45547,11 @@
    },
    {
     "title": "The red gorge of Daluis",
-    "text": "Here the Var has cut through dark red rock, much older than the pale limestone of the Verdon. The colour comes from iron in the stone. The road between Daluis and Guillaumes runs along the edge, partly through tunnels."
+    "text": "Here the Var has cut through dark red rock more than 250 million years old, much older than the pale limestone of the Verdon. The road south from Guillaumes runs along the edge and goes through 17 tunnels."
    },
    {
     "title": "The Penitents of Les Mées",
-    "text": "This row of rocks stands beside the village of Les Mées, near the Durance. They are made of old river stones stuck together, and rain has worn them into columns. Pieces do fall, so check which paths below are open."
+    "text": "This row of rocks stands beside the village of Les Mées, near the Durance. They are made of old river stones stuck together, and rain has worn them into columns. The path runs beside steep drops in places, so take care."
    },
    {
     "title": "The Couloir Samson",
@@ -45712,7 +45712,7 @@
  "canyons-india-gorges": {
   "ed_h": "One red gorge, many quiet hills",
   "editor": [
-   "At Gandikota in Andhra Pradesh the Pennar river has cut a gorge through red sandstone. The walls are about 90 m high and an old fort stands on the edge. In Telugu a gandi is a gorge and a kota is a fort. The cover photo was taken there.",
+   "At Gandikota in Andhra Pradesh the Pennar river has cut a gorge through red rock. The walls are about 90 m high and an old fort stands on the edge. In Telugu a gandi is a gorge and a kota is a fort. The cover photo was taken there.",
    "No mapped route follows the Pennar gorge. The routes here are short walks and hill trails in the Eastern Ghats of Andhra Pradesh and Odisha, with a few near the Krishna and Godavari. Gandikota and the marble gorge at Bhedaghat are on the trips page."
   ],
   "chapters": [
@@ -45737,7 +45737,7 @@
    [
     "By road · 2 days",
     "Gandikota",
-    "See the gorge at sunset, then walk the fort, its mosque and its temples in the morning. Belum Caves are an easy drive away.",
+    "See the gorge at sunset, then walk the fort, its mosque and its temples in the morning. Belum Caves are about 60 km away by road.",
     "November to February"
    ],
    [
@@ -45761,8 +45761,8 @@
   ],
   "culture": [
    [
-    "Sand from an old sea",
-    "The rock at Gandikota began as sand on a shallow sea floor, more than a thousand million years ago. You can still see ripple marks in some slabs."
+    "Rock that was sand",
+    "The hard red rock at Gandikota began as sand, laid down more than a thousand million years ago. You can still see the layers in the cliffs."
    ],
    [
     "A mosque and a temple",
@@ -45925,7 +45925,7 @@
   "plates": [
    {
     "title": "The Marble Rocks",
-    "text": "At Bhedaghat, near Jabalpur, the Narmada runs between cliffs of pale marble. The boat goes slowly and the walls close in on both sides. Colours change from white to yellow and grey as the sun moves."
+    "text": "At Bhedaghat, near Jabalpur, the Narmada runs between cliffs of pale marble. The boat goes slowly and the walls close in on both sides. The colour of the rock changes with the light. Boats stop in the monsoon."
    },
    {
     "title": "Dhuandhar Falls",
@@ -45933,11 +45933,11 @@
    },
    {
     "title": "Raneh Falls",
-    "text": "The Ken river has cut a gorge through granite about 20 km from Khajuraho. The rock is pink, red, grey and black, all in one place. By late winter there is little water, and you can see the whole shape of it."
+    "text": "The Ken river has cut a gorge through old, hard rock about 20 km from Khajuraho. The walls are pink, red and grey, all in one place. In this winter photo there is little water, and you can see the whole shape of the gorge."
    },
    {
     "title": "The temple at Gandikota",
-    "text": "The tall gate tower belongs to one of the two old temples inside the fort. It is cut from the same red stone as the gorge a short walk away. Many of the carved figures are still sharp enough to make out."
+    "text": "This tall gate tower belongs to one of the two old temples inside the fort. Gods and other figures are carved on it, with flowers and creepers round the doorways. The gorge is a short walk away."
    }
   ],
   "photos": {
