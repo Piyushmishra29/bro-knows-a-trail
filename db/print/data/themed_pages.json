@@ -31799,7 +31799,8 @@
   },
   "cover": {
    "head": "High roads of the pale mountains",
-   "deck": "Passo Giau, the Sella passes and the Stelvio, with long walks in the Engadin and Trentino."
+   "deck": "Passo Giau, the Sella passes and the Stelvio, with long walks in the Engadin and Trentino.",
+   "word": "GIAU"
   },
   "drop": [
    1714381,
@@ -32039,11 +32040,6 @@
     "h": 2848,
     "caption": "The Langkofel from Val Gardena, Italy"
    }
-  },
-  "cover_alt": {
-   "head": "High roads of the pale mountains",
-   "deck": "Passo Giau, the Sella passes and the Stelvio, with long walks in the Engadin and Trentino.",
-   "word": "GIAU"
   }
  },
  "bikepacking-northeast-sikkim": {
@@ -33737,8 +33733,18 @@
    ]
   },
   "cover": {
+   "word": "FORTS",
    "head": "Winter roads in the Aravallis",
-   "deck": "Kumbhalgarh, Udaipur and Mount Abu. The road on the cover is near Jaisalmer."
+   "deck": "Kumbhalgarh, Udaipur and Mount Abu, on quiet roads between the old walls.",
+   "onecover_photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Fort_Kumbhalgarh%2C_Rajasthan.jpg/1920px-Fort_Kumbhalgarh%2C_Rajasthan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fort_Kumbhalgarh,_Rajasthan.jpg",
+    "file_title": "File:Fort Kumbhalgarh, Rajasthan.jpg",
+    "author": "Varada Phadkay",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "title": "The wall of Kumbhalgarh"
+   }
   },
   "drop": [
    26816,
@@ -33961,20 +33967,6 @@
     "w": 2014,
     "h": 3039,
     "caption": "The hill of the Savitri temple, Pushkar"
-   }
-  },
-  "cover_alt": {
-   "word": "FORTS",
-   "head": "Winter roads in the Aravallis",
-   "deck": "Kumbhalgarh, Udaipur and Mount Abu, on quiet roads between the old walls.",
-   "onecover_photo": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Fort_Kumbhalgarh%2C_Rajasthan.jpg/1920px-Fort_Kumbhalgarh%2C_Rajasthan.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Fort_Kumbhalgarh,_Rajasthan.jpg",
-    "file_title": "File:Fort Kumbhalgarh, Rajasthan.jpg",
-    "author": "Varada Phadkay",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "title": "The wall of Kumbhalgarh"
    }
   }
  },
@@ -35789,7 +35781,8 @@
   ],
   "cover": {
    "head": "Lighthouses and long walks in the Hebrides",
-   "deck": "Skye, Harris and Lewis, with Torridon and Glen Affric"
+   "deck": "Skye, Harris and Lewis, with Torridon and Glen Affric",
+   "word": "The\nHebrides"
   },
   "meta": {
    "kpis": [
@@ -36006,11 +35999,6 @@
     "h": 3304,
     "caption": "The beach at Bàgh a' Deas, Vatersay"
    }
-  },
-  "cover_alt": {
-   "head": "Lighthouses and long walks in the Hebrides",
-   "deck": "Skye, Harris and Lewis, with Torridon and Glen Affric",
-   "word": "The\nHebrides"
   }
  },
  "wild-water-mediterranean-coves": {
@@ -39336,7 +39324,9 @@
   ],
   "cover": {
    "head": "Lighthouses and long tracks of the South Island",
-   "deck": "From Cape Farewell to the Catlins, with Rakiura across the strait"
+   "deck": "From Cape Farewell to the Catlins, with Rakiura across the strait",
+   "line": "Rocks and lights of the",
+   "word": "CATLINS"
   },
   "meta": {
    "kpis": [
@@ -39557,12 +39547,6 @@
     "h": 3503,
     "caption": "Evening at Waipapa Point"
    }
-  },
-  "cover_alt": {
-   "head": "Lighthouses and long tracks of the South Island",
-   "deck": "From Cape Farewell to the Catlins, with Rakiura across the strait",
-   "line": "Rocks and lights of the",
-   "word": "CATLINS"
   }
  },
  "thermal-new-zealand-rotorua": {
@@ -40842,7 +40826,14 @@
   ],
   "cover": {
    "head": "Sea stacks and wet forest on the Pacific edge",
-   "deck": "The Olympic coast, Oregon's lighthouses and the rivers behind them"
+   "deck": "The Olympic coast, Oregon's lighthouses and the rivers behind them",
+   "colour": [
+    247,
+    241,
+    228
+   ],
+   "font": "serif",
+   "fixed": 1
   },
   "meta": {
    "kpis": [
@@ -41039,17 +41030,6 @@
     "h": 4752,
     "caption": "Evening at Pacific City, Oregon"
    }
-  },
-  "cover_alt": {
-   "head": "Sea stacks and wet forest on the Pacific edge",
-   "deck": "The Olympic coast, Oregon's lighthouses and the rivers behind them",
-   "colour": [
-    247,
-    241,
-    228
-   ],
-   "font": "serif",
-   "fixed": 1
   }
  },
  "underground-vietnam-sarawak": {
@@ -43489,8 +43469,8 @@
    "1580939": "Lower Higakure Road",
    "1571740": "Unzen Ridge",
    "1571608": "Unzen Lower Path",
-   "1571441": "Kyushu Nature Trail, Amakusa",
-   "1571467": "Kyushu Nature Trail, North",
+   "1571441": "Kyushu Trail, Amakusa",
+   "1571467": "Kyushu Trail, North",
    "1571507": "Onbo-Para",
    "1575120": "Ebino Crater Path",
    "1574681": "Ōsumi Hills",
@@ -44700,7 +44680,7 @@
    "400657": "Eastern Soutpansberg",
    "400609": "Hill Walk near Tshipise",
    "400658": "Shengela Trail",
-   "400381": "Mankavi Loop, Kruger (by car)",
+   "400381": "Mankavi Loop (by car)",
    "400262": "Magoebaskloof Route 4",
    "381851": "Magoebaskloof Route 3",
    "381850": "Magoebaskloof Route 2",
@@ -45087,7 +45067,7 @@
    "566558": "Waima Main Range",
    "566575": "Waipapa River Track",
    "563737": "Cape Brett Track",
-   "563481": "Te Araroa, Waikare to Whangārei Heads",
+   "563481": "Te Araroa, Whangārei",
    "567065": "Frank Holman Track",
    "566907": "Tangihua Main Ridge",
    "563550": "Te Whara Track",
@@ -45502,7 +45482,7 @@
    "1953800": "Pas de Belon",
    "2047455": "Vauclause Trail",
    "1918619": "Route Napoléon",
-   "1918839": "Tour of the Montagne de Lure",
+   "1918839": "Montagne de Lure Tour",
    "2040552": "GR 406, Digne",
    "2036502": "Chemin des Platrières",
    "1916517": "Saint-Raphaël to Rougon",
@@ -45723,6 +45703,810 @@
     "w": 2736,
     "h": 3648,
     "caption": "Mont Ventoux seen from Lure, France"
+   }
+  }
+ },
+ "canyons-india-gorges": {
+  "ed_h": "One red gorge, many quiet hills",
+  "editor": [
+   "At Gandikota in Andhra Pradesh the Pennar river has cut a gorge through red sandstone. The walls are about 90 m high and an old fort stands on the edge. In Telugu a gandi is a gorge and a kota is a fort. The cover photo was taken there.",
+   "No mapped route follows the Pennar gorge. The routes here are short walks and hill trails in the Eastern Ghats of Andhra Pradesh and Odisha, with a few near the Krishna and Godavari. Gandikota and the marble gorge at Bhedaghat are on the trips page."
+  ],
+  "chapters": [
+   {
+    "title": "Araku Hills",
+    "dek": "Coffee slopes and the ridge of Galikonda, above the Araku valley."
+   },
+   {
+    "title": "Deomali and Koraput",
+    "dek": "The highest hill in Odisha and the ridges on the state border."
+   },
+   {
+    "title": "Paderu Hills",
+    "dek": "One long loop on village paths, below the highest tops in Andhra Pradesh."
+   },
+   {
+    "title": "Krishna to Godavari",
+    "dek": "Short climbs to forts, temples and river views in the plains."
+   }
+  ],
+  "itins": [
+   [
+    "By road · 2 days",
+    "Gandikota",
+    "See the gorge at sunset, then walk the fort, its mosque and its temples in the morning. Belum Caves are an easy drive away.",
+    "November to February"
+   ],
+   [
+    "By road · 1 day",
+    "Bhedaghat",
+    "Take a boat between white marble cliffs on the Narmada near Jabalpur, then see Dhuandhar Falls. Boats stop in the monsoon until about the middle of October.",
+    "November to February"
+   ],
+   [
+    "By train · 2 days",
+    "Araku by rail",
+    "The line from Visakhapatnam climbs through many tunnels to Araku. Get down on the way for Borra Caves.",
+    "October to February"
+   ],
+   [
+    "On foot · half a day",
+    "Deomali",
+    "A short walk up a grassy hill of 1,672 m. Visitors must leave the top by eight in the evening.",
+    "October to February"
+   ]
+  ],
+  "culture": [
+   [
+    "Sand from an old sea",
+    "The rock at Gandikota began as sand on a shallow sea floor, more than a thousand million years ago. You can still see ripple marks in some slabs."
+   ],
+   [
+    "A mosque and a temple",
+    "Inside the fort at Gandikota a mosque, a granary and two temples stand close together. The fort is still a small village."
+   ],
+   [
+    "Marble by moonlight",
+    "The cliffs at Bhedaghat are soft, pale marble. People come on nights near the full moon, when the rock looks brighter than the water."
+   ],
+   [
+    "Coffee under trees",
+    "Farmers around Araku grow coffee in the shade of taller trees. Many of them belong to Adivasi communities."
+   ]
+  ],
+  "rules": [
+   [
+    "Sit back from the edge",
+    "The rim at Gandikota has no rail and the rock is loose. Stay two metres back, above all for photos."
+   ],
+   [
+    "Do not swim in the gorges",
+    "Water at the foot of falls and cliffs is deep and pulls hard. People drown at these places every year."
+   ],
+   [
+    "Skip the hot months",
+    "From March to June the plains pass 40 degrees by noon. The hills are easier, but still dry."
+   ],
+   [
+    "Ask in the village",
+    "Some hill paths cross farms and sacred ground. A local guide is a help on the long loop at Paderu."
+   ],
+   [
+    "Mist hides the drop",
+    "On winter mornings cloud fills the valleys. It is lovely from above, and the edges are hard to see."
+   ],
+   [
+    "Take plastic home",
+    "Plastic is banned on Deomali. Do the same everywhere else."
+   ]
+  ],
+  "meta": {
+   "kpis": [
+    [
+     "about 90 m",
+     "height of the walls at Gandikota"
+    ],
+    [
+     "1,672 m",
+     "Deomali, the top of Odisha"
+    ],
+    [
+     "1,680 m",
+     "Arma Konda, the top of Andhra Pradesh"
+    ],
+    [
+     "October to February",
+     "walking season"
+    ]
+   ],
+   "seasons": [
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2
+   ],
+   "back_h": "Red gorges.<br>Green, wet hills.",
+   "back_s": "Gorges, hill trails and river views in central and southern India.",
+   "sos": [
+    [
+     "112",
+     "Police, fire and ambulance"
+    ],
+    [
+     "108",
+     "Ambulance"
+    ],
+    [
+     "1070",
+     "State disaster control room"
+    ]
+   ]
+  },
+  "cover": {
+   "head": "Red walls above the river",
+   "deck": "The Pennar gorge at Gandikota, and hill walks in the Eastern Ghats."
+  },
+  "drop": [
+   92538,
+   6899,
+   73083,
+   6952,
+   69038,
+   84830,
+   92251,
+   87454,
+   72622,
+   91148
+  ],
+  "names": {
+   "6836": "Galikonda Trail",
+   "87629": "Deomali Trail",
+   "66452": "Paderu Long Loop",
+   "89926": "Pappu Narasaiya Bodu",
+   "31146": "Tamalraja Gandi, Papi Hills",
+   "31529": "Khilla Ghanpur Fort",
+   "29730": "Talupulamma Temple Steps",
+   "69428": "Raghava Nature Trail",
+   "Devmali": "Deomali",
+   "Galikonda Peak": "Galikonda"
+  },
+  "ele": {
+   "Devmali": 1672
+  },
+  "groups": [
+   [
+    6836,
+    "Galikonda Peak",
+    "Sinkram Gutta",
+    "Vaikuntha Giri"
+   ],
+   [
+    87629,
+    "Devmali",
+    "Turia Konda",
+    "Sirimanda Parbat",
+    "Domri Jola"
+   ],
+   [
+    66452,
+    "Arma Konda",
+    "Bolangi Konda",
+    "Botel Konda"
+   ],
+   [
+    89926,
+    31146,
+    31529,
+    29730,
+    69428
+   ]
+  ],
+  "months": {
+   "6836": "Oct-Feb",
+   "87629": "Oct-Feb",
+   "66452": "Oct-Feb",
+   "89926": "Oct-Feb",
+   "31146": "Oct-Feb",
+   "31529": "Oct-Feb",
+   "29730": "Oct-Feb",
+   "69428": "Oct-Feb"
+  },
+  "plates": [
+   {
+    "title": "The Marble Rocks",
+    "text": "At Bhedaghat, near Jabalpur, the Narmada runs between cliffs of pale marble. The boat goes slowly and the walls close in on both sides. Colours change from white to yellow and grey as the sun moves."
+   },
+   {
+    "title": "Dhuandhar Falls",
+    "text": "Just above the marble gorge the Narmada drops over a wide ledge. The name means a stream of smoke, for the spray that hangs over it. In the monsoon the river can rise so high that the fall almost disappears."
+   },
+   {
+    "title": "Raneh Falls",
+    "text": "The Ken river has cut a gorge through granite about 20 km from Khajuraho. The rock is pink, red, grey and black, all in one place. By late winter there is little water, and you can see the whole shape of it."
+   },
+   {
+    "title": "The temple at Gandikota",
+    "text": "The tall gate tower belongs to one of the two old temples inside the fort. It is cut from the same red stone as the gorge a short walk away. Many of the carved figures are still sharp enough to make out."
+   }
+  ],
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Granary_Gandikota.jpg/1920px-Granary_Gandikota.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Granary_Gandikota.jpg",
+    "title": "Granary Gandikota",
+    "file_title": "File:Granary Gandikota.jpg",
+    "author": "Shyamal",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3000,
+    "h": 4000,
+    "caption": "The granary in Gandikota fort, Andhra Pradesh"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Katika.jpg/1920px-Katika.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Katika.jpg",
+    "title": "Katika",
+    "file_title": "File:Katika.jpg",
+    "author": "Sashidhar",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2268,
+    "h": 4032,
+    "caption": "Katiki Waterfalls near Araku, Andhra Pradesh"
+   },
+   "ch1_b": null,
+   "ch2_a": null,
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Arakuvalleyfromthehil.jpg/1920px-Arakuvalleyfromthehil.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Arakuvalleyfromthehil.jpg",
+    "title": "Arakuvalleyfromthehil",
+    "file_title": "File:Arakuvalleyfromthehil.jpg",
+    "author": "Imahesh3847",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3264,
+    "h": 1840,
+    "caption": "The Araku valley, south of Deomali, Andhra Pradesh"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Strawberry_farm_in_Lambasinghi.jpg/1920px-Strawberry_farm_in_Lambasinghi.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Strawberry_farm_in_Lambasinghi.jpg",
+    "title": "Strawberry farm in Lambasinghi",
+    "file_title": "File:Strawberry farm in Lambasinghi.jpg",
+    "author": "eclicks_by_bunny",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3456,
+    "caption": "Strawberry field at Lambasingi, Andhra Pradesh"
+   },
+   "ch3_b": null,
+   "ch4_a": null,
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Krishna_river%2C_AJT_Johnsingh_IMG_2848.jpg/1920px-Krishna_river%2C_AJT_Johnsingh_IMG_2848.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Krishna_river,_AJT_Johnsingh_IMG_2848.jpg",
+    "title": "Krishna river, AJT Johnsingh IMG 2848",
+    "file_title": "File:Krishna river, AJT Johnsingh IMG 2848.jpg",
+    "author": "A. J. T. Johnsingh, WWF-India and NCF",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2816,
+    "h": 1880,
+    "caption": "The Krishna river, India"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Bhedaghat_%28Marble_Rocks%29_Near_Jabalpur.jpg/1920px-Bhedaghat_%28Marble_Rocks%29_Near_Jabalpur.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhedaghat_(Marble_Rocks)_Near_Jabalpur.jpg",
+    "title": "Bhedaghat (Marble Rocks) Near Jabalpur",
+    "file_title": "File:Bhedaghat (Marble Rocks) Near Jabalpur.jpg",
+    "author": "Anshikasjv12",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4272,
+    "h": 2848,
+    "caption": "The Marble Rocks at Bhedaghat, Madhya Pradesh"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/A_sideview_of_Dhuadhar_Falls.jpg/1920px-A_sideview_of_Dhuadhar_Falls.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_sideview_of_Dhuadhar_Falls.jpg",
+    "title": "A sideview of Dhuadhar Falls",
+    "file_title": "File:A sideview of Dhuadhar Falls.jpg",
+    "author": "Shivam Agrawal",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "Dhuandhar Falls, Madhya Pradesh"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Raneh_Falls_in_winter.jpg/1920px-Raneh_Falls_in_winter.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Raneh_Falls_in_winter.jpg",
+    "title": "Raneh Falls in winter",
+    "file_title": "File:Raneh Falls in winter.jpg",
+    "author": "Happy.hri",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2160,
+    "h": 1439,
+    "caption": "Raneh Falls in winter, Madhya Pradesh"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Gandikota_temple_20220416_070428.jpg/1920px-Gandikota_temple_20220416_070428.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gandikota_temple_20220416_070428.jpg",
+    "title": "Gandikota temple 20220416 070428",
+    "file_title": "File:Gandikota temple 20220416 070428.jpg",
+    "author": "Shyamal L.",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3000,
+    "h": 4000,
+    "caption": "A temple gate at Gandikota, Andhra Pradesh"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Papikondalu_view_56.JPG/1920px-Papikondalu_view_56.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Papikondalu_view_56.JPG",
+    "title": "Papikondalu view 56",
+    "file_title": "File:Papikondalu view 56.JPG",
+    "author": "Pranayraj1985",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3456,
+    "caption": "The Papi Hills, Andhra Pradesh"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Gandikota_Gorge_%2874248%29.jpg/1920px-Gandikota_Gorge_%2874248%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gandikota_Gorge_(74248).jpg",
+    "title": "Gandikota Gorge (74248)",
+    "file_title": "File:Gandikota Gorge (74248).jpg",
+    "author": "ThejeshGN",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 7424,
+    "h": 1824,
+    "caption": "The Pennar gorge at Gandikota, Andhra Pradesh"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Waterfall218.jpg/1920px-Waterfall218.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Waterfall218.jpg",
+    "title": "Waterfall218",
+    "file_title": "File:Waterfall218.jpg",
+    "author": "Sravan21",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3472,
+    "h": 4624,
+    "caption": "Katiki Waterfalls near Araku, Andhra Pradesh"
+   }
+  }
+ },
+ "ruins-andean-citadels": {
+  "ed_h": "The people of the cloud forest",
+  "editor": [
+   "The Chachapoya lived on these ridges long before the Inca came. They built round stone houses, raised the great walls of Kuelap and set their dead in cliffs, inside clay figures or small painted houses. Much of it is still there, high above the Utcubamba River.",
+   "The routes here stay in northern Peru, between the Gocta waterfall and the lakes above Leymebamba. One goes up to Kuelap and one goes to Karajía. The others are village paths, waterfall trails and old mule tracks. Few have signs, so a guide from the nearest village is a good idea."
+  ],
+  "chapters": [
+   {
+    "title": "Gocta and Cuispes",
+    "dek": "Tall waterfalls drop from the cliffs on the east side of the Utcubamba valley."
+   },
+   {
+    "title": "Luya",
+    "dek": "Farm paths lead to clay coffins and cliff tombs above deep green canyons."
+   },
+   {
+    "title": "Kuelap and Tingo",
+    "dek": "The walled town stands on a ridge at about 3,000 metres, high above the river at Tingo."
+   },
+   {
+    "title": "Leymebamba",
+    "dek": "Old tracks climb from the last town to high passes and a lake with tombs above it."
+   }
+  ],
+  "plates": [
+   {
+    "title": "Karajía",
+    "text": "These tall clay figures are coffins. The Chachapoya stood them on a narrow ledge, where nobody could easily reach them. Each has a face, and some still show red paint. You look up at them from a path below, so bring binoculars if you have a pair."
+   },
+   {
+    "title": "Kuelap",
+    "text": "Hundreds of round stone houses once stood behind these walls, which rise up to 20 metres. Part of the wall fell in April 2022, and repairs followed. The southern entrance opened again in June 2026. Check the opening days first, as they can change."
+   },
+   {
+    "title": "Utcubamba Valley",
+    "text": "The river has cut a deep valley through layers of pale rock. Near Lámud, the cliffs hold the tombs of Pueblo de los Muertos, the town of the dead. Small stone houses for burials stand on the ledges, and clay coffins lie lower down."
+   },
+   {
+    "title": "Round houses",
+    "text": "Nearly all the buildings at Kuelap are round, and a few still carry bands of stone set in diamond shapes. Trees have grown up between the walls. The town looks out over farm terraces and ridges on every side, so give yourself a slow morning here."
+   }
+  ],
+  "itins": [
+   [
+    "Waterfall · 1 day",
+    "Cocachimba to Gocta",
+    "Walk from the village through farms and forest to the foot of the lower fall, and return the same way. Allow five to six hours and carry a rain jacket.",
+    "May to September"
+   ],
+   [
+    "Tombs · 1 day",
+    "Karajía and Pueblo de los Muertos",
+    "See the clay coffins at Karajía first, then drive on to Lámud for the cliff tombs above the river. Both need only a short walk.",
+    "May to September"
+   ],
+   [
+    "Fortress · 1 day",
+    "Tingo to Kuelap",
+    "Climb the old path from the river to the ridge, or ride the cable car and keep your legs for the ruins. Ask about running days before you travel.",
+    "May to September"
+   ],
+   [
+    "Trek · 3 days",
+    "Leymebamba to the lake",
+    "Hike or ride to the Laguna de los Cóndores with a local guide. The way in takes most of a day, so you sleep near the lake and rest before coming back.",
+    "June to September"
+   ]
+  ],
+  "culture": [
+   [
+    "Leymebamba museum",
+    "The museum opened in 2000 to look after more than 200 mummies that were rescued from the cliff tombs at the Laguna de los Cóndores."
+   ],
+   [
+    "Tombs at Revash",
+    "Small red and cream burial houses stand on a limestone ledge at Revash, south of Kuelap. You see them from a viewpoint below."
+   ],
+   [
+    "The silver snake",
+    "The river in the Huaylla Belén valley bends so many times that people call it the silver snake. It is about two and a half hours by road from Chachapoyas."
+   ],
+   [
+    "Two falls in one",
+    "Gocta drops 771 metres in two parts. The path from Cocachimba goes to the lower fall, and the path from San Pablo goes to the upper one."
+   ]
+  ],
+  "rules": [
+   [
+    "Hire a village guide",
+    "Signs are few and paths split at farms. A guide knows the way and the money stays in the village."
+   ],
+   [
+    "Never touch the tombs",
+    "Paint and clay break easily. Look from the path and do not climb to the ledges."
+   ],
+   [
+    "Be ready for rain",
+    "It can rain in the dry months too. Wet clay is slippery, so wear boots with good grip."
+   ],
+   [
+    "Take the height slowly",
+    "Kuelap is at about 3,000 metres and the passes are higher. Spend a night or two in Chachapoyas first."
+   ],
+   [
+    "Know what is closed",
+    "The ruins of Gran Pajatén, further south in Río Abiseo National Park, are not open to tourists."
+   ],
+   [
+    "Carry small cash",
+    "Entry fees are paid in the villages. Bring small notes and coins in soles."
+   ]
+  ],
+  "drop": [
+   485330,
+   488868,
+   490572,
+   "Catarata Pabellón",
+   "Waterfall Pabellon",
+   "Waterfall of The Bride",
+   "Catarata El Cornelio",
+   "Abra Comullca",
+   "Ventanillas de Combayo",
+   "Cerro Huayambamba"
+  ],
+  "names": {
+   "489048": "Tingo and Kuelap trail",
+   "489032": "Levanto trail",
+   "488879": "Trail to Pasa Breve",
+   "489382": "Calla Calla trail",
+   "488216": "Huaylla Belén to Cohechán",
+   "488209": "Sarcófagos de Karajía",
+   "489118": "Vituya to Tingorbamba",
+   "489108": "Gocta, Puente La Golondrina",
+   "488952": "Leymebamba to Laguna de los Cóndores",
+   "488878": "Atuen to La Morada",
+   "488828": "Huaylla Belén to Congón",
+   "489040": "Sholón trail",
+   "489119": "Ayachaqui trail",
+   "489124": "Huancaurco trail",
+   "489067": "Macro trail",
+   "Gocta Cataracts": "Gocta waterfall",
+   "Catarata de Yumbilla": "Yumbilla waterfall",
+   "Catarata de Chinata": "Chinata waterfall",
+   "Catarata Cristal": "Cristal waterfall",
+   "Catarata Medio Cerro": "Medio Cerro waterfall",
+   "Calla Calla": "Calla Calla pass"
+  },
+  "months": {
+   "489048": "May-Sep",
+   "489032": "May-Sep",
+   "488879": "Jun-Sep",
+   "489382": "May-Sep",
+   "488216": "May-Sep",
+   "488209": "May-Sep",
+   "489118": "May-Sep",
+   "489108": "May-Sep",
+   "488828": "May-Sep",
+   "489040": "May-Sep",
+   "489119": "May-Sep",
+   "489124": "May-Sep",
+   "489067": "May-Sep",
+   "488952": "Jun-Sep",
+   "488878": "Jun-Sep"
+  },
+  "groups": [
+   [
+    489108,
+    "Gocta Cataracts",
+    "Catarata de Yumbilla",
+    "Catarata Medio Cerro",
+    "Catarata Cristal",
+    "Catarata de Chinata"
+   ],
+   [
+    488209,
+    489124,
+    489118,
+    489119,
+    488216,
+    488828
+   ],
+   [
+    489048,
+    489067,
+    489032,
+    489040,
+    "Abra Yumal Pass"
+   ],
+   [
+    488952,
+    488878,
+    488879,
+    489382,
+    "Calla Calla",
+    "Pasa Breve"
+   ]
+  ],
+  "cover": {
+   "head": "Kuelap, Karajía and the falls of Gocta",
+   "deck": "Walled towns, cliff tombs and tall waterfalls in the cloud forest of northern Peru"
+  },
+  "meta": {
+   "kpis": [
+    [
+     "771 m",
+     "Gocta, in two drops"
+    ],
+    [
+     "20 m",
+     "Kuelap walls, up to"
+    ],
+    [
+     "2000",
+     "Leymebamba museum opens"
+    ],
+    [
+     "May–Sep",
+     "Driest months"
+    ]
+   ],
+   "seasons": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    0,
+    0
+   ],
+   "back_h": "Stone on the ridge.<br>Cloud in the valley.",
+   "back_s": "Kuelap, cliff tombs and waterfall trails in northern Peru.",
+   "sos": [
+    [
+     "105",
+     "Police"
+    ],
+    [
+     "116",
+     "Fire and rescue"
+    ],
+    [
+     "106",
+     "Ambulance"
+    ]
+   ]
+  },
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2813%29.jpg/1920px-L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2813%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:L%C3%A1mud,_Pueblo_de_los_Muertos,_2023_(13).jpg",
+    "title": "Lámud, Pueblo de los Muertos, 2023 (13)",
+    "file_title": "File:Lámud, Pueblo de los Muertos, 2023 (13).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4640,
+    "h": 6960,
+    "caption": "The Utcubamba valley near Lámud"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Cocachimba%2C_2023_%2801%29.jpg/1920px-Cocachimba%2C_2023_%2801%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cocachimba,_2023_(01).jpg",
+    "title": "Cocachimba, 2023 (01)",
+    "file_title": "File:Cocachimba, 2023 (01).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2400,
+    "h": 1600,
+    "caption": "The valley at Cocachimba"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Karaj%C3%ADa%2C_2023_%2802%29.jpg/1920px-Karaj%C3%ADa%2C_2023_%2802%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Karaj%C3%ADa,_2023_(02).jpg",
+    "title": "Karajía, 2023 (02)",
+    "file_title": "File:Karajía, 2023 (02).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6960,
+    "h": 4640,
+    "caption": "The cliff at Karajía"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Karajia_Chachachapoyas.jpg/1920px-Karajia_Chachachapoyas.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Karajia_Chachachapoyas.jpg",
+    "title": "Karajia Chachachapoyas",
+    "file_title": "File:Karajia Chachachapoyas.jpg",
+    "author": "EnriqueGuia",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3872,
+    "h": 2592,
+    "caption": "The clay coffins of Karajía"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/20250708_144824_Ruinas_de_Kuelap.jpg/1920px-20250708_144824_Ruinas_de_Kuelap.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20250708_144824_Ruinas_de_Kuelap.jpg",
+    "title": "20250708 144824 Ruinas de Kuelap",
+    "file_title": "File:20250708 144824 Ruinas de Kuelap.jpg",
+    "author": "Josefito123",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4080,
+    "h": 3060,
+    "caption": "The walls of Kuelap"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2805%29.jpg/1920px-L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2805%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:L%C3%A1mud,_Pueblo_de_los_Muertos,_2023_(05).jpg",
+    "title": "Lámud, Pueblo de los Muertos, 2023 (05)",
+    "file_title": "File:Lámud, Pueblo de los Muertos, 2023 (05).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6960,
+    "h": 4640,
+    "caption": "Canyon near Lámud"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2812%29.jpg/1920px-L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2812%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:L%C3%A1mud,_Pueblo_de_los_Muertos,_2023_(12).jpg",
+    "title": "Lámud, Pueblo de los Muertos, 2023 (12)",
+    "file_title": "File:Lámud, Pueblo de los Muertos, 2023 (12).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3093,
+    "h": 4639,
+    "caption": "An orchid near Lámud"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Caraj%C3%ADa.jpg/1920px-Caraj%C3%ADa.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Caraj%C3%ADa.jpg",
+    "title": "Carajía",
+    "file_title": "File:Carajía.jpg",
+    "author": "Zadircito",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 3106,
+    "caption": "The clay coffins of Karajía"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Casa_rodona_de_Kuelap_amb_el_paisatge_al_fons.jpg/1920px-Casa_rodona_de_Kuelap_amb_el_paisatge_al_fons.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Casa_rodona_de_Kuelap_amb_el_paisatge_al_fons.jpg",
+    "title": "Casa rodona de Kuelap amb el paisatge al fons",
+    "file_title": "File:Casa rodona de Kuelap amb el paisatge al fons.jpg",
+    "author": "Pitxiquin",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3968,
+    "h": 2976,
+    "caption": "A round house at Kuelap"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2810%29.jpg/1920px-L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2810%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:L%C3%A1mud,_Pueblo_de_los_Muertos,_2023_(10).jpg",
+    "title": "Lámud, Pueblo de los Muertos, 2023 (10)",
+    "file_title": "File:Lámud, Pueblo de los Muertos, 2023 (10).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6960,
+    "h": 4640,
+    "caption": "The Utcubamba valley from the cliff tombs"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Casa_de_Kuelap_decorada_amb_les_formes_romboidals_de_la_cultura_Chachapoyas.jpg/1920px-Casa_de_Kuelap_decorada_amb_les_formes_romboidals_de_la_cultura_Chachapoyas.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Casa_de_Kuelap_decorada_amb_les_formes_romboidals_de_la_cultura_Chachapoyas.jpg",
+    "title": "Casa de Kuelap decorada amb les formes romboidals de la cultura Chachapoyas",
+    "file_title": "File:Casa de Kuelap decorada amb les formes romboidals de la cultura Chachapoyas.jpg",
+    "author": "Pitxiquin",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3968,
+    "h": 2976,
+    "caption": "A house with stone diamonds, Kuelap"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2814%29.jpg/1920px-L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2814%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:L%C3%A1mud,_Pueblo_de_los_Muertos,_2023_(14).jpg",
+    "title": "Lámud, Pueblo de los Muertos, 2023 (14)",
+    "file_title": "File:Lámud, Pueblo de los Muertos, 2023 (14).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6960,
+    "h": 4640,
+    "caption": "Fields above the Utcubamba"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cam%C3%AD_d%27acc%C3%A9s_a_Kuelap.jpg/1920px-Cam%C3%AD_d%27acc%C3%A9s_a_Kuelap.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cam%C3%AD_d%27acc%C3%A9s_a_Kuelap.jpg",
+    "title": "Camí d'accés a Kuelap",
+    "file_title": "File:Camí d'accés a Kuelap.jpg",
+    "author": "Pitxiquin",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3968,
+    "h": 2976,
+    "caption": "The path to Kuelap"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Karaj%C3%ADa%2C_2023_%2805%29.jpg/1920px-Karaj%C3%ADa%2C_2023_%2805%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Karaj%C3%ADa,_2023_(05).jpg",
+    "title": "Karajía, 2023 (05)",
+    "file_title": "File:Karajía, 2023 (05).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4640,
+    "h": 6960,
+    "caption": "The cliffs at Karajía"
    }
   }
  }
