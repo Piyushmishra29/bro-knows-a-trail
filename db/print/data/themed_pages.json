@@ -20156,6 +20156,9 @@
     "h": 4395,
     "caption": "Below the Croda da Lago, on the way to Mondeval"
    }
+  },
+  "months": {
+   "1716923": "May-Oct"
   }
  },
  "storms-monsoon-ghats": {
@@ -24255,13 +24258,13 @@
     "Day walk · 1 day",
     "Meesapulimala",
     "The 2,640 m summit is reached through the Kerala forest corporation, which runs the base camp. Book a pass and a guide with KFDC. Plan on six to eight hours of walking.",
-    "October to January"
+    "November to February"
    ],
    [
     "Tea walk · 1 day",
     "Tea paths near Devikulam",
     "The Circular Tea Plantations Trail is 9.4 km through working estates at about 1,600 m. Keep to the paths and let the pickers do their work.",
-    "September to March"
+    "December to March"
    ],
    [
     "By train · 1 day",
@@ -24337,16 +24340,16 @@
    ],
    "seasons": [
     2,
-    1,
-    1,
-    1,
-    0,
-    0,
-    0,
-    0,
-    1,
     2,
-    2,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
     2
    ],
    "back_h": "Tea below.<br>Open grass above.",
@@ -24589,6 +24592,10 @@
   "cover": {
    "head": "The high tea hills",
    "deck": "Munnar, Kolukkumalai and the western Nilgiris, from the tea up to the shola"
+  },
+  "months": {
+   "66233": "Dec-Feb",
+   "2168": "Nov-Feb"
   }
  },
  "dark-sky-deserts-india": {
@@ -25478,18 +25485,18 @@
     ]
    ],
    "seasons": [
-    1,
-    1,
-    0,
-    0,
-    0,
-    1,
-    2,
     2,
     2,
     1,
+    0,
+    0,
     1,
-    1
+    1,
+    1,
+    1,
+    2,
+    2,
+    2
    ],
    "back_h": "Rain on the cliffs.<br>Green on the forts.",
    "back_s": "Hill forts, falls and long trail stages in the Sahyadri.",
@@ -26507,97 +26514,97 @@
   }
  },
  "kayak-norway-fjords": {
-  "ed_h": "Paddle low, then walk high",
+  "ed_h": "The fjord by water, the hills on foot",
   "editor": [
-   "In a kayak you sit almost at the level of the water. The rock goes up on both sides, a farm sits on a ledge far above, and a waterfall you heard ten minutes ago comes round the corner.",
-   "The routes mapped in this book are footpaths, old roads and hill walks near the fjords. They are not paddling routes. For the water, go with a local guide, who will bring the dry gear and know the wind. Then keep a day for one of these walks."
+   "The Nærøyfjord is about 17 km long and only 250 m wide at its narrowest. From a kayak you see the farms on the shore and the waterfalls above them. The Geirangerfjord, further north, is wider and busier. Both have been on the World Heritage List since 2005.",
+   "The routes mapped here are walks and old roads, not paddling routes. They climb the hills beside the same fjords, from Bergen north to Romsdal. For the water itself, go with a local guide or ask a kayak centre which stretch suits you and the day's wind."
   ],
   "chapters": [
    {
-    "title": "Nærøyfjord and Sogn",
-    "dek": "The narrow arm of the great fjord, and the old King's Road from Lærdal over the mountains."
-   },
-   {
     "title": "Geiranger and Sunnmøre",
-    "dek": "Waterfalls, abandoned ledge farms and steep summits straight above salt water."
+    "dek": "Steep walks between the Geirangerfjord and the Hjørundfjord."
    },
    {
-    "title": "Romsdal and Trollstigen",
-    "dek": "Jagged peaks over a green river valley, and a road with eleven bends."
+    "title": "Trollstigen and Romsdal",
+    "dek": "High ground around the hairpin road and the valley below it."
    },
    {
-    "title": "Bergen, Osterøy and Voss",
-    "dek": "Gentler hills and old post roads, close to the city and its islands."
+    "title": "Inner Sognefjord and Voss",
+    "dek": "The hills above the Nærøyfjord, and the old King's Road to the east."
+   },
+   {
+    "title": "The Hills Around Bergen",
+    "dek": "Lower paths and old post roads, close to the city."
    }
   ],
   "itins": [
    [
     "On the water · 1 day",
-    "Nærøyfjord",
-    "Join a guided kayak trip from Gudvangen or Flåm. The guide supplies the boat, life vest and spray skirt.",
+    "Nærøyfjord from Gudvangen",
+    "Join a guided trip from Gudvangen, at the head of the fjord. Keep near the shore and well clear of the ferries. Turn back early if the wind gets up.",
     "May to September"
    ],
    [
-    "Farm and falls · 2 days",
-    "Geiranger",
-    "Paddle with a guide towards the Seven Sisters on one day. Walk up to Skageflå on the other.",
+    "Water and walk · 1 day",
+    "Skageflå",
+    "A boat can land you below this old farm for a very steep climb. On foot from Geiranger it takes two to four hours each way.",
     "June to September"
    ],
    [
-    "Old road · 5 days",
-    "Kongevegen",
-    "The King's Road runs about 100 km between Vang and Lærdal. Walk it all, or choose one restored stretch.",
+    "Long walk · 5 days",
+    "The King's Road",
+    "About 100 km from Vang to Lærdal, on the old road over Filefjell. The high part is usually open from about 10 June to 1 October.",
     "June to September"
    ],
    [
-    "City and hills · 2 days",
-    "Bergen",
-    "Stay in town and take a hill path each day. It rains often here, so bring a proper jacket.",
-    "May to September"
+    "Drive and walk · 1 day",
+    "Trollstigen",
+    "Take the hairpin road and walk from the top. It is always shut in winter and can close for rockfall, so check that morning.",
+    "June to September"
    ]
   ],
   "culture": [
    [
-    "The first road between two cities",
-    "Kongevegen was finished in the 1790s. It was the first road for carriages between eastern and western Norway."
+    "The post path",
+    "When ice closed the Nærøyfjord, farmers carried the mail on foot along the shore between Styvi and Bleiklindi. The path can still be walked."
    ],
    [
-    "Farms on a ledge",
-    "Families lived at Skageflå until 1916. Everything they needed came up the cliff on somebody's back."
+    "Farms on the ledges",
+    "People lived at Skageflå, some 250 m above the Geirangerfjord, until 1916. The buildings are still there."
    ],
    [
-    "Salmon lookouts",
-    "On the Osterfjord you can still see tall wooden stands. A man sat on top and watched for salmon to swim into the net."
+    "The Seven Sisters",
+    "Seven streams fall side by side into the Geirangerfjord. They are fullest from May to July, when the snow melts."
    ],
    [
-    "Quieter ships",
-    "Since January 2026, smaller passenger ships must run without emissions in the World Heritage fjords. The largest have until 2032."
+    "Quieter boats",
+    "Since January 2026, passenger ships under 10,000 gross tonnes must run without emissions in the World Heritage fjords. Larger ships have until 2032."
    ]
   ],
   "rules": [
    [
+    "Wear a life jacket",
+    "Norwegian law asks for one in any boat under 8 m that is moving. That includes kayaks, canoes and paddle boards."
+   ],
+   [
     "Dress for the water",
-    "A fall into a fjord is cold even in July. Wear what your guide gives you, and keep the vest closed."
+    "The fjord stays cold in summer. Wear a wetsuit or a drysuit even on a warm day, and learn how to get back in before you go."
    ],
    [
-    "Stay off the cliffs",
-    "Rocks fall without warning. Do not stop to rest under a wall or a waterfall."
+    "Watch the wind",
+    "Wind funnels down the side valleys and rises quickly. Ask locally in the morning and stay close to a shore where you can land."
    ],
    [
-    "Let ships see you",
-    "Ferries and cruise ships cannot turn quickly. Keep together and near the shore."
+    "Give ships room",
+    "Ferries and cruise ships cannot turn quickly, and their wash breaks against the cliffs. Cross the fjord only when it is clear."
    ],
    [
     "Camp with care",
-    "Stay at least 150 metres from houses, and no more than two nights in one spot."
+    "You may camp on open, uncultivated land at least 150 m from the nearest lived-in house or cabin. Look for local signs that say otherwise."
    ],
    [
-    "No open fires in summer",
-    "Fires in or near woods are generally banned from 15 April to 15 September."
-   ],
-   [
-    "Wait for the snow to go",
-    "High paths can hold snow into July. Ask at the visitor centre first."
+    "Do not stop under cliffs",
+    "Stones and snow come down these walls. Take your breaks on open ground, away from fresh rock on the shore."
    ]
   ],
   "meta": {
@@ -26607,12 +26614,12 @@
      "length of the Nærøyfjord"
     ],
     [
-     "15 km",
-     "length of the Geirangerfjord"
+     "250 m",
+     "its narrowest point"
     ],
     [
-     "About 250 m",
-     "Skageflå farm above the water"
+     "15 km",
+     "length of the Geirangerfjord"
     ]
    ],
    "seasons": [
@@ -26629,65 +26636,51 @@
     0,
     0
    ],
-   "back_h": "Keep to<br>the quiet side.",
-   "back_s": "Fjord days and hill paths in western Norway.",
-   "sos": [
-    [
-     "112",
-     "Police"
-    ],
-    [
-     "113",
-     "Ambulance"
-    ],
-    [
-     "120",
-     "Sea rescue"
-    ]
-   ]
+   "back_h": "Keep to the shore.<br>Look up often.",
+   "back_s": ""
   },
   "cover": {
    "head": "A paddle into the Nærøyfjord",
-   "deck": "Guided days on the water, and footpaths from Bergen to Romsdal"
+   "deck": "The narrow fjord by kayak, and walks from Bergen to Geiranger and Romsdal"
   },
   "groups": [
    [
-    1291055,
-    1286907,
-    1290314,
-    1290640
-   ],
-   [
     1291176,
     1290384,
-    1289136
+    1289136,
+    "Danefossen"
    ],
    [
     1291916,
     1292397,
-    1292986
+    1292986,
+    "Alnesreset"
+   ],
+   [
+    1291055,
+    1286907,
+    1290314,
+    1289737,
+    1290640
    ],
    [
     1288000,
-    1287507,
     1287944,
     1288491,
-    1288098,
     1288451,
-    1287891,
-    1289737
+    1288098,
+    1287507
    ]
   ],
   "names": {
-   "1291176": "Geiranger and Herdalen path",
-   "1291055": "Nærøyfjord mountain path",
-   "1291916": "Trollstigen mountain path",
+   "1291176": "Geiranger and Herdalen",
+   "1291055": "Above the Nærøyfjord",
+   "1291916": "Trollstigen Hills",
    "1286907": "Kongevegen over Filefjell",
    "1292397": "Normalveien, Romsdal",
    "1292986": "Fjelløypa, Bjorli",
-   "1289737": "Ekstrem path",
-   "1288000": "Old Christiania post road",
-   "1287891": "Hjelle to Borgafjellet"
+   "1289737": "Ekstrem Stien",
+   "1288000": "Christiania Postveg"
   },
   "drop": [
    1287891,
@@ -26716,95 +26709,73 @@
   ],
   "plates": [
    {
-    "title": "Boats at Fjærland",
-    "text": "Kayaks wait on the quay in this small village on an arm of the Sognefjord. The water turns pale green in summer from fine rock dust, carried down by melting glaciers. Look for a guided trip that suits your level."
+    "title": "Skageflå",
+    "text": "The old farm at Skageflå stands about 250 m above the Geirangerfjord. Across the water are the Seven Sisters. People farmed this ledge until 1916, and the turf-roofed buildings are still here. The path up from the shore is very steep."
    },
    {
     "title": "The Nærøyfjord",
-    "text": "It is 17 km long and very narrow in places. With the Geirangerfjord it has been a World Heritage Site since 2005. Most trips on the water begin at Gudvangen or Flåm. Ferries use it too, so keep to the side."
+    "text": "The walls rise straight from the water on both sides. At its narrowest the fjord is only 250 m across, and near Bakka it is just 12 m deep. Ferries use the same channel, so paddlers keep close to the shore."
    },
    {
-    "title": "Out from Eidfjord",
-    "text": "This is one of the inner arms of the Hardangerfjord. Mornings are often calmer than afternoons, when wind can blow up the valley. The water stays cold all summer, so dress for a swim you did not plan."
+    "title": "Kayak at Fjærland",
+    "text": "Fjærland is a small village at the head of the Fjærlandsfjord, a long side arm of the Sognefjord. Boathouses line the water. On a still morning this is a gentle place to paddle, but the water stays cold all summer."
    },
    {
-    "title": "Across from Skageflå",
-    "text": "Skageflå is an old farm on a ledge about 250 metres above the Geirangerfjord. The Seven Sisters fall down the cliff on the other side. A steep path climbs to it from the shore, and another comes over the hill."
+    "title": "The Hardangerfjord",
+    "text": "The Hardangerfjord lies south-east of Bergen. Its inner arms are quieter than Geiranger, with farms on the lower slopes and steep hills behind them. Low cloud often sits on the hills early in the day."
    }
   ],
   "photos": {
    "editor": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Die_Nebel_lichten_sich%2C_Morgenstimmung_am_Hardangerfjord._05.jpg/1920px-Die_Nebel_lichten_sich%2C_Morgenstimmung_am_Hardangerfjord._05.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Die_Nebel_lichten_sich,_Morgenstimmung_am_Hardangerfjord._05.jpg",
-    "title": "Die Nebel lichten sich, Morgenstimmung am Hardangerfjord. 05",
-    "file_title": "File:Die Nebel lichten sich, Morgenstimmung am Hardangerfjord. 05.jpg",
-    "author": "Holger Uwe Schmitt",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 4016,
-    "h": 6016,
-    "caption": "Morning mist on the Hardangerfjord"
-   },
-   "ch1_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/2024_4_Sogn_og_Fjordane_24.jpg/1920px-2024_4_Sogn_og_Fjordane_24.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:2024_4_Sogn_og_Fjordane_24.jpg",
-    "title": "2024 4 Sogn og Fjordane 24",
-    "file_title": "File:2024 4 Sogn og Fjordane 24.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/22_2024_Sogn_og_Fjordane_02.jpg/1920px-22_2024_Sogn_og_Fjordane_02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:22_2024_Sogn_og_Fjordane_02.jpg",
+    "title": "22 2024 Sogn og Fjordane 02",
+    "file_title": "File:22 2024 Sogn og Fjordane 02.jpg",
     "author": "Øyvind Holmstad",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 5983,
-    "h": 3989,
-    "caption": "The Nærøyfjord"
+    "w": 4000,
+    "h": 6000,
+    "caption": "The Aurlandsfjord from Otternes"
    },
+   "ch1_a": null,
    "ch1_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/2024_Sogn_og_Fjordane_80.jpg/1920px-2024_Sogn_og_Fjordane_80.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:2024_Sogn_og_Fjordane_80.jpg",
-    "title": "2024 Sogn og Fjordane 80",
-    "file_title": "File:2024 Sogn og Fjordane 80.jpg",
-    "author": "Øyvind Holmstad",
-    "license": "CC BY-SA 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Hj%C3%B8rundfjord.JPG/1920px-Hj%C3%B8rundfjord.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Hj%C3%B8rundfjord.JPG",
+    "title": "Hjørundfjord",
+    "file_title": "File:Hjørundfjord.JPG",
+    "author": "Aagy",
+    "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
-    "w": 5720,
-    "h": 3814,
-    "caption": "Undredal"
+    "w": 4288,
+    "h": 2416,
+    "caption": "The Sunnmøre Alps above the Hjørundfjord"
    },
    "ch2_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%22Einer_der_bekanntesten_Fjorde_Norwegens%22._08.jpg/1920px-%22Einer_der_bekanntesten_Fjorde_Norwegens%22._08.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%22Einer_der_bekanntesten_Fjorde_Norwegens%22._08.jpg",
-    "title": "\"Einer der bekanntesten Fjorde Norwegens\". 08",
-    "file_title": "File:\"Einer der bekanntesten Fjorde Norwegens\". 08.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/%22Eine_beeindruckende_Passstra%C3%9Fe%22_07.jpg/1920px-%22Eine_beeindruckende_Passstra%C3%9Fe%22_07.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%22Eine_beeindruckende_Passstra%C3%9Fe%22_07.jpg",
+    "title": "\"Eine beeindruckende Passstraße\" 07",
+    "file_title": "File:\"Eine beeindruckende Passstraße\" 07.jpg",
     "author": "Holger Uwe Schmitt",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
     "w": 5906,
-    "h": 3235,
-    "caption": "The Geirangerfjord"
+    "h": 3939,
+    "caption": "The hairpin road at Trollstigen"
    },
    "ch2_b": null,
-   "ch3_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/2012-07_Trollstigen.jpg/1920px-2012-07_Trollstigen.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:2012-07_Trollstigen.jpg",
-    "title": "2012-07 Trollstigen",
-    "file_title": "File:2012-07 Trollstigen.jpg",
-    "author": "Chell Hill",
-    "license": "CC BY-SA 3.0",
-    "source": "Wikimedia Commons",
-    "w": 4600,
-    "h": 3073,
-    "caption": "Trollstigen"
-   },
+   "ch3_a": null,
    "ch3_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Breitinden%2C_Trolltindene_and_Rauma_river_in_Rauma%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_May.jpg/1920px-Breitinden%2C_Trolltindene_and_Rauma_river_in_Rauma%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_May.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Breitinden,_Trolltindene_and_Rauma_river_in_Rauma,_M%C3%B8re_og_Romsdal,_Norway,_2025_May.jpg",
-    "title": "Breitinden, Trolltindene and Rauma river in Rauma, Møre og Romsdal, Norway, 2025 May",
-    "file_title": "File:Breitinden, Trolltindene and Rauma river in Rauma, Møre og Romsdal, Norway, 2025 May.jpg",
-    "author": "Ximonic (Simo Räsänen)",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/2023-07-05-Aurlandsfjord-6854.jpg/1920px-2023-07-05-Aurlandsfjord-6854.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2023-07-05-Aurlandsfjord-6854.jpg",
+    "title": "2023-07-05-Aurlandsfjord-6854",
+    "file_title": "File:2023-07-05-Aurlandsfjord-6854.jpg",
+    "author": "Superbass",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 3600,
-    "h": 2461,
-    "caption": "Trolltindene and the Rauma river"
+    "w": 6223,
+    "h": 4149,
+    "caption": "The Aurlandsfjord from Stegastein"
    },
    "ch4_a": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Indre_Osterfjorden.JPG/1920px-Indre_Osterfjorden.JPG",
@@ -26816,20 +26787,20 @@
     "source": "Wikimedia Commons",
     "w": 3008,
     "h": 2000,
-    "caption": "The inner Osterfjord"
+    "caption": "The inner Osterfjord, north-east of Bergen"
    },
    "ch4_b": null,
    "hero_1": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._09.jpg/1920px-%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._09.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._09.jpg",
-    "title": "\"Hier trifft der mächtige Sognefjord auf denJostedalsbreen\". 09",
-    "file_title": "File:\"Hier trifft der mächtige Sognefjord auf denJostedalsbreen\". 09.jpg",
-    "author": "Holger Uwe Schmitt",
-    "license": "CC BY-SA 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg/1920px-7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg",
+    "title": "7 systrene frå Skageflå",
+    "file_title": "File:7 systrene frå Skageflå.jpg",
+    "author": "Zdenek Svoboda",
+    "license": "CC BY 2.0",
     "source": "Wikimedia Commons",
-    "w": 5906,
-    "h": 3562,
-    "caption": "Kayaks at Fjærland"
+    "w": 3008,
+    "h": 2000,
+    "caption": "The Seven Sisters from Skageflå"
    },
    "hero_2": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/2024_Sogn_og_Fjordane_72.jpg/1920px-2024_Sogn_og_Fjordane_72.jpg",
@@ -26844,6 +26815,30 @@
     "caption": "The Nærøyfjord"
    },
    "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._06.jpg/1920px-%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%22Hier_trifft_der_m%C3%A4chtige_Sognefjord_auf_denJostedalsbreen%22._06.jpg",
+    "title": "\"Hier trifft der mächtige Sognefjord auf denJostedalsbreen\". 06",
+    "file_title": "File:\"Hier trifft der mächtige Sognefjord auf denJostedalsbreen\". 06.jpg",
+    "author": "Holger Uwe Schmitt",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5906,
+    "h": 3937,
+    "caption": "Kayak on the Fjærlandsfjord"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/AW_Hardangerfjord_08.jpg/1920px-AW_Hardangerfjord_08.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AW_Hardangerfjord_08.jpg",
+    "title": "AW Hardangerfjord 08",
+    "file_title": "File:AW Hardangerfjord 08.jpg",
+    "author": "Alice Wiegand",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3921,
+    "h": 4901,
+    "caption": "The Hardangerfjord"
+   },
+   "notes": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Kayakers_at_Eidfjorden.jpg/1920px-Kayakers_at_Eidfjorden.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Kayakers_at_Eidfjorden.jpg",
     "title": "Kayakers at Eidfjorden",
@@ -26853,76 +26848,32 @@
     "source": "Wikimedia Commons",
     "w": 4032,
     "h": 3024,
-    "caption": "Kayakers near Eidfjord"
-   },
-   "hero_4": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg/1920px-7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:7_systrene_fr%C3%A5_Skagefl%C3%A5.jpg",
-    "title": "7 systrene frå Skageflå",
-    "file_title": "File:7 systrene frå Skageflå.jpg",
-    "author": "Zdenek Svoboda",
-    "license": "CC BY 2.0",
-    "source": "Wikimedia Commons",
-    "w": 3008,
-    "h": 2000,
-    "caption": "Skageflå and the Seven Sisters"
-   },
-   "notes": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Boat_Houses_-_panoramio_%281%29.jpg/1920px-Boat_Houses_-_panoramio_%281%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Boat_Houses_-_panoramio_(1).jpg",
-    "title": "Boat Houses - panoramio (1)",
-    "file_title": "File:Boat Houses - panoramio (1).jpg",
-    "author": "Kurth Brekke",
-    "license": "CC BY 3.0",
-    "source": "Wikimedia Commons",
-    "w": 3182,
-    "h": 2049,
-    "caption": "Boathouses on the Hjørundfjord"
+    "caption": "Kayaks near Eidfjord, Hardanger"
    },
    "go": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Fjord_reflections.jpg/1920px-Fjord_reflections.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Fjord_reflections.jpg",
-    "title": "Fjord reflections",
-    "file_title": "File:Fjord reflections.jpg",
-    "author": "Peter",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 2816,
-    "h": 1880,
-    "caption": "Still water at Fjærland"
-   },
-   "back": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/12_2024_Vestland_10_-_Lustrafjorden.jpg/1920px-12_2024_Vestland_10_-_Lustrafjorden.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:12_2024_Vestland_10_-_Lustrafjorden.jpg",
-    "title": "12 2024 Vestland 10 - Lustrafjorden",
-    "file_title": "File:12 2024 Vestland 10 - Lustrafjorden.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/17_2024_Sogn_og_Fjordane_11.jpg/1920px-17_2024_Sogn_og_Fjordane_11.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:17_2024_Sogn_og_Fjordane_11.jpg",
+    "title": "17 2024 Sogn og Fjordane 11",
+    "file_title": "File:17 2024 Sogn og Fjordane 11.jpg",
     "author": "Øyvind Holmstad",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 3968,
-    "h": 5953,
-    "caption": "The Lustrafjord"
+    "w": 6000,
+    "h": 4000,
+    "caption": "Rowing boat on the Fjærlandsfjord"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Fjaerlandfjorden.jpg/1920px-Fjaerlandfjorden.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fjaerlandfjorden.jpg",
+    "title": "Fjaerlandfjorden",
+    "file_title": "File:Fjaerlandfjorden.jpg",
+    "author": "User:China_Crisis",
+    "license": "CC BY-SA 2.5",
+    "source": "Wikimedia Commons",
+    "w": 2304,
+    "h": 2727,
+    "caption": "The Fjærlandsfjord"
    }
-  },
-  "months": {
-   "1290384": "Jul-Sep",
-   "1288000": "May-Sep",
-   "1289737": "Jul-Sep",
-   "1287944": "May-Sep",
-   "1287507": "May-Sep",
-   "1291176": "Jul-Sep",
-   "1292397": "Jul-Sep",
-   "1291055": "Jul-Sep",
-   "1288491": "May-Sep",
-   "1289136": "May-Sep",
-   "1286907": "Jun-Sep",
-   "1288451": "May-Sep",
-   "1290640": "Jul-Sep",
-   "1288098": "May-Sep",
-   "1292986": "Jul-Sep",
-   "1290314": "May-Sep",
-   "1287891": "May-Sep",
-   "1291916": "Jul-Sep"
   }
  },
  "underground-alpine-karst": {
@@ -27683,363 +27634,262 @@
   }
  },
  "thermal-himalaya-springs": {
-  "ed_h": "Hot water beside a cold river",
+  "ed_h": "Hot water in cold valleys",
   "editor": [
-   "At Manikaran the water comes up close to boiling, a few steps from the cold Parvati. People lower rice in cloth bags into the pools and it cooks in about twenty minutes. Vashisht, Kheerganga, Panamik and Chumathang each have springs too, and each is used in its own way.",
-   "Most of the routes mapped here are not walks to the springs. They are long road and trail journeys through Himachal, Ladakh and Garhwal, and some pass near one. Many follow motor roads. Use them to plan the travel between the springs, and ask locally before you bathe anywhere."
+   "At Manikaran the river is icy and the ground beside it steams. Rice for the pilgrims' kitchen is lowered into the spring in cloth bags and comes out cooked. People have been coming to bathe and pray here for centuries.",
+   "Most of the springs in these pages are reached by road, or by one short walk. The mapped routes are long mountain treks in the same country, and few of them pass a spring. Some go close to the border, where permits change and parts can be shut."
   ],
   "chapters": [
    {
-    "title": "Kullu and the Parvati",
-    "dek": "Manikaran, Vashisht and Kheerganga lie in these valleys."
+    "title": "Parvati, Kullu and Chamba",
+    "dek": "Hot springs beside temples, and long walks through forest and over high passes."
+   },
+   {
+    "title": "Changthang and Nubra",
+    "dek": "Salt lakes, wild asses and hot springs on the high, dry side of Ladakh."
+   },
+   {
+    "title": "Zanskar and the lower Indus",
+    "dek": "Bare gorges and high passes between Kargil, Padum and Leh."
    },
    {
     "title": "Spiti, Kinnaur and Garhwal",
-    "dek": "The long road by the Satluj and the Spiti, and a high walk in Garhwal."
-   },
-   {
-    "title": "Leh, Nubra and Zanskar",
-    "dek": "High passes north and south of Leh. Panamik is in Nubra."
-   },
-   {
-    "title": "Along the Indus",
-    "dek": "From Kargil and Lamayuru to Tso Moriri. Chumathang is on the river."
+    "dek": "Cliffs above the Spiti river, then green meadows below Nanda Devi."
    }
   ],
   "itins": [
    [
+    "Springs · 3 days",
+    "Kasol and Manikaran",
+    "See the steaming springs at Manikaran and eat in the gurdwara's kitchen. Walk to Kheerganga and back on a clear day.",
+    "April to June, October to November"
+   ],
+   [
     "Easy · 2 days",
-    "Manikaran and Vashisht",
-    "Visit the gurdwara and temples at Manikaran, and use the indoor baths there. Go on to Vashisht, just above Manali, where the temple has separate baths for men and women.",
-    "May to June, September to October"
+    "Vashisht and Kalath",
+    "Two villages near Manali with hot baths. Walk to the Vashisht waterfall in between.",
+    "March to June, October to November"
    ],
    [
-    "Walk · 1 day",
-    "Kheerganga",
-    "About 12 km each way from Barshaini, up to 2,960 m. Overnight camping has been banned since 2024, so start early and be down before dark.",
-    "May to June, September to October"
-   ],
-   [
-    "Road · 3 days",
-    "Panamik from Leh",
-    "Drive over Khardung La into Nubra and stay two nights. Spend two or three days in Leh first to get used to the height.",
+    "High road · 4 days",
+    "Nubra and Panamik",
+    "Spend two nights in Leh first. The spring at Panamik is about 150 km away, across Khardung La.",
     "June to September"
    ],
    [
-    "Road · 3 days",
-    "Chumathang and Tso Moriri",
-    "Follow the Indus from Leh to Chumathang, then turn up through the Puga valley to the lake. Nights are cold even in July.",
-    "June to September"
+    "Pilgrimage · 4 days",
+    "Badrinath",
+    "Travel up by road with a stop at Joshimath. Register for the Char Dham journey before you leave.",
+    "May to June, September to October"
    ]
   ],
   "culture": [
    [
-    "A kitchen on a spring",
-    "The gurdwara at Manikaran cooks much of its langar with heat from the ground. Pots of rice and dal stand in the hot water."
+    "Cooked by the ground",
+    "Manikaran's springs reach about 96 degrees. The gurdwara uses them to cook the free meal called langar."
    ],
    [
-    "Bath before the temple",
-    "At Badrinath, pilgrims bathe at Tapt Kund before they go in to the shrine. The spring is just below the temple."
+    "Shiva's earring",
+    "The story says Parvati lost a jewel at Manikaran. Shiva made the earth boil until it was given back."
    ],
    [
-    "Springs under a lake",
-    "The old springs at Tattapani, on the Satluj, went under water when the Kol Dam filled. Guides that still show baths on the bank are out of date."
+    "Two faiths, one spring",
+    "A Sikh gurdwara and Hindu temples stand side by side over the hot water at Manikaran."
    ],
    [
-    "Heat for power",
-    "Puga has hot springs, mud pools and crusts of sulphur and borax. Engineers are drilling there for India's first geothermal power project."
+    "Rice at Yamunotri",
+    "Pilgrims tie rice in cloth and cook it in the hot spring by the temple. They take it home as prasad."
    ]
   ],
   "rules": [
    [
-    "Never test it with a hand",
-    "Spring water can be close to boiling where it comes out. Use only the baths set aside for people, and keep children away from open pools."
+    "Never test it with your foot",
+    "Some springs can scald in a second. Bathe only in the pools where local people do."
    ],
    [
     "Keep it short",
-    "Hot water at height can make you faint. Get out if you feel dizzy, drink water, and do not bathe alone or after alcohol."
+    "Hot water at altitude can make you faint. Do not go in alone or after drinking."
    ],
    [
-    "Ask a doctor first",
-    "If you are pregnant or have a heart or blood pressure problem, get medical advice before using a hot bath."
+    "Follow the temple's rules",
+    "Shower first if asked, dress modestly, and do not use soap in the water."
    ],
    [
-    "Stay out of the river",
-    "The Parvati and the Indus are cold and fast. Do not cool off in them, even at the edge."
+    "Ask before you take a picture",
+    "People are bathing and praying. Many places do not allow cameras."
    ],
    [
-    "Follow the bath rules",
-    "Most of these springs belong to a temple or gurdwara. Dress modestly, wash first, use no soap in the pool and take no photographs of bathers."
+    "Stay away from the river",
+    "The Parvati and Beas are cold and very fast, and dams can raise the level suddenly."
    ],
    [
-    "Go up slowly",
-    "Leh is at about 3,500 m. Rest for two or three days before going higher, and go down if a headache gets worse."
+    "Watch the monsoon",
+    "In July and August, landslides and floods often close roads in Himachal and Uttarakhand."
    ]
   ],
   "meta": {
    "kpis": [
     [
-     "1,760 m",
-     "height of Manikaran"
+     "About 96°C",
+     "water at Manikaran"
     ],
     [
      "12 km",
-     "Barshaini to Kheerganga"
+     "Barshaini to Kheerganga, one way"
     ],
     [
-     "2,960 m",
-     "height of Kheerganga"
+     "About 150 km",
+     "Leh to Panamik"
     ]
    ],
    "seasons": [
-    0,
-    0,
-    0,
-    0,
     1,
+    1,
+    1,
+    1,
+    2,
     2,
     1,
     1,
     2,
+    2,
     1,
-    0,
-    0
+    1
    ],
-   "back_h": "Warm hands.<br>Cold river.",
-   "back_s": ""
+   "back_h": "Cold river.<br>Warm hands.",
+   "back_s": "Hot springs and long mountain walks in Himachal, Ladakh and Garhwal.",
+   "sos": [
+    [
+     "112",
+     "All emergencies"
+    ],
+    [
+     "108",
+     "Ambulance"
+    ],
+    [
+     "101",
+     "Fire"
+    ]
+   ]
   },
   "cover": {
    "head": "Steam on the Parvati",
-   "deck": "Manikaran, Vashisht, Kheerganga and the springs of Ladakh, with the long routes between"
+   "deck": "Manikaran, Kheerganga, Badrinath and the springs of Ladakh"
   },
   "groups": [
    [
     89002,
     89000,
-    102543
+    75323,
+    75066
+   ],
+   [
+    88995,
+    76445,
+    88996
+   ],
+   [
+    88992,
+    88994,
+    88993,
+    88998,
+    75235,
+    88997
    ],
    [
     89001,
     89003,
+    102543,
     77663
-   ],
-   [
-    88995,
-    88996,
-    88998,
-    88997
-   ],
-   [
-    88992,
-    88993,
-    88994,
-    76445
    ]
   ],
   "names": {
-   "89003": "Rampur to Kaza through Kinnaur",
-   "89001": "Manali to Kaza over Kunzum La",
-   "88995": "Leh, Khardung La and Chang La",
-   "89002": "Rampur to Manali over Jalori",
+   "89003": "Rampur to Spiti",
+   "89001": "Spiti Valley and Kunzum",
+   "88995": "Chang La and Pangong",
+   "89002": "Kullu and the southern valleys",
    "89000": "Barot to Manali",
    "88992": "Kargil to Leh over Fotu La",
-   "88997": "Darcha to Padum over Shinku La",
-   "88993": "Padum to Nimmu by the river",
+   "88997": "Zanskar to Lahaul",
+   "88993": "Zanskar gorge line",
    "88994": "Lamayuru to Lingshed",
-   "88996": "Turtuk to Tangtse by the Shyok",
+   "88996": "Nubra Valley",
    "88998": "Kargil to Padum over Pensi La",
    "76445": "Stok to Tso Moriri",
    "102543": "Riyog Ghati",
-   "77663": "Jhinji to Wan"
+   "77663": "Jhinji to Wan",
+   "75235": "Rangdum to Kanji",
+   "75066": "Sach Pass",
+   "75323": "Sukh Dali"
   },
   "months": {
-   "88995": "Jun–Sep",
-   "88996": "Jun–Sep",
-   "88998": "Jun–Sep",
-   "88992": "Jun–Sep",
-   "88993": "Jun–Sep",
-   "89001": "Jun–Sep",
-   "88994": "Jul–Sep",
-   "88997": "Jul–Sep",
-   "76445": "Jul–Sep",
-   "89003": "May–Jun, Sep",
-   "89002": "May–Jun, Sep",
-   "89000": "May–Jun, Sep",
-   "102543": "Apr–Jun, Sep–Nov",
-   "77663": "May–Jun, Sep–Oct"
+   "88995": "Jul-Sep",
+   "88996": "Jun-Sep",
+   "88998": "Jul-Sep",
+   "88992": "Jun-Sep",
+   "88993": "Jul-Sep",
+   "89001": "Jul-Sep",
+   "88994": "Jul-Sep",
+   "88997": "Jul-Sep",
+   "76445": "Jul-Sep",
+   "89003": "Jun-Oct",
+   "89002": "Apr-Jun and Oct-Nov",
+   "89000": "Mar-Jun and Oct-Nov",
+   "102543": "Apr-May and Oct-Nov",
+   "77663": "May-Jun and Sep-Oct",
+   "75235": "Jul-Sep",
+   "75066": "Jul-Sep",
+   "75323": "Jun and Sep-Oct"
   },
   "drop": [
-   75235,
-   65842,
-   75066,
-   75323,
-   "Rezang La",
-   "Jamlung La",
-   "Umling La Road highest point",
-   "Shangrang La",
-   "Bodpo La",
-   "Kepsang La",
-   "Kiu La",
-   "Mana Pass",
-   "Muling La",
-   "Umling La",
-   "Bongru La",
-   "Mana Pass",
-   "Jainti Dhura",
-   "Marsimik La",
-   "Marchon La",
-   "Kyungzing La",
-   "Muling La",
-   "Khekod La",
-   "Kungri Bingri Pass",
-   "Ane La",
-   "Gangstang La",
-   "Shimdang Pass",
-   "Rezang La II",
-   "Zaga La"
+   65842
   ],
   "plates": [
    {
-    "title": "Cooking in the spring",
-    "text": "At the gurdwara in Manikaran, pots stand in the bubbling spring under wet sacking. The rice and dal go into the langar, the free meal served to everyone who comes. The water is close to boiling, so keep behind the rail."
+    "title": "Kheerganga",
+    "text": "The path from Barshaini is about 12 km each way, through forest and past waterfalls, to a meadow with a hot spring. Overnight camping has been banned since July 2024. Start early, and leave time to walk back in daylight."
    },
    {
-    "title": "Kheerganga",
-    "text": "The meadow at Kheerganga is at about 2,960 m, a 12 km walk from Barshaini. The spring is a holy place. Tents were banned here in 2024, so plan to walk up and back in one day, and carry your rubbish down."
+    "title": "Tapovan",
+    "text": "On the road from Joshimath towards the Niti valley, hot water comes up through orange, sulphur-stained ground. It can be close to boiling. Look from a distance, because the crust near the edge may be thin."
+   },
+   {
+    "title": "Badrinath",
+    "text": "Pilgrims bathe at Tapt Kund, a hot spring below the temple, before they go in. The air may be near freezing. The temple shuts for the winter, usually in November, and opens again in late April or May."
    },
    {
     "title": "Vashisht",
-    "text": "Vashisht is a village on the hill above Manali. The old temple is built of stone and carved wood, and sulphur water is led into baths beside it. Men and women bathe separately. Go early, before the lanes fill up."
-   },
-   {
-    "title": "Tso Kar",
-    "text": "Tso Kar means white lake, for the salt along its edge. It lies in Changthang, on the high plain west of the Puga springs. The nights are very cold, even in summer. Stay on the marked tracks, as birds nest on the wet ground."
+    "text": "The village stands above Manali on the far side of the Beas. Hot spring water is led into stone baths next to the old temple, with separate baths for men and women. Go early in the morning, when there are fewer people."
    }
   ],
   "photos": {
    "editor": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Hot_water_spring_in_Kalath%2C_Manali.jpg/1920px-Hot_water_spring_in_Kalath%2C_Manali.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Hot_water_spring_in_Kalath,_Manali.jpg",
-    "title": "Hot water spring in Kalath, Manali",
-    "file_title": "File:Hot water spring in Kalath, Manali.jpg",
-    "author": "Accesscrawl",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Autumn_Trees_Parbati_Himachal_Nov21_D72_21218.jpg/1920px-Autumn_Trees_Parbati_Himachal_Nov21_D72_21218.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Autumn_Trees_Parbati_Himachal_Nov21_D72_21218.jpg",
+    "title": "Autumn Trees Parbati Himachal Nov21 D72 21218",
+    "file_title": "File:Autumn Trees Parbati Himachal Nov21 D72 21218.jpg",
+    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but p",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 3000,
-    "h": 4000,
-    "caption": "The hot spring at Kalath, near Manali"
+    "w": 4000,
+    "h": 6000,
+    "caption": "Autumn on the Tosh to Kutla path"
    },
    "ch1_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Celestial_Playground.jpg/1920px-Celestial_Playground.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Celestial_Playground.jpg",
-    "title": "Celestial Playground",
-    "file_title": "File:Celestial Playground.jpg",
-    "author": "Amrit Visa",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Boulders_Mountain_Kutla_Himachal_Nov21_D72_21135.jpg/1920px-Boulders_Mountain_Kutla_Himachal_Nov21_D72_21135.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Boulders_Mountain_Kutla_Himachal_Nov21_D72_21135.jpg",
+    "title": "Boulders Mountain Kutla Himachal Nov21 D72 21135",
+    "file_title": "File:Boulders Mountain Kutla Himachal Nov21 D72 21135.jpg",
+    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but p",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 2592,
-    "h": 4608,
-    "caption": "The Parvati near Jari"
+    "w": 6000,
+    "h": 4000,
+    "caption": "Kutla, Parvati valley"
    },
    "ch1_b": null,
    "ch2_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Losar-Kunzum_Road_Jun18_D72_7836.jpg/1920px-Losar-Kunzum_Road_Jun18_D72_7836.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Losar-Kunzum_Road_Jun18_D72_7836.jpg",
-    "title": "Losar-Kunzum Road Jun18 D72 7836",
-    "file_title": "File:Losar-Kunzum Road Jun18 D72 7836.jpg",
-    "author": "Timothy Gonsalves",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 3707,
-    "h": 4942,
-    "caption": "On the road from Losar to Kunzum La"
-   },
-   "ch2_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/..._hot_sulphur_spring_water_near_Tapovan_%287752051762%29.jpg/1920px-..._hot_sulphur_spring_water_near_Tapovan_%287752051762%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:..._hot_sulphur_spring_water_near_Tapovan_(7752051762).jpg",
-    "title": "... hot sulphur spring water near Tapovan (7752051762)",
-    "file_title": "File:... hot sulphur spring water near Tapovan (7752051762).jpg",
-    "author": "Dinesh Valke from Thane, India",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 4000,
-    "h": 2672,
-    "caption": "Sulphur spring near Tapovan, Garhwal"
-   },
-   "ch3_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Khardung_La_%28pass%29%2C_Ladakh_Range%2C_North_India%2C_Himalaya.jpg/1920px-Khardung_La_%28pass%29%2C_Ladakh_Range%2C_North_India%2C_Himalaya.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Khardung_La_(pass),_Ladakh_Range,_North_India,_Himalaya.jpg",
-    "title": "Khardung La (pass), Ladakh Range, North India, Himalaya",
-    "file_title": "File:Khardung La (pass), Ladakh Range, North India, Himalaya.jpg",
-    "author": "Vyacheslav Argenberg",
-    "license": "CC BY 4.0",
-    "source": "Wikimedia Commons",
-    "w": 3072,
-    "h": 2048,
-    "caption": "The Ladakh Range from Khardung La"
-   },
-   "ch3_b": null,
-   "ch4_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Indus_River_in_Ladakh_02.jpg/1920px-Indus_River_in_Ladakh_02.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Indus_River_in_Ladakh_02.jpg",
-    "title": "Indus River in Ladakh 02",
-    "file_title": "File:Indus River in Ladakh 02.jpg",
-    "author": "Bernard Gagnon",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 4966,
-    "h": 3311,
-    "caption": "The Indus near Alchi"
-   },
-   "ch4_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Alchi%2C_Ladakh%2C_India.jpg/1920px-Alchi%2C_Ladakh%2C_India.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Alchi,_Ladakh,_India.jpg",
-    "title": "Alchi, Ladakh, India",
-    "file_title": "File:Alchi, Ladakh, India.jpg",
-    "author": "Vyacheslav Argenberg",
-    "license": "CC BY 4.0",
-    "source": "Wikimedia Commons",
-    "w": 3072,
-    "h": 2048,
-    "caption": "Fields at Alchi, by the Indus"
-   },
-   "hero_1": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Natural_Hot_Spring.jpg/1920px-Natural_Hot_Spring.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Natural_Hot_Spring.jpg",
-    "title": "Natural Hot Spring",
-    "file_title": "File:Natural Hot Spring.jpg",
-    "author": "Gurpreet Singh",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 5184,
-    "h": 3456,
-    "caption": "Langar pots in the spring at Manikaran"
-   },
-   "hero_2": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Kheerganga.JPG/1920px-Kheerganga.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Kheerganga.JPG",
-    "title": "Kheerganga",
-    "file_title": "File:Kheerganga.JPG",
-    "author": "Slopetrotter",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 4032,
-    "h": 3024,
-    "caption": "Kheerganga"
-   },
-   "hero_3": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Saint_Vashisht_Temple%2C_Kullu%2C_Himachal_Pradesh%2C_India_%282017%29.jpg/1920px-Saint_Vashisht_Temple%2C_Kullu%2C_Himachal_Pradesh%2C_India_%282017%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Saint_Vashisht_Temple,_Kullu,_Himachal_Pradesh,_India_(2017).jpg",
-    "title": "Saint Vashisht Temple, Kullu, Himachal Pradesh, India (2017)",
-    "file_title": "File:Saint Vashisht Temple, Kullu, Himachal Pradesh, India (2017).jpg",
-    "author": "Shivendrahans",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 3488,
-    "h": 3488,
-    "caption": "The Vashisht temple"
-   },
-   "hero_4": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/India_-_Ladakh_-_Trekking_-_018_-_Tso_Kar_reflections_%283892846298%29.jpg/1920px-India_-_Ladakh_-_Trekking_-_018_-_Tso_Kar_reflections_%283892846298%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:India_-_Ladakh_-_Trekking_-_018_-_Tso_Kar_reflections_(3892846298).jpg",
     "title": "India - Ladakh - Trekking - 018 - Tso Kar reflections (3892846298)",
@@ -28051,41 +27901,138 @@
     "h": 2448,
     "caption": "Tso Kar"
    },
-   "notes": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/India_-_Ladakh_-_Travel_-_015_-_The_Indus_River_%283905911929%29.jpg/1920px-India_-_Ladakh_-_Travel_-_015_-_The_Indus_River_%283905911929%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:India_-_Ladakh_-_Travel_-_015_-_The_Indus_River_(3905911929).jpg",
-    "title": "India - Ladakh - Travel - 015 - The Indus River (3905911929)",
-    "file_title": "File:India - Ladakh - Travel - 015 - The Indus River (3905911929).jpg",
-    "author": "McKay Savage from London, UK",
-    "license": "CC BY 2.0",
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Chinchu2_Tibetan_Wild_Ass_at_Tso_Kar.jpg/1920px-Chinchu2_Tibetan_Wild_Ass_at_Tso_Kar.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chinchu2_Tibetan_Wild_Ass_at_Tso_Kar.jpg",
+    "title": "Chinchu2 Tibetan Wild Ass at Tso Kar",
+    "file_title": "File:Chinchu2 Tibetan Wild Ass at Tso Kar.jpg",
+    "author": "Chinchu2",
+    "license": "CC BY-SA 2.0",
     "source": "Wikimedia Commons",
-    "w": 3264,
-    "h": 2448,
-    "caption": "The Indus near Mahe, on the way to Tso Moriri"
+    "w": 6000,
+    "h": 4000,
+    "caption": "Tibetan wild asses at Tso Kar"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Indus_River_in_Ladakh_01.jpg/1920px-Indus_River_in_Ladakh_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Indus_River_in_Ladakh_01.jpg",
+    "title": "Indus River in Ladakh 01",
+    "file_title": "File:Indus River in Ladakh 01.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "The Indus near the Zanskar confluence"
+   },
+   "ch3_b": null,
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Spiti_Gorge_Kaza_Losar_Jun18_D72_7818.jpg/1920px-Spiti_Gorge_Kaza_Losar_Jun18_D72_7818.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spiti_Gorge_Kaza_Losar_Jun18_D72_7818.jpg",
+    "title": "Spiti Gorge Kaza Losar Jun18 D72 7818",
+    "file_title": "File:Spiti Gorge Kaza Losar Jun18 D72 7818.jpg",
+    "author": "Timothy A. Gonsalves",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "Spiti gorge above Kaza"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Nanda_Devi.jpg/1920px-Nanda_Devi.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nanda_Devi.jpg",
+    "title": "Nanda Devi",
+    "file_title": "File:Nanda Devi.jpg",
+    "author": "Michael Scalet from India",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 3456,
+    "h": 2304,
+    "caption": "Nanda Devi from the west"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Kheerganga.JPG/1920px-Kheerganga.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Kheerganga.JPG",
+    "title": "Kheerganga",
+    "file_title": "File:Kheerganga.JPG",
+    "author": "Slopetrotter",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4032,
+    "h": 3024,
+    "caption": "The meadow at Kheerganga"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/..._hot_sulphur_spring_water_near_Tapovan_%287752051762%29.jpg/1920px-..._hot_sulphur_spring_water_near_Tapovan_%287752051762%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:..._hot_sulphur_spring_water_near_Tapovan_(7752051762).jpg",
+    "title": "... hot sulphur spring water near Tapovan (7752051762)",
+    "file_title": "File:... hot sulphur spring water near Tapovan (7752051762).jpg",
+    "author": "Dinesh Valke from Thane, India",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 2672,
+    "caption": "Hot spring near Tapovan"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Badrinath_on_banks_of_Alaknanda_during_a_snowy_morning.jpg/1920px-Badrinath_on_banks_of_Alaknanda_during_a_snowy_morning.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Badrinath_on_banks_of_Alaknanda_during_a_snowy_morning.jpg",
+    "title": "Badrinath on banks of Alaknanda during a snowy morning",
+    "file_title": "File:Badrinath on banks of Alaknanda during a snowy morning.jpg",
+    "author": "Bhavabhuthi",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3456,
+    "h": 5184,
+    "caption": "Badrinath and the Alaknanda on a snowy morning"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Saint_Vashisht_Temple%2C_Kullu%2C_Himachal_Pradesh%2C_India_%282017%29.jpg/1920px-Saint_Vashisht_Temple%2C_Kullu%2C_Himachal_Pradesh%2C_India_%282017%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Saint_Vashisht_Temple,_Kullu,_Himachal_Pradesh,_India_(2017).jpg",
+    "title": "Saint Vashisht Temple, Kullu, Himachal Pradesh, India (2017)",
+    "file_title": "File:Saint Vashisht Temple, Kullu, Himachal Pradesh, India (2017).jpg",
+    "author": "Shivendrahans",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3488,
+    "h": 3488,
+    "caption": "The temple at Vashisht"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Manikaran_bridge.jpg/1920px-Manikaran_bridge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Manikaran_bridge.jpg",
+    "title": "Manikaran bridge",
+    "file_title": "File:Manikaran bridge.jpg",
+    "author": "Riturajrj",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4096,
+    "h": 2304,
+    "caption": "The bridge at Manikaran"
    },
    "go": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/A_Tributary_of_Parvati_river%2C_Nov21.jpg/1920px-A_Tributary_of_Parvati_river%2C_Nov21.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:A_Tributary_of_Parvati_river,_Nov21.jpg",
-    "title": "A Tributary of Parvati river, Nov21",
-    "file_title": "File:A Tributary of Parvati river, Nov21.jpg",
-    "author": "Sammandi",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Snow_capped_mountains_over_Spiti_River.jpg/1920px-Snow_capped_mountains_over_Spiti_River.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Snow_capped_mountains_over_Spiti_River.jpg",
+    "title": "Snow capped mountains over Spiti River",
+    "file_title": "File:Snow capped mountains over Spiti River.jpg",
+    "author": "Yogeshwar167",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 4608,
-    "h": 3072,
-    "caption": "A side stream of the Parvati near Kutla"
+    "w": 4032,
+    "h": 2268,
+    "caption": "Snow above the Spiti river"
    },
    "back": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hikers_Peak_Boulders_Glacier_Kutla_Trail_Himachal_Nov21_D72_21192.jpg/1920px-Hikers_Peak_Boulders_Glacier_Kutla_Trail_Himachal_Nov21_D72_21192.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Hikers_Peak_Boulders_Glacier_Kutla_Trail_Himachal_Nov21_D72_21192.jpg",
-    "title": "Hikers Peak Boulders Glacier Kutla Trail Himachal Nov21 D72 21192",
-    "file_title": "File:Hikers Peak Boulders Glacier Kutla Trail Himachal Nov21 D72 21192.jpg",
-    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but p",
-    "license": "CC BY-SA 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Nanda_Devi_Peak_-_Garhwal_Range_%2823034766626%29.jpg/1920px-Nanda_Devi_Peak_-_Garhwal_Range_%2823034766626%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nanda_Devi_Peak_-_Garhwal_Range_(23034766626).jpg",
+    "title": "Nanda Devi Peak - Garhwal Range (23034766626)",
+    "file_title": "File:Nanda Devi Peak - Garhwal Range (23034766626).jpg",
+    "author": "Rajarshi MITRA from Mumbai, India",
+    "license": "CC BY 2.0",
     "source": "Wikimedia Commons",
-    "w": 3789,
-    "h": 5683,
-    "caption": "Walkers on the Kutla trail, Parvati valley"
+    "w": 4016,
+    "h": 6016,
+    "caption": "Nanda Devi"
    }
   }
  },
