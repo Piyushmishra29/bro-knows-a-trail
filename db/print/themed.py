@@ -281,8 +281,9 @@ class Book:
     def page(self, body, cls="", run=None, dark=False):
         self.n += 1
         rh = f'<div class="trun"><span>{E(self.short)}</span><span>{E(run)}</span></div>' if run else ""
+        ft = self.title.split(": ", 1)[-1] if "rightft" in cls and len(self.title) > 50 else self.title  # half-width footer: a long title ran into the page number
         return (f'<section class="page tp {cls}{" dk" if dark else ""}">{rh}{body}'
-                f'<div class="tft"><span>Bro Knows A Trail · {E(self.title)}</span><b>{self.n}</b></div></section>')
+                f'<div class="tft"><span>Bro Knows A Trail · {E(ft)}</span><b>{self.n}</b></div></section>')
 
     def map(self, ts, pins, w, h, bbox=None, cid="m", labels=False):
         b = bbox or bbox_of(ts, [p[1:3] for p in pins]) or self.d["atlas_bbox"]
