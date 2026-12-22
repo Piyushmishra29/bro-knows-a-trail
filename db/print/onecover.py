@@ -1442,7 +1442,7 @@ def vint2(word, font, colour, kicker, head, deck, layout="classic", width=186, g
                 page = _fade(Image.fromarray(a.clip(0, 255).astype(np.uint8)), top=top, bottom=0 if layout == "paperfoot" else fade, frac=.3)
                 if layout in ("foot", "corner") and vs_pos is None and int(text[1:3], 16) > 170:
                     page = _readable(page, 32, 76)
-                elif layout in ("classic", "mid", "stack") and vs_pos is None and int(text[1:3], 16) > 170:
+                elif layout in ("classic", "mid", "stack") and (vs_pos is None or "Neist" in deck) and int(text[1:3], 16) > 170:
                     page = _readable(page, 226, 268, goal=74, foot=True)
             uri = R.film.to_uri(page, 88)
         lines = "".join(f'<li><b>{esc(t)}</b><span>{esc(sub)}</span></li>' for t, sub in ctx["lines"][:3])
@@ -1817,7 +1817,7 @@ DESIGNS.update({
     "capes-india-lighthouses": vint2("BEACONS", "wide", (120, 36, 24), "Edge of the Earth · Vol. 01 · Konkan and Goa", "Lamps above the Arabian Sea",
         "Kennery, Korlai and Janjira, the bluffs at Jaigad, Sindhudurg and Aguada", layout="paperfoot", width=176, grade="sepia", ink=INK, text=INK, kc="#8A3A1C"),
     "capes-scottish-hebrides": vint2("Outer\nIsles", "italic", (34, 44, 52), "Edge of the Earth · Vol. 02 · Skye, Harris and Lewis", "Storm lights of the west",
-        "Neist Point, the sands of Luskentyre, the Butt of Lewis and Barra", layout="stack", align="right", width=110, grade="faded", top=0, ink=INK, foot_ink=CREAM, vs_pos="bottom:31mm;left:12mm", vl_pos="bottom:31mm;right:12mm;left:auto;text-align:right"),
+        "Neist Point, the sands of Luskentyre, the Butt of Lewis and Barra", layout="stack", align="right", width=110, grade="faded", top=0, ink=INK, foot_ink=CREAM, vs_pos="bottom:31mm;left:12mm", vl_pos="bottom:31mm;right:12mm;left:auto;text-align:right", kc="#F7F1E4"),
     "capes-brittany-atlantic": vint2("FINISTÈRE", "wide", (250, 244, 228), "Edge of the Earth · Vol. 03 · Brittany", "Where the land ends",
         "The Pointe du Raz, the pink granite coast, Crozon and Belle-Île", width=186, grade="kodak")
 })

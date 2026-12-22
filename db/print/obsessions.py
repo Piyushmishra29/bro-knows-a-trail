@@ -339,7 +339,7 @@ def adaptive_cover(m, slug, cov_u, cov_im, cov_pm, url):
 
     pos = f"top:{head_top}mm" if where == "top" else "bottom:30mm"
     pos += ";left:12mm"
-    k_deck = f'{m["kpis"][0][0]} {m["kpis"][0][1]} · {m["kpis"][3][0]}'
+    k_deck = f'{m["kpis"][0][0]} {m["kpis"][0][1]} · {(m["kpis"][3:] or m["kpis"][-1:])[0][0]}'
     parts.append(
         f'<div class="s-head {where} {side}" style="color:{txt};{pos}">'
         f'<span class="sm">{safe_esc(sm_line)}</span>'
@@ -623,7 +623,7 @@ def build(slug):
         note = m["culture"][i % len(m["culture"])][1]
         dl = "".join(f"<div><dt>{safe_esc(k)}</dt><dd>{safe_esc(v)}</dd></div>" for k, v in (
             ("Series", m["series"]), ("Volume", f"Vol. {m['vol']}"),
-            ("Best season", m["kpis"][3][0]), ("Database", f"{len(trails)} tracks"),
+            ("Best season", (m["kpis"][3:] or m["kpis"][-1:])[0][0]), ("Database", f"{len(trails)} tracks"),
             ("Highlight", hsub[:24]), ("Access", "Verify local rules"),
         ))
         h_pages.append(

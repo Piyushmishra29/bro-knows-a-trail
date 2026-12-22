@@ -34604,11 +34604,11 @@
    "back_s": "Mule paths, earth villages and high passes in Morocco's Atlas.",
    "sos": [
     [
-     "19",
+     "190",
      "Police"
     ],
     [
-     "15",
+     "150",
      "Ambulance and fire"
     ],
     [
@@ -36006,6 +36006,11 @@
     "h": 3304,
     "caption": "The beach at Bàgh a' Deas, Vatersay"
    }
+  },
+  "cover_alt": {
+   "head": "Lighthouses and long walks in the Hebrides",
+   "deck": "Skye, Harris and Lewis, with Torridon and Glen Affric",
+   "word": "The\nHebrides"
   }
  },
  "wild-water-mediterranean-coves": {
@@ -38422,7 +38427,7 @@
    },
    {
     "title": "Dientes de Navarino",
-    "text": "The teeth of Navarino rise behind Puerto Williams. A circuit of about 50 km goes around them in five or six days, across bare passes and past small lakes. Snow can stay on the high parts well into summer, and there are no huts."
+    "text": "The teeth of Navarino rise behind Puerto Williams. A circuit goes around them in four to six days. It is 40 to 50 km, depending on where you start. It runs across bare passes and past small lakes. Snow can stay on the high parts well into summer, and there are no huts."
    },
    {
     "title": "Cape Froward",
@@ -39552,6 +39557,12 @@
     "h": 3503,
     "caption": "Evening at Waipapa Point"
    }
+  },
+  "cover_alt": {
+   "head": "Lighthouses and long tracks of the South Island",
+   "deck": "From Cape Farewell to the Catlins, with Rakiura across the strait",
+   "line": "Rocks and lights of the",
+   "word": "CATLINS"
   }
  },
  "thermal-new-zealand-rotorua": {
@@ -41028,6 +41039,17 @@
     "h": 4752,
     "caption": "Evening at Pacific City, Oregon"
    }
+  },
+  "cover_alt": {
+   "head": "Sea stacks and wet forest on the Pacific edge",
+   "deck": "The Olympic coast, Oregon's lighthouses and the rivers behind them",
+   "colour": [
+    247,
+    241,
+    228
+   ],
+   "font": "serif",
+   "fixed": 1
   }
  },
  "underground-vietnam-sarawak": {
@@ -43918,7 +43940,7 @@
   "plates": [
    {
     "title": "An old deodar",
-    "text": "In a thick stand the trees grow straight and the lower branches fall away. An old deodar on its own looks quite different, wide and flat on top. The young tips of the branches hang down a little, and that helps you know the tree."
+    "text": "In a thick stand the trees grow straight and the lower branches fall away. An old deodar on its own looks quite different, wide and flat on top. This tree is near Manali, in Himachal Pradesh, west of the hills in this book."
    },
    {
     "title": "The forest below Auli",
@@ -44516,6 +44538,1191 @@
     "w": 4000,
     "h": 6016,
     "caption": "Sunset over the sea at Alibag"
+   }
+  }
+ },
+ "ancient-trees-baobabs": {
+  "ed_h": "Fat trees and cool forest",
+  "editor": [
+   "Baobabs stand in the hot, dry north of Limpopo, in South Africa. The trunk is soft, holds a lot of water, and swells and shrinks with the seasons. The tree has no leaves for much of the dry winter, so you see its whole shape then.",
+   "Few of the mapped routes are in baobab country. Two short walks near the Soutpansberg are. The others climb the cool, wet mountains further south, at Magoebaskloof and in the Wolkberg, where baobabs do not grow. The big trees are on the trips page."
+  ],
+  "chapters": [
+   {
+    "title": "Blouberg and Soutpansberg",
+    "dek": "Two mountain ranges, and the hot baobab plains to their north."
+   },
+   {
+    "title": "Magoebaskloof",
+    "dek": "Wet forest, pine plantations and waterfalls near Haenertsburg."
+   },
+   {
+    "title": "The Wolkberg",
+    "dek": "Grassy tops, deep forest and long, quiet trails."
+   },
+   {
+    "title": "Abel Erasmus Pass",
+    "dek": "Dry cliffs where the mountains drop to the Olifants River."
+   }
+  ],
+  "itins": [
+   [
+    "By road · 1 day",
+    "The Sagole tree",
+    "The largest living baobab in South Africa, near Tshipise in Venda. The trunk is almost 33 m round. It is on the national list of Champion Trees.",
+    "May to September"
+   ],
+   [
+    "By road · 2 days",
+    "Mapungubwe",
+    "A national park with baobabs, red rocks and the hill of an old kingdom, where the Limpopo and Shashe rivers meet. The museum closed for repairs in October 2026.",
+    "May to September"
+   ],
+   [
+    "On foot · 1 day",
+    "Magoebaskloof forest",
+    "Walk one of the numbered trails and stop at Debengeni Falls. The rocks at the pool are very slippery, and people have died there.",
+    "April to September"
+   ],
+   [
+    "By road · 3 days",
+    "Northern Kruger",
+    "Drive between Mopani and Pafuri for baobabs and big rivers. Floods in January 2026 shut some camps, so check which are open.",
+    "May to September"
+   ]
+  ],
+  "culture": [
+   [
+    "The tree with no rings to trust",
+    "A baobab can be hollow, or made of several stems grown together. Its age is found by testing the wood, and some have passed a thousand years."
+   ],
+   [
+    "Giants that fell",
+    "The Sunland baobab once had a bar inside its trunk. It broke apart in 2016 and 2017. The Glencoe tree split in 2009."
+   ],
+   [
+    "Flowers for one night",
+    "The big white flowers open in the evening. In southern Africa it is mostly moths that visit them, and not bats as in West Africa."
+   ],
+   [
+    "Protected by law",
+    "It is a crime in South Africa to cut or damage a baobab without a licence. Seeds and fruit are still gathered for food."
+   ]
+  ],
+  "rules": [
+   [
+    "Leave the bark alone",
+    "Do not carve, climb or peel. Old names cut in the trunks are still there a century later."
+   ],
+   [
+    "Stay in the car in Kruger",
+    "The Mankavi Loop in the park is for driving. Get out only at camps and marked places."
+   ],
+   [
+    "Think about malaria",
+    "The low country has malaria, mostly in the wet months. Ask a doctor before you go."
+   ],
+   [
+    "Watch rivers and pools",
+    "Hippos and crocodiles live in the lowveld rivers. Do not walk along the bank at dusk."
+   ],
+   [
+    "Carry three litres",
+    "The plains are hot even in winter afternoons, and streams there are mostly dry."
+   ],
+   [
+    "Start early in the hills",
+    "Mist comes over the Wolkberg after noon, and paths are faint. Go with someone who knows them."
+   ]
+  ],
+  "meta": {
+   "kpis": [
+    [
+     "33 m",
+     "round the trunk of the Sagole tree, nearly"
+    ],
+    [
+     "2003",
+     "Mapungubwe became a World Heritage Site"
+    ],
+    [
+     "2017",
+     "last of the Sunland baobab fell"
+    ],
+    [
+     "April to September",
+     "dry season"
+    ]
+   ],
+   "seasons": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    0,
+    0
+   ],
+   "back_h": "Bare branches.<br>A long dry winter.",
+   "back_s": "Baobab plains and forest mountains in Limpopo, South Africa.",
+   "sos": [
+    [
+     "112",
+     "From any mobile phone"
+    ],
+    [
+     "10177",
+     "Ambulance"
+    ],
+    [
+     "10111",
+     "Police"
+    ]
+   ]
+  },
+  "cover": {
+   "head": "Giants of the dry north",
+   "deck": "Baobab country in Limpopo, with the Soutpansberg, Magoebaskloof and the Wolkberg."
+  },
+  "drop": [
+   381765,
+   400394,
+   400677
+  ],
+  "names": {
+   "400156": "Blouberg Trail",
+   "400371": "Western Soutpansberg",
+   "400657": "Eastern Soutpansberg",
+   "400609": "Hill Walk near Tshipise",
+   "400658": "Shengela Trail",
+   "400381": "Mankavi Loop, Kruger (by car)",
+   "400262": "Magoebaskloof Route 4",
+   "381851": "Magoebaskloof Route 3",
+   "381850": "Magoebaskloof Route 2",
+   "381849": "Magoebaskloof Route 1",
+   "400459": "Swartbos Trail",
+   "400458": "Valley View Walk",
+   "399552": "Wonderwoud Trail",
+   "399538": "The Nose to Wonderwoud Camp",
+   "399883": "Camp to Waterfall",
+   "Iron Crown Peak": "Iron Crown",
+   "Cleopatra": "Cleopatra Falls"
+  },
+  "groups": [
+   [
+    400156,
+    400371,
+    400657,
+    400609,
+    400658,
+    400381
+   ],
+   [
+    400262,
+    381851,
+    381850,
+    381849,
+    400459,
+    400458
+   ],
+   [
+    399552,
+    399538,
+    "Serala Peak",
+    "Iron Crown Peak",
+    "Cleopatra"
+   ],
+   [
+    399883,
+    "Abel Erasmus Pass",
+    "Lemating",
+    "Sehlakale"
+   ]
+  ],
+  "months": {
+   "400156": "Apr-Sep",
+   "400371": "Apr-Sep",
+   "400657": "Apr-Sep",
+   "400262": "Apr-Sep",
+   "381851": "Apr-Sep",
+   "381850": "Apr-Sep",
+   "381849": "Apr-Sep",
+   "400459": "Apr-Sep",
+   "400458": "Apr-Sep",
+   "399552": "Apr-Sep",
+   "399538": "Apr-Sep",
+   "399883": "Apr-Sep",
+   "400609": "May-Sep",
+   "400658": "May-Sep",
+   "400381": "May-Sep"
+  },
+  "plates": [
+   {
+    "title": "Two trees near Marnitz",
+    "text": "These two baobabs in western Limpopo have grown so close that they look like one. In winter the leaves are gone and the branches look like roots. That is why some people call it the upside-down tree."
+   },
+   {
+    "title": "Under the branches",
+    "text": "Stand below a baobab in Kruger and the branches are as thick as other trees. The bark is smooth and folds like skin. If elephants or people tear it, a baobab can often grow new bark over the wound."
+   },
+   {
+    "title": "Mapungubwe",
+    "text": "About 800 years ago a rich kingdom had its capital on a flat hill near this valley. Its people traded gold and ivory with ports on the Indian Ocean. The land today is a park of red sandstone, elephants and baobabs."
+   },
+   {
+    "title": "The Three Rondavels",
+    "text": "South of the Abel Erasmus Pass the Blyde River has cut a deep canyon in Mpumalanga. Three round peaks stand on its edge, named after round huts with grass roofs. The viewpoint is beside a road, and the light is best late in the day."
+   }
+  ],
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Adansonia_digitata_50D_0469.jpg/1920px-Adansonia_digitata_50D_0469.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Adansonia_digitata_50D_0469.jpg",
+    "title": "Adansonia digitata 50D 0469",
+    "file_title": "File:Adansonia digitata 50D 0469.jpg",
+    "author": "SAplants",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3168,
+    "h": 4752,
+    "caption": "A baobab flower near Waterpoort, Limpopo, South Africa"
+   },
+   "ch1_a": null,
+   "ch1_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Mashovhela_Bush_Lodge%2C_Louis_Trichardt%2C_Limpopo%2C_South_Africa_%2810185202364%29.jpg/1920px-Mashovhela_Bush_Lodge%2C_Louis_Trichardt%2C_Limpopo%2C_South_Africa_%2810185202364%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mashovhela_Bush_Lodge,_Louis_Trichardt,_Limpopo,_South_Africa_(10185202364).jpg",
+    "title": "Mashovhela Bush Lodge, Louis Trichardt, Limpopo, South Africa (10185202364)",
+    "file_title": "File:Mashovhela Bush Lodge, Louis Trichardt, Limpopo, South Africa (10185202364).jpg",
+    "author": "South African Tourism from South Africa",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 4272,
+    "h": 2848,
+    "caption": "The Soutpansberg near Louis Trichardt, South Africa"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/R71_roete_wes_van_Haenertsburg%2C_a.jpg/1920px-R71_roete_wes_van_Haenertsburg%2C_a.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:R71_roete_wes_van_Haenertsburg,_a.jpg",
+    "title": "R71 roete wes van Haenertsburg, a",
+    "file_title": "File:R71 roete wes van Haenertsburg, a.jpg",
+    "author": "JMK",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3888,
+    "h": 2592,
+    "caption": "Plantations west of Haenertsburg, South Africa"
+   },
+   "ch2_b": null,
+   "ch3_a": null,
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Vergesig_oor_Kerkstraat%2C_Haenertsburg%2C_a.jpg/1920px-Vergesig_oor_Kerkstraat%2C_Haenertsburg%2C_a.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vergesig_oor_Kerkstraat,_Haenertsburg,_a.jpg",
+    "title": "Vergesig oor Kerkstraat, Haenertsburg, a",
+    "file_title": "File:Vergesig oor Kerkstraat, Haenertsburg, a.jpg",
+    "author": "JMK",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3065,
+    "h": 1901,
+    "caption": "Forest hills at Haenertsburg, South Africa"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Abel_Erasmus_Pass_view.JPG/1920px-Abel_Erasmus_Pass_view.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Abel_Erasmus_Pass_view.JPG",
+    "title": "Abel Erasmus Pass view",
+    "file_title": "File:Abel Erasmus Pass view.JPG",
+    "author": "Michaelphillipr",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3072,
+    "h": 2304,
+    "caption": "The Abel Erasmus Pass, Limpopo, South Africa"
+   },
+   "ch4_b": null,
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Adansonia_digitata%2C_omhelsend%2C_naby_Marnitz%2C_a.jpg/1920px-Adansonia_digitata%2C_omhelsend%2C_naby_Marnitz%2C_a.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Adansonia_digitata,_omhelsend,_naby_Marnitz,_a.jpg",
+    "title": "Adansonia digitata, omhelsend, naby Marnitz, a",
+    "file_title": "File:Adansonia digitata, omhelsend, naby Marnitz, a.jpg",
+    "author": "JMK",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3584,
+    "h": 2592,
+    "caption": "Two baobabs near Marnitz, Limpopo, South Africa"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Baobab_%285386947098%29.jpg/1920px-Baobab_%285386947098%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Baobab_(5386947098).jpg",
+    "title": "Baobab (5386947098)",
+    "file_title": "File:Baobab (5386947098).jpg",
+    "author": "David Siu from Memphis, TN",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 3000,
+    "h": 4000,
+    "caption": "A baobab in Kruger National Park, South Africa"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Mapungubwe%2C_Limpopo%2C_South_Africa_%2820355970110%29.jpg/1920px-Mapungubwe%2C_Limpopo%2C_South_Africa_%2820355970110%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mapungubwe,_Limpopo,_South_Africa_(20355970110).jpg",
+    "title": "Mapungubwe, Limpopo, South Africa (20355970110)",
+    "file_title": "File:Mapungubwe, Limpopo, South Africa (20355970110).jpg",
+    "author": "South African Tourism from South Africa",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 4928,
+    "h": 3280,
+    "caption": "Mapungubwe National Park, South Africa"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/ThreeRondavels.jpg/1920px-ThreeRondavels.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ThreeRondavels.jpg",
+    "title": "ThreeRondavels",
+    "file_title": "File:ThreeRondavels.jpg",
+    "author": "EGilham",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5472,
+    "h": 3648,
+    "caption": "The Three Rondavels, Mpumalanga, South Africa"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Adansonia_digitata_50D_0748.jpg/1920px-Adansonia_digitata_50D_0748.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Adansonia_digitata_50D_0748.jpg",
+    "title": "Adansonia digitata 50D 0748",
+    "file_title": "File:Adansonia digitata 50D 0748.jpg",
+    "author": "SAplants",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4752,
+    "h": 3168,
+    "caption": "The Sunland baobab before it fell, Limpopo, South Africa"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Letaba_River_%2816651107134%29.jpg/1920px-Letaba_River_%2816651107134%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Letaba_River_(16651107134).jpg",
+    "title": "Letaba River (16651107134)",
+    "file_title": "File:Letaba River (16651107134).jpg",
+    "author": "Bernard DUPONT from FRANCE",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 5045,
+    "h": 3314,
+    "caption": "The Letaba River in Kruger National Park, South Africa"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Sunset_on_the_Letaba.jpg/1920px-Sunset_on_the_Letaba.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_on_the_Letaba.jpg",
+    "title": "Sunset on the Letaba",
+    "file_title": "File:Sunset on the Letaba.jpg",
+    "author": "Mike and Lara Wolfe",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "Sunset on the Letaba River, South Africa"
+   }
+  }
+ },
+ "ancient-trees-nz-kauri": {
+  "ed_h": "Clean your boots, then look up",
+  "editor": [
+   "Kauri grow only in the north of New Zealand. The trunk goes straight up without branches, as grey as stone, and then opens into a wide crown. Loggers took most of them for masts and houses. The biggest ones left are in Waipoua Forest, on the Northland west coast.",
+   "A disease in the soil, kauri dieback, is killing them. People carry it on dirty shoes, and there is no cure. So many tracks are closed, or have new boardwalks and cleaning stations. Each route here must be checked on the day with DOC or Auckland Council."
+  ],
+  "chapters": [
+   {
+    "title": "Hokianga and Bay of Islands",
+    "dek": "Long forest ridges in the west, and a lighthouse cape in the east."
+   },
+   {
+    "title": "Whangārei",
+    "dek": "Volcanic heads above the harbour, a town waterfall and a hard ridge."
+   },
+   {
+    "title": "Hauraki Gulf and Coromandel",
+    "dek": "Two islands and a mountain range, all once full of kauri."
+   },
+   {
+    "title": "Waitākere Ranges",
+    "dek": "Black sand and wet forest, an hour from the city of Auckland."
+   }
+  ],
+  "itins": [
+   [
+    "On foot · 1 hour",
+    "Tāne Mahuta",
+    "A short boardwalk in Waipoua to the largest living kauri, about 45 m tall. The gate is open from nine to four each day.",
+    "All year"
+   ],
+   [
+    "On foot · 2 hours",
+    "Te Matua Ngahere",
+    "The stoutest kauri, more than 16 m round. These walks and the Four Sisters shut in March 2026 for new boardwalks, and DOC now lists them as open again.",
+    "October to April"
+   ],
+   [
+    "On foot · 2 days",
+    "Cape Brett",
+    "A steep ridge walk to the old lighthouse and a hut. The first part is on Māori land and there is a fee, so book before you go.",
+    "October to April"
+   ],
+   [
+    "On foot · 3 days",
+    "The Aotea Track",
+    "Great Barrier Island, with two huts, old tram lines and the base of a kauri dam. A storm broke the dam in 2014.",
+    "October to April"
+   ]
+  ],
+  "culture": [
+   [
+    "Lord of the forest",
+    "In Māori tradition Tāne is the god of the forest, who pushed his parents, earth and sky, apart. Tāne Mahuta carries his name."
+   ],
+   [
+    "Dams that threw logs",
+    "Loggers built wooden dams across streams and filled them with logs and water. Then they opened the gate and all of it rushed to the sea."
+   ],
+   [
+    "Gum from the ground",
+    "Old kauri gum lay buried in swamps and fields. In the 1800s thousands of people dug it up, and it was sold for varnish."
+   ],
+   [
+    "Age is a guess",
+    "Nobody can count the rings of a living giant. Guesses for Tāne Mahuta run from about 1,250 to 2,500 years."
+   ]
+  ],
+  "rules": [
+   [
+    "Scrub, spray, then walk",
+    "Take every bit of soil off your shoes, poles and pack. Do it before and after each forest walk."
+   ],
+   [
+    "Stay off the roots",
+    "Kauri roots lie close to the surface. Keep to the track or the boards, even for a photo."
+   ],
+   [
+    "A closed track is closed",
+    "Do not walk round a gate or tape. Some tracks have been shut for good to protect the trees."
+   ],
+   [
+    "Hillary Trail in parts",
+    "The council no longer offers it as one walk. Some sections are open again, and slips have cut the coast path to Te Henga."
+   ],
+   [
+    "Take care on the west coast",
+    "Surf and currents at Piha and Karekare are strong. Swim only between the flags."
+   ],
+   [
+    "No dogs in kiwi forest",
+    "Kiwi nest on the ground and a dog can kill one in seconds. Check the rule for each reserve."
+   ]
+  ],
+  "meta": {
+   "kpis": [
+    [
+     "45 m",
+     "height of Tāne Mahuta, measured in 2002"
+    ],
+    [
+     "16.4 m",
+     "round the trunk of Te Matua Ngahere"
+    ],
+    [
+     "26 m",
+     "drop of Whangārei Falls"
+    ],
+    [
+     "October to April",
+     "walking season"
+    ]
+   ],
+   "seasons": [
+    2,
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2
+   ],
+   "back_h": "Straight up.<br>Keep your boots clean.",
+   "back_s": "Kauri forest, islands and coast in the north of New Zealand.",
+   "sos": [
+    [
+     "111",
+     "Police, fire, ambulance and rescue"
+    ],
+    [
+     "112",
+     "Also works from a mobile phone"
+    ],
+    [
+     "105",
+     "Police, when it is not urgent"
+    ]
+   ]
+  },
+  "cover": {
+   "head": "Kauri and coast in northern New Zealand",
+   "deck": "Northland, the Hauraki Gulf, Coromandel and the Waitākere Ranges."
+  },
+  "drop": [
+   567341,
+   563488,
+   568439
+  ],
+  "names": {
+   "566558": "Waima Main Range",
+   "566575": "Waipapa River Track",
+   "563737": "Cape Brett Track",
+   "563481": "Te Araroa, Waikare to Whangārei Heads",
+   "567065": "Frank Holman Track",
+   "566907": "Tangihua Main Ridge",
+   "563550": "Te Whara Track",
+   "563389": "Te Ara Hura, Waiheke Island",
+   "568438": "Coast to Coast, Waiheke Island",
+   "563626": "Aotea Track, Great Barrier Island",
+   "568677": "Tokatea Forest",
+   "569426": "Matamataharakeke Walk",
+   "569377": "Eastern Coromandel Track",
+   "563293": "Hillary Trail",
+   "563295": "Hillary Trail, from the Bus"
+  },
+  "groups": [
+   [
+    566558,
+    566575,
+    563737,
+    "Rainbow Falls",
+    "Haruru Falls"
+   ],
+   [
+    563481,
+    567065,
+    566907,
+    563550,
+    "Whangārei Falls"
+   ],
+   [
+    563389,
+    568438,
+    563626,
+    568677,
+    569426,
+    569377
+   ],
+   [
+    563293,
+    563295,
+    "Waitoru Falls",
+    "Ōkiritoto Falls",
+    "Lucas Creek Waterfall"
+   ]
+  ],
+  "months": {
+   "566558": "Oct-Apr",
+   "566575": "Oct-Apr",
+   "563737": "Oct-Apr",
+   "563481": "Oct-Apr",
+   "567065": "Oct-Apr",
+   "566907": "Oct-Apr",
+   "563550": "Oct-Apr",
+   "563389": "Oct-Apr",
+   "568438": "Oct-Apr",
+   "563626": "Oct-Apr",
+   "568677": "Oct-Apr",
+   "569426": "Oct-Apr",
+   "569377": "Oct-Apr",
+   "563293": "Oct-Apr",
+   "563295": "Oct-Apr"
+  },
+  "plates": [
+   {
+    "title": "Trounson Kauri Park",
+    "text": "This small forest south of Waipoua was saved from the loggers more than a hundred years ago. Kauri drop their lower branches as they grow, so the trunk is bare for a long way up. Whole gardens of other plants live in the crown."
+   },
+   {
+    "title": "Cathedral Grove, Waipoua",
+    "text": "A few big kauri stand close together on the way to the tree called Yakas. The ground below is soft and full of fine roots. Look up which Waipoua walks are open before you drive, as they change with the boardwalk work."
+   },
+   {
+    "title": "The Watchman, Karekare",
+    "text": "This rock stands at the back of Karekare beach, west of Auckland. The sand is black because it holds iron from old volcanoes. The surf here is strong, and so is the wind in winter."
+   },
+   {
+    "title": "A stream in Puketi",
+    "text": "Puketi Forest lies inland from the Bay of Islands and has some of the best kauri in Northland. Several tracks have been closed for good to protect the trees. The streams run clear over flat rock between tree ferns."
+   }
+  ],
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Agathis_australis_bark_Waiau_Kauri_Grove_Coromandel.JPG/1920px-Agathis_australis_bark_Waiau_Kauri_Grove_Coromandel.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Agathis_australis_bark_Waiau_Kauri_Grove_Coromandel.JPG",
+    "title": "Agathis australis bark Waiau Kauri Grove Coromandel",
+    "file_title": "File:Agathis australis bark Waiau Kauri Grove Coromandel.JPG",
+    "author": "MurielBendel",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 1936,
+    "h": 2592,
+    "caption": "Kauri bark, Coromandel, New Zealand"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Lighthouse_at_Cape_Brett.jpg/1920px-Lighthouse_at_Cape_Brett.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lighthouse_at_Cape_Brett.jpg",
+    "title": "Lighthouse at Cape Brett",
+    "file_title": "File:Lighthouse at Cape Brett.jpg",
+    "author": "Pseudopanax at English Wikipedia",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "w": 4896,
+    "h": 3264,
+    "caption": "Cape Brett lighthouse, New Zealand"
+   },
+   "ch1_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Puketi_Forest.jpg/1920px-Puketi_Forest.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Puketi_Forest.jpg",
+    "title": "Puketi Forest",
+    "file_title": "File:Puketi Forest.jpg",
+    "author": "ShakyIsles",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3024,
+    "h": 4032,
+    "caption": "Waipapa River Track, New Zealand"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Whangarei_Falls_dfs.jpg/1920px-Whangarei_Falls_dfs.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Whangarei_Falls_dfs.jpg",
+    "title": "Whangarei Falls dfs",
+    "file_title": "File:Whangarei Falls dfs.jpg",
+    "author": "GingerChicken34",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3456,
+    "h": 4608,
+    "caption": "Whangārei Falls, New Zealand"
+   },
+   "ch2_b": null,
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Isla_Gran_Barerra_10.jpg/1920px-Isla_Gran_Barerra_10.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Isla_Gran_Barerra_10.jpg",
+    "title": "Isla Gran Barerra 10",
+    "file_title": "File:Isla Gran Barerra 10.jpg",
+    "author": "LBM1948",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3767,
+    "h": 2317,
+    "caption": "Port Fitzroy, Great Barrier Island, New Zealand"
+   },
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Matiatia_track_1.jpg/1920px-Matiatia_track_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Matiatia_track_1.jpg",
+    "title": "Matiatia track 1",
+    "file_title": "File:Matiatia track 1.jpg",
+    "author": "Tahatai",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 4032,
+    "h": 3024,
+    "caption": "The coast at Matiatia, Waiheke, New Zealand"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Kitekite_Falls%2C_Piha_%282013%29_01.jpg/1920px-Kitekite_Falls%2C_Piha_%282013%29_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kitekite_Falls,_Piha_(2013)_01.jpg",
+    "title": "Kitekite Falls, Piha (2013) 01",
+    "file_title": "File:Kitekite Falls, Piha (2013) 01.jpg",
+    "author": "russellstreet",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 3744,
+    "h": 5616,
+    "caption": "Kitekite Falls, Piha, New Zealand"
+   },
+   "ch4_b": null,
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Kauri_trees_in_Trounson_park.jpg/1920px-Kauri_trees_in_Trounson_park.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kauri_trees_in_Trounson_park.jpg",
+    "title": "Kauri trees in Trounson park",
+    "file_title": "File:Kauri trees in Trounson park.jpg",
+    "author": "Sylvain Machefert / Symac",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3264,
+    "h": 2448,
+    "caption": "Kauri in Trounson Kauri Park, New Zealand"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Cathedral_Grove_in_Waipoua_Forest.jpg/1920px-Cathedral_Grove_in_Waipoua_Forest.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cathedral_Grove_in_Waipoua_Forest.jpg",
+    "title": "Cathedral Grove in Waipoua Forest",
+    "file_title": "File:Cathedral Grove in Waipoua Forest.jpg",
+    "author": "Pseudopanax at English Wikipedia",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "w": 3264,
+    "h": 4896,
+    "caption": "Cathedral Grove, Waipoua Forest, New Zealand"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/The_Watchman%2C_Waitakere_Ranges.jpg/1920px-The_Watchman%2C_Waitakere_Ranges.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Watchman,_Waitakere_Ranges.jpg",
+    "title": "The Watchman, Waitakere Ranges",
+    "file_title": "File:The Watchman, Waitakere Ranges.jpg",
+    "author": "russellstreet",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 5616,
+    "h": 3744,
+    "caption": "The Watchman at Karekare, New Zealand"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Pukatea_Stream.jpg/1920px-Pukatea_Stream.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pukatea_Stream.jpg",
+    "title": "Pukatea Stream",
+    "file_title": "File:Pukatea Stream.jpg",
+    "author": "ShakyIsles",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3024,
+    "h": 4032,
+    "caption": "Pukatea Stream, Puketi Forest, New Zealand"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Kauri_Stump%2C_Piha.jpg/1920px-Kauri_Stump%2C_Piha.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kauri_Stump,_Piha.jpg",
+    "title": "Kauri Stump, Piha",
+    "file_title": "File:Kauri Stump, Piha.jpg",
+    "author": "russellstreet",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 5616,
+    "h": 3744,
+    "caption": "An old kauri stump near Piha, New Zealand"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mt_Lion.JPG/1920px-Mt_Lion.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Mt_Lion.JPG",
+    "title": "Mt Lion",
+    "file_title": "File:Mt Lion.JPG",
+    "author": "Follash",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1728,
+    "caption": "Whangārei Heads from Mount Manaia, New Zealand"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Auckland_Centennial_Park%2C_New_Zealand_%285%29.JPG/1920px-Auckland_Centennial_Park%2C_New_Zealand_%285%29.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Auckland_Centennial_Park,_New_Zealand_(5).JPG",
+    "title": "Auckland Centennial Park, New Zealand (5)",
+    "file_title": "File:Auckland Centennial Park, New Zealand (5).JPG",
+    "author": "Michal Klajban",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3000,
+    "h": 4000,
+    "caption": "The west coast near Piha, New Zealand"
+   }
+  }
+ },
+ "canyons-europe-limestone": {
+  "ed_h": "Green water under white cliffs",
+  "editor": [
+   "The Verdon comes down from the Alps and cuts through a plateau of pale limestone in the south of France. In places the walls stand about 700 m above the water. Fine dust in the river gives it a green colour, which is where the word on the cover comes from.",
+   "Only one mapped route ends at the main gorge: the long path from Saint-Raphaël to Rougon. The rest are in the hills round about, from the red Daluis gorge to the bare top of Lure. The classic gorge walks are on the trips page."
+  ],
+  "chapters": [
+   {
+    "title": "The Upper Verdon",
+    "dek": "High pasture and larch near Thorame, above the source of the gorge."
+   },
+   {
+    "title": "Annot and the Var",
+    "dek": "Sandstone blocks, steep villages and the red rock of Daluis."
+   },
+   {
+    "title": "Digne to Lure",
+    "dek": "Napoleon's road, dry hills and a long bald mountain."
+   },
+   {
+    "title": "From the sea to the gorge",
+    "dek": "Out of the red Estérel and over the hills behind Grasse to Rougon."
+   }
+  ],
+  "itins": [
+   [
+    "On foot · 1 day",
+    "Sentier Blanc-Martel",
+    "About 15 km from La Maline towards Point Sublime, with ladders and dark tunnels. The last part has been shut since August 2026 after a rockfall, and a marked way round is in use.",
+    "April to June, September and October"
+   ],
+   [
+    "On the water · half a day",
+    "Lac de Sainte-Croix",
+    "Hire a canoe or a pedal boat at the bridge and go up between the first cliffs. Mornings are calm.",
+    "May to September"
+   ],
+   [
+    "By road · 1 day",
+    "Route des Crêtes",
+    "A loop of viewpoints from La Palud. Griffon vultures fly close to the rim, and often below you.",
+    "April to October"
+   ],
+   [
+    "On foot · half a day",
+    "Point Sublime de Daluis",
+    "An easy marked path of about two hours to a balcony over dark red cliffs and the Var.",
+    "April to October"
+   ]
+  ],
+  "culture": [
+   [
+    "The first to go through",
+    "In 1905 Édouard-Alfred Martel led the first full trip down the gorge. The best known path carries his name."
+   ],
+   [
+    "Vultures brought back",
+    "Twelve griffon vultures were set free at Verdon in October 1999. There are now several hundred pairs in the region."
+   ],
+   [
+    "The drowned village",
+    "Les Salles was pulled down in the 1970s before the dam filled the valley. A new village of the same name stands higher up."
+   ],
+   [
+    "Monks of stone",
+    "At Les Mées a row of tall rocks looks like men in hoods. The story says Saint Donat turned monks to stone for falling in love."
+   ]
+  ],
+  "rules": [
+   [
+    "Watch the river level",
+    "Power stations upstream let water go without warning. Do not stop on gravel banks or cross where the signs say no."
+   ],
+   [
+    "Carry a torch",
+    "The tunnels on the Blanc-Martel are long, wet and dark. A phone light is not enough."
+   ],
+   [
+    "Take all your water",
+    "There is no tap in the gorge. Carry two and a half litres, and more in July."
+   ],
+   [
+    "Look up fire closures",
+    "In summer whole forests are shut on days of strong wind. The map is renewed each evening."
+   ],
+   [
+    "Mind your head",
+    "Climbers and goats knock down stones. Do not rest under a cliff."
+   ],
+   [
+    "Use the shuttle",
+    "From April to the end of October a bus joins both ends of the gorge walk on many days. Check the dates and book a seat."
+   ]
+  ],
+  "meta": {
+   "kpis": [
+    [
+     "700 m",
+     "highest walls above the Verdon, about"
+    ],
+    [
+     "1905",
+     "first full trip through the gorge"
+    ],
+    [
+     "1999",
+     "griffon vultures came back"
+    ],
+    [
+     "April to October",
+     "walking season"
+    ]
+   ],
+   "seasons": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0
+   ],
+   "back_h": "White limestone.<br>Green river below.",
+   "back_s": "Gorges, hill paths and high pasture in Provence, France.",
+   "sos": [
+    [
+     "112",
+     "Any emergency"
+    ],
+    [
+     "15",
+     "Ambulance"
+    ],
+    [
+     "18",
+     "Fire and rescue"
+    ]
+   ]
+  },
+  "cover": {
+   "head": "Green water between high cliffs",
+   "deck": "The Verdon gorge, and the hills from the Estérel to the Montagne de Lure."
+  },
+  "drop": [
+   1953335
+  ],
+  "names": {
+   "1918842": "Round Thorame",
+   "1953778": "Le Cheval Blanc",
+   "2044253": "Coteau de la Tour",
+   "2044145": "Plaines and Moriez",
+   "2050769": "Ravin de la Lare",
+   "2050760": "Mont Saint-Honorat",
+   "1918732": "Vallée de la Vaïre",
+   "2047246": "Annot Loop",
+   "1953800": "Pas de Belon",
+   "2047455": "Vauclause Trail",
+   "1918619": "Route Napoléon",
+   "1918839": "Tour of the Montagne de Lure",
+   "2040552": "GR 406, Digne",
+   "2036502": "Chemin des Platrières",
+   "1916517": "Saint-Raphaël to Rougon",
+   "1916858": "Sentier des Huit Vallées",
+   "2050386": "Sentier de la Siagne"
+  },
+  "groups": [
+   [
+    1918842,
+    1953778,
+    2044145,
+    "Col de Séoune"
+   ],
+   [
+    2050760,
+    1918732,
+    2047246,
+    1953800,
+    2047455,
+    2050769
+   ],
+   [
+    1918619,
+    1918839,
+    2040552,
+    2036502,
+    2044253
+   ],
+   [
+    1916517,
+    1916858,
+    2050386,
+    "Col de la Cornille"
+   ]
+  ],
+  "months": {
+   "1953778": "Jun-Oct",
+   "2050760": "Jun-Oct",
+   "1953800": "Jun-Oct",
+   "1918842": "Jun-Oct",
+   "2047455": "Jun-Oct",
+   "2044145": "Apr-Jun, Sep-Oct",
+   "1918732": "Apr-Jun, Sep-Oct",
+   "2047246": "Apr-Jun, Sep-Oct",
+   "2050769": "Apr-Jun, Sep-Oct",
+   "1918619": "Apr-Jun, Sep-Oct",
+   "1918839": "Apr-Jun, Sep-Oct",
+   "2040552": "Apr-Jun, Sep-Oct",
+   "2036502": "Apr-Jun, Sep-Oct",
+   "2044253": "Apr-Jun, Sep-Oct",
+   "1916517": "Apr-Jun, Sep-Oct",
+   "1916858": "Apr-Jun, Sep-Oct",
+   "2050386": "Apr-Jun, Sep-Oct"
+  },
+  "plates": [
+   {
+    "title": "Cirque de Vaumale",
+    "text": "The road on the south side of the gorge climbs to this wide bowl above the river. The water below is on its way to the lake of Sainte-Croix. Stop only at the marked places, as the road is narrow and busy in summer."
+   },
+   {
+    "title": "The red gorge of Daluis",
+    "text": "Here the Var has cut through dark red rock, much older than the pale limestone of the Verdon. The colour comes from iron in the stone. The road between Daluis and Guillaumes runs along the edge, partly through tunnels."
+   },
+   {
+    "title": "The Penitents of Les Mées",
+    "text": "This row of rocks stands beside the village of Les Mées, near the Durance. They are made of old river stones stuck together, and rain has worn them into columns. Pieces do fall, so check which paths below are open."
+   },
+   {
+    "title": "The Couloir Samson",
+    "text": "From Point Sublime near Rougon you look into the mouth of the main gorge. The Verdon leaves the open valley and slips between two walls. The viewpoint is a short walk from the car park."
+   }
+  ],
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Rougon_Gorges_du_Verdon_Point_Sublime_05.jpg/1920px-Rougon_Gorges_du_Verdon_Point_Sublime_05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rougon_Gorges_du_Verdon_Point_Sublime_05.jpg",
+    "title": "Rougon Gorges du Verdon Point Sublime 05",
+    "file_title": "File:Rougon Gorges du Verdon Point Sublime 05.jpg",
+    "author": "Zairon",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3888,
+    "h": 5184,
+    "caption": "Cliffs near Point Sublime, Rougon, France"
+   },
+   "ch1_a": null,
+   "ch1_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Castellane_Lac_de_Castillon_08.jpg/1920px-Castellane_Lac_de_Castillon_08.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Castellane_Lac_de_Castillon_08.jpg",
+    "title": "Castellane Lac de Castillon 08",
+    "file_title": "File:Castellane Lac de Castillon 08.jpg",
+    "author": "Zairon",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5139,
+    "h": 3444,
+    "caption": "Lac de Castillon on the Verdon, France"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Entrevaux_-_Vue_d%27ensemble.JPG/1920px-Entrevaux_-_Vue_d%27ensemble.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Entrevaux_-_Vue_d%27ensemble.JPG",
+    "title": "Entrevaux - Vue d'ensemble",
+    "file_title": "File:Entrevaux - Vue d'ensemble.JPG",
+    "author": "MOSSOT",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3648,
+    "h": 2736,
+    "caption": "The citadel of Entrevaux above the Var, France"
+   },
+   "ch2_b": null,
+   "ch3_a": null,
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Lure_Jabron_21-24mod.jpg/1920px-Lure_Jabron_21-24mod.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lure_Jabron_21-24mod.jpg",
+    "title": "Lure Jabron 21-24mod",
+    "file_title": "File:Lure Jabron 21-24mod.jpg",
+    "author": "JYB Devot",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5921,
+    "h": 1737,
+    "caption": "The Montagne de Lure, France"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Calanque_du_Petit_Canereit-Massif_de_l%27Esterel.jpg/1920px-Calanque_du_Petit_Canereit-Massif_de_l%27Esterel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Calanque_du_Petit_Canereit-Massif_de_l%27Esterel.jpg",
+    "title": "Calanque du Petit Canereit-Massif de l'Esterel",
+    "file_title": "File:Calanque du Petit Canereit-Massif de l'Esterel.jpg",
+    "author": "Tobi 87",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 6225,
+    "h": 3502,
+    "caption": "The coast of the Estérel, France"
+   },
+   "ch4_b": null,
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Aiguines_Gorges_du_Verdon_Cirque_de_Vaumale_01.jpg/1920px-Aiguines_Gorges_du_Verdon_Cirque_de_Vaumale_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aiguines_Gorges_du_Verdon_Cirque_de_Vaumale_01.jpg",
+    "title": "Aiguines Gorges du Verdon Cirque de Vaumale 01",
+    "file_title": "File:Aiguines Gorges du Verdon Cirque de Vaumale 01.jpg",
+    "author": "Zairon",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5034,
+    "h": 3353,
+    "caption": "The Verdon from the Cirque de Vaumale, France"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Guillaumes_Gorges_de_Daluis_03.jpg/1920px-Guillaumes_Gorges_de_Daluis_03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Guillaumes_Gorges_de_Daluis_03.jpg",
+    "title": "Guillaumes Gorges de Daluis 03",
+    "file_title": "File:Guillaumes Gorges de Daluis 03.jpg",
+    "author": "Zairon",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3784,
+    "h": 5108,
+    "caption": "The Daluis gorge, France"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Les_M%C3%A9es_P%C3%A9nitents_de_M%C3%A9es_11.jpg/1920px-Les_M%C3%A9es_P%C3%A9nitents_de_M%C3%A9es_11.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Les_M%C3%A9es_P%C3%A9nitents_de_M%C3%A9es_11.jpg",
+    "title": "Les Mées Pénitents de Mées 11",
+    "file_title": "File:Les Mées Pénitents de Mées 11.jpg",
+    "author": "Zairon",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5178,
+    "h": 3491,
+    "caption": "The Penitents of Les Mées, France"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Rougon_Gorges_du_Verdon_Point_Sublime_04.jpg/1920px-Rougon_Gorges_du_Verdon_Point_Sublime_04.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rougon_Gorges_du_Verdon_Point_Sublime_04.jpg",
+    "title": "Rougon Gorges du Verdon Point Sublime 04",
+    "file_title": "File:Rougon Gorges du Verdon Point Sublime 04.jpg",
+    "author": "Zairon",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3460,
+    "h": 4892,
+    "caption": "The Verdon gorge from Point Sublime, France"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Aiguines_Gorges_du_Verdon_Vue_du_Lac_de_Sainte-Croix_06.jpg/1920px-Aiguines_Gorges_du_Verdon_Vue_du_Lac_de_Sainte-Croix_06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aiguines_Gorges_du_Verdon_Vue_du_Lac_de_Sainte-Croix_06.jpg",
+    "title": "Aiguines Gorges du Verdon Vue du Lac de Sainte-Croix 06",
+    "file_title": "File:Aiguines Gorges du Verdon Vue du Lac de Sainte-Croix 06.jpg",
+    "author": "Zairon",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5178,
+    "h": 3642,
+    "caption": "Lac de Sainte-Croix, France"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Monjoie_sur_une_draille_dans_la_montagne_de_Lure.jpg/1920px-Monjoie_sur_une_draille_dans_la_montagne_de_Lure.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Monjoie_sur_une_draille_dans_la_montagne_de_Lure.jpg",
+    "title": "Monjoie sur une draille dans la montagne de Lure",
+    "file_title": "File:Monjoie sur une draille dans la montagne de Lure.jpg",
+    "author": "Wolf Gang",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2816,
+    "h": 2112,
+    "caption": "On the Montagne de Lure, France"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Lure_Vue_du_Ventoux_du_sommet.jpg/1920px-Lure_Vue_du_Ventoux_du_sommet.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lure_Vue_du_Ventoux_du_sommet.jpg",
+    "title": "Lure Vue du Ventoux du sommet",
+    "file_title": "File:Lure Vue du Ventoux du sommet.jpg",
+    "author": "Wolf Gang",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2736,
+    "h": 3648,
+    "caption": "Mont Ventoux seen from Lure, France"
    }
   }
  }

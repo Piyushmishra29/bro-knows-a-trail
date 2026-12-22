@@ -184,7 +184,7 @@ def render_wave2_cover(m, slug, cov_lp, cov_im, cov_pm, url):
 
     if mode == "vint" and cov_pm and cov_lp and os.path.exists(cov_lp):
         vc = m["vint"]
-        colour = smart_sky_colour(cov_im, vc["colour"])
+        colour = tuple(vc["colour"]) if vc.get("fixed") else smart_sky_colour(cov_im, vc["colour"])  # fixed: chosen by eye
         fn = onecover.vint(
             vc["word"], vc["font"], colour, vc.get("wy", 29),
             vc["kicker"], vc["head"], vc["deck"],
@@ -224,7 +224,7 @@ def render_wave2_cover(m, slug, cov_lp, cov_im, cov_pm, url):
         f'<li><b>{safe_esc(ch[0] if len(ch[0]) <= 32 else ch[0][:33].rsplit(" ", 1)[0].rstrip(" ,&"))}</b> <span style="color:#E6DCC2">p.&nbsp;{5 + i}</span></li>'
         for i, ch in enumerate(m["chapters"][:4])
     )
-    k_deck = f'{m["kpis"][0][0]} {m["kpis"][0][1]} · {m["kpis"][3][0]}'
+    k_deck = f'{m["kpis"][0][0]} {m["kpis"][0][1]} · {(m["kpis"][3:] or m["kpis"][-1:])[0][0]}'
     parts = [
         f'<img class="s-bg" src="{cov_u}">' if cov_u else "",
         '<div class="s-scrim top"></div><div class="s-scrim bottom"></div>',
