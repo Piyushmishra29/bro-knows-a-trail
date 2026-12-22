@@ -44958,7 +44958,7 @@
    [
     "On foot · 2 hours",
     "Te Matua Ngahere",
-    "The stoutest kauri, more than 16 m round. These walks and the Four Sisters shut in March 2026 for new boardwalks, and DOC now lists them as open again.",
+    "The stoutest kauri, more than 16 m round. The walks to it and to the Four Sisters reopened in November 2026 as Rākau Rangatira, with a new 1.5 km loop. Look up the opening hours with DOC first.",
     "October to April"
    ],
    [
@@ -45073,9 +45073,10 @@
    "deck": "Northland, the Hauraki Gulf, Coromandel and the Waitākere Ranges."
   },
   "drop": [
-   567341,
    563488,
-   568439
+   567341,
+   568439,
+   569426
   ],
   "names": {
    "566558": "Waima Main Range",
@@ -45089,7 +45090,6 @@
    "568438": "Coast to Coast, Waiheke Island",
    "563626": "Aotea Track, Great Barrier Island",
    "568677": "Tokatea Forest",
-   "569426": "Matamataharakeke Walk",
    "569377": "Eastern Coromandel Track",
    "563293": "Hillary Trail",
    "563295": "Hillary Trail, from the Bus"
@@ -45114,7 +45114,6 @@
     568438,
     563626,
     568677,
-    569426,
     569377
    ],
    [
@@ -46247,7 +46246,9 @@
    "Catarata de Chinata": "Chinata waterfall",
    "Catarata Cristal": "Cristal waterfall",
    "Catarata Medio Cerro": "Medio Cerro waterfall",
-   "Calla Calla": "Calla Calla pass"
+   "Calla Calla": "Calla Calla pass",
+   "490572": "Levanto Hill Trails",
+   "488868": "Leymebamba South Trails"
   },
   "months": {
    "489048": "May-Sep",
@@ -46415,28 +46416,28 @@
     "caption": "The walls of Kuelap"
    },
    "ch4_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2805%29.jpg/1920px-L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2805%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:L%C3%A1mud,_Pueblo_de_los_Muertos,_2023_(05).jpg",
-    "title": "Lámud, Pueblo de los Muertos, 2023 (05)",
-    "file_title": "File:Lámud, Pueblo de los Muertos, 2023 (05).jpg",
-    "author": "Draceane",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Revash_Chachapoyas.jpg/1920px-Revash_Chachapoyas.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Revash_Chachapoyas.jpg",
+    "title": "Revash Chachapoyas",
+    "file_title": "File:Revash Chachapoyas.jpg",
+    "author": "EnriqueGuia",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 6960,
-    "h": 4640,
-    "caption": "Canyon near Lámud"
+    "w": 3872,
+    "h": 2592,
+    "caption": "The tombs at Revash, on the way to Leymebamba"
    },
    "ch4_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2812%29.jpg/1920px-L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2812%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:L%C3%A1mud,_Pueblo_de_los_Muertos,_2023_(12).jpg",
-    "title": "Lámud, Pueblo de los Muertos, 2023 (12)",
-    "file_title": "File:Lámud, Pueblo de los Muertos, 2023 (12).jpg",
-    "author": "Draceane",
-    "license": "CC BY-SA 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/RevashPrincipal_%2814%29.jpg/1920px-RevashPrincipal_%2814%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:RevashPrincipal_(14).jpg",
+    "title": "RevashPrincipal (14)",
+    "file_title": "File:RevashPrincipal (14).jpg",
+    "author": "BluesyPete",
+    "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
-    "w": 3093,
-    "h": 4639,
-    "caption": "An orchid near Lámud"
+    "w": 3072,
+    "h": 2304,
+    "caption": "A painted tomb at Revash"
    },
    "hero_1": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Caraj%C3%ADa.jpg/1920px-Caraj%C3%ADa.jpg",
@@ -46487,16 +46488,16 @@
     "caption": "A house with stone diamonds, Kuelap"
    },
    "notes": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2814%29.jpg/1920px-L%C3%A1mud%2C_Pueblo_de_los_Muertos%2C_2023_%2814%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:L%C3%A1mud,_Pueblo_de_los_Muertos,_2023_(14).jpg",
-    "title": "Lámud, Pueblo de los Muertos, 2023 (14)",
-    "file_title": "File:Lámud, Pueblo de los Muertos, 2023 (14).jpg",
-    "author": "Draceane",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Huaylla_Belen_143-145mod.jpg/1920px-Huaylla_Belen_143-145mod.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Huaylla_Belen_143-145mod.jpg",
+    "title": "Huaylla Belen 143-145mod",
+    "file_title": "File:Huaylla Belen 143-145mod.jpg",
+    "author": "JYB Devot",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 6960,
-    "h": 4640,
-    "caption": "Fields above the Utcubamba"
+    "w": 3839,
+    "h": 2191,
+    "caption": "The river bends in Huaylla Belén"
    },
    "go": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cam%C3%AD_d%27acc%C3%A9s_a_Kuelap.jpg/1920px-Cam%C3%AD_d%27acc%C3%A9s_a_Kuelap.jpg",
@@ -46521,138 +46522,149 @@
     "w": 4640,
     "h": 6960,
     "caption": "The cliffs at Karajía"
-   }
+   },
+   "numbers": null
   }
  },
  "ruins-scotland-castles": {
-  "ed_h": "Broken walls and empty glens",
+  "ed_h": "Roofless walls beside the loch",
   "editor": [
-   "Many castles in the Highlands were burned, blown up or simply left to the rain. People left too. In the 1700s and 1800s landlords cleared families from the glens to make room for sheep, and by 1850 many farms along Loch Tay stood empty.",
-   "These are mainly walking routes that pass old places on the way. The Great Glen Way starts near Inverlochy Castle, and a path in Glen Coe leads to the Lost Valley. The best-known cleared villages, such as Rosal, lie further north than this book goes."
+   "In Scotland a ruin is often just there beside the path. You come round a bend and see a tower with no roof and grass on the floor. Some castles were blown up or struck by lightning. Many small villages were emptied by landlords who wanted the land for sheep.",
+   "The routes here start around Glen Coe and Loch Awe, then spread to Perthshire, Kintail and the coast of East Lothian. They are mostly hill paths and long-distance trails, and only a few lead to a castle door. The ruins are close by, and the pages say where."
   ],
   "chapters": [
    {
-    "title": "Kintail",
-    "dek": "High passes and a tall waterfall, a short drive from the castle of Eilean Donan."
+    "title": "Glen Coe and the Great Glen",
+    "dek": "Steep glens, Ben Nevis and the long line of lochs to Inverness."
    },
    {
-    "title": "Lochaber and Loch Ness",
-    "dek": "Glen Coe, Ben Nevis and the long line of lochs that runs from sea to sea."
+    "title": "Loch Awe to Loch Lomond",
+    "dek": "Kilchurn on its low shore, Ben Lui and the Cowal hills."
    },
    {
-    "title": "Loch Tay to Lothian",
-    "dek": "Farm ruins under Ben Lawers, old cattle country in Perthshire and castles by the Forth."
+    "title": "Perthshire and the Angus glens",
+    "dek": "Big lochs, forest paths and the round trail of the Cateran raiders."
    },
    {
-    "title": "Loch Lomond and Argyll",
-    "dek": "Sea lochs, forest paths and Kilchurn Castle at the head of Loch Awe."
+    "title": "Kintail, Cairngorms and coast",
+    "dek": "A tall waterfall in the west, and red castles above the sea in the east."
    }
   ],
   "plates": [
    {
-    "title": "The Lost Valley",
-    "text": "Coire Gabhail hangs above Glen Coe behind a pile of huge fallen rocks. The MacDonalds are said to have hidden cattle here. In February 1692 soldiers killed about 38 of the clan in the glen, and some who escaped found shelter in this valley."
+    "title": "Kilchurn Castle",
+    "text": "This is the inside in 2018. Since then, repairs have kept it closed, and you can only walk round the outside. The Campbells of Glenorchy built it by Loch Awe in the mid-1400s. The path there floods when the loch is high."
    },
    {
-    "title": "Steall Falls",
-    "text": "The path from the end of the Glen Nevis road goes through a narrow gorge and comes out in a flat green meadow. The waterfall comes down the far side. The gorge path is rough and has steep drops, so take care with children and in the wet."
+    "title": "Glen Coe",
+    "text": "On 13 February 1692 soldiers killed about 38 of the MacDonalds who had given them shelter here. Others died in the snow. The rough path to Coire Gabhail climbs to a high valley where the clan is said to have hidden its cattle."
    },
    {
     "title": "Urquhart Castle",
-    "text": "The ruin stands on a point above Loch Ness. The last soldiers are said to have blown up the gatehouse when they left in 1692. Part of the tall Grant Tower fell in a storm in 1715, and you can still climb what is left of it."
+    "text": "The ruin stands on a point in Loch Ness, close to the Great Glen Way. Government troops left in 1692, and it is said that they blew up the gatehouse. Part of the tower fell in a storm in 1715. There is a ticket to go in."
    },
    {
-    "title": "Inverlochy Castle",
-    "text": "The Comyn family built this castle beside the River Lochy, near Fort William, in the 1200s. Four round towers stand at the corners of a square. Parts have been fenced off for stone checks, so look up the latest access before you go."
+    "title": "Tantallon Castle",
+    "text": "These broken walls look out to the Bass Rock. On the land side, one great wall of red stone cuts off the cliff top. The castle is near North Berwick and has opened from April to September. Parts were closed for repairs."
    }
   ],
   "itins": [
    [
-    "Short climb · half day",
-    "Into the Lost Valley",
-    "Cross the River Coe and climb through the trees and boulders to the flat floor of Coire Gabhail. It is steep and rocky, so allow three hours or more.",
-    "May to September"
+    "Glen · half a day",
+    "Coire Gabhail, Glen Coe",
+    "A short, rough climb over rocks and a stream to the hidden valley. Turn back if the water is high.",
+    "April to October"
    ],
    [
     "Long walk · 5 to 7 days",
     "The Great Glen Way",
-    "Walk from Fort William to Inverness beside canals and lochs. The path passes near Inverlochy, Invergarry and Urquhart castles.",
-    "May to September"
+    "About 125 km from Fort William to Inverness. It passes near the ruins of Inverlochy, Invergarry and Urquhart.",
+    "April to October"
    ],
    [
-    "Waterfall · 1 day",
-    "Falls of Glomach",
-    "Walk over the pass from Morvich to a waterfall with a single drop of 113 metres. Go back the same way, and stay well away from the wet edge.",
-    "May to September"
+    "Castle · half a day",
+    "Kilchurn near Dalmally",
+    "Park by the A85, walk under the railway bridge and go round the outside of the castle. Bring boots after rain.",
+    "March to October"
    ],
    [
-    "Cattle country · 5 days",
-    "The Cateran Trail",
-    "This circle of about 103 km starts in Blairgowrie. It is named after the cattle thieves who once raided these glens.",
-    "May to September"
+    "Tower · half a day",
+    "Dun Telve and Glenelg",
+    "See a stone tower from the Iron Age, still 10 m high on one side. Its neighbour Dun Troddan is a short walk away.",
+    "April to October"
    ]
   ],
   "culture": [
    [
-    "Kilchurn from outside",
-    "The Campbells built Kilchurn in the mid-1400s. It is closed inside for repairs, but you can walk up to it and round the outside."
+    "The Clearances",
+    "From about 1750 to 1860, landlords moved many thousands of Highland people off their farms, often to make room for sheep."
    ],
    [
-    "Castle Stalker",
-    "The tower on its small island near Appin is a private home. Small boat tours run on some days from spring to autumn, and you must book."
+    "Inverlochy Castle",
+    "The old castle by Fort William was built around 1280. It has a round tower at each corner."
    ],
    [
-    "Summer huts",
-    "Families once took their cattle to high pastures and lived in small huts called shielings. Traces of them remain on the slopes of Ben Lawers."
+    "Rob Roy and the Caterans",
+    "The Cateran Trail is named after bands of cattle raiders. The Rob Roy Way is named after the outlaw Rob Roy MacGregor."
    ],
    [
-    "Eilean Donan",
-    "Warships ruined this castle in 1719. What you see today was rebuilt between 1912 and 1932."
+    "Bealach, coire, dun",
+    "In Gaelic a bealach is a pass, a coire is a bowl in the hills, and a dun is a fort."
    ]
   ],
   "rules": [
    [
-    "Do not climb the walls",
-    "Old mortar gives way without warning. Obey the fences, as stone does fall."
+    "Your right to walk",
+    "You may walk on most land in Scotland if you do no harm. Leave gates as you find them and keep dogs under control."
    ],
    [
-    "Read a mountain forecast",
-    "Wind and cloud arrive fast. Take a paper map and compass, and know how to use them."
+    "Stalking",
+    "Deer are shot on many hills, most of all from July to October. Check the Heading for the Scottish Hills page."
    ],
    [
-    "Ask about deer stalking",
-    "From July to 20 October, check for stalking on the hills before you set out."
+    "Camping by Loch Lomond",
+    "From March to September some loch shores need a camping permit. Book it online before you go."
    ],
    [
-    "Camp with care",
-    "Wild camping is allowed in many places. Beside parts of Loch Lomond you need a permit from March to September."
+    "Loose stone",
+    "Do not climb on walls. A closed gate or fence at a castle usually means that stones have been falling."
    ],
    [
-    "Leave ruins as they are",
-    "An empty house was somebody's home. Do not move stones or light a fire inside."
+    "Winter comes early",
+    "Snow and ice can lie on the high paths from October to May. You need an ice axe, crampons and practice."
    ],
    [
-    "Keep dogs on a lead",
-    "There are lambs and nesting birds in spring and early summer."
+    "Midges",
+    "Small biting flies come out on still, damp days from May to September. Bring a head net and long sleeves."
    ]
   ],
   "drop": [
-   689511,
-   694170,
-   691364,
-   695737
+   "The Sneck",
+   "Cairn",
+   "Bealach Ile Coire",
+   "Bealach Beag",
+   "Bealach an Aoghlain",
+   "Bealach Coire Ghàidheil",
+   "Bealach Coire Dhorrcail",
+   "Bealach a' Choire Odhair",
+   "Càrn a' Bhailg",
+   "Feadan na Cìche"
   ],
   "names": {
-   "689201": "Dorusduain and Falls of Glomach",
-   "692224": "Ben Lawers circuit",
-   "689985": "Ben Lui, north side",
-   "687377": "East Lothian core paths",
-   "691962": "Cort-ma Law",
+   "689201": "Dorusduain and Glomach",
+   "692224": "Ben Lawers Reserve Trails",
+   "689985": "Ben Lui North Side",
+   "687377": "East Lothian Core Paths",
+   "691962": "Cort Ma Law, Campsie Fells",
    "687651": "Ben Nevis trail",
    "689927": "Glen Loin loop",
    "689492": "Glencoe orbital path",
    "693271": "Weem forest trail",
-   "695969": "Loch Brandy trail"
+   "695969": "Loch Brandy trail",
+   "691364": "Drumochter Hills",
+   "689511": "Cow Hill and Glen Nevis",
+   "695737": "Lomond Hills Trails, Fife",
+   "694170": "Cairngorms South Side"
   },
   "months": {
    "689927": "May-Sep",
@@ -46672,57 +46684,52 @@
   },
   "groups": [
    [
-    689201,
-    "Bealach an Lapain",
-    "Bealach Coire Mhalagain",
-    "Bealach na Craoibhe",
-    "Bealach Choire a' Chait"
+    689492,
+    689511,
+    687651,
+    687134
    ],
    [
-    687134,
-    689492,
-    687651,
-    "Màm Choire Ghearraig",
-    "Bealach Fuar-chathaidh"
+    689985,
+    689927,
+    687205,
+    691962
    ],
    [
     687139,
-    687151,
     692224,
     693271,
-    695969,
-    687377
+    687151,
+    695969
    ],
    [
-    687205,
-    689927,
-    689985,
-    691962,
-    "Bealach Buidhe",
-    "Lairig Torran"
+    689201,
+    691364,
+    694170,
+    687377
    ]
   ],
   "cover": {
-   "head": "Castles, lochs and empty glens",
-   "deck": "Walks past ruined walls from Glen Coe and Loch Ness to the coast of East Lothian"
+   "head": "Ruined castles and quiet glens",
+   "deck": "Glen Coe, Loch Awe, Perthshire and East Lothian"
   },
   "meta": {
    "kpis": [
     [
+     "125 km",
+     "Great Glen Way"
+    ],
+    [
      "1692",
-     "Glencoe massacre"
+     "Glen Coe and Urquhart"
     ],
     [
-     "113 m",
-     "Falls of Glomach"
+     "10 m",
+     "Dun Telve still standing"
     ],
     [
-     "1719",
-     "Eilean Donan destroyed"
-    ],
-    [
-     "May–Sep",
-     "Best months"
+     "1692",
+     "the year of Glen Coe"
     ]
    ],
    "seasons": [
@@ -46732,15 +46739,15 @@
     1,
     2,
     2,
-    2,
-    2,
+    1,
+    1,
     2,
     1,
     0,
     0
    ],
-   "back_h": "Empty walls.<br>Still water.",
-   "back_s": "Ruined castles, quiet glens and loch-side paths in Scotland.",
+   "back_h": "No roof.<br>Open door.",
+   "back_s": "Castles, glens and long trails from Glen Coe to East Lothian.",
    "sos": [
     [
      "999",
@@ -46758,102 +46765,18 @@
   },
   "photos": {
    "editor": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/A_Misty_Coire_Gabhail%2C_Glencoe_-_geograph.org.uk_-_2427588.jpg/1920px-A_Misty_Coire_Gabhail%2C_Glencoe_-_geograph.org.uk_-_2427588.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:A_Misty_Coire_Gabhail,_Glencoe_-_geograph.org.uk_-_2427588.jpg",
-    "title": "A Misty Coire Gabhail, Glencoe - geograph.org.uk - 2427588",
-    "file_title": "File:A Misty Coire Gabhail, Glencoe - geograph.org.uk - 2427588.jpg",
-    "author": "wfmillar",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Inverlochy_Castle_-_geograph.org.uk_-_5360161.jpg/1920px-Inverlochy_Castle_-_geograph.org.uk_-_5360161.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Inverlochy_Castle_-_geograph.org.uk_-_5360161.jpg",
+    "title": "Inverlochy Castle - geograph.org.uk - 5360161",
+    "file_title": "File:Inverlochy Castle - geograph.org.uk - 5360161.jpg",
+    "author": "M J Richardson",
     "license": "CC BY-SA 2.0",
     "source": "Wikimedia Commons",
-    "w": 2916,
-    "h": 4080,
-    "caption": "Mist in Coire Gabhail, Glen Coe"
+    "w": 3264,
+    "h": 2448,
+    "caption": "A doorway at Inverlochy"
    },
    "ch1_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Eilean_Donan_Castle_-_geograph.org.uk_-_7764205.jpg/1920px-Eilean_Donan_Castle_-_geograph.org.uk_-_7764205.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Eilean_Donan_Castle_-_geograph.org.uk_-_7764205.jpg",
-    "title": "Eilean Donan Castle - geograph.org.uk - 7764205",
-    "file_title": "File:Eilean Donan Castle - geograph.org.uk - 7764205.jpg",
-    "author": "John Myers",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 5248,
-    "h": 2952,
-    "caption": "Eilean Donan castle"
-   },
-   "ch2_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/130707_Glen_Coe_from_east_C.jpg/1920px-130707_Glen_Coe_from_east_C.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:130707_Glen_Coe_from_east_C.jpg",
-    "title": "130707 Glen Coe from east C",
-    "file_title": "File:130707 Glen Coe from east C.jpg",
-    "author": "Dave souza",
-    "license": "CC BY-SA 3.0",
-    "source": "Wikimedia Commons",
-    "w": 3072,
-    "h": 1914,
-    "caption": "The old road into Glen Coe"
-   },
-   "ch3_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2011_Tantallon_Castle.JPG/1920px-2011_Tantallon_Castle.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:2011_Tantallon_Castle.JPG",
-    "title": "2011 Tantallon Castle",
-    "file_title": "File:2011 Tantallon Castle.JPG",
-    "author": "Dakotsmom229",
-    "license": "CC BY-SA 3.0",
-    "source": "Wikimedia Commons",
-    "w": 2272,
-    "h": 1704,
-    "caption": "Tantallon Castle, East Lothian"
-   },
-   "ch4_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/2018_07_17_Schottland_%2882%29.jpg/1920px-2018_07_17_Schottland_%2882%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:2018_07_17_Schottland_(82).jpg",
-    "title": "2018 07 17 Schottland (82)",
-    "file_title": "File:2018 07 17 Schottland (82).jpg",
-    "author": "Bewahrerderwerte",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 4000,
-    "h": 3000,
-    "caption": "Loch Awe near Kilchurn Castle"
-   },
-   "hero_1": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Coire_Gabhail%2C_The_Lost_Valley_-_geograph.org.uk_-_6818487.jpg/1920px-Coire_Gabhail%2C_The_Lost_Valley_-_geograph.org.uk_-_6818487.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Coire_Gabhail,_The_Lost_Valley_-_geograph.org.uk_-_6818487.jpg",
-    "title": "Coire Gabhail, The Lost Valley - geograph.org.uk - 6818487",
-    "file_title": "File:Coire Gabhail, The Lost Valley - geograph.org.uk - 6818487.jpg",
-    "author": "Scott Cormie",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 5184,
-    "h": 3888,
-    "caption": "The Lost Valley, Glen Coe"
-   },
-   "hero_2": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/An_Steall_-_The_Steall_Waterfall_-_geograph.org.uk_-_7309549.jpg/1920px-An_Steall_-_The_Steall_Waterfall_-_geograph.org.uk_-_7309549.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:An_Steall_-_The_Steall_Waterfall_-_geograph.org.uk_-_7309549.jpg",
-    "title": "An Steall - The Steall Waterfall - geograph.org.uk - 7309549",
-    "file_title": "File:An Steall - The Steall Waterfall - geograph.org.uk - 7309549.jpg",
-    "author": "Raibeart MacAoidh",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 3707,
-    "h": 5559,
-    "caption": "Steall Falls, Glen Nevis"
-   },
-   "hero_3": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/2018_07_11_Schottland_%2815%29.jpg/1920px-2018_07_11_Schottland_%2815%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:2018_07_11_Schottland_(15).jpg",
-    "title": "2018 07 11 Schottland (15)",
-    "file_title": "File:2018 07 11 Schottland (15).jpg",
-    "author": "Bewahrerderwerte",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 4000,
-    "h": 3000,
-    "caption": "Urquhart Castle on Loch Ness"
-   },
-   "hero_4": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Inverlochy_Castle_-_geograph.org.uk_-_5360156.jpg/1920px-Inverlochy_Castle_-_geograph.org.uk_-_5360156.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Inverlochy_Castle_-_geograph.org.uk_-_5360156.jpg",
     "title": "Inverlochy Castle - geograph.org.uk - 5360156",
@@ -46865,7 +46788,103 @@
     "h": 2448,
     "caption": "Inverlochy Castle"
    },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Argyll_and_Bute%2C_UK_-_panoramio_%2821%29.jpg/1920px-Argyll_and_Bute%2C_UK_-_panoramio_%2821%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Argyll_and_Bute,_UK_-_panoramio_(21).jpg",
+    "title": "Argyll and Bute, UK - panoramio (21)",
+    "file_title": "File:Argyll and Bute, UK - panoramio (21).jpg",
+    "author": "Mike Hudson",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3264,
+    "h": 2448,
+    "caption": "Castle Stalker"
+   },
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Finlarig_Castle_-_geograph.org.uk_-_1885751.jpg/1920px-Finlarig_Castle_-_geograph.org.uk_-_1885751.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Finlarig_Castle_-_geograph.org.uk_-_1885751.jpg",
+    "title": "Finlarig Castle - geograph.org.uk - 1885751",
+    "file_title": "File:Finlarig Castle - geograph.org.uk - 1885751.jpg",
+    "author": "Euan Nelson",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2560,
+    "h": 1920,
+    "caption": "Finlarig Castle, Killin"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Scotland_Falls_of_Glomach.jpg/1280px-Scotland_Falls_of_Glomach.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Scotland_Falls_of_Glomach.jpg",
+    "title": "Scotland Falls of Glomach",
+    "file_title": "File:Scotland Falls of Glomach.jpg",
+    "author": "Wojsyl",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 1920,
+    "h": 2560,
+    "caption": "Falls of Glomach"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/2018_07_17_Schottland_%2881%29.jpg/1920px-2018_07_17_Schottland_%2881%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2018_07_17_Schottland_(81).jpg",
+    "title": "2018 07 17 Schottland (81)",
+    "file_title": "File:2018 07 17 Schottland (81).jpg",
+    "author": "Bewahrerderwerte",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3000,
+    "h": 4000,
+    "caption": "Inside Kilchurn, 2018"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Coire_Gabhail_from_path_to_ridge.jpg/1920px-Coire_Gabhail_from_path_to_ridge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Coire_Gabhail_from_path_to_ridge.jpg",
+    "title": "Coire Gabhail from path to ridge",
+    "file_title": "File:Coire Gabhail from path to ridge.jpg",
+    "author": "dave souza",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1944,
+    "caption": "Coire Gabhail"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/2018_07_11_Schottland_%2815%29.jpg/1920px-2018_07_11_Schottland_%2815%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2018_07_11_Schottland_(15).jpg",
+    "title": "2018 07 11 Schottland (15)",
+    "file_title": "File:2018 07 11 Schottland (15).jpg",
+    "author": "Bewahrerderwerte",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Urquhart Castle"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/East_Lothian%2C_UK_-_panoramio_%2812%29.jpg/1920px-East_Lothian%2C_UK_-_panoramio_%2812%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:East_Lothian,_UK_-_panoramio_(12).jpg",
+    "title": "East Lothian, UK - panoramio (12)",
+    "file_title": "File:East Lothian, UK - panoramio (12).jpg",
+    "author": "Francisco Jose",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3264,
+    "h": 2448,
+    "caption": "Tantallon and the Bass Rock"
+   },
    "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Falls_of_Dochart_-_Beerdigungsst%C3%A4tte_des_Clans_MacNab_-_Braveheart-Athmo.jpg/1920px-Falls_of_Dochart_-_Beerdigungsst%C3%A4tte_des_Clans_MacNab_-_Braveheart-Athmo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Falls_of_Dochart_-_Beerdigungsst%C3%A4tte_des_Clans_MacNab_-_Braveheart-Athmo.jpg",
+    "title": "Falls of Dochart - Beerdigungsstätte des Clans MacNab - Braveheart-Athmo",
+    "file_title": "File:Falls of Dochart - Beerdigungsstätte des Clans MacNab - Braveheart-Athmo.jpg",
+    "author": "Geysirius",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3072,
+    "h": 2304,
+    "caption": "Falls of Dochart, Killin"
+   },
+   "go": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/2018_07_17_Schottland_%2815%29.jpg/1920px-2018_07_17_Schottland_%2815%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:2018_07_17_Schottland_(15).jpg",
     "title": "2018 07 17 Schottland (15)",
@@ -46875,32 +46894,2369 @@
     "source": "Wikimedia Commons",
     "w": 4000,
     "h": 3000,
-    "caption": "The floor of Glen Coe"
-   },
-   "go": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Coire_Gabhail_looking_up_to_Bealach_Dearg.jpg/1920px-Coire_Gabhail_looking_up_to_Bealach_Dearg.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Coire_Gabhail_looking_up_to_Bealach_Dearg.jpg",
-    "title": "Coire Gabhail looking up to Bealach Dearg",
-    "file_title": "File:Coire Gabhail looking up to Bealach Dearg.jpg",
-    "author": "dave souza",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 2592,
-    "h": 1944,
-    "caption": "Walkers in the Lost Valley"
+    "caption": "Glen Coe"
    },
    "back": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Path_to_Steall_waterfall_-_geograph.org.uk_-_7065704.jpg/1920px-Path_to_Steall_waterfall_-_geograph.org.uk_-_7065704.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Path_to_Steall_waterfall_-_geograph.org.uk_-_7065704.jpg",
-    "title": "Path to Steall waterfall - geograph.org.uk - 7065704",
-    "file_title": "File:Path to Steall waterfall - geograph.org.uk - 7065704.jpg",
-    "author": "Steven Brown",
-    "license": "CC BY-SA 2.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/2018_07_11_Schottland_%2816%29.jpg/1920px-2018_07_11_Schottland_%2816%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2018_07_11_Schottland_(16).jpg",
+    "title": "2018 07 11 Schottland (16)",
+    "file_title": "File:2018 07 11 Schottland (16).jpg",
+    "author": "Bewahrerderwerte",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3000,
+    "h": 4000,
+    "caption": "Urquhart"
+   },
+   "numbers": null
+  }
+ },
+ "ruins-japan-mountain-castles": {
+  "ed_h": "The old roads between the castles",
+  "editor": [
+   "For more than 250 years, lords and traders walked to Edo, the city now called Tokyo, on roads like the Nakasendō. Small towns grew up along the way with inns for the night. In the Kiso Valley some of those towns still look much as they did.",
+   "Most routes in this book are old post roads and passes in central Japan. The castle ruins are extra stops, reached by train or car. Iwamura and Naegi are near the Kiso Valley. Takeda, the castle on our cover, is in Hyōgo, far to the west, and needs its own trip."
+  ],
+  "chapters": [
+   {
+    "title": "Ontake and Norikura",
+    "dek": "Waterfalls and mountain passes under two tall volcanoes."
+   },
+   {
+    "title": "Kiso Valley",
+    "dek": "The Nakasendō and older roads cross the hills between wooden towns."
+   },
+   {
+    "title": "Ina, Aichi and Shizuoka",
+    "dek": "Long roads where packhorses and pilgrims once crossed the southern hills."
+   },
+   {
+    "title": "Shiga and Mie",
+    "dek": "Lake Biwa ridges, the Old Tōkaidō and forest paths near Kyoto."
+   }
+  ],
+  "plates": [
+   {
+    "title": "Naegi Castle",
+    "text": "Builders in the 1500s fitted walls around huge boulders on this hill at Nakatsugawa, 432 metres high. The castle buildings are gone. A wooden deck now stands on top, where you can look over the Kiso River and the town."
+   },
+   {
+    "title": "Narai",
+    "text": "The main street of this post town runs for about one kilometre between dark wooden houses. People used to call it Narai of a thousand houses, as so many travellers stopped before the climb to Torii Pass. Come early or late, when the street is quiet."
+   },
+   {
+    "title": "Magome",
+    "text": "A stone lane climbs through this town on the old road. The walk from here over Magome Pass, at 790 metres, to Tsumago is about 8 km and takes two to three hours. It is well marked in English, and there is a simple rest house on the way."
+   },
+   {
+    "title": "Tsumago",
+    "text": "Wooden inns stand close together along the old road, with deep roofs over the doorways. The road goes on through forest and farmland on both sides of the town. A few of the old houses still take guests, so you can stay after the day visitors leave."
+   }
+  ],
+  "itins": [
+   [
+    "Post road · 1 day",
+    "Magome to Tsumago",
+    "Walk about 8 km over Magome Pass. This direction has a little less climbing. Take a bus back, and look up its times first.",
+    "April to November"
+   ],
+   [
+    "Mountain castle · 1 day",
+    "Iwamura Castle",
+    "Climb for about 20 minutes from the old gate area to high stone walls set in six steps. The castle stood at about 717 metres, and entry is free.",
+    "April to November"
+   ],
+   [
+    "Pass walk · half day",
+    "Narai to Yabuhara",
+    "Cross Torii Pass at 1,197 metres, then take the train back. A bridge repair shut part of this path in spring 2026, so check that it is open.",
+    "April to November"
+   ],
+   [
+    "Hill in the fog · 1 day",
+    "Takeda Castle, Hyōgo",
+    "Only the walls remain on this hilltop. On some cold autumn mornings fog fills the valley below. It is usually closed from 4 January to the end of February.",
+    "October to November"
+   ]
+  ],
+  "culture": [
+   [
+    "Ōdaira, the empty town",
+    "Everyone left this small post town in 1970 and moved away together. Local people saved the old houses, and you can book a night in one."
+   ],
+   [
+    "Offerings at Misaka",
+    "On the ancient road over Misaka Pass, travellers left small stone objects for the god of the pass and asked for a safe crossing."
+   ],
+   [
+    "Seki on the Tōkaidō",
+    "Seki was the 47th stop on the coast road from Edo to Kyoto. Its street is about 1.8 km long, with more than 200 old houses."
+   ],
+   [
+    "Three mountain castles",
+    "Iwamura, Takatori in Nara and Bitchū Matsuyama in Okayama are together called the three great mountain castles of Japan."
+   ]
+  ],
+  "rules": [
+   [
+    "Be careful of bears",
+    "Black bears live in these hills. Carry a bell, read the notices and turn back if one has been seen that day."
+   ],
+   [
+    "Do not climb the walls",
+    "Castle stones are stacked without cement. A loose one can bring down the rest."
+   ],
+   [
+    "Check Ontake first",
+    "It is an active volcano. An eruption in 2014 killed many walkers, and the paths near the top open only at certain times."
+   ],
+   [
+    "Look up road closures",
+    "Landslides have shut parts of the mountain roads in the south of Nagano for years. Ask before you follow the Akiha road."
+   ],
+   [
+    "Carry coins",
+    "Small buses, tea houses and temple boxes often take only cash."
+   ],
+   [
+    "Keep the lanes quiet",
+    "People live in the post towns. Do not step into a garden or doorway for a photograph."
+   ]
+  ],
+  "drop": [
+   1606817,
+   1619815,
+   1566454,
+   1615386
+  ],
+  "names": {
+   "1566729": "Akiha historic roads",
+   "1608328": "Lake Biwa hills, Kutsuki side",
+   "1608290": "Hiei and Ohara hills",
+   "1566744": "Takashima Trail",
+   "1618197": "Tokurasan trail",
+   "1610225": "Old Tōkaidō, Suzuka Pass",
+   "1566881": "Tokai Nature Trail, Kyoto to Shiga",
+   "1617002": "Tokai Nature Trail, Aichi",
+   "1566472": "Nakasendō in the Kiso Valley",
+   "1617176": "Ancient Tōsandō, Karamatsu course",
+   "1566542": "Ōdaira Kaidō",
+   "1566535": "Sanshū Kaidō",
+   "1566514": "Ancient Tōsandō",
+   "1616265": "Ontake, Kaidaguchi trail",
+   "Zengoro falls": "Zengorō Falls",
+   "Sanbondaki": "Sanbondaki Falls",
+   "Bandokoro ootaki fall": "Bandokoro Falls",
+   "Misaka-tōge Pass": "Misaka Pass",
+   "Jizō-tōge Pass": "Jizō Pass",
+   "Gozagoya-toge Pass": "Gozagoya Pass",
+   "1606817": "Kiyotaki Trails, Kyoto",
+   "1615386": "Tokai Nature Trail, Asuke",
+   "1566454": "Koshu Kaido"
+  },
+  "months": {
+   "1566729": "Apr-Nov",
+   "1608328": "Apr-Nov",
+   "1566744": "May-Nov",
+   "1608290": "Apr-Nov",
+   "1618197": "Apr-Nov",
+   "1610225": "Apr-Nov",
+   "1566881": "Apr-Nov",
+   "1617002": "Apr-Nov",
+   "1566472": "Apr-Nov",
+   "1617176": "May-Nov",
+   "1566542": "Apr-Nov",
+   "1566535": "Apr-Nov",
+   "1566514": "Apr-Nov",
+   "1616265": "Jul-Sep"
+  },
+  "groups": [
+   [
+    1616265,
+    "Nomugi Pass",
+    "Sanbondaki",
+    "Zengoro falls",
+    "Bandokoro ootaki fall",
+    "Shirakaba Pass"
+   ],
+   [
+    1566472,
+    1566542,
+    1566514,
+    1617176,
+    "Misaka-tōge Pass"
+   ],
+   [
+    1566535,
+    1566729,
+    1618197,
+    1617002,
+    "Jizō-tōge Pass",
+    "Gozagoya-toge Pass"
+   ],
+   [
+    1610225,
+    1566744,
+    1608328,
+    1608290,
+    1566881
+   ]
+  ],
+  "cover": {
+   "head": "Castle ruins and old post roads",
+   "deck": "Takeda in Hyōgo, the wooden towns of the Kiso Valley and the roads between them"
+  },
+  "meta": {
+   "kpis": [
+    [
+     "8 km",
+     "Magome to Tsumago"
+    ],
+    [
+     "717 m",
+     "Iwamura Castle, about"
+    ],
+    [
+     "1970",
+     "Ōdaira is left empty"
+    ],
+    [
+     "Apr–Nov",
+     "Best months"
+    ]
+   ],
+   "seasons": [
+    0,
+    0,
+    0,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    0
+   ],
+   "back_h": "Old stone walls.<br>Wooden towns.",
+   "back_s": "Castle ruins, post towns and mountain passes in central Japan.",
+   "sos": [
+    [
+     "119",
+     "Ambulance and fire"
+    ],
+    [
+     "110",
+     "Police"
+    ]
+   ]
+  },
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/220727_Nakasendo_Magome-juku_Nakatsugawa_Gifu_pref_Japan06s3.jpg/1920px-220727_Nakasendo_Magome-juku_Nakatsugawa_Gifu_pref_Japan06s3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:220727_Nakasendo_Magome-juku_Nakatsugawa_Gifu_pref_Japan06s3.jpg",
+    "title": "220727 Nakasendo Magome-juku Nakatsugawa Gifu pref Japan06s3",
+    "file_title": "File:220727 Nakasendo Magome-juku Nakatsugawa Gifu pref Japan06s3.jpg",
+    "author": "663highland",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "The stone lane in Magome"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Zengoro_Falls_2012-07.jpg/1920px-Zengoro_Falls_2012-07.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zengoro_Falls_2012-07.jpg",
+    "title": "Zengoro Falls 2012-07",
+    "file_title": "File:Zengoro Falls 2012-07.jpg",
+    "author": "photo: Qurren ( talk ) Taken with Canon IXY 10S (Digital IXUS 210)",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3240,
+    "h": 4320,
+    "caption": "Zengorō Falls, Norikura"
+   },
+   "ch1_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Zengoro_Falls_survey_2012-07.jpg/1920px-Zengoro_Falls_survey_2012-07.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zengoro_Falls_survey_2012-07.jpg",
+    "title": "Zengoro Falls survey 2012-07",
+    "file_title": "File:Zengoro Falls survey 2012-07.jpg",
+    "author": "photo: Qurren ( talk ) Taken with Canon IXY 10S (Digital IXUS 210)",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3240,
+    "h": 4320,
+    "caption": "The forest above Zengorō Falls"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Looking_up_the_Nakasend%C5%8D_in_the_southern_part_of_the_village%2C_Tsumago-juku%2C_Nagiso%2C_2016.jpg/1920px-Looking_up_the_Nakasend%C5%8D_in_the_southern_part_of_the_village%2C_Tsumago-juku%2C_Nagiso%2C_2016.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Looking_up_the_Nakasend%C5%8D_in_the_southern_part_of_the_village,_Tsumago-juku,_Nagiso,_2016.jpg",
+    "title": "Looking up the Nakasendō in the southern part of the village, Tsumago-juku, Nagiso, 2016",
+    "file_title": "File:Looking up the Nakasendō in the southern part of the village, Tsumago-juku, Nagiso, 2016.jpg",
+    "author": "DimiTalen",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 6016,
+    "h": 4000,
+    "caption": "The old road in Tsumago"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/230501_%E5%B2%A9%E6%9D%91%E5%9F%8E%E8%A1%A8%E5%BE%A1%E9%96%80_%26_%E5%A4%AA%E9%BC%93%E6%AB%93.jpg/1920px-230501_%E5%B2%A9%E6%9D%91%E5%9F%8E%E8%A1%A8%E5%BE%A1%E9%96%80_%26_%E5%A4%AA%E9%BC%93%E6%AB%93.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:230501_%E5%B2%A9%E6%9D%91%E5%9F%8E%E8%A1%A8%E5%BE%A1%E9%96%80_%26_%E5%A4%AA%E9%BC%93%E6%AB%93.jpg",
+    "title": "230501 岩村城表御門 & 太鼓櫓",
+    "file_title": "File:230501 岩村城表御門 & 太鼓櫓.jpg",
+    "author": "名古屋太郎",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 7360,
+    "h": 4140,
+    "caption": "The rebuilt drum tower at Iwamura, Gifu"
+   },
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%E5%B2%A9%E6%9D%91%E5%9F%8E%E7%9F%B3%E5%9E%A3.JPG/1920px-%E5%B2%A9%E6%9D%91%E5%9F%8E%E7%9F%B3%E5%9E%A3.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%B2%A9%E6%9D%91%E5%9F%8E%E7%9F%B3%E5%9E%A3.JPG",
+    "title": "岩村城石垣",
+    "file_title": "File:岩村城石垣.JPG",
+    "author": "Mikkabie",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3456,
+    "caption": "Castle walls at Iwamura"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/%E5%AE%89%E5%9C%9F%E5%9F%8E_%E5%A4%A7%E6%89%8B%E9%81%93.jpg/1920px-%E5%AE%89%E5%9C%9F%E5%9F%8E_%E5%A4%A7%E6%89%8B%E9%81%93.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%AE%89%E5%9C%9F%E5%9F%8E_%E5%A4%A7%E6%89%8B%E9%81%93.jpg",
+    "title": "安土城 大手道",
+    "file_title": "File:安土城 大手道.jpg",
+    "author": "Mont Blank rich",
+    "license": "CC0",
     "source": "Wikimedia Commons",
     "w": 3024,
     "h": 4032,
-    "caption": "The path to Steall Falls"
+    "caption": "Stone steps at Azuchi Castle, Shiga"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Naegi_Castle_%28Sannomaru_s2%29.jpg/1920px-Naegi_Castle_%28Sannomaru_s2%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Naegi_Castle_(Sannomaru_s2).jpg",
+    "title": "Naegi Castle (Sannomaru s2)",
+    "file_title": "File:Naegi Castle (Sannomaru s2).jpg",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "Naegi Castle, Nakatsugawa"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/1_naraijuku_2024.jpg/1920px-1_naraijuku_2024.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:1_naraijuku_2024.jpg",
+    "title": "1 naraijuku 2024",
+    "file_title": "File:1 naraijuku 2024.jpg",
+    "author": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 9504,
+    "h": 6336,
+    "caption": "The main street of Narai"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/1_magome_juku_2024.jpg/1920px-1_magome_juku_2024.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:1_magome_juku_2024.jpg",
+    "title": "1 magome juku 2024",
+    "file_title": "File:1 magome juku 2024.jpg",
+    "author": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 11648,
+    "h": 8088,
+    "caption": "Magome"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Tsumago-juku_-_Tsumago687.jpg/1920px-Tsumago-juku_-_Tsumago687.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tsumago-juku_-_Tsumago687.jpg",
+    "title": "Tsumago-juku - Tsumago687",
+    "file_title": "File:Tsumago-juku - Tsumago687.jpg",
+    "author": "lumoplank",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 5080,
+    "h": 3387,
+    "caption": "Tsumago"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Narai-juku_-_Naraijuku6559.jpg/1920px-Narai-juku_-_Naraijuku6559.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Narai-juku_-_Naraijuku6559.jpg",
+    "title": "Narai-juku - Naraijuku6559",
+    "file_title": "File:Narai-juku - Naraijuku6559.jpg",
+    "author": "lumoplank",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "The wooden bridge at Narai in autumn"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Naegi_Castle_20240317_05.jpg/1920px-Naegi_Castle_20240317_05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Naegi_Castle_20240317_05.jpg",
+    "title": "Naegi Castle 20240317 05",
+    "file_title": "File:Naegi Castle 20240317 05.jpg",
+    "author": "先従隗始",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3072,
+    "caption": "The gate path at Naegi Castle"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Flickr_-_bullets95_-_DSC01859.jpg/1920px-Flickr_-_bullets95_-_DSC01859.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_bullets95_-_DSC01859.jpg",
+    "title": "Flickr - bullets95 - DSC01859",
+    "file_title": "File:Flickr - bullets95 - DSC01859.jpg",
+    "author": "bullets95",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 4912,
+    "h": 3264,
+    "caption": "Fog below Takeda Castle, Hyōgo"
+   },
+   "numbers": null
+  }
+ },
+ "ruins-mediterranean-villages": {
+  "ed_h": "A door with no house",
+  "editor": [
+   "Some villages in central Italy were left after an earthquake. Others emptied slowly, as the ground slid away or as people found work in the cities. At Rocca Calascio there are goats, a small inn and walls open to the sky. A few people have come back to live there.",
+   "The routes in this book are mostly long trails that pass near these places. They run from the Gran Sasso through Umbria and Lazio to Tuscany and the northern Apennines. Few of them stop at a ruin. Pick one village, find the trail that is closest, and walk a day of it."
+  ],
+  "chapters": [
+   {
+    "title": "Gran Sasso and Abruzzo",
+    "dek": "High grassland, castles on ridges and the old sheep roads."
+   },
+   {
+    "title": "Umbria and the quake villages",
+    "dek": "Hill towns, and villages being built again after 2016."
+   },
+   {
+    "title": "Lazio and Orvieto",
+    "dek": "Towns on soft rock, some of them falling into the valley."
+   },
+   {
+    "title": "Tuscany and the north",
+    "dek": "Pilgrim roads and the long ridge of the Apennines."
    }
+  ],
+  "plates": [
+   {
+    "title": "Rocca Calascio",
+    "text": "The castle stands at about 1,460 m, above a village that was mostly left after the earthquake of 1703. Entry is free from 9 until sunset. Work was planned there for late 2026, so ask in Calascio if all of it is open."
+   },
+   {
+    "title": "Civita di Bagnoregio",
+    "text": "The only way in is this footbridge. Rain and wind keep wearing away the soft rock below the houses, and people call it the dying town. Visitors buy a day ticket before the bridge. Come early or stay late to miss the crowds."
+   },
+   {
+    "title": "Santo Stefano",
+    "text": "Santo Stefano di Sessanio is a village of pale stone below Campo Imperatore. Its round tower fell in the earthquake of 2009. It was built again with the old stones, and the work ended in 2021. Rocca Calascio is close by."
+   },
+   {
+    "title": "Monterano",
+    "text": "The town was left for good after French troops came through in 1799. Its church of San Bonaventura was designed by Bernini, and now has no roof. The ruins are in a nature reserve near Canale Monterano, north of Rome."
+   }
+  ],
+  "itins": [
+   [
+    "Castle · 1 day",
+    "Santo Stefano to Rocca Calascio",
+    "Walk between the two villages over the hills and back. There is little shade and often wind.",
+    "May to October"
+   ],
+   [
+    "Long walk · 14 days",
+    "Cammino nelle Terre Mutate",
+    "About 250 km from Fabriano to L'Aquila, through towns hit by the earthquakes of 2009 and 2016. Check the stages online before you go.",
+    "May to October"
+   ],
+   [
+    "Village · half a day",
+    "Frattura Vecchia",
+    "See the empty village above Lake Scanno, left after the earthquake of 1915. People still grow white beans there.",
+    "April to October"
+   ],
+   [
+    "Ruins · half a day",
+    "Monterano",
+    "Walk through the reserve to the aqueduct, the palace and the church. Wear shoes with a good grip after rain.",
+    "March to June, September to November"
+   ]
+  ],
+  "culture": [
+   [
+    "The sheep roads",
+    "Shepherds took flocks from Abruzzo to Puglia for the winter on wide grass roads called tratturi. UNESCO listed the practice in 2019."
+   ],
+   [
+    "Castelluccio",
+    "The village above the lentil fields was badly damaged in 2016. In 2025 much of it was still in ruins."
+   ],
+   [
+    "Celleno",
+    "The old town north of Viterbo suffered landslides and earthquakes, and people moved to a new one. The castle still stands."
+   ],
+   [
+    "Rocca, borgo, vado",
+    "A rocca is a castle on a rock, a borgo is a small walled village, and a vado is a mountain pass."
+   ]
+  ],
+  "rules": [
+   [
+    "Stay out of weak houses",
+    "Walls and floors can fall without a sound first. Look through the door, and obey every barrier and tape."
+   ],
+   [
+    "White sheepdogs",
+    "They guard the flocks and may run at you. Stop, stay calm, and walk a wide circle round the sheep."
+   ],
+   [
+    "Do not walk in the fields",
+    "At Castelluccio, keep to the paths when the lentils flower in June and July. The plants are someone's income."
+   ],
+   [
+    "Traffic in flower season",
+    "There are weekend limits, car parks and buses for Castelluccio in summer. Look up the plan for that year."
+   ],
+   [
+    "Snow on the high road",
+    "The road over Campo Imperatore is usually closed from late autumn to spring."
+   ],
+   [
+    "People live here",
+    "Many so-called ghost villages have residents. Keep your voice down, and do not open gates or photograph into windows."
+   ]
+  ],
+  "drop": [
+   "Forchetta Sivitilli",
+   "Forchetta Gualerzi",
+   "Forchetta del Calderone",
+   "Passo del Cannone",
+   "Sella dei Due Corni",
+   "Sella del Brecciaio",
+   "Sella Corno Grande",
+   "Forchetta Maiella",
+   "Vado di Piaverano",
+   "Forchetta di Santa Colomba",
+   "Vado di Ferruccio",
+   "Sella delle Ciàole",
+   "Sella delle Malecoste",
+   "Sella della Solagna",
+   "Sella dei Grilli",
+   "Passo del Lupo",
+   "Sella del Meschino",
+   "Vado di Annibale",
+   "Sella Acquaviva",
+   "Passo delle Scalette"
+  ],
+  "names": {
+   "1713312": "Apennine Watershed Trail",
+   "1733065": "Via Francigena, Tuscany",
+   "1714943": "Assisi from Tuscany",
+   "1725244": "Via di San Francesco",
+   "1715037": "Assisi from Dovadola",
+   "1743060": "Cammino nelle Terre Mutate",
+   "1725575": "E1, Umbria and Marche",
+   "1714957": "Anello di Giano",
+   "1725645": "Orvieto Ring",
+   "1725576": "E1, Lazio and Abruzzo",
+   "1716517": "Celano to Foggia Sheep Road",
+   "1719721": "Via Francigena, Lazio",
+   "1743107": "Cammino di Francesco",
+   "1778330": "Danilo Restaneo Nature Trail",
+   "1714942": "Assisi from Genoa",
+   "1773149": "Il Doccione Trails",
+   "1739077": "Cammino di Francesco, Tiber side"
+  },
+  "months": {
+   "1733065": "May-Oct",
+   "1714943": "May-Oct",
+   "1725244": "May-Oct",
+   "1715037": "May-Oct",
+   "1743060": "May-Oct",
+   "1725575": "May-Oct",
+   "1714957": "May-Oct",
+   "1725645": "May-Oct",
+   "1725576": "May-Oct",
+   "1716517": "May-Oct",
+   "1719721": "May-Oct",
+   "1743107": "May-Oct",
+   "1778330": "May-Oct",
+   "1713312": "Jun-Sep"
+  },
+  "groups": [
+   [
+    1716517,
+    1725576,
+    1778330,
+    "La Portella"
+   ],
+   [
+    1743060,
+    1725575,
+    1714957,
+    1714943
+   ],
+   [
+    1725645,
+    1719721,
+    1743107,
+    1739077
+   ],
+   [
+    1733065,
+    1725244,
+    1714942,
+    1715037,
+    1713312
+   ]
+  ],
+  "cover": {
+   "head": "Empty villages and long trails in Italy",
+   "deck": "Abruzzo, Umbria, Lazio and Tuscany"
+  },
+  "meta": {
+   "kpis": [
+    [
+     "1,460 m",
+     "Rocca Calascio"
+    ],
+    [
+     "1703",
+     "the quake that emptied it"
+    ],
+    [
+     "250 km",
+     "Cammino nelle Terre Mutate"
+    ],
+    [
+     "1,460 m castle",
+     "Rocca Calascio"
+    ]
+   ],
+   "seasons": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0
+   ],
+   "back_h": "Empty doors.<br>High grass.",
+   "back_s": "Ruined villages and long trails in central Italy.",
+   "sos": [
+    [
+     "112",
+     "All emergencies in Europe"
+    ],
+    [
+     "118",
+     "Ambulance and mountain rescue"
+    ]
+   ]
+  },
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Apennine_Mountain_View_%2846025766604%29.jpg/1280px-Apennine_Mountain_View_%2846025766604%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apennine_Mountain_View_(46025766604).jpg",
+    "title": "Apennine Mountain View (46025766604)",
+    "file_title": "File:Apennine Mountain View (46025766604).jpg",
+    "author": "Andrej",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 1920,
+    "h": 1280,
+    "caption": "Through a window at Rocca Calascio"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Corno_Grande_-_panoramio.jpg/1920px-Corno_Grande_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Corno_Grande_-_panoramio.jpg",
+    "title": "Corno Grande - panoramio",
+    "file_title": "File:Corno Grande - panoramio.jpg",
+    "author": "maury3001",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3240,
+    "h": 4320,
+    "caption": "Corno Grande"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/20_Floraci%C3%B3_dels_camps_de_llenties_del_Pian_Grande%2C_amb_Castelluccio_al_fons.jpg/1920px-20_Floraci%C3%B3_dels_camps_de_llenties_del_Pian_Grande%2C_amb_Castelluccio_al_fons.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20_Floraci%C3%B3_dels_camps_de_llenties_del_Pian_Grande,_amb_Castelluccio_al_fons.jpg",
+    "title": "20 Floració dels camps de llenties del Pian Grande, amb Castelluccio al fons",
+    "file_title": "File:20 Floració dels camps de llenties del Pian Grande, amb Castelluccio al fons.jpg",
+    "author": "Enric",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2048,
+    "h": 1536,
+    "caption": "Lentil fields below Castelluccio"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Civita_di_Bagnoregio_%282022%29_3.jpg/1920px-Civita_di_Bagnoregio_%282022%29_3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Civita_di_Bagnoregio_(2022)_3.jpg",
+    "title": "Civita di Bagnoregio (2022) 3",
+    "file_title": "File:Civita di Bagnoregio (2022) 3.jpg",
+    "author": "Einaz80",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "Civita di Bagnoregio"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Campi_delimitati_da_siepi.jpg/1920px-Campi_delimitati_da_siepi.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Campi_delimitati_da_siepi.jpg",
+    "title": "Campi delimitati da siepi",
+    "file_title": "File:Campi delimitati da siepi.jpg",
+    "author": "Repuli",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5472,
+    "h": 3648,
+    "caption": "Fields near Pienza"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Castello_rocca_calascio.jpg/1920px-Castello_rocca_calascio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Castello_rocca_calascio.jpg",
+    "title": "Castello rocca calascio",
+    "file_title": "File:Castello rocca calascio.jpg",
+    "author": "GumshoeC64",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2048,
+    "h": 1536,
+    "caption": "Rocca Calascio"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Civita_di_Bagnoregio_%282022%29.jpg/1920px-Civita_di_Bagnoregio_%282022%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Civita_di_Bagnoregio_(2022).jpg",
+    "title": "Civita di Bagnoregio (2022)",
+    "file_title": "File:Civita di Bagnoregio (2022).jpg",
+    "author": "Einaz80",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3024,
+    "h": 4032,
+    "caption": "The bridge to Civita"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/S_Stefano_in_Sessanio_7.JPG/1920px-S_Stefano_in_Sessanio_7.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:S_Stefano_in_Sessanio_7.JPG",
+    "title": "S Stefano in Sessanio 7",
+    "file_title": "File:S Stefano in Sessanio 7.JPG",
+    "author": "Patafisik",
+    "license": "Public domain",
+    "source": "Wikimedia Commons",
+    "w": 2288,
+    "h": 1712,
+    "caption": "Santo Stefano di Sessanio"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Canale_Monterano_-_Antica_Monterano_-_2023-09-30_23-28-16_001.JPG/1920px-Canale_Monterano_-_Antica_Monterano_-_2023-09-30_23-28-16_001.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Canale_Monterano_-_Antica_Monterano_-_2023-09-30_23-28-16_001.JPG",
+    "title": "Canale Monterano - Antica Monterano - 2023-09-30 23-28-16 001",
+    "file_title": "File:Canale Monterano - Antica Monterano - 2023-09-30 23-28-16 001.JPG",
+    "author": "Maddy16869",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6016,
+    "h": 4016,
+    "caption": "San Bonaventura, Monterano"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/67020_Calascio_AQ%2C_Italy_-_panoramio_-_trolvag_%281%29.jpg/1920px-67020_Calascio_AQ%2C_Italy_-_panoramio_-_trolvag_%281%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:67020_Calascio_AQ,_Italy_-_panoramio_-_trolvag_(1).jpg",
+    "title": "67020 Calascio AQ, Italy - panoramio - trolvag (1)",
+    "file_title": "File:67020 Calascio AQ, Italy - panoramio - trolvag (1).jpg",
+    "author": "trolvag",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4494,
+    "h": 2756,
+    "caption": "A square in Calascio"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Agnellini_al_pascolo_-_panoramio.jpg/1920px-Agnellini_al_pascolo_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Agnellini_al_pascolo_-_panoramio.jpg",
+    "title": "Agnellini al pascolo - panoramio",
+    "file_title": "File:Agnellini al pascolo - panoramio.jpg",
+    "author": "maury3001",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2816,
+    "h": 1880,
+    "caption": "Lambs on the road, Campo Imperatore"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Borgo_Santo_Stefano_di_Sessanio.jpg/1920px-Borgo_Santo_Stefano_di_Sessanio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Borgo_Santo_Stefano_di_Sessanio.jpg",
+    "title": "Borgo Santo Stefano di Sessanio",
+    "file_title": "File:Borgo Santo Stefano di Sessanio.jpg",
+    "author": "Gabriella Pesce",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2252,
+    "h": 2961,
+    "caption": "Santo Stefano from above"
+   },
+   "numbers": null
+  }
+ },
+ "canyons-greece-vikos": {
+  "ed_h": "Down the steps from Monodendri",
+  "editor": [
+   "The path into Vikos starts behind the last houses of Monodendri and drops on stone steps to the floor of the gorge. It comes out at Vikos village, 7 to 8 hours later. There is no road in between, so decide at the top if you have the day for it.",
+   "Zagori has 46 villages of grey stone, and the old way between them was on foot, over arched bridges. This book covers those paths and the high ground behind them. It also has routes that go well beyond the gorge, east to Metsovo and north to Smolikas."
+  ],
+  "chapters": [
+   {
+    "title": "Vikos and Tymfi",
+    "dek": "The gorge, the villages on its rim and the high pastures above Papingo."
+   },
+   {
+    "title": "Konitsa and Smolikas",
+    "dek": "The Aoos river, black pine forest and the big mountain to the north."
+   },
+   {
+    "title": "East Zagori to Metsovo",
+    "dek": "Quiet forest villages, waterfalls and the upper Aoos at Vovousa."
+   },
+   {
+    "title": "Pogoni and the long trails",
+    "dek": "Low hills by the Albanian border, and the paths that cross all of the Pindus."
+   }
+  ],
+  "plates": [
+   {
+    "title": "Vikos Gorge",
+    "text": "A narrow path runs along the foot of the cliff, with the gorge open on the other side. The walk through the bottom is about 12 km from Monodendri to Vikos. May, June, September and October are the best months for it."
+   },
+   {
+    "title": "Drakolimni",
+    "text": "The name means dragon lake. It lies at about 2,050 m on Tymfi, an hour or so past the Astraka refuge. Alpine newts live in the water, so look from the bank and stay out. Snow can still lie around it in May."
+   },
+   {
+    "title": "Konitsa Bridge",
+    "text": "This single arch over the Aoos was built around 1870. It is 40 m wide and 20 m high, and only people on foot use it. The river comes out of its own gorge just behind. The climb to Trapezitsa also starts from the town."
+   },
+   {
+    "title": "Voidomatis",
+    "text": "The river rises from springs at the lower end of the gorge, and it is very cold even in August. Plane trees shade the banks, and you can see every stone on the bottom. Rafting trips run on the lower part."
+   }
+  ],
+  "itins": [
+   [
+    "Gorge · 1 day",
+    "Monodendri to Vikos",
+    "Start early and carry food for the whole day. Arrange a taxi back from Vikos village before you go down.",
+    "May, June, September, October"
+   ],
+   [
+    "Mountain · 2 days",
+    "Papingo to Drakolimni",
+    "Walk up from Mikro Papingo to the refuge at 1,950 m. Go on to the lake, 4 to 5 hours from the village in all. Book a bed first.",
+    "June to September"
+   ],
+   [
+    "Bridges · half a day",
+    "The arches near Kipi",
+    "Plakida has three arches and Lazaridi has one. They stand close to the village, and old paths join them.",
+    "April to November"
+   ],
+   [
+    "River · 1 day",
+    "Konitsa and the Aoos",
+    "Cross the old bridge and follow the river path into the gorge. Come back the same way.",
+    "April to October"
+   ]
+  ],
+  "culture": [
+   [
+    "On the World Heritage List",
+    "UNESCO listed the Zagori Cultural Landscape in 2023, for its villages, bridges, paths and old woods."
+   ],
+   [
+    "Named after millers",
+    "Lazaridi bridge, from 1753, is named after the owner of the mill beside it. So is Kokkori, whose miller paid for repairs in 1910."
+   ],
+   [
+    "Slate and stone",
+    "Walls, roofs and lanes are all made of local stone. In the rain the lanes get slippery."
+   ],
+   [
+    "Koryfi, refuge, lake",
+    "On signs, koryfi means summit, katafygio is a mountain hut and limni is a lake."
+   ]
+  ],
+  "rules": [
+   [
+    "No short way out",
+    "Once you are deep in Vikos it takes hours to leave by either end. Turn back early if someone is tired."
+   ],
+   [
+    "Sheepdogs",
+    "Flocks graze up here in summer with dogs that guard them. Stop, keep away from the sheep and go round slowly."
+   ],
+   [
+    "Raseniti in winter",
+    "The mapped trail to Raseniti carries its own warning. The passes cannot be crossed in the winter months."
+   ],
+   [
+    "Stay out of Drakolimni",
+    "The lake is small and the newts live only in the water. Do not swim, wash or bring a dog in."
+   ],
+   [
+    "Look after the edge",
+    "The balconies above the gorge have long drops and not all have a rail. Stand back, and hold children's hands."
+   ],
+   [
+    "Border country",
+    "Some paths in Pogoni and on Kamenik run close to Albania. Stay on the marked route and carry your passport."
+   ]
+  ],
+  "meta": {
+   "kpis": [
+    [
+     "7–8 hours",
+     "through Vikos Gorge"
+    ],
+    [
+     "2,050 m",
+     "height of Drakolimni"
+    ],
+    [
+     "46",
+     "villages in Zagori"
+    ],
+    [
+     "12 km of gorge",
+     "Monodendri to Vikos"
+    ]
+   ],
+   "seasons": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    0
+   ],
+   "back_h": "Stone arches.<br>Cold rivers.",
+   "back_s": "Vikos Gorge, Tymfi and the villages of Zagori in north-west Greece."
+  },
+  "cover": {
+   "head": "Gorges, stone bridges and the high Pindus",
+   "deck": "Vikos, Tymfi, Konitsa and Metsovo in north-west Greece"
+  },
+  "groups": [
+   [
+    716722,
+    713943,
+    717491,
+    713563,
+    "Avalos Pass",
+    "Karteros Pass"
+   ],
+   [
+    714015,
+    717589,
+    718601,
+    718612,
+    "Smolikas",
+    "Vasilitsa pass"
+   ],
+   [
+    717490,
+    718505,
+    713953,
+    717414,
+    "Balta di strinka",
+    "Tristeno waterfalls"
+   ],
+   [
+    716805,
+    715713,
+    715702,
+    716816,
+    714759,
+    713460
+   ]
+  ],
+  "drop": [
+   "Qafa Sotirës",
+   "Qafa Hasit",
+   "Qafa Nishanit",
+   "Qafa Kryenerit",
+   "Qafa Martinit",
+   "Qafa Kristos",
+   "Qafa Mallovës",
+   "Qafa Hysos",
+   "Qafa Kallamit",
+   "Qafa Dhelprës",
+   "Qafa Postenanit",
+   "Sopotit Waterfall",
+   "Katarraktis \"Tis Stergianos o Vyros\""
+  ],
+  "names": {
+   "716722": "Vikos Gorge Trails",
+   "713943": "Astraka Circular Trail",
+   "717491": "Central Zagori Trails",
+   "713563": "National Trail O3",
+   "714015": "Skamneli to Konitsa Trail",
+   "717589": "Trapezitsa Summit Trail",
+   "718601": "Vasilitsa Side Trails",
+   "718612": "Vasilitsa Forest Trails",
+   "717490": "Laista and Raseniti Trail",
+   "713953": "Distrato to Vovousa Trail",
+   "717414": "East Zagori Trails",
+   "718505": "E6 near Metsovo",
+   "716805": "Kefalovryso to Doysko Trail",
+   "715713": "Doysko Summit Trail",
+   "715702": "Delvinaki to Oraiokastro Trail",
+   "716816": "Kamenik Summit Trail",
+   "713460": "E6 across Northern Greece"
+  },
+  "months": {},
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/PT_Vikos_gorge_01.jpg/1920px-PT_Vikos_gorge_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:PT_Vikos_gorge_01.jpg",
+    "title": "PT Vikos gorge 01",
+    "file_title": "File:PT Vikos gorge 01.jpg",
+    "author": "Panos Tourlas",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 1997,
+    "h": 3000,
+    "caption": "Vikos Gorge from the rim"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Mak_1.jpg/1920px-Mak_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mak_1.jpg",
+    "title": "Mak 1",
+    "file_title": "File:Mak 1.jpg",
+    "author": "Alovitos",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3456,
+    "caption": "Light in the gorge"
+   },
+   "ch1_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Diaselo_Astrakia_shelter.jpg/1920px-Diaselo_Astrakia_shelter.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Diaselo_Astrakia_shelter.jpg",
+    "title": "Diaselo Astrakia shelter",
+    "file_title": "File:Diaselo Astrakia shelter.jpg",
+    "author": "The original uploader was FBW at Greek Wikipedia .",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2288,
+    "h": 1712,
+    "caption": "Astraka and the refuge"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/D70-0142-aoos-gorge.jpg/1920px-D70-0142-aoos-gorge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D70-0142-aoos-gorge.jpg",
+    "title": "D70-0142-aoos-gorge",
+    "file_title": "File:D70-0142-aoos-gorge.jpg",
+    "author": "Onno Zweers",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2937,
+    "h": 3108,
+    "caption": "The Aoos gorge near Konitsa"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Waterfalls_of_Iliochori.JPG/1280px-Waterfalls_of_Iliochori.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Waterfalls_of_Iliochori.JPG",
+    "title": "Waterfalls of Iliochori",
+    "file_title": "File:Waterfalls of Iliochori.JPG",
+    "author": "Agitsas",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 1920,
+    "h": 2560,
+    "caption": "Balta di Strinka, Iliochori"
+   },
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Metsovo_Greece.jpg/1920px-Metsovo_Greece.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Metsovo_Greece.jpg",
+    "title": "Metsovo Greece",
+    "file_title": "File:Metsovo Greece.jpg",
+    "author": "DimitrisP67",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "Chimneys in Metsovo"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Lakmos_2.jpg/1920px-Lakmos_2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lakmos_2.jpg",
+    "title": "Lakmos 2",
+    "file_title": "File:Lakmos 2.jpg",
+    "author": "Ioannis Simitas",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2144,
+    "h": 1451,
+    "caption": "Mount Lakmos, Pindus"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/BIKOS.jpg/1920px-BIKOS.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:BIKOS.jpg",
+    "title": "BIKOS",
+    "file_title": "File:BIKOS.jpg",
+    "author": "EVELIUSEVAERUS",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 7055,
+    "h": 8768,
+    "caption": "The cliff path, Vikos"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/DSC_3603_%CE%B4%CF%81%CE%B1%CE%BA%CE%BF%CE%BB%CE%B9%CE%BC%CE%BD%CE%B7_%CF%84%CF%85%CE%BC%CF%86%CE%B7_2016.jpg/1920px-DSC_3603_%CE%B4%CF%81%CE%B1%CE%BA%CE%BF%CE%BB%CE%B9%CE%BC%CE%BD%CE%B7_%CF%84%CF%85%CE%BC%CF%86%CE%B7_2016.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:DSC_3603_%CE%B4%CF%81%CE%B1%CE%BA%CE%BF%CE%BB%CE%B9%CE%BC%CE%BD%CE%B7_%CF%84%CF%85%CE%BC%CF%86%CE%B7_2016.jpg",
+    "title": "DSC 3603 δρακολιμνη τυμφη 2016",
+    "file_title": "File:DSC 3603 δρακολιμνη τυμφη 2016.jpg",
+    "author": "Argiriskaramouzas",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "Drakolimni in May"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/DSC0651_%CE%A0%CE%AD%CF%84%CF%81%CE%B9%CE%BD%CE%BF_%CE%93%CE%B5%CF%86%CF%8D%CF%81%CE%B9_%CE%9A%CF%8C%CE%BD%CE%B9%CF%84%CF%83%CE%B1%CF%82%2C_%CE%9D%CE%BF%CE%BC%CF%8C%CF%82_%CE%99%CF%89%CE%B1%CE%BD%CE%BD%CE%AF%CE%BD%CF%89%CE%BD.jpg/1920px-DSC0651_%CE%A0%CE%AD%CF%84%CF%81%CE%B9%CE%BD%CE%BF_%CE%93%CE%B5%CF%86%CF%8D%CF%81%CE%B9_%CE%9A%CF%8C%CE%BD%CE%B9%CF%84%CF%83%CE%B1%CF%82%2C_%CE%9D%CE%BF%CE%BC%CF%8C%CF%82_%CE%99%CF%89%CE%B1%CE%BD%CE%BD%CE%AF%CE%BD%CF%89%CE%BD.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:DSC0651_%CE%A0%CE%AD%CF%84%CF%81%CE%B9%CE%BD%CE%BF_%CE%93%CE%B5%CF%86%CF%8D%CF%81%CE%B9_%CE%9A%CF%8C%CE%BD%CE%B9%CF%84%CF%83%CE%B1%CF%82,_%CE%9D%CE%BF%CE%BC%CF%8C%CF%82_%CE%99%CF%89%CE%B1%CE%BD%CE%BD%CE%AF%CE%BD%CF%89%CE%BD.jpg",
+    "title": "DSC0651 Πέτρινο Γεφύρι Κόνιτσας, Νομός Ιωαννίνων",
+    "file_title": "File:DSC0651 Πέτρινο Γεφύρι Κόνιτσας, Νομός Ιωαννίνων.jpg",
+    "author": "Ifikrikeli",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 6000,
+    "caption": "Konitsa Bridge"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/D7K_8489.jpg/1920px-D7K_8489.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D7K_8489.jpg",
+    "title": "D7K 8489",
+    "file_title": "File:D7K 8489.jpg",
+    "author": "Vasileios Spiliotopoulos",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4928,
+    "h": 3264,
+    "caption": "The Voidomatis river"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Tsepelovo_-_30842264241.jpg/1920px-Tsepelovo_-_30842264241.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tsepelovo_-_30842264241.jpg",
+    "title": "Tsepelovo - 30842264241",
+    "file_title": "File:Tsepelovo - 30842264241.jpg",
+    "author": "Manu",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 5472,
+    "h": 3648,
+    "caption": "Tsepelovo, Zagori"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Gorge_View_01.jpg/1920px-Gorge_View_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gorge_View_01.jpg",
+    "title": "Gorge View 01",
+    "file_title": "File:Gorge View 01.jpg",
+    "author": "Zografos k",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 8703,
+    "h": 3898,
+    "caption": "Vikos Gorge"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Berg_Tymfi_in_Griechenland%2C_Sicht_Vikos.jpg/1920px-Berg_Tymfi_in_Griechenland%2C_Sicht_Vikos.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Berg_Tymfi_in_Griechenland,_Sicht_Vikos.jpg",
+    "title": "Berg Tymfi in Griechenland, Sicht Vikos",
+    "file_title": "File:Berg Tymfi in Griechenland, Sicht Vikos.jpg",
+    "author": "ItsFriedi",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3902,
+    "h": 5234,
+    "caption": "Astraka from Vikos village"
+   },
+   "numbers": null
+  }
+ },
+ "ruins-rajasthan-stepwells": {
+  "ed_h": "Steps down to green water",
+  "editor": [
+   "At Chand Baori the steps go down on three sides in small zigzag flights, and at the bottom there is a square of green water. People came here to fetch it for a thousand years. Now you look from behind a rail, and it takes a minute to see how deep it is.",
+   "This book has only seven walks, and all are short. None of them ends at a stepwell. They are hill paths near Jaipur, Pushkar and Todgarh, a cave trail and a dune walk near Barmer. The stepwells and empty villages are places to visit by road between them."
+  ],
+  "chapters": [
+   {
+    "title": "Jaipur and Amber",
+    "dek": "Hill forts with long walls, and a stepwell in the lanes behind the palace."
+   },
+   {
+    "title": "Abhaneri and Bhangarh",
+    "dek": "The deepest steps, a town in ruins and a fort among tigers."
+   },
+   {
+    "title": "Pushkar and the Aravalli",
+    "dek": "A holy lake, a temple on a hill and forest near Todgarh."
+   },
+   {
+    "title": "Barmer, Bundi and Menal",
+    "dek": "Sand dunes in the west, and stepwells and a waterfall in the south-east."
+   }
+  ],
+  "plates": [
+   {
+    "title": "Chand Baori",
+    "text": "The board at the site says King Chanda built it in the 8th or 9th century, and that it is 19.5 m deep. About 3,500 steps lead down through 13 levels. It is at Abhaneri, east of Jaipur. Go in the morning or late in the day."
+   },
+   {
+    "title": "Panna Meena ka Kund",
+    "text": "This square tank in Amber dates from the 16th century. Stairs cross on the walls in both directions, and small rooms look over the water. It is a short walk from the fort. Guards may stop you from going down the steps."
+   },
+   {
+    "title": "Bhangarh",
+    "text": "Temples, a market street and a palace stand empty below a rocky hill. There are many ghost stories about why people left. A board at the gate forbids entry after sunset and before sunrise, so plan your drive around that."
+   },
+   {
+    "title": "Raniji ki Baori",
+    "text": "The Queen's Stepwell in Bundi was built in 1699 for Rani Nathavati. The stair goes down between tall carved pillars and arches, and the well is said to be 46 m deep. There is a ticket. Check the opening hours in town."
+   }
+  ],
+  "itins": [
+   [
+    "Hill · half a day",
+    "Savitri Temple at sunrise",
+    "Climb the steps from Pushkar while it is still dark. There is also a ropeway, which opens later in the morning.",
+    "October to March"
+   ],
+   [
+    "Forts · 1 day",
+    "Amber and Panna Meena",
+    "See the fort when it opens at 8, then walk to the stepwell. In the afternoon go on to Jaigarh and Nahargarh.",
+    "November to February"
+   ],
+   [
+    "Stepwell · 1 day",
+    "Abhaneri and Bhangarh",
+    "Drive from Jaipur to Chand Baori, and then to Bhangarh. Be out of the gate before sunset.",
+    "November to February"
+   ],
+   [
+    "Forest · 1 day",
+    "Colonel Tod's Trail",
+    "A short walk near Dudhaleshwar in the Todgarh-Raoli sanctuary. Buy the entry ticket at the forest post.",
+    "October to March"
+   ]
+  ],
+  "culture": [
+   [
+    "Kuldhara",
+    "The Paliwal families left this village near Jaisalmer in the early 1800s. Nobody is sure why, though there are many stories."
+   ],
+   [
+    "Six hill forts",
+    "UNESCO listed six forts of Rajasthan together in 2013. Amber and Ranthambore are two of them."
+   ],
+   [
+    "Pushkar's 52 ghats",
+    "Pilgrims bathe from 52 sets of steps around the lake. The biggest crowds come at Kartik Poornima, in October or November."
+   ],
+   [
+    "Baori, kund, talab",
+    "A baori is a stepwell. A kund is a square tank with steps, and a talab is a pond or lake."
+   ]
+  ],
+  "rules": [
+   [
+    "Stay behind the rail",
+    "The steps have no edge to hold, and the water is deep. Do not climb down for a photograph."
+   ],
+   [
+    "Bhangarh after dark",
+    "Entry is not allowed between sunset and sunrise. The board warns of legal action."
+   ],
+   [
+    "At the lake",
+    "Take off your shoes on the ghats at Pushkar, and never photograph people while they bathe."
+   ],
+   [
+    "Leopards near Jaipur",
+    "They live in the hills around Nahargarh. Walk there in daylight, in a group, and ask if a trail has been closed."
+   ],
+   [
+    "Heat",
+    "From April to June it can be too hot to walk after 9 in the morning. Carry 3 litres of water each."
+   ],
+   [
+    "Leave the stones",
+    "In Kuldhara and Bhangarh, do not climb on walls, write on them or take anything home."
+   ]
+  ],
+  "meta": {
+   "kpis": [
+    [
+     "3,500",
+     "steps at Chand Baori"
+    ],
+    [
+     "19.5 m",
+     "its depth, on the site board"
+    ],
+    [
+     "1699",
+     "Raniji ki Baori, Bundi"
+    ],
+    [
+     "3,500 steps",
+     "at Chand Baori"
+    ]
+   ],
+   "seasons": [
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2
+   ],
+   "back_h": "Deep steps.<br>Empty streets.",
+   "back_s": "Stepwells, hill forts and a few short walks in Rajasthan."
+  },
+  "cover": {
+   "head": "Stepwells, forts and empty villages",
+   "deck": "Abhaneri, Amber, Bhangarh, Pushkar and Bundi in Rajasthan"
+  },
+  "groups": [
+   [
+    84182,
+    "Amber Fort",
+    "Jaighar Fort",
+    "Nahargarh Sunrise Viewpoint"
+   ],
+   [
+    28416,
+    "Ranthambhore Fort",
+    "Pratapgarh Fort",
+    "Morraka-Dungar"
+   ],
+   [
+    25946,
+    89017,
+    83940,
+    83900
+   ],
+   [
+    26638,
+    "Menal Falls"
+   ]
+  ],
+  "drop": [
+   "Animal cave",
+   "Chhoti roundabout view",
+   "rooftop view",
+   "I <3 Manipal Selfie point",
+   "nice viewpoint forts",
+   "Ashok Vihar, Jagatpura",
+   "Sunrise point",
+   "Sunset Point",
+   "Wind Palace",
+   "Ninder Hill Point View",
+   "Lake Palace Viewpoint , JAIPUR",
+   "Seeng Sagar Palace",
+   "mehla ka chauk",
+   "Chilla Hazrat",
+   "Iswari Minar Swarga Sali (Isarlat)",
+   "Papad ke Hanuman Ji Waterfall",
+   "Medhaja Palace and Fortress"
+  ],
+  "names": {
+   "Jaighar Fort": "Jaigarh Fort",
+   "Ranthambhore Fort": "Ranthambore Fort",
+   "Nahargarh Sunrise Viewpoint": "Nahargarh Viewpoint",
+   "84182": "Papad ke Balaji to Charan Mandir",
+   "83900": "Mamu Bhanja Hill Path",
+   "26638": "Dune Path, Barmer",
+   "89017": "Bhadawar Ghat, Pushkar"
+  },
+  "months": {},
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Abhaneri-Chand_Baori-16-Stufenbrunnen-2018-gje.jpg/1920px-Abhaneri-Chand_Baori-16-Stufenbrunnen-2018-gje.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Abhaneri-Chand_Baori-16-Stufenbrunnen-2018-gje.jpg",
+    "title": "Abhaneri-Chand Baori-16-Stufenbrunnen-2018-gje",
+    "file_title": "File:Abhaneri-Chand Baori-16-Stufenbrunnen-2018-gje.jpg",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3456,
+    "h": 4170,
+    "caption": "Chand Baori, Abhaneri"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/13300-Jaipur_%2849213790571%29.jpg/1920px-13300-Jaipur_%2849213790571%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:13300-Jaipur_(49213790571).jpg",
+    "title": "13300-Jaipur (49213790571)",
+    "file_title": "File:13300-Jaipur (49213790571).jpg",
+    "author": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 1942,
+    "h": 1310,
+    "caption": "Amber and its hills"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Bhangarh_Fort%2C_Ganesh_Temple_2017-09-10.jpg/1920px-Bhangarh_Fort%2C_Ganesh_Temple_2017-09-10.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhangarh_Fort,_Ganesh_Temple_2017-09-10.jpg",
+    "title": "Bhangarh Fort, Ganesh Temple 2017-09-10",
+    "file_title": "File:Bhangarh Fort, Ganesh Temple 2017-09-10.jpg",
+    "author": "Rajdhiman",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4160,
+    "h": 3120,
+    "caption": "Temples at Bhangarh"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Battis_Khambha_Chhatri_at_Ranthambhor_Fort.jpg/1920px-Battis_Khambha_Chhatri_at_Ranthambhor_Fort.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Battis_Khambha_Chhatri_at_Ranthambhor_Fort.jpg",
+    "title": "Battis Khambha Chhatri at Ranthambhor Fort",
+    "file_title": "File:Battis Khambha Chhatri at Ranthambhor Fort.jpg",
+    "author": "Jpmeena",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1936,
+    "caption": "The 32-pillar pavilion, Ranthambore"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg/1920px-20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg",
+    "title": "20191214 Zachód słońca nad jeziorem Puszkar 1721 8613",
+    "file_title": "File:20191214 Zachód słońca nad jeziorem Puszkar 1721 8613.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3488,
+    "h": 2319,
+    "caption": "Sunset at Pushkar"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Raniji_Ki_Baori.jpg/1920px-Raniji_Ki_Baori.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Raniji_Ki_Baori.jpg",
+    "title": "Raniji Ki Baori",
+    "file_title": "File:Raniji Ki Baori.jpg",
+    "author": "Sharvarism",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5400,
+    "h": 3600,
+    "caption": "Raniji ki Baori, Bundi"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Bundi_town.jpg/1920px-Bundi_town.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bundi_town.jpg",
+    "title": "Bundi town",
+    "file_title": "File:Bundi town.jpg",
+    "author": "Shakti",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1944,
+    "caption": "Bundi from the palace"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Abaneri-Chand_Baori_PN-20131018.jpg/1920px-Abaneri-Chand_Baori_PN-20131018.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Abaneri-Chand_Baori_PN-20131018.jpg",
+    "title": "Abaneri-Chand Baori PN-20131018",
+    "file_title": "File:Abaneri-Chand Baori PN-20131018.jpg",
+    "author": "Daniel VILLAFRUELA",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 5000,
+    "h": 5000,
+    "caption": "Chand Baori"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_05.jpg/1920px-Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Amer_Jaipur_-_Panna_Meena_ka_Kund_(2022)_-_img_05.jpg",
+    "title": "Amer Jaipur - Panna Meena ka Kund (2022) - img 05",
+    "file_title": "File:Amer Jaipur - Panna Meena ka Kund (2022) - img 05.jpg",
+    "author": "Chainwit.",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3024,
+    "h": 4032,
+    "caption": "Panna Meena ka Kund"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Bhangarh_-_Raw_and_Unfiltered.jpg/1920px-Bhangarh_-_Raw_and_Unfiltered.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhangarh_-_Raw_and_Unfiltered.jpg",
+    "title": "Bhangarh - Raw and Unfiltered",
+    "file_title": "File:Bhangarh - Raw and Unfiltered.jpg",
+    "author": "IVinaySrivastava",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6144,
+    "h": 8192,
+    "caption": "The ruins of Bhangarh"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Raniji_Ki_Baori%2C_Bundi%2C_Rajasthan.jpg/1920px-Raniji_Ki_Baori%2C_Bundi%2C_Rajasthan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Raniji_Ki_Baori,_Bundi,_Rajasthan.jpg",
+    "title": "Raniji Ki Baori, Bundi, Rajasthan",
+    "file_title": "File:Raniji Ki Baori, Bundi, Rajasthan.jpg",
+    "author": "Alvin Antony 910",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3120,
+    "h": 4160,
+    "caption": "Raniji ki Baori"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Kuldhara%2C_an_abandoned_village_%2830738705327%29.jpg/1920px-Kuldhara%2C_an_abandoned_village_%2830738705327%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kuldhara,_an_abandoned_village_(30738705327).jpg",
+    "title": "Kuldhara, an abandoned village (30738705327)",
+    "file_title": "File:Kuldhara, an abandoned village (30738705327).jpg",
+    "author": "Dinesh Valke from Thane, India",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 2248,
+    "caption": "Kuldhara, near Jaisalmer"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/City_View_from_Nahargarh.jpg/1920px-City_View_from_Nahargarh.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:City_View_from_Nahargarh.jpg",
+    "title": "City View from Nahargarh",
+    "file_title": "File:City View from Nahargarh.jpg",
+    "author": "Aniruddh Sharma",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5089,
+    "h": 3175,
+    "caption": "The wall of Nahargarh above Jaipur"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/20191219_Panna_Meena_ka_Kund_step_well%2C_Amber%2C_Jaipur%2C_1131_9643.jpg/1920px-20191219_Panna_Meena_ka_Kund_step_well%2C_Amber%2C_Jaipur%2C_1131_9643.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20191219_Panna_Meena_ka_Kund_step_well,_Amber,_Jaipur,_1131_9643.jpg",
+    "title": "20191219 Panna Meena ka Kund step well, Amber, Jaipur, 1131 9643",
+    "file_title": "File:20191219 Panna Meena ka Kund step well, Amber, Jaipur, 1131 9643.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3805,
+    "h": 5723,
+    "caption": "Panna Meena ka Kund and the Bihari Ji temple"
+   },
+   "numbers": null
+  }
+ },
+ "canyons-south-africa-cederberg": {
+  "ed_h": "Red rock after the fire",
+  "editor": [
+   "In December 2025 a fire started near Uitkyk Pass and burnt about 53,000 hectares of the Cederberg. Floods followed in May 2026. The sandstone arches and towers are still there, but parts of the reserve have been closed, so this book begins with a request: check with CapeNature first.",
+   "Only one of these routes is in the high Cederberg. The others are in the same kind of rock further south, from Groot Winterhoek and Bain's Kloof down to Stellenbosch and Table Mountain. A few are bike trails that you can also walk. Together they cover the mountains of the Western Cape."
+  ],
+  "chapters": [
+   {
+    "title": "Cederberg and Winterhoek",
+    "dek": "Sandstone, rock paintings and river pools, a few hours north of Cape Town."
+   },
+   {
+    "title": "Ceres to Franschhoek",
+    "dek": "Old mountain passes and steep valleys above the fruit farms."
+   },
+   {
+    "title": "Stellenbosch and Overberg",
+    "dek": "Peaks above the vineyards, and an old mission village."
+   },
+   {
+    "title": "The Cape Peninsula",
+    "dek": "Table Mountain, Lion's Head and the cliffs down to Smitswinkel."
+   }
+  ],
+  "plates": [
+   {
+    "title": "Wolfberg Arch",
+    "text": "This arch stands alone on a high plain of rock. The walk there and back through the Wolfberg Cracks is about 15 km and takes 6 to 9 hours. It was closed after the floods of May 2026. Ask if it is open before you plan a trip."
+   },
+   {
+    "title": "Stadsaal Caves",
+    "text": "You look out over the Cederberg from caves that wind and water made in the sandstone. Close by are rock paintings of people and elephants, in the Matjiesrivier reserve. Buy a permit first, and never touch the paintings."
+   },
+   {
+    "title": "Bain's Kloof",
+    "text": "The road squeezes past walls of rock above the Witte River. Andrew Geddes Bain built the pass with convict labour, and it opened in the early 1850s. It is about 18 km long. Happy Valley Trail starts near the top."
+   },
+   {
+    "title": "Lion's Head",
+    "text": "A path winds round this peak above Cape Town, with some ladders and chains near the top. Hikers were robbed here in November 2026. The park advises groups of four or more, and asks people not to walk after sunset."
+   }
+  ],
+  "itins": [
+   [
+    "Rock art · half a day",
+    "Stadsaal Caves",
+    "Drive to the caves from the Cederberg farms with a permit. The walking is short, and a torch helps in the darker parts.",
+    "March to October"
+   ],
+   [
+    "Village · 2 days",
+    "Genadendal Hiking Trail",
+    "About 25 km from the Moravian church and back, with one night out. Get the permit from CapeNature.",
+    "March to May, September, October"
+   ],
+   [
+    "Valley · 1 day",
+    "Swartboskloof, Jonkershoek",
+    "A loop on the slopes above Stellenbosch. Buy the permit at the gate, and go early on hot days.",
+    "March to November"
+   ],
+   [
+    "City · half a day",
+    "The Contour Path",
+    "Follow the eastern side of Table Mountain above Kirstenbosch. Walk by day and with others.",
+    "All year"
+   ]
+  ],
+  "culture": [
+   [
+    "The first mission",
+    "Georg Schmidt, a Moravian, started the mission at Genadendal in 1738. It was the first in South Africa."
+   ],
+   [
+    "The paintings",
+    "CapeNature gives the age of the paintings at Stadsaal as between 300 and 6,000 years."
+   ],
+   [
+    "Clanwilliam cedar",
+    "This tree grows wild only in the Cederberg. More than 7,000 were cut in 1879 to make telephone poles."
+   ],
+   [
+    "Kloof, nek, poort",
+    "A kloof is a deep valley, a nek is a low pass between hills, and a poort is a gap cut by a river."
+   ]
+  ],
+  "rules": [
+   [
+    "Check the Cederberg",
+    "In May 2026 only Area A was open for hiking. Uitkyk Pass and Algeria campsite were shut. Ask CapeNature for the latest news."
+   ],
+   [
+    "Permits",
+    "Most reserves here need a permit bought in advance or at the gate. Keep it with you on the walk."
+   ],
+   [
+    "Walk in a group",
+    "There have been robberies on Table Mountain, Lion's Head and Karbonkelberg. Go with three others, by day, and ask locally."
+   ],
+   [
+    "No fires",
+    "The bush burns fast in summer. Do not make an open fire or drop a cigarette anywhere in the hills."
+   ],
+   [
+    "Rock art",
+    "Do not touch, wet or draw on a painting. Damage can bring a fine or prison."
+   ],
+   [
+    "Sudden weather",
+    "Reserves shut at short notice for storms. Wind and cloud can also cover Table Mountain in minutes."
+   ]
+  ],
+  "meta": {
+   "kpis": [
+    [
+     "53,000 ha",
+     "burnt in the 2025 fire"
+    ],
+    [
+     "15 km",
+     "Wolfberg Cracks and Arch"
+    ],
+    [
+     "1738",
+     "Genadendal mission begins"
+    ],
+    [
+     "6,000 years",
+     "oldest age given for the art"
+    ]
+   ],
+   "seasons": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    0
+   ],
+   "back_h": "Red arches.<br>Dark pools.",
+   "back_s": "Sandstone, old passes and mountain paths in the Western Cape."
+  },
+  "cover": {
+   "head": "Sandstone, passes and Cape mountains",
+   "deck": "Cederberg, Bain's Kloof, Stellenbosch and Table Mountain"
+  },
+  "groups": [
+   [
+    388610,
+    389378,
+    384437,
+    390782
+   ],
+   [
+    386297,
+    385597,
+    384515,
+    "Gydo Pass",
+    "Franschhoek Pass"
+   ],
+   [
+    385124,
+    384608,
+    381801,
+    381821,
+    383246
+   ],
+   [
+    386559,
+    381769,
+    383030,
+    383430,
+    384845
+   ]
+  ],
+  "drop": [
+   "Foucheshoek",
+   "Pulpit Nek",
+   "Uitkyk",
+   "Bergriviernek",
+   "Kurktrekkersnek",
+   "Drakensteinnek",
+   "Bynespoort",
+   "Groothoekpoort",
+   "The Neck"
+  ],
+  "names": {
+   "388610": "Ouplaas Trails, Cederberg",
+   "389378": "Beaverlac Trails",
+   "384437": "Groot Winterhoek Trails",
+   "390782": "Gifboom Trail, Klawer",
+   "386297": "Ceres Mountain Fynbos Trails",
+   "384515": "Franschhoek Mountain Trails",
+   "385124": "Simonsberg Trails",
+   "384608": "Swartboskloof Contour",
+   "383246": "Black Route, Grabouw",
+   "384845": "Striped Weasel, Tygerberg",
+   "384921": "Bokkop Track, Darling",
+   "386559": "Lion's Head Path",
+   "381769": "Contour Path, Table Mountain"
+  },
+  "months": {},
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Cederberg%2C_South_Africa_-_Sunset2.jpg/1920px-Cederberg%2C_South_Africa_-_Sunset2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cederberg,_South_Africa_-_Sunset2.jpg",
+    "title": "Cederberg, South Africa - Sunset2",
+    "file_title": "File:Cederberg, South Africa - Sunset2.jpg",
+    "author": "Domenico Convertini",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 3983,
+    "h": 5974,
+    "caption": "Evening in the Cederberg"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Cederberg%2C_Western_Cape_%2852073354441%29.jpg/1920px-Cederberg%2C_Western_Cape_%2852073354441%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cederberg,_Western_Cape_(52073354441).jpg",
+    "title": "Cederberg, Western Cape (52073354441)",
+    "file_title": "File:Cederberg, Western Cape (52073354441).jpg",
+    "author": "Nina R from Africa",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 4801,
+    "h": 3124,
+    "caption": "Near the Stadsaal Caves"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Bain%27s_Kloof_Pass_1797-1864_-_Andrew_Geddes_Bain._Between_Wellington_%26_Wolseley._02.jpg/1920px-Bain%27s_Kloof_Pass_1797-1864_-_Andrew_Geddes_Bain._Between_Wellington_%26_Wolseley._02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bain%27s_Kloof_Pass_1797-1864_-_Andrew_Geddes_Bain._Between_Wellington_%26_Wolseley._02.jpg",
+    "title": "Bain's Kloof Pass 1797-1864 - Andrew Geddes Bain. Between Wellington & Wolseley. 02",
+    "file_title": "File:Bain's Kloof Pass 1797-1864 - Andrew Geddes Bain. Between Wellington & Wolseley. 02.jpg",
+    "author": "A3alb",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3072,
+    "caption": "Bain's Kloof Pass"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bain%27s_Kloof_Pass_1797-1864_-_Andrew_Geddes_Bain._Between_Wellington_%26_Wolseley._03.jpg/1920px-Bain%27s_Kloof_Pass_1797-1864_-_Andrew_Geddes_Bain._Between_Wellington_%26_Wolseley._03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bain%27s_Kloof_Pass_1797-1864_-_Andrew_Geddes_Bain._Between_Wellington_%26_Wolseley._03.jpg",
+    "title": "Bain's Kloof Pass 1797-1864 - Andrew Geddes Bain. Between Wellington & Wolseley. 03",
+    "file_title": "File:Bain's Kloof Pass 1797-1864 - Andrew Geddes Bain. Between Wellington & Wolseley. 03.jpg",
+    "author": "A3alb",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3072,
+    "caption": "Bain's Kloof"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Old_bridge_Genadendal_over_the_Sonderend_Rivier.JPG/1920px-Old_bridge_Genadendal_over_the_Sonderend_Rivier.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Old_bridge_Genadendal_over_the_Sonderend_Rivier.JPG",
+    "title": "Old bridge Genadendal over the Sonderend Rivier",
+    "file_title": "File:Old bridge Genadendal over the Sonderend Rivier.JPG",
+    "author": "Evannell3",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "The old bridge at Genadendal"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Chapman%27s_Peak_2022_02.jpg/1920px-Chapman%27s_Peak_2022_02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chapman%27s_Peak_2022_02.jpg",
+    "title": "Chapman's Peak 2022 02",
+    "file_title": "File:Chapman's Peak 2022 02.jpg",
+    "author": "TapticInfo",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4032,
+    "h": 3024,
+    "caption": "Hout Bay from Chapman's Peak"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/A_ridge_along_the_Cape_Peninsula.jpg/1920px-A_ridge_along_the_Cape_Peninsula.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_ridge_along_the_Cape_Peninsula.jpg",
+    "title": "A ridge along the Cape Peninsula",
+    "file_title": "File:A ridge along the Cape Peninsula.jpg",
+    "author": "Chris Koerner from St. Louis, USA",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 7350,
+    "h": 4905,
+    "caption": "A ridge on the Cape Peninsula"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Wolfberg_Arch_-_Cederberg%2C_South_Africa_%283918680005%29.jpg/1920px-Wolfberg_Arch_-_Cederberg%2C_South_Africa_%283918680005%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wolfberg_Arch_-_Cederberg,_South_Africa_(3918680005).jpg",
+    "title": "Wolfberg Arch - Cederberg, South Africa (3918680005)",
+    "file_title": "File:Wolfberg Arch - Cederberg, South Africa (3918680005).jpg",
+    "author": "South African Tourism from South Africa",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2500,
+    "h": 1689,
+    "caption": "Wolfberg Arch"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Stadsaal_Caves_view_7.jpg/1920px-Stadsaal_Caves_view_7.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stadsaal_Caves_view_7.jpg",
+    "title": "Stadsaal Caves view 7",
+    "file_title": "File:Stadsaal Caves view 7.jpg",
+    "author": "Zaian",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 3648,
+    "h": 2736,
+    "caption": "View from Stadsaal"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Bain%27s_Kloof_Pass._Andrew_Geddes_Bain._1797-1864._Between_Wellington_%26_Wolseley._06.jpg/1920px-Bain%27s_Kloof_Pass._Andrew_Geddes_Bain._1797-1864._Between_Wellington_%26_Wolseley._06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bain%27s_Kloof_Pass._Andrew_Geddes_Bain._1797-1864._Between_Wellington_%26_Wolseley._06.jpg",
+    "title": "Bain's Kloof Pass. Andrew Geddes Bain. 1797-1864. Between Wellington & Wolseley. 06",
+    "file_title": "File:Bain's Kloof Pass. Andrew Geddes Bain. 1797-1864. Between Wellington & Wolseley. 06.jpg",
+    "author": "A3alb",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3072,
+    "caption": "Bain's Kloof Pass"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Balade_dans_la_montagne_%283331228795%29.jpg/1280px-Balade_dans_la_montagne_%283331228795%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Balade_dans_la_montagne_(3331228795).jpg",
+    "title": "Balade dans la montagne (3331228795)",
+    "file_title": "File:Balade dans la montagne (3331228795).jpg",
+    "author": "Julien Carnot",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 1536,
+    "h": 2048,
+    "caption": "Lion's Head"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Cederberg%2C_South_Africa_2023_29.jpg/1920px-Cederberg%2C_South_Africa_2023_29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cederberg,_South_Africa_2023_29.jpg",
+    "title": "Cederberg, South Africa 2023 29",
+    "file_title": "File:Cederberg, South Africa 2023 29.jpg",
+    "author": "dconvertini",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "Sandstone in the Cederberg"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Cederberg%2C_South_Africa_2023_22.jpg/1920px-Cederberg%2C_South_Africa_2023_22.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cederberg,_South_Africa_2023_22.jpg",
+    "title": "Cederberg, South Africa 2023 22",
+    "file_title": "File:Cederberg, South Africa 2023 22.jpg",
+    "author": "dconvertini",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 5944,
+    "h": 3963,
+    "caption": "Cederberg rock"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Stadsaal_Caves_view_6.jpg/1920px-Stadsaal_Caves_view_6.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stadsaal_Caves_view_6.jpg",
+    "title": "Stadsaal Caves view 6",
+    "file_title": "File:Stadsaal Caves view 6.jpg",
+    "author": "Zaian",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 3648,
+    "h": 2736,
+    "caption": "Stadsaal"
+   },
+   "numbers": null
+  }
+ },
+ "ruins-india-jungle-forts": {
+  "ed_h": "Stone stairs under wet leaves",
+  "editor": [
+   "The forts of the Sahyadri sit on flat hilltops with cliffs all round. The way in is often a stair cut in the rock, with a gate at the top that you cannot see until you reach it. After the rains the steps are green and slippery, so November is a better month than August.",
+   "All the routes here are in Maharashtra, in the hills between Bhimashankar and Mahabaleshwar. They are stages of the Epic Sahyadri Trail, a long walking route mapped by trekkers. A stage often takes more than one day. You can also visit one fort and go home by evening."
+  ],
+  "chapters": [
+   {
+    "title": "Rajgad, Torna and Raigad",
+    "dek": "Three big forts of the Maratha kingdom, joined by high ridges."
+   },
+   {
+    "title": "Bhimashankar to Karjat",
+    "dek": "Forest, ghat paths and rock towers above the Konkan plain."
+   },
+   {
+    "title": "Raireshwar and Kamalgad",
+    "dek": "Flat-topped hills with farms, temples and small forts."
+   },
+   {
+    "title": "Mahabaleshwar and the Koyna",
+    "dek": "Deep valleys and steep old paths below the hill station."
+   }
+  ],
+  "plates": [
+   {
+    "title": "Rajgad",
+    "text": "Long walls run out along the ridges of this fort, high above the lakes. It was Shivaji's capital for about 26 years, before he moved to Raigad. People start from Gunjavane or Pali. Carry plenty of water in the dry months."
+   },
+   {
+    "title": "Torna",
+    "text": "Seen from Zunjar Machi, a lower part of the fort, the main hill rises in green steps. Shivaji took Torna in 1646, when he was about 16. At 1,403 m it is the highest hill fort in Pune district. The usual start is Velhe."
+   },
+   {
+    "title": "Raigad",
+    "text": "This wall with its round tower stands on the hill where Shivaji was crowned in 1674. You can climb the stairs or take the ropeway, which takes about 4 minutes. Both can shut for repairs or after heavy rain, so check first."
+   },
+   {
+    "title": "Kalavantin Durg",
+    "text": "A narrow tower of rock beside Prabalgad, with steps cut into its side and no railing. It is not a place for wet days or for anyone who is afraid of heights. People often stay the night at Prabalmachi, the village below."
+   }
+  ],
+  "itins": [
+   [
+    "Fort · 1 day",
+    "Torna from Velhe",
+    "Start at first light and climb to the gate. Walk out to Zunjar Machi, and be down before dark.",
+    "November to February"
+   ],
+   [
+    "Ridge · 2 days",
+    "Rajgad to Torna",
+    "Sleep in the village below Rajgad and climb early. The next day, follow the long ridge to Torna with a local guide.",
+    "November to February"
+   ],
+   [
+    "Caves · 1 day",
+    "Kondana and Rajmachi",
+    "See the Buddhist caves above Karjat, about 2,000 years old. Then climb to the twin forts of Shrivardhan and Manaranjan.",
+    "November to February"
+   ],
+   [
+    "Plateau · 1 day",
+    "Raireshwar and Kenjalgad",
+    "Walk to the stone temple on the plateau. Families who live there can cook for you if you ask in advance.",
+    "October to February"
+   ]
+  ],
+  "culture": [
+   [
+    "Twelve forts listed",
+    "UNESCO listed the Maratha Military Landscapes in 2025. Rajgad, Raigad and Pratapgad are among the twelve forts."
+   ],
+   [
+    "The oath at Raireshwar",
+    "It is said that Shivaji, still in his teens, swore here in 1645 to build a kingdom of his own."
+   ],
+   [
+    "Pratapgad, 1659",
+    "Shivaji met the general Afzal Khan below this fort on 10 November 1659 and killed him. The battle followed."
+   ],
+   [
+    "Gad, machi, ghat",
+    "Gad means fort. A machi is a flat shelf below the top, and a ghat is a path down the cliffs."
+   ]
+  ],
+  "rules": [
+   [
+    "Monsoon bans",
+    "Collectors often close forts and waterfalls from June to September. Check the district order before you leave home."
+   ],
+   [
+    "Sinhagad entry",
+    "In August 2026 the forest department planned a limit on visitors, with booking on an app. Check before you go."
+   ],
+   [
+    "Go with someone local",
+    "Forest paths split often and few have signs. Hire a guide in the last village, and pay a fair day rate."
+   ],
+   [
+    "Water",
+    "Most tanks on the forts are not fit to drink from. Carry 3 to 4 litres each, and do not wash in the tanks."
+   ],
+   [
+    "Bees and snakes",
+    "Do not shout, smoke or use perfume near cliffs with bee nests. Wear closed shoes in long grass."
+   ],
+   [
+    "Leave the walls alone",
+    "These forts are protected. Do not write on stone, light fires inside or leave plastic behind."
+   ]
+  ],
+  "meta": {
+   "kpis": [
+    [
+     "1,403 m",
+     "Torna, a high hill fort"
+    ],
+    [
+     "26 years",
+     "Rajgad as capital"
+    ],
+    [
+     "1674",
+     "crowning at Raigad"
+    ],
+    [
+     "12 forts",
+     "on the UNESCO list, 2025"
+    ]
+   ],
+   "seasons": [
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2
+   ],
+   "back_h": "Steep stairs.<br>Old gates.",
+   "back_s": "Hill forts of the Sahyadri, from Bhimashankar to Mahabaleshwar."
+  },
+  "cover": {
+   "head": "Hill forts in the forests of the Sahyadri",
+   "deck": "Rajgad, Torna, Raigad and Kalavantin in Maharashtra"
+  },
+  "groups": [
+   [
+    82727,
+    82728,
+    82729,
+    "Torna",
+    "Rajgad",
+    "Sinhagad"
+   ],
+   [
+    82724,
+    83482,
+    82717,
+    82714,
+    83412,
+    82718
+   ],
+   [
+    82722,
+    82743,
+    83707,
+    "Raireshwar Fort",
+    "Kenjalgad",
+    "Kamalgad"
+   ],
+   [
+    83539,
+    82730,
+    82731,
+    83540,
+    "Connaught Peak Point",
+    "Elphinstone Point"
+   ]
+  ],
+  "drop": [
+   "Nira Deoghar Dam",
+   "Pune Gate",
+   "Rajlaxmi Arogyadham",
+   "Duba",
+   "Three Monkey Point",
+   "Six Points",
+   "Table Land Panchgani",
+   "Tableland",
+   "Sydney Point",
+   "Castle Rock Point"
+  ],
+  "names": {
+   "82727": "Sinhagad, Rajgad and Torna Ridge",
+   "82728": "Mohari to Singapur",
+   "82729": "Singapur to Shirgaon",
+   "82724": "Kondval to Padharwadi",
+   "83482": "Kusur to Karjat",
+   "82717": "Shilachi Vaat Path",
+   "82714": "Karjat to Dodhani",
+   "83412": "Dodhani to Chavni",
+   "82718": "Chavni to Ambavane",
+   "82722": "Shirgaon to Kudali Khurd",
+   "82743": "Kudali Khurd to Jambhali",
+   "83707": "Jambhali to Jor",
+   "83539": "Jor to Vadakumbhroshi",
+   "82730": "Vadakumbhroshi to Metatale",
+   "82731": "Metatale to Ambavli",
+   "83540": "Ambavli to Bombay Point",
+   "83721": "Bhamner Range",
+   "83462": "Ambavane to Asanwadi"
+  },
+  "months": {},
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Entrance_Torna_Fort.JPG/1920px-Entrance_Torna_Fort.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Entrance_Torna_Fort.JPG",
+    "title": "Entrance Torna Fort",
+    "file_title": "File:Entrance Torna Fort.JPG",
+    "author": "Rhushiraj Patil (rishanimates)",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3000,
+    "h": 4000,
+    "caption": "The gate of Torna"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/A_view_of_fort_torna_in_monsoon.jpg/1920px-A_view_of_fort_torna_in_monsoon.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_fort_torna_in_monsoon.jpg",
+    "title": "A view of fort torna in monsoon",
+    "file_title": "File:A view of fort torna in monsoon.jpg",
+    "author": "Pushpak14795",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4160,
+    "h": 2340,
+    "caption": "Torna in the monsoon"
+   },
+   "ch1_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/...._Rajgad_11.JPG/1920px-...._Rajgad_11.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:...._Rajgad_11.JPG",
+    "title": ".... Rajgad 11",
+    "file_title": "File:.... Rajgad 11.JPG",
+    "author": "Abhijeet Safai",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3648,
+    "h": 2736,
+    "caption": "Rajgad in the dry season"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Kothaligad_Front.jpg/1920px-Kothaligad_Front.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kothaligad_Front.jpg",
+    "title": "Kothaligad Front",
+    "file_title": "File:Kothaligad Front.jpg",
+    "author": "Pradeep717",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2596,
+    "h": 3459,
+    "caption": "Kothaligad, near Karjat"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Fortifications_of_Rohida_fort.jpg/1920px-Fortifications_of_Rohida_fort.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fortifications_of_Rohida_fort.jpg",
+    "title": "Fortifications of Rohida fort",
+    "file_title": "File:Fortifications of Rohida fort.jpg",
+    "author": "Pranav Lawate",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3120,
+    "h": 2340,
+    "caption": "Rohida Fort, near Bhor"
+   },
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/P_20160903_122730.jpg/1920px-P_20160903_122730.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:P_20160903_122730.jpg",
+    "title": "P 20160903 122730",
+    "file_title": "File:P 20160903 122730.jpg",
+    "author": "Anilg6",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4096,
+    "h": 3072,
+    "caption": "View from Torna"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Bottom_view_pratapgad.jpg/1920px-Bottom_view_pratapgad.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bottom_view_pratapgad.jpg",
+    "title": "Bottom view pratapgad",
+    "file_title": "File:Bottom view pratapgad.jpg",
+    "author": "Jaysheel Utekar",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2610,
+    "h": 4640,
+    "caption": "Below Pratapgad in the monsoon"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/...._Rajgad_12.JPG/1920px-...._Rajgad_12.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:...._Rajgad_12.JPG",
+    "title": ".... Rajgad 12",
+    "file_title": "File:.... Rajgad 12.JPG",
+    "author": "Abhijeet Safai",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3648,
+    "h": 2736,
+    "caption": "The walls of Rajgad"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/A_view_of_torna_fort_from_Zunjar_machi.jpg/1920px-A_view_of_torna_fort_from_Zunjar_machi.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_torna_fort_from_Zunjar_machi.jpg",
+    "title": "A view of torna fort from Zunjar machi",
+    "file_title": "File:A view of torna fort from Zunjar machi.jpg",
+    "author": "Pushpak14795",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4160,
+    "h": 2340,
+    "caption": "Torna from Zunjar Machi"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Buruj%2C_Raigad_Fort%2C_India_%28cropped%29.jpg/1920px-Buruj%2C_Raigad_Fort%2C_India_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Buruj,_Raigad_Fort,_India_(cropped).jpg",
+    "title": "Buruj, Raigad Fort, India (cropped)",
+    "file_title": "File:Buruj, Raigad Fort, India (cropped).jpg",
+    "author": "Nilamgandhre",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2146,
+    "h": 1352,
+    "caption": "A tower at Raigad"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Kalavantin_from_Prabalgad.jpg/1920px-Kalavantin_from_Prabalgad.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kalavantin_from_Prabalgad.jpg",
+    "title": "Kalavantin from Prabalgad",
+    "file_title": "File:Kalavantin from Prabalgad.jpg",
+    "author": "Pradeep717",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2600,
+    "h": 3699,
+    "caption": "Kalavantin from Prabalgad"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Bazarpeth.jpg/1920px-Bazarpeth.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bazarpeth.jpg",
+    "title": "Bazarpeth",
+    "file_title": "File:Bazarpeth.jpg",
+    "author": "Rajalakshendra",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "The market street at Raigad"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Cloudy_view_of_fort_wall.jpg/1920px-Cloudy_view_of_fort_wall.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cloudy_view_of_fort_wall.jpg",
+    "title": "Cloudy view of fort wall",
+    "file_title": "File:Cloudy view of fort wall.jpg",
+    "author": "Rajalakshendra",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "Cloud on the wall of Raigad"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Sharp_torna.jpg/1920px-Sharp_torna.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sharp_torna.jpg",
+    "title": "Sharp torna",
+    "file_title": "File:Sharp torna.jpg",
+    "author": "Amogh Sarpotdar",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2304,
+    "h": 3072,
+    "caption": "Zunjar Machi in the dry season"
+   },
+   "numbers": null
   }
  }
 }
