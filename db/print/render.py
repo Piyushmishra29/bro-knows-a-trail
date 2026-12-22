@@ -110,7 +110,12 @@ def photo_fn(p):
 SKIP_NOW = []  # this book's rejects from cover_skip.json: a title match keeps the photo off every page of the book
 
 
+PHOTO_DROP = set(json.load(open(os.path.join(HERE, "data", "photo_drop.json"))))  # pages of photos that show the wrong place, or nothing worth a page
+
+
 def claimed(p):
+    if p.get("page") in PHOTO_DROP:
+        return True
     if SKIP_NOW and any(k.lower() in (p.get("title") or "").lower() for k in SKIP_NOW):
         return True
     return bool(CLAIMED) and re.sub(r"[-_\s]", "", photo_fn(p)) in CLAIMED
@@ -630,7 +635,7 @@ def facts_html(t, compact=False):
     on = [f"{n} {w}{'s' if n > 1 else ''}" for n, w in ((t.get("water_count") or 0, "water point"), (t.get("camp_count") or 0, "camp"), (t.get("viewpoint_count") or 0, "viewpoint")) if n]
     if on: rows.append(("On the way", " · ".join(on)))
     if acc.get("mode") or t.get("permit_likely"):
-        rows.append(("Permit", acc.get("mode") or "Likely needed: check with the forest or park office"))
+        rows.append(("Permit", acc.get("mode") or "Likely. Ask the park office first"))
     if compact:
         rows = rows[:6]
     return '<dl class="facts">' + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows) + "</dl>"
@@ -823,6 +828,9 @@ def clean_name(n):
     n = CODE_PREFIX.sub("", (n or "").strip())
     n = OPERATORS.sub("", n).strip(" -–:")
     n = re.sub(r"\s*[-–(]?\s*(trail )?hidden gem\)?\s*\d*$", "", n, flags=re.I)
+    n = re.sub(r"\s*@\w+$|\s*\((approximate[^)]*|no trail markers)\)|^\[[^\]]+\]\s*", "", n, flags=re.I)  # mappers' notes
+    n = re.sub(r"(?<=\w{4}) scenic (spot|area)$", "", n, flags=re.I)
+    n = re.sub(r"^jalan (?=gunung|puncak|jalur)", "", n, flags=re.I)
     n = re.sub(r"^jalur (pendakian )?", "", n, flags=re.I)  # Indonesian "climbing route": keep the mountain's name
     n = re.sub(r"(?<!course)(?<!trail)(?<!route)(?<!stage)(?<!part)(?<!day)(?<!section)(?<!phase)(?<!point) 2 (?=[A-Za-z]{3})", " to ", n, flags=re.I)  # "Taluka 2 Hanuman Chatti"
     n = re.sub(r"\s*,\s*", ", ", re.sub(r"\s+", " ", n)).replace("{", "(").replace("}", ")")
@@ -841,6 +849,16 @@ def poi_name(n):
 
 
 NEAR_PHOTOS = _load("near_photos.json")  # {trail id: photo} for trails without a photo of their own
+SEASONS = _load("seasons.json")  # {book: [[from this high point in m, months], ...]}, highest first
+
+
+def season(book, x):
+    """The map data calls the driest months the best ones, which puts winter on the high passes of colder countries."""
+    return next((m for ele, m in SEASONS.get(book) or [] if (x.get("max_ele") or 0) >= ele), None)
+
+
+COVER_PHOTO = _load("cover_photos.json")  # {book: cover photo chosen by eye}
+WRONG_COUNTRY = _load("wrong_country.json")  # {book: [trail ids that start in another country]}
 LOW = _load("low_points.json")  # lowest point of each named trail: the list calls leave it out
 
 
@@ -962,8 +980,14 @@ def numbers_page(r, lst, name, photo_uri2, photo2, feats_n, strip=""):
     longest = max((x.get("km") or 0 for x in lst), default=0)
     big = [(f'{len(lst):,}', "named treks &amp; hikes"), (f'{round(sum(x.get("km") or 0 for x in lst)):,}', "km of mapped trail"),
            (f'{high:,}', "m, the highest trail point"), (f'{r.get("parks") or 0:,}', "protected areas")]
+    if not r.get("parks"): big.pop()
     nums = "".join(f'<div class="bn"><b>{v}</b><span>{k}</span></div>' for v, k in big)
     framed = (f'<div class="framed"><img src="{photo_uri2}"></div><p class="fcredit">{credit_line(photo2)}</p>') if photo_uri2 else ""
+    if not framed:  # no second photo: the highest trail on its own map
+        import magpages
+        top = max((x for x in lst if x.get("line")), key=lambda x: x.get("max_ele") or 0, default=None)
+        mm = magpages.mini_map(sys.modules[__name__], top, 83, 146, "nmap", width=1.1) if top else ""
+        if mm: framed = f'<div class="nmap">{mm}</div><p class="fcredit">{esc(top["name"])}, up to {fmt_m(top.get("max_ele"))}</p>'
     return (f'<section class="page paper numbers">{runhead(name, "in numbers")}'
             f'<div class="ngrid"><div class="nleft">{framed}</div>'
             f'<div class="nright"><h2 style="font-size:{min(34, max(19, 34 * 13 / max(len(name), 13))):.0f}pt">{esc(name)},<br><em>in numbers.</em></h2>{nums}'
@@ -975,6 +999,9 @@ def numbers_page(r, lst, name, photo_uri2, photo2, feats_n, strip=""):
 
 JUNK = re.compile(r"^(campsite|[a-z] ward|ward no|short ?cut|overpass|underpass|pedestrian path|walking path|walkway|footpath|foot path|path|steps|stairs|trail|track|bridge|road|"
                   r"kacha rasta|kachcha rasta|dirt track|dirt path|walking park|jogging track|way to|ct|pt)\b|\b(path|walkway|overpass|walking park|footpath|jogging track)$|^.{0,3}$", re.I)
+
+# still listed at the back, but no page of their own while better-named trails are left
+WEAK_NAME = re.compile(r"^(ladder$|diversion|patrol|first view|approximate|coomon|special eco|shenzhen special|path ?\d|area rumah|setapak|river trekking|.*police way|gh?oreto|pass [a-z0-9]{1,5}$|persimpangan|old runway|south korea foot|village$|pathway$|goreto$|jalan (?!gunung|puncak|jalur|lembah))", re.I)
 
 
 def _km(a, b):
@@ -1011,11 +1038,13 @@ def route_shape_ok(x):
 
 def pick_featured(lst, n):
     out = []
-    for pass_photo in (True, False):
+    weak = lambda x: bool(WEAK_NAME.search(x.get("name") or ""))
+    for want in (lambda x: x.get("photo") and not weak(x), lambda x: str(x.get("id")) in NEAR_PHOTOS and not weak(x),  # own photo, then a chosen photo nearby
+                 lambda x: not weak(x), lambda x: True):  # then map only
         for x in lst:
             if len(out) >= n:
                 return out
-            if x in out or (pass_photo and not x.get("photo")) or JUNK.search(x.get("name") or ""):
+            if x in out or not want(x) or JUNK.search(x.get("name") or ""):
                 continue
             if any(same_route(x, y) or x["name"].lower() == y["name"].lower() for y in out) or not route_shape_ok(x):
                 continue
@@ -1037,7 +1066,9 @@ def state_guide(s, trials=False):
         if not r or r.get("country") != "India":
             raise NotFound()
         url = f"{SITE}/region/{s}"
-    name = r["collection"]; cr = Credits(); lst = clean_list(r.get("list") or [])
+    name = r["collection"]; cr = Credits()
+    out = set(WRONG_COUNTRY.get(s, []))  # map tags put these in this book, but they start across a border
+    lst = clean_list([x for x in r.get("list") or [] if x["id"] not in out])
     # every count in the book comes from the cleaned list, so the cover, numbers page and text agree
     r["list"] = lst; r["named"] = len(lst); r["km"] = round(sum(x.get("km") or 0 for x in lst))
     if len(lst) < MIN_STATE_TRAILS:  # a guide with one or two real trails is padding; wait until more are mapped
@@ -1050,7 +1081,7 @@ def state_guide(s, trials=False):
         feats = [by[i] for i in hand["feats"] if i in by][:FEATURED]
     for x in lst:  # map-tag names ("Bogd - Khongoryn sand") get a readable one, and a real description
         x["name"] = (hand.get("names") or {}).get(str(x["id"]), x["name"])
-        x["best_months"] = (hand.get("months") or {}).get(str(x["id"])) or (hand.get("months") or {}).get("all") or x.get("best_months")
+        x["best_months"] = (hand.get("months") or {}).get(str(x["id"])) or (hand.get("months") or {}).get("all") or season(s, x) or x.get("best_months")
         x["hand_text"] = (hand.get("texts") or {}).get(str(x["id"]))
     feats.sort(key=lambda x: lst.index(x))
     trails = {x["id"]: api("trail", tid=x["id"]) for x in feats}
@@ -1097,6 +1128,7 @@ def state_guide(s, trials=False):
     photo2 = next((p for p in picks[1:] if p["thumb"] not in leads), None)
     if hand:
         cover = next((p for p in picks if p["thumb"] not in leads and p is not photo2), None)
+    cover = COVER_PHOTO.get(s) or cover  # chosen by eye, of the place the cover names
     cover_uri = photo_uri(cover["thumb"], 2200, fade_top=.62, fade_bottom=.8) if cover else None
     if cover_uri: cr.add(cover, "Cover")
     p2_uri = photo_uri(photo2["thumb"], 1400, vignette=0.08) if photo2 else None
@@ -1156,6 +1188,7 @@ def state_guide(s, trials=False):
         return to_pdf(page_doc(f"{name} · cover", body, covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS))
 
     used_thumbs = {p["thumb"] for p in (cover, photo2) if p}
+    used_pages = {p.get("page") for p in (cover, photo2) if p and p.get("page")}
     strip_ph = []
     # filmstrip: the lead photo of the next-best routes (not featured), so feature pages keep theirs
     more = [api("trail", tid=x["id"]) for x in [y for y in lst if y not in feats and y.get("photo")][:10]]
@@ -1212,11 +1245,11 @@ def state_guide(s, trials=False):
         if not t or not t.get("card"):
             continue
         c = t["card"]
-        free = [p for p in (t.get("photos") or []) if p["thumb"] not in used_thumbs]
+        free = [p for p in (t.get("photos") or []) if p["thumb"] not in used_thumbs and p.get("page") not in used_pages]  # one photo can be stored at two sizes
         ph = next((p for p in free if p.get("hand")), None) or best_photo(free)
         caption = (ph or {}).get("caption")
         if x.get("hand_text"): c["name"] = x["name"]
-        if hand.get("months"): c["best_months"] = t["best_months"] = x["best_months"]
+        if hand.get("months") or s in SEASONS: c["best_months"] = t["best_months"] = x["best_months"]
         if not ph and str(c["id"]) in NEAR_PHOTOS and NEAR_PHOTOS[str(c["id"])]["thumb"] not in used_thumbs:
             ph = NEAR_PHOTOS[str(c["id"])]; caption = ph["caption"]  # chosen by eye, captioned with what it shows
         if not ph and c.get("start"):
@@ -1226,7 +1259,7 @@ def state_guide(s, trials=False):
                     ph, caption = q, f"Near the trail: {poi_name(q['name'])}"
                     break
         if ph:
-            used_thumbs.add(ph["thumb"])
+            used_thumbs.add(ph["thumb"]); used_pages.add(ph.get("page"))
         layout = photo_layouts[(i - 1) % len(photo_layouts)] if ph else "maphero"
         uri = photo_uri(ph["thumb"], 1900 if layout in ("bleed", "column") else 1700, vignette=0.1,
                         fade_bottom=.7 if layout == "bleed" else 0) if ph else None
@@ -1346,7 +1379,8 @@ def state_guide(s, trials=False):
     contents = magpages.contents_page(R, name, feats, thumbs, 6, extra) if feats else ""
     if not feats:  # nothing to list: shift the page numbers the cover would print
         pass
-    idx = (magpages.checklist(R, name, lst, SITE) if len(lst) > len(feats) else "") + (f'<section class="flow"><div class="endcard">{SAFETY}<div class="credits-block">{cr.html()}{DATA_CREDITS}</div></div></section>')
+    end = f'<div class="endcard">{SAFETY}<div class="credits-block">{cr.html()}{DATA_CREDITS}</div></div></section>'
+    idx = magpages.checklist(R, name, lst, SITE).removesuffix("</section>") + end if len(lst) > len(feats) else '<section class="flow">' + end  # credits follow the list
     bov = overlay_svg(96, 112, ob, polys=outline, routes=[x.get("line") for x in lst], stroke=INK, cid="bk")
     bimg = f'<img class="bphoto" src="{back_uri}"><div class="bwash"></div>' if back_uri else ""
     back = (f'<section class="page back{" withphoto" if back_uri else ""}">{bimg}{star(150, ink=True, cls="bstar")}<div class="bmap">{bov}</div><h2>see it all<br>on the map.</h2>'

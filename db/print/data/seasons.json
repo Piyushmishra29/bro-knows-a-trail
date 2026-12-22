@@ -1,0 +1,128 @@
+{
+ "georgia-kazbegi": [
+  [
+   2000,
+   "Jun-Sep"
+  ],
+  [
+   0,
+   "May-Oct"
+  ]
+ ],
+ "georgia-svaneti": [
+  [
+   2000,
+   "Jun-Sep"
+  ],
+  [
+   0,
+   "May-Oct"
+  ]
+ ],
+ "tajikistan-pamir": [
+  [
+   0,
+   "Jun-Sep"
+  ]
+ ],
+ "tajikistan-fann": [
+  [
+   0,
+   "Jun-Sep"
+  ]
+ ],
+ "china-west": [
+  [
+   0,
+   "May-Oct"
+  ]
+ ],
+ "china-east-tibet": [
+  [
+   3000,
+   "May-Jun, Sep-Oct"
+  ],
+  [
+   0,
+   "Apr-Jun, Sep-Nov"
+  ]
+ ],
+ "china-north": [
+  [
+   0,
+   "Apr-Jun, Sep-Oct"
+  ]
+ ],
+ "kazakhstan-almaty": [
+  [
+   2500,
+   "Jun-Sep"
+  ],
+  [
+   0,
+   "May-Oct"
+  ]
+ ],
+ "kyrgyzstan": [
+  [
+   2500,
+   "Jun-Sep"
+  ],
+  [
+   0,
+   "May-Oct"
+  ]
+ ],
+ "tian-shan-west": [
+  [
+   2500,
+   "Jun-Sep"
+  ],
+  [
+   0,
+   "May-Oct"
+  ]
+ ],
+ "korea-north": [
+  [
+   0,
+   "Apr-Jun, Sep-Nov"
+  ]
+ ],
+ "korea-south": [
+  [
+   0,
+   "Mar-Jun, Sep-Nov"
+  ]
+ ],
+ "japan-alps": [
+  [
+   2400,
+   "Jul-Sep"
+  ],
+  [
+   1500,
+   "Jun-Oct"
+  ],
+  [
+   0,
+   "Apr-Jun, Sep-Nov"
+  ]
+ ],
+ "japan-north": [
+  [
+   1500,
+   "Jul-Sep"
+  ],
+  [
+   0,
+   "May-Oct"
+  ]
+ ],
+ "japan-south": [
+  [
+   0,
+   "Mar-May, Oct-Nov"
+  ]
+ ]
+}

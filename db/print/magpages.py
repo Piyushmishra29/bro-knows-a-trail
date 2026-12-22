@@ -16,12 +16,24 @@ def _grade(x):
     return next((k for k in GRADE_COL if k in g), "")
 
 
+def mini_map(R, x, w, h, cid, color=None, width=.9):
+    """The route on shaded relief, small: stands in where there is no photo."""
+    xs = [p for l in (x.get("line") or []) for p in l] or ([x["start"]] if x.get("start") and None not in x["start"] else [])
+    if not xs:
+        return ""
+    lons = [p[0] for p in xs]; lats = [p[1] for p in xs]
+    v = maps.View([min(lons), min(lats), max(lons), max(lats)], w, h, pad=0.16)
+    return maps.map_svg(v, px_per_mm=5, layers=R.route_layer(v, x.get("line") or [], width=width, casing=width * 2, **({"color": color} if color else {})),
+                        contour_target=6, furniture=False, attribution=False, cid=cid)
+
+
 def contents_page(R, name, feats, thumbs, first_feat_page, extra):
     """thumbs: list of small image URIs (or None) in feature order. extra: [(page, title)] for the other sections."""
     cells = []
     for i, x in enumerate(feats, 1):
         t = thumbs[i - 1] if i - 1 < len(thumbs) else None
-        img = f'<img src="{t}">' if t else f'<div class="noimg">{i:02d}</div>'
+        mm = "" if t else mini_map(R, x, 56.6, 29, f"ct{i}")
+        img = f'<img src="{t}">' if t else f'<div class="cmap">{mm}<b>{i:02d}</b></div>' if mm else f'<div class="noimg">{i:02d}</div>'
         cells.append(f'<div class="ct">{img}<div class="ctx"><span class="pg">{first_feat_page + i - 1}</span>'
                      f'<b>{esc(x["name"])}</b><span class="m">{R.fmt_km(x.get("km"))}'
                      f'{" · up to " + R.fmt_m(x["max_ele"]) if x.get("max_ele") else ""}</span></div></div>')
@@ -254,6 +266,9 @@ CSS = r'''
 .ct{width:56.6mm;height:47mm;position:relative}
 .ct img,.ct .noimg{width:56.6mm;height:29mm;object-fit:cover;display:block}
 .ct .noimg{background:#3E4129;color:#F4ECD8;font:28pt/29mm Disp;text-align:center}
+.ct .cmap{position:relative;height:29mm;overflow:hidden}.ct .cmap svg{display:block}
+.ct .cmap>b{position:absolute;left:0;top:0;background:#F2A91E;color:#241C1A;font:400 13pt/1 Disp;padding:1.3mm 1.8mm .7mm}
+.nmap{border:.5mm solid #241C1A;line-height:0}
 .ctx{padding-top:1.6mm}
 .ctx .pg{float:right;font:400 15pt/1 Disp;color:#B3242B}
 .ctx b{display:block;font:400 11pt/1.05 Disp;text-transform:uppercase;padding-right:9mm}
@@ -476,8 +491,8 @@ def plural(kind):
     return k + "s"
 
 
-DULL_PLACE = __import__("re").compile(r"^(view ?-?point|waterfalls?|rapids|cave|peak|treetop|camp(site)?|top|summit|temple|spring|lake|hill|view)\b[\s,\d]*(altitude|altitute)?[\s\d]*m?$|"
-                                      r"blocked|obstacle|squeeze|dead end|\bvenue\b|parking|\bhotel\b|resort|restaurant|\btoilet|view ?point,? alt", __import__("re").I)
+DULL_PLACE = __import__("re").compile(r"^(view ?-?point|waterfalls?|rapids|cave|(rock )?peak|pass|treetop|camp(site)?|top|summit|temple|spring|lake|hill|view)\b[\s,\d]*(altitude|altitute)?[\s\d]*m?$|"
+                                      r"protected$|unnamed|no name|blocked|obstacle|squeeze|dead end|\bvenue\b|parking|\bhotel\b|resort|restaurant|\btoilet|view ?point,? alt", __import__("re").I)
 
 
 def places_page(R, name, trails, lst=()):
@@ -705,10 +720,12 @@ def feature_page(R, i, x, t, c, name, uri, ph, caption, layout, near, page_no):
                 f'<div class="ctext">{title}{R.stats_line(c)}{quote}<p class="dropcap">{dropcap(body) if len(body) >= 160 else esc(body)}</p>{R.bro_tip(t)}{story}</div></div>'
                 f'<div class="fmapw">{m}</div>{prof(182, 34 - less % 14)}{foot}</section>')
     if layout == "maphero":
-        m, _ = R.trail_map(t, 182, 116, px_per_mm=6, cid=f"f{i}")
+        facts = R.facts_html(t, compact=True); nf = sum(1 + (len(v) > 32) for v in re.findall(r"<dd>(.*?)</dd>", facts)) + (1 if c.get("park") else 0) + (1 if len(c["name"]) > 34 else 0)
+        tall = 0 if story or quote or len(body) > 260 else max(0, min(20, 20 - 7 * (nf - 3)))  # little to read: the map takes the room
+        m, _ = R.trail_map(t, 182, 116 + tall, px_per_mm=6, cid=f"f{i}")
         return (f'<section class="page paper feature lay-map"><div class="mhero">{m}<span class="num">{i:02d}</span>{R.stickers(t)}</div>'
                 f'{title}{R.stats_line(c)}<div class="fcols"><div class="ftext wide">{quote}<p>{esc(body)}</p>{story}</div>'
-                f'<div class="fside">{R.bro_tip(t)}{R.facts_html(t, compact=True)}</div></div>{prof(182, 34 - less)}{foot}</section>')
+                f'<div class="fside">{R.bro_tip(t)}{facts}</div></div>{prof(182, 34 - less)}{foot}</section>')
     # classic
     m, _ = R.trail_map(t, 104, 80, px_per_mm=6, cid=f"f{i}")
     return (f'<section class="page paper feature">'

@@ -127,7 +127,7 @@ table.idx{width:100%;border-collapse:collapse;font-size:7.2pt;margin-top:3mm}
 .idx td span{color:#7A6A58;font-size:6.2pt}
 .idx .r{text-align:right;white-space:nowrap}.idx .n{color:#7A6A58;font-size:6.4pt;width:10mm}
 .idx tr{page-break-inside:avoid}
-.endcard{page-break-before:always}
+.endcard{margin-top:9mm;page-break-inside:avoid}
 
 /* ---------- back cover ---------- */
 .back{background:#F2A91E;padding:30mm 16mm}

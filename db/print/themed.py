@@ -322,8 +322,8 @@ class Book:
 
     def cover(self):
         import importlib
-        m, mod = self.m, importlib.import_module(self.fam); cv = self.x.get("cover") or {}  # cover words that match the photo
-        pm = self.d["photos"].get("cover"); u = im = lp = None
+        m, mod = self.m, importlib.import_module(self.fam); cv = dict(self.x.get("cover") or {})  # cover words that match the photo, or a new photo
+        pm = cv.pop("photo", None) or self.d["photos"].get("cover"); u = im = lp = None
         if pm:
             lp = os.path.join(R.HERE, "data", pm["local_file"]); im = Image.open(lp).convert("RGB"); im.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
         lines = [(c if len(c) <= 34 else c[:35].rsplit(" ", 1)[0].rstrip(" ,&"), f"p. {5 + i}") for i, c in enumerate(self.ch_titles[:3])]

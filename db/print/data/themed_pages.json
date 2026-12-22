@@ -9297,8 +9297,35 @@
     "w": 3060,
     "h": 4080,
     "caption": "Charmadi Ghat"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Kodachadri_01.jpg/1920px-Kodachadri_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kodachadri_01.jpg",
+    "title": "Kodachadri 01",
+    "file_title": "File:Kodachadri 01.jpg",
+    "author": "Mridulcp",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3872,
+    "h": 2592,
+    "caption": "The top of Kodachadri"
+   },
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/God%27s_own_Hill-1.jpg/1920px-God%27s_own_Hill-1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:God%27s_own_Hill-1.jpg",
+    "title": "God's own Hill-1",
+    "file_title": "File:God's own Hill-1.jpg",
+    "author": "Dipinlal T K",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5312,
+    "h": 2988,
+    "caption": "A bent tree on Kodachadri"
    }
-  }
+  },
+  "drop": [
+   66739
+  ]
  },
  "ghats-northern-sahyadri": {
   "ed_h": "The old ways down to the Konkan",
@@ -10991,7 +11018,7 @@
   }
  },
  "coast-odisha-andhra": {
-  "ed_h": "The lagoon and the hills behind it",
+  "ed_h": "The lagoon and the hills",
   "editor": [
    "In January 2026 more than eleven lakh birds were counted on Chilika, the big lagoon south of Puri. Farther up the coast, saltwater crocodiles live in the mangroves at Bhitarkanika. Both are places you see from a boat.",
    "The walking is somewhere else. Almost all the routes in this book are inland, in the hills of south Odisha and north Andhra, where Deomali is the highest point in Odisha. The exception is Simhachalam, right behind Visakhapatnam. Plan a few days on the water and a few on the hills."
@@ -11129,7 +11156,8 @@
    "back_s": "The lagoons and mangroves of Odisha, and the hills behind them."
   },
   "cover": {
-   "deck": "Chilika, Bhitarkanika and the hills behind the coast"
+   "deck": "Chilika, Bhitarkanika and the hills behind the coast",
+   "head": "Lagoon, mangrove and hills"
   },
   "plates": [
    {
@@ -11145,8 +11173,8 @@
     "text": "People climb this hill near Paderu in the dark to see the sun come up over the cloud. It is busy at the new year and at weekends. Bring a jacket and a torch, and take your rubbish back down with you."
    },
    {
-    "title": "Evening at Habalikhati",
-    "text": "This beach lies inside the Bhitarkanika forest, with a small nature camp behind it. Olive ridley turtles come ashore on this coast to nest. Keep lights off on the sand and stay well back from any animal you meet."
+    "title": "Boats at Mangalajodi",
+    "text": "This village on the north side of Chilika is where most people come for the birds. Boatmen from the village pole you out through the marsh without an engine. Go at dawn or late in the day, from November to February."
    }
   ],
   "photos": {
@@ -11187,16 +11215,16 @@
     "caption": "The monastery at Jiranga, Gajapati"
    },
    "ch1_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/20240219%2C_bougainvillea.jpg/1920px-20240219%2C_bougainvillea.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:20240219,_bougainvillea.jpg",
-    "title": "20240219, bougainvillea",
-    "file_title": "File:20240219, bougainvillea.jpg",
-    "author": "Darshana Rajkhowa",
-    "license": "CC BY 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Natural_Heritage_of_Odisha.jpg/1280px-Natural_Heritage_of_Odisha.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Natural_Heritage_of_Odisha.jpg",
+    "title": "Natural Heritage of Odisha",
+    "file_title": "File:Natural Heritage of Odisha.jpg",
+    "author": "Kavyasrestha Khatai",
+    "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 3468,
-    "h": 4624,
-    "caption": "Bougainvillea in the south Odisha hills"
+    "w": 1600,
+    "h": 1200,
+    "caption": "Khasada waterfall, Gajapati"
    },
    "ch3_a": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Vanjangi_Vista_-_Panoramic_Serenity_Amidst_Fog-Kissed_Hills.jpg/1920px-Vanjangi_Vista_-_Panoramic_Serenity_Amidst_Fog-Kissed_Hills.jpg",
@@ -11271,16 +11299,16 @@
     "caption": "Vanjangi"
    },
    "hero_4": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Habalikhati_Beach_Sunset.jpg/1920px-Habalikhati_Beach_Sunset.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Habalikhati_Beach_Sunset.jpg",
-    "title": "Habalikhati Beach Sunset",
-    "file_title": "File:Habalikhati Beach Sunset.jpg",
-    "author": "Subhrasingh",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Mangalajodi_Sunset.jpg/1920px-Mangalajodi_Sunset.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mangalajodi_Sunset.jpg",
+    "title": "Mangalajodi Sunset",
+    "file_title": "File:Mangalajodi Sunset.jpg",
+    "author": "Aashish's Photography",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 4032,
-    "h": 3024,
-    "caption": "Habalikhati"
+    "w": 5579,
+    "h": 3139,
+    "caption": "Mangalajodi, Chilika"
    },
    "notes": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Mangroveforest6.jpg/1920px-Mangroveforest6.jpg",
@@ -11317,6 +11345,18 @@
     "w": 2400,
     "h": 3600,
     "caption": "The sea at Puri"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Deomali_top.jpg/1920px-Deomali_top.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Deomali_top.jpg",
+    "title": "Deomali top",
+    "file_title": "File:Deomali top.jpg",
+    "author": "BubunTalk",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4032,
+    "h": 1860,
+    "caption": "A hillside at Deomali"
    }
   }
  },
@@ -11550,16 +11590,16 @@
     "caption": "Jomolhari, on Bhutan's western border"
    },
    "ch3_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Clouds_above_mountains_of_West_Sikkim.jpg/1280px-Clouds_above_mountains_of_West_Sikkim.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Clouds_above_mountains_of_West_Sikkim.jpg",
-    "title": "Clouds above mountains of West Sikkim",
-    "file_title": "File:Clouds above mountains of West Sikkim.jpg",
-    "author": "Billjones94",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/RAVI.WIKI.KANCHENJUNGA.jpg/1920px-RAVI.WIKI.KANCHENJUNGA.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:RAVI.WIKI.KANCHENJUNGA.jpg",
+    "title": "RAVI.WIKI.KANCHENJUNGA",
+    "file_title": "File:RAVI.WIKI.KANCHENJUNGA.jpg",
+    "author": "Ravi.sangeetha",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 1888,
-    "h": 2828,
-    "caption": "Clouds over west Sikkim"
+    "w": 5760,
+    "h": 3840,
+    "caption": "Sunrise on Goecha Peak, from the trail"
    },
    "ch3_b": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/A_domestic_yak_%28Bos_grunniens%29_captured_in_Sikkim%2C_India.jpg/1280px-A_domestic_yak_%28Bos_grunniens%29_captured_in_Sikkim%2C_India.jpg",
@@ -11656,6 +11696,18 @@
     "w": 2454,
     "h": 3071,
     "caption": "The Brahmaputra in Goalpara, Assam"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/A_narrow_highway_runs_along_the_fast_flowing_rivers_in_the_Himalaya.JPG/1920px-A_narrow_highway_runs_along_the_fast_flowing_rivers_in_the_Himalaya.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:A_narrow_highway_runs_along_the_fast_flowing_rivers_in_the_Himalaya.JPG",
+    "title": "A narrow highway runs along the fast flowing rivers in the Himalaya",
+    "file_title": "File:A narrow highway runs along the fast flowing rivers in the Himalaya.JPG",
+    "author": "Tshering Penjor",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "A valley in Trashigang district"
    }
   }
  },
@@ -12320,6 +12372,30 @@
     "w": 3024,
     "h": 4032,
     "caption": "Sky over the Valley of Flowers"
+   },
+   "ch3_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Haathi_parvat.jpg/1920px-Haathi_parvat.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Haathi_parvat.jpg",
+    "title": "Haathi parvat",
+    "file_title": "File:Haathi parvat.jpg",
+    "author": "Alok Prasad",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2285,
+    "h": 1714,
+    "caption": "Hathi Parbat"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Madhyamaheshwar_Temple%2C_Uttarakhand.JPG/1920px-Madhyamaheshwar_Temple%2C_Uttarakhand.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Madhyamaheshwar_Temple,_Uttarakhand.JPG",
+    "title": "Madhyamaheshwar Temple, Uttarakhand",
+    "file_title": "File:Madhyamaheshwar Temple, Uttarakhand.JPG",
+    "author": "Bodhisattwa",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3560,
+    "h": 2728,
+    "caption": "Madhyamaheshwar temple"
    }
   }
  },
@@ -12827,16 +12903,16 @@
     "caption": "Black pepper on the vine, Kerala"
    },
    "numbers": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Maduppumalai_Mukurthi.jpg/1920px-Maduppumalai_Mukurthi.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Maduppumalai_Mukurthi.jpg",
-    "title": "Maduppumalai Mukurthi",
-    "file_title": "File:Maduppumalai Mukurthi.jpg",
-    "author": "Shyamal L.",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/KardamomHillsTee.jpg/1920px-KardamomHillsTee.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:KardamomHillsTee.jpg",
+    "title": "KardamomHillsTee",
+    "file_title": "File:KardamomHillsTee.jpg",
+    "author": "Ziegler175",
     "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
-    "w": 4075,
-    "h": 1899,
-    "caption": "Maduppumalai, Mukurthi"
+    "w": 3280,
+    "h": 2170,
+    "caption": "Tea in the Cardamom Hills"
    },
    "ch1_a": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Eastern_Biligirirangans5.jpg/1920px-Eastern_Biligirirangans5.jpg",
@@ -13305,7 +13381,7 @@
   }
  },
  "coast-karavali-karnataka": {
-  "ed_h": "A coast with mountains behind it",
+  "ed_h": "A coast with mountains close by",
   "editor": [
    "Karnataka has 343 km of coast, and the Western Ghats are never far behind it. That is what makes it good for walking. You can spend a morning on the headlands at Gokarna and be in thick forest by the afternoon.",
    "The best coast walk here is the path past Belekan at Gokarna. Most of the other routes are inland, in the hills behind Karwar, Honnavar and Kollur, ending on Kodachadri. So treat this as a book for a week by the sea with a few days in the hills."
@@ -14122,7 +14198,20 @@
   },
   "cover": {
    "head": "The river people walk around",
-   "deck": "Omkareshwar, Maheshwar, Bhedaghat and short walks near the Narmada"
+   "deck": "Omkareshwar, Maheshwar, Bhedaghat and short walks near the Narmada",
+   "photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Maheshwar_fort.JPG/1920px-Maheshwar_fort.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Maheshwar_fort.JPG",
+    "title": "Maheshwar fort",
+    "file_title": "File:Maheshwar fort.JPG",
+    "author": "Lukas Vacovsky",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4933,
+    "h": 3287,
+    "desc": "Maheshwar fort",
+    "local_file": "cover_narmada_maheshwar.jpg"
+   }
   },
   "plates": [
    {
@@ -14180,16 +14269,16 @@
     "caption": "The marble rocks at Bhedaghat"
    },
    "ch3_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Amarkantak_Avenue.jpg/1920px-Amarkantak_Avenue.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Amarkantak_Avenue.jpg",
-    "title": "Amarkantak Avenue",
-    "file_title": "File:Amarkantak Avenue.jpg",
-    "author": "Paromita1.8",
-    "license": "CC BY-SA 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Bee_Fall%2C_2025.jpg/1920px-Bee_Fall%2C_2025.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bee_Fall,_2025.jpg",
+    "title": "Bee Fall, 2025",
+    "file_title": "File:Bee Fall, 2025.jpg",
+    "author": "Sherlockisagirlsname",
+    "license": "CC0",
     "source": "Wikimedia Commons",
-    "w": 5152,
-    "h": 3864,
-    "caption": "The road to Amarkantak"
+    "w": 3060,
+    "h": 4080,
+    "caption": "Bee Falls, Pachmarhi"
    },
    "ch4_a": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Southern_plains_grey_langur_%28Semnopithecus_dussumieri%29_male.jpg/1920px-Southern_plains_grey_langur_%28Semnopithecus_dussumieri%29_male.jpg",
@@ -14204,16 +14293,16 @@
     "caption": "A langur at Kanha"
    },
    "ch4_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Kanha2.jpg/1920px-Kanha2.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Kanha2.jpg",
-    "title": "Kanha2",
-    "file_title": "File:Kanha2.jpg",
-    "author": "Kman85",
-    "license": "CC BY-SA 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Mandla%2C_Madhya_Pradesh%2C_India_-_panoramio_%282%29.jpg/1920px-Mandla%2C_Madhya_Pradesh%2C_India_-_panoramio_%282%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mandla,_Madhya_Pradesh,_India_-_panoramio_(2).jpg",
+    "title": "Mandla, Madhya Pradesh, India - panoramio (2)",
+    "file_title": "File:Mandla, Madhya Pradesh, India - panoramio (2).jpg",
+    "author": "anuraghunka",
+    "license": "CC BY 3.0",
     "source": "Wikimedia Commons",
-    "w": 3264,
-    "h": 2448,
-    "caption": "Tall grass at Kanha"
+    "w": 4928,
+    "h": 3264,
+    "caption": "The river crossing at Mandla"
    },
    "hero_1": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Marble_Rocks%2C_Madhya_Pradesh%2C_India.jpg/1920px-Marble_Rocks%2C_Madhya_Pradesh%2C_India.jpg",
@@ -14298,6 +14387,18 @@
     "w": 1920,
     "h": 2560,
     "caption": "Boats on the Narmada at Maheshwar"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Patalpani_Waterfall.jpg/1920px-Patalpani_Waterfall.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Patalpani_Waterfall.jpg",
+    "title": "Patalpani Waterfall",
+    "file_title": "File:Patalpani Waterfall.jpg",
+    "author": "Vivek Shrivastava",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3974,
+    "h": 2358,
+    "caption": "Patalpani waterfall, near Mhow"
    }
   }
  },
@@ -17065,7 +17166,7 @@
    },
    {
     "title": "Juda ka Talab",
-    "text": "The first night on the Kedarkantha trek is usually near this small lake in the forest. By late December it is mostly frozen. Do not walk on the ice, because it is thin near the edge and the water below is deep enough to matter."
+    "text": "The first night on the Kedarkantha trek is usually near this small lake in the forest. By late December it is mostly frozen. Do not walk on the ice, even if you see other people doing it. It is often thin near the edge."
    }
   ],
   "photos": {
@@ -17200,6 +17301,42 @@
     "w": 3761,
     "h": 3761,
     "caption": "A road near Gulmarg, December"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Korzok_Monastery_%26_Village_02.jpg/1920px-Korzok_Monastery_%26_Village_02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Korzok_Monastery_%26_Village_02.jpg",
+    "title": "Korzok Monastery & Village 02",
+    "file_title": "File:Korzok Monastery & Village 02.jpg",
+    "author": "Deepank Ranka",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4240,
+    "h": 2400,
+    "caption": "Hills above Korzok, Tso Moriri"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Sarchu_River%2CLadakh.jpg/1920px-Sarchu_River%2CLadakh.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sarchu_River,Ladakh.jpg",
+    "title": "Sarchu River,Ladakh",
+    "file_title": "File:Sarchu River,Ladakh.jpg",
+    "author": "Narender9",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "The river near Sarchu, in summer"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Sarchu_%2827990070063%29.jpg/1920px-Sarchu_%2827990070063%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sarchu_(27990070063).jpg",
+    "title": "Sarchu (27990070063)",
+    "file_title": "File:Sarchu (27990070063).jpg",
+    "author": "Ashwin Kumar from Bangalore, India",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 3320,
+    "h": 2000,
+    "caption": "Sarchu, in summer"
    }
   },
   "cover_alt": {
@@ -17359,21 +17496,21 @@
    "back_s": "Gardens in Darjeeling and Assam, and long treks in Sikkim, Nepal and Bhutan."
   },
   "cover": {
-   "head": "Tea in the valley, snow above it",
+   "head": "Tea gardens under the snow",
    "deck": "Tea gardens of Darjeeling and Assam, and the high treks beyond them"
   },
   "plates": [
    {
     "title": "First light on Kangchenjunga",
-    "text": "On clear mornings the sun reaches the top of Kangchenjunga while Darjeeling is still dark. The best months are October to December. Cloud usually comes up by the middle of the morning, so do not sleep in."
+    "text": "On clear mornings the sun lights the top of Kangchenjunga before it reaches the town of Darjeeling. The best months are October to December. Cloud usually comes up by the middle of the morning, so do not sleep in."
    },
    {
     "title": "A garden near Mirik",
     "text": "The bushes are kept low so that pickers can reach the new leaf by hand. Everything here is on a slope, and rows follow the shape of the hill. Ask at the estate office if you would like to walk through."
    },
    {
-    "title": "Under the shade trees",
-    "text": "Assam's gardens are flat, hot and very large. Tall trees are planted among the bushes to give them light shade. This one is at Darranga, close to the border with Bhutan."
+    "title": "Tea at Darranga",
+    "text": "This garden is in Assam, close to the border with Bhutan, where the plain meets the first low hills. Assam tea is strong and dark, and most of it is drunk with milk. Walk early in the day, because it is hot here by ten."
    },
    {
     "title": "A planter's bungalow",
@@ -17500,6 +17637,54 @@
     "w": 4752,
     "h": 3168,
     "caption": "Kangchenjunga from Darjeeling"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Mount_Jomolhari_from_Bhutan_2009-10-11_b.jpg/1920px-Mount_Jomolhari_from_Bhutan_2009-10-11_b.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_Jomolhari_from_Bhutan_2009-10-11_b.jpg",
+    "title": "Mount Jomolhari from Bhutan 2009-10-11 b",
+    "file_title": "File:Mount Jomolhari from Bhutan 2009-10-11 b.jpg",
+    "author": "Christopher Fynn",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3456,
+    "h": 2592,
+    "caption": "Jomolhari from Jangothang, Bhutan"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/The_burning_mountain.jpg/1920px-The_burning_mountain.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_burning_mountain.jpg",
+    "title": "The burning mountain",
+    "file_title": "File:The burning mountain.jpg",
+    "author": "Yoghya",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4288,
+    "h": 2848,
+    "caption": "Evening light near Goecha La"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Tingchen_Khang.jpg/1920px-Tingchen_Khang.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tingchen_Khang.jpg",
+    "title": "Tingchen Khang",
+    "file_title": "File:Tingchen Khang.jpg",
+    "author": "Shillika",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1944,
+    "caption": "Tingchen Khang, from the Goecha La trail"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Behind_Punakha_Dzong.jpg/1920px-Behind_Punakha_Dzong.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Behind_Punakha_Dzong.jpg",
+    "title": "Behind Punakha Dzong",
+    "file_title": "File:Behind Punakha Dzong.jpg",
+    "author": "Soham Banerjee",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1944,
+    "caption": "Behind Punakha Dzong"
    }
   }
  },
