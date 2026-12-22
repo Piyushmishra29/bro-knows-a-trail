@@ -88,7 +88,7 @@ def route_note(c, i):
     bits, h = [], c.get("est_hours") or 0
     town, km = c.get("nearest_town"), c.get("nearest_town_km")
     if town and re.search(r"petrol|\bpump\b|hospital|\bschool\b|\bshop\b|hotel|resort|toll ?plaza", town, re.I): town = None  # map junk, not a settlement
-    if town: town = re.sub(r" colony$", " Colony", town)
+    if town: town = re.sub(r" colony$", " Colony", town.title() if town.isupper() and len(town) > 3 else town)
     if town and re.search(r"[A-Za-z]{3}", town) and town.lower() not in ("hamlet", "house", "home", "village", "building") and km is not None and km < 25:
         bits.append((f"Passes {town}." if km < .6 else f"{town} is the nearest settlement, {km:.0f} km off." if km >= 1.5 else f"Runs close by {town}."))
     if h:
@@ -375,11 +375,11 @@ class Book:
     def cover(self):
         import importlib
         m, mod = self.m, importlib.import_module(self.fam); cv = dict(self.x.get("cover") or {})  # cover words that match the photo, or a new photo
-        pm = cv.pop("photo", None) or self.d["photos"].get("cover"); u = im = lp = None
+        own = cv.pop("onecover_photo", None); pm = cv.pop("photo", None) or self.d["photos"].get("cover"); u = im = lp = None
         if pm:
             lp = os.path.join(R.HERE, "data", pm["local_file"]); im = Image.open(lp).convert("RGB"); im.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
         lines = [(c if len(c) <= 34 else c[:35].rsplit(" ", 1)[0].rstrip(" ,&"), f"p. {5 + i}") for i, c in enumerate(self.ch_titles[:3])]
-        oph = onecover.PHOTOS.get(self.slug) if onecover.has(self.slug) else None
+        oph = (own or onecover.PHOTOS.get(self.slug)) if onecover.has(self.slug) else None
         if oph:
             same = pm and oph.get("thumb") in (pm.get("thumb"), f"/app/data/{pm.get('local_file')}")
             self.cr.add({**pm, "title": pm.get("file_title") or pm.get("title")} if same else oph, f"Cover · {self.short}")

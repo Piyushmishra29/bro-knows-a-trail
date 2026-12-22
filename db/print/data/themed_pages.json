@@ -32039,6 +32039,11 @@
     "h": 2848,
     "caption": "The Langkofel from Val Gardena, Italy"
    }
+  },
+  "cover_alt": {
+   "head": "High roads of the pale mountains",
+   "deck": "Passo Giau, the Sella passes and the Stelvio, with long walks in the Engadin and Trentino.",
+   "word": "GIAU"
   }
  },
  "bikepacking-northeast-sikkim": {
@@ -33956,6 +33961,20 @@
     "w": 2014,
     "h": 3039,
     "caption": "The hill of the Savitri temple, Pushkar"
+   }
+  },
+  "cover_alt": {
+   "word": "FORTS",
+   "head": "Winter roads in the Aravallis",
+   "deck": "Kumbhalgarh, Udaipur and Mount Abu, on quiet roads between the old walls.",
+   "onecover_photo": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Fort_Kumbhalgarh%2C_Rajasthan.jpg/1920px-Fort_Kumbhalgarh%2C_Rajasthan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fort_Kumbhalgarh,_Rajasthan.jpg",
+    "file_title": "File:Fort Kumbhalgarh, Rajasthan.jpg",
+    "author": "Varada Phadkay",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "title": "The wall of Kumbhalgarh"
    }
   }
  },
@@ -37391,11 +37410,11 @@
   "plates": [
    {
     "title": "The stone pot",
-    "text": "This pot stands beside the path at the top of Naneghat. It is cut from one block and is taller than a child. It is said to have held the toll. The cave with the old writing is a few steps below."
+    "text": "This pot stands beside the path at the top of Naneghat. It is carved stone, in two pieces, and from far away it looks like a small stupa. It is said to have held the toll. The cave with the old writing is a few steps below."
    },
    {
     "title": "Bhaja",
-    "text": "The caves at Bhaja face Karla across the valley and were cut from about 200 BC. The big hall has no front wall, so the arch and the pillars can be seen from outside. The pillars lean inwards, like the posts of a wooden hall."
+    "text": "The big hall at Bhaja was cut in the second century BC. Its front was made of wood and is gone, so the arch and the pillars can be seen from outside. The pillars lean inwards, like the posts of a wooden hall."
    },
    {
     "title": "Rajgad",
@@ -37554,6 +37573,817 @@
     "w": 1842,
     "h": 2499,
     "caption": "The Konkan from the top of Naneghat"
+   }
+  }
+ },
+ "capes-brittany-atlantic": {
+  "ed_h": "The path the customs men walked",
+  "editor": [
+   "In 1791 France set up customs patrols along this coast, and the men wore a path into the cliff tops as they looked for smugglers. That path is now the GR34. It runs for about 2,000 km around Brittany, and most of the routes in this book are pieces of it.",
+   "The sea is loud here and the tides are large, so nearly every headland has a light. Some stand on shore where you can walk up to them. Others stand on rocks far out in the waves. Inland we have added the bare hills of the Monts d'Arrée and the quiet canal from Nantes to Brest."
+  ],
+  "chapters": [
+   {
+    "title": "The Pink Granite Coast",
+    "dek": "From the Rance to Morlaix, past red cliffs, islands and huge round boulders."
+   },
+   {
+    "title": "Monts d'Arrée",
+    "dek": "The highest hills in Brittany are only 385 metres tall, and the wind reaches all of them."
+   },
+   {
+    "title": "The Far West",
+    "dek": "Finistère means the end of the land, and the GR34 goes round every corner of it."
+   },
+   {
+    "title": "South Coast and Canal",
+    "dek": "Softer beaches past Concarneau, and a level towpath across the middle of Brittany."
+   }
+  ],
+  "plates": [
+   {
+    "title": "Petit Minou",
+    "text": "A stone bridge leads to this lighthouse at the mouth of the Brest roads. It has been lit since 1848. The GR34 passes just above it, so you can see it from the cliff first and then walk down. Come near sunset, when the ships are going in."
+   },
+   {
+    "title": "Île Vierge",
+    "text": "The tall tower on this small island went into service in 1902. At 82.5 metres it is the tallest stone lighthouse in Europe. The older and shorter one stands beside it. You can see both from the coast path at Plouguerneau, and boats go across in the season."
+   },
+   {
+    "title": "Cap Fréhel",
+    "text": "The cliffs here are about 70 metres high, with heather and gorse on top and seabirds on the ledges below. Two towers stand side by side, an old round one and the tall one in use now. A path along the edge goes on to Fort La Latte."
+   },
+   {
+    "title": "La Vieille",
+    "text": "This light stands on a rock off the Pointe du Raz and was first lit in 1887. Keepers lived in it until 1995, when it was made automatic. The water around it runs very fast. From the cliff path you can see the tower and, behind it, the island of Sein."
+   }
+  ],
+  "itins": [
+   [
+    "Short walk · 1 day",
+    "Perros-Guirec to Ploumanac'h",
+    "Follow the old customs path between the pink boulders to the lighthouse, and come back the same way. Start early in summer, as it is a popular walk.",
+    "April to October"
+   ],
+   [
+    "Cape · 1 day",
+    "Cap Fréhel to Fort La Latte",
+    "Walk along the cliff top from the lighthouse to a castle from the 14th century. Look for seabirds in spring.",
+    "April to September"
+   ],
+   [
+    "Long walk · 4 days",
+    "Around the Crozon peninsula",
+    "Take the GR34 from Lanvéoc past Camaret, Pen-Hir and the Cap de la Chèvre. There are villages to sleep in along the way.",
+    "May to September"
+   ],
+   [
+    "Easy · 5 days or more",
+    "Along the canal",
+    "The towpath from Nantes to Brest is about 360 km long and nearly level. Many people cycle it. Pick one section if time is short.",
+    "April to October"
+   ]
+  ],
+  "culture": [
+   [
+    "Red and white marks",
+    "Two painted stripes, white over red, mark the GR34. A cross in the same colours means you have gone the wrong way."
+   ],
+   [
+    "Breton words",
+    "Aber is a river mouth, enez is an island and roc'h is a rock. You will see all three on signs."
+   ],
+   [
+    "Galettes",
+    "In Brittany, a galette is a thin savoury pancake made with buckwheat flour. The sweet ones are called crêpes."
+   ],
+   [
+    "The pink light",
+    "Mean Ruz means red stone in Breton. The lighthouse at Ploumanac'h was destroyed in 1944 and built again from the pink granite around it."
+   ]
+  ],
+  "rules": [
+   [
+    "Check the tide times",
+    "Beaches and rocks can be cut off quickly. Look up the local tide table before you leave the path."
+   ],
+   [
+    "Stay off wet rocks",
+    "Waves can reach ledges that look dry. In a storm, watch from well back."
+   ],
+   [
+    "Keep to the path",
+    "Heather and sea grass on the cliffs take years to grow back after people walk on them."
+   ],
+   [
+    "Follow the diversions",
+    "Parts of the coast path close when a cliff has slipped, or when birds are nesting. Local signs show the way round."
+   ],
+   [
+    "Give birds room",
+    "Keep dogs on a lead near the cliffs in spring and early summer."
+   ],
+   [
+    "Mind heath fires",
+    "The dry hills of the Monts d'Arrée burn easily in summer. Do not light a fire, and ask about closures."
+   ]
+  ],
+  "drop": [
+   1919170,
+   "Menez Goariva",
+   "Le Pavé",
+   "Menez Kerespers"
+  ],
+  "names": {
+   "1921529": "Douarnenez to Redon",
+   "1924085": "GR34, Keriec to Morlaix",
+   "1918905": "Tro Breizh, Saint-Pol to Tréguier",
+   "1924677": "GR34, Bréhec to Keriec",
+   "1924080": "GR34, Erquy to Bréhec",
+   "1924686": "GR34, La Rance to Erquy",
+   "1924089": "GR34, Morlaix to Portsall",
+   "1921305": "GR34, Portsall to Brest",
+   "1924091": "GR34, Lanvéoc to Pentrez",
+   "1954480": "Cap de la Chèvre coast path",
+   "1921306": "GR34, Pentrez to Pointe du Raz",
+   "1954484": "Cap Sizun coast path",
+   "1924679": "GR34, Concarneau to Le Magouëro",
+   "1919169": "Nantes to Brest canal towpath",
+   "1919146": "Lanester to Guerlédan",
+   "1956056": "Roudouderc'h farm tracks",
+   "1938219": "Sentier des Crêtes"
+  },
+  "ele": {
+   "Roc'h Ruz": 385
+  },
+  "months": {
+   "1921529": "Apr-Oct",
+   "1924085": "Apr-Oct",
+   "1918905": "Apr-Oct",
+   "1924677": "Apr-Oct",
+   "1924080": "Apr-Oct",
+   "1924686": "Apr-Oct",
+   "1924089": "Apr-Oct",
+   "1921305": "Apr-Oct",
+   "1924091": "Apr-Oct",
+   "1954480": "Apr-Oct",
+   "1921306": "Apr-Oct",
+   "1954484": "Apr-Oct",
+   "1924679": "Apr-Oct",
+   "1938219": "Apr-Oct",
+   "1956056": "Apr-Oct",
+   "1919169": "Apr-Oct",
+   "1919146": "Apr-Oct"
+  },
+  "groups": [
+   [
+    1924085,
+    1924686,
+    1924080,
+    1924677,
+    1918905
+   ],
+   [
+    1956056,
+    1938219,
+    "Roc'h Ruz",
+    "Roc'h Trédudon",
+    "Col de Trévézel"
+   ],
+   [
+    1924089,
+    1921305,
+    1924091,
+    1954480,
+    1921306,
+    1954484
+   ],
+   [
+    1924679,
+    1921529,
+    1919169,
+    1919146
+   ]
+  ],
+  "cover": {
+   "head": "Lighthouses and customs paths of Brittany",
+   "deck": "The GR34 from the Rance to the far west, and the old canal inland"
+  },
+  "meta": {
+   "kpis": [
+    [
+     "2,000 km",
+     "GR34 coast path, about"
+    ],
+    [
+     "82.5 m",
+     "Île Vierge lighthouse"
+    ],
+    [
+     "1791",
+     "Customs patrols begin"
+    ]
+   ],
+   "seasons": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    0,
+    0
+   ],
+   "back_h": "Salt on the wind.<br>Lights at dusk.",
+   "back_s": "Lighthouses, cliff paths and quiet inland hills in Brittany.",
+   "sos": [
+    [
+     "112",
+     "All emergencies in Europe"
+    ],
+    [
+     "196",
+     "Sea rescue, from a phone"
+    ],
+    [
+     "15",
+     "Ambulance"
+    ]
+   ]
+  },
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Auf_dem_Sentier_-_panoramio.jpg/1280px-Auf_dem_Sentier_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Auf_dem_Sentier_-_panoramio.jpg",
+    "title": "Auf dem Sentier - panoramio",
+    "file_title": "File:Auf dem Sentier - panoramio.jpg",
+    "author": "Besenbinder",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 1600,
+    "h": 1200,
+    "caption": "The coast path near the Cap de la Chèvre"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/2012_08_Bretagne_468.JPG/1920px-2012_08_Bretagne_468.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:2012_08_Bretagne_468.JPG",
+    "title": "2012 08 Bretagne 468",
+    "file_title": "File:2012 08 Bretagne 468.JPG",
+    "author": "Demeester",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3264,
+    "h": 2448,
+    "caption": "Pink rocks and the lighthouse at Ploumanac'h"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Sommet_du_mont_Saint-Michel-de-Brasparts%2C_Saint-Rivoal%2C_France-4.jpg/1920px-Sommet_du_mont_Saint-Michel-de-Brasparts%2C_Saint-Rivoal%2C_France-4.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sommet_du_mont_Saint-Michel-de-Brasparts,_Saint-Rivoal,_France-4.jpg",
+    "title": "Sommet du mont Saint-Michel-de-Brasparts, Saint-Rivoal, France-4",
+    "file_title": "File:Sommet du mont Saint-Michel-de-Brasparts, Saint-Rivoal, France-4.jpg",
+    "author": "Édouard Hue ( User:EdouardHue )",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "The chapel on Mont Saint-Michel de Brasparts"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Brasparzh_-_An_Eured_Vein_20141214-16.jpg/1920px-Brasparzh_-_An_Eured_Vein_20141214-16.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brasparzh_-_An_Eured_Vein_20141214-16.jpg",
+    "title": "Brasparzh - An Eured Vein 20141214-16",
+    "file_title": "File:Brasparzh - An Eured Vein 20141214-16.jpg",
+    "author": "Pymouss",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5259,
+    "h": 3506,
+    "caption": "Standing stones and moor near Brasparts"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Crozon_SK_DSC_0105b.jpg/1920px-Crozon_SK_DSC_0105b.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Crozon_SK_DSC_0105b.jpg",
+    "title": "Crozon SK DSC 0105b",
+    "file_title": "File:Crozon SK DSC 0105b.jpg",
+    "author": "Simon Koopmann",
+    "license": "CC BY-SA 3.0 de",
+    "source": "Wikimedia Commons",
+    "w": 4288,
+    "h": 2848,
+    "caption": "Evening light on the coast near Crozon"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/455_Lac_de_Guerl%C3%A9dan.jpg/1920px-455_Lac_de_Guerl%C3%A9dan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:455_Lac_de_Guerl%C3%A9dan.jpg",
+    "title": "455 Lac de Guerlédan",
+    "file_title": "File:455 Lac de Guerlédan.jpg",
+    "author": "Moreau.henri",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3072,
+    "h": 2304,
+    "caption": "Lac de Guerlédan"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Zone_d%27escalade_sur_le_lac_de_Guerl%C3%A9dan.jpg/1920px-Zone_d%27escalade_sur_le_lac_de_Guerl%C3%A9dan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zone_d%27escalade_sur_le_lac_de_Guerl%C3%A9dan.jpg",
+    "title": "Zone d'escalade sur le lac de Guerlédan",
+    "file_title": "File:Zone d'escalade sur le lac de Guerlédan.jpg",
+    "author": "Centrebretagne",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3456,
+    "h": 2304,
+    "caption": "Rocks above the water at Guerlédan"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Phare_du_Petit_Minou%2C_Plouzan%C3%A9%2C_France_%28Unsplash_uFNElcqa6D0%29.jpg/1920px-Phare_du_Petit_Minou%2C_Plouzan%C3%A9%2C_France_%28Unsplash_uFNElcqa6D0%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Phare_du_Petit_Minou,_Plouzan%C3%A9,_France_(Unsplash_uFNElcqa6D0).jpg",
+    "title": "Phare du Petit Minou, Plouzané, France (Unsplash uFNElcqa6D0)",
+    "file_title": "File:Phare du Petit Minou, Plouzané, France (Unsplash uFNElcqa6D0).jpg",
+    "author": "William Bout williambout",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 5930,
+    "h": 3953,
+    "caption": "The lighthouse of Petit Minou, near Brest"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Phares_de_l%27%C3%AFle_Vierge.jpg/1920px-Phares_de_l%27%C3%AFle_Vierge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Phares_de_l%27%C3%AFle_Vierge.jpg",
+    "title": "Phares de l'ïle Vierge",
+    "file_title": "File:Phares de l'ïle Vierge.jpg",
+    "author": "Callipédie",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 1944,
+    "h": 2913,
+    "caption": "The two lighthouses of Île Vierge"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Cap_Frehel_Lighthouse.jpg/1920px-Cap_Frehel_Lighthouse.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cap_Frehel_Lighthouse.jpg",
+    "title": "Cap Frehel Lighthouse",
+    "file_title": "File:Cap Frehel Lighthouse.jpg",
+    "author": "Jmhullot",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "w": 5472,
+    "h": 3648,
+    "caption": "The lighthouse at Cap Fréhel"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/20150924_IleDeSein_4Phares_DSC07043_PtrQs.jpg/1920px-20150924_IleDeSein_4Phares_DSC07043_PtrQs.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20150924_IleDeSein_4Phares_DSC07043_PtrQs.jpg",
+    "title": "20150924 IleDeSein 4Phares DSC07043 PtrQs",
+    "file_title": "File:20150924 IleDeSein 4Phares DSC07043 PtrQs.jpg",
+    "author": "PtrQs",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5913,
+    "h": 3942,
+    "caption": "La Vieille, off the Pointe du Raz"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Baie_de_Morlaix_vue_de_Carantec_02.JPG/1920px-Baie_de_Morlaix_vue_de_Carantec_02.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Baie_de_Morlaix_vue_de_Carantec_02.JPG",
+    "title": "Baie de Morlaix vue de Carantec 02",
+    "file_title": "File:Baie de Morlaix vue de Carantec 02.JPG",
+    "author": "Kergourlay",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 2718,
+    "caption": "The Bay of Morlaix from Carantec"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Brignogan-Plages-02.jpg/1920px-Brignogan-Plages-02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brignogan-Plages-02.jpg",
+    "title": "Brignogan-Plages-02",
+    "file_title": "File:Brignogan-Plages-02.jpg",
+    "author": "Wayne77",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4896,
+    "h": 3672,
+    "caption": "The Pontusval light at Brignogan"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Phare_de_Pontusval_%2811629197934%29.jpg/1920px-Phare_de_Pontusval_%2811629197934%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Phare_de_Pontusval_(11629197934).jpg",
+    "title": "Phare de Pontusval (11629197934)",
+    "file_title": "File:Phare de Pontusval (11629197934).jpg",
+    "author": "Yann Caradec from Paris, France",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2733,
+    "h": 4000,
+    "caption": "Pontusval after dark"
+   }
+  }
+ },
+ "roads-camino-europe": {
+  "ed_h": "Many roads to one cathedral",
+  "editor": [
+   "People have walked to Santiago de Compostela since the Middle Ages. There was never only one road. Some came over the Pyrenees, some along the coast, some through a tunnel in the Basque hills. Yellow arrows now mark most of them, all the way to the cathedral.",
+   "The famous Camino Francés is on the trips page. The maps here show quieter lines: three pilgrim roads, the Northern, the Basque inland and the Winter Way, and long mountain trails near them. The Picos de Europa routes are hard walks and not pilgrim roads."
+  ],
+  "chapters": [
+   {
+    "title": "Basque Country",
+    "dek": "Two old pilgrim roads, one by the sea and one through the hills."
+   },
+   {
+    "title": "Western Pyrenees",
+    "dek": "Beech forest and grass passes between Navarre and France."
+   },
+   {
+    "title": "Picos and Asturias",
+    "dek": "Limestone peaks, green valleys and the bear country of Somiedo."
+   },
+   {
+    "title": "The Winter Way",
+    "dek": "From Ponferrada by Las Médulas and the Sil gorge into Galicia."
+   }
+  ],
+  "itins": [
+   [
+    "On foot · 5 days",
+    "Sarria to Santiago",
+    "The last part of the Camino Francés, a little over 100 km. It is the busiest stretch, so book beds ahead in summer.",
+    "April to June, September and October"
+   ],
+   [
+    "On foot · 1 day",
+    "Over the Pyrenees",
+    "From Saint-Jean-Pied-de-Port to Roncesvalles by the high road. It is closed from 1 November to 31 March, when you must go by Valcarlos.",
+    "May to October"
+   ],
+   [
+    "On foot · 2 days",
+    "The San Adrián tunnel",
+    "On the Basque inland road, old paving climbs to a natural rock tunnel with a chapel inside. The Aizkorri ridge is above it.",
+    "May to October"
+   ],
+   [
+    "On foot · 4 days",
+    "Santiago to Finisterre",
+    "About 90 km on to the lighthouse and the sea. Many people end their walk here and not at the cathedral.",
+    "April to October"
+   ]
+  ],
+  "culture": [
+   [
+    "The paper you carry",
+    "A pilgrim's card is stamped at churches, hostels and cafés. For the certificate you need at least the last 100 km on foot, or 200 km by bicycle."
+   ],
+   [
+    "The shell",
+    "A scallop shell is the sign of the road. Pilgrims took one home from the Galician coast to show that they had been."
+   ],
+   [
+    "Gold at Las Médulas",
+    "The Romans brought down whole hillsides with water to find gold. Fire burnt the old chestnut woods here in August 2025, and they are growing back slowly."
+   ],
+   [
+    "Stone on legs",
+    "The small raised barns in Galicia and Asturias are hórreos. The flat stones on the legs keep mice away from the grain."
+   ]
+  ],
+  "rules": [
+   [
+    "Know the winter rule",
+    "The high road over the Pyrenees is shut by law from November to March, even on a clear day."
+   ],
+   [
+    "Carry water in the dry parts",
+    "There can be 15 km without a tap or a café. Fill up in each village."
+   ],
+   [
+    "Two months of heat",
+    "July and August are hot away from the coast. Start at first light and stop by one."
+   ],
+   [
+    "Look out for fire notices",
+    "Paths in León and Galicia can close in summer when the fire risk is high."
+   ],
+   [
+    "In the Picos, check the snow",
+    "High gaps above 2,300 m can hold hard snow into June. Fog comes in from the sea in minutes."
+   ],
+   [
+    "Be quiet before six",
+    "In a hostel, pack the night before and put your boots on outside."
+   ]
+  ],
+  "meta": {
+   "kpis": [
+    [
+     "100 km",
+     "shortest walk for the pilgrim certificate"
+    ],
+    [
+     "223 km",
+     "mapped length of the Winter Way"
+    ],
+    [
+     "1997",
+     "Las Médulas listed by UNESCO"
+    ],
+    [
+     "April to October",
+     "walking season"
+    ]
+   ],
+   "seasons": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0
+   ],
+   "back_h": "Follow the arrow.<br>West, again.",
+   "back_s": "Pilgrim roads and mountain trails across the north of Spain.",
+   "sos": [
+    [
+     "112",
+     "Emergencies, Spain and France"
+    ],
+    [
+     "062",
+     "Guardia Civil, with mountain rescue"
+    ],
+    [
+     "061",
+     "Medical help in Galicia"
+    ]
+   ]
+  },
+  "cover": {
+   "head": "Pilgrim roads of northern Spain",
+   "deck": "Roncesvalles, the Basque hills and the Winter Way, with the Picos de Europa beside them."
+  },
+  "drop": [
+   1359453,
+   1359869,
+   1358743,
+   1359307
+  ],
+  "names": {
+   "1359632": "Across the Basque Country",
+   "1359910": "Basque Inland Way",
+   "1360583": "Round Bizkaia",
+   "1358379": "Northern Way, Basque part",
+   "1359358": "Senda del Pastoreo",
+   "1411731": "GR 11 in Navarre",
+   "1919473": "Pyrenees traverse, part 8",
+   "1916424": "Pyrenees traverse, part 9",
+   "1359451": "Round the Picos de Europa",
+   "1360274": "Historic Trail of Asturias",
+   "1363782": "Asturian Way",
+   "1358853": "Senda del Saja",
+   "1358545": "Camino de Invierno",
+   "1358401": "La Mirada Circular"
+  },
+  "groups": [
+   [
+    1359910,
+    1358379,
+    1359632,
+    1360583,
+    1359358
+   ],
+   [
+    1411731,
+    1919473,
+    1916424
+   ],
+   [
+    1359451,
+    1360274,
+    1363782,
+    1358853
+   ],
+   [
+    1358545,
+    1358401
+   ]
+  ],
+  "months": {
+   "1359910": "Apr-Oct",
+   "1358379": "Apr-Oct",
+   "1360583": "Apr-Oct",
+   "1359358": "Apr-Oct",
+   "1358545": "Apr-Oct",
+   "1359632": "May-Oct",
+   "1411731": "May-Oct",
+   "1916424": "May-Oct",
+   "1360274": "May-Oct",
+   "1363782": "May-Oct",
+   "1358853": "May-Oct",
+   "1358401": "May-Oct",
+   "1919473": "Jun-Oct",
+   "1359451": "Jul-Sep"
+  },
+  "plates": [
+   {
+    "title": "Las Médulas",
+    "text": "Red towers are all that is left of the hills the Romans washed away for gold. The Winter Way passes close by. This photo was taken before the fire of August 2025, so expect burnt slopes, and ask which paths are open."
+   },
+   {
+    "title": "San Adrián",
+    "text": "The Basque inland road goes straight through this rock tunnel under the Aizkorri range. It is between 55 and 70 metres long, depending on who measured it, with a small chapel inside. In the Middle Ages the road from Castile to France came this way."
+   },
+   {
+    "title": "Beech woods of Urbasa",
+    "text": "Urbasa is a high, flat limestone range in the west of Navarre. Beech trees cover much of it, and fog often sits among them. The paths are easy to walk and easy to lose, so follow the paint marks."
+   },
+   {
+    "title": "The Covadonga lakes",
+    "text": "Two lakes, Enol and Ercina, lie in high pasture on the Asturian side of the Picos. In busy months private cars are stopped below and buses go up. Cows and their bells are there all summer."
+   }
+  ],
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Alto_del_Perd%C3%B3n-josefgrunig-01.jpg/1920px-Alto_del_Perd%C3%B3n-josefgrunig-01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alto_del_Perd%C3%B3n-josefgrunig-01.jpg",
+    "title": "Alto del Perdón-josefgrunig-01",
+    "file_title": "File:Alto del Perdón-josefgrunig-01.jpg",
+    "author": "Josef Grunig",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2304,
+    "h": 1728,
+    "caption": "The Camino near Alto del Perdón, Navarre"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Aizkorrira_Urbiatik_2.JPG/1920px-Aizkorrira_Urbiatik_2.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Aizkorrira_Urbiatik_2.JPG",
+    "title": "Aizkorrira Urbiatik 2",
+    "file_title": "File:Aizkorrira Urbiatik 2.JPG",
+    "author": "Iñaki LLM",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4592,
+    "h": 2672,
+    "caption": "The Aizkorri ridge from Urbia, Basque Country"
+   },
+   "ch1_b": null,
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Orhi_Trek_02_%287575206122%29.jpg/1920px-Orhi_Trek_02_%287575206122%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Orhi_Trek_02_(7575206122).jpg",
+    "title": "Orhi Trek 02 (7575206122)",
+    "file_title": "File:Orhi Trek 02 (7575206122).jpg",
+    "author": "Ronnie Macdonald from Chelmsford, United Kingdom",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "The peak of Orhi, western Pyrenees"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Amaiur_herria_gaztelutik.jpg/1920px-Amaiur_herria_gaztelutik.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Amaiur_herria_gaztelutik.jpg",
+    "title": "Amaiur herria gaztelutik",
+    "file_title": "File:Amaiur herria gaztelutik.jpg",
+    "author": "Gorkaazk",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 2592,
+    "caption": "Amaiur in the Baztan valley, Navarre"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/J22_918_Naranjo_de_Bulnes.jpg/1920px-J22_918_Naranjo_de_Bulnes.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:J22_918_Naranjo_de_Bulnes.jpg",
+    "title": "J22 918 Naranjo de Bulnes",
+    "file_title": "File:J22 918 Naranjo de Bulnes.jpg",
+    "author": "Falk2",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5607,
+    "h": 3738,
+    "caption": "Picu Urriellu, Picos de Europa"
+   },
+   "ch3_b": null,
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Mirador_del_Duque_IMG_2529.jpg/1920px-Mirador_del_Duque_IMG_2529.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mirador_del_Duque_IMG_2529.jpg",
+    "title": "Mirador del Duque IMG 2529",
+    "file_title": "File:Mirador del Duque IMG 2529.jpg",
+    "author": "Gabriel Conde Arias-Camison",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4272,
+    "h": 2848,
+    "caption": "The Sil gorge, Galicia"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Barxacova%2C_Parada_de_Sil.jpg/1920px-Barxacova%2C_Parada_de_Sil.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Barxacova,_Parada_de_Sil.jpg",
+    "title": "Barxacova, Parada de Sil",
+    "file_title": "File:Barxacova, Parada de Sil.jpg",
+    "author": "MarcosEire",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4032,
+    "h": 2268,
+    "caption": "Barxacova, Parada de Sil, Galicia"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Atardecer_en_Las_M%C3%A9dulas_2.jpg/1920px-Atardecer_en_Las_M%C3%A9dulas_2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Atardecer_en_Las_M%C3%A9dulas_2.jpg",
+    "title": "Atardecer en Las Médulas 2",
+    "file_title": "File:Atardecer en Las Médulas 2.jpg",
+    "author": "Pablo Pereira González",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6016,
+    "h": 4000,
+    "caption": "Las Médulas, León, before the 2025 fire"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/San_Adrian_ermita.jpg/1920px-San_Adrian_ermita.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Adrian_ermita.jpg",
+    "title": "San Adrian ermita",
+    "file_title": "File:San Adrian ermita.jpg",
+    "author": "Uranzu",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4200,
+    "h": 3088,
+    "caption": "The chapel in the San Adrián tunnel"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Hayedo_En_Urbasa_%2869311353%29.jpeg/1920px-Hayedo_En_Urbasa_%2869311353%29.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hayedo_En_Urbasa_(69311353).jpeg",
+    "title": "Hayedo En Urbasa (69311353)",
+    "file_title": "File:Hayedo En Urbasa (69311353).jpeg",
+    "author": "Jesús Ignacio Bravo Soler",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2048,
+    "h": 1367,
+    "caption": "Beech wood in Urbasa, Navarre"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Concurso_02.jpg/1920px-Concurso_02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Concurso_02.jpg",
+    "title": "Concurso 02",
+    "file_title": "File:Concurso 02.jpg",
+    "author": "Jose Manuel Garcia",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5909,
+    "h": 3324,
+    "caption": "The Covadonga lakes, Asturias"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Castrojeriz_%2858496969%29.jpg/1920px-Castrojeriz_%2858496969%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Castrojeriz_(58496969).jpg",
+    "title": "Castrojeriz (58496969)",
+    "file_title": "File:Castrojeriz (58496969).jpg",
+    "author": "José Antonio Gil Martínez from Vigo, Spain",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1944,
+    "caption": "The road to Castrojeriz, Burgos"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/DSC01852_Valle_del_Lago%2C_Parque_natural_de_Somiedo_%28Asturias%29.jpg/1920px-DSC01852_Valle_del_Lago%2C_Parque_natural_de_Somiedo_%28Asturias%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:DSC01852_Valle_del_Lago,_Parque_natural_de_Somiedo_(Asturias).jpg",
+    "title": "DSC01852 Valle del Lago, Parque natural de Somiedo (Asturias)",
+    "file_title": "File:DSC01852 Valle del Lago, Parque natural de Somiedo (Asturias).jpg",
+    "author": "Tanja Freibott",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "A thatched hut in Somiedo, Asturias"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Fisterra_%283752797842%29.jpg/1920px-Fisterra_%283752797842%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fisterra_(3752797842).jpg",
+    "title": "Fisterra (3752797842)",
+    "file_title": "File:Fisterra (3752797842).jpg",
+    "author": "amaianos from Galicia",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2032,
+    "h": 1524,
+    "caption": "The sea at Fisterra, Galicia"
    }
   }
  }
