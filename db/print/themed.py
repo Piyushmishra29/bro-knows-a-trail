@@ -169,8 +169,18 @@ def chapter_name(q, info, used):
 
 
 HEIGHTS = load("peak_heights.json")
+# park names as the map data has them: in another language, or a plantation or city garden that says nothing to a reader
+PARKS = {**{k: "" for k in ("Community Forest", "Forest Park", "Bhadrakali mandir", "Hari Parbat", "Nehru Park", "Love Jungle", "Teak Plantation", "Bavapura Forest", "Chilka Nagar Scrub Forest", "Madapanahalli Plantation", "Durgam Cheruvu",
+         "Dolphin's Nose", "kanan devan hills", "Nagaramalai", "Purandhar", "Akurey", "Kühschwalb", "Runde dyrelivsfredning", "Periastiko dasos Ioanninon", "Limni - Vouno Kastorias", "Charadra Aoou (Konitsas-Eleftherou-Papingou)",
+         "Steirische Grenzmur mit Gamlitzbach und Gnasbach", "Streuewiesenbiotopverbund Rheintal - Walgau", "Boland Mountain Complex", "Radhanagari - Goa Tiger Corridor", "ZEC Río Zadorra")},
+         "Parc national de Cairngorms": "Cairngorms National Park", "Parco nazionale degli Arches": "Arches National Park", "Nationalforst Coconino": "Coconino National Forest", "Nationalforst Dixie": "Dixie National Forest",
+         "Nationalforst Los Padres": "Los Padres National Forest", "Nationalforst Tonto": "Tonto National Forest", "Tèarmann Nàdair Nàiseanta Beinn Eighe": "Beinn Eighe National Nature Reserve", "Pàirc Dhùthchail Phollag": "Pollok Country Park",
+         "Lofotodden nasjonalpark": "Lofotodden National Park", "Jostedalsbreen nasjonalpark": "Jostedalsbreen National Park", "Grindøysundet naturreservat": "the Grindøysundet nature reserve",
+         "Borgværet landskapsvernområde": "the Borgværet protected landscape", "Lyngsalpan landskapsvernområde / Ittugáissáid Suodjemeahcci": "the Lyngen Alps protected landscape", "Karlsøyfjorden marine verneområde": "the Karlsøyfjorden marine reserve",
+         "Skaupsjøen / Hardangerjøkulen landskapsvernområde": "the Hardangerjøkulen protected landscape", "Reserva de Biósfera Torres del Paine": "the Torres del Paine biosphere reserve", "Parque Nacional Yendegaia": "Yendegaia National Park",
+         "ZEPA-ZEC Roncesvalles-Sierra de Irati": "the Sierra de Irati", "Regional park Mura-Drava": "the Mura-Drava Regional Park", "Bhagwan Mahaveer WLS and Mollem NP Core Zone": "Mollem National Park"}
 HABITAT = {"forest": "in forest", "woodland": "in woodland", "riverine": "along rivers", "rock": "on rocky ground", "saxicolous": "on rocky ground", "wetland": "in wetlands", "wetlands": "in wetlands", "grassland": "in grassland", "shrubland": "in scrub", "rocky areas": "on rocky ground", "rocky": "on rocky ground",
-           "desert": "in desert", "savanna": "in savanna", "coastal": "along the coast", "marine": "out at sea", "freshwater": "in and around fresh water", "alpine": "on high ground", "urban": "around towns", "caves": "in caves"}
+           "desert": "in desert", "savanna": "in savanna", "coastal": "along the coast", "marine": "along the coast", "freshwater": "in and around fresh water", "alpine": "on high ground", "urban": "around towns", "caves": "in caves"}
 FACTS = load("themed_facts.json")  # {trail id: facts} for the illustrated books, read straight from the trail table
 
 
@@ -460,13 +470,14 @@ class Book:
             iu = R.photo_uri(s["u"], 1300, vignette=.06)
             if not iu: sys.stderr.write(f"[WARN] wildlife photo: {self.slug} {s['c']}\n"); continue
             self.cr.add(ph, f"Wildlife · {s['c']}")
+            s["park"] = PARKS.get(s.get("park") or "", s.get("park") or "")
             park = re.sub(r"\s*\(?(ESZ|proposed)\)?|\s*\((?:north|south)\)", "", s.get("park") or "", flags=re.I).replace("WLS", "Wildlife Sanctuary").replace("NP", "National Park").strip(" ()")
             st = {"CR": "critically endangered", "EN": "endangered", "VU": "vulnerable", "NT": "near threatened"}.get(s.get("i") or "")
-            n = (f"Recorded in {park}" + (f", {s['pn']:,} sightings." if s["pn"] > 4 else ".")) if park else "Lives in the country this book covers."
+            n = (f"Recorded in {park}" + (f", {s['pn']:,} sightings." if s["pn"] > 4 else ".")) if park else (f"Recorded near these routes, {s['pn']:,} sightings." if s["pn"] > 4 else "Lives in the country this book covers.")
             if st: n += f" Listed as {st}."
             hb = next((h.strip().lower() for h in re.split(r"[,·]", s.get("h") or "") if h.strip().lower() in HABITAT), None)
             if hb: n += f" Look {HABITAT[hb]}."
-            cards += f'<div><img src="{iu}"><h4>{E(s["c"])}</h4><i>{E(s["s"])}</i><p>{E(n)}</p></div>'
+            cards += f'<div><img src="{iu}"><h4>{E(re.sub(r"(^|(?<= ))[a-z]", lambda m: m[0].upper(), s["c"]))}</h4><i>{E(s["s"])}</i><p>{E(n)}</p></div>'
         p6 = self.page(f'{self.h("Who lives here", 184, 46, lines=1)}<p class="td">Six animals recorded near the routes in this issue. Sightings are from iNaturalist.</p><div class="wl">{cards}</div>', run="Wildlife", dark=True)
 
         # trips + notes on one page
