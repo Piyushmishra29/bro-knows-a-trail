@@ -29227,112 +29227,112 @@
   }
  },
  "wild-water-western-ghats": {
-  "ed_h": "Look at the falls, walk the ridges",
+  "ed_h": "Look first, and swim almost never",
   "editor": [
-   "For a few months every year, water runs off every edge of the Western Ghats. The large falls are loudest from July to September. By October the sky is clear and there is still plenty of water. By January, many are only a thin line on the rock.",
-   "The mapped routes are all in Maharashtra, on the ridges between Harishchandragad and Mahabaleshwar. They are fort and forest walks, and few of them reach a large waterfall. The big falls in this book are places you visit by road or see from a train."
+   "The rain stops around the end of September, and for a few weeks the Western Ghats have both clear skies and full rivers. This is the time to see the falls. By February many of the smaller ones are only a wet mark on the rock.",
+   "The big falls in these pages run from Maharashtra to Kerala. The mapped routes do not. All of them are long hill walks in Maharashtra, between Malshej Ghat and Mahabaleshwar, and few of them end at a pool. People have drowned at falls like these. Treat this as a book for looking at water, not for jumping into it."
   ],
   "chapters": [
    {
-    "title": "Harishchandragad",
-    "dek": "Dry, open country above a cliff that curves like a bowl."
+    "title": "Around Harishchandragad",
+    "dek": "High, wet country from the fort to Malshej Ghat, with cliffs facing the Konkan."
    },
    {
-    "title": "Bhimashankar and Ahupe",
-    "dek": "Cloud forest, a famous temple and paths along the edge of the Konkan."
+    "title": "Bhimashankar to Karjat",
+    "dek": "Forest near the temple, and hill lines down towards Karjat."
    },
    {
-    "title": "Karjat and Lonavala",
-    "dek": "Short green valleys behind Mumbai, where every slope has a stream in the rains."
+    "title": "Tamhini, Rajgad and Torna",
+    "dek": "Fort ridges and valleys west and south-west of Pune."
    },
    {
-    "title": "Rajgad to Mahabaleshwar",
-    "dek": "Hill forts, long ridges and the deep valleys of the Koyna and Savitri."
+    "title": "Mahabaleshwar and the Jor Valley",
+    "dek": "Cliff edge and deep forest below the hill town."
    }
   ],
   "itins": [
    [
-    "Falls · 3 days",
-    "Jog and Yellapur",
-    "See Jog in the morning, before cloud fills the valley. Go on to Sathodi and Magod the next day.",
-    "September to November"
-   ],
-   [
-    "Train · 1 day",
-    "Past Dudhsagar",
-    "Take a daytime train between Goa and Karnataka and stay in your seat. The view lasts only a minute or two.",
-    "August to November"
+    "Lake and falls · 2 days",
+    "Bhandardara",
+    "Stay by the lake behind Wilson Dam. Randha Falls, on the Pravara, is about 10 km away. Watch it from the railings.",
+    "October to January"
    ],
    [
     "Fort walk · 2 days",
-    "Rajgad and Torna",
-    "A long ridge joins the two forts. Take a local guide, start early and carry enough water for the day.",
+    "Harishchandragad",
+    "Climb from Khireshwar with a local guide. Reach Konkan Kada before sunset and stay well back from the edge.",
     "October to February"
    ],
    [
     "Hill town · 2 days",
-    "Mahabaleshwar",
-    "Walk to Lingmala and the viewpoints at the edge of the plateau. Thoseghar falls, near Satara, are a day trip.",
-    "September to December"
+    "Mahabaleshwar and Lingmala",
+    "Lingmala Falls is about 6 km from the town. Go soon after the rains, when there is still plenty of water.",
+    "October to November"
+   ],
+   [
+    "Kerala · 1 day",
+    "Athirappilly",
+    "The Chalakudy river drops about 25 m through forest. See it from the top and from the path below, inside the marked areas.",
+    "October to January"
    ]
   ],
   "culture": [
    [
-    "Four falls, four names",
-    "At Jog, the Sharavathi splits into Raja, Rani, Roarer and Rocket. Each one falls in its own way."
+    "The cave with water",
+    "In the Kedareshwar cave at Harishchandragad, a linga about five feet tall stands in very cold water all year round."
    ],
    [
-    "The first fort",
-    "Shivaji took Torna when he was still in his teens. Rajgad, on the next hill, became his capital for many years."
+    "A dam and its fall",
+    "The British built Wilson Dam across the Pravara and finished it in 1926. In the rains the overflow makes Umbrella Falls."
    ],
    [
-    "Water in the rock",
-    "Forts here kept their own water in tanks cut into the stone. Look for them near the gates."
+    "Two names, one fall",
+    "Unchalli Falls, on the Aghanashini in Karnataka, drops 116 m. It is also called Lushington Falls, after a British officer."
    ],
    [
-    "Rock made by lava",
-    "The northern Ghats are layers of old lava. That is why the hills look like steps."
+    "Closed for a reason",
+    "The district has shut Devkund to visitors in the monsoon, and swimming there is banned. Two men drowned at the falls in July 2026."
    ]
   ],
   "rules": [
    [
-    "Stay out of the pools",
-    "People drown at these falls every monsoon. A calm surface can hide deep water and strong currents."
+    "Obey closure orders",
+    "Many falls and forest trails are shut from June to the end of September. Check with the district or forest office before you leave home."
    ],
    [
-    "Obey closing orders",
-    "Districts shut many falls in the rains. Devkund, near Bhira, was closed after deaths in July 2026."
+    "Do not swim below a fall",
+    "The water is deep and pulls you under, and rocks move every monsoon. A calm surface tells you nothing about it."
    ],
    [
-    "Get off the stream bed",
-    "If the water turns brown or gets louder, climb out at once."
+    "Leave if the water changes",
+    "If a stream turns brown, rises or gets louder, climb away from it at once. Rain far upstream can flood a dry bed."
    ],
    [
-    "Keep back from wet edges",
-    "Rock with green growth on it is as slippery as ice."
+    "Keep off wet rock",
+    "Most falls start with a slip. Stay behind the railings, and never go to the lip of a waterfall for a photograph."
    ],
    [
-    "Go with a village guide",
-    "Many of these ridge paths have no signs, and cloud hides the cliffs."
+    "Take a local guide",
+    "These ridges have many side paths and few signs. A guide from the nearest village also knows which streams can be crossed."
    ],
    [
-    "Leave no soap or plastic",
-    "Small frogs and fish live in these streams, and villages below drink from them."
+    "Carry water and a torch",
+    "Hill springs dry up after the winter. Start early, take three litres each and plan to be down before dark."
    ]
   ],
   "meta": {
    "kpis": [
     [
-     "253 m",
-     "height of Jog Falls"
+     "198 m",
+     "height of Magod Falls"
     ],
     [
-     "About 310 m",
-     "height of Dudhsagar"
+     "116 m",
+     "height of Unchalli Falls"
     ],
     [
-     "Three",
-     "steps at Soochipara"
+     "25 m",
+     "height of Athirappilly"
     ]
    ],
    "seasons": [
@@ -29343,59 +29343,45 @@
     0,
     0,
     0,
-    1,
-    1,
+    0,
+    0,
     2,
     2,
     2
    ],
-   "back_h": "Listen first.<br>Then look.",
-   "back_s": "Waterfalls and ridge walks in the Western Ghats.",
-   "sos": [
-    [
-     "112",
-     "All emergencies"
-    ],
-    [
-     "108",
-     "Ambulance"
-    ],
-    [
-     "101",
-     "Fire"
-    ]
-   ]
+   "back_h": "Stay on the rock.<br>Let the river pass.",
+   "back_s": ""
   },
   "cover": {
-   "head": "After the rains",
-   "deck": "Jog, Dudhsagar and the fort ridges of the Sahyadri"
+   "head": "Pools below the falls",
+   "deck": "Jog, Magod, Sathodi and Randha, with hill walks from Malshej to Mahabaleshwar"
   },
   "cover_alt": {
    "word": "FALLS",
-   "head": "After the rains",
-   "deck": "Jog, Dudhsagar and the fort ridges of the Sahyadri"
+   "head": "The rivers after the rain",
+   "deck": "Jog, Magod, Sathodi and Randha, with hill walks from Malshej to Mahabaleshwar"
   },
   "groups": [
    [
-    82737,
     83720,
-    83718
-   ],
-   [
     82725,
-    83576,
-    82724,
-    83721
+    83718,
+    82737
    ],
    [
+    83721,
+    82724,
+    83576,
     82714,
-    83482,
-    83462
+    83482
    ],
    [
     82727,
     82728,
     82743,
+    83462
+   ],
+   [
     83539,
     82730,
     82731,
@@ -29403,59 +29389,88 @@
    ]
   ],
   "names": {
-   "82727": "Sinhagad, Rajgad and Torna",
+   "82727": "SRT Range, Rajgad and Torna",
    "82728": "Mohari to Singapur",
    "82743": "Kudali Khurd to Jambhali",
    "83539": "Jor to Vadakumbhroshi",
    "82730": "Vadakumbhroshi to Metatale",
    "82731": "Metatale to Ambavli",
    "83540": "Ambavli to Bombay Point",
-   "83721": "Bhamner range",
-   "83462": "Ambevane to Asanwadi",
-   "83718": "Highway 61 to Khandichiwadi",
-   "82714": "Karjat to Dodhani",
-   "82737": "Thakarwadi to Valhivare",
-   "82724": "Kondval to Padharwadi",
-   "83482": "Kusur to Karjat",
-   "82725": "Ghatghar to Ahupe",
-   "83576": "Ahupe to Kondval",
-   "83720": "Khireshwar to Bhoirwadi"
+   "83721": "Bhamner Range",
+   "83462": "Ambavane to Asanwadi",
+   "83718": "NH 61 to Khandichiwadi"
   },
   "drop": [
-   97366
+   97366,
+   "Kolaribetta",
+   "Doddabetta Viewpoint",
+   "P. 2594",
+   "Snowdon Peak",
+   "Billi Betta",
+   "Pichal Bettu",
+   "Devar Betta",
+   "Mukurthi Peak",
+   "Elk Hill",
+   "Gulkal",
+   "Club Hill",
+   "Anginda",
+   "Nilgiri Peak",
+   "Vavul Mala",
+   "Wapshare Peak",
+   "Vellarimala",
+   "Sispara",
+   "Pykara",
+   "Elivai Malai",
+   "Chembra peak",
+   "Pykara Waterfalls",
+   "Banasura Peak",
+   "Scripture Union Campsite",
+   "Seven Cascades"
   ],
   "plates": [
    {
-    "title": "Dudhsagar",
-    "text": "The falls drop about 310 metres in steps, on the border of Goa and Karnataka, and a railway bridge crosses halfway down. Walking on the track is banned and fined. Take a train past it, or a forest jeep, usually from October to May."
+    "title": "Sathodi Falls",
+    "text": "Sathodi is only about 15 m high, but it is wide, and it fills a broad pool among the rocks. It is in the forest near Yellapur in Karnataka, and its water runs on to the Kali river. Look from the bank, and do not swim under the fall."
    },
    {
-    "title": "Sathodi",
-    "text": "This wide curtain of water is in the forest near Yellapur, in Uttara Kannada. The last part is on foot. The rocks at the base are slippery and the stream rises quickly after rain, so watch it from the bank."
+    "title": "Magod Falls",
+    "text": "The Bedti river drops nearly 200 m here in two leaps, in deep forest near Yellapur. You see it from a viewpoint across the gorge, high above the river. It is at its fullest in the monsoon and just after."
    },
    {
     "title": "Soochipara",
-    "text": "In Wayanad, these falls come down in three steps through thick forest. There is a ticket gate and a stepped path to the base. The forest department shuts it when the water is high, so ask in the morning."
+    "text": "Soochipara is in the forest near Meppadi, in the Wayanad hills of Kerala. The forest department limits the number of visitors each day, so go early. Check that it is open before you set out, above all after heavy rain."
    },
    {
-    "title": "Lingmala",
-    "text": "Near Mahabaleshwar, the Venna drops over a dark basalt step and then a much higher cliff. A forest path leads to both views. It is at its fullest from July to October, when the town is also at its wettest."
+    "title": "Pykara",
+    "text": "The Pykara river comes down over broad steps of rock in the Nilgiris, on the road from Ooty to Gudalur. The river is sacred to the Toda people. Stay behind the fence, as the flow can change quickly."
    }
   ],
   "photos": {
    "editor": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Igatpuri_waterfall.jpg/1920px-Igatpuri_waterfall.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Igatpuri_waterfall.jpg",
-    "title": "Igatpuri waterfall",
-    "file_title": "File:Igatpuri waterfall.jpg",
-    "author": "Mahi29",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Thoseghar_Falls_an_other_view_3.jpg/1920px-Thoseghar_Falls_an_other_view_3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Thoseghar_Falls_an_other_view_3.jpg",
+    "title": "Thoseghar Falls an other view 3",
+    "file_title": "File:Thoseghar Falls an other view 3.jpg",
+    "author": "Shaybajas",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 3264,
-    "h": 4928,
-    "caption": "A waterfall near Igatpuri"
+    "w": 2448,
+    "h": 3264,
+    "caption": "Thoseghar Falls, near Satara"
    },
    "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/View_from_Malshej_%2851546132718%29.jpg/1920px-View_from_Malshej_%2851546132718%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:View_from_Malshej_(51546132718).jpg",
+    "title": "View from Malshej (51546132718)",
+    "file_title": "File:View from Malshej (51546132718).jpg",
+    "author": "Dinesh Valke from Thane, India",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 5472,
+    "h": 3648,
+    "caption": "The hills from Malshej Ghat"
+   },
+   "ch1_b": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/A_view_from_Kokankada_%2833380757806%29.jpg/1920px-A_view_from_Kokankada_%2833380757806%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:A_view_from_Kokankada_(33380757806).jpg",
     "title": "A view from Kokankada (33380757806)",
@@ -29467,105 +29482,44 @@
     "h": 2576,
     "caption": "View from Konkan Kada, Harishchandragad"
    },
-   "ch1_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Harishchandragarh-tree.jpg/1920px-Harishchandragarh-tree.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Harishchandragarh-tree.jpg",
-    "title": "Harishchandragarh-tree",
-    "file_title": "File:Harishchandragarh-tree.jpg",
-    "author": "Swapnilraikar",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 6000,
-    "h": 4000,
-    "caption": "On the way up Harishchandragad"
-   },
    "ch2_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bhimashankar33.JPG/1920px-Bhimashankar33.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Bhimashankar33.JPG",
-    "title": "Bhimashankar33",
-    "file_title": "File:Bhimashankar33.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Bhimashankar_1.JPG/1920px-Bhimashankar_1.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhimashankar_1.JPG",
+    "title": "Bhimashankar 1",
+    "file_title": "File:Bhimashankar 1.JPG",
     "author": "Gauravyawalkar.2012",
     "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
     "w": 2592,
     "h": 1944,
-    "caption": "Cloud at Bhimashankar"
+    "caption": "A valley near Bhimashankar"
    },
    "ch2_b": null,
    "ch3_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/..._near_Prabal_Machi_%284789709031%29.jpg/1920px-..._near_Prabal_Machi_%284789709031%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:..._near_Prabal_Machi_(4789709031).jpg",
-    "title": "... near Prabal Machi (4789709031)",
-    "file_title": "File:... near Prabal Machi (4789709031).jpg",
-    "author": "Dinesh Valke from Thane, India",
-    "license": "CC BY-SA 2.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Near_TAMHINI_-_panoramio.jpg/1280px-Near_TAMHINI_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Near_TAMHINI_-_panoramio.jpg",
+    "title": "Near TAMHINI - panoramio",
+    "file_title": "File:Near TAMHINI - panoramio.jpg",
+    "author": "Abhay Bhosale",
+    "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
-    "w": 4000,
-    "h": 2248,
-    "caption": "Monsoon stream near Prabal Machi"
+    "w": 1632,
+    "h": 1224,
+    "caption": "A hill near Tamhini after the rains"
    },
    "ch3_b": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Bhaja_Caves_Amit_R_Mahadik_14.jpg/1920px-Bhaja_Caves_Amit_R_Mahadik_14.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Bhaja_Caves_Amit_R_Mahadik_14.jpg",
-    "title": "Bhaja Caves Amit R Mahadik 14",
-    "file_title": "File:Bhaja Caves Amit R Mahadik 14.jpg",
-    "author": "Amitmahadik100",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Tamhini_Ghat_in_Rainy_season_17.JPG/1920px-Tamhini_Ghat_in_Rainy_season_17.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Tamhini_Ghat_in_Rainy_season_17.JPG",
+    "title": "Tamhini Ghat in Rainy season 17",
+    "file_title": "File:Tamhini Ghat in Rainy season 17.JPG",
+    "author": "Abhijeet Safai",
     "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons",
-    "w": 1944,
-    "h": 2592,
-    "caption": "Water over rock by the Bhaja caves"
+    "w": 3648,
+    "h": 2736,
+    "caption": "Backwaters near Tamhini Ghat"
    },
    "ch4_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/A_view_of_fort_torna_in_monsoon.jpg/1920px-A_view_of_fort_torna_in_monsoon.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_fort_torna_in_monsoon.jpg",
-    "title": "A view of fort torna in monsoon",
-    "file_title": "File:A view of fort torna in monsoon.jpg",
-    "author": "Pushpak14795",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 4160,
-    "h": 2340,
-    "caption": "Torna in the monsoon"
-   },
-   "ch4_b": null,
-   "hero_1": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Doodhsagar_Walls.jpg/1920px-Doodhsagar_Walls.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Doodhsagar_Walls.jpg",
-    "title": "Doodhsagar Walls",
-    "file_title": "File:Doodhsagar Walls.jpg",
-    "author": "Kashishsehgal",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 2592,
-    "h": 1728,
-    "caption": "Dudhsagar and its railway bridge"
-   },
-   "hero_2": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/%E0%B2%B8%E0%B2%BE%E0%B2%A4%E0%B3%8B%E0%B2%A1%E0%B2%BF_%E0%B2%9C%E0%B2%B2%E0%B2%AA%E0%B2%BE%E0%B2%A4%E0%B3%A7.JPG/1920px-%E0%B2%B8%E0%B2%BE%E0%B2%A4%E0%B3%8B%E0%B2%A1%E0%B2%BF_%E0%B2%9C%E0%B2%B2%E0%B2%AA%E0%B2%BE%E0%B2%A4%E0%B3%A7.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:%E0%B2%B8%E0%B2%BE%E0%B2%A4%E0%B3%8B%E0%B2%A1%E0%B2%BF_%E0%B2%9C%E0%B2%B2%E0%B2%AA%E0%B2%BE%E0%B2%A4%E0%B3%A7.JPG",
-    "title": "ಸಾತೋಡಿ ಜಲಪಾತ೧",
-    "file_title": "File:ಸಾತೋಡಿ ಜಲಪಾತ೧.JPG",
-    "author": "Subrahmanyahs",
-    "license": "CC BY-SA 3.0",
-    "source": "Wikimedia Commons",
-    "w": 4000,
-    "h": 3000,
-    "caption": "Sathodi Falls"
-   },
-   "hero_3": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Soochippara_falls.jpg/1920px-Soochippara_falls.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Soochippara_falls.jpg",
-    "title": "Soochippara falls",
-    "file_title": "File:Soochippara falls.jpg",
-    "author": "Rathimeena96",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons",
-    "w": 3456,
-    "h": 5184,
-    "caption": "Soochipara, Wayanad"
-   },
-   "hero_4": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Lingamala_Waterfall.jpg/1920px-Lingamala_Waterfall.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Lingamala_Waterfall.jpg",
     "title": "Lingamala Waterfall",
@@ -29575,9 +29529,70 @@
     "source": "Wikimedia Commons",
     "w": 5184,
     "h": 3456,
-    "caption": "By Lingmala, Mahabaleshwar"
+    "caption": "Lingmala Falls, Mahabaleshwar"
+   },
+   "ch4_b": null,
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/VCA_Sathodi_008.JPG/1920px-VCA_Sathodi_008.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:VCA_Sathodi_008.JPG",
+    "title": "VCA Sathodi 008",
+    "file_title": "File:VCA Sathodi 008.JPG",
+    "author": "Vidyu44",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1936,
+    "caption": "Sathodi Falls"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Magod_Falls.jpg/1920px-Magod_Falls.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Magod_Falls.jpg",
+    "title": "Magod Falls",
+    "file_title": "File:Magod Falls.jpg",
+    "author": "Tiruka.yatrika",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3872,
+    "h": 2592,
+    "caption": "Magod Falls"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Soochipara_Falls_in_Wayand%2C_Kerala.jpg/1920px-Soochipara_Falls_in_Wayand%2C_Kerala.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Soochipara_Falls_in_Wayand,_Kerala.jpg",
+    "title": "Soochipara Falls in Wayand, Kerala",
+    "file_title": "File:Soochipara Falls in Wayand, Kerala.jpg",
+    "author": "Gaurav Kapatia",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 6000,
+    "h": 4000,
+    "caption": "Soochipara Falls, Wayanad"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Pykara_Falls_%2816473434961%29.jpg/1920px-Pykara_Falls_%2816473434961%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pykara_Falls_(16473434961).jpg",
+    "title": "Pykara Falls (16473434961)",
+    "file_title": "File:Pykara Falls (16473434961).jpg",
+    "author": "Ashwin Kumar from Bangalore, India",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 4928,
+    "h": 3264,
+    "caption": "Pykara Falls"
    },
    "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chalakudy_River_Basin_%2811%29.jpg/1920px-Chalakudy_River_Basin_%2811%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chalakudy_River_Basin_(11).jpg",
+    "title": "Chalakudy River Basin (11)",
+    "file_title": "File:Chalakudy River Basin (11).jpg",
+    "author": "Prajaneeshp",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4160,
+    "h": 1920,
+    "caption": "The Chalakudy river near Vazhachal"
+   },
+   "go": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Thoseghar_Falls1.jpg/1920px-Thoseghar_Falls1.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Thoseghar_Falls1.jpg",
     "title": "Thoseghar Falls1",
@@ -29587,51 +29602,20 @@
     "source": "Wikimedia Commons",
     "w": 4020,
     "h": 2603,
-    "caption": "Above Thoseghar Falls, Satara"
-   },
-   "go": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Pykara_Falls_%2816288924789%29.jpg/1920px-Pykara_Falls_%2816288924789%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Pykara_Falls_(16288924789).jpg",
-    "title": "Pykara Falls (16288924789)",
-    "file_title": "File:Pykara Falls (16288924789).jpg",
-    "author": "Ashwin Kumar from Bangalore, India",
-    "license": "CC BY-SA 2.0",
-    "source": "Wikimedia Commons",
-    "w": 4928,
-    "h": 3264,
-    "caption": "Pykara, in the Nilgiris"
+    "caption": "The stream above Thoseghar Falls"
    },
    "back": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/A_view_of_Zunjar_machi_from_torna_fort.jpg/1920px-A_view_of_Zunjar_machi_from_torna_fort.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Zunjar_machi_from_torna_fort.jpg",
-    "title": "A view of Zunjar machi from torna fort",
-    "file_title": "File:A view of Zunjar machi from torna fort.jpg",
-    "author": "Pushpak14795",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Venna_Lake_1.jpg/1920px-Venna_Lake_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Venna_Lake_1.jpg",
+    "title": "Venna Lake 1",
+    "file_title": "File:Venna Lake 1.jpg",
+    "author": "Rangan Datta Wiki",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 2340,
-    "h": 4160,
-    "caption": "Zunjar Machi, Torna"
+    "w": 4780,
+    "h": 3166,
+    "caption": "Venna Lake, Mahabaleshwar"
    }
-  },
-  "months": {
-   "82727": "Oct-Feb",
-   "82714": "Oct-Feb",
-   "82728": "Oct-Feb",
-   "83540": "Oct-Feb",
-   "83539": "Oct-Feb",
-   "82737": "Oct-Feb",
-   "82724": "Oct-Feb",
-   "83482": "Oct-Feb",
-   "82730": "Oct-Feb",
-   "83721": "Oct-Feb",
-   "82725": "Oct-Feb",
-   "83718": "Oct-Feb",
-   "82731": "Oct-Feb",
-   "83576": "Oct-Feb",
-   "83462": "Oct-Feb",
-   "83720": "Oct-Feb",
-   "82743": "Oct-Feb"
   }
  },
  "bikepacking-deccan-ghats": {
