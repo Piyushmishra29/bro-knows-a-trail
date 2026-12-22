@@ -8,7 +8,7 @@ Covers still come from each family's own module (or onecover). What changed from
   - photos, titles and captions from data/themed_pages.json where a person has checked them; a photo is always captioned as what it shows
   - route notes from the trail's own record (nearest village, days, months, water), not a restated table row
 """
-import html, importlib, json, math, os, re, sys
+import unicodedata, html, importlib, json, math, os, re, sys
 
 from PIL import Image
 
@@ -149,6 +149,21 @@ def chapter_name(q, info, used):
     return "More to walk"
 
 
+HEIGHTS = load("peak_heights.json")
+
+
+def height(q, el):
+    """The published height of a peak. The map data reads sharp summits low, so a height nobody has checked is rounded and printed as "about"."""
+    n, h = q["name"], q.get("ele_m")
+    if n in el: return {**q, "ele_m": el[n]}
+    if not h or "peak" not in (q.get("kind") or ""): return q
+    p, own = HEIGHTS.get(n), re.search(r"\b(\d{4}) m\b", n)
+    if p and (len(p) == 1 or abs(q["lat"] - p[1]) + abs(q["lon"] - p[2]) < .1): return {**q, "ele_m": p[0]}
+    if own and .9 < int(own[1]) / h < 1.12: return {**q, "ele_m": int(own[1])}
+    k = 100 if h >= 4000 else 10
+    return {**q, "ele_m": round(h / k) * k, "about": True}
+
+
 # ---------- the book ----------
 class Book:
     def __init__(self, slug):
@@ -159,12 +174,13 @@ class Book:
         self.m = {**self.m, **(self.x.get("meta") or {})}  # corrected numbers, seasons, cover and back-cover lines
         def plain(t):  # the map holds a few names in scripts the print fonts lack, and some hills with only a number
             n, km = t["name"], t.get("length_km")
+            if re.match(r"unnamed (peak|pass) \d+ m$", n, re.I): return n.rsplit(" ", 2)[0]
             z = re.sub(r"[^\x00-\u024f\u1e00-\u1eff\u2010-\u2026]", "", n).strip(" -·,()") if re.search(r"[^\x00-\u024f\u1e00-\u1eff\u2010-\u2026]", n) else n
             if re.fullmatch(r"\d+", z): return f"Hill {z}"
             return z if len(re.findall(r"[^\W\d_]", z)) > 0 else ("Unnamed path" if km else "Unnamed peak")
         nm, el, drop = self.x.get("names") or {}, self.x.get("ele") or {}, set(self.x.get("drop") or [])  # corrections to the map data
         self.d = {**self.d,
-                  "places": [{**q, **({"ele_m": el[q["name"]]} if q["name"] in el else {})} for q in self.d["places"]]}; self.drop = drop
+                  "places": [height(q, el) for q in self.d["places"]]}; self.drop = drop
         self.named = lambda t: {**t, "name": nm.get(str(t.get("id"))) or nm.get(t["name"]) or plain(t)}
         sib = [s for s in order]
         v = int(re.sub(r"\D", "", str(self.m.get("vol") or self.m.get("no") or sib.index(slug) + 1)) or 1)
@@ -220,7 +236,7 @@ class Book:
         b = bbox or bbox_of(ts, [p[1:3] for p in pins]) or self.d["atlas_bbox"]
         v = View(b, w, h, pad=.05); lay = ""
         for _ in range(6):  # the scale bar sits along the foot: move the map up until no number is under it
-            if bbox or not any(v.pt(p[1], p[2])[1] > h - 11 for p in pins): break
+            if bbox or not any(v.pt(p[1], p[2])[1] > h - 14 for p in pins): break
             b = [b[0], b[1] - max(b[3] - b[1], .01) * .09, b[2], b[3]]; v = View(b, w, h, pad=.05)
         for i, t in enumerate(ts):
             if t.get("geojson"): lay += R.route_layer(v, t["geojson"], color=COLS[i % len(COLS)], width=1.0, casing=1.7)
@@ -250,7 +266,7 @@ class Book:
             if x["kind"] == "t":
                 f, n = facts_line(t), route_note(self.info.get(t["id"]) or {}, j)
             else:
-                f = " · ".join(z for z in ((f'{t["ele_m"]:,} m' if t.get("ele_m") else ""), t["kind"].split("/")[0].strip().replace("_", " ")) if z)
+                f = " · ".join(z for z in ((f'{"about " if t.get("about") else ""}{t["ele_m"]:,} m' if t.get("ele_m") else ""), t["kind"].split("/")[0].strip().replace("_", " ")) if z)
                 n = R.trim(magpages.commas(t["story"]), 150) if t.get("story") else ""
             return f'<div class="rt"><h4><em style="background:{pins[j][3]}">{start + j}</em>{E(clean(t["name"]))}</h4><p class="f">{E(f)}</p>' + (f'<p>{E(n)}</p>' if n else "") + '</div>'
         cards = [card(j, x) for j, x in enumerate(q)]
@@ -334,6 +350,13 @@ class Book:
         if self.drop:  # after the grouping, so the chapters keep the places their titles name
             gone = lambda t: t.get("id") in self.drop or t["name"] in self.drop
             qs = [[i for i in q if not gone(i["t"])] for q in qs]; trails = [t for t in trails if not gone(t)]; places = [q for q in places if not gone(q)]
+        seen = []  # the same summit is sometimes on the map twice
+        def twice(i):
+            if i["kind"] == "t": return False
+            t = i["t"]; k = re.sub(r"kanch", "kangch", re.sub(r"[^a-z0-9]", "", re.sub(r"\b(peak|main|mount|hill)\b", "", unicodedata.normalize("NFKD", t["name"]).encode("ascii", "ignore").decode().lower())))
+            if k and any(k == a and abs(t["lat"] - b) + abs(t["lon"] - c) < .05 for a, b, c in seen): return True
+            seen.append((k, t["lat"], t["lon"])); return False
+        qs = [[i for i in q if not twice(i)] for q in qs]
         qs = [[{**i, "t": self.named(i["t"])} for i in q] for q in qs]; trails = [self.named(t) for t in trails]  # also after the grouping
         ct = x.get("chapters") or []
         self.ch_titles = [(ct[i].get("title") if i < len(ct) else None) or chapter_name(q, self.info, used) for i, q in enumerate(qs)]

@@ -3340,7 +3340,21 @@
  },
  "parikrama-himalayan-yatras": {
   "meta": {
-   "back_s": "High lakes and hard passes on the summer pilgrim routes."
+   "back_s": "High lakes and hard passes on the summer pilgrim routes.",
+   "seasons": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    0,
+    0
+   ]
   },
   "photos": {
    "editor": {
@@ -5592,7 +5606,17 @@
    "word": "GOECHALA",
    "head": "On the trail to Kangchenjunga",
    "deck": "Goechala, Dzongu, Yuksom and Singalila"
-  }
+  },
+  "names": {
+   "Kirat Čuli": "Kirat Chuli",
+   "Kanchenjunga": "Kangchenjunga"
+  },
+  "ele": {
+   "Kirat Čuli": 7362
+  },
+  "drop": [
+   "Gimmigela I"
+  ]
  },
  "plateaus-kaas-satara": {
   "meta": {
@@ -5923,7 +5947,9 @@
  "plateaus-panchgani-konkan": {
   "meta": {
    "back_s": "Table Land, and the western cliffs around Mahabaleshwar.",
-   "ed_h": "Flat ground above the Krishna"
+   "ed_h": "Flat ground above the Krishna",
+   "kpis": [],
+   "back_h": "Table land above.<br>Cliffs to the west."
   },
   "photos": {
    "editor": {
