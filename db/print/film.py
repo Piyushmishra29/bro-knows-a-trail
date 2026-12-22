@@ -46,7 +46,11 @@ def match_style(a):
     q = np.linspace(0, 1, len(REF_L))
     src = np.quantile(L[::4, ::4], q)
     tgt = REF_L.copy(); tgt[0], tgt[-1] = 7.0, 94.0            # lifted blacks, cream whites (the pins' film fade)
-    Lm = np.interp(L, src, tgt)
+    g = np.arange(101, dtype=np.float32); cv = np.interp(g, src, tgt)
+    for i in range(100, 60, -1):                               # a blown-out sky must not tear away from the tones beside it
+        if cv[i] - cv[i - 1] > 2.5:
+            cv[:i] *= (cv[i] - 2.5) / max(cv[i - 1], 1)
+    Lm = np.interp(L, g, cv)
     lab[..., 0] = L + (Lm - L) * MATCH_TONE
     for i, (m, sd) in ((1, REF_A), (2, REF_B)):
         ch = lab[..., i]; cm, cs = float(ch.mean()), float(ch.std()) or 1.0

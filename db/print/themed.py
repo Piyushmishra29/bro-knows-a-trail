@@ -153,6 +153,9 @@ class Book:
         self.d = load(f"{pre}{slug}.json")
         self.x = load("themed_pages.json").get(slug, {})  # hand-checked photos, titles and copy
         self.m = {**self.m, **(self.x.get("meta") or {})}  # corrected numbers, seasons, cover and back-cover lines
+        nm, el, drop = self.x.get("names") or {}, self.x.get("ele") or {}, set(self.x.get("drop") or [])  # corrections to the map data
+        self.d = {**self.d, "trails": [{**t, "name": nm.get(str(t.get("id")), t["name"])} for t in self.d["trails"]],
+                  "places": [{**q, "name": nm.get(q["name"], q["name"]), **({"ele_m": el[q["name"]]} if q["name"] in el else {})} for q in self.d["places"]]}; self.drop = drop
         sib = [s for s in order]
         v = int(re.sub(r"\D", "", str(self.m.get("vol") or self.m.get("no") or sib.index(slug) + 1)) or 1)
         self.look = LOOKS[self.x.get("look", (v - 1 + sum(map(ord, str(self.m.get("series") or self.m.get("shelf") or "")))) % len(LOOKS))]
@@ -265,7 +268,7 @@ class Book:
             return self.page(body, "onph")
         body = (f'<div class="ab" style="left:13mm;top:14mm;width:66mm">{k}{self.h(title, 64, 38, lines=3)}{dk}{fig(b, pb, "h58")}</div>'  # mosaic
                 f'<figure class="ab" style="right:0;top:0;width:124mm"><img style="width:124mm;height:150mm" src="{a}"><figcaption>{self.cap(pa)}</figcaption></figure>'
-                f'<div class="ab" style="left:13mm;right:13mm;top:161mm;display:flex;gap:6mm"><div style="flex:none;width:60mm">{self.map(ts, pins, 60, 114, cid=cid)}</div><div class="g2" style="flex:1">{"".join(cards)}</div></div>')
+                f'<div class="ab" style="left:13mm;right:13mm;top:161mm;display:flex;gap:6mm"><div style="flex:none;width:60mm">{self.map(ts, pins, 60, 114, cid=cid)}</div><div class="g2" style="flex:none;width:118mm;grid-template-columns:56mm 56mm">{"".join(cards)}</div></div>')
         return self.page(body)
 
     # ---- plates ----
@@ -313,6 +316,9 @@ class Book:
         m, d, x = self.m, self.d, self.x
         trails, places = d["trails"], d["places"]
         qs = chapters_by_place(trails, places); used = set()
+        if self.drop:  # after the grouping, so the chapters keep the places their titles name
+            gone = lambda t: t.get("id") in self.drop or t["name"] in self.drop
+            qs = [[i for i in q if not gone(i["t"])] for q in qs]; trails = [t for t in trails if not gone(t)]; places = [q for q in places if not gone(q)]
         ct = x.get("chapters") or []
         self.ch_titles = [(ct[i].get("title") if i < len(ct) else None) or chapter_name(q, self.info, used) for i, q in enumerate(qs)]
         p1 = self.cover()
@@ -323,7 +329,9 @@ class Book:
         for i in plates:
             t = (x.get("plates") or [])[i] if len(x.get("plates") or []) > i else {}
             toc.append((pg, t.get("title") or self.name(self.ph(f"hero_{i + 1}")))); pg += 1
-        toc += [(pg, "Ups and downs"), (pg + 1, "Wildlife"), (pg + 2, "Trips and field notes"), (pg + 3, "Before you go"), (pg + 4, "Credits")]
+        pf = sorted([t for t in trails if t.get("gain_m") and t.get("length_km") and len(t.get("profile") or []) >= 4], key=lambda t: -t["length_km"])[:6]
+        for lab in (["Ups and downs"] if len(pf) > 1 else []) + ["Wildlife", "Trips and field notes", "Before you go", "Credits"]:
+            toc.append((pg, lab)); pg += 1
         tl = "".join(f"<li><b>{a}</b><span>{E(b)}</span></li>" for a, b in toc)
 
         # 2: editor's page
@@ -338,15 +346,20 @@ class Book:
         ts = sorted([t for t in trails if t.get("gain_m") and t.get("length_km")], key=lambda t: -t["length_km"])
         kp = [k for k in m["kpis"] if not re.search(r"100\s*%|safe|verified|free", " ".join(k), re.I) and not re.match(r"[02-4]$|zero|360|ILP$|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)", k[0], re.I)]  # filler, or already in the season strip
         kp = kp[:3] if len(kp) >= 3 else []  # full rows of three only
-        ks = [(f"{n_routes}", "routes mapped"), (f"{km:,.0f} km", "in all"), (f'{max((t.get("max_ele") or 0) for t in trails):,} m' if trails else "", "highest point")] + [tuple(k) for k in kp]
+        ks = [(f"{n_routes}", "routes mapped"), (f"{km:,.0f} km", "in all"), (f'{max((t.get("max_ele") or 0) for t in trails):,} m' if trails else "", "highest on a route")] + [tuple(k) for k in kp]
+        ks_ = ks
         ks = "".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a, b in ks if a)
         se = "".join(f'<div class="s{v}"><b>{mo}</b><span>{("quiet", "good", "best")[v]}</span></div>' for mo, v in zip(MON, m["seasons"]))
         mx = max([t["length_km"] for t in ts] or [1]); mg = max([t["gain_m"] for t in ts] or [1])
         rows = ts[:16]
-        bars = "".join(f'<div class="br"><span>{E(clean(t["name"]))}</span><i><u style="width:{max(1, 100 * t["length_km"] / mx):.1f}%"></u></i><b>{t["length_km"]:.0f} km</b><i><u class="g" style="width:{max(1, 100 * t["gain_m"] / mg):.1f}%"></u></i><b>{t["gain_m"]:,} m</b></div>' for t in rows)
+        bars = "".join(f'<div class="br"><span>{E(clean(t["name"]))}</span><i><u style="width:{max(1, 100 * t["length_km"] / mx):.1f}%"></u></i><b>{t["length_km"]:.{0 if t["length_km"] >= 10 else 1}f} km</b><i><u class="g" style="width:{max(1, 100 * t["gain_m"] / mg):.1f}%"></u></i><b>{t["gain_m"]:,} m</b></div>' for t in rows)
         rh = min(11.5, 150 / max(6, len(rows)))
-        p3 = self.page(f'{self.h(self.short + " in numbers", 184, 46, lines=1)}<div class="ks">{ks}</div><p class="tk">When to go</p><div class="se">{se}</div>'
-                       f'<p class="tk" style="margin-top:7mm">Every route, longest first</p><div class="brh"><span></span><span>distance</span><span>climb</span></div><div style="--r:0" class="bars">{bars.replace(chr(60) + "div class=" + chr(34) + "br" + chr(34), f"<div class={chr(34)}br{chr(34)} style={chr(34)}height:{rh:.1f}mm{chr(34)}")}</div>', run="In numbers")
+        chart = len(rows) > 1
+        top = 78 + 19 * (len(ks_) // 3) + (20 + rh * len(rows) if chart else 0)  # what is left at the foot takes a photograph
+        nu3, np3 = self.img("numbers", "In numbers", 1900, vignette=.08) if 297 - top > 70 and self.ph("numbers") else (None, None)
+        foot3 = f'<img class="ab" style="left:0;bottom:0;width:210mm;height:{297 - top:.0f}mm" src="{nu3}"><p class="ab cr vb" style="right:13mm;top:{top + 4:.0f}mm">{self.cap(np3)}</p>' if nu3 else ""
+        p3 = self.page(f'{self.h(self.short + " in numbers", 184, 46, lines=1)}<div class="ks">{ks}</div><p class="tk">When to go</p><div class="se">{se}</div>' + (""if not chart else
+                       f'<p class="tk" style="margin-top:7mm">Every route, longest first</p><div class="brh"><span></span><span>distance</span><span>climb</span></div><div style="--r:0" class="bars">{bars.replace(chr(60) + "div class=" + chr(34) + "br" + chr(34), f"<div class={chr(34)}br{chr(34)} style={chr(34)}height:{rh:.1f}mm{chr(34)}")}</div>') + foot3, "onph" if nu3 else "", run="In numbers")
 
         # 4: the map, with the same numbers the chapters use
         pins, key, n0, starts = [], "", 1, []
@@ -362,10 +375,9 @@ class Book:
         pl = "".join(self.plate(i, self.pll[j % 2]) for j, i in enumerate(plates))
 
         # profiles: as many as fill the page
-        pf = [t for t in ts if len(t.get("profile") or []) >= 4][:6]
         mod = importlib.import_module(self.fam); hh = min(44, 214 / max(4, len(pf)) - 9)
         ps = "".join(f'<div class="pf"><div><b>{E(clean(t["name"]))}</b><span>{E(facts_line(t))}</span></div>{mod.elev_ribbon_svg(t, 184, hh, accent=COLS[i % 5])}</div>' for i, t in enumerate(pf))
-        p5 = self.page(f'{self.h("Ups and downs", 184, 46, lines=1)}<p class="td">The climbs on the longer routes, drawn to fit the page. Check the height scale on the left before you compare two of them.</p>{ps}', run="Profiles")
+        p5 = self.page(f'{self.h("Ups and downs", 184, 46, lines=1)}<p class="td">The climbs on the longer routes, drawn to fit the page. Check the height scale on the left before you compare two of them.</p>{ps}', run="Profiles") if len(pf) > 1 else ""
 
         # wildlife
         wl = (load("themed_wildlife.json").get(self.slug) or {}).get("species") or []
@@ -449,6 +461,7 @@ CSS = """
 .wide{margin-top:6mm!important}.wide img{width:184mm;height:80mm}.nts.big p,.rl.big p{font-size:10.6pt}.nts.big h4,.rl.big h4{font-size:14pt}.nts.big{gap:8mm}.rl.big{gap:8mm 8mm;margin-top:5mm}
 .rl{margin-top:3mm}.rl>div{border-top:.4mm solid #241C1A;padding-top:1.8mm}
 .so{display:flex;gap:4mm;margin-top:8mm}.so div{flex:1;background:ACC;color:#F4ECD8;padding:3.5mm 4mm}.so b{display:block;font:400 25pt/1.05 Anton}.so span{font:600 7.6pt Archivo}
+.wcred ol.credits{font-size:7pt!important;line-height:1.5!important}.wcred p{font-size:7.6pt!important;line-height:1.5!important}.wcred h3{font-size:12pt!important;margin:5mm 0 2mm}
 .bk{background:#241C1A}.bk .q{color:#F4ECD8;font:600 7.4pt Montserrat}.bk .q .qr{background:#F4ECD8;padding:1.5mm;margin-bottom:2mm}
 """
 
