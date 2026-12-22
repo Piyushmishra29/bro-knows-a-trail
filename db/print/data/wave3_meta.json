@@ -47,7 +47,7 @@
   },
   "thermal-nordic-saunas": {
     "series": "Cold Plunge & Hot Steam", "vol": "04", "no": "04",
-    "title": "Cold Plunge & Hot Steam: Nordic Fjord Saunas & Ice Swims",
+    "title": "Cold Plunge & Hot Steam: Nordic Saunas & Cold Lakes",
     "short": "Nordic Saunas",
     "cover_mode": "story_airy",
     "story": ["Heat and fjord ice", "NORDIC", "Sweden & Norway · Cold & Hot Vol. 04", "wide"],
@@ -139,7 +139,7 @@
   },
   "thermal-new-zealand-rotorua": {
     "series": "Cold Plunge & Hot Steam", "vol": "06", "no": "06",
-    "title": "Cold Plunge & Hot Steam: New Zealand Geothermal Backcountry",
+    "title": "Cold Plunge & Hot Steam: New Zealand Hot Springs",
     "short": "Rotorua Thermal",
     "cover_mode": "vint",
     "vint": {"word": "ROTORUA", "font": "serif", "colour": [182, 62, 36], "wy": 30, "kicker": "Cold Plunge & Hot Steam · Vol. 06", "head": "Boiling rivers in green fern bush", "deck": "Kerosene Creek, Taupō, Waimangu and North Island steam fields", "width": 168, "grade": "kodak"},
@@ -185,8 +185,8 @@
   },
   "underground-vietnam-sarawak": {
     "series": "Underground", "vol": "03", "no": "03",
-    "title": "Underground: Vietnam & Tonkin Megacaverns",
-    "short": "Phong Nha",
+    "title": "Underground: Vietnam Caves & Ridges",
+    "short": "Vietnam Caves",
     "cover_mode": "vint",
     "vint": {"word": "PHONG NHA", "font": "condensed", "colour": [244, 236, 216], "wy": 29, "kicker": "Underground · Vol. 03", "head": "Jungle roofs inside limestone", "deck": "Phong Nha, Paradise Cave, Hang En and northern karst towers", "width": 174, "grade": "faded"},
     "kicker": "Underground · Vol. 03 · Central & North Vietnam",
@@ -231,7 +231,7 @@
   },
   "underground-lava-tubes": {
     "series": "Underground", "vol": "04", "no": "04",
-    "title": "Underground: Volcanic Lava Tubes — Hawai'i & Jeju",
+    "title": "Underground: Lava Tubes of Hawai'i",
     "short": "Lava Tubes",
     "cover_mode": "vint",
     "vint": {"word": "LAVA TUBES", "font": "wide", "colour": [196, 78, 36], "wy": 29, "kicker": "Underground · Vol. 04", "head": "Hollow rivers of cooled basalt", "deck": "Thurston, Kīlauea, Kazumura and fiery shield-volcano conduits", "width": 176, "grade": "kodak"},
@@ -277,11 +277,11 @@
   },
   "underground-deccan-andhra": {
     "series": "Underground", "vol": "05", "no": "05",
-    "title": "Underground: Deccan, Andhra & Bastar Karst",
+    "title": "Underground: Andhra Caves & Hills",
     "short": "Belum & Borra",
     "cover_mode": "vint",
     "vint": {"word": "BELUM", "font": "serif", "colour": [176, 60, 36], "wy": 30, "kicker": "Underground · Vol. 05", "head": "Hidden rivers under red plains", "deck": "Belum, Borra, Kotumsar and the deep karst of central India", "width": 168, "grade": "kodak"},
-    "kicker": "Underground · Vol. 05 · Rayalaseema, Araku & Bastar",
+    "kicker": "Underground · Vol. 05 · Rayalaseema & Araku",
     "deck": "Ancient quartz-and-limestone labyrinths winding kilometres beneath sunlit southern plains and green Eastern Ghats hills.",
     "ed_h": "Step off blistering red earth into a cool thousand-year vault",
     "ed_p1": "Across Andhra Pradesh and neighbouring Bastar, inconspicuous cracks in dry limestone open into India’s longest plains caverns. Descend iron stairs into Belum and cool humid air envelops you immediately while stalactites hang metres above ancient meditation halls.",
