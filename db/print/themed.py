@@ -153,9 +153,15 @@ class Book:
         self.d = load(f"{pre}{slug}.json")
         self.x = load("themed_pages.json").get(slug, {})  # hand-checked photos, titles and copy
         self.m = {**self.m, **(self.x.get("meta") or {})}  # corrected numbers, seasons, cover and back-cover lines
+        def plain(t):  # the map holds a few names in scripts the print fonts lack, and some hills with only a number
+            n, km = t["name"], t.get("length_km")
+            z = re.sub(r"[^\x00-\u024f\u1e00-\u1eff\u2010-\u2026]", "", n).strip(" -·,()") if re.search(r"[^\x00-\u024f\u1e00-\u1eff\u2010-\u2026]", n) else n
+            if re.fullmatch(r"\d+", z): return f"Hill {z}"
+            return z if len(re.findall(r"[^\W\d_]", z)) > 0 else ("Unnamed path" if km else "Unnamed peak")
         nm, el, drop = self.x.get("names") or {}, self.x.get("ele") or {}, set(self.x.get("drop") or [])  # corrections to the map data
-        self.d = {**self.d, "trails": [{**t, "name": nm.get(str(t.get("id")), t["name"])} for t in self.d["trails"]],
-                  "places": [{**q, "name": nm.get(q["name"], q["name"]), **({"ele_m": el[q["name"]]} if q["name"] in el else {})} for q in self.d["places"]]}; self.drop = drop
+        self.d = {**self.d,
+                  "places": [{**q, **({"ele_m": el[q["name"]]} if q["name"] in el else {})} for q in self.d["places"]]}; self.drop = drop
+        self.named = lambda t: {**t, "name": nm.get(str(t.get("id"))) or nm.get(t["name"]) or plain(t)}
         sib = [s for s in order]
         v = int(re.sub(r"\D", "", str(self.m.get("vol") or self.m.get("no") or sib.index(slug) + 1)) or 1)
         self.look = LOOKS[self.x.get("look", (v - 1 + sum(map(ord, str(self.m.get("series") or self.m.get("shelf") or "")))) % len(LOOKS))]
@@ -250,8 +256,9 @@ class Book:
                     f'<div class="ab g2" style="left:89mm;right:13mm;top:{H + 9}mm">{"".join(cards)}</div>')
             return self.page(body)
         if kind == "column":
+            mh = min(max(202 - sum(17 if x["kind"] == "t" else 13 for x in q), 78), 165)  # few cards: a taller map
             body = (f'<img class="ab" style="top:0;left:0;width:80mm;height:297mm" src="{a}"><p class="ab cr vb" style="left:11mm;bottom:7mm;width:62mm">{self.cap(pa)}</p>'
-                    f'<div class="ab" style="left:88mm;right:13mm;top:14mm">{k}{self.h(title, 108, 40)}{dk}{self.map(ts, pins, 109, 78, cid=cid)}<div class="g1">{"".join(cards)}</div></div>')
+                    f'<div class="ab" style="left:88mm;right:13mm;top:14mm">{k}{self.h(title, 108, 40)}{dk}{self.map(ts, pins, 109, mh, cid=cid)}<div class="g1">{"".join(cards)}</div></div>')
             return self.page(body, "rightft")
         if kind == "strip":
             body = (f'<div class="hd">{k}{self.h(title, 184, 46)}{dk}</div><div class="two">{fig(a, pa, "h82")}{fig(b, pb, "h82")}</div>'
@@ -319,6 +326,7 @@ class Book:
         if self.drop:  # after the grouping, so the chapters keep the places their titles name
             gone = lambda t: t.get("id") in self.drop or t["name"] in self.drop
             qs = [[i for i in q if not gone(i["t"])] for q in qs]; trails = [t for t in trails if not gone(t)]; places = [q for q in places if not gone(q)]
+        qs = [[{**i, "t": self.named(i["t"])} for i in q] for q in qs]; trails = [self.named(t) for t in trails]  # also after the grouping
         ct = x.get("chapters") or []
         self.ch_titles = [(ct[i].get("title") if i < len(ct) else None) or chapter_name(q, self.info, used) for i, q in enumerate(qs)]
         p1 = self.cover()
@@ -434,7 +442,7 @@ CSS = """
 .trun{display:flex;justify-content:space-between;font:700 6pt Montserrat;letter-spacing:.2em;text-transform:uppercase;color:#6a5b4a;border-bottom:.25mm solid #241C1A;padding-bottom:1.6mm;margin-bottom:6mm}
 .dk .trun{color:#b8aa92;border-color:#5a4c3e}
 .tft{position:absolute;left:13mm;right:13mm;bottom:7mm;display:flex;justify-content:space-between;font:700 5.6pt Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#6a5b4a}
-.dk .tft,.onph .tft,.tft.onp{color:#F4ECD8}.rightft .tft{left:88mm}
+.dk .tft,.onph .tft,.tft.onp{color:#F4ECD8}.rightft .tft{left:88mm;letter-spacing:.08em;white-space:nowrap}
 .tft b{font:400 9pt Anton;letter-spacing:0}
 .tk{font:800 6.8pt Montserrat;letter-spacing:.2em;text-transform:uppercase;color:ACC;margin:0 0 2mm}
 .onp .tk{color:ACC2}

@@ -54,7 +54,7 @@ def match_style(a):
     lab[..., 0] = L + (Lm - L) * MATCH_TONE
     for i, (m, sd) in ((1, REF_A), (2, REF_B)):
         ch = lab[..., i]; cm, cs = float(ch.mean()), float(ch.std()) or 1.0
-        lab[..., i] = ch + (((ch - cm) / cs * sd + m) - ch) * MATCH_COLOUR
+        lab[..., i] = ch + (((ch - cm) * min(sd / cs, 1.7) + m) - ch) * MATCH_COLOUR
     return lab2rgb(lab).astype(np.float32)
 
 

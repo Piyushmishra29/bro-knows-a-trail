@@ -186,7 +186,7 @@ def render_wave3_cover(m, slug, cov_lp, cov_im, cov_pm, url):
             width=vc.get("width", 168), grade=vc.get("grade", "kodak"),
             ink=CREAM, deck_at="bottom", lines_at="row", fade=.76,
         )
-        lines = [(ch[0][:24], f"p. {5 + i}") for i, ch in enumerate(m["chapters"][:3])]
+        lines = [(ch[0] if len(ch[0]) <= 34 else ch[0][:35].rsplit(" ", 1)[0].rstrip(" ,&"), f"p. {5 + i}") for i, ch in enumerate(m["chapters"][:3])]
         ctx = dict(
             thumb=f"/app/data/{cov_pm['local_file']}",
             credit=cred_line,

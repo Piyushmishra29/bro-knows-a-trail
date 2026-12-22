@@ -104,7 +104,7 @@ def main():
         keep[s] = []
         for w in d["wildlife"][:6]:
             x = names.get(w["sci_name"])
-            if x and "inaturalist" in (x["u"] or "") and x["a"] and x["c"] not in [k["c"] for k in keep[s]] and km < 120 and not used[x["s"]] and s not in HAND and not SKIP.search(x["c"]) and "ND" not in x["a"].upper().replace("LAND", ""): keep[s].append(x); used[x["s"]] += 1
+            if x and "inaturalist" in (x["u"] or "") and x["a"] and x["c"] not in [k["c"] for k in keep[s]] and x["s"] not in [k["s"] for k in keep[s]] and km < 120 and not used[x["s"]] and s not in HAND and not SKIP.search(x["c"]) and "ND" not in x["a"].upper().replace("LAND", ""): keep[s].append(x); used[x["s"]] += 1
     cn = {x["c"] for v in keep.values() for x in v}
     order = sorted(range(len(books)), key=lambda i: len(found[i][1]))  # books with the fewest species choose first
     for i in order:
@@ -118,18 +118,19 @@ def main():
         if s in HAND: c = []
         for x in c:
             if len(pick) >= 6: break
-            if x["c"] in cn: continue
+            if x["c"] in cn or x["s"] in [k["s"] for k in pick]: continue  # one animal can sit in the table under two names
             if g[x["g"]] >= {"Birds": 2, "Animals": 3}.get(x["g"], 1): continue
             pick.append(x); g[x["g"]] += 1
             if len(pick) == 6: break
         for x in c:  # not enough groups here: fill with the next best
             if len(pick) >= 6: break
-            if x not in pick: pick.append(x)
+            if x["s"] not in [k["s"] for k in pick]: pick.append(x)
         for x in pick:
             cn.add(x["c"])
             if s not in HAND and x not in keep[s]: used[x["s"]] += 1
             x["author"], x["lic"] = attr(x["a"])
         out[s] = dict(km=km, species=pick)
+    if sys.argv[1:]: out = {**json.load(open(f"{D}/themed_wildlife.json")), **{s: out[s] for s in sys.argv[1:]}}  # only these books change
     json.dump(out, open(f"{D}/themed_wildlife.json", "w"), ensure_ascii=False, indent=1)
     for f, _ in FAMS: print(f"{f:11} current picks not recorded near the book: {wrong[f]} of {tot[f]}")
     print("short books:", {k: len(v["species"]) for k, v in out.items() if len(v["species"]) < 6})

@@ -719,16 +719,16 @@
     "caption": "Triund"
    },
    "notes": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Gujjar_huts_near_Prashar_lake%2CHimachal_pradesh_-_panoramio.jpg/1920px-Gujjar_huts_near_Prashar_lake%2CHimachal_pradesh_-_panoramio.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Gujjar_huts_near_Prashar_lake,Himachal_pradesh_-_panoramio.jpg",
-    "title": "Gujjar huts near Prashar lake,Himachal pradesh - panoramio",
-    "file_title": "File:Gujjar huts near Prashar lake,Himachal pradesh - panoramio.jpg",
-    "author": "Biswajit Majumdar",
-    "license": "CC BY-SA 3.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Hills_of_Tosh.jpg/1920px-Hills_of_Tosh.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hills_of_Tosh.jpg",
+    "title": "Hills of Tosh",
+    "file_title": "File:Hills of Tosh.jpg",
+    "author": "Ramkishan950",
+    "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 4288,
-    "h": 2848,
-    "caption": "Gujjar huts near Prashar in winter"
+    "w": 5312,
+    "h": 2988,
+    "caption": "Terraced slopes near Tosh"
    },
    "go": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Hampta_Valley_-_panoramio.jpg/1920px-Hampta_Valley_-_panoramio.jpg",
@@ -2323,7 +2323,33 @@
  },
  "parikrama-gujarat-hills": {
   "meta": {
-   "back_s": "Long stone stairs and hilltop temples in Gujarat."
+   "back_s": "Long stone stairs and hilltop temples in Gujarat.",
+   "kpis": [
+    [
+     "9,999",
+     "Girnar steps"
+    ],
+    [
+     "3,800",
+     "steps at Palitana"
+    ],
+    [
+     "Nov–Feb",
+     "cool climb peak"
+    ],
+    [
+     "1,117 m",
+     "Gorakhnath, on Girnar"
+    ],
+    [
+     "4",
+     "sacred hills"
+    ],
+    [
+     "04:30",
+     "ideal start"
+    ]
+   ]
   },
   "photos": {
    "editor": {
@@ -2493,6 +2519,18 @@
     "w": 4697,
     "h": 3218,
     "caption": "Padmavati temple, Palitana"
+   },
+   "numbers": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Girnar_Ropeway.jpg/1920px-Girnar_Ropeway.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Girnar_Ropeway.jpg",
+    "title": "Girnar Ropeway",
+    "file_title": "File:Girnar Ropeway.jpg",
+    "author": "Standing Alone",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "The ropeway on Girnar"
    }
   },
   "cover_alt": {
@@ -2512,7 +2550,7 @@
    },
    {
     "title": "Shatrunjaya hill",
-    "dek": "The hill of Jain temples. The other points in this chapter are far away, on the coast near Jamnagar."
+    "dek": "The hill of Jain temples above Palitana, and the smaller hill beside it."
    },
    {
     "title": "Girnar and its forest",
@@ -2520,7 +2558,7 @@
    },
    {
     "title": "The Palitana circuit",
-    "dek": "The walk round Shatrunjaya. The remaining points are across the gulf, near Surat."
+    "dek": "The pilgrims' walk round Shatrunjaya."
    }
   ],
   "plates": [
@@ -2610,6 +2648,20 @@
     "Mind your knees",
     "Coming down is harder than going up. A stick helps, and so do slow, short steps."
    ]
+  ],
+  "drop": [
+   "shrutisharma",
+   "Yuvrajsinh zala",
+   "Magic heart dj",
+   "ARISTRON INSTRUMENTION",
+   "Pathan the Royal Family",
+   "Gijarati",
+   "HARIKRISHNA PALACE",
+   "lights of lakhota view point",
+   "lights at lakhota lake view points",
+   "Pathan Palace",
+   "Bhavvilaa Palace",
+   "Gopi Talav"
   ]
  },
  "parikrama-nallamala-shrines": {
@@ -2784,6 +2836,18 @@
     "w": 3264,
     "h": 4928,
     "caption": "The cliff at Yaganti"
+   },
+   "numbers": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Srisailam_Devasthanam_%285%29.jpg/1280px-Srisailam_Devasthanam_%285%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Srisailam_Devasthanam_(5).jpg",
+    "title": "Srisailam Devasthanam (5)",
+    "file_title": "File:Srisailam Devasthanam (5).jpg",
+    "author": "Sowmya Bharadwaj",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "w": 1600,
+    "h": 721,
+    "caption": "Hills at Srisailam"
    }
   },
   "ed_h": "Forest shrines of the Eastern Ghats",
@@ -2902,12 +2966,292 @@
   "meta": {
    "back_s": "Pilgrim paths through the forests of Kerala and Tamil Nadu."
   },
-  "photos": {},
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Misty_tea_plantation_munnar.jpg/1920px-Misty_tea_plantation_munnar.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Misty_tea_plantation_munnar.jpg",
+    "title": "Misty tea plantation munnar",
+    "file_title": "File:Misty tea plantation munnar.jpg",
+    "author": "Jakub Michankow",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 2848,
+    "h": 3930,
+    "caption": "Tea slopes at Munnar"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Pampa%2C_View_from_Appachimedu.jpg/1920px-Pampa%2C_View_from_Appachimedu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pampa,_View_from_Appachimedu.jpg",
+    "title": "Pampa, View from Appachimedu",
+    "file_title": "File:Pampa, View from Appachimedu.jpg",
+    "author": "Praveenp",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "The Pampa valley from Appachimedu"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/KUKKAL_SHOLA_1991.jpg/1280px-KUKKAL_SHOLA_1991.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:KUKKAL_SHOLA_1991.jpg",
+    "title": "KUKKAL SHOLA 1991",
+    "file_title": "File:KUKKAL SHOLA 1991.jpg",
+    "author": "DRUID1962",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 1687,
+    "h": 1192,
+    "caption": "The lake at Kukkal"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Nestled_%2849368056941%29.jpg/1920px-Nestled_%2849368056941%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nestled_(49368056941).jpg",
+    "title": "Nestled (49368056941)",
+    "file_title": "File:Nestled (49368056941).jpg",
+    "author": "Alosh Bennett from Hyderabad, India",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 5123,
+    "h": 3409,
+    "caption": "Terraced fields in the Palani hills"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Munnar_tea_gardens%2C_kerala_-_panoramio.jpg/1920px-Munnar_tea_gardens%2C_kerala_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Munnar_tea_gardens,_kerala_-_panoramio.jpg",
+    "title": "Munnar tea gardens, kerala - panoramio",
+    "file_title": "File:Munnar tea gardens, kerala - panoramio.jpg",
+    "author": "Suresh Babunair",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2560,
+    "h": 1920,
+    "caption": "Tea gardens at Munnar"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Gods_own_country.jpg/1920px-Gods_own_country.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gods_own_country.jpg",
+    "title": "Gods own country",
+    "file_title": "File:Gods own country.jpg",
+    "author": "Amal ashok",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4160,
+    "h": 2340,
+    "caption": "Grass ridge near Meesapulimala"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Kollukumalai_peak_-_panoramio_%281%29.jpg/1920px-Kollukumalai_peak_-_panoramio_%281%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kollukumalai_peak_-_panoramio_(1).jpg",
+    "title": "Kollukumalai peak - panoramio (1)",
+    "file_title": "File:Kollukumalai peak - panoramio (1).jpg",
+    "author": "Arun Muralidhar",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 2248,
+    "caption": "Kolukkumalai"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Velliangiri_Mountains_2.jpg/1920px-Velliangiri_Mountains_2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Velliangiri_Mountains_2.jpg",
+    "title": "Velliangiri Mountains 2",
+    "file_title": "File:Velliangiri Mountains 2.jpg",
+    "author": "Silvershocky",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 5184,
+    "h": 3456,
+    "caption": "On the seventh hill, Velliangiri"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Stone_aqueduct_at_Thirunelli_Temple_2024.jpg/1920px-Stone_aqueduct_at_Thirunelli_Temple_2024.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stone_aqueduct_at_Thirunelli_Temple_2024.jpg",
+    "title": "Stone aqueduct at Thirunelli Temple 2024",
+    "file_title": "File:Stone aqueduct at Thirunelli Temple 2024.jpg",
+    "author": "Vis M",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 16320,
+    "h": 12240,
+    "caption": "The stone aqueduct at Thirunelli"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Meesapulimala_Trekking_route_5.jpg/1920px-Meesapulimala_Trekking_route_5.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Meesapulimala_Trekking_route_5.jpg",
+    "title": "Meesapulimala Trekking route 5",
+    "file_title": "File:Meesapulimala Trekking route 5.jpg",
+    "author": "Athulvis",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Meesapulimala"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Green_paddies%2Cpalani%2Ctaminadu_-_panoramio.jpg/1920px-Green_paddies%2Cpalani%2Ctaminadu_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Green_paddies,palani,taminadu_-_panoramio.jpg",
+    "title": "Green paddies,palani,taminadu - panoramio",
+    "file_title": "File:Green paddies,palani,taminadu - panoramio.jpg",
+    "author": "rajaraman sundaram",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1944,
+    "caption": "Fields near Palani"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Velingiri_mountain.jpg/1920px-Velingiri_mountain.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Velingiri_mountain.jpg",
+    "title": "Velingiri mountain",
+    "file_title": "File:Velingiri mountain.jpg",
+    "author": "Prabhunismo",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4096,
+    "h": 2304,
+    "caption": "On the Velliangiri hills"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Its_log_out_Time_for_Sun.jpg/1920px-Its_log_out_Time_for_Sun.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Its_log_out_Time_for_Sun.jpg",
+    "title": "Its log out Time for Sun",
+    "file_title": "File:Its log out Time for Sun.jpg",
+    "author": "Mrbobs wiki",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4608,
+    "h": 3456,
+    "caption": "Sunset from Palani hill"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/7th_Hill.jpg/1920px-7th_Hill.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:7th_Hill.jpg",
+    "title": "7th Hill",
+    "file_title": "File:7th Hill.jpg",
+    "author": "Surya NM",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3072,
+    "h": 4096,
+    "caption": "The seventh hill, Velliangiri"
+   }
+  },
   "cover_alt": {
    "word": "CHEMBRA",
    "line": "Forest peaks and",
    "deck": "Hill shrines and forest paths of the southern Ghats"
-  }
+  },
+  "ed_h": "Southern peaks with a shrine on top",
+  "editor": [
+   "In the far south many of the hills are holy. Agastya, the sage, is worshipped on a summit at the end of the Ghats. Ayyappa's temple stands in deep forest at Sabarimala, and pilgrims climb the Velliangiri hills by torchlight.",
+   "Nearly all of these walks open for a short season and close again. Agasthyarkoodam lets in only a small number of people each day. The rest of the year, the tea hills round Munnar and the Palani hills are easier to visit."
+  ],
+  "chapters": [
+   {
+    "title": "Two Kerala forests",
+    "dek": "Two pilgrim forests in Kerala, with some gentle walks near the Tibetan settlement of Dhondenling in Karnataka."
+   },
+   {
+    "title": "The high Palani hills",
+    "dek": "Grass, pine and shola between Kodaikanal and the Kerala border."
+   },
+   {
+    "title": "Munnar and Anamudi",
+    "dek": "Tea estates and short climbs under the highest peak in south India."
+   },
+   {
+    "title": "The Cardamom side",
+    "dek": "High grass ridges in the north, then spice country and small village hills further south."
+   }
+  ],
+  "plates": [
+   {
+    "title": "The seventh hill",
+    "text": "Iron tridents stand on the last of the Velliangiri hills, west of Coimbatore. The path is steep and long, and many pilgrims go up at night to be near the top by sunrise. The forest department opens it only from February to the end of May."
+   },
+   {
+    "title": "The aqueduct at Thirunelli",
+    "text": "An old stone channel, raised on pillars, brings hill water to the temple at Thirunelli in Wayanad. The forest of Brahmagiri begins just behind. The Papanasini stream is about a kilometre away on foot."
+   },
+   {
+    "title": "On Meesapulimala",
+    "text": "The grass ridges here reach about 2,640 m, east of Munnar. You can walk them only with a booking from the forest corporation. Go up early, because the view often goes under cloud later in the day."
+   },
+   {
+    "title": "Fields below Palani",
+    "text": "Green rice fields lie at the foot of the hills south of Palani town. The Murugan temple is on its own hill above the streets, up about 693 steps. There is also a gentler path, a winch and a rope car."
+   }
+  ],
+  "itins": [
+   [
+    "Permit · 3 days",
+    "Agasthyarkoodam",
+    "From Bonacaud through the forest to a camp at Athirumala and on to the 1,868 m summit. In 2026 the season ended on 11 February.",
+    "January, February"
+   ],
+   [
+    "Pilgrim · 1 night",
+    "Velliangiri",
+    "A steep climb over seven hills west of Coimbatore. The forest department opens it from February to the end of May, and only to fit walkers.",
+    "February to May"
+   ],
+   [
+    "Steps · Half a day",
+    "Palani",
+    "The Murugan temple stands on a hill above the town. Climb the steps, take the gentler elephant path, or ride up by winch or rope car.",
+    "November to February"
+   ],
+   [
+    "River · 1 day",
+    "Thirunelli",
+    "A temple under Brahmagiri in Wayanad. The Papanasini stream is about a kilometre's walk away through the trees.",
+    "October to March"
+   ]
+  ],
+  "culture": [
+   [
+    "Sabarimala's season",
+    "The main pilgrimage runs from mid November to mid January. Entry is by online booking."
+   ],
+   [
+    "Women on Agasthyarkoodam",
+    "Women were kept off the peak until the Kerala High Court ruled against it in 2018. The Kani people hold the summit sacred."
+   ],
+   [
+    "Walking barefoot",
+    "Many pilgrims climb without shoes, some after weeks of fasting. Let them set the pace on narrow steps."
+   ],
+   [
+    "Prayer flags in Karnataka",
+    "Dhondenling, near Kollegal, is a Tibetan settlement founded in 1974. Its monasteries receive visitors."
+   ]
+  ],
+  "rules": [
+   [
+    "Watch the booking dates",
+    "Agasthyarkoodam permits are booked online before the season opens. Only about 100 people a day may go."
+   ],
+   [
+    "Don't go up unwell",
+    "Velliangiri has had deaths on the climb. People with heart, breathing or blood pressure trouble are told not to go."
+   ],
+   [
+    "Forest gates have hours",
+    "Forest routes to Sabarimala open only for part of the morning. Check that day's timing."
+   ],
+   [
+    "No plastic",
+    "Velliangiri does not allow plastic, and it does harm on every hill. Carry a steel bottle and a cloth bag."
+   ],
+   [
+    "Elephants have right of way",
+    "Walk in a group and in daylight. Stay with the forest guard where there is one."
+   ],
+   [
+    "Avoid the rains",
+    "From June to September the paths are slippery, full of leeches and often closed."
+   ]
+  ]
  },
  "parikrama-himalayan-yatras": {
   "meta": {
@@ -3023,6 +3367,31 @@
     "w": 6646,
     "h": 3366,
     "caption": "The Kinnaur Kailash range and Kalpa at dawn"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Vasudhara_falls_01.jpg/1920px-Vasudhara_falls_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vasudhara_falls_01.jpg",
+    "title": "Vasudhara falls 01",
+    "file_title": "File:Vasudhara falls 01.jpg",
+    "author": "Dvellakat",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 3120,
+    "h": 4160,
+    "caption": "Vasudhara falls, above Mana village"
+   },
+   "ch3_b": null,
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Manimahesh_Kailash_Peak%2C_Abode_Of_Shiva%2C_Himalayas%2C_Chamba%2C_Himachal_Pradesh.jpg/1920px-Manimahesh_Kailash_Peak%2C_Abode_Of_Shiva%2C_Himalayas%2C_Chamba%2C_Himachal_Pradesh.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Manimahesh_Kailash_Peak,_Abode_Of_Shiva,_Himalayas,_Chamba,_Himachal_Pradesh.jpg",
+    "title": "Manimahesh Kailash Peak, Abode Of Shiva, Himalayas, Chamba, Himachal Pradesh",
+    "file_title": "File:Manimahesh Kailash Peak, Abode Of Shiva, Himalayas, Chamba, Himachal Pradesh.jpg",
+    "author": "Sidhant12sharma",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2268,
+    "h": 4032,
+    "caption": "Manimahesh Kailash"
    }
   },
   "ed_h": "Four mountains people walk to",
@@ -3285,6 +3654,30 @@
     "w": 6000,
     "h": 4000,
     "caption": "A monk on the Murgum La"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Karzok_Tso_Moriri.jpg/1920px-Karzok_Tso_Moriri.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Karzok_Tso_Moriri.jpg",
+    "title": "Karzok Tso Moriri",
+    "file_title": "File:Karzok Tso Moriri.jpg",
+    "author": "Rafał Kozubek",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3648,
+    "h": 2736,
+    "caption": "Korzok village and Tso Moriri"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Chorten_at_Korzok_Phu.jpg/1920px-Chorten_at_Korzok_Phu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chorten_at_Korzok_Phu.jpg",
+    "title": "Chorten at Korzok Phu",
+    "file_title": "File:Chorten at Korzok Phu.jpg",
+    "author": "Andreas",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 3008,
+    "h": 2000,
+    "caption": "A chorten at Korzok Phu"
    }
   },
   "ed_h": "Where the monasteries hold to the cliff",
@@ -3395,7 +3788,7 @@
    },
    {
     "title": "Where the Pin meets the Spiti",
-    "text": "The two rivers join below Dhankar, whose monastery stands on the broken ridge to the right. The green squares are the village fields, watered by hand-dug channels."
+    "text": "The two rivers join below Dhankar, whose monastery stands on the broken ridge to the right. The green squares are the village fields, watered by channels from the streams above."
    }
   ]
  },
@@ -4079,6 +4472,18 @@
     "w": 4000,
     "h": 3000,
     "caption": "Sunset from Serkawn, Lunglei"
+   },
+   "numbers": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Champhai%2C_Aizawl.jpg/1920px-Champhai%2C_Aizawl.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Champhai,_Aizawl.jpg",
+    "title": "Champhai, Aizawl",
+    "file_title": "File:Champhai, Aizawl.jpg",
+    "author": "Anoymous",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4160,
+    "h": 3120,
+    "caption": "Champhai at dusk"
    }
   },
   "cover_alt": {
