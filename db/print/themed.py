@@ -307,7 +307,7 @@ class Book:
 
     # ---- chapter layouts ----
     def chapter(self, i, q, title, dek, kind, start):
-        a, pa = self.img(f"ch{i + 1}_a", title, 2000 if kind in ("lead", "inset", "column") else 1500, full=kind in ("lead", "inset", "column"), vignette=.06, fade_bottom=.45 if kind == "lead" else 0)
+        a, pa = self.img(f"ch{i + 1}_a", title, 2000 if kind in ("lead", "inset", "column") else 1500, full=kind in ("lead", "inset", "column"), vignette=.06, fade_bottom=.45 if kind == "lead" else 0) if kind != "mapfirst" or not self.ph(f"ch{i + 1}_b") else (None, None)  # not printed, so not credited
         b, pb = self.img(f"ch{i + 1}_b", title, 1500, vignette=.06) if kind in ("strip", "mapfirst", "mosaic") else (None, None)
         if not a: kind = "mapfirst"
         if kind == "mapfirst" and not b: b, pb = a, pa
