@@ -13440,7 +13440,8 @@
   },
   "cover": {
    "deck": "Gokarna headlands, St Mary's Islands and the hills behind",
-   "head": "A coast with the ghats behind it"
+   "head": "Beaches first, then the ghats",
+   "word": "MARAVANTHE"
   },
   "plates": [
    {
@@ -13486,16 +13487,16 @@
     "caption": "The coast near Paradise Beach, Gokarna"
    },
    "ch2_a": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kallusanka.jpg/1920px-Kallusanka.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Kallusanka.jpg",
-    "title": "Kallusanka",
-    "file_title": "File:Kallusanka.jpg",
-    "author": "Vikashegde",
-    "license": "CC BY-SA 4.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Jog_Falls_-_September_2024_17.jpg/1920px-Jog_Falls_-_September_2024_17.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jog_Falls_-_September_2024_17.jpg",
+    "title": "Jog Falls - September 2024 17",
+    "file_title": "File:Jog Falls - September 2024 17.jpg",
+    "author": "Blazing Fiery",
+    "license": "CC0",
     "source": "Wikimedia Commons",
-    "w": 4208,
-    "h": 2368,
-    "caption": "Kallusanka, a natural stone bridge"
+    "w": 6000,
+    "h": 4000,
+    "caption": "Jog Falls on the Sharavathi, September"
    },
    "ch3_a": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/A_monkey_capture_at_Kollur-_shimoga_ghat.jpg/1280px-A_monkey_capture_at_Kollur-_shimoga_ghat.jpg",
@@ -13558,16 +13559,16 @@
     "caption": "St Mary's Islands"
    },
    "notes": {
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Maravanthe_Beach_7.jpg/1920px-Maravanthe_Beach_7.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Maravanthe_Beach_7.jpg",
-    "title": "Maravanthe Beach 7",
-    "file_title": "File:Maravanthe Beach 7.jpg",
-    "author": "JosephAssisFernandes",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/PXL_20260104_053515762.MP_Honnavar_Backwater_Boating_at_Badagani_River_and_Mangrove_Forest_04.jpg/1920px-PXL_20260104_053515762.MP_Honnavar_Backwater_Boating_at_Badagani_River_and_Mangrove_Forest_04.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:PXL_20260104_053515762.MP_Honnavar_Backwater_Boating_at_Badagani_River_and_Mangrove_Forest_04.jpg",
+    "title": "PXL 20260104 053515762.MP Honnavar Backwater Boating at Badagani River and Mangrove Forest 04",
+    "file_title": "File:PXL 20260104 053515762.MP Honnavar Backwater Boating at Badagani River and Mangrove Forest 04.jpg",
+    "author": "Sourabh.biswas003",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons",
-    "w": 4000,
-    "h": 1868,
-    "caption": "The coast road at Maravanthe"
+    "w": 4032,
+    "h": 2268,
+    "caption": "The backwater at Honnavar"
    },
    "go": {
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/PXL_20260103_054657562.MP_Paradise_beach_gokarna_Paradise_Beach_Trail%2C_Gokarna%2C_Karnataka_581326_10.jpg/1920px-PXL_20260103_054657562.MP_Paradise_beach_gokarna_Paradise_Beach_Trail%2C_Gokarna%2C_Karnataka_581326_10.jpg",
@@ -13592,6 +13593,42 @@
     "w": 3024,
     "h": 4032,
     "caption": "Kapu beach, near Udupi"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kallusanka.jpg/1920px-Kallusanka.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kallusanka.jpg",
+    "title": "Kallusanka",
+    "file_title": "File:Kallusanka.jpg",
+    "author": "Vikashegde",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4208,
+    "h": 2368,
+    "caption": "Kallusanka, a natural stone bridge"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hidlumane_falls.jpg/1920px-Hidlumane_falls.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hidlumane_falls.jpg",
+    "title": "Hidlumane falls",
+    "file_title": "File:Hidlumane falls.jpg",
+    "author": "Shrikanth n",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 3648,
+    "h": 2736,
+    "caption": "Hidlumane Falls"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Kodachadri_Peak.jpg/1920px-Kodachadri_Peak.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kodachadri_Peak.jpg",
+    "title": "Kodachadri Peak",
+    "file_title": "File:Kodachadri Peak.jpg",
+    "author": "Rayabhari",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 1944,
+    "caption": "The path to Kodachadri peak"
    }
   },
   "cover_alt": {
@@ -13745,7 +13782,8 @@
   },
   "cover": {
    "head": "Hand-made hills of the Northeast",
-   "deck": "Sualkuchi, Nongriat, Mawphlang and Dzükou"
+   "deck": "Sualkuchi, Nongriat, Mawphlang and Dzükou",
+   "word": "SUALKUCHI"
   },
   "cover_alt": {
    "word": "SUALKUCHI",
@@ -15044,8 +15082,9 @@
    "back_s": "Long walks and high valleys along the Indus, the Zanskar and the Shyok."
   },
   "cover": {
-   "head": "Ice on the Zanskar",
-   "deck": "The Indus, Zanskar and Shyok valleys of Ladakh"
+   "head": "Ice in the gorge",
+   "deck": "The Indus, Zanskar and Shyok valleys of Ladakh",
+   "word": "ZANSKAR"
   },
   "cover_alt": {
    "word": "ZANSKAR",
