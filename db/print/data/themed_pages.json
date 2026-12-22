@@ -42152,7 +42152,7 @@
    },
    {
     "title": "Grand Canyon",
-    "dek": "Trails from the North Rim down to the Tonto ledge and the river."
+    "dek": "The Tonto ledge above the river, and two remote trails from the north side."
    }
   ],
   "itins": [
@@ -42196,7 +42196,7 @@
    ],
    [
     "The North Rim fire",
-    "The Dragon Bravo Fire burned the North Rim in 2025 and destroyed the lodge. The road and the North Kaibab Trail opened again in May 2026."
+    "The Dragon Bravo Fire burned the North Rim in 2025 and destroyed the lodge. The road opened again for the summer of 2026."
    ]
   ],
   "rules": [
@@ -42221,8 +42221,8 @@
     "Antelope Canyon and other places belong to the Navajo Nation. You may enter only with their guides."
    ],
    [
-    "Take your waste out",
-    "Many canyons ask you to carry out toilet waste. Bags are sold at ranger stations."
+    "Look up closed trails",
+    "A flood in August 2026 shut the North Kaibab Trail, both river bridges and Phantom Ranch in the Grand Canyon. Read the park website before you plan."
    ]
   ],
   "meta": {
@@ -42276,11 +42276,13 @@
    "deck": "Bryce, the Paria, Capitol Reef, Moab and the Grand Canyon."
   },
   "drop": [
-   898511,
    895195,
+   895228,
    896311,
-   975743,
-   896530
+   896523,
+   896530,
+   898511,
+   975743
   ],
   "names": {
    "896642": "Moab West, Discovery Trail",
@@ -42291,9 +42293,7 @@
    "897449": "Grand View Trail, Dixie Forest",
    "896532": "Hayduke Trail, Bryce",
    "896572": "Great Western Trail, Arizona",
-   "895228": "North Kaibab Trail",
    "895223": "Tonto Trail",
-   "896523": "Hayduke Trail, Grand Canyon",
    "895239": "Nankoweap Trail",
    "896515": "Tuckup Trail"
   },
@@ -42317,9 +42317,7 @@
     896572
    ],
    [
-    895228,
     895223,
-    896523,
     895239,
     896515
    ]
@@ -42335,8 +42333,6 @@
    "896643": "Jun, Sep-Oct",
    "897449": "Jun, Sep-Oct",
    "896532": "Jun, Sep-Oct",
-   "895228": "Jun, Sep-Oct",
-   "896523": "Jun, Sep-Oct",
    "895239": "Jun, Sep-Oct"
   },
   "plates": [
@@ -42354,7 +42350,7 @@
    },
    {
     "title": "Bright Angel Creek",
-    "text": "This stream runs beside the North Kaibab Trail and joins the Colorado at the bottom of the Grand Canyon, Arizona. It is cold and quick in spring. The floor of the canyon is far hotter than the rim, so walk early."
+    "text": "This stream drops from the North Rim and joins the Colorado at the bottom of the Grand Canyon, Arizona. A flash flood came down it in August 2026. The North Kaibab Trail beside it was still closed that December, with no date to reopen."
    }
   ],
   "photos": {
@@ -44944,8 +44940,8 @@
     "dek": "Beaches, vines and short climbs, a ferry ride from Auckland."
    },
    {
-    "title": "Aotea and Coromandel",
-    "dek": "Once full of kauri. Check that each track is open before you go."
+    "title": "Great Barrier Island",
+    "dek": "Once full of kauri. Check that the track is open before you go."
    }
   ],
   "itins": [
@@ -45070,14 +45066,16 @@
   },
   "cover": {
    "head": "Kauri and coast in northern New Zealand",
-   "deck": "Northland, Waiheke, Great Barrier Island and Coromandel."
+   "deck": "Northland, Waiheke and Great Barrier Island."
   },
   "drop": [
-   567341,
-   563488,
-   568439,
    563293,
    563295,
+   563488,
+   567341,
+   568439,
+   568677,
+   569377,
    569426
   ],
   "names": {
@@ -45091,8 +45089,6 @@
    "563389": "Te Ara Hura, Waiheke Island",
    "568438": "Coast to Coast, Waiheke Island",
    "563626": "Aotea Track, Great Barrier Island",
-   "568677": "Tokatea Forest",
-   "569377": "Eastern Coromandel Track",
    "563293": "Hillary Trail",
    "563295": "Hillary Trail, from the Bus",
    "569426": "Matamataharakeke Walk"
@@ -45117,9 +45113,7 @@
     568438
    ],
    [
-    563626,
-    568677,
-    569377
+    563626
    ]
   ],
   "months": {
@@ -45133,9 +45127,7 @@
    "563389": "Oct-Apr",
    "568438": "Oct-Apr",
    "563626": "Oct-Apr",
-   "568677": "Oct-Apr",
    "569426": "Oct-Apr",
-   "569377": "Oct-Apr",
    "563293": "Oct-Apr",
    "563295": "Oct-Apr"
   },
@@ -46692,7 +46684,10 @@
    "687651": "May-Sep",
    "691962": "May-Sep",
    "687377": "Apr-Oct",
-   "687151": "May-Sep"
+   "687151": "May-Sep",
+   "689511": "Apr-Oct",
+   "691364": "May-Sep",
+   "694170": "May-Sep"
   },
   "groups": [
    [
@@ -47522,7 +47517,9 @@
    "1719721": "May-Oct",
    "1743107": "May-Oct",
    "1778330": "May-Oct",
-   "1713312": "Jun-Sep"
+   "1713312": "Jun-Sep",
+   "1739077": "May-Oct",
+   "1714942": "May-Oct"
   },
   "groups": [
    [
