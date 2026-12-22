@@ -243,7 +243,9 @@ def best_photo(photos):
 
 def tidy_title(t):
     """Commons file titles for the credits: no leading '...', Flickr ids or '- panoramio' tails."""
-    t = re.sub(r"^[.…\s_-]+", "", t or "Photo")
+    t = re.sub(r"^File:\s*", "", t or "Photo")
+    if any(ord(ch) >= 0x250 for ch in t) and len(re.findall(r"[A-Za-z]", re.sub(r"\.\w{3,4}$", "", t))) < 4: return "Title not in Latin script"
+    t = re.sub(r"^[.…\s_-]+", "", t)
     t = re.sub(r"\s*-\s*panoramio(\s*\(\d+\))?$|\s*\(\d{6,}\)$", "", t, flags=re.I).strip()
     t = re.sub(r"(?<![\d.,])(\d{4,})(?=\s?(?:m|km)\b)", lambda m: f"{int(m.group(1)):,}", t)
     return (t[:88] + "…") if len(t) > 90 else (t or "Photo")
