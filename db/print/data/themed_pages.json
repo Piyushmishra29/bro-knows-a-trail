@@ -1,0 +1,285 @@
+{
+ "rail-konkan-western-ghats": {
+  "ed_h": "The line between the hills and the sea",
+  "editor": [
+   "Between Mumbai and Mangaluru the railway runs along the foot of the Western Ghats, through ninety-one tunnels and over about two thousand bridges. From the window you see the hills. This issue is about getting off and walking up into them.",
+   "The routes here are in the northern half, where the trains are frequent: around Karjat, past the forts of Rajgad and Raireshwar, and down to Mahabaleshwar. Most are stages of the Epic Sahyadri Trail, a long walk along the crest of these hills. You can do one in a weekend or join several."
+  ],
+  "chapters": [
+   {
+    "title": "Karjat and the northern ghats",
+    "dek": "The easiest hills to reach by rail. Suburban trains run to Karjat, and the paths start close behind the town."
+   },
+   {
+    "title": "Rajgad and Sinhagad",
+    "dek": "Two hill forts on the Pune side, with long ridge stages between them."
+   },
+   {
+    "title": "Raireshwar and Kenjalgad",
+    "dek": "High, flat-topped country with fewer people on it."
+   },
+   {
+    "title": "Down to Mahabaleshwar",
+    "dek": "The southern stages climb out of deep valleys to the edge of the plateau."
+   }
+  ],
+  "plates": [
+   {
+    "title": "Dudhsagar",
+    "text": "A train crosses the viaduct halfway up the falls. This is the Braganza Ghat line, which climbs from Goa towards Karnataka, and the monsoon is when the water is at its fullest."
+   },
+   {
+    "title": "The Zuari bridge",
+    "text": "Lorries ride south on flat wagons while a ferry works the river below, at Cortalim in Goa. The Konkan Railway has carried loaded lorries this way since 1999. It saves the drivers days on the coast road, and they travel in their own cabs."
+   },
+   {
+    "title": "The Matheran train",
+    "text": "The narrow-gauge line from Neral has been climbing to Matheran since 1907. Cars are not allowed in the town, so the last stretch is by train, on horseback or on foot."
+   },
+   {
+    "title": "From Panorama Point",
+    "text": "The toy-train track cut into the hillside, seen from the northern end of Matheran. Go early. By mid-morning the haze is up from the plains, and the valley fades."
+   }
+  ],
+  "photos": {
+   "editor": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Dudhsagar_falls_with_train.jpg/1920px-Dudhsagar_falls_with_train.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dudhsagar_falls_with_train.jpg",
+    "title": "Dudhsagar falls with train",
+    "file_title": "File:Dudhsagar falls with train.jpg",
+    "author": "Samson Joseph",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2848,
+    "h": 4272,
+    "caption": "A train at Dudhsagar"
+   },
+   "ch1_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/MATHERAN_TRAIN_AT_A_CURVE_-_panoramio.jpg/1920px-MATHERAN_TRAIN_AT_A_CURVE_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MATHERAN_TRAIN_AT_A_CURVE_-_panoramio.jpg",
+    "title": "MATHERAN TRAIN AT A CURVE - panoramio",
+    "file_title": "File:MATHERAN TRAIN AT A CURVE - panoramio.jpg",
+    "author": "Kailash Mohankar",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2560,
+    "h": 1920,
+    "caption": "The Matheran train on a curve"
+   },
+   "ch2_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Rajgad_Fort_%2841032%29.jpg/1920px-Rajgad_Fort_%2841032%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rajgad_Fort_(41032).jpg",
+    "title": "Rajgad Fort (41032)",
+    "file_title": "File:Rajgad Fort (41032).jpg",
+    "author": "Suraj Digrase",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "The view from Rajgad"
+   },
+   "ch2_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Rajgad_Fort_%2861998%29.jpg/1920px-Rajgad_Fort_%2861998%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rajgad_Fort_(61998).jpg",
+    "title": "Rajgad Fort (61998)",
+    "file_title": "File:Rajgad Fort (61998).jpg",
+    "author": "Suraj Digrase",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Rajgad's walls in the rains"
+   },
+   "ch3_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Juma_Patti_%28also_spelled_Jumma_Patti_or_Jummapatti%29_is_a_scenic_spot_along_the_Neral-Matheran_route_in_Maharashtra%27s_Raigad_district%2C_known_for_its_tranquil_railway_station_and_nearby_waterfalls._%2894023%29.jpg/1920px-Juma_Patti_%28also_spelled_Jumma_Patti_or_Jummapatti%29_is_a_scenic_spot_along_the_Neral-Matheran_route_in_Maharashtra%27s_Raigad_district%2C_known_for_its_tranquil_railway_station_and_nearby_waterfalls._%2894023%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Juma_Patti_(also_spelled_Jumma_Patti_or_Jummapatti)_is_a_scenic_spot_along_the_Neral-Matheran_route_in_Maharashtra%27s_Raigad_district,_known_for_its_tranquil_railway_station_and_nearby_waterfalls._(94023).jpg",
+    "title": "Juma Patti (also spelled Jumma Patti or Jummapatti) is a scenic spot along the Neral-Matheran route in Maharashtra's Raigad district, known for its tranquil railway station and nearby waterfalls. (94023)",
+    "file_title": "File:Juma Patti (also spelled Jumma Patti or Jummapatti) is a scenic spot along the Neral-Matheran route in Maharashtra's Raigad district, known for its tranquil railway station and nearby waterfalls. (94023).jpg",
+    "author": "Krushnapsaindane",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4096,
+    "h": 2304,
+    "caption": "Monsoon cloud over Jumma Patti, below Matheran"
+   },
+   "ch4_a": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Rajgad_Fort_%2882441%29.jpg/1920px-Rajgad_Fort_%2882441%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rajgad_Fort_(82441).jpg",
+    "title": "Rajgad Fort (82441)",
+    "file_title": "File:Rajgad Fort (82441).jpg",
+    "author": "Suraj Digrase",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Cloud over the Sahyadri, from Rajgad"
+   },
+   "ch4_b": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Rajgad_Fort_%2820232%29.jpg/1920px-Rajgad_Fort_%2820232%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rajgad_Fort_(20232).jpg",
+    "title": "Rajgad Fort (20232)",
+    "file_title": "File:Rajgad Fort (20232).jpg",
+    "author": "Suraj Digrase",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Rice fields below Rajgad"
+   },
+   "hero_1": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Nature_and_Man_Together_always.jpg/1280px-Nature_and_Man_Together_always.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nature_and_Man_Together_always.jpg",
+    "title": "Nature and Man Together always",
+    "file_title": "File:Nature and Man Together always.jpg",
+    "author": "Mihir Vaidya",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 1620,
+    "h": 1080,
+    "caption": "Dudhsagar"
+   },
+   "hero_2": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Goa%2C_India._Ferry_boat%2C_railway_carrying_trucks_and_a_road_bridge_..._all_in_one_frame_at_Cortalim_-1.jpg/1920px-Goa%2C_India._Ferry_boat%2C_railway_carrying_trucks_and_a_road_bridge_..._all_in_one_frame_at_Cortalim_-1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Goa,_India._Ferry_boat,_railway_carrying_trucks_and_a_road_bridge_..._all_in_one_frame_at_Cortalim_-1.jpg",
+    "title": "Goa, India. Ferry boat, railway carrying trucks and a road bridge ... all in one frame at Cortalim -1",
+    "file_title": "File:Goa, India. Ferry boat, railway carrying trucks and a road bridge ... all in one frame at Cortalim -1.jpg",
+    "author": "Fredericknoronha",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 2816,
+    "h": 2112,
+    "caption": "The Zuari bridge"
+   },
+   "hero_3": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Toy_Train_matheran.jpg/1280px-Toy_Train_matheran.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Toy_Train_matheran.jpg",
+    "title": "Toy Train matheran",
+    "file_title": "File:Toy Train matheran.jpg",
+    "author": "Amboeing747 at en.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 1600,
+    "h": 1200,
+    "caption": "The Matheran train"
+   },
+   "hero_4": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/View_from_Panorama_Point%2C_Matheran_%2851877071706%29.jpg/1920px-View_from_Panorama_Point%2C_Matheran_%2851877071706%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:View_from_Panorama_Point,_Matheran_(51877071706).jpg",
+    "title": "View from Panorama Point, Matheran (51877071706)",
+    "file_title": "File:View from Panorama Point, Matheran (51877071706).jpg",
+    "author": "Dinesh Valke from Thane, India",
+    "license": "CC BY-SA 2.0",
+    "source": "Wikimedia Commons",
+    "w": 5472,
+    "h": 3648,
+    "caption": "From Panorama Point"
+   },
+   "notes": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/NARROW_GAUGE_TRAIN%2C_MATHERAN_-_panoramio.jpg/1920px-NARROW_GAUGE_TRAIN%2C_MATHERAN_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:NARROW_GAUGE_TRAIN,_MATHERAN_-_panoramio.jpg",
+    "title": "NARROW GAUGE TRAIN, MATHERAN - panoramio",
+    "file_title": "File:NARROW GAUGE TRAIN, MATHERAN - panoramio.jpg",
+    "author": "Kailash Mohankar",
+    "license": "CC BY 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2560,
+    "h": 1920,
+    "caption": "The narrow-gauge train to Matheran"
+   },
+   "go": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Konkan_Railway_views_from_train_during_Dwaraka_DWARASPDB_2015_%28781%29.jpg/1920px-Konkan_Railway_views_from_train_during_Dwaraka_DWARASPDB_2015_%28781%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Konkan_Railway_views_from_train_during_Dwaraka_DWARASPDB_2015_(781).jpg",
+    "title": "Konkan Railway views from train during Dwaraka DWARASPDB 2015 (781)",
+    "file_title": "File:Konkan Railway views from train during Dwaraka DWARASPDB 2015 (781).jpg",
+    "author": "Vinayaraj",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons",
+    "w": 4000,
+    "h": 3000,
+    "caption": "Seen from a train on the Konkan line"
+   },
+   "back": {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Dudhsagar_Falls_FullView.jpg/1920px-Dudhsagar_Falls_FullView.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dudhsagar_Falls_FullView.jpg",
+    "title": "Dudhsagar Falls FullView",
+    "file_title": "File:Dudhsagar Falls FullView.jpg",
+    "author": "Purshi",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 2592,
+    "h": 3888,
+    "caption": "Dudhsagar"
+   }
+  },
+  "itins": [
+   [
+    "Hills · 2 days",
+    "Matheran on foot",
+    "Take the local to Neral and the small train or a shared taxi up. Walk the red paths from point to point, and stay a night so you see both ends of the day.",
+    "Any month but the wettest"
+   ],
+   [
+    "Forts · 2 days",
+    "Rajgad",
+    "Climb from Gunjavane in the morning, sleep near the fort and come down the next day. Carry water: the tanks are not always clean.",
+    "October to February"
+   ],
+   [
+    "Views · 1 day",
+    "Dudhsagar by train",
+    "Trains between Goa and Karnataka pass right under the falls. Sit on the valley side and stay on the train: the track is closed to walkers.",
+    "July to September"
+   ],
+   [
+    "Ridge · 2 days",
+    "Karjat to Dodhani",
+    "A long stage of the Epic Sahyadri Trail, starting close to Karjat station. Split it into two and arrange a stay in a village.",
+    "November to February"
+   ]
+  ],
+  "culture": [
+   [
+    "Book early",
+    "Trains fill up weeks ahead for long weekends and the monsoon. The small Matheran train sells most of its tickets at the station."
+   ],
+   [
+    "Pack light",
+    "One small bag goes under any seat, and you can start walking straight from the platform."
+   ],
+   [
+    "Take the night train",
+    "Get in at sunrise and walk while it is still cool."
+   ],
+   [
+    "Eat on the platform",
+    "Vada pav at Karjat is worth getting off for."
+   ]
+  ],
+  "rules": [
+   [
+    "Never walk on the track",
+    "The curves are blind and trains are quiet. It is also against the law."
+   ],
+   [
+    "Keep your head inside",
+    "Tunnel walls and branches pass very close to the doors."
+   ],
+   [
+    "Check before you leave",
+    "Landslides can stop trains in the monsoon. Look up the live status."
+   ],
+   [
+    "Carry a rain shell",
+    "The ghats get sudden rain well into October."
+   ],
+   [
+    "Start early",
+    "Most stages have little shade, and villages are far apart."
+   ],
+   [
+    "Carry some cash",
+    "Village homes and shared taxis often do not take cards."
+   ]
+  ]
+ }
+}

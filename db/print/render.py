@@ -172,6 +172,8 @@ def photo_img(url, max_px=1800):
     m = re.search(r"/(\d+)px-", url)
     if m and "wikimedia.org" in url:
         tries = [url.replace(m.group(0), f"/{s}px-") for s in (1920, 1280) if int(m.group(1)) < s] + [url]
+    if "inaturalist-open-data" in url and max_px > 700:  # "large" is 1,024 px; the original is up to 2,048
+        tries = [re.sub(r"/(large|medium)\.", "/original.", url)] + tries
     for u in tries:
         data = _fetch(u)
         if not data:
@@ -347,11 +349,12 @@ def split_title(name, max_chars=12):
 
 def stickers(t):
     """Up to two round badges stuck on the photo, from facts we actually have."""
+    import magpages
     c = t["card"]; out = []
     best = maps.best_set(c.get("best_months") or t.get("best_months"))
     if t.get("permit_likely"): out.append(("PERMIT", "NEEDED", TOMATO))
     if (c.get("max_ele") or 0) >= 1500: out.append(("SUMMIT", fmt_m(c.get("max_ele")), FOREST))
-    if best and not (best & {5, 6, 7}): out.append(("SKIP THE", "MONSOON", TOMATO))
+    if best and not (best & {5, 6, 7}) and SERIES.get(NOW.get("slug"), {}).get("country", "India") in magpages.MONSOON: out.append(("SKIP THE", "MONSOON", TOMATO))
     if (t.get("viewpoint_count") or 0) >= 2: out.append(("BIG", "VIEWS", FOREST))
     if (t.get("water_count") or 0) > 0: out.append(("WATER", "ON ROUTE", SLATE))
     if (c.get("route_type") or "").lower().startswith(("loop", "circular")): out.append(("LOOP", "ROUTE", FOREST))
@@ -362,7 +365,8 @@ def stickers(t):
 
 def bro_tip(t):
     c = t["card"]; h = c.get("hours") or 0; tips = []
-    if h >= 5: tips.append(f"About {fmt_h(h)} of walking. Start by 6 am.")
+    if h >= 11: tips.append(f"About {round(h)} hours of walking in all. Split it over {math.ceil(h / 7)} days.")
+    elif h >= 5: tips.append(f"About {fmt_h(h)} of walking. Start by 6 am.")
     elif h >= 2.5: tips.append(f"About {fmt_h(h)} of walking. Start early, it gets hot by noon.")
     elif h: tips.append(f"Short walk, about {fmt_h(h)}. Good at sunrise or sunset.")
     elif (c.get("km") or 0) > 40: tips.append(f"A multi-day route of {fmt_km(c['km'])}. Plan it in stages of 12 to 18 km a day.")
@@ -568,6 +572,35 @@ def to_pdf(html):
     return HTML(string=html, base_url=HERE).write_pdf(font_config=FontConfiguration())
 
 
+def fill_pages(sections, extra_css, photos, cr, min_mm=50, max_mm=150):
+    """Lay the short pages out once, measure what is left at the foot of each, and set an unused photo into it."""
+    k = [i for i, h in enumerate(sections) if h and h.lstrip().startswith("<section") and "essay" not in h[:80]]
+    if not k or not photos:
+        return sections
+    body = "".join(sections[i][:sections[i].rindex("</section>")] + f'<div id="end{i}" style="clear:both;height:0"></div></section>' for i in k)
+    doc = HTML(string=page_doc("measure", body, extra_css), base_url=HERE).render(font_config=FontConfiguration())
+    ends = {}
+    for pg in doc.pages:
+        for b in pg._page_box.descendants():
+            i = b.element.get("id") if getattr(b, "element", None) is not None and hasattr(b.element, "get") else None
+            if i and i.startswith("end"):
+                ends[int(i[3:])] = b.position_y * 25.4 / 96
+    out, photos = list(sections), list(photos)
+    for i in sorted(ends, key=lambda i: ends[i]):  # emptiest page first
+        free = 297 - ends[i] - 9
+        if free < min_mm or not photos:
+            continue
+        h = min(free, max_mm); ph = photos.pop(0)
+        u = photo_uri(ph["thumb"], 1900, vignette=.08)
+        if not u:
+            continue
+        cr.add(ph, "Page photo")
+        j = out[i].rindex("</section>")
+        out[i] = (out[i][:j] + f'<img style="position:absolute;left:0;bottom:0;width:210mm;height:{h:.1f}mm;object-fit:cover" src="{u}">'
+                  f'<p style="position:absolute;right:14mm;bottom:{h - 6:.1f}mm;margin:0;padding:.9mm 2mm;background:rgba(23,19,17,.62);color:#F4ECD8;font-size:5.8pt">{esc(ph.get("caption") or tidy_title(ph.get("title")))} · {credit_line(ph)}</p></section>')
+    return out
+
+
 def facts_html(t, compact=False):
     c = t["card"]; acc = t.get("access") or {}
     rows = []
@@ -732,6 +765,15 @@ try:
     COVER_SKIP = json.load(open(os.path.join(HERE, "data", "cover_skip.json")))
 except (OSError, ValueError):
     COVER_SKIP = {}
+
+
+try:
+    PAGE_PHOTOS = json.load(open(os.path.join(HERE, "data", "page_photos.json"), encoding="utf-8"))
+except (OSError, ValueError):
+    PAGE_PHOTOS = {}
+
+
+NOW = {}  # the issue being rendered
 
 
 def edition_of(slug):
@@ -959,6 +1001,15 @@ def state_guide(s, trials=False):
     if len(lst) < MIN_STATE_TRAILS:  # a guide with one or two real trails is padding; wait until more are mapped
         raise NotFound()
     feats = pick_featured(lst, FEATURED)
+    NOW["slug"] = s
+    hand = PAGE_PHOTOS.get(s) or {}  # trails and photos chosen by eye for this book (data/page_photos.json)
+    if hand.get("feats"):
+        by = {x["id"]: x for x in lst}
+        feats = [by[i] for i in hand["feats"] if i in by][:FEATURED]
+    for x in lst:  # map-tag names ("Bogd - Khongoryn sand") get a readable one, and a real description
+        x["name"] = (hand.get("names") or {}).get(str(x["id"]), x["name"])
+        x["best_months"] = (hand.get("months") or {}).get(str(x["id"])) or (hand.get("months") or {}).get("all") or x.get("best_months")
+        x["hand_text"] = (hand.get("texts") or {}).get(str(x["id"]))
     feats.sort(key=lambda x: lst.index(x))
     trails = {x["id"]: api("trail", tid=x["id"]) for x in feats}
     for tid_, t_ in trails.items():
@@ -970,6 +1021,10 @@ def state_guide(s, trials=False):
             if t_["card"].get("region"):
                 t_["card"]["region"] = re.sub(r"\s+,", ",", t_["card"]["region"])
     keep_reviewed(*trails.values())
+    for tid_, ps in (hand.get("photos") or {}).items():
+        t_ = trails.get(int(tid_))
+        if t_:
+            t_["photos"] = [{**p, "reviewed": True, "hand": True} for p in ps] + [p for p in t_.get("photos") or [] if p.get("page") not in {q["page"] for q in ps}]
 
     picks = [p for p in (COVERS.get("states", {}).get(s) or []) if not BAD_PHOTO.search((p.get("title") or "") + p["thumb"]) and not claimed(p)]
     if not picks:
@@ -996,7 +1051,10 @@ def state_guide(s, trials=False):
     if good:
         picks = good + [p for p in picks if p not in good]
     cover = picks[0] if picks else None
-    photo2 = picks[1] if len(picks) > 1 else None
+    leads = {ps[0]["thumb"] for ps in (hand.get("photos") or {}).values() if ps}  # kept for their own trail pages
+    photo2 = next((p for p in picks[1:] if p["thumb"] not in leads), None)
+    if hand:
+        cover = next((p for p in picks if p["thumb"] not in leads and p is not photo2), None)
     cover_uri = photo_uri(cover["thumb"], 2200, fade_top=.62, fade_bottom=.8) if cover else None
     if cover_uri: cr.add(cover, "Cover")
     p2_uri = photo_uri(photo2["thumb"], 1400, vignette=0.08) if photo2 else None
@@ -1103,7 +1161,7 @@ def state_guide(s, trials=False):
     p3 = (f'<section class="page paper inner">{runhead(name, "the lay of the land")}'
           f'<div class="mapbox">{om}</div>{legend_html(set(), route_label="Named trail")}<ol class="flist">{flist}</ol></section>')
 
-    pages = []; thumbs = []
+    pages = []; thumbs = []; own = []
     import magpages, storycover
     magpages.FONT["now"] = storycover.story(name, lst, max((x.get("max_ele") or 0 for x in lst), default=0), r.get("km") or 0)["font"]
     photo_layouts = magpages.LAYOUT_ORDERS[edition_no % len(magpages.LAYOUT_ORDERS)]
@@ -1112,8 +1170,11 @@ def state_guide(s, trials=False):
         if not t or not t.get("card"):
             continue
         c = t["card"]
-        ph = best_photo([p for p in (t.get("photos") or []) if p["thumb"] not in used_thumbs])
-        caption = None
+        free = [p for p in (t.get("photos") or []) if p["thumb"] not in used_thumbs]
+        ph = next((p for p in free if p.get("hand")), None) or best_photo(free)
+        caption = (ph or {}).get("caption")
+        if x.get("hand_text"): c["name"] = x["name"]
+        if hand.get("months"): c["best_months"] = t["best_months"] = x["best_months"]
         if not ph and c.get("start"):
             # no photo of the trail itself: a reviewed photo of a place on or near it, with its own credit
             for q in api("print_near_photos", lon=c["start"][0], lat=c["start"][1], km=8, n=6) or []:
@@ -1131,6 +1192,13 @@ def state_guide(s, trials=False):
         if not t.get("story") and c.get("start"):
             near = api("print_near_stories", lon=c["start"][0], lat=c["start"][1], km=10) or []
         pages.append(magpages.feature_page(R, i, x, t, c, name, uri, ph, caption, layout, near, 5 + i))
+        own.append([p for p in (t.get("photos") or []) if p.get("hand") and p["thumb"] not in used_thumbs][:1])
+    # a second photo of the same trail in the space under its page
+    fcss = covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS + magpages.CSS + magpages.CSS2 + magpages.CSS3 + magpages.theme_css(edition_no, magpages.FONT["now"])
+    for i, ps in enumerate(own):
+        if ps:
+            h = fill_pages([pages[i]], fcss, ps, cr, min_mm=26)[0]
+            if h != pages[i]: pages[i] = h; used_thumbs.add(ps[0]["thumb"])
 
     nf = len(pages); after = 6 + nf
     pk = magpages.picker_page(R, name, feats, lst, 6)
@@ -1224,7 +1292,9 @@ def state_guide(s, trials=False):
         ("Before you go", magpages.safety_page(R, name, safety_kind(s), r.get("country")) if safety_kind(s) else magpages.kit_page(R, name, r.get("country"))),
         ("Field notes", magpages.notes_page(R, name)),
     ]
-    extra_pages = [h for _, h in extra_spec]
+    all_css = covers.CSS + covers.CSS2 + covers.CSS4 + storycover.CSS + magpages.CSS + magpages.CSS2 + magpages.CSS3 + magpages.theme_css(edition_no, magpages.FONT["now"]) + __import__('onecover').CSS
+    left = [p for ps in [hand.get("fill") or []] + [(t.get("photos") or []) for t in trails.values() if t] for p in ps if (p.get("caption") or p.get("hand")) and p["thumb"] not in used_thumbs]
+    extra_pages = fill_pages([h for _, h in extra_spec], all_css, left, cr)
     extra_titles = [t for t, _ in extra_spec]
     extra = [(3, "From the editor"), (4, "In numbers"), (5, "The map")] + [(after + j, t) for j, t in enumerate([t for pg_, t in zip(extra_pages, extra_titles) if pg_])]
     if len(lst) > len(feats):

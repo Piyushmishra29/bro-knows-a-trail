@@ -104,7 +104,11 @@ CSS = """
 .kchip{display:inline-block;font:800 4.7pt Montserrat;letter-spacing:.1em;padding:.35mm 1.1mm;border-radius:.4mm;text-transform:uppercase;margin-right:1.1mm;vertical-align:.2mm}
 /* Hero plates */
 .wbig .cap{position:absolute;right:14mm;top:12.5mm;margin:0;font-size:5.1pt;color:#E6DCC2;background:rgba(23,19,17,.68);padding:.9mm 2mm;max-width:128mm;text-align:right}
-.wbig .txt{top:194mm}
+.wbig img.hero{height:222mm}
+.wbig .txt{top:206mm}
+.chfoot figure{margin:0;width:89mm}.chfoot figcaption{font-size:5pt;color:#6a5b4a;margin-top:.6mm}
+.stbox{margin-top:7mm}
+.wfoot.onph{z-index:3;color:#F4ECD8;border-color:rgba(244,236,216,.6)}
 .wbig h2{line-height:.95;margin:0 0 1mm;white-space:nowrap}
 .wbig .sci{margin:0 0 3.8mm}
 .wbig .cols{gap:9mm;align-items:start}
@@ -116,7 +120,9 @@ CSS = """
 /* Stories dark plate */
 .stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4.5mm;margin-top:3mm}
 .stcard{background:#221C19;border-top:.55mm solid #F2A91E;overflow:hidden}
-.stcard img{width:100%;height:56mm;object-fit:cover;display:block;background:#2f2723}
+.stgrid.rows{display:block}.stgrid.rows .stcard{display:flex;margin-bottom:4mm}.stgrid.rows .bx{flex:1;padding:6mm}.stgrid.rows .stcard b{font-size:20pt}.stgrid.rows .stcard .sci{font-size:10pt}.stgrid.rows .stcard p{font-size:9.6pt;line-height:1.5}
+.stgrid.rows img{width:104mm;flex:none}
+.stcard img{width:100%;height:62mm;object-fit:cover;display:block;background:#2f2723}
 .stcard .bx{padding:2.8mm 3.2mm}
 .stcard .sthead{display:flex;justify-content:space-between;align-items:center;gap:2mm;margin-bottom:1.2mm}
 .stcard b{display:block;font:400 12pt/1.05 Anton;text-transform:uppercase;color:#F4ECD8}
@@ -170,7 +176,19 @@ def best_months_lbl(seq):
         good = [MON_FULL[i] for i, v in enumerate(seq[:12]) if v >= 1]
     if not good or len(good) >= 11:
         return "Year-round"
+    ix = [i for i in range(12) if MON_FULL[i] in good]
+    a = next((i for i in ix if (i - 1) % 12 not in ix), ix[0])  # a season that runs over the new year reads Nov–Feb, not Jan–Dec
+    b = next((i for i in ix if (i + 1) % 12 not in ix and (i - a) % 12 + 1 == len(ix)), None)
+    if b is not None and len(good) > 1:
+        return f"{MON_FULL[a]}–{MON_FULL[b]}"
     return f"{good[0]}–{good[-1]}" if len(good) > 2 else ", ".join(good)
+
+
+def span(best):
+    """'Jan, Nov-Dec' -> 'Nov–Jan'"""
+    ix = R.maps.best_set(best); v = [2 if i in ix else 0 for i in range(12)]
+    runs = sum((i - 1) % 12 not in ix for i in ix)
+    return best_months_lbl(v) if ix and runs <= 1 else str(best or "")
 
 
 def short_name(name, maxlen=32):
@@ -296,11 +314,35 @@ def foot(title, n):
     return f'<div class="wfoot"><span>Bro Knows A Trail · Hidden sanctuaries · {safe_esc(title)}</span><span>{n}</span></div>'
 
 
+try:
+    PAGES = json.load(open(os.path.join(R.HERE, "data", "sanct_pages.json"), encoding="utf-8"))
+except (OSError, ValueError):
+    PAGES = {}
+
+
 def build(slug):
     path = os.path.join(R.HERE, "data", f"sanctuaries_{slug}.json")
     d = json.load(open(path, encoding="utf-8"))
     title = d["title"]
     url = f"{SITE_URL}/wildlife/"
+    x = PAGES.get(slug) or {}  # copy, chapters and photos chosen by hand (data/sanct_pages.json)
+    xp = x.get("photos") or {}
+    if x.get("chapters"):
+        byn = {p["num"]: p for p in d["parks"]}; d["chapters"], order = [], []
+        for ci, c in enumerate(x["chapters"]):
+            cs = [byn[n] for n in c["parks"]]; lo = [p["lon"] for p in cs]; la = [p["lat"] for p in cs]
+            px, py = max(1.2, .18 * (max(lo) - min(lo))), max(1.2, .18 * (max(la) - min(la)))
+            d["chapters"].append(dict(key=f"c{ci}", title=c["title"], kicker=c["kicker"], bbox=[min(lo) - px, min(la) - py, max(lo) + px, max(la) + py]))
+            for p in cs: p["chapter"] = f"c{ci}"; order.append(p)
+        d["photos"]["chapters"] = {f"c{i}": [q for q in (xp.get(f"a{i}"), xp.get(f"b{i}")) if q] for i in range(len(x["chapters"]))}
+        if x.get("heroes"):
+            d["photos"]["heroes"] = [dict(park_id=byn[n]["id"], photo=xp.get(f"hero{n}") or next(h["photo"] for h in d["photos"]["heroes"] if h["park_id"] == byn[n]["id"])) for n in x["heroes"]]
+        for p in order: p["note"] = (x.get("notes") or {}).get(str(p["num"]), p["note"])
+        for p in order: p["type_key"] = (x.get("types") or {}).get(str(p["num"]), p["type_key"])
+        for i, p in enumerate(order, 1): p["num"] = i
+        d["parks"] = order
+    for st, tx in zip(d.get("stories") or [], x.get("stories") or []): st["text"] = tx
+    d["deck"] = x.get("deck") or d["deck"]
     parks = d["parks"]
     by_id = {p["id"]: p for p in parks}
     chapters = d["chapters"]
@@ -349,7 +391,7 @@ def build(slug):
         toc.append((9 + i, short_name(by_id[h["park_id"]]["name"], 30)))
     toc += [
         (15, "Species spotlights"),
-        (16, "Density & flagship checklist"),
+        (16, "Longest lists and what to look for"),
         (17, "Before you visit"),
         (18, "Credits"),
     ]
@@ -358,19 +400,19 @@ def build(slug):
     # Page 2: Editor + Contents
     ed_meta = ph.get("editor")
     ed_u = take(ed_meta, 1400, f"From the editor · {title}", vignette=.08)
-    champ = max(parks, key=lambda x: x["density"])
+    champ = max(parks, key=lambda q: q["species_count"])
     p_a = (
-        f"India's headline tiger reserves draw the crowds, yet much of the country's richest wildlife "
-        f"lives inside compact sanctuaries, urban hills, river islands and forgotten wetlands. "
-        f"This field guide maps {len(parks)} lesser-known protected habitats across {d['region_label']}, "
-        f"covering a combined {d['combined_area_km2']:,.1f} km²."
+        f"The big tiger reserves draw the crowds. A lot of India's wildlife lives in smaller places: "
+        f"a hill at the edge of a city, a river island, a marsh behind a housing colony. "
+        f"This issue maps {len(parks)} of them, {d['combined_area_km2']:,.0f} km² in all."
     )
+    if x.get("editor"): p_a = x["editor"][0]
     p_b = (
-        f"At the extreme end sits {champ['name']}, packing {champ['species_count']:,} recorded species "
-        f"into {champ['area_km2']:.1f} km² — roughly {champ['density']:,} species per square kilometre. "
-        f"All species photographs are Creative Commons field observations recorded inside these exact habitats "
-        f"or neighbouring protected corridors and honestly credited on every plate."
+        f"The longest list belongs to {champ['name']}, where {champ['species_count']:,} species have been "
+        f"recorded in and around {champ['area_km2']:.1f} km². Lists like these grow with every visitor who "
+        f"writes down what they saw, so a short one often means few people have looked."
     )
+    if x.get("editor"): p_b = x["editor"][1]
     ed_body = f"<p>{magpages.dropcap(p_a)}</p><p>{safe_esc(p_b)}</p>"
     ed_cap = f"{ed_meta['common_name']} ({ed_meta['sci_name']}) · recorded in {ed_meta.get('park_name', title)}" if ed_meta else title
     ed_fig = (
@@ -422,7 +464,7 @@ def build(slug):
         f'<div class="cstats">'
         f'<div><b>{len(parks)}</b><span>sanctuaries featured</span></div>'
         f'<div><b>{d["combined_area_km2"]:,.0f} km²</b><span>combined area</span></div>'
-        f'<div><b>{d["max_density"]:,}</b><span>peak species / km²</span></div>'
+        f'<div><b>{sorted(p["area_km2"] for p in parks)[0]:.2f} km²</b><span>smallest</span></div>'
         f'<div><b>{d["max_species"]:,}</b><span>richest single list</span></div>'
         f'<div><b>{d["max_threatened"]}</b><span>most threatened taxa</span></div>'
         f'<div><b>{safe_esc(peak)}</b><span>best visiting window</span></div>'
@@ -441,9 +483,9 @@ def build(slug):
         f'<div class="gcard"><h5>When to visit</h5><p>Post-monsoon and winter months bring migratory birds, clearer visibility and cooler mornings across most reserves. Check individual state forest department notices for monsoon closures and nesting restrictions.</p></div>'
         f'<div class="gcard"><h5>Field craft &amp; permits</h5><p>Smaller reserves reward slow footwork at first light rather than long jeep circuits. Carry binoculars, neutral clothing, drinking water and a forest gate ticket where entry is regulated by state departments.</p></div>'
         f'</div>'
-        f'<div class="champbox"><h6>Biodiversity density champion</h6>'
-        f'<p>{safe_esc(champ["name"])} records {champ["species_count"]:,} species inside just '
-        f'{champ["area_km2"]:.1f} km² — an extraordinary {champ["density"]:,} documented species per square kilometre.</p></div>'
+        f'<div class="champbox"><h6>The longest list</h6>'
+        f'<p>{safe_esc(champ["name"])}: {champ["species_count"]:,} species recorded in and around '
+        f'{champ["area_km2"]:.1f} km².</p></div>'
         f'{foot(title, "3")}</section>'
     )
 
@@ -472,19 +514,32 @@ def build(slug):
         for pm in ph["chapters"].get(ch["key"]) or []:
             u = take(pm, 1100, ch["title"], vignette=.06)
             if u:
-                cap = f"{pm['common_name']} · {pm['author']}"
-                if len(cap) > 58:
-                    cap = cap[:57].rstrip(" .,-·") + "…"
+                cap = f"{pm.get('caption') or pm.get('common_name') or ''} · {R.tidy_author(pm['author'])} · {pm.get('license') or ''}"
+                if len(cap) > 100:
+                    cap = cap[:99].rstrip(" .,-·") + "…"
                 figs.append(f'<figure><img src="{u}"><figcaption>{safe_esc(cap)}</figcaption></figure>')
         cards = "".join(
             f'<div class="scard">'
             f'<h4><em>{p["num"]}</em>{safe_esc(short_name(p["name"], 32))}</h4>'
-            f'<div class="cmeta">{kind_chip(p["type_key"])}{p["area_km2"]:.1f} km² · {p["species_count"]:,} sp · {p["density"]:,}/km²</div>'
-            f'<p>{safe_esc(R.trim(p["note"], 185))}</p>'
-            f'<div class="cm">Best: {safe_esc(p["best_months"][:22])} · {p["threatened_count"]} threatened</div>'
+            f'<div class="cmeta">{kind_chip(p["type_key"])}{p["area_km2"]:.1f} km² · {p["species_count"]:,} species</div>'
+            f'<p>{safe_esc(R.trim(p["note"], 270))}</p>'
+            f'<div class="cm">Best: {safe_esc(span(p["best_months"]))} · {p["threatened_count"]} threatened</div>'
             f'</div>'
             for p in cs
         )
+        lead = xp.get(f"lead{idx}")
+        lu = take(lead, 2000, ch["title"], vignette=.08, fade_top=.55, fade_bottom=.62) if lead else None
+        if lu:  # full-width opener; the map sits among the cards
+            ch_pages.append(
+                f'<section class="page cpage"><img src="{lu}" style="position:absolute;left:0;top:0;width:210mm;height:112mm;object-fit:cover">'
+                f'<div style="position:absolute;left:14mm;right:14mm;top:82mm;color:#F4ECD8"><p class="wkick" style="color:#F4ECD8">{safe_esc(ch["kicker"])}</p>'
+                f'<h2 class="wh" style="font-size:36pt;color:#F4ECD8;margin:0">{safe_esc(ch["title"])}</h2></div>'
+                f'<p style="position:absolute;right:14mm;top:113.5mm;margin:0;font-size:5.2pt;color:#6a5b4a">{safe_esc(lead.get("caption") or "")} · {R.credit_line(lead)}</p>'
+                f'<div style="padding-top:104mm"><div style="float:left;width:62mm">{atlas_svg(cs, ch["bbox"], 62, 80, cid=f"sc{d['issue']}{pg}", max_z=8, r=2.3, fs=1.9, subset=True)}</div>'
+                f'<div class="sgrid2" style="margin-left:67mm;width:115mm;grid-template-columns:55mm 55mm;gap:3mm 5mm">{cards}</div></div>'
+                f'<div class="chfoot" style="position:absolute;left:14mm;bottom:17mm;width:182mm;display:flex;gap:4mm">{"".join(figs).replace("<img ", f'<img style="width:89mm;height:{38 if len(cs) > 6 else 58}mm;object-fit:cover;object-position:50% 75%;display:block" ')}</div>'
+                f'{foot(title, str(pg))}</section>')
+            continue
         ch_pages.append(
             f'<section class="page cpage">{W.runhead(title, ch["title"])}'
             f'<p class="wkick">{safe_esc(ch["kicker"])}</p>'
@@ -504,16 +559,15 @@ def build(slug):
         u = take(pm, 1900, p["name"], vignette=.10, fade_bottom=.68)
         disp_nm = short_name(p["name"], 28)
         h_pt = magpages.fit_pt(disp_nm.upper(), 180, 44, "anton", lines=1)
-        cap_sp = f"Featured species: {pm['common_name']} ({pm['sci_name']}) · " if pm and pm.get("common_name") else ""
+        cap_sp = pm["caption"] + " · " if pm and pm.get("caption") else f"Featured species: {pm['common_name']} ({pm['sci_name']}) · " if pm and pm.get("common_name") else ""
         dl = "".join(
             f"<div><dt>{safe_esc(k)}</dt><dd>{safe_esc(v)}</dd></div>"
             for k, v in (
                 ("Type", KIND_META.get(p["type_key"], ("Sanctuary",))[0]),
                 ("Area", f'{p["area_km2"]:.1f} km²'),
                 ("Recorded species", f'{p["species_count"]:,}'),
-                ("Density", f'{p["density"]:,} / km²'),
-                ("Threatened", f'{p["threatened_count"]} IUCN taxa'),
-                ("Best months", p["best_months"][:20]),
+                ("Threatened", f'{p["threatened_count"]} species'),
+                ("Best months", span(p["best_months"])),
             )
         )
         h_pages.append(
@@ -521,7 +575,7 @@ def build(slug):
             + f'<div class="num">{p["num"]:02d}</div>'
             + (f'<p class="cap">{safe_esc(cap_sp)}{R.credit_line(pm)}</p>' if pm else "")
             + f'<div class="txt"><h2 style="font-size:{h_pt:.0f}pt">{safe_esc(disp_nm)}</h2>'
-            f'<p class="sci">{safe_esc(d["region_label"])} · {safe_esc(title)}</p>'
+            f'<p class="sci">{safe_esc(next((c["title"] for c in chapters if c["key"] == p["chapter"]), title))}</p>'
             f'<div class="cols"><p>{safe_esc(p["note"])}</p><dl>{dl}</dl></div></div>'
             f'<div class="ft"><span>Bro Knows A Trail · Hidden sanctuaries · {safe_esc(title)}</span><span>{pg}</span></div></section>'
         )
@@ -545,38 +599,38 @@ def build(slug):
         f'<section class="page cdark">{W.runhead(title, "Species spotlights")}'
         f'<p class="wkick">Natural history · {safe_esc(d["region_label"])}</p>'
         f'<h2 class="wh">Species spotlights</h2>'
-        f'<p class="wdek">Three flagship species documented across these reserves, drawn from verified Creative Commons field observations.</p>'
-        f'<div class="stgrid">{st_cards}</div>'
+        f'<p class="wdek">Three animals recorded in these reserves.</p>'
+        f'<div class="stgrid rows">{st_cards}</div>'
         f'<div class="stbox"><h5>Why small sanctuaries matter</h5>'
-        f'<p>Compact reserves act as irreplaceable stepping stones across agricultural plains, urban edges and coastal corridors. '
-        f'Protecting even a few square kilometres of marsh, laterite plateau or native woodland preserves nesting trees, monsoon pools '
-        f'and breeding refuges that far larger parks cannot replace alone.</p></div>'
+        f'<p>A small reserve is somewhere to stop on the way: a tank between fields, a creek behind a city, a wood on a ridge. '
+        f'Even one square kilometre keeps its nesting trees and its water, '
+        f'and the bigger parks can be hundreds of kilometres away.</p></div>'
         f'{foot(title, "15")}</section>'
     )
 
     # Page 16: Density Leaderboard & Flagship Checklist
-    top_d = sorted(parks, key=lambda x: -x["density"])[:6]
-    max_d = max((x["density"] for x in top_d), default=1) or 1
+    top_d = sorted(parks, key=lambda q: -q["species_count"])[:10]
+    max_d = max((q["species_count"] for q in top_d), default=1) or 1
     drows = "".join(
         f'<div class="drow">'
         f'<span class="dn">{p["num"]}. {safe_esc(short_name(p["name"], 28))}</span>'
-        f'<div class="dbarw"><div class="dbar" style="width:{max(6.0, 100.0 * p["density"] / max_d):.1f}%"></div></div>'
-        f'<span class="dv">{p["density"]:,}/km²<small>{p["area_km2"]:.1f} km²</small></span>'
+        f'<div class="dbarw"><div class="dbar" style="width:{max(6.0, 100.0 * p["species_count"] / max_d):.1f}%"></div></div>'
+        f'<span class="dv">{p["species_count"]:,}<small>{p["area_km2"]:.1f} km²</small></span>'
         f'</div>'
         for p in top_d
     )
     chk_html = "".join(
         f'<div><span class="nm"><b>{safe_esc(c["common_name"][:24])}</b><i>{safe_esc(c["sci_name"][:22])}</i></span>'
         f'<span class="rt">{c["parks"]}p {iucn_pill(c["iucn"])}</span></div>'
-        for c in checklist[:18]
+        for c in ([q for q in checklist if q.get("group") == "Birds"] if slug.startswith("bird") else checklist)[:18]
     )
     p16 = (
-        f'<section class="page cpage">{W.runhead(title, "Density & checklist")}'
-        f'<h2 class="wh">Density &amp; flagship checklist</h2>'
-        f'<p class="wdek">Highest recorded species richness per square kilometre in this edition, alongside 18 key species to look for in the field.</p>'
-        f'<p class="wkick">Top 6 sanctuaries by species per km²</p>'
+        f'<section class="page cpage">{W.runhead(title, "Lists")}'
+        f'<h2 class="wh">Longest lists</h2>'
+        f'<p class="wdek">Where the most species have been recorded, and some to look for. A long list usually means many visitors as well as many species.</p>'
+        f'<p class="wkick">Species recorded in and around each reserve</p>'
         f'<div class="dboard">{drows}</div>'
-        f'<p class="wkick" style="margin-top:5mm">Flagship species checklist (number of parks recorded)</p>'
+        f'<p class="wkick" style="margin-top:5mm">What to look for, and how many of these reserves have it</p>'
         f'<div class="spchk">{chk_html}</div>'
         f'{foot(title, "16")}</section>'
     )
@@ -599,7 +653,7 @@ def build(slug):
     p17 = (
         f'<section class="page cpage">{W.runhead(title, "Before you visit")}'
         f'<h2 class="wh">Before you visit</h2>'
-        f'<p class="wdek">Small reserves run on tight conservation margins. Low-impact visits help keep fragile habitats open and thriving for everyone.</p>'
+        f'<p class="wdek">Small places feel every visitor. A few habits make a difference.</p>'
         f'<div class="wrules">{rl}</div>'
         f'<div class="wsos">{sos_html}</div>'
         f'{foot(title, "17")}</section>'
@@ -613,8 +667,8 @@ def build(slug):
         f'<section class="flow wcred">{W.runhead(title, "Credits")}'
         f'<h2 class="wh">Credits</h2>{cr.html()}'
         f'<h3>Data &amp; cartography</h3>'
-        f'<p>Protected area boundaries, species counts and threatened taxa compiled from Bro Knows A Trail database, OpenStreetMap © contributors (ODbL) '
-        f'and iNaturalist research-grade observations (Creative Commons licences credited individually above). '
+        f'<p>Boundaries and places: OpenStreetMap © contributors (ODbL) '
+        f'and species lists from iNaturalist observations. '
         f'Shaded relief terrain: Mapzen terrain tiles on AWS Open Data (SRTM, GMTED). Titles set in Anton, DM Serif Display and Montserrat (SIL Open Font License).</p>'
         f'</section>'
     )
@@ -632,6 +686,12 @@ def build(slug):
     )
 
     css = (storycover.CSS + W.CSS + CSS + __import__('onecover').CSS).replace("APPDIR", R.HERE).replace("PAPERURI", R.film.paper_uri(R.CACHE))
+    fills = [xp[k] for k in sorted(xp) if k.startswith("fill")]
+    kids = [p2, p3, p15, p16, p17] if fills else None
+    if kids:
+        done = R.fill_pages([p2, p3, p16, p17], magpages.CSS3 + css, fills, cr, min_mm=45)
+        p2, p3, p16, p17 = [h.replace('class="wfoot"', 'class="wfoot onph"') if h != o else h for h, o in zip(done, (p2, p3, p16, p17))]
+        p18 = re.sub(r"(<h2 class=\"wh\">Credits</h2>).*?(<h3>Data)", lambda m: m[1] + cr.html() + m[2], p18, flags=re.S)
     html = R.page_doc(
         f"{title} · Hidden sanctuaries",
         p1 + p2 + p3 + p4 + "".join(ch_pages) + "".join(h_pages) + p15 + p16 + p17 + p18 + back,

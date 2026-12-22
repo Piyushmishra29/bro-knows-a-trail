@@ -1,0 +1,451 @@
+"""The inside pages of every themed book (editions, obsessions, wave2, wave3, india54): one builder, six looks.
+
+    python -I /app/themed.py <slug> > <slug>.pdf
+
+Covers still come from each family's own module (or onecover). What changed from the old shared template (#167):
+  - six chapter layouts and three plate layouts; the six volumes of a series never share a look
+  - wildlife from data/themed_wildlife.json (recorded in parks beside the book's own routes)
+  - photos, titles and captions from data/themed_pages.json where a person has checked them; a photo is always captioned as what it shows
+  - route notes from the trail's own record (nearest village, days, months, water), not a restated table row
+"""
+import html, importlib, json, math, os, re, sys
+
+from PIL import Image
+
+sys.path.insert(0, "/app")
+import render as R
+import magpages, onecover, storycover
+import wild as W
+import maps
+from maps import View
+
+FAMS = (("editions", "ed_"), ("obsessions", "obs_"), ("wave2", "wave2_"), ("wave3", "wave3_"), ("india54", "india54_"))
+CREAM, INK, PAPER = "#F4ECD8", "#241C1A", "#EFE6D2"
+MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+COLS = ["#B3242B", "#27708E", "#C8772B", "#3E6B48", "#6B3A5B", "#241C1A"]
+# accent, second colour, headline face, the two chapter layouts, plate layouts
+LOOKS = [
+    ("#B3242B", "#F2A91E", "anton", ("lead", "strip"), ("full", "split")),
+    ("#1F6F6A", "#E9B44C", "serif", ("column", "mapfirst"), ("split", "framed")),
+    ("#C8572B", "#F0D27A", "wide", ("inset", "mosaic"), ("full", "framed")),
+    ("#3E4129", "#E0A43A", "anton", ("mapfirst", "lead"), ("framed", "full")),
+    ("#8C2F39", "#E8BE7A", "serif", ("mosaic", "column"), ("split", "full")),
+    ("#27506E", "#E9C46A", "anton", ("strip", "inset"), ("framed", "split")),
+]
+FACE = {"anton": "400 {}pt/{} Anton", "serif": "400 {}pt/{} DMSerif", "wide": "900 {}pt/{} Montserrat"}
+E = lambda s: maps.esc(html.unescape(str(s or "")))
+
+
+def load(name):
+    try:
+        return json.load(open(os.path.join(R.HERE, "data", name), encoding="utf-8"))
+    except OSError:
+        return {}
+
+
+def find(slug):
+    for f, p in FAMS:
+        m = load(f"{f}_meta.json")
+        if slug in m:
+            return f, p, m[slug], list(m)
+    raise SystemExit(f"unknown book {slug}")
+
+
+# ---------- words ----------
+NUM = "no one two three four five six seven eight nine ten eleven twelve".split()
+nw = lambda n: NUM[n] if n < len(NUM) else f"{n:,}"
+clean = lambda n: R.clean_name(re.sub(r"^\s*EST\s*\d+\s*:\s*", "", n or "")) or n
+
+
+def route_note(c, i):
+    """Two short sentences a walker can use, from the trail's own record."""
+    bits, h = [], c.get("est_hours") or 0
+    town, km = c.get("nearest_town"), c.get("nearest_town_km")
+    if town and re.search(r"[A-Za-z]{3}", town) and town.lower() != "hamlet" and km is not None and km < 25:
+        bits.append((f"Passes {town}." if km < .6 else f"{town} is the nearest settlement, {km:.0f} km off." if km >= 1.5 else f"Runs close by {town}."))
+    if h:
+        days = math.ceil(h / 7)
+        t = (f"about {max(1, round(h))} hour{'s' if round(h) > 1 else ''}" if h < 7.5 else f"{nw(days)} days")
+        mo = c.get("best_months")
+        if mo and not re.search(r"\d", mo) and len(mo) < 24:
+            mo = mo.replace("–", " to ").replace(",", " and")
+            bits.append([f"Allow {t}; best in {mo}.", f"Best in {mo}. Allow {t}."][i % 2])
+        else:
+            bits.append(f"Allow {t}.")
+    w, v, k = c.get("water_count") or 0, c.get("viewpoint_count") or 0, c.get("camp_count") or 0
+    if w and v: bits.append(f"{nw(w).capitalize()} water point{'s' * (w > 1)} and {nw(v)} viewpoint{'s' * (v > 1)} are mapped along it.")
+    elif w: bits.append(f"{nw(w).capitalize()} water point{'s are' if w > 1 else ' is'} mapped along it.")
+    elif not w and h > 3: bits.append("No water is mapped on the line, so carry it all.")
+    if k and len(bits) < 3: bits.append(f"{nw(k).capitalize()} camping spot{'s' * (k > 1)} mapped.")
+    return " ".join(bits)
+
+
+def facts_line(t):
+    s = f'{t["length_km"]:.1f} km'
+    if t.get("gain_m"): s += f' · {t["gain_m"]:,} m up'
+    if t.get("max_ele"): s += f' · high point {t["max_ele"]:,} m'
+    return s
+
+
+# ---------- geography ----------
+def mid(t):
+    c = t.get("geojson"); c = c.get("coordinates") if isinstance(c, dict) else c
+    while c and isinstance(c[0], list) and isinstance(c[0][0], list): c = c[len(c) // 2]
+    return tuple(c[len(c) // 2][:2]) if c else None
+
+
+def bbox_of(ts, pins=()):
+    xs, ys = [p[0] for p in pins], [p[1] for p in pins]
+    def walk(c):
+        if c and isinstance(c[0], (int, float)): xs.append(c[0]); ys.append(c[1])
+        else:
+            for q in c: walk(q)
+    for t in ts:
+        g = t.get("geojson"); g = g.get("coordinates") if isinstance(g, dict) else g
+        if g: walk(g)
+    if not xs: return None
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    m = max(.02, .06 * max(x1 - x0, y1 - y0))
+    return [x0 - m, y0 - m, x1 + m, y1 + m]
+
+
+def chapters_by_place(trails, places, k=4, per=6):
+    """Split the routes into k groups that sit together on the ground, so a chapter's map, routes and title agree."""
+    items = [dict(kind="t", t=t, p=mid(t)) for t in trails if mid(t)]
+    items += [dict(kind="p", t=p, p=(p["lon"], p["lat"])) for p in places if p.get("lon") is not None and not re.match(r"unnamed|\W*$", p.get("name") or "unnamed", re.I)]
+    seen, u = set(), []
+    for it in items:
+        n = (it["t"].get("name") or "").lower()
+        if n not in seen: seen.add(n); u.append(it)
+    items = u
+    if not items: return []
+    f = math.cos(math.radians(sum(i["p"][1] for i in items) / len(items)))
+    D = lambda a, b: ((a[0] - b[0]) * f) ** 2 + (a[1] - b[1]) ** 2
+    k = min(k, len(items)); cs = [items[0]["p"]]
+    while len(cs) < k: cs.append(max((i["p"] for i in items), key=lambda p: min(D(p, c) for c in cs)))
+    cap = max(per, -(-len(items) // k))
+    for _ in range(12):
+        g = [[] for _ in cs]
+        for it in sorted(items, key=lambda i: min(D(i["p"], c) for c in cs)):
+            for j in sorted(range(k), key=lambda j: D(it["p"], cs[j])):
+                if len(g[j]) < cap: g[j].append(it); break
+        cs = [(sum(i["p"][0] for i in q) / len(q), sum(i["p"][1] for i in q) / len(q)) if q else c for q, c in zip(g, cs)]
+    g = [sorted(q, key=lambda i: (i["kind"] == "p", -(i["t"].get("length_km") or 0)))[:per] for q in g if q]
+    return sorted(g, key=lambda q: -sum(i["p"][1] for i in q) / len(q))  # north to south
+
+
+def chapter_name(q, info, used):
+    n = {}
+    for i in q:
+        c = info.get(i["t"].get("id")) if i["kind"] == "t" else None
+        for w, name in ((3, i["t"]["name"] if i["kind"] == "p" else None), (2, (c or {}).get("nearest_town"))):
+            if name and re.fullmatch(r"[A-Za-zÀ-ÿ' .-]{4,22}", name) and not re.search(r"unnamed|hamlet|wasti|point\b", name, re.I): n[name] = n.get(name, 0) + w
+    for name in sorted(n, key=lambda x: -n[x]):
+        if name not in used: used.add(name); return f"Around {name}"
+    return "More to walk"
+
+
+# ---------- the book ----------
+class Book:
+    def __init__(self, slug):
+        self.slug = slug
+        self.fam, pre, self.m, order = find(slug)
+        self.d = load(f"{pre}{slug}.json")
+        self.x = load("themed_pages.json").get(slug, {})  # hand-checked photos, titles and copy
+        sib = [s for s in order]
+        v = int(re.sub(r"\D", "", str(self.m.get("vol") or self.m.get("no") or sib.index(slug) + 1)) or 1)
+        self.look = LOOKS[self.x.get("look", (v - 1 + sum(map(ord, str(self.m.get("series") or self.m.get("shelf") or "")))) % len(LOOKS))]
+        self.acc, self.acc2, self.face, self.chl, self.pll = self.look
+        self.cr = R.Credits(); self.short, self.title = self.m["short"], self.m["title"]
+        self.url = f"{R.SITE}{self.m['url_path']}"
+        ids = [t["id"] for t in self.d["trails"] if t.get("id")]
+        self.info = {}
+        for i in ids:
+            t = R.api("trail", tid=i) or {}
+            c = dict(t.get("card") or {}); c.update({k: v for k, v in t.items() if k not in ("card", "photos", "geojson", "profile")})
+            self.info[i] = c
+        self.n = 1
+
+    def ph(self, slot):
+        o = (self.x.get("photos") or {})
+        return o[slot] if slot in o else self.d["photos"].get(slot)
+
+    def img(self, slot, where, px=1900, **kw):
+        p = self.ph(slot)
+        if not p: return None, None
+        if p.get("local_file"):
+            im = Image.open(os.path.join(R.HERE, "data", p["local_file"])).convert("RGB")
+        else:
+            im = R.photo_img(p["thumb"], px)
+        if im is None:
+            sys.stderr.write(f"[WARN] photo missing: {self.slug} {slot}\n"); return None, None
+        im.thumbnail((px, px), Image.Resampling.LANCZOS)
+        c = dict(p); c["title"] = p.get("file_title") or p.get("title")
+        self.cr.add(c, where)
+        return R.film.to_uri(R.film.grade(im, **kw)), p
+
+    def cap(self, p):
+        return f'{E(self.name(p))}<i>{E(R.tidy_author(p.get("author")))} · {E(p.get("license"))}</i>' if p else ""
+
+    def name(self, p):
+        t = p.get("caption") or re.sub(r"\.(jpe?g|png)$", "", re.sub(r"^File:", "", p.get("title") or p.get("file_title") or ""), flags=re.I)
+        return R.tidy_title(re.sub(r"[_]+", " ", t))[:70]
+
+    def h(self, text, w, pt, tag="h2", lines=2, style=""):
+        s = magpages.fit_pt(text if self.face == "serif" else text.upper(), w, pt * (.6 if self.face == "wide" else 1), self.face, lines=lines)
+        return f'<{tag} class="th" style="font-size:{s:.1f}pt;{style}">{E(text)}</{tag}>'
+
+    def page(self, body, cls="", run=None, dark=False):
+        self.n += 1
+        rh = f'<div class="trun"><span>{E(self.short)}</span><span>{E(run)}</span></div>' if run else ""
+        return (f'<section class="page tp {cls}{" dk" if dark else ""}">{rh}{body}'
+                f'<div class="tft"><span>Bro Knows A Trail · {E(self.title)}</span><b>{self.n}</b></div></section>')
+
+    def map(self, ts, pins, w, h, bbox=None, cid="m", labels=False):
+        b = bbox or bbox_of(ts, [p[1:3] for p in pins]) or self.d["atlas_bbox"]
+        v = View(b, w, h, pad=.05); lay = ""
+        for i, t in enumerate(ts):
+            if t.get("geojson"): lay += R.route_layer(v, t["geojson"], color=COLS[i % len(COLS)], width=1.0, casing=1.7)
+        placed = []
+        for num, lon, lat, col in pins:
+            x, y = v.pt(lon, lat)
+            if not (2 <= x <= w - 2 and 2 <= y <= h - 2): continue
+            for _ in range(8):  # nudge numbers off each other
+                hit = next(((a, b_) for a, b_ in placed if (a - x) ** 2 + (b_ - y) ** 2 < 23), None)
+                if not hit: break
+                dx, dy = (x - hit[0]) or .7, (y - hit[1]) or .7; q = 4.9 / math.hypot(dx, dy); x, y = hit[0] + dx * q, hit[1] + dy * q
+            x, y = min(max(x, 3), w - 3), min(max(y, 3), h - 3); placed.append((x, y))
+            lay += (f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2.5" fill="{col}" stroke="{CREAM}" stroke-width=".45"/>'
+                    f'<text x="{x:.2f}" y="{y + .85:.2f}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="2.2" fill="{CREAM}">{num}</text>')
+        return maps.map_svg(v, px_per_mm=6, exag=2.0, contours=True, parks=[], layers=lay, cid=cid, max_z=11)
+
+    # ---- chapter layouts ----
+    def chapter(self, i, q, title, dek, kind, start):
+        a, pa = self.img(f"ch{i + 1}_a", title, 2000 if kind in ("lead", "inset", "column") else 1500, vignette=.06, fade_bottom=.45 if kind == "lead" else 0)
+        b, pb = self.img(f"ch{i + 1}_b", title, 1500, vignette=.06) if kind in ("strip", "mapfirst", "mosaic") else (None, None)
+        if not a: kind = "mapfirst"
+        if kind == "mapfirst" and not b: b, pb = a, pa
+        ts = [x["t"] for x in q if x["kind"] == "t"]
+        pins = [(start + j, x["p"][0], x["p"][1], COLS[j % len(COLS)] if x["kind"] == "t" else INK) for j, x in enumerate(q)]
+        def card(j, x):
+            t = x["t"]
+            if x["kind"] == "t":
+                f, n = facts_line(t), route_note(self.info.get(t["id"]) or {}, j)
+            else:
+                f = " · ".join(z for z in ((f'{t["ele_m"]:,} m' if t.get("ele_m") else ""), t["kind"].split("/")[0].strip().replace("_", " ")) if z)
+                n = R.trim(magpages.commas(t["story"]), 150) if t.get("story") else ""
+            return f'<div class="rt"><h4><em style="background:{pins[j][3]}">{start + j}</em>{E(clean(t["name"]))}</h4><p class="f">{E(f)}</p>' + (f'<p>{E(n)}</p>' if n else "") + '</div>'
+        cards = [card(j, x) for j, x in enumerate(q)]
+        cid = f"c{i}"; k = f'<p class="tk">Part {nw(i + 1)}</p>'; dk = f'<p class="td">{E(dek)}</p>' if dek else ""
+        fig = lambda u, p, c: f'<figure class="{c}"><img src="{u}"><figcaption>{self.cap(p)}</figcaption></figure>' if u else ""
+        if kind == "lead":
+            need = 13 * ((len(q) + 1) // 2) + 13 * ((sum(x["kind"] == "t" or bool(x["t"].get("story")) for x in q) + 1) // 2)
+            H = min(max(297 - 30 - max(need, 74), 142), 184)  # few cards: a taller photo, not a blank foot
+            body = (f'<img class="ab" style="top:0;left:0;width:210mm;height:{H}mm" src="{a}"><div class="ab onp" style="left:13mm;right:13mm;bottom:{301 - H}mm">{k}{self.h(title, 180, 54)}</div>'
+                    f'<p class="ab cr" style="top:{H + 1.5}mm;right:13mm">{self.cap(pa)}</p><div class="ab" style="left:13mm;top:{H + 9}mm;width:70mm">{dk}{self.map(ts, pins, 70, 250 - H if not dek else 236 - H, cid=cid)}</div>'
+                    f'<div class="ab g2" style="left:89mm;right:13mm;top:{H + 9}mm">{"".join(cards)}</div>')
+            return self.page(body)
+        if kind == "column":
+            body = (f'<img class="ab" style="top:0;left:0;width:80mm;height:297mm" src="{a}"><p class="ab cr vb" style="left:5mm;bottom:5mm;width:70mm">{self.cap(pa)}</p>'
+                    f'<div class="ab" style="left:88mm;right:13mm;top:14mm">{k}{self.h(title, 108, 40)}{dk}{self.map(ts, pins, 109, 78, cid=cid)}<div class="g1">{"".join(cards)}</div></div>')
+            return self.page(body, "rightft")
+        if kind == "strip":
+            body = (f'<div class="hd">{k}{self.h(title, 184, 46)}{dk}</div><div class="two">{fig(a, pa, "h82")}{fig(b, pb, "h82")}</div>'
+                    f'<div class="g3" style="margin-top:5mm">{"".join(cards)}</div><div class="ab" style="left:0;bottom:16mm;width:210mm;height:78mm">{self.map(ts, pins, 210, 78, cid=cid)}</div>')
+            return self.page(body, run=title)
+        if kind == "mapfirst":
+            body = (f'<div class="ab" style="left:0;top:0;width:210mm;height:112mm">{self.map(ts, pins, 210, 112, cid=cid)}</div>'
+                    f'<div class="ab" style="left:13mm;right:13mm;top:117mm">{k}{self.h(title, 184, 44, lines=1)}{dk}<div class="g3">{"".join(cards)}</div></div>'
+                    + (f'<img class="ab" style="left:0;bottom:0;width:210mm;height:76mm" src="{b}"><p class="ab cr vb" style="right:13mm;bottom:15mm">{self.cap(pb)}</p>' if b else ""))
+            return self.page(body, "onph")
+        if kind == "inset":
+            body = (f'<img class="ab" style="top:0;left:0;width:210mm;height:297mm" src="{a}"><p class="ab cr vb" style="right:12mm;top:10mm">{self.cap(pa)}</p>'
+                    f'<div class="ab panel" style="left:12mm;right:12mm;bottom:17mm">{k}{self.h(title, 170, 40, lines=1)}{dk}<div class="pin"><div>{self.map(ts, pins, 62, 92, cid=cid)}</div><div class="g2">{"".join(cards)}</div></div></div>')
+            return self.page(body, "onph")
+        body = (f'<div class="ab" style="left:13mm;top:14mm;width:66mm">{k}{self.h(title, 64, 38, lines=3)}{dk}{fig(b, pb, "h58")}</div>'  # mosaic
+                f'<figure class="ab" style="right:0;top:0;width:124mm"><img style="width:124mm;height:150mm" src="{a}"><figcaption>{self.cap(pa)}</figcaption></figure>'
+                f'<div class="ab" style="left:13mm;right:13mm;top:161mm;display:flex;gap:6mm"><div style="flex:none;width:60mm">{self.map(ts, pins, 60, 114, cid=cid)}</div><div class="g2" style="flex:1">{"".join(cards)}</div></div>')
+        return self.page(body)
+
+    # ---- plates ----
+    def plate(self, i, kind):
+        slot = f"hero_{i + 1}"; p = self.ph(slot)
+        if not p: return ""
+        t = (self.x.get("plates") or [{}] * 4)[i] if len(self.x.get("plates") or []) > i else {}
+        title, text = t.get("title") or self.name(p), t.get("text") or ""
+        full = kind == "full"
+        u, p = self.img(slot, title, 2300, vignette=.1, fade_bottom=.75 if full else 0)
+        if not u: return ""
+        tx = f'<p class="pt">{E(text)}</p>' if text else ""
+        if full:
+            return self.page(f'<img class="ab" style="top:0;left:0;width:210mm;height:297mm" src="{u}"><div class="ab onp" style="left:13mm;right:13mm;bottom:20mm">{self.h(title, 182, 50)}{tx}<p class="cr">{self.cr_(p)}</p></div>', "onph")
+        if kind == "split":
+            return self.page(f'<img class="ab" style="top:0;left:0;width:210mm;height:216mm" src="{u}"><div class="ab" style="left:13mm;right:13mm;top:223mm">{self.h(title, 184, 42, lines=1)}{tx}<p class="cr">{self.cr_(p)}</p></div>')
+        return self.page(f'<img class="ab" style="top:14mm;left:13mm;width:184mm;height:206mm" src="{u}"><div class="ab" style="left:13mm;right:13mm;top:226mm;text-align:center">{self.h(title, 184, 38, lines=1)}{tx}<p class="cr">{self.cr_(p)}</p></div>')
+
+    cr_ = lambda self, p: R.credit_line({**p, "title": p.get("title") or ""})
+
+    def cover(self):
+        import importlib
+        m, mod = self.m, importlib.import_module(self.fam)
+        pm = self.d["photos"].get("cover"); u = im = lp = None
+        if pm:
+            lp = os.path.join(R.HERE, "data", pm["local_file"]); im = Image.open(lp).convert("RGB"); im.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
+        lines = [(c[:24], f"p. {5 + i}") for i, c in enumerate(self.ch_titles[:3])]
+        oph = onecover.PHOTOS.get(self.slug) if onecover.has(self.slug) else None
+        if oph:
+            same = pm and oph.get("thumb") in (pm.get("thumb"), f"/app/data/{pm.get('local_file')}")
+            self.cr.add({**pm, "title": pm.get("file_title") or pm.get("title")} if same else oph, f"Cover · {self.short}")
+            strap = f'{m["series"]} · Vol. {m["vol"]}' if m.get("series") else m.get("kicker", "").split(" · ")[0] + f' · No. {m["no"]}'
+            return onecover.cover(R, self.slug, dict(thumb=oph["thumb"], credit=mod.safe_esc(mod.photo_credit_str(pm)) if same else R.credit_line(oph), url=self.url,
+                                                     foot="Free edition", strap=strap, region=m["short"], lines=lines))
+        if pm: self.cr.add({**pm, "title": pm.get("file_title") or pm.get("title")}, f"Cover · {self.short}")
+        m2 = {**m, "chapters": [[c, ""] for c in self.ch_titles]}
+        if self.fam == "editions": return mod.render_cover(m2, R.film.to_uri(R.film.grade(im, vignette=.05)), pm)
+        if self.fam == "obsessions": return mod.adaptive_cover(m2, self.slug, R.film.to_uri(R.film.grade(im, vignette=.14, fade_top=.70, fade_bottom=.82)), im, pm, self.url)
+        return mod.render_cover(m2, self.slug, lp, im, pm, self.url)
+
+    def build(self):
+        m, d, x = self.m, self.d, self.x
+        trails, places = d["trails"], d["places"]
+        qs = chapters_by_place(trails, places); used = set()
+        ct = x.get("chapters") or []
+        self.ch_titles = [(ct[i].get("title") if i < len(ct) else None) or chapter_name(q, self.info, used) for i, q in enumerate(qs)]
+        p1 = self.cover()
+        n_routes = len(trails); km = sum(t.get("length_km") or 0 for t in trails)
+        plates = [i for i in range(4) if self.ph(f"hero_{i + 1}")]
+        toc = [(3, "The region in numbers"), (4, "The map")] + [(5 + i, c) for i, c in enumerate(self.ch_titles)]
+        pg = 5 + len(qs)
+        for i in plates:
+            t = (x.get("plates") or [])[i] if len(x.get("plates") or []) > i else {}
+            toc.append((pg, t.get("title") or self.name(self.ph(f"hero_{i + 1}")))); pg += 1
+        toc += [(pg, "Ups and downs"), (pg + 1, "Wildlife"), (pg + 2, "Trips and field notes"), (pg + 3, "Before you go"), (pg + 4, "Credits")]
+        tl = "".join(f"<li><b>{a}</b><span>{E(b)}</span></li>" for a, b in toc)
+
+        # 2: editor's page
+        u, p = self.img("editor", "From the editor", 1700, vignette=.08)
+        e1, e2 = x.get("editor") or (R.trim(m["deck"], 200) + ".", f"This issue maps {n_routes} routes, {km:,.0f} km in all, and groups them by where they are, so each part of the book works as a trip. The wildlife pages list only animals recorded in reserves close to these trails.")
+        head = x.get("ed_h") or m["ed_h"]
+        p2 = self.page(f'<img class="ab" style="top:0;right:0;width:92mm;height:200mm" src="{u}"><p class="ab cr" style="top:201.5mm;right:13mm;width:75mm">{self.cap(p)}</p>'
+                       f'<div class="ab" style="left:13mm;top:20mm;width:96mm"><p class="tk">From the editor</p>{self.h(head, 94, 40, lines=4)}<div class="ed"><p>{magpages.dropcap(e1) if len(e1) >= 160 else E(e1)}</p><p>{E(e2)}</p></div></div>'
+                       f'<div class="ab" style="left:13mm;right:13mm;top:212mm"><p class="tk">In this issue</p><ol class="toc">{tl}</ol></div>')
+
+        # 3: numbers, seasons and every route on one chart
+        ts = sorted([t for t in trails if t.get("gain_m") and t.get("length_km")], key=lambda t: -t["length_km"])
+        kp = [k for k in m["kpis"] if not re.search(r"100\s*%|safe|verified|free", " ".join(k), re.I)][:3]
+        ks = [(f"{n_routes}", "routes mapped"), (f"{km:,.0f} km", "in all"), (f'{max((t.get("max_ele") or 0) for t in trails):,} m' if trails else "", "highest point")] + [tuple(k) for k in kp]
+        ks = "".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a, b in ks if a)
+        se = "".join(f'<div class="s{v}"><b>{mo}</b><span>{("quiet", "good", "best")[v]}</span></div>' for mo, v in zip(MON, m["seasons"]))
+        mx = max([t["length_km"] for t in ts] or [1]); mg = max([t["gain_m"] for t in ts] or [1])
+        rows = ts[:16]
+        bars = "".join(f'<div class="br"><span>{E(clean(t["name"]))}</span><i><u style="width:{max(1, 100 * t["length_km"] / mx):.1f}%"></u></i><b>{t["length_km"]:.0f} km</b><i><u class="g" style="width:{max(1, 100 * t["gain_m"] / mg):.1f}%"></u></i><b>{t["gain_m"]:,} m</b></div>' for t in rows)
+        rh = min(11.5, 150 / max(6, len(rows)))
+        p3 = self.page(f'{self.h(self.short + " in numbers", 184, 46, lines=1)}<div class="ks">{ks}</div><p class="tk">When to go</p><div class="se">{se}</div>'
+                       f'<p class="tk" style="margin-top:7mm">Every route, longest first</p><div class="brh"><span></span><span>distance</span><span>climb</span></div><div style="--r:0" class="bars">{bars.replace(chr(60) + "div class=" + chr(34) + "br" + chr(34), f"<div class={chr(34)}br{chr(34)} style={chr(34)}height:{rh:.1f}mm{chr(34)}")}</div>', run="In numbers")
+
+        # 4: the map, with the same numbers the chapters use
+        pins, key, n0, starts = [], "", 1, []
+        for q in qs:
+            starts.append(n0)
+            for j, it in enumerate(q):
+                pins.append((n0 + j, it["p"][0], it["p"][1], self.acc if it["kind"] == "t" else INK)); key += f'<div><b>{n0 + j}</b><span>{E(clean(it["t"]["name"]))}</span></div>'
+            n0 += len(q)
+        p4 = self.page(f'<div class="ab" style="left:0;top:0">{self.map([i["t"] for q in qs for i in q if i["kind"] == "t"], pins, 210, 214, cid="atl")}</div>'
+                       f'<div class="ab" style="left:13mm;right:13mm;top:219mm"><div class="mh">{self.h("The map", 60, 30, lines=1)}<p class="td">Red numbers are routes, black ones are places. The numbers match the chapters.</p></div><div class="key">{key}</div></div>')
+
+        ch = "".join(self.chapter(i, q, self.ch_titles[i], (ct[i].get("dek") if i < len(ct) else "") or "", self.chl[i % 2], starts[i]) for i, q in enumerate(qs))
+        pl = "".join(self.plate(i, self.pll[j % 2]) for j, i in enumerate(plates))
+
+        # profiles: as many as fill the page
+        pf = [t for t in ts if len(t.get("profile") or []) >= 4][:6]
+        mod = importlib.import_module(self.fam); hh = min(44, 214 / max(4, len(pf)) - 9)
+        ps = "".join(f'<div class="pf"><div><b>{E(clean(t["name"]))}</b><span>{E(facts_line(t))}</span></div>{mod.elev_ribbon_svg(t, 184, hh, accent=COLS[i % 5])}</div>' for i, t in enumerate(pf))
+        p5 = self.page(f'{self.h("Ups and downs", 184, 46, lines=1)}<p class="td">The climbs on the longer routes, drawn to fit the page. Check the height scale on the left before you compare two of them.</p>{ps}', run="Profiles")
+
+        # wildlife
+        wl = (load("themed_wildlife.json").get(self.slug) or {}).get("species") or []
+        cards = ""
+        for s in wl[:6]:
+            ph = dict(thumb=s["u"], title=f'{s["c"]} ({s["s"]})', author=s["author"], license=s["lic"], source="iNaturalist", page=s.get("inat") or "")
+            iu = R.photo_uri(s["u"], 1300, vignette=.06)
+            if not iu: sys.stderr.write(f"[WARN] wildlife photo: {self.slug} {s['c']}\n"); continue
+            self.cr.add(ph, f"Wildlife · {s['c']}")
+            park = re.sub(r"\s*\(?(ESZ|proposed)\)?|\s*\((?:north|south)\)", "", s.get("park") or "", flags=re.I).replace("WLS", "Wildlife Sanctuary").replace("NP", "National Park").strip(" ()")
+            st = {"CR": "critically endangered", "EN": "endangered", "VU": "vulnerable", "NT": "near threatened"}.get(s.get("i") or "")
+            n = (f"Recorded in {park}" + (f", {s['pn']:,} sightings." if s["pn"] > 4 else ".")) if park else "Lives in the country this book covers."
+            if st: n += f" Listed as {st}."
+            hb = (s.get("h") or "").split(",")[0].strip()
+            if hb and len(hb) < 40: n += f" Look in {hb.lower()}."
+            cards += f'<div><img src="{iu}"><h4>{E(s["c"])}</h4><i>{E(s["s"])}</i><p>{E(n)}</p></div>'
+        p6 = self.page(f'{self.h("Who lives here", 184, 46, lines=1)}<p class="td">Six animals recorded near the routes in this issue. Sightings are from iNaturalist.</p><div class="wl">{cards}</div>', run="Wildlife", dark=True)
+
+        # trips + notes on one page
+        it = "".join(f'<div class="tc"><span>{E(a)}</span><h4>{E(b)}</h4><p>{E(c)}</p><u>{E(t)}</u></div>' for a, b, c, t in (x.get("itins") or m["itins"]))
+        cu = "".join(f'<div class="nt"><h4>{E(a)}</h4><p>{E(b)}</p></div>' for a, b in (x.get("culture") or m["culture"]))
+        nu, np_ = self.img("notes", "Field notes", 1700, vignette=.08) if self.ph("notes") else (self.img("ch2_b", "Field notes", 1700, vignette=.08) if self.chl[1] not in ("strip", "mapfirst", "mosaic") else (None, None))
+        p7 = self.page(f'{self.h("Trips worth taking", 184, 44, lines=1)}<div class="g2 tr">{it}</div>' + (f'<figure class="wide"><img src="{nu}"><figcaption>{self.cap(np_)}</figcaption></figure>' if nu else "")
+                       + f'<p class="tk" style="margin-top:6mm">Field notes</p><div class="g2 nts{"" if nu else " big"}">{cu}</div>', run="Trips and field notes")
+
+        # before you go
+        gu, gp = self.img("go", "Before you go", 1900, vignette=.08) if self.ph("go") else (self.img("ch4_b", "Before you go", 1900, vignette=.08) if self.chl[1] not in ("strip", "mapfirst", "mosaic") or len(qs) < 4 else (None, None))
+        rl = "".join(f"<div><h4>{E(a)}</h4><p>{E(b)}</p></div>" for a, b in (x.get("rules") or m["rules"]))
+        so = "".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a, b in m["sos"])
+        pk = f'<div class="nt" style="margin-top:7mm"><h4>{E(m["champ_h"])}</h4><p>{E(m["champ_p"])}</p></div>'
+        p8 = self.page((f'<img class="ab" style="top:0;left:0;width:210mm;height:108mm" src="{gu}"><p class="ab cr" style="top:109.5mm;right:13mm">{self.cap(gp)}</p><div style="height:104mm"></div>' if gu else "")
+                       + f'{self.h("Before you go", 184, 44, lines=1)}<div class="g2 rl{"" if gu else " big"}">{rl}</div><div class="so">{so}</div>' + (pk if not gu else ""), "nohd" if gu else "", run=None if gu else "Before you go")
+
+        bu, bp = self.img("back", "Back cover", 2000, vignette=.1, fade_top=.6, fade_bottom=.5)
+        cred = (f'<section class="flow wcred"><h2 class="th" style="font-size:30pt">Credits</h2>{self.cr.html()}<h3>Data and maps</h3><p>Trails and places: OpenStreetMap contributors (ODbL), as mapped on Bro Knows A Trail. '
+                f'Wildlife records: iNaturalist. Relief: Mapzen terrain tiles (SRTM, GMTED). Type: Anton, DM Serif Display, Montserrat and Archivo (SIL Open Font License). Check conditions locally before you set out; trails, permits and opening dates change.</p></section>')
+        back = (f'<section class="page bk">' + (f'<img class="ab" style="top:0;left:0;width:210mm;height:297mm" src="{bu}">' if bu else "") + f'<div class="ab onp" style="left:13mm;top:18mm;width:170mm"><h2 class="th" style="font-size:{34 if self.face == "wide" else 50}pt">{m["back_h"]}</h2><p class="pt">{E(m["back_s"])}</p></div>'
+                f'<div class="ab onp q" style="left:13mm;bottom:20mm">{R.qr(self.url, 30)}<span>{E(self.url.replace("https://", ""))}</span></div>' + (f'<p class="ab onp cr" style="right:13mm;bottom:20mm;width:90mm;text-align:right">{self.cr_(bp)}</p>' if bp else "")
+                + f'<div class="tft onp"><span>Bro Knows A Trail · {E(self.title)}</span><span>{E(R.EDITION)}</span></div></section>')
+        tf = "none" if self.face == "serif" else "uppercase"
+        css = CSS.replace("ACC2", self.acc2).replace("ACC", self.acc).replace("FFACE", {"anton": "Anton", "serif": "DMSerif", "wide": "Montserrat"}[self.face]).replace("FWT", "900" if self.face == "wide" else "400").replace("TFORM", tf)
+        base = onecover.CSS + storycover.CSS + W.CSS + mod.CSS
+        css = (base + css).replace("APPDIR", R.HERE).replace("PAPERURI", R.film.paper_uri(R.CACHE))
+        return R.to_pdf(R.page_doc(self.title, p1 + p2 + p3 + p4 + ch + pl + p5 + p6 + p7 + p8 + cred + back, magpages.CSS3 + css))
+
+
+CSS = """
+.tp{background:url(PAPERURI) #EFE6D2;background-size:120mm;padding:12mm 13mm 0;color:#241C1A;font-family:Archivo}
+.tp.dk{background:#171311;color:#F4ECD8}
+.ab{position:absolute;margin:0}.tp img,.bk img{object-fit:cover;display:block}
+.th{font-family:FFACE!important;font-weight:FWT!important;line-height:1;text-transform:TFORM;margin:0 0 2.5mm;letter-spacing:0;color:#241C1A}
+.dk .th,.onp .th{color:#F4ECD8}
+.trun{display:flex;justify-content:space-between;font:700 6pt Montserrat;letter-spacing:.2em;text-transform:uppercase;color:#6a5b4a;border-bottom:.25mm solid #241C1A;padding-bottom:1.6mm;margin-bottom:6mm}
+.dk .trun{color:#b8aa92;border-color:#5a4c3e}
+.tft{position:absolute;left:13mm;right:13mm;bottom:7mm;display:flex;justify-content:space-between;font:700 5.6pt Montserrat;letter-spacing:.18em;text-transform:uppercase;color:#6a5b4a}
+.dk .tft,.onph .tft,.tft.onp{color:#F4ECD8}.rightft .tft{left:88mm}
+.tft b{font:400 9pt Anton;letter-spacing:0}
+.tk{font:800 6.8pt Montserrat;letter-spacing:.2em;text-transform:uppercase;color:ACC;margin:0 0 2mm}
+.onp .tk{color:ACC2}
+.td{font:italic 11.5pt/1.32 DMSerifI;color:#4a3f37;margin:0 0 4mm;max-width:172mm}.dk .td{color:#cfc2aa}
+.cr{font-size:5.6pt;line-height:1.35;color:#6a5b4a;margin:1.5mm 0 0}.cr i,.tp figcaption i{font-style:normal;opacity:.8;margin-left:1.6mm}
+.onp .cr,.onp.cr{color:#E6DCC2}.cr.vb{background:rgba(23,19,17,.62);color:#F4ECD8;padding:.9mm 2mm}
+.tp figure{margin:0}.tp figcaption{font-size:5.6pt;line-height:1.35;color:#6a5b4a;margin-top:1.2mm}
+.two{display:flex;gap:4mm}.two figure{flex:1;min-width:0}.h82 img{width:100%;height:82mm}.h58 img{width:66mm;height:58mm}
+.g1{margin-top:4mm}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4.4mm 6mm;align-content:start}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm 5.5mm}
+.rt{border-top:.4mm solid #241C1A;padding-top:1.6mm;min-width:0}.g1 .rt{padding-bottom:3mm}
+.rt h4{font:700 9.6pt/1.15 Archivo;margin:0 0 .8mm}.rt h4 em{font:800 6.4pt Montserrat;color:#F4ECD8;border-radius:3mm;padding:.5mm 1.5mm;margin-right:1.5mm;vertical-align:.3mm}
+.rt p{font-size:7.9pt;line-height:1.38;margin:0;color:#3a2f28}.rt .f{font:700 6.3pt/1.4 Montserrat;color:ACC;margin-bottom:.7mm}
+.panel{background:#EFE6D2;padding:7mm 7mm 6mm}.pin{display:flex;gap:6mm}.pin>div:first-child{flex:none;width:62mm}.pin .g2{flex:1}
+.pt{font-size:11pt;line-height:1.5;margin:0;max-width:165mm}.onp .pt{color:#F4ECD8}.tp div[style*=center] .pt{margin:0 auto}
+.ed{margin-top:4mm}.ed p{font-size:10.6pt;line-height:1.52;margin:0 0 3mm}.ed .dc{float:left;font:400 44pt/1 FFACE;color:ACC;height:15mm;margin:.6mm 2.4mm 0 0}
+.toc{list-style:none;margin:0;padding:0;columns:3;column-gap:6mm}.toc li{display:flex;gap:2.4mm;border-top:.2mm solid #b9ab8d;padding:1.5mm 0;font:600 8pt/1.2 Archivo;break-inside:avoid}.toc b{font:400 10pt Anton;color:ACC;width:6mm;flex:none}.toc span{flex:1;min-width:0}
+.ks{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm 6mm;margin:3mm 0 7mm}.ks div{border-top:.6mm solid ACC;padding-top:2mm}.ks b{display:block;font:400 25pt/1 Anton}.ks span{font:600 8pt Archivo;color:#4a3f37}
+.se{display:grid;grid-template-columns:repeat(12,1fr);gap:1.2mm}.se div{height:13mm;text-align:center;padding-top:2.6mm;background:#dccfb2;color:#4a3f37}.se b{display:block;font:800 7pt Montserrat}.se span{font-size:6.2pt}.se .s2{background:ACC;color:#F4ECD8}.se .s1{background:ACC2;color:#241C1A}
+.brh{display:flex;font:700 6pt Montserrat;color:#6a5b4a}.brh span{width:64mm}.brh span+span{width:62mm}
+.br{display:flex;align-items:center;gap:2mm;border-top:.15mm solid #cbbf9f;font-size:8pt}.br span{width:62mm;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.br i{width:44mm;height:3.4mm;background:#e0d5bb;display:block}.br u{display:block;height:3.4mm;background:ACC}.br u.g{background:ACC2}.br b{width:13mm;font:700 7pt Montserrat;text-align:right;margin-right:1mm}
+.mh{display:flex;align-items:baseline;gap:7mm}.mh .td{margin:0}.key{columns:4;column-gap:5mm;font-size:7pt}.key div{display:flex;gap:1.5mm;padding:.75mm 0;border-bottom:.12mm solid #cbbf9f;break-inside:avoid}.key b{font:400 8.4pt Anton;color:ACC;width:5mm;flex:none}.key span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf{border-top:.35mm solid #241C1A;padding-top:1.5mm;margin-bottom:1.5mm}.pf>div{display:flex;justify-content:space-between}.pf b{font:700 10pt Archivo}.pf span{font:700 6.4pt Montserrat;color:#4a3f37}
+.wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm 6mm}.wl img{width:100%;height:48mm}.wl h4{font:400 14pt/1.05 FFACE;font-weight:FWT;margin:2mm 0 .3mm;color:#F4ECD8}.wl i{font:italic 8.6pt DMSerifI;color:ACC2}.wl p{font-size:8.2pt;line-height:1.4;margin:.6mm 0 0;color:#e0d5bb}
+.tr{margin-top:2mm}.tc{border-top:1.2mm solid ACC;padding-top:2mm}.tc span{font:800 6.4pt Montserrat;letter-spacing:.1em;text-transform:uppercase;color:ACC}.tc h4,.nt h4,.rl h4{font:700 12pt/1.15 Archivo;margin:.8mm 0 1mm}.tc p,.nt p,.rl p{font-size:9pt;line-height:1.45;margin:0}.tc u{display:block;text-decoration:none;font:700 6.6pt Montserrat;color:#6a5b4a;margin-top:1.4mm}
+.wide{margin-top:6mm!important}.wide img{width:184mm;height:80mm}.nts.big p,.rl.big p{font-size:10.6pt}.nts.big h4,.rl.big h4{font-size:14pt}.nts.big{gap:8mm}.rl.big{gap:8mm 8mm;margin-top:5mm}
+.rl{margin-top:3mm}.rl>div{border-top:.4mm solid #241C1A;padding-top:1.8mm}
+.so{display:flex;gap:4mm;margin-top:8mm}.so div{flex:1;background:ACC;color:#F4ECD8;padding:3.5mm 4mm}.so b{display:block;font:400 25pt/1.05 Anton}.so span{font:600 7.6pt Archivo}
+.bk{background:#241C1A}.bk .q{color:#F4ECD8;font:600 7.4pt Montserrat}.bk .q .qr{background:#F4ECD8;padding:1.5mm;margin-bottom:2mm}
+"""
+
+if __name__ == "__main__":
+    sys.stdout.buffer.write(Book(sys.argv[1]).build())

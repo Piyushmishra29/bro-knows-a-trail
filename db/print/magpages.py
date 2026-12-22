@@ -94,6 +94,9 @@ def picker_page(R, name, feats, lst, first_feat_page):
             f'<div class="chart">{chart}</div><div class="gkey">{key}<span><i style="background:{INK};opacity:.35"></i>other trails</span></div>{sky}</section>')
 
 
+MONSOON = {"India", "Nepal", "Bhutan"}  # June to September rain; elsewhere the wet months differ, so we do not mark them
+
+
 def season_page(R, name, feats, lst, climate=None):
     rows = ""
     for i, x in enumerate(feats, 1):
@@ -108,10 +111,11 @@ def season_page(R, name, feats, lst, climate=None):
     bars = "".join(f'<td><div class="bar" style="height:{14 * v / top:.1f}mm"></div><span>{v}</span></td>' for v in sc)
     best = MONTHS[sc.index(max(sc))] if max(sc) else None
     head = "".join(f"<th>{m}</th>" for m in MONTHS)
+    wet = R.SERIES.get(R.NOW.get("slug"), {}).get("country", "India") in MONSOON
+    rows = rows if wet else rows.replace(" mon\"", "\"")
     return (f'<section class="page paper mag season">{R.runhead(name, "when to go")}'
             f'<h2 class="mh">When to go</h2>'
-            f'<p class="lead">Filled squares are the good months for each trail. The hatched columns are the monsoon, '
-            f'when paths get slippery and some areas close.{" Most trails here are at their best in " + best + "." if best else ""}</p>'
+            f'<p class="lead">Filled squares are the good months for each trail. {"The hatched columns are the monsoon, when paths get slippery and some areas close." if wet else ""}{" Most trails here are at their best in " + best + "." if best else ""}</p>'
             f'<table class="cal"><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table>'
             f'<h3 class="mh3">All {len(lst):,} trails, by month</h3>'
             f'<table class="cal bars"><tbody><tr><th>trails in season</th>{bars}</tr></tbody><tfoot><tr><th></th>{head}</tr></tfoot></table></section>')
@@ -120,7 +124,7 @@ def season_page(R, name, feats, lst, climate=None):
 KIT_DAY = ["2 to 3 litres of water", "Snacks and lunch", "Rain jacket", "Warm layer", "Hat and sunscreen", "Head torch",
            "First-aid kit", "Phone, power bank, offline map", "Cash and ID", "Rubbish bag"]
 KIT_MORE = ["Sleeping bag for the season", "Tent or booked stay", "Stove and fuel", "Water filter", "Trekking poles",
-            "Spare socks", "Gaiters in the monsoon", "Permit papers, copies"]
+            "Spare socks", "Gaiters", "Permit papers, copies"]
 LNT = [("Plan ahead", "Check the weather, permits and how long the walk takes."),
        ("Stay on the trail", "Shortcuts wear away slopes and kill plants."),
        ("Carry your rubbish out", "All of it, including food scraps and wrappers."),
@@ -260,6 +264,7 @@ CSS = r'''
 .gkey{display:flex;gap:6mm;font:700 6pt Montserrat;letter-spacing:.18em;text-transform:uppercase;margin:1mm 0 0}
 .gkey i{display:inline-block;width:2.6mm;height:2.6mm;border-radius:50%;margin-right:1.4mm;vertical-align:-.3mm}
 table.cal{width:100%;border-collapse:separate;border-spacing:.7mm;table-layout:fixed}
+table.cal thead th:first-child,table.cal tfoot th:first-child,table.cal.bars tbody th{width:52mm}
 table.cal th{font:700 5.6pt Montserrat;letter-spacing:.12em;text-transform:uppercase;text-align:center}
 table.cal tbody th{text-align:left;width:62mm;font:400 9.5pt/1.1 Disp;text-transform:uppercase;letter-spacing:0;white-space:nowrap;overflow:hidden}
 table.cal tbody th b{display:inline-block;width:6mm;color:#B3242B;font-weight:400}
@@ -563,7 +568,7 @@ LAYOUT_ORDERS = [
     ["bleed", "column", "classic", "column"],
 ]
 ROBOT = __import__("re").compile(r"^(mapped osm|official openstreetmap|footpaths mapped|osm trail|trail character:)|trail network \(|steepest pitch|"
-                                 r"mapped along the way|marked openstreetmap", __import__("re").I)
+                                 r"mapped along the way|marked openstreetmap|mapped by openstreetmap contributors", __import__("re").I)
 
 
 FONT = {}  # the issue's headline face, set by render.state_guide: anton | serif | wide
@@ -644,6 +649,7 @@ def feature_page(R, i, x, t, c, name, uri, ph, caption, layout, near, page_no):
     where = c.get("region") if c.get("region") and c["region"] != "Trail lines" else name
     u = R.trail_url(c["id"], c["name"])
     pq, body, story = story_bits(R, t, c, near)
+    if x.get("hand_text"): pq, body, story = "", x["hand_text"], ""
     credit = (esc(caption) + " · " if caption else "") + R.credit_line(ph) if ph else "Shaded relief from Mapzen terrain tiles"
     foot = (f'<div class="ffoot">{R.qr(u, 14)}<p><b>Full route, GPX and live map</b><br>{esc(u.replace("https://", ""))}</p>'
             f'<p class="pg">{esc(name.lower())} — {page_no}</p></div>')

@@ -1,0 +1,438 @@
+{
+ "mongolia": {
+  "feats": [
+   167738,
+   168039,
+   167711,
+   167876,
+   168469,
+   167749,
+   167914,
+   168431,
+   167737,
+   169783,
+   167922,
+   168522
+  ],
+  "photos": {
+   "167738": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Yolyn_Am_2015_%282%29.JPG/1920px-Yolyn_Am_2015_%282%29.JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Yolyn_Am_2015_(2).JPG",
+     "title": "Yolyn Am 2015 (2)",
+     "file_title": "File:Yolyn Am 2015 (2).JPG",
+     "author": "Römert",
+     "license": "CC BY-SA 4.0",
+     "source": "Wikimedia Commons",
+     "w": 3920,
+     "h": 2204,
+     "caption": "Yolyn Am, the gorge below the cliffs"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Yolyn_Am_2015_%287%29.JPG/1920px-Yolyn_Am_2015_%287%29.JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Yolyn_Am_2015_(7).JPG",
+     "title": "Yolyn Am 2015 (7)",
+     "file_title": "File:Yolyn Am 2015 (7).JPG",
+     "author": "Römert",
+     "license": "CC BY-SA 4.0",
+     "source": "Wikimedia Commons",
+     "w": 3920,
+     "h": 2204,
+     "caption": "Summer grass in Yolyn Am"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Yolyn_Am_2015_%289%29.JPG/1920px-Yolyn_Am_2015_%289%29.JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Yolyn_Am_2015_(9).JPG",
+     "title": "Yolyn Am 2015 (9)",
+     "file_title": "File:Yolyn Am 2015 (9).JPG",
+     "author": "Römert",
+     "license": "CC BY-SA 4.0",
+     "source": "Wikimedia Commons",
+     "w": 3920,
+     "h": 2204,
+     "caption": "The stream leaving Yolyn Am"
+    }
+   ],
+   "168039": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Khongoryn_Els_14.jpg/1920px-Khongoryn_Els_14.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Khongoryn_Els_14.jpg",
+     "title": "Khongoryn Els 14",
+     "file_title": "File:Khongoryn Els 14.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 4871,
+     "h": 3079,
+     "caption": "Khongoryn Els"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Camels_at_Khongoryn_Els_01.jpg/1920px-Camels_at_Khongoryn_Els_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Camels_at_Khongoryn_Els_01.jpg",
+     "title": "Camels at Khongoryn Els 01",
+     "file_title": "File:Camels at Khongoryn Els 01.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 4498,
+     "h": 2999,
+     "caption": "Camels below the Khongoryn dunes"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Khongoryn_Els_04.jpg/1920px-Khongoryn_Els_04.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Khongoryn_Els_04.jpg",
+     "title": "Khongoryn Els 04",
+     "file_title": "File:Khongoryn Els 04.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 5184,
+     "h": 3290,
+     "caption": "Khongoryn Els and the mountains behind it"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Hiking_in_Khongoryn_Els_%28Unsplash%29.jpg/1920px-Hiking_in_Khongoryn_Els_%28Unsplash%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Hiking_in_Khongoryn_Els_(Unsplash).jpg",
+     "title": "Hiking in Khongoryn Els (Unsplash)",
+     "file_title": "File:Hiking in Khongoryn Els (Unsplash).jpg",
+     "author": "Sarah Lachise sarahla",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 3168,
+     "h": 2104,
+     "caption": "Ridge line, Khongoryn Els"
+    }
+   ],
+   "167711": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Dungenee_Canyon_03.jpg/1920px-Dungenee_Canyon_03.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Dungenee_Canyon_03.jpg",
+     "title": "Dungenee Canyon 03",
+     "file_title": "File:Dungenee Canyon 03.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 5184,
+     "h": 3456,
+     "caption": "Dugany Am, the way in"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Dungenee_Canyon_10.jpg/1920px-Dungenee_Canyon_10.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Dungenee_Canyon_10.jpg",
+     "title": "Dungenee Canyon 10",
+     "file_title": "File:Dungenee Canyon 10.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 5021,
+     "h": 3347,
+     "caption": "Dugany Am, where the walls close in"
+    }
+   ],
+   "167876": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Tsagaan_Suvraga_%2820268223089%29.jpg/1920px-Tsagaan_Suvraga_%2820268223089%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Tsagaan_Suvraga_(20268223089).jpg",
+     "title": "Tsagaan Suvraga (20268223089)",
+     "file_title": "File:Tsagaan Suvraga (20268223089).jpg",
+     "author": "Rob Oo from NL",
+     "license": "CC BY 2.0",
+     "source": "Wikimedia Commons",
+     "w": 4725,
+     "h": 2657,
+     "caption": "Tsagaan Suvarga"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Tsagaan_Sufraga_III_%2820290833200%29.jpg/1920px-Tsagaan_Sufraga_III_%2820290833200%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Tsagaan_Sufraga_III_(20290833200).jpg",
+     "title": "Tsagaan Sufraga III (20290833200)",
+     "file_title": "File:Tsagaan Sufraga III (20290833200).jpg",
+     "author": "Rob Oo from NL",
+     "license": "CC BY 2.0",
+     "source": "Wikimedia Commons",
+     "w": 4757,
+     "h": 3171,
+     "caption": "The cliffs at Tsagaan Suvarga"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Sit_and_wonder_%2849354451068%29.jpg/1920px-Sit_and_wonder_%2849354451068%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Sit_and_wonder_(49354451068).jpg",
+     "title": "Sit and wonder (49354451068)",
+     "file_title": "File:Sit and wonder (49354451068).jpg",
+     "author": "Rob Oo from NL",
+     "license": "CC BY 2.0",
+     "source": "Wikimedia Commons",
+     "w": 4788,
+     "h": 3191,
+     "caption": "Last light at Tsagaan Suvarga"
+    }
+   ],
+   "168469": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/M%C3%B6nchchajrchan_uul.jpg/1280px-M%C3%B6nchchajrchan_uul.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:M%C3%B6nchchajrchan_uul.jpg",
+     "title": "Mönchchajrchan uul",
+     "file_title": "File:Mönchchajrchan uul.jpg",
+     "author": "Ja71Ku",
+     "license": "CC BY-SA 4.0",
+     "source": "Wikimedia Commons",
+     "w": 1620,
+     "h": 1072,
+     "caption": "The summit ridge of Mönkhkhairkhan"
+    }
+   ],
+   "167749": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Horgoo_volcano_2008_-_panoramio.jpg/1920px-Horgoo_volcano_2008_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Horgoo_volcano_2008_-_panoramio.jpg",
+     "title": "Horgoo volcano 2008 - panoramio",
+     "file_title": "File:Horgoo volcano 2008 - panoramio.jpg",
+     "author": "Alex Ang",
+     "license": "CC BY-SA 3.0",
+     "source": "Wikimedia Commons",
+     "w": 2859,
+     "h": 1950,
+     "caption": "The crater of Khorgo"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Khorgo-Terkhiin_Tsagaan_Nuur_National_Park.jpg/1920px-Khorgo-Terkhiin_Tsagaan_Nuur_National_Park.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Khorgo-Terkhiin_Tsagaan_Nuur_National_Park.jpg",
+     "title": "Khorgo-Terkhiin Tsagaan Nuur National Park",
+     "file_title": "File:Khorgo-Terkhiin Tsagaan Nuur National Park.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 5040,
+     "h": 3234,
+     "caption": "Khorgo and Terkhiin Tsagaan Nuur National Park"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Khorgo_Volcano_08.jpg/1920px-Khorgo_Volcano_08.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Khorgo_Volcano_08.jpg",
+     "title": "Khorgo Volcano 08",
+     "file_title": "File:Khorgo Volcano 08.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 4914,
+     "h": 3228,
+     "caption": "Larch on the lava, Khorgo"
+    }
+   ],
+   "167914": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Tuvhun_monastery%2C_Arkhangai.jpg/1920px-Tuvhun_monastery%2C_Arkhangai.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Tuvhun_monastery,_Arkhangai.jpg",
+     "title": "Tuvhun monastery, Arkhangai",
+     "file_title": "File:Tuvhun monastery, Arkhangai.jpg",
+     "author": "Egshig06",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 2040,
+     "h": 1530,
+     "caption": "Tövkhön monastery on its ledge"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/202408_Horse%28s%29_near_T%C3%B6vkh%C3%B6n_Monastery_01.jpg/1920px-202408_Horse%28s%29_near_T%C3%B6vkh%C3%B6n_Monastery_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:202408_Horse(s)_near_T%C3%B6vkh%C3%B6n_Monastery_01.jpg",
+     "title": "202408 Horse(s) near Tövkhön Monastery 01",
+     "file_title": "File:202408 Horse(s) near Tövkhön Monastery 01.jpg",
+     "author": "Jonashtand",
+     "license": "CC BY-SA 4.0",
+     "source": "Wikimedia Commons",
+     "w": 6000,
+     "h": 4000,
+     "caption": "Horses near Tövkhön"
+    }
+   ],
+   "168431": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Lake_Kh%C3%B6vsg%C3%B6l%2C_Mongolia.jpg/1920px-Lake_Kh%C3%B6vsg%C3%B6l%2C_Mongolia.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Lake_Kh%C3%B6vsg%C3%B6l,_Mongolia.jpg",
+     "title": "Lake Khövsgöl, Mongolia",
+     "file_title": "File:Lake Khövsgöl, Mongolia.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 3472,
+     "h": 2128,
+     "caption": "The shore of Lake Khövsgöl"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Clouds_over_Hovsgol_II_%283790949838%29.jpg/1920px-Clouds_over_Hovsgol_II_%283790949838%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Clouds_over_Hovsgol_II_(3790949838).jpg",
+     "title": "Clouds over Hovsgol II (3790949838)",
+     "file_title": "File:Clouds over Hovsgol II (3790949838).jpg",
+     "author": "lamoix",
+     "license": "CC BY 2.0",
+     "source": "Wikimedia Commons",
+     "w": 2009,
+     "h": 1335,
+     "caption": "Clouds over Khövsgöl"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Lake_Kh%C3%B6vsg%C3%B6l_02.jpg/1920px-Lake_Kh%C3%B6vsg%C3%B6l_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Lake_Kh%C3%B6vsg%C3%B6l_02.jpg",
+     "title": "Lake Khövsgöl 02",
+     "file_title": "File:Lake Khövsgöl 02.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 3596,
+     "h": 2180,
+     "caption": "Drowned larch, Lake Khövsgöl"
+    }
+   ],
+   "167737": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Ongii_Monastery_19.jpg/1920px-Ongii_Monastery_19.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Ongii_Monastery_19.jpg",
+     "title": "Ongii Monastery 19",
+     "file_title": "File:Ongii Monastery 19.jpg",
+     "author": "Bernard Gagnon",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "w": 4858,
+     "h": 3239,
+     "caption": "What stands today at Ongi monastery"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Ongiin_Khiid_%2819914138654%29.jpg/1920px-Ongiin_Khiid_%2819914138654%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Ongiin_Khiid_(19914138654).jpg",
+     "title": "Ongiin Khiid (19914138654)",
+     "file_title": "File:Ongiin Khiid (19914138654).jpg",
+     "author": "Rob Oo from NL",
+     "license": "CC BY 2.0",
+     "source": "Wikimedia Commons",
+     "w": 4928,
+     "h": 3264,
+     "caption": "The valley at Ongi"
+    }
+   ],
+   "169783": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Amarbayasgalant_Monastery.JPG/1920px-Amarbayasgalant_Monastery.JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Amarbayasgalant_Monastery.JPG",
+     "title": "Amarbayasgalant Monastery",
+     "file_title": "File:Amarbayasgalant Monastery.JPG",
+     "author": "Bogomolov.PL",
+     "license": "Public domain",
+     "source": "Wikimedia Commons",
+     "w": 3648,
+     "h": 2736,
+     "caption": "Amarbayasgalant in its valley"
+    },
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/View_Amarbayasgalant_monastery_-_panoramio.jpg/1920px-View_Amarbayasgalant_monastery_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:View_Amarbayasgalant_monastery_-_panoramio.jpg",
+     "title": "View Amarbayasgalant monastery - panoramio",
+     "file_title": "File:View Amarbayasgalant monastery - panoramio.jpg",
+     "author": "Alex Ang",
+     "license": "CC BY-SA 3.0",
+     "source": "Wikimedia Commons",
+     "w": 2843,
+     "h": 1126,
+     "caption": "The steppe around Amarbayasgalant"
+    }
+   ],
+   "167922": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Khamar_Monastery.jpg/1920px-Khamar_Monastery.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Khamar_Monastery.jpg",
+     "title": "Khamar Monastery",
+     "file_title": "File:Khamar Monastery.jpg",
+     "author": "Tsend",
+     "license": "CC BY 3.0",
+     "source": "Wikimedia Commons",
+     "w": 3888,
+     "h": 2592,
+     "caption": "Khamar monastery, near Sainshand"
+    }
+   ],
+   "168522": [
+    {
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Shiliin_bogd.jpg/1920px-Shiliin_bogd.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Shiliin_bogd.jpg",
+     "title": "Shiliin bogd",
+     "file_title": "File:Shiliin bogd.jpg",
+     "author": "Gologmine",
+     "license": "CC BY-SA 4.0",
+     "source": "Wikimedia Commons",
+     "w": 4928,
+     "h": 3264,
+     "caption": "Sunrise from Shiliin Bogd"
+    }
+   ]
+  },
+  "fill": [
+   {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Panoramic_view_of_Lake_Kh%C3%B6vsg%C3%B6l.jpg/1920px-Panoramic_view_of_Lake_Kh%C3%B6vsg%C3%B6l.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Lake_Kh%C3%B6vsg%C3%B6l.jpg",
+    "title": "Panoramic view of Lake Khövsgöl",
+    "file_title": "File:Panoramic view of Lake Khövsgöl.jpg",
+    "author": "Zoharby",
+    "license": "CC BY-SA 3.0",
+    "source": "Wikimedia Commons",
+    "w": 5300,
+    "h": 1723,
+    "caption": "Lake Khövsgöl from the hills"
+   },
+   {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Khongoryn_Els_08.jpg/1920px-Khongoryn_Els_08.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Khongoryn_Els_08.jpg",
+    "title": "Khongoryn Els 08",
+    "file_title": "File:Khongoryn Els 08.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC0",
+    "source": "Wikimedia Commons",
+    "w": 4512,
+    "h": 3008,
+    "caption": "Horses below the dunes, Khongoryn Els"
+   },
+   {
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Gobi_Desert%2C_Mongolia_%2835351945922%29.jpg/1920px-Gobi_Desert%2C_Mongolia_%2835351945922%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gobi_Desert,_Mongolia_(35351945922).jpg",
+    "title": "Gobi Desert, Mongolia (35351945922)",
+    "file_title": "File:Gobi Desert, Mongolia (35351945922).jpg",
+    "author": "Christopher Michel from San Francisco, USA",
+    "license": "CC BY 2.0",
+    "source": "Wikimedia Commons",
+    "w": 8272,
+    "h": 6200,
+    "caption": "The Gobi hills near Yolyn Am"
+   }
+  ],
+  "names": {
+   "167738": "Yolyn Am",
+   "168039": "Khongoryn Els",
+   "167711": "Dugany Am",
+   "167876": "Tsagaan Suvarga",
+   "168469": "Mönkhkhairkhan",
+   "167749": "Khorgo and Tariat",
+   "167914": "Tövkhön Monastery",
+   "168431": "The Khövsgöl hills",
+   "167737": "Ongi Monastery",
+   "169783": "Amarbayasgalant",
+   "167922": "Khamar Monastery",
+   "168522": "Shiliin Bogd"
+  },
+  "texts": {
+   "167738": "A deep, cool gorge in the Gurvan Saikhan mountains, named after the yol, the lammergeier that nests on its cliffs. In winter the stream freezes into a thick sheet of ice at the foot of the walls, and some of it lasts into summer.",
+   "168039": "The biggest dunes in the Mongolian Gobi. They run for about 100 km along the foot of the mountains, with a green strip of springs and grazing below. On a dry, windy day the sand hums as it slides.",
+   "167711": "The gorge next to Yolyn Am, and tighter. In places the walls stand only a few metres apart, and ice can block the way until early summer. Ask at the park gate whether it is open before you set out.",
+   "167876": "Cliffs of white, pink and red clay in the Middle Gobi, laid down when this was the floor of a sea. The name means white stupa. Come at the end of the day, when the bands of colour show best.",
+   "168469": "One of the highest mountains in the country, out in the Altai, with ice on the summit all year. This is a serious climb: go with a local guide, and carry what you need for snow and wind.",
+   "167749": "Khorgo is an extinct volcano you can walk up in under an hour. Its lava ran down the valley, dammed the river and made Terkhiin Tsagaan lake. Larch trees now grow straight out of the black rock.",
+   "167914": "A small hermitage on a rock ledge high in the forest, founded in the 1650s by Zanabazar, the monk and sculptor. The path climbs through pine and larch, with the caves where he worked at the top.",
+   "168431": "Open hills and larch forest in Khövsgöl province, in the far north. The lake it is named after holds most of the country's fresh water. Nights are cold here even in July.",
+   "167737": "Two monasteries once faced each other across the Ongi river, with about a thousand monks between them. Both were destroyed in 1939. You walk among the mud-brick ruins, past a small temple that has been rebuilt.",
+   "169783": "One of the few great monasteries to come through the 1930s. It was built between 1727 and 1736 for the remains of Zanabazar, and stands alone at the head of a wide grass valley.",
+   "167922": "Founded in the 1820s by Danzanravjaa, a poet and monk who also built a theatre in the desert. Mongolians come here to lie on the red ground and take in its energy. Bring all your own water.",
+   "168522": "A short walk up the rim of an extinct volcano near the Chinese border. People drive through the night to be on top at sunrise. By local custom only men go to the summit."
+  },
+  "months": {
+   "all": "Jun-Sep",
+   "168469": "Jul-Aug"
+  }
+ }
+}
