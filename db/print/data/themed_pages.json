@@ -1772,6 +1772,11 @@
    "word": "TADIANDAMOL",
    "head": "Green folds of the Karnataka ghats",
    "deck": "Tadiandamol, Kudremukh and Pushpagiri"
+  },
+  "cover": {
+   "word": "TADIANDAMOL",
+   "head": "Green folds of the Karnataka ghats",
+   "deck": "Tadiandamol, Kudremukh and Pushpagiri"
   }
  },
  "grasslands-northeast-meadows": {
@@ -4987,7 +4992,12 @@
     "title": "Sunrise at Jampui",
     "text": "First light from the Jampui hills in Tripura. The ridge runs along the border with Mizoram, and Betlingchhip, the highest point in Tripura, is on it. The sun comes up early this far east."
    }
-  ]
+  ],
+  "cover": {
+   "word": "UNAKOTI",
+   "head": "Rock faces and quiet hills",
+   "deck": "Unakoti, Jampui, Phawngpui and Reiek"
+  }
  },
  "northeast-assam-rainforests": {
   "meta": {
@@ -5577,7 +5587,12 @@
     "title": "Kangchenjunga from Pelling",
     "text": "Sunrise on the range from Pelling in west Sikkim. The mountain is 8,586 m, the third highest in the world. The light lasts only a few minutes, and cloud often covers the snow by mid-morning."
    }
-  ]
+  ],
+  "cover": {
+   "word": "GOECHALA",
+   "head": "On the trail to Kangchenjunga",
+   "deck": "Goechala, Dzongu, Yuksom and Singalila"
+  }
  },
  "plateaus-kaas-satara": {
   "meta": {
@@ -7388,6 +7403,11 @@
   },
   "ele": {
    "Devmali": 1672
+  },
+  "cover": {
+   "word": "DUDUMA",
+   "head": "High ground of the Eastern Ghats",
+   "deck": "Duduma, Deomali, Koraput and Lambasingi"
   }
  },
  "rail-nilgiri-mountain": {
