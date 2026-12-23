@@ -42,6 +42,7 @@ if [ "$MODE" = "--rollback" ]; then
 fi
 
 ssh "$HOST" "mkdir -p $DEST"
+rsync -a --delete --exclude __pycache__ --exclude "test_*" "$DB/slots/" "$HOST:$DEST/slots/"
 rsync -az "$HERE/docker-compose.prod.yml" "$HOST:$DEST/docker-compose.yml"
 # the server keeps its own database password; create one on first run
 ssh "$HOST" "cd $DEST && [ -f .env ] || (umask 077; echo POSTGRES_PASSWORD=\$(openssl rand -hex 24) > .env)"
@@ -99,7 +100,7 @@ ssh "$HOST" "cd $DEST && docker compose up -d && docker compose exec -T web ngin
 
 # after every push: each site must answer, and after a database push the live counts must match this machine
 echo; FAIL=0
-for u in https://trails.broknowsaspot.online/ https://trails.broknowsaspot.online/data/ https://wildlife.broknowsaspot.online/ https://surf.broknowsaspot.online/ https://broknowsaspot.online/ https://trails.broknowsaspot.online/api/rpc/wildlife_stats https://trails.broknowsaspot.online/api/rpc/data_stats; do
+for u in https://trails.broknowsaspot.online/ https://trails.broknowsaspot.online/data/ https://wildlife.broknowsaspot.online/ https://surf.broknowsaspot.online/ https://slots.broknowsaspot.online/ https://broknowsaspot.online/ https://trails.broknowsaspot.online/api/rpc/wildlife_stats https://trails.broknowsaspot.online/api/rpc/data_stats; do
   c="$(curl -s -m 40 -o /dev/null -w '%{http_code}' "$u" || true)"; if [ "$c" = 200 ]; then echo "ok   $u"; else echo "FAIL $u ($c)"; FAIL=1; fi
 done
 if [ "$MODE" = "--db" ]; then

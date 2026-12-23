@@ -12,7 +12,8 @@ Rules for anyone changing this repository, people and coding assistants alike. R
 
 | You are changing | Start here |
 |---|---|
-| A page, map control or offline behaviour | `db/web/` (Trails), `db/web/surf/`, `db/web/wildlife/`, `db/web/trips/`, `db/web/glovebox/` |
+| A page, map control or offline behaviour | `db/web/` (Trails), `db/web/surf/`, `db/web/wildlife/`, `db/web/trips/`, `db/web/glovebox/`, `db/web/slots/` |
+| Karnataka trek slot numbers | `db/slots/check.py` (reads the booking portal every 3 hours). Run `python3 db/slots/test_check.py` after any change |
 | What an API call or tile returns | `db/api.sql`, `db/api_sparks.sql`, `db/features.sql`, then the `perf_*.sql` files that `db/build.sh` applies after them |
 | Trail data or an import | `db/build.sh` for the order, then the importer it names. Check the source's licence first |
 | Share cards | `db/cards/` and `api.card_data` in `db/features.sql` |
