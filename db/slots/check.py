@@ -5,6 +5,7 @@
   check.py --loop <out dir>   a check at start-up if the last one is old, then every 3 hours (00:05, 03:05 ... IST)
 
 Writes slots.json (what the page reads) and history.jsonl (one line per check). Standard library only.
+A file named PAUSED in <out dir> stops every request to the portal and takes the numbers off the page (takedown requests).
 It reads the public availability form: no login, one request at a time. It never books or holds a place.
 A number is only replaced by a newer number: if a lookup fails, the old one stays with its own check time.
 """
@@ -179,6 +180,15 @@ def run(out, log=print):
     log(f"done: {len(data['treks'])} treks, {data['lookups']} lookups, {data['failed']} failed, {data['checked'] - data['started']} s")
 
 
+def paused(out, log=print):
+    """True if someone put a PAUSED file in the out dir. Also swaps the published numbers for a pause notice."""
+    if not os.path.exists(os.path.join(out, "PAUSED")): return False
+    path = os.path.join(out, "slots.json")
+    if not (load(path) or {}).get("paused"):
+        save(path, {"paused": 1, "checked": 0, "treks": []}); log("paused: numbers taken down")
+    return True
+
+
 def next_run(now):
     """The next 00:05, 03:05, 06:05 ... in India."""
     s = now.replace(minute=5, second=0, microsecond=0)
@@ -186,20 +196,30 @@ def next_run(now):
     return s
 
 
+def rest(out, until, log=print):
+    """Wait for the next check, looking for the PAUSED file every minute. After a pause ends, check at once."""
+    while (s := (until - dt.datetime.now(IST)).total_seconds()) > 0:
+        if paused(out, log):
+            while paused(out, log): time.sleep(60)
+            return
+        time.sleep(min(60, s))
+
+
 def main():
     mode, out = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
     log = lambda m: print(dt.datetime.now(IST).strftime("%d %b %H:%M:%S"), m, flush=True)
-    if mode == "--once": return run(out, log)
+    if mode == "--once": return None if paused(out, log) else run(out, log)
+    while paused(out, log): time.sleep(60)
     last = (load(os.path.join(out, "slots.json")) or {}).get("checked", 0)
-    if time.time() - last < EVERY_H * 3600: time.sleep(max(0, (next_run(dt.datetime.now(IST)) - dt.datetime.now(IST)).total_seconds()))
+    if time.time() - last < EVERY_H * 3600: time.rest(out, next_run(dt.datetime.now(IST)), log)
     while True:
         try: run(out, log); again = None
         except Exception as e:
             log(f"CHECK FAILED: {type(e).__name__}: {e}"); again = dt.datetime.now(IST) + dt.timedelta(minutes=30)
         at = next_run(dt.datetime.now(IST))
         if again: at = min(at, again)
-        time.sleep(max(1, (at - dt.datetime.now(IST)).total_seconds()))
+        rest(out, at, log)
 
 
 if __name__ == "__main__": main()

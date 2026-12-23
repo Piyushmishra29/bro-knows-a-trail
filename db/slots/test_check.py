@@ -1,5 +1,5 @@
 """python3 db/slots/test_check.py"""
-import datetime as dt, os, sys, unittest, urllib.error
+import datetime as dt, os, sys, tempfile, unittest, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check as c
 c.PAUSE = 0
@@ -70,6 +70,28 @@ class Checking(unittest.TestCase):
     def test_portal_down_raises(self):
         Fake.mode = "down"
         with self.assertRaises(c.Odd): c.check(None, lambda m: 0)
+
+
+
+class Pause(unittest.TestCase):
+    def test_paused_file_takes_numbers_down(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "slots.json")
+            c.save(f, {"checked": 5, "treks": [{"id": "1"}]})
+            self.assertFalse(c.paused(d, lambda m: 0))
+            self.assertEqual(len(c.load(f)["treks"]), 1)
+            open(os.path.join(d, "PAUSED"), "w").close()
+            self.assertTrue(c.paused(d, lambda m: 0))
+            self.assertEqual(c.load(f), {"paused": 1, "checked": 0, "treks": []})
+
+    def test_check_runs_at_once_when_pause_ends(self):
+        with tempfile.TemporaryDirectory() as d:
+            flag, naps = os.path.join(d, "PAUSED"), []
+            open(flag, "w").close()
+            real, c.time.sleep = c.time.sleep, lambda s: (naps.append(s), os.path.exists(flag) and os.remove(flag))
+            try: c.rest(d, dt.datetime.now(c.IST) + dt.timedelta(hours=3), lambda m: 0)
+            finally: c.time.sleep = real
+            self.assertEqual(naps, [60])
 
 
 if __name__ == "__main__": unittest.main()
