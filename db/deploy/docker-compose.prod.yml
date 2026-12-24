@@ -60,6 +60,7 @@ services:
       - ./nginx.prod.conf:/etc/nginx/conf.d/default.conf:ro
       - ./secrets/pulse.conf:/etc/nginx/secrets/pulse.conf:ro
       - tile_cache:/var/cache/nginx/tiles
+      - slots_data:/srv/slots:ro
     depends_on: [api, tiles, stats]
     networks: [inner, web]
     restart: unless-stopped
@@ -70,11 +71,21 @@ services:
     volumes: ["stats_data:/home/goatcounter/goatcounter-data"]
     networks: [inner]
     restart: unless-stopped
+  slots:
+    # Places left on Karnataka forest treks (#172): reads the public booking portal every 3 hours, one request at a time
+    image: python:3.13-alpine
+    command: ["python", "-u", "/app/check.py", "--loop", "/data"]
+    volumes: ["./slots:/app:ro", "slots_data:/data"]
+    read_only: true
+    mem_limit: 128m
+    networks: [inner]
+    restart: unless-stopped
 volumes:
   trails_pg:
   card_cache:
   tile_cache:
   stats_data:
+  slots_data:
 networks:
   inner:
   web:

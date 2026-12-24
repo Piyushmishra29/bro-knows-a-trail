@@ -793,7 +793,8 @@ Read [**CONTRIBUTING.md**](CONTRIBUTING.md) for the complete local development s
 
 | Component | Licence / Terms |
 |---|---|
-| Web apps, SQL & pipeline scripts | MIT License |
+| Web apps, SQL & pipeline scripts | [MIT License](LICENSE) |
+| Trek places left (`db/slots`) | Read from the Karnataka Forest Department's public booking portal, which owns its content; not covered by our licence. To honour a takedown, create an empty `PAUSED` file in the `slots_data` volume: within a minute (or once a running check ends) requests stop and the numbers come off the page |
 | Trail lines, places, features & parks (`maps/*.kml`, DB) | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) ([ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)) |
 | Extra peaks & places | [Wikidata](https://www.wikidata.org) (CC0) |
 | Elevation & terrain tiles | Mapzen / AWS Open Data Terrarium tiles; NASA POWER climatology |
