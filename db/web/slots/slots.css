@@ -56,3 +56,5 @@ html[data-look=day]{--b:#EFE7D0;--i:#1F2A22;color-scheme:light}html{color-scheme
 .sh .pic figcaption{position:absolute;right:0;bottom:0;padding:3px 10px;background:rgba(14,20,16,.78);color:#F6ECD2;font-size:12.5px;border-radius:8px 0 0 0;max-width:100%}.sh .pic a{color:inherit;text-decoration:none}.sh .pic a:hover{text-decoration:underline}
 body .sh header.hp{position:static;padding-top:20px}.sh{position:fixed}.sh .hp .x{z-index:2;box-shadow:0 0 0 2px #EFE7D0}
 @media(max-width:700px){.sh .pic{height:190px}}@media(prefers-reduced-motion:reduce){.sh .pic img{animation:none}}
+.sh h2:focus{outline:none}.sh .pic figcaption{padding-right:12px}
+@media(prefers-reduced-motion:reduce){body .sh[open]{animation:none}}
